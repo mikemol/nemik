@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project_root": "/home/mikemol/github/nemik",
-  "counter": 2744,
+  "counter": 2748,
   "waypoints": [
     {
       "symbol": "W1",
@@ -65432,15 +65432,16 @@
         "W2740",
         "W2741",
         "W2742",
-        "W2743"
+        "W2746",
+        "W2747"
       ],
       "blocked_kind": "agent",
-      "next_bounded_step": "r3 (W2735), its record (W2736), the advisories (W2737). refs/review/w2622-r2 9e097700 is REVISE on four rows (host warm review, github-82, change-nemik-W2622-r2-warm.json), so r3 supersedes it and 9f6f20e7.",
-      "evidence": "2026-11-27T23:59:16Z: 2026-11-27 BUILT in a worktree at 86eb7e7c (snapshot refs/wip/w2622; bazel running): tools/runfiles_survey.py, flagged(source) -> [(line, kind, snippet)], a pure function over one test file's text (no file is opened; W2623 chooses how the source is read). Kinds: resolve_climb (a path from __file__ is resolve()d and climbs: a runfiles symlink resolves into the real tree), climb_past_root (three or more levels up from __file__ without a resolve; the repository root, parents[1], is not flagged), cwd, workspace_env, home, absolute (system directories only, so a placeholder like /nonexistent is not). A climbing chain is reported once at its outermost expression. A source that is not Python raises SyntaxError, so a file the reader could not read is never counted clean. This EXTENDS what test_test_inputs recognises (ROOT, __file__.parent, parents[1] only) by listing the forms it cannot prove declared, without changing that test. tests/test_runfiles_survey.py: each kind on a planted source, the declared forms not flagged, one row per chain, source order, SyntaxError. BUILD.bazel data line and the registry entry. | 2026-11-28T00:02:03Z: 2026-11-27 CUT: refs/review/w2622 = 9f6f20e74c46b6237234a8c2562fa9dbde1a8db5 (parent 86eb7e7c). bazel (worktree) //:test_runfiles_survey //:test_ruff_ratchet //:test_nemik_src //:test_test_inputs pass; the first ratchet run found D403, DOC502, E501, PLR0911 and S108 (a literal /tmp/ prefix), all fixed without a waiver: the Raises section dropped (the SyntaxError comes from ast.parse and is stated in prose), _climb split into three small helpers, the system-directory prefixes built from names. Local ref only. Not run: a git-archive rerun. | 2026-11-28T00:49:51Z: 2026-11-27 GIT-ARCHIVE RERUN of refs/review/w2622 = 9f6f20e7, fresh tree and output base: //:test_runfiles_survey //:test_test_inputs //:test_ruff_ratchet //:test_nemik_src: Executed 4 out of 4 tests, 4 pass (host github:W256).",
+      "next_bounded_step": "r4 959aaad0 is REVISE (host warm review, change-nemik-W2622-r4-warm.json): N8b and N12 required (W2746, W2747), Q2 fixed in the queue (W2737 enables W2623). Law 2: the loop retro is nemik:R547. Before a fifth cut W2745 decides whether observation under luthen's hermetic Guard answers W2614, with the finder a labelled pre-sort.",
+      "evidence": "2026-11-27T23:59:16Z: 2026-11-27 BUILT in a worktree at 86eb7e7c (snapshot refs/wip/w2622; bazel running): tools/runfiles_survey.py, flagged(source) -> [(line, kind, snippet)], a pure function over one test file's text (no file is opened; W2623 chooses how the source is read). Kinds: resolve_climb (a path from __file__ is resolve()d and climbs: a runfiles symlink resolves into the real tree), climb_past_root (three or more levels up from __file__ without a resolve; the repository root, parents[1], is not flagged), cwd, workspace_env, home, absolute (system directories only, so a placeholder like /nonexistent is not). A climbing chain is reported once at its outermost expression. A source that is not Python raises SyntaxError, so a file the reader could not read is never counted clean. This EXTENDS what test_test_inputs recognises (ROOT, __file__.parent, parents[1] only) by listing the forms it cannot prove declared, without changing that test. tests/test_runfiles_survey.py: each kind on a planted source, the declared forms not flagged, one row per chain, source order, SyntaxError. BUILD.bazel data line and the registry entry. | 2026-11-28T00:02:03Z: 2026-11-27 CUT: refs/review/w2622 = 9f6f20e74c46b6237234a8c2562fa9dbde1a8db5 (parent 86eb7e7c). bazel (worktree) //:test_runfiles_survey //:test_ruff_ratchet //:test_nemik_src //:test_test_inputs pass; the first ratchet run found D403, DOC502, E501, PLR0911 and S108 (a literal /tmp/ prefix), all fixed without a waiver: the Raises section dropped (the SyntaxError comes from ast.parse and is stated in prose), _climb split into three small helpers, the system-directory prefixes built from names. Local ref only. Not run: a git-archive rerun. | 2026-11-28T00:49:51Z: 2026-11-27 GIT-ARCHIVE RERUN of refs/review/w2622 = 9f6f20e7, fresh tree and output base: //:test_runfiles_survey //:test_test_inputs //:test_ruff_ratchet //:test_nemik_src: Executed 4 out of 4 tests, 4 pass (host github:W256). | 2026-11-29T14:52:26Z: 2026-11-29 r4 959aaad0 REVISE on three rows (N8b, N12, Q2); N4, N1, N9, N3, N11 and Q1 closed. Loop retro added as nemik:R547 (law 2, before a fifth cut); decision card W2745; rows W2746 and W2747 blocked on it; process card W2748; the host's advisories (the LIMITS names for the known false positives and negatives, posixpath.expanduser and Path(x).resolve().expanduser() lost against r2 and r3, a silent default in maps.get, the ast test missing an async def and an unannotated def) go with whichever cut follows.",
       "issued_at": "2026-11-27T23:36:25Z",
       "minted_during": "interrupt",
       "caused_by": "W2614",
-      "last_worked": "2026-11-29T14:14:39Z",
+      "last_worked": "2026-11-29T14:52:26Z",
       "ticks_blocked": 0,
       "completed": null
     },
@@ -65453,7 +65454,8 @@
       ],
       "touches": [],
       "blocked_on": [
-        "W2622"
+        "W2622",
+        "W2737"
       ],
       "blocked_kind": "agent",
       "next_bounded_step": "",
@@ -65461,7 +65463,7 @@
       "issued_at": "2026-11-27T23:36:25Z",
       "minted_during": "interrupt",
       "caused_by": "W2614",
-      "last_worked": "2026-11-27T23:36:31Z",
+      "last_worked": "2026-11-29T14:50:51Z",
       "ticks_blocked": 0,
       "prior_status": "ready"
     },
@@ -67787,7 +67789,8 @@
       "title": "Carry the advisories of the warm review: the CLI on W2623 and W2624 prints the finder's form-set id on every count line, the finder's unfound forms (os.chdir, subprocess cwd=, .. strings, BUILD_WORKING_DIRECTORY, os.readlink, ROOT_LEVELS) are listed as limits, and luthen's checks/resolve_root.py is drained into one reader with this finder",
       "status": "ready",
       "enables": [
-        "W2622"
+        "W2622",
+        "W2623"
       ],
       "touches": [],
       "blocked_on": [],
@@ -67894,20 +67897,21 @@
     {
       "symbol": "W2743",
       "title": "Q1: commit the queue so W2737 and these cards exist at a committed queue, as a queue-only stack through the committer",
-      "status": "ready",
+      "status": "done",
       "enables": [
         "W2622"
       ],
       "touches": [],
       "blocked_on": [],
       "blocked_kind": null,
-      "next_bounded_step": "",
-      "evidence": "",
+      "next_bounded_step": null,
+      "evidence": "2026-11-29T14:39:45Z: 2026-11-29 committed and pushed: mikemol-commit printed COMMITTED nemik 095ee4f W2743 [PUSHED] (the gate on the staged tree: 590 of 590 pass, 0 fresh, a queue-only change). Read back from git: git grep at 095ee4fc finds W2743 and W2737 in .claude/paths-forward.json, and ls-remote origin main prints 095ee4fc8e2305b2c52a4ed973e0606982020f29. Commit: 095ee4fc. NOTE: main moved from 86eb7e7c to 095ee4fc (queue and ledger only), so every review ref of mine, cut off 86eb7e7c, is one queue commit behind main; their trees differ from main's only in .claude/paths-forward.json and its ledger.",
       "issued_at": "2026-11-29T14:14:39Z",
       "minted_during": "interrupt",
       "caused_by": "W2622",
-      "last_worked": null,
-      "ticks_blocked": 0
+      "last_worked": "2026-11-29T14:39:45Z",
+      "ticks_blocked": 0,
+      "completed": "20261129T143945Z"
     },
     {
       "symbol": "W2744",
@@ -67927,6 +67931,85 @@
       "last_worked": "2026-11-29T14:36:59Z",
       "ticks_blocked": 0,
       "completed": "20261129T143659Z"
+    },
+    {
+      "symbol": "W2745",
+      "title": "W2614: decide whether which tests reach the real checkout is answered by observation under luthen's hermetic Guard (drained into mtools), with the syntactic finder a labelled pre-sort whose count is never read as clean",
+      "status": "ready",
+      "enables": [],
+      "touches": [
+        "evidence"
+      ],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "Ask luthen-observability and mtools (one message each, citing nemik:W2745): what does luthen's hermetic Guard refuse at run time (a read of any file the test's registration does not declare), how is it driven (which runner, which interpreter), is it drained into mtools or in whose queue, and could nemik's 595 tests run under it to give, by observation, the list of tests that read the real checkout. Then decide from the answers: if yes, the finder is a pre-sort and W2622's remaining rows (W2746, W2747) are closed as not worth closing; if no, name why not and cut r5 for them.",
+      "evidence": "2026-11-29T14:51:18Z: 2026-11-29 from github-82's warm review of W2622 r4 (change-nemik-W2622-r4-warm.json, a proposal and not a ruling): three cuts each widened the syntactic forms found and each review planted a few more (aliases, then scopes, then /proc spellings); the series does not converge, because whether an expression reaches the checkout is a property of what runs, not of its spelling. Luthen's test runner already enforces the invariant at run time (its hermetic Guard refuses a read of any file the test's registration does not declare; it found three undeclared reads for the host the night of 2026-11-28). Running each test under that guard answers W2614 by observation with no form set. Reuse of the guard, drained into mtools, over a second and third finder.",
+      "issued_at": "2026-11-29T14:51:10Z",
+      "minted_during": "interrupt",
+      "caused_by": "W2622",
+      "last_worked": "2026-11-29T14:51:18Z",
+      "ticks_blocked": 0,
+      "size_class": "small"
+    },
+    {
+      "symbol": "W2746",
+      "title": "N8b: runfiles_survey import scopes right where r4 loses rows r2 found (a class body's import leaking into its methods, try/except with a fake fallback, a conditional rebinding, a pathlib or pathlib2 version branch, a default argument that runs in the enclosing scope)",
+      "status": "blocked",
+      "enables": [
+        "W2622"
+      ],
+      "touches": [],
+      "blocked_on": [
+        "W2745"
+      ],
+      "blocked_kind": "agent",
+      "next_bounded_step": "",
+      "evidence": "",
+      "issued_at": "2026-11-29T14:51:20Z",
+      "minted_during": "interrupt",
+      "caused_by": "W2622",
+      "last_worked": "2026-11-29T14:51:31Z",
+      "ticks_blocked": 0,
+      "prior_status": "ready"
+    },
+    {
+      "symbol": "W2747",
+      "title": "N12: checkout reaches through /proc found as proc_checkout (thread-self, a pid, a format, a join, a Path division) with a boundary after cwd and root, so cwdx and rootfs are not reaches",
+      "status": "blocked",
+      "enables": [
+        "W2622"
+      ],
+      "touches": [],
+      "blocked_on": [
+        "W2745"
+      ],
+      "blocked_kind": "agent",
+      "next_bounded_step": "",
+      "evidence": "",
+      "issued_at": "2026-11-29T14:51:20Z",
+      "minted_during": "interrupt",
+      "caused_by": "W2622",
+      "last_worked": "2026-11-29T14:51:32Z",
+      "ticks_blocked": 0,
+      "prior_status": "ready"
+    },
+    {
+      "symbol": "W2748",
+      "title": "A probe step before each cut: run every probe the reviewer has handed over at the cut's own sha, and write each result into the record against that sha",
+      "status": "ready",
+      "enables": [],
+      "touches": [
+        "evidence"
+      ],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "",
+      "evidence": "",
+      "issued_at": "2026-11-29T14:51:33Z",
+      "minted_during": "interrupt",
+      "caused_by": "W2622",
+      "last_worked": null,
+      "ticks_blocked": 0
     }
   ],
   "residue": [
@@ -87615,7 +87698,65 @@
         }
       ],
       "id": "nemik:R546"
+    },
+    {
+      "card": "W2622",
+      "trigger": "github-82's warm review of refs/review/w2622-r4 959aaad0 (change-nemik-W2622-r4-warm.json, 2026-11-29): REVISE on three rows (N8b, N12, Q2) after r2 REVISE on four and r3 REVISE on five; r4 was the third cut the host reviewed, so law 2 asks for a retro before a fifth.",
+      "root": "Nothing states what 'reaches the real checkout' covers, so the finder's claim set is whatever the last reviewer's plants made it. Each review plants a few more syntactic forms (aliases at r2, then scopes at r3, then /proc spellings at r4), each cure widens the form set, and each widening opens the next row (N8 and N9 were cures that left the next). The series does not converge because whether an expression reaches the checkout is a property of what runs, not of its spelling. The loop had no step that asked, before a cut, whether the question was the right one; the author kept answering the rows as written.",
+      "contributing": [
+        "The author ran the reviewer's probes only at the first sha of the cut (3cac9a0a), so the record named probes at an earlier sha than the one it asked the host to read.",
+        "Three cuts of r4 were made before the host read it (ruff red, five survivors, a wrong test, an unreachable guard), each correct but each a new sha: the history of the ref is long for one reviewed cut.",
+        "A required row (Q2) was an edge error of the author's own card graph: W2737 enabled W2622 while W2623 waited only on W2622, so the CLI could land without the clause the review had accepted a row on.",
+        "The one-expression design cannot be completed: it has stated false positives (a rebinding look-alike) and false negatives (an alias reassigned) that no list of forms ends."
+      ],
+      "precommit": "r4: close N8, N1, N9, N10 and N11 with a prior-cut check, the reviewer's mutants and a record at a ref; expected one read and a SUBMIT.",
+      "delta": "Expected: SUBMIT of r4. Actual: REVISE on three rows, N4 closed, N1, N9, N3, N11 and Q1 closed, forced. What the work produced that is worth keeping: a finder that is pure, returns no None, reads aliases per scope, exports its limits and holds them equal to its tests; records at refs/wip/w2622i that bind a run to a sha and tree; the reviewer's mutants run unchanged and no survivors. What it did not produce: an answer to the question the host now asks, whether a syntactic finder is the right instrument for W2614 at all.",
+      "sustain": [
+        "Running the two lessons (controls per class, the run bound to a git state) before the first read, which found three defects before the host read r2.",
+        "Running the reviewer's mutants unchanged, with hashes, with 'no longer applies' kept apart from kills, and finding that S06 was an equivalent mutant (an unreachable guard) before claiming it killed.",
+        "Asking which rows block before dispatch instead of guessing, and stating what was not run in the record.",
+        "Putting each cure's invariant in the record, and recording a prior-cut check that lost no row."
+      ],
+      "enforcement_layer": "gate",
+      "recurring": true,
+      "one_off": false,
+      "findings": [
+        {
+          "finding": "Before cutting r5, ask whether W2614's question (which tests reach the real checkout) is answered by observation under luthen's hermetic Guard, drained into mtools, with the syntactic finder a labelled pre-sort whose count is never read as clean. Ask luthen-observability and mtools how the guard is driven and whether nemik's tests can run under it.",
+          "finding_card": "W2745",
+          "finding_owner": "nemik session",
+          "due": "2026-12-06",
+          "finding_witness": "a reply on W2745 from luthen-observability and from mtools naming how the guard is driven and where it lives, and a decision line on the card: observe, or cut r5 with the reasons"
+        },
+        {
+          "finding": "N8b and N12 are required rows of r4 and wait on that decision: if observation answers the question they are closed as not worth closing; if not, r5 closes them with the prior-cut check and every probe run at the cut's own sha.",
+          "finding_card": "W2746",
+          "finding_owner": "nemik session",
+          "due": "2026-12-13",
+          "finding_witness": "W2746 and W2747 each either done with a ref and a record at its own sha, or dropped with the decision of W2745 cited"
+        },
+        {
+          "finding": "Make every probe the reviewer has handed over a step run at the cut's own sha before the record is written, and write each result against that sha, so a record never names evidence at an earlier sha.",
+          "finding_card": "W2748",
+          "finding_owner": "nemik session",
+          "due": "2026-12-06",
+          "finding_witness": "the next record under refs/wip/w2622i (or its successor) lists each probe with its hash and the sha it ran at, equal to gate-at-sha"
+        },
+        {
+          "finding": "The advisories ride on W2737, which now enables W2623, so the CLI cannot land without the form-set clause; W2622's own next step names r4.",
+          "finding_card": "W2737",
+          "finding_owner": "nemik session",
+          "due": "2026-12-06",
+          "finding_witness": "git show of the committed queue at HEAD lists W2737 in W2623's blocked_on and W2737's enables holding W2623"
+        }
+      ],
+      "handoff": {
+        "instrument": "nemik W2745: ask luthen-observability and mtools how the hermetic Guard is driven, then run nemik's tests under it",
+        "channel": "a message to each repo's session and the guard's own output over nemik's 595 tests",
+        "operator": "self"
+      },
+      "id": "nemik:R547"
     }
   ],
-  "retro_counter": 546
+  "retro_counter": 547
 }

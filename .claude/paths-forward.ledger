@@ -8343,3 +8343,10 @@
 2026-11-29T14:26:17Z  status W2384 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
 2026-11-29T14:35:02Z  status W2387 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
 2026-11-29T14:36:59Z  status W2744 working>done writer    "working -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T14:39:45Z  status W2743 ready>done writer    "ready -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T14:51:10Z  interrupt W2745 minted    -         "W2614: decide whether which tests reach the real checkout is answered by observation under luthen's hermetic Guard (drained into mtools), with the syntactic finder a labelled pre-sort whose count is never read as clean"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2622
+2026-11-29T14:51:20Z  interrupt W2746 minted    -         "N8b: runfiles_survey import scopes right where r4 loses rows r2 found (a class body's import leaking into its methods, try/except with a fake fallback, a conditional rebinding, a pathlib or pathlib2 version branch, a default argument that runs in the enclosing scope)"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2622
+2026-11-29T14:51:20Z  interrupt W2747 minted    -         "N12: checkout reaches through /proc found as proc_checkout (thread-self, a pid, a format, a join, a Path division) with a boundary after cwd and root, so cwdx and rootfs are not reaches"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2622
+2026-11-29T14:51:31Z  status W2746 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T14:51:32Z  status W2747 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T14:51:33Z  interrupt W2748 minted    -         "A probe step before each cut: run every probe the reviewer has handed over at the cut's own sha, and write each result into the record against that sha"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2622
