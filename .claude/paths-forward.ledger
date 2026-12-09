@@ -8350,3 +8350,858 @@
 2026-11-29T14:51:31Z  status W2746 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
 2026-11-29T14:51:32Z  status W2747 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
 2026-11-29T14:51:33Z  interrupt W2748 minted    -         "A probe step before each cut: run every probe the reviewer has handed over at the cut's own sha, and write each result into the record against that sha"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2622
+2026-11-29T14:53:52Z  status W2745 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T14:57:51Z  status W2381 blocked>working writer    "blocked -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T15:01:55Z  status W2381 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T15:05:47Z  status W2390 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T15:05:55Z  status W2384 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T15:38:53Z  status W2428 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T15:39:00Z  status W2428 working>done writer    "working -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T16:00:10Z  status W2429 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T16:05:45Z  status W2430 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T16:06:01Z  interrupt W2749 minted    -         "Ask mtools: the committer's refusal prints or writes the retro scaffold of the writer's --retro-scaffold for its own verdict row, and the scaffold's precommit reads the card as minted when the card is reopened or edited since"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2430
+2026-11-29T16:08:34Z  status W2430 working>done writer    "working -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T16:19:02Z  status W2431 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T16:22:13Z  status W2432 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T16:30:54Z  status W2433 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T16:33:04Z  status W2434 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T16:38:10Z  interrupt W2750 minted    -         "Read mtools' paydown guard at a published sha and ask mtools how a stack lowers a ratchet that is not a file (queue/stale-ready): by closing, blocking, dropping or advancing a stale card"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2435
+2026-11-29T16:38:18Z  status W2435 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T16:41:18Z  status W2750 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T16:43:28Z  interrupt W2751 minted    -         "The pace row of a card-count ratchet states its kind and lists its members as repo-qualified symbols, in fields an old row reader skips when absent (pacewrite, pacepublish.read_pace)"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2750
+2026-11-29T16:46:29Z  status W2751 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T16:50:47Z  status W2437 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T16:56:12Z  status W2438 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T16:58:57Z  interrupt W2752 minted    -         "nemik-check retro shapes judge only live retros: a supersession filter on RetroRootShape, RetroHandoffShape and RetroEnforcementShape, or an identity baseline of old ids that only shrinks, so VIOLATES means something new is wrong"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=github:W346
+2026-11-29T17:04:21Z  status W2439 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T17:04:57Z  status W2439 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T17:12:01Z  status W2440 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T17:24:20Z  status W2441 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T17:26:53Z  status W2442 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T17:30:25Z  status W2444 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T17:32:22Z  status W2445 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T17:35:53Z  status W2447 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T17:39:17Z  status W2448 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T17:45:03Z  status W2449 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T17:45:33Z  status W2451 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T17:45:47Z  status W2451 working>done writer    "working -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T18:07:28Z  status W2452 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T18:12:26Z  status W2453 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T18:14:58Z  interrupt W2753 minted    -         "Ask mtools: mikemol.gate.target.cpu.seconds for nemik //:test_salience reads 30.1 for all 196 samples of 30 days while its wall series varies 7.3 to 179.8 over 310 samples, so the per-target CPU series cannot be read for a sharded target"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2453
+2026-11-29T18:15:43Z  status W2453 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T18:15:57Z  status W2753 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T18:49:40Z  interrupt W2754 minted    -         "A venv without the nemik package (interpreter, pytest and the tools' dependencies only) for test targets that read src/nemik as named data, so an edit to one module does not change every such target's inputs through :.venv"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2449
+2026-11-29T18:49:48Z  status W2449 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T19:19:23Z  status W2463 ready>done writer    "ready -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T19:19:44Z  status W2468 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T19:43:38Z  status W1978 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T19:43:38Z  status W2067 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T19:43:38Z  status W2283 blocked>done writer    "blocked -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T19:45:46Z  interrupt W2755 minted    -         "nemik-check warns on a blocker that is a session name: a blocked_on entry of the form <repo>-<two hex> where a repo or <repo>:W<n> belongs, and an operator act or decide ask whose text names a session to wake, restart or reach"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2283
+2026-11-29T19:45:47Z  interrupt W2756 minted    -         "Measure what nemik-operator and the SessionStart nemik-check cost on the host queue (over two minutes and a 60 s timeout reported 2026-11-29) and name where the time goes"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=github:W346
+2026-11-29T19:47:08Z  status W1978 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T19:49:32Z  interrupt W2757 minted    -         "Every block has a machine-checkable release and is released by tool across repos, step by step down a chain: a blocker card done or dropped, a declared witness, or the answering record of an operator ask, lifted in the nemik-witnesses pass with no session noticing"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=github:W352
+2026-11-29T20:02:21Z  interrupt W2758 minted    -         "The gates I ran in the fixed worktree on 2026-11-29 after 11:12 ran beside an untracked temp file and with no status read before or after: say for each ref whether its verdict stands, and make the before-and-after read a step of the gate command, not a habit"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2082
+2026-11-29T20:07:51Z  interrupt W2759 minted    -         "docs/codon-walls.md says what an author does when a feature needs a walled module, under the closure object: a new module importing a walled module gains every wall in its closure, which is a rise"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W1978
+2026-11-29T20:07:53Z  interrupt W2760 minted    -         "A compiler-found wall raises codon-walls.json by a tool-written rebaselines entry carrying the compiler's file and line: codon_census.first_error keeps file:line, and the entry cites operator line 142675"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W1978
+2026-11-29T20:07:54Z  interrupt W2761 minted    -         "Decide what a codon-wall-table re-probe or a Codon pin change does to codon-walls.json: paydown, or a declared change of representation needing a compile witness per module"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W1978
+2026-11-29T20:08:24Z  status W1978 blocked>done writer    "blocked -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T20:12:28Z  status W2067 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T20:22:12Z  status W2454 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T20:25:32Z  status W2455 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T20:27:21Z  status W2456 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T20:32:18Z  interrupt W2762 minted    -         "A second publisher cannot remove a running build's snapshot directory: an enforced ordering between publishes on one base, with a forced-interleaving test in which B publishes while A is mid-write and A's snapshot is whole or refused, never served partial"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=github:W355
+2026-11-29T20:32:20Z  interrupt W2763 minted    -         "remove_partial_snaps removes only a directory of the snapshot name shape that current does not point at, counts only what it removed, and its docstring stops saying source-key is written last"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=github:W355
+2026-11-29T20:39:24Z  interrupt W2764 minted    -         "A test that a warm child is WARM, not only correct: after cachestore.load in a fresh interpreter the restored caches are used, so a load that restores nothing and returns True fails (W2082's mutant 3 survives today)"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2082
+2026-11-29T20:48:25Z  interrupt W2765 minted    -         "lastgood.restore resolves the last-good link ONCE and copies from that one directory, and a source pruned mid-copy fails loudly: today a peer replica's save or prune during a restore gives a snapshot mixing two builds with no error"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=github:W355
+2026-11-29T20:48:57Z  status W2762 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T20:48:59Z  status W2763 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T20:49:47Z  status W2067 blocked>done writer    "blocked -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T20:51:49Z  status W2765 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T20:53:22Z  interrupt W2766 minted    -         "nemik's fleet readers (check, operator, inbound, rank, wake, witnesses) read each repository's queue from a committed git state, not the live working-tree file: design which state, what a reader says about an uncommitted queue, and the order the readers move"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=github:W160
+2026-11-29T21:03:29Z  status W2457 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T21:05:40Z  interrupt W2767 minted    -         "Sweep everything that reads through the last-good link or writes the shared cache claim (lastgood.save and prune, cachestore.save and load, serve.publish) for the same once-resolved discipline as restore: two replicas write one volume as a standing fact"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2765
+2026-11-29T21:06:40Z  status W2458 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T21:15:22Z  status W2082 blocked>working writer    "blocked -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T21:17:04Z  status W2459 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T21:25:04Z  status W2460 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T21:27:17Z  status W2461 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T21:29:10Z  status W2765 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T21:40:50Z  status W2465 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T21:53:09Z  status W2469 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T21:55:59Z  status W2471 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T21:56:52Z  status W2765 blocked>working writer    "blocked -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T22:00:24Z  status W2476 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T22:03:03Z  status W2478 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T22:07:00Z  status W2752 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T22:13:18Z  interrupt W2768 minted    -         "lastgood restore warning names its cause: print the errno of the OSError under RestoreError (a kept copy that is simply unreadable now blames a peer), and count failed restores on the build's gauges. Source: the host's cold review of refs/review/w2765 at 84f3a5bf, not_required[0]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=github:W355
+2026-11-29T22:13:22Z  interrupt W2769 minted    -         "lastgood.save names its kept copy by NEMIK_POD as well as pid and snapshot name: two pods with one pid and one start second write one directory, and a restore reading it mid-rewrite returns two builds with no error. Source: the host's cold review of refs/review/w2765 at 84f3a5bf, claim C2 probe and not_required[1]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=github:W355
+2026-11-29T22:13:32Z  interrupt W2770 minted    -         "lastgood tests pin the four behaviours the host's surviving mutants showed unpinned"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=github:W355
+2026-11-29T22:25:42Z  status W2479 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T22:36:00Z  status W2484 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T22:53:36Z  status W2479 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T22:54:16Z  status W2479 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T22:54:36Z  status W2479 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T22:55:11Z  status W2479 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T22:55:27Z  status W2479 working>done writer    "working -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T23:04:31Z  status W2486 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T23:07:54Z  status W2487 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T23:13:23Z  interrupt W2771 minted    -         "A computed identity baseline for RetroHandoffShape: per repository, the retro ids that fail it at one named commit of that repo's queue, written by a tool, shrink-only"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=github:W346
+2026-11-29T23:15:02Z  interrupt W2772 minted    -         "gitqueue shim: rewrap the E501 docstring of refs/review/W2480-v3 and cut it off main with its test"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2480
+2026-11-29T23:15:09Z  status W2489 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T23:15:18Z  status W2772 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T23:45:37Z  interrupt W2773 minted    -         "A shape judges the supersedes edge itself: a two-cycle of supersessions retires both retros"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=github:W362
+2026-11-29T23:45:50Z  interrupt W2774 minted    -         "A per-edge report of each supersession: both rows' judged fields, so a retired row leaves a line a queue reviewer can read"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=github:W362
+2026-11-29T23:46:17Z  interrupt W2775 minted    -         "Commit the mutant runners (make_mutants.py, run_mutants.py, run_ref.py) so a mutant record can be rerun, and keep the file's final newline in each mutant"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=github:W362
+2026-11-29T23:48:33Z  status W2491 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-29T23:52:41Z  interrupt W2776 minted    -         "Answer luthen-observability:W3315: an apply mode of letters --fold that archives stale letters and closes done-target edge notices without minting a card each"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=luthen-observability:W3315
+2026-11-29T23:58:30Z  status W2496 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T00:00:02Z  interrupt W2777 minted    -         "nemik's own 21 retros draw RetroEnforcementShape Violations: fix each by supersession with a real enforcement layer, or declare the failure one-off"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2491
+2026-11-30T00:04:52Z  status W2497 ready>done writer    "ready -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T00:14:44Z  status W2498 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T00:14:59Z  interrupt W2778 minted    -         "A leaf takes its umbrella's critical band when it is the only open leaf under it (the band flows down, as the gate chain's does)"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2498
+2026-11-30T00:14:59Z  interrupt W2779 minted    -         "The ranker refuses an unscored card as the next card, instead of ranking it at the unscored default"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2498
+2026-11-30T00:19:06Z  interrupt W2780 minted    -         "A supersession chain with a silent middle row has no exit: R1 fails, R2 supersedes with no layer, R3 supersedes R2 clean, R1 stays refused"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=github:W362
+2026-11-30T00:19:13Z  interrupt W2781 minted    -         "The handoff-probe clause requires the superseder to carry a handoff as the handoff-shape clause now does"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=github:W362
+2026-11-30T00:19:20Z  interrupt W2782 minted    -         "A superseder that leaves the recurring flag out still retires a weak-layer row: absent reads as false"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=github:W362
+2026-11-30T00:19:26Z  interrupt W2783 minted    -         "A test asserts each supersession clause's depth against the shape radius (now 2, 2, 3; radius 3)"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=github:W362
+2026-11-30T00:20:10Z  interrupt W2784 minted    -         "Answer aeternum:W203: how aeternum's cold-read retro R34 leaves RetroEnforcementShape's Violation"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=aeternum:W203
+2026-11-30T00:21:41Z  status W2502 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T00:23:48Z  status W2502 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T00:24:12Z  status W2502 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T00:25:37Z  interrupt W2785 minted    -         "Design a Codon-compilable exact rational to replace fractions.Fraction in flow: who holds a Fraction, the solve cache, the sort and hash contracts"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2502
+2026-11-30T00:25:51Z  status W2502 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T00:47:40Z  interrupt W2786 minted    -         "Answer mtools:W3306: why a ready reviewed cut sits outside the published round and how a cut that is being landed is meant to be ranked in"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=mtools:W3306
+2026-11-30T00:48:41Z  status W2506 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T00:48:49Z  status W2506 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T00:51:11Z  status W2631 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T00:55:36Z  status W2511 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T00:55:38Z  interrupt W2787 minted    -         "nemik-check's per-queue findings are TIME-FREE facts (stamps, edges, states) with a thin uncached step that judges staleness and wait-age against now"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2511
+2026-11-30T00:55:38Z  interrupt W2788 minted    -         "A queue's local findings are cached by that queue's committed blob id, so an unchanged queue costs nothing"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2511
+2026-11-30T00:55:38Z  interrupt W2789 minted    -         "One cross action over the small per-queue summaries yields the findings that need peers, keyed by the cone's blob ids"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2511
+2026-11-30T00:55:38Z  interrupt W2790 minted    -         "SessionStart shows the last BUILT findings, says how many commits behind it is, and starts a background build for next time"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2511
+2026-11-30T00:55:47Z  status W2788 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:03:33Z  status W2513 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:07:57Z  status W2516 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:30:58Z  status W2518 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:31:13Z  status W2518 working>done writer    "working -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:39:00Z  status W2519 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:42:40Z  status W2521 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:43:38Z  status W2521 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:20Z  interrupt W2791 minted    -         "PARK nemik: idle, not closed, by the operator's order (host transcript line 304697, 2026-11-30T01:47:45Z, 'Park nemik')"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:29Z  status W2791 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W966 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W976 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W985 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W1007 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W1016 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W1522 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W1549 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W1759 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W1872 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W1956 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W1975 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2000 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2012 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2041 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2045 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2049 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2060 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2070 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2071 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2081 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2082 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2083 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2089 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2090 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2116 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2120 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2121 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2141 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2153 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2160 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2162 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2193 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2196 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2204 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2219 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2222 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2229 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2239 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2241 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2242 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2243 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2248 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2265 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2266 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2279 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2308 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2309 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2312 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2317 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2320 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2332 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2334 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2338 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2342 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2346 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2347 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2353 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2359 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2367 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2387 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2388 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2390 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2394 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2405 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2408 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2419 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2424 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2429 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2431 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2432 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2433 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2434 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2437 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2438 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2440 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2441 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2445 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2447 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2448 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2452 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2454 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2457 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2469 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2476 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2478 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2482 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2483 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2484 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2486 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2491 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2496 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2499 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2507 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2513 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2517 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2519 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2522 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2524 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2525 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2528 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2530 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2531 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2532 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2533 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2537 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2539 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2540 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2541 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2543 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2544 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2547 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2548 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2549 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2550 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2551 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2553 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2554 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2555 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2556 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2557 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2558 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2559 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2560 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2562 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2563 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2564 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2565 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2566 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2567 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2573 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2574 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2575 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2576 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2577 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2578 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2590 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2594 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2595 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2597 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2598 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2599 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2600 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2601 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2602 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2603 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2608 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2609 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2611 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2615 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2616 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2617 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2618 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2619 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2620 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2625 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2626 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2627 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2628 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2629 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2630 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2631 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2632 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2635 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2636 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2637 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2638 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2640 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2641 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2642 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2643 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2644 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2645 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2646 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2650 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2655 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2657 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2658 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2659 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2661 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2662 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2663 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2664 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2665 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2666 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2667 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2668 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2669 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2670 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2672 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2673 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2675 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2676 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2677 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2678 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2679 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2680 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2682 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2687 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2689 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2690 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2692 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2694 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2695 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2697 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2698 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2704 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2705 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2708 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2709 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2710 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2711 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2712 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2713 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2714 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2715 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2716 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2718 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2719 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2721 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2722 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2723 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2724 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2725 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2726 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2727 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2729 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2731 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2732 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2737 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2739 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2740 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2741 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2742 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2748 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2749 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2751 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2752 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2754 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2755 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2756 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2757 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2758 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2759 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2760 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2761 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2764 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2765 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2766 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2767 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2768 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2769 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2770 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2771 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2772 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2773 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2774 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2775 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2776 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2777 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2778 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2779 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2780 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2781 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2782 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2783 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2784 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2785 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2786 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2787 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2789 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-11-30T01:50:45Z  status W2790 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W966 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W976 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W985 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W1007 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W1016 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W1522 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W1549 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W1759 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W1872 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W1956 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W1975 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2000 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2012 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2041 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2045 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2049 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2060 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2070 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2071 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2081 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2082 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2083 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2089 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2090 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2116 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2120 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2121 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2141 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2153 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2160 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2162 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2193 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2196 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2204 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2219 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2222 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2229 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2239 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2241 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2242 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2243 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2248 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2265 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2266 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2279 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2308 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2309 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2312 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2317 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2320 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2332 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2334 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2338 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2342 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2346 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2347 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2353 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2359 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2367 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2387 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2388 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2390 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2394 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2405 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2408 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2419 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2424 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2429 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2431 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2432 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2433 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2434 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2437 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2438 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2440 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2441 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2445 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2447 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2448 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2452 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2454 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2457 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2469 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2476 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2478 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2482 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2483 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2484 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2486 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2491 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2496 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2499 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2507 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2513 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2517 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2519 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2522 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2524 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2525 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2528 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2530 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2531 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2532 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2533 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2537 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2539 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2540 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2541 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2543 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2544 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2547 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2548 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2549 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2550 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2551 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2553 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2554 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2555 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2556 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2557 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2558 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2559 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2560 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2562 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2563 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2564 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2565 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2566 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2567 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2573 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2574 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2575 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2576 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2577 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2578 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2590 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2594 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2595 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2597 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2598 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2599 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2600 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2601 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2602 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2603 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2608 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2609 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2611 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2615 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2616 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2617 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2618 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2619 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2620 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2625 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2626 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2627 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2628 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2629 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2630 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2631 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2632 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2635 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2636 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2637 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2638 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2640 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2641 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2642 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2643 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2644 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2645 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2646 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2650 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2655 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2657 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2658 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2659 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2661 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2662 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2663 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2664 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2665 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2666 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2667 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2668 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2669 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2670 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2672 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2673 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2675 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2676 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2677 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2678 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2679 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2680 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2682 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2687 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2689 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2690 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2692 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2694 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2695 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2697 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2698 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2704 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2705 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2708 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2709 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2710 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2711 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2712 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2713 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2714 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2715 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2716 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2718 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2719 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2721 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2722 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2723 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2724 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2725 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2726 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2727 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2729 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2731 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2732 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2737 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2739 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2740 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2741 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2742 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2748 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2749 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2751 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2752 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2754 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2755 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2756 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2757 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2758 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2759 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2760 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2761 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2764 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2765 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2766 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2767 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2768 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2769 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2770 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2771 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2772 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2773 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2774 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2775 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2776 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2777 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2778 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2779 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2780 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2781 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2782 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2783 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2784 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2785 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2786 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2787 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2789 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2790 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:47Z  status W2791 blocked>done writer    "blocked -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:21:59Z  interrupt W2792 minted    -         "Answer mtools:W3470: the ratchet pace counts a withdrawn gate's unlanded sample as the repo's value, so the submit guard refuses the stack that pays the debt"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=mtools:W3470
+2026-12-08T15:22:22Z  interrupt W2793 minted    -         "Answer luthen-observability:W3329: Ask nemik: luthen-observability:W3328: nemik reads a LANDED card as open (vocab."  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=luthen-observability:W3329
+2026-12-08T15:22:23Z  interrupt W2794 minted    -         "Answer luthen-observability:W3429: Ask nemik: nemik-rank reads each repo's working-tree queue (queuefiles.workstream)"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=luthen-observability:W3429
+2026-12-08T15:22:24Z  interrupt W2795 minted    -         "Answer luthen-observability:W3586: Answer mtools:W3439: the off-round admission, writer refusal and watchdog wake r"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=luthen-observability:W3586
+2026-12-08T15:22:38Z  status W2792 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:29:22Z  status W2469 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:33:55Z  status W2792 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:36:38Z  status W2338 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:46:02Z  status W2785 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:53:39Z  lease W2436 lapsed    --        "lease on file:docs/gate-slots.md!w held by (unlocked) lapsed unrenewed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:53:39Z  lease W966 lapsed    --        "lease on file:src/nemik/forecastshingle.py!w held by (unlocked) lapsed unrenewed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:53:39Z  lease W966 lapsed    --        "lease on file:docs/forecast-features.md!w held by (unlocked) lapsed unrenewed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:53:39Z  lease W2320 lapsed    --        "lease on file:docs/forge-waist.md!w held by (unlocked) lapsed unrenewed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:53:39Z  lease W2388 lapsed    --        "lease on file:tools/image_solve.sh!w held by (unlocked) lapsed unrenewed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:53:39Z  lease W2388 lapsed    --        "lease on file:Containerfile!w held by (unlocked) lapsed unrenewed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:53:39Z  lease W2394 lapsed    --        "lease on file:src/nemik/roundcli.py!w held by (unlocked) lapsed unrenewed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:53:39Z  lease W2394 lapsed    --        "lease on file:tests/test_round_stable.py!w held by (unlocked) lapsed unrenewed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:53:39Z  lease W2405 lapsed    --        "lease on file:src/nemik/web/collapse.js!w held by (unlocked) lapsed unrenewed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:53:39Z  lease W2405 lapsed    --        "lease on file:tests/test_collapse_marks.py!w held by (unlocked) lapsed unrenewed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:53:39Z  lease W2387 lapsed    --        "lease on file:README.md!w held by (unlocked) lapsed unrenewed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:53:39Z  lease W2387 lapsed    --        "lease on file:tests/test_skill.py!w held by (unlocked) lapsed unrenewed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:53:39Z  lease W2390 lapsed    --        "lease on file:src/nemik/witnesses.py!w held by (unlocked) lapsed unrenewed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:53:39Z  lease W2390 lapsed    --        "lease on file:tests/test_witnesses.py!w held by (unlocked) lapsed unrenewed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:53:39Z  prune W1845 edge-pruned writer    "nemik:W2526"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:53:39Z  prune W2064 edge-pruned writer    "nemik:W2067"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:53:39Z  prune W2545 edge-pruned writer    "mtools:W2904"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:53:39Z  prune W964 edge-pruned writer    "nemik:W2029"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:53:39Z  prune W964 edge-pruned writer    "nemik:W2030"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T15:53:39Z  status W1845 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T16:31:46Z  status W2388 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T16:32:32Z  interrupt W2796 minted    -         "Answer luthen-observability:W3686: Ask nemik: nemik_waiting_on is labelled {repo, state} only, so no witness can co"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=luthen-observability:W3686
+2026-12-08T16:32:37Z  interrupt W2797 minted    -         "Land the W1222 parse-once fix: nemik-inbound re-parses the owner's queue once per inbox letter (36 CPU-minutes and counting on 2026-12-08), and W1222 was closed done with the fix never landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=nemik:W1222
+2026-12-08T16:35:15Z  status W2797 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T16:40:06Z  interrupt W2798 minted    -         "Refuse the class: a card closed done while its fix was only held in a working tree"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=nemik:W1222
+2026-12-08T16:48:31Z  interrupt W2799 minted    -         "letters.orphans reads 245 dot-named worktree copies of queues, 2 GB, as live fleet queues: use queuefiles.workstream_files"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T16:49:31Z  status W2799 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T16:50:38Z  status W2394 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T16:50:40Z  interrupt W2800 minted    -         "A Codon build of nemik.flow solves the real fleet: 1493 results need over 63 bits (widest 13797), so it needs a bigint or a bounded method"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T16:51:29Z  interrupt W2801 minted    -         "Reap nemik's per-card worktrees under the fleet root: about 270 dot-named directories that are never removed, after saving any unreferenced work"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T16:53:44Z  tick  W2785 advanced  unblock   "W2785 held: flow compiles under Codon but 1493 of 4039 real results exceed 63 bits, so W2800 bigint is the payment. W2799 fix written, ungated. [rolled; advanced 8]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T16:53:44Z  prune W2180 edge-pruned writer    "mtools:W3079"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T16:53:44Z  prune W2647 edge-pruned writer    "mtools:W3079"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T16:53:44Z  prune W2685 edge-pruned writer    "mtools:W3079"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T16:53:44Z  status W2180 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T16:55:28Z  tick  W2802 minted    -         "Choose the one-source form for flow numbers: CPython keeps native int, Codon uses a bigint, same flow.py (not yet sizeable)"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2800
+2026-12-08T16:55:28Z  tick  W2803 minted    -         "Bigint in exact.py: add, subtract, multiply, divide with remainder, gcd, compare, each tested against CPython int in both runtimes"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2800
+2026-12-08T16:55:28Z  tick  W2804 minted    -         "A Codon program solves the frozen fleet from an input file and its output bytes equal CPython's, pinned by a gate test"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2800
+2026-12-08T16:55:28Z  tick  W2805 minted    -         "Measure the Codon solve time at 14000-bit rationals, which decides whether schoolbook arithmetic is enough (not yet sizeable)"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2800
+2026-12-08T16:55:29Z  status W2785 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T16:57:19Z  status W2802 ready>done writer    "ready -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T16:58:13Z  status W2803 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T17:04:11Z  tick  W2803 advanced  unblock   "bigint leaf written and wired (refs/wip/w2803), byte-equal to CPython in a probe, ungated. Nothing non-paying can land until W2800. [blocked by W2800]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T17:05:10Z  status W2797 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T17:05:36Z  status W2484 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T17:05:42Z  status W2317 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T17:05:45Z  status W2772 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T17:18:26Z  status W2804 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T17:18:36Z  tick  W2804 advanced  unblock   "W2804 replay and gate test written (refs/wip/w2804), Codon build exit 0, fleet solve still running. Inbound scan not finished, so no ask claimed this tick. [blocked by W2800]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T17:19:11Z  status W2486 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T23:36:11Z  status W2491 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T23:40:10Z  status W2320 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T23:40:11Z  status W2805 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T23:45:57Z  status W966 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-08T23:47:49Z  status W2524 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T00:00:08Z  status W2801 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T00:20:02Z  interrupt W2806 minted    -         "Compiled flow is 41x slower than CPython (1403.5 vs 33.9 CPU s), cause not profiled: do not run production flow under Codon"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2805
+2026-12-09T00:24:49Z  interrupt W2807 minted    -         "Review asks from github (cold and warm reviews of nemik refs): W213, W214, W215, W225, W247"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=github:W213
+2026-12-09T00:24:50Z  interrupt W2808 minted    -         "Fleet asks from github: backlog grooming metrics as ratcheted series (W129) and pinned tools enforced everywhere (W148)"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=github:W129
+2026-12-09T00:24:55Z  tick  W2805 advanced  unblock   "CPython solve found about 2x slower than main and fixed at b793e5d3, compiled solve measured 41x slower and carded, paydown gate rerunning [blocked by W2785]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T00:25:57Z  interrupt W2809 minted    -         "Run the warm reviewer over this session's loop since the 2026-12-08 unpark: no G0 was written and no tick has been reviewed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2805
+2026-12-09T00:38:17Z  status W2805 working>done writer    "working -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T00:59:04Z  tick  W2805 advanced  unblock   "compiled solve equals CPython and main on the fixed tree (209.9 vs 22.8 CPU s), gate queued on cceee115 behind mtools [blocked by W2785]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T01:00:52Z  tick  W2803 waiting   unblock   "nothing advanced: gate on cceee115 still queued behind mtools on the heavy-job claim, closed while the tick-open hooks were still running [blocked by W2785]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T01:01:38Z  status W2528 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T01:17:37Z  tick  W2803 waiting   unblock   "quiet tick, no second tick-open while the last one still runs: gate on cceee115 waits for the heavy-job claim mtools has held 74 min"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T01:18:27Z  status W2530 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T01:28:36Z  status W2803 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T01:28:38Z  status W2804 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T01:31:29Z  interrupt W2810 minted    -         "Flow terms near CPython's 4300-digit limit: past it cachestore.save raises and the web builder cannot publish a snapshot (main too)"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2800
+2026-12-09T01:31:30Z  status W2801 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T01:32:34Z  status W2533 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T01:32:35Z  status W2810 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T01:41:28Z  status W2803 blocked>working writer    "blocked -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T01:41:29Z  interrupt W2811 minted    -         "Review residue on w2800: keep the 16 fleet problems reproducible, Rat vs int and float edges, Codon cases for INT64_MIN, zero divisor, hash"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2800
+2026-12-09T01:41:52Z  status W2807 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T01:44:21Z  status W2537 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T01:44:22Z  status W2809 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T01:46:44Z  status W2537 working>done writer    "working -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T01:46:45Z  status W2809 working>done writer    "working -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T01:46:46Z  interrupt W2812 minted    -         "Apply nemik:R548 next tick: standing 14 to presubmit, figures carry both arms, stale standing 11, restate the paydown hold once, two mtools asks"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2809
+2026-12-09T01:50:23Z  status W966 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T01:50:23Z  status W2320 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T01:50:23Z  status W2524 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T01:50:23Z  status W2528 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T01:50:23Z  status W2530 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T01:50:23Z  status W2533 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T01:50:44Z  status W2812 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T01:50:55Z  tick  W2813 minted    -         "mtools: --freeze-from drops a deletion silently when the source worktree's HEAD already lacks the file (stacksnap._freeze_one)"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2812
+2026-12-09T01:51:05Z  status W2813 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T01:51:09Z  status W2812 working>done writer    "working -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T02:09:01Z  status W994 blocked>ready writer    "blocked -> ready"
+2026-12-09T02:09:01Z  status W1762 blocked>ready writer    "blocked -> ready"
+2026-12-09T02:09:01Z  status W1839 blocked>ready writer    "blocked -> ready"
+2026-12-09T02:09:01Z  status W1985 blocked>ready writer    "blocked -> ready"
+2026-12-09T02:09:01Z  status W2036 blocked>ready writer    "blocked -> ready"
+2026-12-09T02:09:01Z  status W2207 blocked>ready writer    "blocked -> ready"
+2026-12-09T02:09:01Z  status W2210 blocked>ready writer    "blocked -> ready"
+2026-12-09T02:09:01Z  status W2236 blocked>working writer    "blocked -> working"
+2026-12-09T02:09:01Z  status W2338 blocked>ready writer    "blocked -> ready"
+2026-12-09T02:09:01Z  status W2348 blocked>ready writer    "blocked -> ready"
+2026-12-09T02:09:01Z  status W2355 blocked>working writer    "blocked -> working"
+2026-12-09T02:09:01Z  status W2356 blocked>working writer    "blocked -> working"
+2026-12-09T02:09:01Z  status W2358 blocked>working writer    "blocked -> working"
+2026-12-09T02:09:01Z  status W2384 blocked>ready writer    "blocked -> ready"
+2026-12-09T02:09:01Z  status W2465 blocked>ready writer    "blocked -> ready"
+2026-12-09T02:09:01Z  status W2610 blocked>working writer    "blocked -> working"
+2026-12-09T02:09:01Z  status W2685 blocked>done writer    "blocked -> done"
+2026-12-09T02:09:01Z  status W2691 blocked>ready writer    "blocked -> ready"
+2026-12-09T02:09:01Z  status W2696 blocked>ready writer    "blocked -> ready"
+2026-12-09T02:09:01Z  status W2699 blocked>ready writer    "blocked -> ready"
+2026-12-09T02:09:01Z  status W2701 blocked>ready writer    "blocked -> ready"
+2026-12-09T02:09:01Z  status W2706 blocked>ready writer    "blocked -> ready"
+2026-12-09T02:09:01Z  status W2707 blocked>ready writer    "blocked -> ready"
+2026-12-09T02:09:01Z  status W2720 blocked>ready writer    "blocked -> ready"
+2026-12-09T02:09:01Z  status W2792 blocked>ready writer    "blocked -> ready"
+2026-12-09T02:12:06Z  tick  W2812 advanced  sweep     "R548 corrections applied: standing 11 and 14 replaced, six held cards back to ready, mtools asked (mtools:W3482, W3485). Full gate of paydown tree 9a94b74c still running at close. No landing: the nemik paydown stack waits on its gate and github's review word. [blocked by W2785]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T02:12:06Z  prune W2388 edge-pruned writer    "nemik:W2685"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T02:12:06Z  status W2388 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T02:19:25Z  status W2685 done>blocked writer    "done -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T02:19:26Z  status W2317 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T02:19:26Z  status W2394 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T02:19:26Z  status W2484 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T02:19:26Z  status W2486 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T02:19:26Z  status W2491 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T02:19:26Z  status W2772 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T02:19:26Z  status W2797 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T02:19:28Z  interrupt W2814 minted    -         "mtools: --tick-open refuses to open without a G0 note newer than the last tick close (G0 missed again at 2026-12-08)"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=nemik:R549
+2026-12-09T02:19:34Z  status W2814 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T03:09:34Z  tick  W966 advanced  sweep     "W966 revert found already landed (835373fb) and the cause of its confident misses recorded. No landing: the paydown's full presubmit of tree 9a94b74c is still running. No unclaimed inbound asks. [blocked by W2785]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T03:15:02Z  status W2236 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T03:15:02Z  status W2355 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T03:15:02Z  status W2356 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T03:15:02Z  status W2358 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T03:15:02Z  status W2610 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T03:15:15Z  status W994 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T03:15:15Z  status W1762 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T03:15:15Z  status W1839 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T03:15:15Z  status W1985 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T03:15:15Z  status W2036 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T03:15:15Z  status W2207 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T03:15:15Z  status W2210 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T03:15:15Z  status W2236 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T03:15:15Z  status W2338 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T03:15:15Z  status W2348 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T03:15:15Z  status W2355 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T03:15:15Z  status W2356 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T03:15:15Z  status W2358 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T03:15:15Z  status W2384 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T03:15:15Z  status W2388 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T03:15:15Z  status W2465 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T03:15:15Z  status W2610 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T03:15:15Z  status W2691 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T03:15:15Z  status W2696 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T03:15:15Z  status W2699 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T03:15:15Z  status W2701 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T03:15:15Z  status W2706 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T03:15:15Z  status W2707 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T03:15:15Z  status W2720 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T03:15:15Z  status W2792 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T03:54:16Z  tick  W2785 advanced  unblock   "Full presubmit of tree 9a94b74c rc 0 (594 of 594). refs/review/w2800-v2 sent to github and APPROVED. Queue-only commit for the pace in flight (first try refused: trailers in the body). Paydown submit follows it. [blocked by W2685]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T04:39:11Z  tick  W2685 blocked   unblock   "No inbound asks unclaimed. The queue-only commit still waits for the md127 heavy claim held by another session (lease 8577516c6a71), so the pace is unread and the approved paydown is not yet submitted. [blocked by W2785]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T05:09:03Z  tick  W2685 blocked   unblock   "No inbound asks unclaimed. The queue-only commit still waits for the md127 heavy claim, held by mtools' gate run (lease 8577516c6a71, 77 min). The approved paydown stack waits behind that commit. [blocked by W2785]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
