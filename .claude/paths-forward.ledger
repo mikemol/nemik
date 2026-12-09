@@ -9215,3 +9215,72 @@
 2026-12-09T06:20:00Z  status W2803 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
 2026-12-09T06:20:00Z  status W2810 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
 2026-12-09T06:20:01Z  status W2785 blocked>working writer    "blocked -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T06:37:56Z  status W2469 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T06:49:49Z  status W2528 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T07:17:53Z  status W2530 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T07:18:17Z  status W2317 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T07:42:41Z  status W2394 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T07:42:41Z  status W2469 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T07:42:41Z  status W2486 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T07:42:41Z  status W2491 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T07:42:41Z  status W2502 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T07:42:41Z  status W2685 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T07:42:41Z  status W2785 working>done writer    "working -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T07:42:43Z  status W2803 ready>done writer    "ready -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T07:42:44Z  status W2810 ready>done writer    "ready -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T07:42:46Z  status W994 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T07:42:46Z  status W1762 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T07:42:46Z  status W1839 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T07:42:46Z  status W1985 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T07:42:46Z  status W2036 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T07:42:46Z  status W2207 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T07:42:46Z  status W2210 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T07:42:46Z  status W2236 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T07:42:46Z  status W2338 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T07:42:46Z  status W2348 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T07:42:46Z  status W2355 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T07:42:46Z  status W2356 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T07:42:46Z  status W2358 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T07:42:46Z  status W2384 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T07:42:46Z  status W2388 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T07:42:46Z  status W2465 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T07:42:46Z  status W2610 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T07:42:46Z  status W2685 ready>done writer    "ready -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T07:42:46Z  status W2691 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T07:42:46Z  status W2696 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T07:42:46Z  status W2699 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T07:42:46Z  status W2701 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T07:42:46Z  status W2706 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T07:42:46Z  status W2707 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T07:42:46Z  status W2720 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T07:42:46Z  status W2792 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T08:16:54Z  tick  W2465 advanced  unblock   "paydown landed f58ee13; W2685 closed on main's codon-baseline (no flow row); post-paydown pace shows only foreign-id baselines owed, W2465 and W2792 held at the guard, github asked [blocked by W2546]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T08:20:13Z  status W2547 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T08:39:52Z  status W2469 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T08:40:15Z  status W2338 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T08:47:50Z  status W966 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T08:48:19Z  status W976 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T09:17:52Z  status W985 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T09:18:14Z  status W994 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T09:19:26Z  interrupt W2815 minted    -         "W1007 stage 2a: hostroot_cli fetches the commitments census selector a second time, read by name with the resample's stale rule"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W1007
+2026-12-09T09:19:26Z  interrupt W2816 minted    -         "W1007 stage 2b: pacerun._judged merges commitment_points, UNKNOWN pairs go to ended, WINDOW 10 unchanged"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W1007
+2026-12-09T09:19:26Z  interrupt W2817 minted    -         "W1007 stage 2c: a repo with no commitment rows is ended, not carried or zero, with a planted test"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W1007
+2026-12-09T09:37:44Z  status W976 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T09:37:47Z  status W985 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T09:51:23Z  status W976 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T10:19:15Z  lease W966 lapsed    --        "lease on file:src/nemik/forecastshingle.py!w held by (unlocked) lapsed unrenewed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T10:19:15Z  lease W966 lapsed    --        "lease on file:docs/forecast-features.md!w held by (unlocked) lapsed unrenewed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T10:39:52Z  status W966 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T10:39:52Z  status W976 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T10:39:52Z  status W994 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T10:39:52Z  status W2317 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T10:39:52Z  status W2338 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T10:39:52Z  status W2469 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T10:39:52Z  status W2528 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T10:39:52Z  status W2530 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T10:39:56Z  tick  W2547 advanced  unblock   "W2547 presubmit rc 0 (tree e95537b0), github APPROVED, pace re-read at 10:32:06Z lists the sustain row behind again after the landed sample; unnamed working marks cleared; submit next [blocked by W2546]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T11:19:10Z  interrupt W2818 minted    -         "W2469a: refresh the eight stale census texts in codon-baseline.json to the census output of 2026-12-09, the failing count unchanged"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2469
+2026-12-09T11:19:10Z  interrupt W2819 minted    -         "W2469b: the calibration test over the census with kind_of naming syntax error and import-name from a package init, held green without part 1"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2469
+2026-12-09T11:19:10Z  interrupt W2820 minted    -         "W2469c: tools/codon_walls.py counts a guarded import whose name is used, a rise near 89 pairs that needs the operator's rebaseline record"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2469
+2026-12-09T11:19:17Z  status W2820 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T11:37:39Z  status W2818 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f

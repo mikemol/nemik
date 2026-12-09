@@ -103,9 +103,8 @@ def test_a_refusal_names_the_sustain_file_not_the_handoff_one() -> None:
 
 
 def test_the_committed_baseline_is_sorted_distinct_and_well_formed() -> None:
-    """The file the package ships, read the way nemik-check reads it."""
+    """The file the package ships, read as nemik-check reads it; empty is the goal."""
     ids = sustain_baseline()
-    assert ids
     assert ids == sorted(set(ids))
     assert all(ID.fullmatch(ident) for ident in ids)
 
