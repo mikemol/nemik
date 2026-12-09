@@ -2,11 +2,10 @@
 # Copyright (c) 2026 Mike Mol
 """nemik:W238: demand flows from the cards that need something to the ready frontier, conserved.
 
-The model is gcalculus's (gcalculus:W208, `scripts/flow_reference.py`, b9196cf; design note
-W228-realizability-read-side.md): for each demand source x, a NODAL solve on x's prerequisite
-closure (x and everything it transitively needs), with the ready cards at potential 0 and the demand
-injected at x. The current into each ready card is x's salience there; summed over sources it is the
-card's salience, and per source it is the fibre a mark keeps.
+The model is gcalculus's (gcalculus:W208, `scripts/flow_reference.py`, b9196cf): for each demand
+source x, a NODAL solve on x's prerequisite closure, with the ready cards at potential 0 and the
+demand injected at x. The current into each ready card is x's salience there; summed over sources it
+is the card's salience, and per source it is the fibre a mark keeps.
 
 Why a cone and why a nodal solve:
 - Direction is the queue's own. Outside x's cone a coupling is a leak (a card x does not need would
@@ -15,28 +14,22 @@ Why a cone and why a nodal solve:
 - A series-parallel fold (parallel of series over the prerequisites) is the idempotent mistake: it
   counts a shared prerequisite once per branch. The nodal solve counts it once.
 - The operator's conjunctive-split ruling needs no rule fixed in advance: the solve divides x's
-demand
-  among its prerequisites, and divides it again when one lands and leaves `needs`.
+  demand among its prerequisites, and divides it again when one lands and leaves `needs`.
 
 The solve is exact sparse elimination (star-mesh, lowest degree first): the grounded Laplacian of a
 cone is symmetric and positive definite, so no pivoting is needed, and the cones are nearly trees,
-so the fill-in stays small (nemik:W250; the dense Gauss-Jordan it replaced cost 11 s over the
-fleet). All arithmetic is exact `Fraction`, so the answer does not depend on the elimination order,
-and every iteration is sorted (nemik:W119). Demand conserved is checked on every source.
+so the fill-in stays small (nemik:W250). All arithmetic is exact `nemik.exact.Rat` (nemik:W2785, the
+rational Codon compiles), so the answer does not depend on the elimination order, and every
+iteration is sorted (nemik:W119). Demand conserved is checked on every source.
 """
-
-from __future__ import annotations
 
 import heapq
 from collections import OrderedDict
-from fractions import Fraction
-from typing import TYPE_CHECKING
 
-if TYPE_CHECKING:
-    from collections.abc import Collection, Mapping
+from nemik.exact import Rat
 
-ZERO = Fraction(0)
-ONE = Fraction(1)
+ZERO = Rat(0)
+ONE = Rat(1)
 
 
 class Flow:
@@ -48,27 +41,24 @@ class Flow:
     ratio to the demand is the effective resistance from the source to the frontier. `current[(card,
     prerequisite)]` is the demand that crossed that dependency, summed over sources (nemik:W264).
 
-    nemik:W2187 (codon paydown, option A of nemik:W567): this was a frozen dataclass. dataclasses,
-    field and a decorator with arguments are three Codon walls that flow carried alone for 6 pairs.
-    It is a plain annotated class with an explicit __init__ and __eq__ and __hash__ over the same
-    fields. Every caller passes all five fields (solve, the cache reader and the tests), so
-    `current` has no default now. A solve is built once and only read after, so it is immutable by
-    convention (the dataclass raised on assignment; nothing here assigns).
+    nemik:W2187 (codon paydown, option A of nemik:W567): this was a frozen dataclass. It is a plain
+    annotated class with an explicit __init__, __eq__ and __hash__ over the same fields. A solve is
+    built once and only read after, so it is immutable by convention.
     """
 
-    salience: dict[str, Fraction]
-    fibre: dict[str, dict[str, Fraction]]
-    stranded: dict[str, Fraction]
-    potential: dict[str, Fraction]
-    current: dict[tuple[str, str], Fraction]
+    salience: dict[str, Rat]
+    fibre: dict[str, dict[str, Rat]]
+    stranded: dict[str, Rat]
+    potential: dict[str, Rat]
+    current: dict[tuple[str, str], Rat]
 
     def __init__(
         self,
-        salience: dict[str, Fraction],
-        fibre: dict[str, dict[str, Fraction]],
-        stranded: dict[str, Fraction],
-        potential: dict[str, Fraction],
-        current: dict[tuple[str, str], Fraction],
+        salience: dict[str, Rat],
+        fibre: dict[str, dict[str, Rat]],
+        stranded: dict[str, Rat],
+        potential: dict[str, Rat],
+        current: dict[tuple[str, str], Rat],
     ) -> None:
         """Hold one solve's five tables."""
         self.salience = salience
@@ -100,12 +90,10 @@ class Flow:
             The hash of the sorted salience keys (the tables themselves do not hash).
 
         """
-        return hash(tuple(sorted(self.salience)))
+        return hash(str(sorted(self.salience)))
 
 
-def _cone(
-    needs: Mapping[str, Collection[str]], front: Collection[str], source: str
-) -> list[str]:
+def _cone(needs: dict[str, list[str]], front: set[str], source: str) -> list[str]:
     """Collect the source and everything it transitively needs; a ready card has no prerequisites.
 
     Returns:
@@ -120,28 +108,28 @@ def _cone(
             continue
         seen.add(card)
         if card not in front:
-            stack.extend(needs.get(card, ()))
+            stack.extend(needs.get(card, []))
     return sorted(seen)
 
 
-Links = dict[str, dict[str, Fraction]]
-Step = tuple[str, Fraction, dict[str, Fraction]]
+Links = dict[str, dict[str, Rat]]
+Step = tuple[str, Rat, dict[str, Rat]]
 
 
 def _assemble(
-    edges: list[tuple[str, str, Fraction]],
-    front: Collection[str],
+    edges: list[tuple[str, str, Rat]],
+    front: set[str],
     nodes: list[str],
     source: str,
-    amount: Fraction,
-) -> tuple[dict[str, Fraction], Links, dict[str, Fraction]]:
+    amount: Rat,
+) -> tuple[dict[str, Rat], Links, dict[str, Rat]]:
     """Build the unknown nodes' diagonal, their links and the injection at `source`.
 
     Returns:
         (the diagonal, the links between unknown nodes, the right-hand side).
 
     """
-    diag: dict[str, Fraction] = {n: ZERO for n in nodes if n not in front}
+    diag: dict[str, Rat] = {n: ZERO for n in nodes if n not in front}
     link: Links = {n: {} for n in diag}
     for u, v, w in edges:
         for a, b in ((u, v), (v, u)):
@@ -153,9 +141,7 @@ def _assemble(
     return diag, link, rhs
 
 
-def _eliminate(
-    diag: dict[str, Fraction], link: Links, rhs: dict[str, Fraction]
-) -> list[Step]:
+def _eliminate(diag: dict[str, Rat], link: Links, rhs: dict[str, Rat]) -> list[Step]:
     """Eliminate the unknown nodes one at a time, lowest degree first (ties by name).
 
     Keeps each node's pivot and neighbours for the back substitution; `diag`, `link` and `rhs`
@@ -181,7 +167,7 @@ def _eliminate(
         if k not in link or len(link[k]) != degree:
             continue
         pivot = diag[k]
-        if pivot == 0:
+        if not pivot:
             msg = "a component with no ground"
             raise ZeroDivisionError(msg)
         around = link.pop(k)
@@ -197,30 +183,41 @@ def _eliminate(
     return steps
 
 
-def _back_substitute(
-    steps: list[Step], rhs: dict[str, Fraction]
-) -> dict[str, Fraction]:
+def _total(values: list[Rat]) -> Rat:
+    """Add the values up from zero.
+
+    Returns:
+        Their sum, ZERO for none.
+
+    """
+    total = ZERO
+    for value in values:
+        total += value
+    return total
+
+
+def _back_substitute(steps: list[Step], rhs: dict[str, Rat]) -> dict[str, Rat]:
     """Solve the potentials from the elimination steps, last step first.
 
     Returns:
         The potential at every unknown node.
 
     """
-    potential: dict[str, Fraction] = {}
+    potential: dict[str, Rat] = {}
     for k, pivot, around in reversed(steps):
         potential[k] = (
-            rhs[k] + sum((g * potential[j] for j, g in around.items()), ZERO)
+            rhs[k] + _total([g * potential[j] for j, g in around.items()])
         ) / pivot
     return potential
 
 
 def _grounded(
-    edges: list[tuple[str, str, Fraction]],
-    front: Collection[str],
+    edges: list[tuple[str, str, Rat]],
+    front: set[str],
     nodes: list[str],
     source: str,
-    amount: Fraction,
-) -> tuple[dict[str, Fraction], dict[str, Fraction]]:
+    amount: Rat,
+) -> tuple[dict[str, Rat], dict[str, Rat]]:
     """Inject `amount` at `source` and read the current into each ready card.
 
     The unknown nodes are eliminated lowest degree first (_eliminate), which raises
@@ -232,7 +229,7 @@ def _grounded(
     """
     diag, link, rhs = _assemble(edges, front, nodes, source, amount)
     potential = _back_substitute(_eliminate(diag, link, rhs), rhs)
-    into: dict[str, Fraction] = {}
+    into: dict[str, Rat] = {}
     for u, v, w in edges:
         for a, b in ((u, v), (v, u)):
             if b in front and a in potential:
@@ -240,12 +237,19 @@ def _grounded(
     return into, potential
 
 
+# nemik:W2785: the cache key is the canonical text of a solve's inputs. It was a tuple of tuples of
+# varying length, a type Codon does not have.
+SolveKey = str
+# No overrides. A named empty table, never written: Codon has no `dict[...] | None`.
+NO_WEIGHTS: dict[tuple[str, str], Rat] = {}
+
+
 def solve(
-    demand: Mapping[str, Fraction],
-    needs: Mapping[str, Collection[str]],
-    frontier: Collection[str],
-    weights: Mapping[tuple[str, str], Fraction] | None = None,
-    edge: Fraction = ONE,
+    demand: dict[str, Rat],
+    needs: dict[str, list[str]],
+    frontier: set[str],
+    weights: dict[tuple[str, str], Rat] = NO_WEIGHTS,
+    edge: Rat = ONE,
 ) -> Flow:
     """Propagate each source's demand to the ready frontier through its own cone.
 
@@ -271,34 +275,30 @@ def solve(
     for source in demand:
         if source not in front:
             reach.update(_cone(prereq, front, source))
-    key: SolveKey = (
-        tuple(sorted((s, a) for s, a in demand.items() if a)),
-        tuple((c, tuple(prereq.get(c, ()))) for c in sorted(reach)),
-        tuple(sorted(c for c in reach if c in front)),
-        tuple(sorted((weights or {}).items())),
-        edge,
+    key: SolveKey = repr(
+        (
+            sorted((s, a) for s, a in demand.items() if a),
+            [(c, prereq.get(c, [])) for c in sorted(reach)],
+            sorted(c for c in reach if c in front),
+            sorted(weights.items()),
+            edge,
+        )
     )
     _USED.add(key)
-    cached = _SOLVES.get(key)
-    if cached is not None:
-        _SOLVES.move_to_end(key)
+    if key in _SOLVES:
+        # asked for again, so it goes to the young end
+        cached = _SOLVES.pop(key)
+        _SOLVES[key] = cached
         return cached
     result = solve_uncached(demand, front, prereq, weights, edge)
     _SOLVES[key] = result
     if len(_SOLVES) > _SOLVES_MAX:
-        _SOLVES.popitem(last=False)
+        del _SOLVES[next(iter(_SOLVES))]
     return result
 
 
 # The most recent solves by input; enough for every repo's two grounds in a fleet several times
 # over.
-SolveKey = tuple[
-    tuple[tuple[str, Fraction], ...],
-    tuple[tuple[str, tuple[str, ...]], ...],
-    tuple[str, ...],
-    tuple[tuple[tuple[str, str], Fraction], ...],
-    Fraction,
-]
 _SOLVES: OrderedDict[SolveKey, Flow] = OrderedDict()
 _SOLVES_MAX = 512
 # nemik:W2080: the keys this process asked for, hit or computed. A solve restored from an earlier
@@ -331,7 +331,7 @@ def import_solves(held: dict[SolveKey, Flow]) -> None:
     for key, flow in held.items():
         _SOLVES[key] = flow
     while len(_SOLVES) > _SOLVES_MAX:
-        _SOLVES.popitem(last=False)
+        del _SOLVES[next(iter(_SOLVES))]
 
 
 def reset_solves() -> None:
@@ -341,11 +341,11 @@ def reset_solves() -> None:
 
 
 def solve_uncached(
-    demand: Mapping[str, Fraction],
+    demand: dict[str, Rat],
     front: set[str],
     prereq: dict[str, list[str]],
-    weights: Mapping[tuple[str, str], Fraction] | None,
-    edge: Fraction,
+    weights: dict[tuple[str, str], Rat],
+    edge: Rat,
 ) -> Flow:
     """Solve the flow from the demand to the front, without the cache.
 
@@ -356,10 +356,10 @@ def solve_uncached(
         ValueError: when the demand at a source is not conserved.
 
     """
-    fibre: dict[str, dict[str, Fraction]] = {}
-    stranded: dict[str, Fraction] = {}
-    potential: dict[str, Fraction] = {}
-    current: dict[tuple[str, str], Fraction] = {}
+    fibre: dict[str, dict[str, Rat]] = {}
+    stranded: dict[str, Rat] = {}
+    potential: dict[str, Rat] = {}
+    current: dict[tuple[str, str], Rat] = {}
     for source, amount in sorted(demand.items()):
         if not amount:
             continue
@@ -371,18 +371,16 @@ def solve_uncached(
             stranded[source] = amount
             continue
         edges = [
-            (u, p, (weights or {}).get((u, p), edge))
+            (u, p, weights.get((u, p), edge))
             for u in cone
             if u not in front
             for p in prereq.get(u, [])
         ]
         into, volts = _grounded(edges, front, cone, source, amount)
         potential[source] = volts.get(source, ZERO)
-        if sum(into.values(), ZERO) != amount:
-            msg = (
-                f"demand at {source} is not conserved: "
-                f"{amount} in, {sum(into.values(), ZERO)} out"
-            )
+        out = _total(list(into.values()))
+        if out != amount:
+            msg = f"demand at {source} is not conserved: {amount} in, {out} out"
             raise ValueError(msg)
         for u, p, w in edges:
             across = w * (volts.get(u, ZERO) - volts.get(p, ZERO))
@@ -390,14 +388,15 @@ def solve_uncached(
                 current[u, p] = current.get((u, p), ZERO) + across
         for card, absorbed in into.items():
             fibre.setdefault(card, {})[source] = absorbed
+    # sorted by card name alone: Codon cannot order the (name, table) pairs
     salience = {
-        card: sum(by_source.values(), ZERO)
-        for card, by_source in sorted(fibre.items())
-        if sum(by_source.values(), ZERO)
+        card: _total(list(fibre[card].values()))
+        for card in sorted(fibre)
+        if _total(list(fibre[card].values()))
     }
     return Flow(
         salience,
-        {c: dict(sorted(f.items())) for c, f in sorted(fibre.items())},
+        {c: dict(sorted(fibre[c].items())) for c in sorted(fibre)},
         stranded,
         potential,
         dict(sorted(current.items())),

@@ -3,24 +3,24 @@
 """nemik:W593: nemik's flow cases as data, in gcalculus's flow_corpus Case shape.
 
 A case is (name, prereq, ready, demand): `prereq` maps a node to its (prerequisite, weight) edges
-(Fraction(1) where unweighted), `ready` is the frontier, `demand` the sources. The corpus holds no
+(Rat(1) where unweighted), `ready` is the frontier, `demand` the sources. The corpus holds no
 expected values; the ones nemik pins are below, keyed by case name, and tests/test_flow_corpus.py
 checks them against nemik.flow.solve. gcalculus appends the cases to its flow_corpus.CASES
 (scripts/flow_corpus.py, commit 2193717), where flow_agree pins the dense and sparse solvers equal.
 """
 
-from fractions import Fraction
+from nemik.exact import Rat
 
-ONE = Fraction(1)
-HALF = Fraction(1, 2)
+ONE = Rat(1)
+HALF = Rat(1, 2)
 
-Case = tuple[str, dict[str, list[tuple[str, Fraction]]], set[str], dict[str, Fraction]]
+Case = tuple[str, dict[str, list[tuple[str, Rat]]], set[str], dict[str, Rat]]
 
 CASES: list[Case] = [
     ("chain", {"a": [("b", ONE)], "b": [("f", ONE)]}, {"f"}, {"a": ONE}),
     (
         "chain weighted",
-        {"a": [("b", Fraction(3))], "b": [("f", Fraction(1, 5))]},
+        {"a": [("b", Rat(3))], "b": [("f", Rat(1, 5))]},
         {"f"},
         {"a": ONE},
     ),
@@ -78,27 +78,27 @@ CASES: list[Case] = [
 ]
 
 # what nemik pins, by case name; a case absent from a table pins nothing of that kind
-SALIENCE: dict[str, dict[str, Fraction]] = {
+SALIENCE: dict[str, dict[str, Rat]] = {
     "unneeded sibling": {"b": ONE},
     "shared fill-in": {"r": ONE},
     "reconvergence": {
-        "r1": Fraction(3, 8),
-        "r2": Fraction(3, 8),
-        "r3": Fraction(1, 4),
+        "r1": Rat(3, 8),
+        "r2": Rat(3, 8),
+        "r3": Rat(1, 4),
     },
     "landed": {"e": ONE},
     "outside the frontier": {},
     "two-cycle": {"f": ONE},
     "ready source": {"f": HALF},
-    "fibre": {"f": 2 * ONE},
+    "fibre": {"f": Rat(2)},
 }
-STRANDED: dict[str, dict[str, Fraction]] = {"outside the frontier": {"a": ONE}}
-FIBRE: dict[str, dict[str, Fraction]] = {"fibre": {"p": ONE, "q": ONE}}
+STRANDED: dict[str, dict[str, Rat]] = {"outside the frontier": {"a": ONE}}
+FIBRE: dict[str, dict[str, Rat]] = {"fibre": {"p": ONE, "q": ONE}}
 # the conductance 1/potential of the source `a`
-CONDUCTANCE: dict[str, Fraction] = {
+CONDUCTANCE: dict[str, Rat] = {
     "chain": HALF,
-    "chain weighted": Fraction(3, 16),
-    "parallel": Fraction(2),
+    "chain weighted": Rat(3, 16),
+    "parallel": Rat(2),
     "named twice": ONE,
 }
 # which ready cards get any demand, where only that is pinned

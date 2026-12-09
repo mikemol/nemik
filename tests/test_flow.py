@@ -9,22 +9,21 @@ answers (nemik:W593); what stays here are the properties over many inputs.
 
 from __future__ import annotations
 
-from fractions import Fraction
-
+from nemik.exact import Rat
 from nemik.flow import solve
 
-ONE = Fraction(1)
-HALF = Fraction(1, 2)
+ONE = Rat(1)
+HALF = Rat(1, 2)
 
 
 def test_demand_is_conserved_exactly_over_many_sources() -> None:
     """Every source's demand arrives somewhere, with exact fractions."""
-    demand = {"d": Fraction(3), "x": Fraction(2, 7), "a": HALF}
+    demand = {"d": Rat(3), "x": Rat(2, 7), "a": HALF}
     needs = {"d": ["a", "e"], "a": ["c"], "x": ["e", "a"]}
     flow = solve(demand, needs, {"c", "e"})
-    assert sum(flow.salience.values()) + sum(flow.stranded.values()) == sum(
-        demand.values()
-    )
+    assert sum(flow.salience.values(), Rat()) + sum(
+        flow.stranded.values(), Rat()
+    ) == sum(demand.values(), Rat())
 
 
 def test_the_answer_does_not_depend_on_input_order() -> None:

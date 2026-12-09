@@ -21,7 +21,6 @@ import hashlib
 import json
 import os
 import time
-from fractions import Fraction
 from importlib.metadata import PackageNotFoundError, version
 from importlib.resources import files
 from pathlib import Path
@@ -31,6 +30,7 @@ from rdflib.term import Node
 from rdflib.util import from_n3
 
 from nemik import flow, shaclinc
+from nemik.exact import Rat
 
 FORMAT = 3  # nemik:W2357: each result carries its source shape
 NAME = "build-caches.json"
@@ -39,6 +39,8 @@ WATCHED = (
     "shaclinc.py",
     "shapedepth.py",
     "flow.py",
+    "exact.py",
+    "num.py",
     "cachestore.py",
 )
 # nemik:W2080: a cache file larger than this is a cold start and is never parsed
@@ -135,8 +137,10 @@ def _solves_json(value: object) -> object:
         A JSON-able value that _solves_value turns back into the same object.
 
     """
-    if isinstance(value, Fraction):
-        return ["F", value.numerator, value.denominator]
+    if isinstance(value, Rat):
+        # hex, not a JSON number: CPython refuses to print an int of over 4300 decimal digits, and
+        # the fleet's solves are near that (nemik:W2810). A power-of-two base has no limit.
+        return ["F", hex(value.numerator), hex(value.denominator)]
     if isinstance(value, flow.Flow):
         return [
             "W",
@@ -229,18 +233,18 @@ def _solves_value(raw: object) -> object:
     items: list[object] = raw
     tag = items[0]
     if tag == "F":
-        return Fraction(cast("int", items[1]), cast("int", items[2]))
+        return Rat(int(cast("str", items[1]), 16), int(cast("str", items[2]), 16))
     if tag == "T":
         return tuple(_solves_value(v) for v in cast("list[object]", items[1]))
     if tag == "D":
         pairs = cast("list[list[object]]", items[1])
         return {_solves_value(k): _solves_value(v) for k, v in pairs}
     return flow.Flow(
-        salience=cast("dict[str, Fraction]", _solves_value(items[1])),
-        fibre=cast("dict[str, dict[str, Fraction]]", _solves_value(items[2])),
-        stranded=cast("dict[str, Fraction]", _solves_value(items[3])),
-        potential=cast("dict[str, Fraction]", _solves_value(items[4])),
-        current=cast("dict[tuple[str, str], Fraction]", _solves_value(items[5])),
+        salience=cast("dict[str, Rat]", _solves_value(items[1])),
+        fibre=cast("dict[str, dict[str, Rat]]", _solves_value(items[2])),
+        stranded=cast("dict[str, Rat]", _solves_value(items[3])),
+        potential=cast("dict[str, Rat]", _solves_value(items[4])),
+        current=cast("dict[tuple[str, str], Rat]", _solves_value(items[5])),
     )
 
 

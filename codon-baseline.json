@@ -51,10 +51,6 @@
   "as_written": "no module named 'argparse'",
   "stripped": "no module named 'argparse'"
  },
- "flow": {
-  "as_written": "class decorator got unexpected argument",
-  "stripped": "class decorator got unexpected argument"
- },
  "forecast": {
   "as_written": "no module named 'rdflib'",
   "stripped": "no module named 'rdflib'"

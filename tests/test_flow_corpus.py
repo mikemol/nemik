@@ -2,8 +2,6 @@
 # Copyright (c) 2026 Mike Mol
 """nemik:W593: nemik.flow.solve gives the answers nemik pins for each case of flow_cases."""
 
-from fractions import Fraction
-
 import pytest
 from flow_cases import (
     CASES,
@@ -15,6 +13,7 @@ from flow_cases import (
     Case,
 )
 
+from nemik.exact import Rat
 from nemik.flow import Flow, solve
 
 
@@ -54,7 +53,7 @@ def test_the_solver_gives_the_pinned_answer(case: Case) -> None:
     if name in FIBRE:
         assert flow.fibre["f"] == FIBRE[name]
     if name in CONDUCTANCE:
-        assert 1 / flow.potential["a"] == CONDUCTANCE[name]
+        assert Rat(1) / flow.potential["a"] == CONDUCTANCE[name]
     if name in SALIENCE_KEYS:
         assert set(flow.salience) == SALIENCE_KEYS[name]
 
@@ -62,9 +61,9 @@ def test_the_solver_gives_the_pinned_answer(case: Case) -> None:
 def test_a_chain_is_below_its_weakest_link() -> None:
     """The weighted chain's conductance 3/16 is below its weakest edge, 1/5."""
     weighted = next(case for case in CASES if case[0] == "chain weighted")
-    assert 1 / _solve(weighted).potential["a"] < Fraction(1, 5)
+    assert Rat(1) / _solve(weighted).potential["a"] < Rat(1, 5)
 
 
 def test_two_sources_double_what_one_named_twice_gives() -> None:
     """A prerequisite named twice counts once; two distinct sources double it."""
-    assert CONDUCTANCE["parallel"] == 2 * CONDUCTANCE["named twice"]
+    assert CONDUCTANCE["parallel"] == Rat(2) * CONDUCTANCE["named twice"]

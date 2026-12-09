@@ -2,11 +2,13 @@
 # Copyright (c) 2026 Mike Mol
 """nemik:W699: a card that has waited longer on its blocker raises that blocker's salience."""
 
+from __future__ import annotations
+
 import json
-from fractions import Fraction
 from typing import TYPE_CHECKING
 
 from nemik.adapter import queue_graph
+from nemik.exact import Rat
 from nemik.salience import AuditOptions, audit, load_wait_weight
 
 if TYPE_CHECKING:
@@ -14,7 +16,7 @@ if TYPE_CHECKING:
 
     from rdflib import Graph
 
-WEIGHT = Fraction(1)
+WEIGHT = Rat(1)
 OLD_WAIT = 10
 
 
@@ -72,7 +74,7 @@ def _graph(tmp_path: Path) -> Graph:
     return queue_graph("alpha", path)
 
 
-def _salience(tmp_path: Path, weight: Fraction) -> dict[str, Fraction]:
+def _salience(tmp_path: Path, weight: Rat) -> dict[str, Rat]:
     """Give each ready card's flow salience under a wait weight.
 
     Args:
@@ -89,7 +91,7 @@ def _salience(tmp_path: Path, weight: Fraction) -> dict[str, Fraction]:
 
 def test_without_a_weight_equal_waits_rank_equal(tmp_path: Path) -> None:
     """Zero weight is the ranking as it was: the two blockers tie."""
-    rows = _salience(tmp_path, Fraction(0))
+    rows = _salience(tmp_path, Rat(0))
     assert rows["alpha:W1"] == rows["alpha:W3"]
 
 
@@ -101,6 +103,6 @@ def test_a_longer_wait_raises_its_blockers_salience(tmp_path: Path) -> None:
 
 def test_the_table_is_read_and_absence_is_zero() -> None:
     """The packaged table is the measured one (nemik:W712), a given one is read, none is zero."""
-    assert load_wait_weight() == Fraction(1, 50)
-    assert load_wait_weight("[wait_age]\nper_tick = 2\n") == Fraction(2)
-    assert load_wait_weight("[other]\nx = 1\n") == 0
+    assert load_wait_weight() == Rat(1, 50)
+    assert load_wait_weight("[wait_age]\nper_tick = 2\n") == Rat(2)
+    assert load_wait_weight("[other]\nx = 1\n") == Rat()

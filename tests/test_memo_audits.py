@@ -15,12 +15,10 @@ from nemik.check import survey
 from nemik.serve import to_json, to_json_unscoped
 
 if TYPE_CHECKING:
-    from collections.abc import Collection, Mapping
-    from fractions import Fraction
-
     import pytest
 
     from nemik.check import Finding
+    from nemik.exact import Rat
 
 FIXTURE = Path(__file__).parent / "fixtures" / "fleet"
 
@@ -44,11 +42,11 @@ def test_the_memo_changes_no_number_and_cuts_the_solves(
     real = flow.solve
 
     def counted(
-        demand: Mapping[str, Fraction],
-        needs: Mapping[str, Collection[str]],
-        frontier: Collection[str],
-        weights: Mapping[tuple[str, str], Fraction] | None = None,
-        edge: Fraction = flow.ONE,
+        demand: dict[str, Rat],
+        needs: dict[str, list[str]],
+        frontier: set[str],
+        weights: dict[tuple[str, str], Rat] = flow.NO_WEIGHTS,
+        edge: Rat = flow.ONE,
     ) -> flow.Flow:
         calls["n"] += 1
         return real(demand, needs, frontier, weights, edge)

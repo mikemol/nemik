@@ -133,7 +133,11 @@ TARGETS = [(src, "") for src in glob(["tests/test_*.py"]) if src != "tests/test_
             # nemik:W566: the Codon pin test runs the staged compiler
             + (["@codon//:files", "@codon//:bin/codon"] if src == "tests/test_codon_pin.py" else [])
             # nemik:W566: the Codon census compiles every module of the package with the pinned compiler
-            + (["@codon//:files", "@codon//:bin/codon", "tools/codon_census.py", "tools/core_smoke.py", "codon-baseline.json"] + glob(["src/nemik/*.py", "src/nemik/core/*.py"]) if src == "tests/test_codon_census.py" else [])
+            + (["@codon//:files", "@codon//:bin/codon", "tools/codon_census.py", "tools/core_smoke.py", "codon-baseline.json"] + glob(["src/nemik/*.py", "src/nemik/*.codon", "src/nemik/core/*.py"]) if src == "tests/test_codon_census.py" else [])
+            # nemik:W2804: a Codon build of the flow solve is run against CPython's on problems each makes
+            + (["@codon//:files", "@codon//:bin/codon", "tools/codon_census.py", "tools/flow_replay.py", "tools/flow_smoke.py"] + glob(["src/nemik/*.py", "src/nemik/*.codon", "src/nemik/core/*.py"]) if src == "tests/test_flow_codon.py" else [])
+            # nemik:W2803: the Codon bigint is run against CPython's int on numbers each builds
+            + (["@codon//:files", "@codon//:bin/codon", "tools/codon_census.py", "tools/num_smoke.py"] + glob(["src/nemik/*.py", "src/nemik/*.codon", "src/nemik/core/*.py"]) if src == "tests/test_num.py" else [])
             # nemik:W2077: the wall incidence is measured over every module, against the recorded files
             + (["tools/codon_walls.py", "codon-walls.json", "codon-wall-table.json", "ratchets.json"] + NEMIK_PY if src == "tests/test_codon_wall_incidence.py" else [])
             # nemik:W2125: the per-file ignore pin reads the house lint config
@@ -193,7 +197,7 @@ TARGETS = [(src, "") for src in glob(["tests/test_*.py"]) if src != "tests/test_
             + (["//tests/fixtures/apischema:apischema-golden.json", "//tests/fixtures/apischema:apischema-manifest.json", "//tests/fixtures/apischema:apischema-cases.json"] if src == "tests/test_schemagen.py" else [])
             + (["//tests/fixtures/apischema:apischema-errors.json", "//tests/fixtures/apischema:apischema-manifest.json"] if src == "tests/test_schemagen_errors.py" else [])
             # nemik:W2052: the registry's modules are read from the declared source, not through a resolved path
-            + (["//tests/fixtures/apischema:codon-calls.txt"] + glob(["src/nemik/*.py"]) if src == "tests/test_codon_calls.py" else [])
+            + (["//tests/fixtures/apischema:codon-calls.txt"] + glob(["src/nemik/*.py", "src/nemik/*.codon"]) if src == "tests/test_codon_calls.py" else [])
             + (["tools/codon_call.py", "tools/codon_census.py"] if src in ("tests/test_codon_call.py", "tests/test_codon_calls.py") else [])
             + (["tools/hookcheck.py"] if src == "tests/test_hookcheck.py" else [])
             + (["@codon//:files", "@codon//:bin/codon"] if src == "tests/test_codon_calls.py" else [])
@@ -220,7 +224,7 @@ TARGETS = [(src, "") for src in glob(["tests/test_*.py"]) if src != "tests/test_
             "NEMIK_MPXJ_CLASSPATH": "$(rootpaths :mpxj_classpath)",
         } if src == "tests/test_mpxj.py" else {}) | ({
             "NEMIK_CODON": "$(rootpath @codon//:bin/codon)",
-        } if src in ("tests/test_codon_pin.py", "tests/test_codon_census.py", "tests/test_codon_calls.py", "tests/test_codon_wall_table.py") else {}),
+        } if src in ("tests/test_codon_pin.py", "tests/test_codon_census.py", "tests/test_codon_calls.py", "tests/test_codon_wall_table.py", "tests/test_num.py", "tests/test_flow_codon.py") else {}),
     )
     for src, item in TARGETS
 ]

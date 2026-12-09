@@ -15,8 +15,7 @@ from nemik.check import survey
 from nemik.salience import audit, memo_audits
 
 if TYPE_CHECKING:
-    from collections.abc import Collection, Mapping
-    from fractions import Fraction
+    from nemik.exact import Rat
 
 FIXTURE = Path(__file__).parent / "fixtures" / "fleet"
 ONCE = 1
@@ -42,11 +41,11 @@ def _counted(monkeypatch: pytest.MonkeyPatch) -> dict[str, int]:
     real = flow.solve
 
     def counting(
-        demand: Mapping[str, Fraction],
-        needs: Mapping[str, Collection[str]],
-        frontier: Collection[str],
-        weights: Mapping[tuple[str, str], Fraction] | None = None,
-        edge: Fraction = flow.ONE,
+        demand: dict[str, Rat],
+        needs: dict[str, list[str]],
+        frontier: set[str],
+        weights: dict[tuple[str, str], Rat] = flow.NO_WEIGHTS,
+        edge: Rat = flow.ONE,
     ) -> flow.Flow:
         calls["n"] += 1
         return real(demand, needs, frontier, weights, edge)

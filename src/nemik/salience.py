@@ -22,6 +22,7 @@ from typing import TYPE_CHECKING, NamedTuple
 from rdflib.namespace import PROV
 
 from nemik.adapter import NEMIK, OSLC_CM
+from nemik.exact import Rat
 from nemik.flow import Flow, solve
 from nemik.index import downstream_weight, open_card, ref_of, repo_of, successors
 from nemik.score import Weights, load_weights
@@ -64,6 +65,17 @@ class MemoAudits:
         _MEMO[0] = self.outer
 
 
+def _parsed(value: str | float) -> Rat:
+    """Read a declared weight exactly (nemik:W2785: fractions parses it, Rat holds it).
+
+    Returns:
+        the value as a Rat.
+
+    """
+    exact = Fraction(value)
+    return Rat(exact.numerator, exact.denominator)
+
+
 def memo_audits() -> MemoAudits:
     """Answer repeated identical audits from a table for the duration of the block (one build).
 
@@ -80,19 +92,19 @@ class Row:
 
     ref: str
     old: int
-    new: Fraction
+    new: Rat
 
 
 def _old_key(r: Row) -> tuple[int, int]:
     return (-r.old, _number(r.ref))
 
 
-def _new_key(r: Row) -> tuple[Fraction, int]:
-    return (-r.new, _number(r.ref))
+def _new_key(r: Row) -> tuple[Rat, int]:
+    return (Rat() - r.new, _number(r.ref))
 
 
-def _need_key(item: tuple[str, Fraction]) -> tuple[Fraction, str]:
-    return (-item[1], item[0])
+def _need_key(item: tuple[str, Rat]) -> tuple[Rat, str]:
+    return (Rat() - item[1], item[0])
 
 
 @dataclass(frozen=True)
@@ -102,10 +114,10 @@ class Audit:
     rows: list[Row]
     flow: Flow
     sources: int
-    demand: dict[str, Fraction] | None = None
+    demand: dict[str, Rat] | None = None
     closures: dict[str, frozenset[str]] | None = None
 
-    def contested(self, ref: str) -> list[tuple[str, Fraction, Fraction, list[str]]]:
+    def contested(self, ref: str) -> list[tuple[str, Rat, Rat, list[str]]]:
         """List the sources in `ref`'s downstream closure whose demand is split with another card.
 
         A source is contested when more than one ready card absorbs it (a conjunctive diamond);
@@ -115,11 +127,11 @@ class Audit:
             (source, demand, the part `ref` absorbs, the other cards sharing it), by source.
 
         """
-        out: list[tuple[str, Fraction, Fraction, list[str]]] = []
+        out: list[tuple[str, Rat, Rat, list[str]]] = []
         for source in sorted((self.closures or {}).get(ref, ())):
             sharers = sorted(c for c, by in self.flow.fibre.items() if source in by)
             if len(sharers) > 1 and ref in sharers:
-                demand = (self.demand or {}).get(source, Fraction(0))
+                demand = (self.demand or {}).get(source, Rat(0))
                 others = [c for c in sharers if c != ref]
                 out.append((source, demand, self.flow.fibre[ref][source], others))
         return out
@@ -162,7 +174,7 @@ def _number(ref: str) -> int:
     return int(ref.rsplit("W", 1)[1])
 
 
-def show(value: Fraction, places: int = DECIMALS) -> str:
+def show(value: Rat, places: int = DECIMALS) -> str:
     """Round an exact salience for display only; comparison stays exact.
 
     Returns:
@@ -260,7 +272,7 @@ def _reach(
 
 def _class_demand(
     g: Graph, sources: list[Node], weights: Weights, repo: str, without: str
-) -> dict[str, Fraction]:
+) -> dict[str, Rat]:
     """Give each source the class weight of its repo and state.
 
     Returns:
@@ -277,12 +289,12 @@ def _class_demand(
             else weights.peer
         )
 
-    return {ref_of(x): Fraction(klass(x)) for x in sources if ref_of(x) != without}
+    return {ref_of(x): Rat(klass(x)) for x in sources if ref_of(x) != without}
 
 
 def _add_operator_demand(
     g: Graph,
-    demand: dict[str, Fraction],
+    demand: dict[str, Rat],
     nodes: set[Node],
     scope: tuple[set[str], str],
     amount: int,
@@ -298,15 +310,15 @@ def _add_operator_demand(
         cause = str(g.value(n, PROV.wasInformedBy) or "").strip().lower()
         asked = cause == "operator" or cause.startswith("operator:")
         if asked and ref_of(n) in relevant and ref_of(n) != without:
-            demand[ref_of(n)] = demand.get(ref_of(n), Fraction(0)) + amount
+            demand[ref_of(n)] = demand.get(ref_of(n), Rat(0)) + Rat(amount)
 
 
 def _apply_residue(
-    demand: dict[str, Fraction],
+    demand: dict[str, Rat],
     needs: dict[str, list[str]],
     residue: dict[str, list[dict[str, object]]],
     scope: tuple[set[str], set[str], set[str], str],
-    gates: tuple[dict[str, Fraction] | None, Fraction],
+    gates: tuple[dict[str, Rat] | None, Rat],
 ) -> None:
     """Inject each recorded gap's demand at its card (nemik:W251).
 
@@ -320,7 +332,7 @@ def _apply_residue(
             continue
         for entry in entries:
             weight = (gate_weights or {}).get(str(entry.get("gate")), gate_weight)
-            demand[card] = demand.get(card, Fraction(0)) + weight
+            demand[card] = demand.get(card, Rat(0)) + weight
             target = entry.get("closes_ref")
             if (
                 isinstance(target, str)
@@ -336,11 +348,11 @@ class AuditOptions(NamedTuple):
 
     without: str = ""
     residue: dict[str, list[dict[str, object]]] | None = None
-    gate_weight: Fraction = Fraction(1)
+    gate_weight: Rat = Rat(1)
     workable: bool = False
-    gate_weights: dict[str, Fraction] | None = None
+    gate_weights: dict[str, Rat] | None = None
     toward: str = ""
-    wait_weight: Fraction = Fraction(0)
+    wait_weight: Rat = Rat(0)
 
 
 NO_OPTIONS = AuditOptions()
@@ -424,7 +436,7 @@ def audit(
     for card, added in wait_demand(
         g, sources, options.wait_weight, options.without
     ).items():
-        demand[card] = demand.get(card, Fraction(0)) + added
+        demand[card] = demand.get(card, Rat(0)) + added
     if not options.toward:
         _apply_residue(
             demand,
@@ -439,7 +451,7 @@ def audit(
             Row(
                 ref_of(n),
                 downstream_weight(g, n, weights),
-                flow.salience.get(ref_of(n), Fraction(0)),
+                flow.salience.get(ref_of(n), Rat(0)),
             )
             for n in mine
         ],
@@ -464,7 +476,7 @@ class AskEffect:
     """
 
     ref: str
-    needs: list[tuple[str, Fraction]]
+    needs: list[tuple[str, Rat]]
     displaced: list[tuple[str, int, int]]
     stranded: bool
 
@@ -502,7 +514,7 @@ def ask_effect(
     return AskEffect(ref, needs, displaced, stranded)
 
 
-def table_weights(name: str, text: str | None = None) -> dict[str, Fraction]:
+def table_weights(name: str, text: str | None = None) -> dict[str, Rat]:
     """Read one numeric table of rank-weights.toml as exact fractions.
 
     Args:
@@ -517,10 +529,10 @@ def table_weights(name: str, text: str | None = None) -> dict[str, Fraction]:
         text = files("nemik.data").joinpath("rank-weights.toml").read_text()
     parsed: object = tomllib.loads(text)
     entries = table(table(parsed).get(name))
-    return {str(gate): Fraction(str(w)) for gate, w in entries.items()}
+    return {str(gate): _parsed(str(w)) for gate, w in entries.items()}
 
 
-def load_gate_weights(text: str | None = None) -> dict[str, Fraction]:
+def load_gate_weights(text: str | None = None) -> dict[str, Rat]:
     """Read the per-gate residue weights from `[residue]` in rank-weights.toml (nemik:W253).
 
     `text` overrides the packaged file (for tests). A gate the table does not name weighs 1.
@@ -532,7 +544,7 @@ def load_gate_weights(text: str | None = None) -> dict[str, Fraction]:
     return table_weights("residue", text)
 
 
-def load_wait_weight(text: str | None = None) -> Fraction:
+def load_wait_weight(text: str | None = None) -> Rat:
     """Read what one loop tick of waiting adds to demand from `[wait_age]` in rank-weights.toml.
 
     nemik:W699: a card that has waited longer on its blockers asks harder. Absent or zero means
@@ -545,12 +557,12 @@ def load_wait_weight(text: str | None = None) -> Fraction:
         The demand one tick of a card's `ticks_blocked` adds; zero when the table is absent.
 
     """
-    return table_weights("wait_age", text).get("per_tick", Fraction(0))
+    return table_weights("wait_age", text).get("per_tick", Rat(0))
 
 
 def wait_demand(
-    g: Graph, sources: list[Node], wait_weight: Fraction, without: str = ""
-) -> dict[str, Fraction]:
+    g: Graph, sources: list[Node], wait_weight: Rat, without: str = ""
+) -> dict[str, Rat]:
     """Give the demand each waiting source adds for the ticks it has been blocked.
 
     A source that waits injects demand that flows through its cone to the cards it waits on, so a
@@ -566,13 +578,13 @@ def wait_demand(
         card -> added demand, only for cards that have waited at least one tick.
 
     """
-    added: dict[str, Fraction] = {}
+    added: dict[str, Rat] = {}
     if not wait_weight:
         return added
     for node in sources:
         ticks = int(str(g.value(node, NEMIK.ticksBlocked) or 0))
         if ticks and ref_of(node) != without:
-            added[ref_of(node)] = wait_weight * ticks
+            added[ref_of(node)] = wait_weight * Rat(ticks)
     return added
 
 
@@ -582,7 +594,7 @@ def salience_of(
     weights: Weights,
     *,
     toward: str = "",
-) -> dict[str, Fraction]:
+) -> dict[str, Rat]:
     """Solve `repo`'s ready cards and return each card's exact flow salience, by `repo:W<n>`.
 
     The class weights are those of `rank-weights.toml` (`operator` being what an operator ask

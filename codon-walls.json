@@ -59,7 +59,6 @@
  },
  "cachestore": {
   "TYPE_CHECKING": "reached",
-  "fractions": "reached",
   "hashlib": "reached",
   "importlib.metadata": "reached",
   "importlib.resources": "reached",
@@ -202,10 +201,6 @@
   "tomllib": "reached",
   "typing.cast": "reached",
   "urllib.parse": "reached"
- },
- "flow": {
-  "TYPE_CHECKING": "reached",
-  "fractions": "reached"
  },
  "forecast": {
   "TYPE_CHECKING": "reached",

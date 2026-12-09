@@ -1,6 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2026 Mike Mol
-"""nemik:W250: the sparse elimination in nemik.flow equals an independent dense solve, exactly."""
+"""nemik:W250: the sparse elimination in nemik.flow equals an independent dense solve, exactly.
+
+nemik:W2785: the reference computes in fractions.Fraction and the flow in nemik.exact.Rat,
+so agreeing here also checks Rat's arithmetic against Fraction's.
+"""
 
 from __future__ import annotations
 
@@ -9,6 +13,7 @@ from fractions import Fraction
 
 import pytest
 
+from nemik.exact import Rat
 from nemik.flow import solve
 
 FRONT_SHARE = 0.3
@@ -58,6 +63,10 @@ class _Seeded:
         """
         pool = list(items)
         return [pool.pop(self._word() % len(pool)) for _ in range(k)]
+
+
+def _rat(value: Fraction) -> Rat:
+    return Rat(value.numerator, value.denominator)
 
 
 def _laplacian(
@@ -156,15 +165,15 @@ def test_the_sparse_elimination_equals_the_dense_solve_on_random_graphs(
     demand = {
         c: Fraction(rng.randint(1, 5)) for c in cards if c not in front and c in needs
     }
-    flow = solve(demand, needs, front)
+    flow = solve({c: _rat(v) for c, v in demand.items()}, needs, front)
     for source, amount in demand.items():
         cone = _cone(needs, front, source)
         if not any(n in front for n in cone):
-            assert flow.stranded[source] == amount
+            assert flow.stranded[source] == _rat(amount)
             continue
         edges = sorted(
             {(u, p) for u in cone if u not in front for p in needs.get(u, [])}
         )
         want = _dense(cone, front, edges, source)
         for card, current in want.items():
-            assert flow.fibre[card][source] == current * amount
+            assert flow.fibre[card][source] == _rat(current * amount)

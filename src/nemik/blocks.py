@@ -31,9 +31,9 @@ from nemik.salience import audit
 from nemik.tomlview import strings, table
 
 if TYPE_CHECKING:
-    from fractions import Fraction
-
     from rdflib.term import Node
+
+    from nemik.exact import Rat
 
 CAL_BLOCK = re.compile(
     r"cal:[a-z][a-z0-9-]{0,31}/\S+"
@@ -905,7 +905,7 @@ def with_salience(g: Graph, asks: list[AskRow]) -> list[AskRow]:
         ticks blocked, then ref.
 
     """
-    solved: dict[str, dict[str, Fraction]] = {}
+    solved: dict[str, dict[str, Rat]] = {}
     for ask in asks:
         repo = str(ask["ref"]).partition(":")[0]
         if repo not in solved:

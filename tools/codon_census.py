@@ -85,6 +85,10 @@ def stage(src: Path, tree: Path, *, strip: bool) -> None:
         (tree / "nemik" / path.name).write_text(
             FUTURE.sub("", text) if strip else text, encoding="utf-8"
         )
+    # nemik:W2803: a `.codon` file beside a module is what Codon imports in its place (num.codon
+    # for num.py), so the staged tree holds it too
+    for path in (src / "nemik").glob("*.codon"):
+        (tree / "nemik" / path.name).write_bytes(path.read_bytes())
     if (src / "nemik" / "core").is_dir():
         (tree / "nemik" / "core").mkdir()
         for path in (src / "nemik" / "core").glob("*.py"):

@@ -9205,3 +9205,13 @@
 2026-12-09T03:54:16Z  tick  W2785 advanced  unblock   "Full presubmit of tree 9a94b74c rc 0 (594 of 594). refs/review/w2800-v2 sent to github and APPROVED. Queue-only commit for the pace in flight (first try refused: trailers in the body). Paydown submit follows it. [blocked by W2685]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
 2026-12-09T04:39:11Z  tick  W2685 blocked   unblock   "No inbound asks unclaimed. The queue-only commit still waits for the md127 heavy claim held by another session (lease 8577516c6a71), so the pace is unread and the approved paydown is not yet submitted. [blocked by W2785]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
 2026-12-09T05:09:03Z  tick  W2685 blocked   unblock   "No inbound asks unclaimed. The queue-only commit still waits for the md127 heavy claim, held by mtools' gate run (lease 8577516c6a71, 77 min). The approved paydown stack waits behind that commit. [blocked by W2785]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T05:10:31Z  status W2394 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T05:17:49Z  status W2484 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T05:35:43Z  status W2486 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T05:48:13Z  status W2491 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T06:18:24Z  status W2524 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T06:20:00Z  status W2469 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T06:20:00Z  status W2799 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T06:20:00Z  status W2803 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T06:20:00Z  status W2810 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-09T06:20:01Z  status W2785 blocked>working writer    "blocked -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f

@@ -2,8 +2,9 @@
 # Copyright (c) 2026 Mike Mol
 """nemik:W713: the plain-edge downstream weight equals the rdflib one on a fixture fleet."""
 
+from __future__ import annotations
+
 import json
-from fractions import Fraction
 from importlib.resources import files
 from typing import TYPE_CHECKING
 
@@ -19,6 +20,7 @@ from nemik.cardrank import (
     salience,
     unknowns,
 )
+from nemik.exact import Rat
 from nemik.flow import solve
 from nemik.index import downstream_weight as graph_weight
 from nemik.index import ref_of, successors
@@ -204,9 +206,9 @@ def test_the_float_solve_matches_the_exact_one_on_a_shared_prerequisite() -> Non
     front = {"d", "e"}
     nodes = cone(needs, front, "a")
     into, potential = grounded(_edges(needs, front, nodes), front, nodes, "a", 1.0)
-    exact = solve({"a": Fraction(1)}, needs, front)
+    exact = solve({"a": Rat(1)}, needs, front)
     for card in sorted(front):
-        want = float(exact.fibre.get(card, {}).get("a", Fraction(0)))
+        want = float(exact.fibre.get(card, {}).get("a", Rat(0)))
         assert abs(into.get(card, 0.0) - want) < TOLERANCE
     assert abs(potential["a"] - float(exact.potential["a"])) < TOLERANCE
     assert abs(sum(into.values()) - 1.0) < TOLERANCE
@@ -236,7 +238,9 @@ DEMAND = {"a": 1.0, "b": 2.0, "x": 3.0, "d": 0.5}
 def test_the_float_salience_matches_flow_solve_on_a_fleet_with_every_case() -> None:
     """Shared prerequisites, a ready source and one with no ground: salience and stranded agree."""
     got, stranded = salience(DEMAND, NEEDS, FRONT)
-    exact = solve({k: Fraction(v) for k, v in DEMAND.items()}, NEEDS, FRONT)
+    exact = solve(
+        {k: Rat(*v.as_integer_ratio()) for k, v in DEMAND.items()}, NEEDS, FRONT
+    )
     assert sorted(got) == sorted(exact.salience)
     for card in got:
         assert abs(got[card] - float(exact.salience[card])) < TOLERANCE

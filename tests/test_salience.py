@@ -4,7 +4,6 @@
 
 from __future__ import annotations
 
-from fractions import Fraction
 from typing import TYPE_CHECKING
 
 import installed
@@ -13,6 +12,7 @@ from mikemol.procrun.proc import TimeoutExpired, capture
 from rdflib import Graph
 
 from nemik.check import survey
+from nemik.exact import Rat
 from nemik.salience import AuditOptions, ask_effect, audit, show
 from nemik.score import load_weights
 
@@ -83,12 +83,12 @@ def test_a_conjunctive_card_splits_its_demand_and_a_sole_dependent_does_not(
 ) -> None:
     """A conjunctive card splits its demand and a sole dependent does not."""
     result = audit(_graph(_fleet(tmp_path)), "a")
-    local = Fraction(load_weights().local)
+    local = Rat(load_weights().local)
     by_ref = {r.ref: r for r in result.rows}
-    assert by_ref["a:W1"].old == 2 * local
-    assert by_ref["a:W2"].old == local
-    assert by_ref["a:W1"].new == local * Fraction(3, 2)
-    assert by_ref["a:W2"].new == local / 2
+    assert Rat(by_ref["a:W1"].old) == Rat(2) * local
+    assert Rat(by_ref["a:W2"].old) == local
+    assert by_ref["a:W1"].new == local * Rat(3, 2)
+    assert by_ref["a:W2"].new == local / Rat(2)
     assert result.flow.stranded == {}
 
 
@@ -104,14 +104,14 @@ def test_both_arms_agree_when_the_split_does_not_change_the_order(
 def test_the_gap_between_the_arms_is_the_contested_sources(tmp_path: Path) -> None:
     """The gap between the arms is the contested sources."""
     result = audit(_graph(_fleet(tmp_path)), "a")
-    local = Fraction(load_weights().local)
+    local = Rat(load_weights().local)
     # W1 is reached by W3 (shared with W2) and W4 (W1 alone): only W3 is contested.
-    assert result.contested("a:W1") == [("a:W3", local, local / 2, ["a:W2"])]
+    assert result.contested("a:W1") == [("a:W3", local, local / Rat(2), ["a:W2"])]
     row = {r.ref: r for r in result.rows}["a:W1"]
     lost = sum(
-        (demand - part for _, demand, part, _ in result.contested("a:W1")), Fraction(0)
+        (demand - part for _, demand, part, _ in result.contested("a:W1")), Rat(0)
     )
-    assert row.old - lost == row.new
+    assert Rat(row.old) - lost == row.new
 
 
 def test_a_recorded_gap_on_a_waiting_card_adds_demand_that_flows_to_its_cone(
@@ -122,9 +122,9 @@ def test_a_recorded_gap_on_a_waiting_card_adds_demand_that_flows_to_its_cone(
     result = audit(
         _graph(_fleet(tmp_path)), "a", options=AuditOptions(residue={"a:W3": [gap]})
     )
-    local = Fraction(load_weights().local)
-    assert result.rows[0].new == local * Fraction(3, 2) + Fraction(1, 2)
-    assert result.rows[1].new == local / 2 + Fraction(1, 2)
+    local = Rat(load_weights().local)
+    assert result.rows[0].new == local * Rat(3, 2) + Rat(1, 2)
+    assert result.rows[1].new == local / Rat(2) + Rat(1, 2)
 
 
 def test_a_gap_that_names_the_card_that_closes_it_pulls_that_card_up(
@@ -159,9 +159,9 @@ def test_a_gap_on_a_card_that_is_not_open_is_ignored(tmp_path: Path) -> None:
 
 def test_display_rounds_but_the_value_stays_exact() -> None:
     """Display rounds but the value stays exact."""
-    value = Fraction(1, 3)
+    value = Rat(1, 3)
     assert show(value) == "0.3333"
-    assert value * 3 == 1
+    assert value * Rat(3) == Rat(1)
 
 
 def test_nemik_rank_flow_prints_both_arms(tmp_path: Path) -> None:
@@ -175,7 +175,7 @@ def test_nemik_rank_flow_prints_both_arms(tmp_path: Path) -> None:
 def test_an_ask_shows_what_it_needs_and_whom_it_displaces(tmp_path: Path) -> None:
     """An ask shows what it needs and whom it displaces."""
     effect = ask_effect(_graph(_ask_fleet(tmp_path)), "a", "a:W5")
-    local = Fraction(load_weights().local)
+    local = Rat(load_weights().local)
     assert effect.needs == [("a:W2", local)]
     assert effect.displaced == [("a:W1", 1, 2)]
     assert not effect.stranded

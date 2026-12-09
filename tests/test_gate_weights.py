@@ -4,7 +4,6 @@
 
 from __future__ import annotations
 
-from fractions import Fraction
 from typing import TYPE_CHECKING
 
 import installed
@@ -12,6 +11,7 @@ from mikemol.procrun.proc import capture
 from rdflib import Graph
 
 from nemik.check import survey
+from nemik.exact import Rat
 from nemik.salience import AuditOptions, audit, load_gate_weights
 from nemik.score import load_weights
 
@@ -52,10 +52,10 @@ def _graph(tmp_path: Path) -> Graph:
 def test_the_packaged_weights_skip_the_universal_gates() -> None:
     """The packaged weights skip the universal gates."""
     weights = load_gate_weights()
-    assert weights["constructible"] == 1
-    assert weights["reachable"] == 1
-    assert weights["observable"] == 0
-    assert weights["coverable"] == 0
+    assert weights["constructible"] == Rat(1)
+    assert weights["reachable"] == Rat(1)
+    assert weights["observable"] == Rat()
+    assert weights["coverable"] == Rat()
 
 
 def test_an_unnamed_gate_weighs_one_and_a_zero_gate_adds_nothing(
@@ -63,7 +63,7 @@ def test_an_unnamed_gate_weighs_one_and_a_zero_gate_adds_nothing(
 ) -> None:
     """An unnamed gate weighs one and a zero gate adds nothing."""
     g = _graph(tmp_path)
-    local = Fraction(load_weights().local)
+    local = Rat(load_weights().local)
     gaps: dict[str, list[dict[str, object]]] = {
         "a:W2": [
             {"gate": "constructible"},
@@ -71,12 +71,12 @@ def test_an_unnamed_gate_weighs_one_and_a_zero_gate_adds_nothing(
             {"gate": "unheard-of"},
         ]
     }
-    weights = {"constructible": Fraction(2), "observable": Fraction(0)}
+    weights = {"constructible": Rat(2), "observable": Rat(0)}
     result = audit(g, "a", options=AuditOptions(residue=gaps, gate_weights=weights))
     # W2's class demand plus constructible (2), observable (0), an unnamed gate (the default, 1).
-    assert result.rows[0].new == local + 2 + 0 + 1
+    assert result.rows[0].new == local + Rat(3)
 
 
 def test_text_overrides_the_packaged_file() -> None:
     """Text overrides the packaged file."""
-    assert load_gate_weights("[residue]\nreachable = 3\n") == {"reachable": Fraction(3)}
+    assert load_gate_weights("[residue]\nreachable = 3\n") == {"reachable": Rat(3)}

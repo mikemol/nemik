@@ -9,6 +9,7 @@
   "from datetime import timedelta",
   "from functools import partial",
   "from itertools import starmap",
+  "from math import gcd",
   "from pathlib import Path",
   "from typing import NamedTuple",
   "import bisect",
@@ -25,7 +26,6 @@
   "import time"
  ],
  "refused": [
-  "from contextlib import contextmanager",
   "from dataclasses import dataclass",
   "from dataclasses import field",
   "from datetime import UTC",

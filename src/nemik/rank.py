@@ -30,6 +30,7 @@ from nemik import tiers
 from nemik.adapter import BASE, NEMIK, OSLC_CM, workstream_uri
 from nemik.check import survey
 from nemik.critical import assume_done
+from nemik.exact import Rat
 from nemik.index import downstream_weight, open_card, ref_of, repo_of, successors
 from nemik.pacecli import behind_files, pace_exit, pace_process
 from nemik.queuefiles import QUEUE, default_root, workstream_files
@@ -70,6 +71,17 @@ if TYPE_CHECKING:
 # weights and the band step. The fleet pool still puts the repo's burn-down tier ahead of it
 # (rounds are per repo).
 OBJECTIVES = ("operator", "band", "weight", "tier", "gate")
+
+
+def _parsed(value: str | float) -> Rat:
+    """Read a declared weight exactly (nemik:W2785: fractions parses it, Rat holds it).
+
+    Returns:
+        the value as a Rat.
+
+    """
+    exact = Fraction(value)
+    return Rat(exact.numerator, exact.denominator)
 
 
 def load_tiers(text: str | None = None) -> dict[str, str]:
@@ -188,7 +200,7 @@ class RankRow(TypedDict, total=False):
     band: int
     band_name: str
     band_why: str
-    weight: int | Fraction
+    weight: int | Rat
     downstream: int
     salience: float | None
     key: tuple[object, ...]
@@ -197,11 +209,22 @@ class RankRow(TypedDict, total=False):
     cite: str
 
 
-def _objective(row: RankRow, name: str) -> int | Fraction:
-    """Read one objective of a row by its name.
+def _objective(row: RankRow, name: str) -> Rat:
+    """Read one objective of a row as an exact number, so every pair compares.
 
     Returns:
         The objective's value.
+
+    """
+    value = _stored(row, name)
+    return value if isinstance(value, Rat) else Rat(value)
+
+
+def _stored(row: RankRow, name: str) -> int | Rat:
+    """Read one objective of a row by its name.
+
+    Returns:
+        The objective's value as the row holds it.
 
     """
     if name == "operator":
@@ -215,10 +238,31 @@ def _objective(row: RankRow, name: str) -> int | Fraction:
     return row["weight"]
 
 
+def _compare(a: RankRow, b: RankRow, name: str) -> int:
+    """Order two rows on one objective, leaving a pair of ints as ints (nemik:W2800).
+
+    This runs for every pair of ready cards in the fleet, so a rational is built only when one of
+    the two values is already rational.
+
+    Returns:
+        1 when `a` has the larger value, -1 when `b` has, 0 when they are equal.
+
+    """
+    x, y = _stored(a, name), _stored(b, name)
+    if isinstance(x, int) and isinstance(y, int):
+        return int(x > y) - int(x < y)
+    left, right = _objective(a, name), _objective(b, name)
+    return int(left > right) - int(left < right)
+
+
 def _dominates(a: RankRow, b: RankRow, objs: tuple[str, ...]) -> bool:
-    return all(_objective(a, o) >= _objective(b, o) for o in objs) and any(
-        _objective(a, o) > _objective(b, o) for o in objs
-    )
+    better = False
+    for name in objs:
+        sign = _compare(a, b, name)
+        if sign < 0:
+            return False
+        better = better or sign > 0
+    return better
 
 
 def compose(rows: list[RankRow], comp: Composition) -> list[RankRow]:
@@ -226,7 +270,7 @@ def compose(rows: list[RankRow], comp: Composition) -> list[RankRow]:
 
     Across tiers: lexicographic. Within a tier: Pareto fronts (non-dominated sorting), then the
     tier's weighted sum inside a front, then the next tier on what is still tied. The sum is exact
-    (`Fraction`): an exact flow salience must not lose a near-tie to a float (nemik:W241).
+    (`Rat`): an exact flow salience must not lose a near-tie to a float (nemik:W241).
 
     Returns:
         The rows in the declared order, each with its `key` set.
@@ -253,8 +297,11 @@ def compose(rows: list[RankRow], comp: Composition) -> list[RankRow]:
             remaining = [a for a in remaining if a not in front]
             scal = {
                 id(a): sum(
-                    Fraction(comp.scalarize.get(o, 1.0)) * _objective(a, o)
-                    for o in objs
+                    (
+                        _parsed(comp.scalarize.get(o, 1.0)) * _objective(a, o)
+                        for o in objs
+                    ),
+                    Rat(),
                 )
                 for a in front
             }
@@ -262,7 +309,7 @@ def compose(rows: list[RankRow], comp: Composition) -> list[RankRow]:
                 out += go(
                     [a for a in front if scal[id(a)] == v],
                     rest,
-                    (*prefix, front_no, -v),
+                    (*prefix, front_no, Rat() - v),
                 )
             front_no += 1
         return out
@@ -328,7 +375,7 @@ def objectives(
     n: Node,
     weights: Weights,
     bands: Bands,
-    salience: dict[str, Fraction] | None = None,
+    salience: dict[str, Rat] | None = None,
 ) -> RankRow:
     """One ready card's objectives.
 
@@ -694,7 +741,7 @@ def _printable(part: object) -> int | float:
     """
     if isinstance(part, int):
         return part
-    if isinstance(part, Fraction):
+    if isinstance(part, Rat):
         return float(part)
     msg = f"a rank key holds only ints and fractions, got {part!r}"
     raise TypeError(msg)
@@ -1371,7 +1418,9 @@ def drift(
         return None
     nxt = _next(g, repo, rows)
     return (
-        (nxt, rows[0]) if rows[0]["weight"] > nxt["weight"] else None
+        (nxt, rows[0])
+        if _objective(rows[0], "weight") > _objective(nxt, "weight")
+        else None
     )  # composed order (W132)
 
 
