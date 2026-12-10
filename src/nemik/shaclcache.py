@@ -25,9 +25,11 @@ One survey at a time is what nemik-serve's Model asks for anyway.
 from __future__ import annotations
 
 import threading
-from typing import TYPE_CHECKING, NamedTuple, cast
+from typing import NamedTuple, cast
 
 from rdflib.plugins.sparql import processor
+
+from nemik._typing import TYPE_CHECKING
 
 _LOCK = threading.RLock()
 

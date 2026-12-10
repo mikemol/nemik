@@ -605,7 +605,6 @@
   "zlib": "reached"
  },
  "shaclcache": {
-  "TYPE_CHECKING": "reached",
   "rdflib": "reached",
   "typing.cast": "reached"
  },
