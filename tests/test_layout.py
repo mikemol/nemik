@@ -10,6 +10,8 @@ host: the pytest tmp dir), so a layout change is compared by reading two files, 
 a harness.
 """
 
+from __future__ import annotations
+
 import functools
 import http.client
 import http.server
@@ -690,11 +692,16 @@ def test_every_card_label_meets_four_and_a_half_to_one(
         page.check("#showDone")
         _settle(page)
         pairs = _contrast_pairs(webpage.evaluate_value(page, CONTRAST))
+        # nemik:W2833: labelInk reads luminance 0 when core.wasm is not loaded, which picks the dark
+        # ink for every fill; the failure says whether the page reports that the module failed.
+        core_failed = webpage.evaluate_value(
+            page, "() => !document.getElementById('chainsoff').hidden"
+        )
         browser.close()
     assert pairs
     assert {s for s, _ in pairs} >= {"ready", "blocked", "done"}
     low = sorted({(s, r) for s, r in pairs if r < WCAG_TEXT_CONTRAST})
-    assert low == [], low
+    assert low == [], (low, f"page reports core.wasm failed to load: {core_failed}")
 
 
 def test_side_panel_sections_fold_and_the_choice_survives_a_reload(server: str) -> None:
