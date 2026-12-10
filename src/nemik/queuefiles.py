@@ -28,7 +28,9 @@ def workstream_files(root: Path, name: str) -> list[tuple[str, Path]]:
     """(repo, path) for `name` under either layout, keyed by repo.
 
     ~/github layout: <root>/<repo>/.claude/<name>. Export layout (luthen's host-side copy, which
-    carries only these two files per repo): <root>/<repo>/<name>.
+    carries three files per repo: paths-forward.json, paths-forward.ledger and
+    paths-forward.export.json; luthen-observability's checks/nemik_export.py FILES, read at its
+    HEAD): <root>/<repo>/<name>.
 
     Returns:
         The (repo, path) pairs sorted by repo, leaving out dot-named directories.

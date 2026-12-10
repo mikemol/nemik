@@ -9394,3 +9394,61 @@
 2026-12-10T08:20:56Z  status W2533 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
 2026-12-10T08:48:17Z  tick  W2546 advanced  unblock   "quiet tick: repin stack still inflight at 08:48:13Z, 76 min after began_ns 07:32Z (wall); no verdict, no landing [blocked by W2792]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
 2026-12-10T08:49:52Z  status W2543 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T09:19:24Z  tick  W2546 advanced  unblock   "first repin gate run interrupted by luthen's kine-latency guard (invocation b447a027, 5175 s wall, nothing landed), same stack resubmitted (task bd2qsznm1), manifest added, github told [blocked by W2792]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T09:22:28Z  status W2544 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T09:23:59Z  status W2317 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T09:24:53Z  status W2457 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T09:57:19Z  status W2546 working>done writer    "working -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T09:57:37Z  status W2317 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T09:57:37Z  status W2457 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T09:57:37Z  status W2544 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T09:58:20Z  tick  W2546 advanced  unblock   "repin landed as 74e0222 (594 of 594 tests), venv rebuilt and foreign_owners reads 2, W2546 done, W2792 rebased clean (refs/review/w2792-v3) with presubmit running in the heavy slot (task bcy506219), W2544 and W2317 built and pinned [blocked by W2792]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T09:58:20Z  prune W2338 edge-pruned writer    "nemik:W2546"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T09:58:20Z  prune W2384 edge-pruned writer    "nemik:W2546"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T09:58:20Z  prune W2388 edge-pruned writer    "nemik:W2546"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T09:58:20Z  prune W2394 edge-pruned writer    "nemik:W2546"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T09:58:20Z  prune W2486 edge-pruned writer    "nemik:W2546"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T09:58:20Z  prune W2491 edge-pruned writer    "nemik:W2546"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T09:58:20Z  prune W2524 edge-pruned writer    "nemik:W2546"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T09:58:20Z  prune W2528 edge-pruned writer    "nemik:W2546"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T09:58:20Z  prune W2530 edge-pruned writer    "nemik:W2546"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T09:58:20Z  prune W2533 edge-pruned writer    "nemik:W2546"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T09:58:20Z  prune W2543 edge-pruned writer    "nemik:W2546"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T09:58:20Z  prune W2772 edge-pruned writer    "nemik:W2546"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T09:58:20Z  prune W2819 edge-pruned writer    "nemik:W2546"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T09:58:20Z  status W2338 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T09:58:20Z  status W2384 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T09:58:20Z  status W2388 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T09:58:20Z  status W2394 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T09:58:20Z  status W2486 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T09:58:20Z  status W2491 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T09:58:20Z  status W2524 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T09:58:20Z  status W2528 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T09:58:20Z  status W2530 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T09:58:20Z  status W2533 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T09:58:20Z  status W2543 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T09:58:20Z  status W2772 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T09:58:20Z  status W2819 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T10:01:27Z  status W2546 done>landed writer    "done -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T10:19:04Z  tick  W2828 minted    -         "W2457a: tests/test_queue_a11y.py skeleton on test_page_queue.py's playwright pattern: routed queue.json, pick a chip, the summary's 24 px target"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2457
+2026-12-10T10:19:04Z  tick  W2829 minted    -         "W2457b: the queue list names: each li carries a named link and each ol.queue is named by the paragraph before it"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2457
+2026-12-10T10:19:04Z  tick  W2830 minted    -         "W2457c: .stat contrast on #queue against the page background, then ask the a11y-adversary agent to attack the claims"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2457
+2026-12-10T10:28:54Z  tick  W2457 advanced  sweep     "R562 applied (W2546 reopened landed with deploys true and the image-epoch witness 1796893472), W2457 atomized into W2828 to W2830 after its tablist premise proved wrong, inbound clean (no unclaimed asks), watchdog restarted after exit 8, W2792 presubmit (bcy506219) still running [blocked by W2792]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T10:29:30Z  status W2819 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T10:32:44Z  status W2818 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T10:32:44Z  status W2819 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T11:19:29Z  tick  W2792 advanced  unblock   "inbound clean (no unclaimed asks), landings none, the W2792 presubmit still running with no tree line (presubmit.sh 4838 s wall at 11:18:48Z, processes alive, a peer bazel run overlapped at 10:48Z), watchdog restarted after exit 8, W2819 W2818 next steps rewritten [blocked by W2819]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T11:55:32Z  tick  W2831 minted    -         "W1975a: swap TYPE_CHECKING to nemik._typing in the modules at the bottom of witnesses' cone and measure codon_walls.py after each, the first fall of 1 in codon-walls"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W1975
+2026-12-10T11:55:33Z  status W2792 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T11:56:25Z  tick  W2792 advanced  collapse  "presubmit green (tree 878f1075 rc 0, 595 of 595, about 6700 s wall), W2792 submitted and refused at the door for lowering no owed row (codon-baseline owes 2, codon-walls owes 1), W1975 probe measured a fall of 0 (the pair is reached through its cone), W2831 minted for the cone swap, W2792 back to ready behind a lowering entry, github told [blocked by W2831]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T12:30:41Z  tick  W2831 advanced  unblock   "first lowering entry built and measured (shaclcache takes TYPE_CHECKING from nemik._typing, codon-walls 772 to 771 by codon_walls.py), merged with W2792 and W2819 into tree 194bfe79 with no conflict, first combined presubmit failed test_test_inputs (the calibration test's tools data entry missing in BUILD.bazel), stopped and fixed, rerun waits on the heavy slot (b45trlt1e), inbound clean [blocked by W2792]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T12:33:18Z  interrupt W2832 minted    -         "The edit hook's ruff config (py313, no typing-modules) refuses a TYPE_CHECKING swap in a module with no future-annotations import: align it or state the rule"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2831
+2026-12-10T12:48:17Z  status W2818 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T12:48:34Z  status W2819 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T13:30:35Z  tick  W2831 advanced  unblock   "calibration test fixed (KNOWN_GAPS now applied), shaclcache census text refreshed to the cast error, 4 cheap checks pass, W2338 staged onto the stack, heavy presubmit running with one test_layout dark-contrast failure unexplained [blocked by W2792]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T13:32:58Z  status W2338 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T13:46:03Z  status W2384 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T13:48:01Z  interrupt W2833 minted    -         "web labelInk reads luminance 0 until core.wasm loads, so a dark-theme card read before the load fails the 4.5:1 test (a race)"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2831
+2026-12-10T13:49:24Z  status W2338 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T13:50:01Z  status W2772 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T14:10:04Z  tick  W2834 minted    -         "Retro: off-round stack W2792, W2831 left the published round"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2792
