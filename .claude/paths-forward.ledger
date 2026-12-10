@@ -9452,3 +9452,38 @@
 2026-12-10T13:49:24Z  status W2338 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
 2026-12-10T13:50:01Z  status W2772 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
 2026-12-10T14:10:04Z  tick  W2834 minted    -         "Retro: off-round stack W2792, W2831 left the published round"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2792
+2026-12-10T14:22:32Z  tick  W2832 advanced  unblock   "named the hook's TC004 cause (py313 target pinned by W2362, fix is the file's future import), applied it to tests/test_layout.py with the W2833 diagnostic, second presubmit green tree 7ff4e3d6 rc 0 (bdn1eihhp line 72), combined stack submitted and admitted off-round, gating [blocked by W2833]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T14:24:17Z  status W2338 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T14:53:25Z  tick  W2317 advanced  sweep     "W2317 rebased tree fa7a08ac, probe-compiled under the pinned codon, bazel //:test_waist passes (bf9rx5wbj); W2388 merge-clean and re-aimed; W2499 dropped as superseded by W2785; W2831 stack still in flight at the door [blocked by W2831]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T14:55:11Z  interrupt W2835 minted    -         "mikemol-paths-forward --drop leaves the dropped card's enables edges, only the tick-close check names them (W2499, W2581)"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2317
+2026-12-10T14:55:31Z  status W2388 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T15:10:02Z  status W2394 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T15:27:48Z  tick  W2833 advanced  sweep     "load samples at stamps 1558 s apart show the gate server at about 12 percent of one core, the box not CPU-loaded while the W2831 stack is in flight 1.4 h; W2394 merge-clean and blocked on W2831; watchdog restarted twice [blocked by W2831]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T15:52:14Z  tick  W2833 advanced  collapse  "peer-read load series (load1 72-154 over the red, 45-83 over the green, md127 saturated) recorded as context not mechanism; gate server identified by output_base and still running tests at 14 percent of a core; W2448 merge-clean; W2831 gate still inflight [blocked by W2831]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T15:54:10Z  status W2486 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T16:13:13Z  status W2831 ready>landed writer    "ready -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T16:13:19Z  status W2792 ready>landed writer    "ready -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T16:13:20Z  status W2818 working>landed writer    "working -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T16:13:21Z  status W2819 working>landed writer    "working -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T16:13:22Z  status W2338 working>landed writer    "working -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T16:13:35Z  status W2384 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T16:13:36Z  status W2772 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T16:13:37Z  status W2388 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T16:13:38Z  status W2394 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T16:13:39Z  status W2486 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T16:27:35Z  tick  W2831 advanced  unblock   "the combined stack landed (b1c74e7d to f64735f8, gate green, 596 tests pass, 6201 s wall on a saturated disk, guard did not end it); five cards blocked on it lifted to ready; W2833 stays open, diagnostic landed [blocked by W2833]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T16:34:31Z  tick  W2836 minted    -         "Pay codon-baseline's owed 2 by finding a baseline module that nothing imports, or whose whole import chain compiles under codon"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=nemik:W2384
+2026-12-10T17:01:48Z  tick  W2836 advanced  unblock   "pace read 16:52:50Z: codon-baseline owes 2 (118 left); probed waitlog, alarm, withheld, score, cards, idle: each has a second blocker, so no one-line fix; minted W2836 enabling the seven cards that ride the next stack; R572 added [blocked by W2384]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T17:04:45Z  status W2491 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T17:17:21Z  interrupt W2837 minted    -         "Decide the codon-baseline paydown: delete one of six test-and-entry-point-only commands, or compile a whole chain; owner nemik, due 2026-12-11"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T17:18:07Z  interrupt W2838 minted    -         "Repin the vendored mikemol wheels to mtools da4c84bd6 (W3488, the edit hook's house ruff and mypy pair): a repin-only stack, admitted under clause R"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T17:18:15Z  status W2524 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T17:20:28Z  status W2838 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T17:20:36Z  status W2528 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T17:32:46Z  status W2836 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T17:32:48Z  status W2837 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T17:50:49Z  status W2530 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T17:51:49Z  tick  W2838 advanced  unblock   "repin to mtools da4c84bd6 applied in a scratch worktree, tree 5755e78b named in refs/wip/w2838-repin (1eb20aa8), presubmit b8f3t03ta running; codon paydown priced: pendingdeliver is live under a luthen timer, W2836 and W2837 blocked on github:W420 [blocked by W2384]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T18:20:18Z  tick  W2838 advanced  unblock   "repin presubmit alive and advancing at 60 min wall (server CPU 4:50 to 6:52 over 22 min), no tree line yet; nudged github on W420 for luthen's pending-deliver unit; no unclaimed asks, no landings [blocked by W2384]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T18:23:32Z  status W2533 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-10T18:54:32Z  tick  W2838 advanced  unblock   "repin presubmit advancing: 609 finished test summaries at 18:54:21Z (124 at 18:28:19Z, 131 at 18:31:15Z), no tree line yet; no unclaimed asks, no landings; nudge on github:W420 stands [blocked by W2384]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
