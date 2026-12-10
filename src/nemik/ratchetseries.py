@@ -148,6 +148,38 @@ def _hold(
                 held[when] = mine
 
 
+def _confirmed(
+    held: dict[int, tuple[int, int]], landed: dict[int, tuple[int, int]]
+) -> dict[int, tuple[int, int]]:
+    """Drop each fall only a gate saw, until a landing confirms it (nemik:W2792).
+
+    A gate can be refused or withdrawn after it has sent a lower count, and that count is not the
+    repo's. After the first landed sample, a count below the last landed one is kept only when a
+    later landing says that count or lower, so a landing that sent nothing is covered by the next.
+    Older samples, and every sample of a ratchet with no landed one, are kept.
+
+    Args:
+        held: The ratchet's samples of both stages, by time.
+        landed: Its stage=landed samples alone, by time.
+
+    Returns:
+        The samples that count.
+
+    """
+    marks = sorted(landed.items())
+    out: dict[int, tuple[int, int]] = {}
+    for when, sample in sorted(held.items()):
+        before = [mark[1] for at, mark in marks if at < when]
+        if (
+            when in landed
+            or not before
+            or sample[1] >= before[-1]
+            or any(mark[1] <= sample[1] for at, mark in marks if at > when)
+        ):
+            out[when] = sample
+    return out
+
+
 def _export_rows(
     text: str,
 ) -> tuple[list[tuple[str, str, list[int], int]], dict[str, int]]:
@@ -164,6 +196,7 @@ def _export_rows(
     # read as a series that ended, and every row went unknown.
     merged: dict[tuple[str, str], dict[int, tuple[int, int]]] = {}
     gate_end: dict[tuple[str, str], int] = {}
+    landed: dict[tuple[str, str], dict[int, tuple[int, int]]] = {}
     for line in text.splitlines():
         if not line.strip():
             continue
@@ -191,6 +224,11 @@ def _export_rows(
             if tree.string(metric, "stage") != LANDED:
                 last = gate_end.get((repo, ratchet), NO_END)
                 gate_end[repo, ratchet] = max(last, _last_stamp(tree, stamps))
+            else:
+                marks = landed.setdefault((repo, ratchet), {})
+                _hold(marks, tree, stamps, values, declared)
+    for key, marks in landed.items():
+        merged[key] = _confirmed(merged[key], marks)
     return _rows_of(merged, gate_end)
 
 
