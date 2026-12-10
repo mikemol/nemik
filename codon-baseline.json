@@ -93,23 +93,23 @@
  },
  "mspdi": {
   "as_written": "no module named '__future__'",
-  "stripped": "no module named 'xml.etree.ElementTree'"
+  "stripped": "no module named 'xml.parsers'"
  },
  "outbox": {
   "as_written": "no module named 'rdflib'",
   "stripped": "no module named 'rdflib'"
  },
  "overlaps": {
-  "as_written": "no module named '__future__'",
-  "stripped": "no module named 'subprocess'"
+  "as_written": "syntax error, unexpected ','",
+  "stripped": "syntax error, unexpected ','"
  },
  "pacing": {
   "as_written": "no module named '__future__'",
   "stripped": "no module named 'argparse'"
  },
  "pdf": {
-  "as_written": "no module named 'argparse'",
-  "stripped": "no module named 'argparse'"
+  "as_written": "no module named 'tempfile'",
+  "stripped": "no module named 'tempfile'"
  },
  "pendingdeliver": {
   "as_written": "no module named 'argparse'",
@@ -117,7 +117,7 @@
  },
  "pins": {
   "as_written": "no module named '__future__'",
-  "stripped": "no module named 'argparse'"
+  "stripped": "no module named 'tomllib'"
  },
  "projection": {
   "as_written": "class decorator got unexpected argument",
@@ -157,7 +157,7 @@
  },
  "shaclcache": {
   "as_written": "no module named '__future__'",
-  "stripped": "no module named 'contextlib'"
+  "stripped": "cannot import name 'cast' from 'typing'"
  },
  "shaclinc": {
   "as_written": "no module named '__future__'",
@@ -181,7 +181,7 @@
  },
  "staticserve": {
   "as_written": "no module named '__future__'",
-  "stripped": "no module named 'argparse'"
+  "stripped": "no module named 'http.server'"
  },
  "trs": {
   "as_written": "no module named '__future__'",
@@ -228,11 +228,11 @@
   "stripped": "no module named 'collections.abc'"
  },
  "witnesses": {
-  "as_written": "no module named '__future__'",
-  "stripped": "no module named 'subprocess'"
+  "as_written": "syntax error, unexpected '='",
+  "stripped": "syntax error, unexpected '='"
  },
  "witnesses_cli": {
   "as_written": "no module named '__future__'",
-  "stripped": "no module named 'importlib.metadata'"
+  "stripped": "cannot import name 'endpoint' from 'nemik.__init__'"
  }
 }
