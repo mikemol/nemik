@@ -25,7 +25,11 @@ WORKDIR /app
 COPY pyproject.toml uv.lock ./
 COPY vendor ./vendor
 COPY src ./src
-RUN uv sync --frozen --no-dev
+# nemik:W2611: the project is installed as a built wheel in the venv, not as an editable link back to
+# /app/src, so the pod runs the package it was built from and nemik-collapse prints no editable warning.
+# The wheel build force-includes skills/nemik (pyproject, nemik:W2386), so that one directory is copied here.
+COPY skills/nemik ./skills/nemik
+RUN uv sync --frozen --no-dev --no-editable
 # nemik:W2161: the interpreter that runs is checked by its behaviour, not by trusting the digest: a
 # 3.14.7 or newer with the generational collector, or the build stops here.
 COPY tools/interpreter_floor.py ./tools/interpreter_floor.py
