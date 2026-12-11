@@ -94,4 +94,9 @@ if [ -n "$nemik_changed" ]; then
 		exit 1
 	fi
 fi
-MIKEMOL_REAL_ROOT="$real_root" exec "$real_root/tools/gate_staged.sh"
+# nemik:W2090: the gate script runs from the hook's cwd, as tools/nemik_src.py does above. Under
+# mikemol-commit that is the snapshot of the STAGED tree, so a stack that changes the gate is gated
+# by the gate it brings; real_root holds HEAD's files, and its copy ran the OLD gate (a new step
+# first ran on the next commit, nemik:W2115). The script finds the real checkout itself through
+# MIKEMOL_REAL_ROOT, and run by plain git the cwd is the checkout, so nothing changes there.
+MIKEMOL_REAL_ROOT="$real_root" exec tools/gate_staged.sh

@@ -9568,3 +9568,13 @@
 2026-12-11T07:43:40Z  status W2602 working>landed writer    "working -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
 2026-12-11T07:43:49Z  status W2839 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
 2026-12-11T07:59:36Z  tick  W2617 advanced  sweep     "W2602 landed d3f9b1bc, W2839 resubmitted and inflight, W2840's ask rewritten from the measured pace flips, W2617 read per-unit CPU from systemd [blocked by W2839]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T08:05:08Z  status W2608 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T08:05:08Z  status W2610 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T08:05:08Z  status W2611 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T08:05:08Z  status W2616 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T08:16:45Z  status W2608 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T08:29:58Z  status W2610 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T08:33:00Z  status W2839 working>landed writer    "working -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T08:35:11Z  status W2384 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T08:39:35Z  status W2090 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T08:39:40Z  interrupt W2850 minted    -         "Retro: off-round stack W2090 left the published round"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2090

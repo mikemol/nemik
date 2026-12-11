@@ -103,3 +103,47 @@ def test_the_hook_refuses_when_bazel_is_absent(tmp_path: Path) -> None:
 def test_the_hook_names_bazel_in_code_not_only_comments() -> None:
     """The hook names bazel in code not only comments."""
     assert any("bazel" in line for line in _code(HOOK))
+
+
+GATE_SCRIPT = "tools/gate_staged.sh"
+
+
+def _script(path: Path, word: str) -> None:
+    """Write a gate script that says one word and succeeds, executable."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(f"#!/bin/sh\necho {word}\n", encoding="utf-8")
+    path.chmod(0o755)
+
+
+def test_the_gate_that_runs_is_the_snapshots_not_the_real_roots(tmp_path: Path) -> None:
+    """nemik:W2090: the commit that adds a gate step is gated WITH that step.
+
+    mikemol-commit runs the hook in a snapshot of the staged tree while MIKEMOL_REAL_ROOT names the
+    checkout, which holds HEAD's files. The hook exec'd the real root's gate script, so a stack
+    that changed tools/gate_staged.sh was gated by the OLD one and the new step first ran on the
+    next commit (it failed open for one commit: nemik:W2115). The real root here carries an old
+    gate script and the snapshot a new one; the new one must be the one that runs.
+
+    MUTANT: `exec "$real_root/tools/gate_staged.sh"` ran the real root's, printing OLD.
+    """
+    real = tmp_path / "real"
+    snapshot = tmp_path / "snapshot"
+    _script(real / GATE_SCRIPT, "OLD")
+    _script(snapshot / GATE_SCRIPT, "NEW")
+    (real / "pyproject.toml").write_text("[project]\nname = 'x'\n", encoding="utf-8")
+    (real / ".claude").mkdir()
+    (real / ".claude" / "paths-forward.json").write_text("{}\n", encoding="utf-8")
+    ident = ["-c", "user.name=t", "-c", "user.email=t@t"]
+    for args in (["init", "-q"], ["add", "-A"], [*ident, "commit", "-q", "-m", "x"]):
+        done = capture(["git", "-C", str(real), *args])
+        assert done.returncode == 0, done.stderr
+    fake = tmp_path / "bin"
+    _script(fake / "bazel", "bazel")
+    env = {
+        "PATH": f"{fake}:/usr/bin:/bin",
+        "MIKEMOL_REAL_ROOT": str(real),
+        "TMPDIR": str(tmp_path),
+    }
+    run = capture(["/bin/sh", str(HOOK)], env=env, cwd=snapshot)
+    assert run.returncode == 0, run.stderr
+    assert run.stdout.split() == ["NEW"]
