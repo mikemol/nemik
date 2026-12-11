@@ -16,13 +16,19 @@ OLDEST_BLOCK_TICKS = 9
 TWO_REASONS = 2
 
 
+def _card(cite: str, state: str, ticks_blocked: int = 0) -> Card:
+    made = Card(cite, state, "", [], [])
+    made.set_ticks(ticks_blocked)
+    return made
+
+
 def test_signals_from_cards_alone() -> None:
     """Signals from cards alone."""
     cards = {
-        "r:W1": Card("r:W1", "blocked", "", (), (), ticks_blocked=9),
-        "r:W2": Card("r:W2", "ready", "", (), ()),
-        "r:W3": Card("r:W3", "done", "", (), ()),
-        "s:W1": Card("s:W1", "blocked", "", (), (), ticks_blocked=99),
+        "r:W1": _card("r:W1", "blocked", 9),
+        "r:W2": _card("r:W2", "ready"),
+        "r:W3": _card("r:W3", "done"),
+        "s:W1": _card("s:W1", "blocked", 99),
     }
     asks: list[AskRow] = [
         {"category": "needs-you", "ref": "r:W1"},

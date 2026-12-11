@@ -17,12 +17,13 @@ from typing import TYPE_CHECKING, NamedTuple, cast
 
 from nemik import tomlview
 from nemik.blocks import operator_asks
-from nemik.cards import Card, cards
+from nemik.index import cards
 
 if TYPE_CHECKING:
     from rdflib import Graph
 
     from nemik.blocks import AskRow
+    from nemik.cards import Card
 
 STATUSES = ("green", "amber", "red")
 SIGNALS = ("blocked_share", "oldest_block_ticks", "asks_owed")

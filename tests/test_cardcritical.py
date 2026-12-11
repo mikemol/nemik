@@ -10,8 +10,8 @@ from rdflib import Graph, Literal, URIRef
 
 from nemik.adapter import NEMIK, OSLC_CM, STATE, waypoint_uri
 from nemik.cardcritical import cycles_of
-from nemik.cards import cards
 from nemik.critical import cycles
+from nemik.index import cards
 
 DEEP = 3000  # a chain longer than a recursive walk would take
 CARDS = 3  # the cards of the small graphs checked over every edge set

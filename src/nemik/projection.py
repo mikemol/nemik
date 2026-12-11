@@ -23,10 +23,12 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
-from nemik.cards import Card, cards
+from nemik.index import cards
 
 if TYPE_CHECKING:
     from rdflib import Graph
+
+    from nemik.cards import Card
 
 
 @dataclass(frozen=True)

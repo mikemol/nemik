@@ -25,7 +25,9 @@ def card(symbol: str, state: str, ticks: int = 0) -> Card:
         The card.
 
     """
-    return Card(f"alpha:{symbol}", state, "t", (), (), ticks)
+    made = Card(f"alpha:{symbol}", state, "t", [], [])
+    made.set_ticks(ticks)
+    return made
 
 
 def judged(cards: list[Card], owed: int) -> tuple[str, float, int, list[str]]:

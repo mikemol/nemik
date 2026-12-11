@@ -20,8 +20,10 @@ from __future__ import annotations
 import weakref
 
 from rdflib import URIRef
+from rdflib.namespace import DCTERMS
 
 from nemik._typing import TYPE_CHECKING
+from nemik.cards import Card
 from nemik.vocab import BASE, NEMIK_BASE, OSLC_CM_BASE
 
 if TYPE_CHECKING:
@@ -29,14 +31,50 @@ if TYPE_CHECKING:
     from rdflib.term import Node
 
     from nemik.blocks import AskRow
-    from nemik.cards import Card
     from nemik.score import Weights
 
 STATE = URIRef(OSLC_CM_BASE + "state")
 ENABLES = URIRef(NEMIK_BASE + "enables")
 WAITS_FOR = URIRef(NEMIK_BASE + "waitsFor")
+TICKS_BLOCKED = URIRef(NEMIK_BASE + "ticksBlocked")
 DONE = URIRef(NEMIK_BASE + "Done")
 BLOCKED = URIRef(NEMIK_BASE + "Blocked")
+
+
+def cards(g: Graph) -> dict[str, Card]:
+    """Read every card in `g` into plain data, by cite: the card layer's one use of rdflib.
+
+    nemik:W518: inside one build's `indexed()` scope it is read once per graph and shared (the
+    dict is copied), where health and critical each asked for it again. nemik:W2602: it lives here,
+    not in nemik.cards, so that the record module compiles under Codon.
+
+    Returns:
+        The cards by cite; inside a scope, a copy of the shared read.
+
+    """
+    ix = index(g)
+    if ix is None:
+        return _read(g)
+    if ix.cards is None:
+        ix.cards = _read(g)
+    return dict(ix.cards)
+
+
+def _read(g: Graph) -> dict[str, Card]:
+    nodes = set(g.subjects(STATE, None))
+    out: dict[str, Card] = {}
+    for n in nodes:
+        state = str(g.value(n, STATE) or "").rsplit("#", 1)[-1].lower()
+        card = Card(
+            cite=ref_of(n),
+            state=state,
+            title=str(g.value(n, DCTERMS.title) or ""),
+            waits_for=sorted(ref_of(o) for o in g.objects(n, WAITS_FOR) if o in nodes),
+            enabled_by=sorted(ref_of(s) for s in g.subjects(ENABLES, n) if s in nodes),
+        )
+        card.set_ticks(int(str(g.value(n, TICKS_BLOCKED) or 0)))
+        out[card.cite] = card
+    return dict(sorted(out.items()))
 
 
 class Index:

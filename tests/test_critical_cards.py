@@ -17,7 +17,7 @@ def _card(
     waits: tuple[str, ...] = (),
     enabled_by: tuple[str, ...] = (),
 ) -> Card:
-    return Card(cite, state, "", tuple(waits), tuple(enabled_by))
+    return Card(cite, state, "", list(waits), list(enabled_by))
 
 
 def test_a_chain_and_a_tie_from_cards_alone() -> None:
