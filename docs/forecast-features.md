@@ -134,3 +134,27 @@ What is needed that is not there yet: a card's status at the moment the forecast
 `levels_at` does for counts), and an as-of replay to score the feature on issues already matured,
 which does not exist. Without a replay the test is forward again: issue with the feature, wait a day,
 score on discrimination beside the 2026-10-23 issue's 0.66 and 0.09.
+
+## Trial 3, scored (2026-11-22): not kept (nemik:W966)
+
+The issue made with the feature on 2026-10-24T15:12Z (1713 rows) matured. Scored read-only with
+`nemik-history --all --score` over a scratch copy of those rows, 571 matured rows:
+
+| horizon | discrimination | Brier | persistence | climatology |
+|---|---|---|---|---|
+| +1d | 0.39 | 0.122 | 0.067 | 0.062 |
+| +3d | 0.40 | 0.290 | 0.077 | 0.071 |
+| +7d | 0.42 | 0.403 | 0.105 | 0.094 |
+
+The 2026-10-23 issue, made without the feature, scored discrimination 0.66 (standard error 0.09).
+Brier skill against persistence and climatology is -0.83 to -3.28: both baselines beat the feature.
+
+Calibration is worst where the forecast is most confident. It said 0.62 and 0.00 happened (n 61, +1d),
+said 0.88 and 0.02 happened (n 153, +3d), said 0.95 and 0.07 happened (n 211, +7d). The confident rows
+are the wrong ones.
+
+By this page's own rule (keep a feature only if discrimination rises beyond noise) trial 3 is **not
+kept**: discrimination fell from 0.66 to 0.39 to 0.42, more than two standard errors. Caveat: the two
+issues cover different row populations, so this is two populations, not a paired test. The feature
+was reverted in 835373fb (nemik:W2526): `history.forecast_rows` gives a blocked card its place in the
+line again, and `issue_blocked` and `stint_share` are gone.
