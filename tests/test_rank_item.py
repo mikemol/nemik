@@ -106,6 +106,27 @@ def test_a_done_and_a_blocked_card_are_not_ranked_because_only_ready_cards_are(
     assert "it is blocked, and only ready cards are ranked" in _item(g, "W4", capsys)
 
 
+def test_item_reports_a_paydown_card_in_velocity_when_its_repo_is_behind(
+    capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """nemik:W2658: --item loads the bands the rank does, with the behind-ratchet set."""
+    g = _fixture()
+    n = _card(g, "W6", "ready")
+    g.add((n, NEMIK.touches, Literal("file:codon-baseline.json")))
+
+    def calm(_repo: str) -> list[str]:
+        return []
+
+    def behind(_repo: str) -> list[str]:
+        return ["file:codon-baseline.json"]
+
+    monkeypatch.setattr(rank, "behind_files", calm)
+    assert "pays down" not in _item(g, "W6", capsys)
+    monkeypatch.setattr(rank, "behind_files", behind)
+    out = _item(g, "W6", capsys)
+    assert "pays down file:codon-baseline.json, which is behind" in out
+
+
 def test_a_working_card_is_listed_only_when_the_round_asks_for_the_working() -> None:
     """The same switch `rank` has: with_working adds the cards in progress."""
     g = Graph()

@@ -933,7 +933,8 @@ def _report_item(g: Graph, args: Options) -> None:
         say(f"rank: {args.item} is not a waypoint in any workstream")
         raise SystemExit(2)
     vec = str(g.value(n, NEMIK.vector) or "") or None
-    bands = load_bands()
+    # nemik:W2658: the same bands `_rows` ranks with, so a paydown card reports velocity here too.
+    bands = load_bands().watching(frozenset(behind_files(repo_)))
     b, why = placed(g, n, bands.chained(gate_chain(g, bands)))
     say(f"{args.item}  {_state_name(g, n)}  {b}  ({why})  {vec or 'no vector'}")
     # nemik:W2321: the band says where a card would sit; whether it is in the list at all is a
