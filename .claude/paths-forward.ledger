@@ -9677,3 +9677,35 @@
 2026-12-11T20:28:12Z  status W2646 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
 2026-12-11T20:30:49Z  status W2646 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
 2026-12-11T20:35:41Z  status W2646 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T20:58:57Z  status W2657 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T21:04:05Z  status W2658 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T21:05:14Z  status W2870 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T21:13:54Z  status W2659 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T21:28:41Z  status W2666 ready>done writer    "ready -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T21:47:06Z  status W2405 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T21:49:34Z  status W2667 ready>done writer    "ready -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T21:54:45Z  status W966 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T21:57:11Z  status W2405 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T21:58:21Z  status W2405 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T22:03:38Z  status W976 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T22:05:43Z  status W2871 working>landed writer    "working -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T22:10:54Z  status W2874 blocked>working writer    "blocked -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T22:16:20Z  interrupt W2876 minted    -         "Retro: off-round stack W2874, W966 left the published round"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2874
+2026-12-11T22:16:54Z  status W2872 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T22:19:06Z  status W985 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T22:25:17Z  status W994 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T22:32:45Z  status W1016 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T22:38:29Z  status W1522 ready>done writer    "ready -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T22:41:10Z  status W1549 ready>done writer    "ready -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T22:58:56Z  status W1676 ready>done writer    "ready -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T23:01:31Z  interrupt W2877 minted    -         "test_load_overlap case b recorded 11 failed piece fetches where the server refuses 10: find the 11th failure and make the count deterministic"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2874
+2026-12-11T23:06:11Z  status W1759 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T23:09:11Z  status W1762 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T23:11:10Z  status W1839 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T23:17:05Z  interrupt W2878 minted    -         "Split nemik.index: cards(), _read and the graph-reading builder move to a graph adapter module, index.py keeps Scope and Index over plain keys"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W1845
+2026-12-11T23:17:16Z  status W1845 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T23:22:56Z  status W1872 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T23:30:22Z  status W1956 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T23:36:31Z  status W1985 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T23:44:48Z  status W2036 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T23:51:34Z  interrupt W2879 minted    -         "Retro: off-round stack W2874, W2877, W966 left the published round"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2874

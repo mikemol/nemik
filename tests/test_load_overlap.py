@@ -11,7 +11,6 @@ import threading
 import time
 from collections import Counter
 from pathlib import Path
-from typing import TYPE_CHECKING
 
 import pytest
 import webpage
@@ -27,9 +26,6 @@ from playwright.sync_api import Error as PlaywrightError
 
 from nemik.serve import PageServer, build_static
 
-if TYPE_CHECKING:
-    from collections.abc import Iterator
-
 FLEET = Path(__file__).parent / "fixtures" / "fleet"
 POLL_MS = 60_000
 TWO_LOADS = 2  # the first load and the one the poll tick starts
@@ -37,6 +33,10 @@ PIECE = re.compile(r"/graph/(?!_)[^/]+\.json$")
 FAILED_AT_FIRST = 10  # how many of the first round's piece requests the server refuses
 DATA_DRAWN = "() => typeof data !== 'undefined' && data"
 ASKED = "() => [...window.__pieceFetches]"
+# a page's scripts run in order, so under load pieces.js may not have defined these yet when the
+# first wait is evaluated: reading `.length` of undefined threw there (nemik:W2877, 1 in 60)
+BEGUN = "() => (window.__pieceFetches || []).length > 1"
+FAILED_ONCE = "() => (window.__pieceFailures || []).length > 0"
 ATTEMPTS = 2  # the old fetch and the one the moved hash asked for
 ONE = "aeternum"  # a repo of the fixture fleet, whose piece the late-failure case moves
 KEPT = f"() => Object.keys(pieceCache).some(k => k.endsWith('graph/{ONE}.json'))"
@@ -45,11 +45,15 @@ WAITS = 2000  # evaluations a held request may take to reach the route handler
 
 
 @pytest.fixture()
-def served(tmp_path: Path) -> Iterator[str]:
+def served(tmp_path: Path) -> object:
     """Serve a static build of the fixture fleet on a port the server picks.
 
+    Annotated `object`, not Iterator[str] (nemik:W2877): the edit hook's ruff (py313) wants the
+    Iterator import at run time and the ratchet's (py314) wants it under TYPE_CHECKING, so no
+    import satisfies both. The tests take the yielded address as a `str` parameter.
+
     Yields:
-        The server's address.
+        The server's address, a str.
 
     """
     withheld = tmp_path / "withheld.json"
@@ -97,10 +101,16 @@ def _asked(page: Page) -> list[str]:
 def test_a_poll_tick_during_a_load_fetches_no_piece_twice(served: str) -> None:
     """Hold the first load's pieces, let the 60 s poll tick, release: each piece was asked once."""
     held: list[Route] = []
+    released: list[bool] = []
     rounds: list[str] = []
 
     def hold(route: Route) -> None:
-        held.append(route)
+        # a request that reaches the route after the release must go through too, or the page
+        # waits for it forever (nemik:W2877: one run in twenty hung there under load)
+        if released:
+            route.continue_()
+        else:
+            held.append(route)
 
     def count(request: Request) -> None:
         if request.url.endswith("/hashes.json"):
@@ -114,9 +124,10 @@ def test_a_poll_tick_during_a_load_fetches_no_piece_twice(served: str) -> None:
         page.on("request", count)
         webpage.watch(page)
         page.goto(served)
-        webpage.until(page, "() => window.__pieceFetches.length > 1")
+        webpage.until(page, BEGUN)
         page.clock.run_for(POLL_MS + 1000)
-        webpage.until(page, "() => window.__pieceFetches.length > 1")
+        webpage.until(page, BEGUN)
+        released.append(True)
         for route in held:
             route.continue_()
         webpage.until(page, DATA_DRAWN)
@@ -147,7 +158,7 @@ def test_pieces_the_server_refuses_once_are_asked_again_by_the_next_round(
         page.route(PIECE, refuse_first)
         webpage.watch(page)
         page.goto(served)
-        webpage.until(page, "() => window.__pieceFetches.length > 1")
+        webpage.until(page, BEGUN)
         page.clock.run_for(POLL_MS + 1000)
         webpage.until(page, DATA_DRAWN)
         fetched = _asked(page)
@@ -162,7 +173,14 @@ def test_pieces_the_server_refuses_once_are_asked_again_by_the_next_round(
 
 
 def _wait_held(page: Page, held: list[Route], count: int) -> None:
-    """Let the page run until the route has held `count` requests."""
+    """Let the page run until the route has held `count` requests.
+
+    The page is waited on first, by its own record of the fetches (nemik:W2877: a fixed number of
+    evaluations ran out on a host loaded by sixty parallel runs, before the page had asked at all);
+    the evaluations after that only let the request travel from the page to the route handler.
+    """
+    mine = f"(window.__pieceFetches || []).filter(k => k.endsWith('graph/{ONE}.json'))"
+    webpage.until(page, f"() => {mine}.length >= {count}")
     for _ in range(WAITS):
         if len(held) >= count:
             return
@@ -204,7 +222,7 @@ def test_an_old_fetch_failing_late_does_not_drop_the_newer_entry(
         webpage.evaluate_value(page, START_LOAD)
         _wait_held(page, held, ATTEMPTS)
         held[0].abort()
-        webpage.until(page, "() => window.__pieceFailures.length > 0")
+        webpage.until(page, FAILED_ONCE)
         kept = webpage.evaluate_value(page, KEPT)
         held[1].continue_()
         webpage.until(page, DATA_DRAWN)
