@@ -22,7 +22,6 @@ import json
 import os
 import time
 from importlib.metadata import PackageNotFoundError, version
-from importlib.resources import files
 from pathlib import Path
 from typing import cast
 
@@ -31,6 +30,7 @@ from rdflib.util import from_n3
 
 from nemik import flow, shaclinc
 from nemik.exact import Rat
+from nemik.packaged import files
 
 FORMAT = 3  # nemik:W2357: each result carries its source shape
 NAME = "build-caches.json"

@@ -98,6 +98,7 @@ NEMIK_PY = [
     "src/nemik/pacewiden.py",
     "src/nemik/pacewrite.py",
     "src/nemik/pacing.py",
+    "src/nemik/packaged.py",
     "src/nemik/parity.py",
     "src/nemik/passcount.py",
     "src/nemik/paydownrank.py",

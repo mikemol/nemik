@@ -18,7 +18,6 @@ from __future__ import annotations
 import operator
 import re
 import tomllib
-from importlib.resources import files
 from typing import TYPE_CHECKING, TypedDict
 
 from mikemol.frontier.walk import frontier as walk
@@ -27,6 +26,7 @@ from rdflib.namespace import DCTERMS, PROV, XSD
 
 from nemik.adapter import BASE, NEMIK, OPERATOR, OSLC_CM
 from nemik.index import index
+from nemik.packaged import files
 from nemik.salience import audit
 from nemik.tomlview import strings, table
 

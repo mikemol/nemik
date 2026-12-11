@@ -16,7 +16,6 @@ import argparse
 import json
 import tomllib
 from datetime import UTC, datetime
-from importlib.resources import files
 from pathlib import Path
 from typing import NamedTuple
 
@@ -25,6 +24,7 @@ from rdflib.namespace import DCTERMS
 
 from nemik.adapter import waypoint_uri
 from nemik.check import survey
+from nemik.packaged import files
 from nemik.queuefiles import default_root
 from nemik.rank import fleet_repos, load_composition, rank
 from nemik.say import say

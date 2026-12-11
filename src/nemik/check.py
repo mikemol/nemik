@@ -21,7 +21,6 @@ import sys
 import time
 import tomllib
 from datetime import UTC, datetime
-from importlib.resources import files
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -77,6 +76,7 @@ from nemik.letters import (
     split_orphans,
 )
 from nemik.marks import MARKS, bad_instants, mark_source, marks_from_text
+from nemik.packaged import files
 from nemik.queuefiles import LEDGER, QUEUE, default_root, workstream_files
 from nemik.realize import policy_version, runtime_valid, verdicts
 from nemik.realize import rows as realize_rows

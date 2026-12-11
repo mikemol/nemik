@@ -326,6 +326,7 @@ TESTS_PY = [
     "tests/test_pacerun.py",
     "tests/test_pacewrite.py",
     "tests/test_pacing.py",
+    "tests/test_packaged.py",
     "tests/test_page_chains.py",
     "tests/test_page_files.py",
     "tests/test_page_landings.py",

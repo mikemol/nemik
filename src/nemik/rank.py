@@ -17,7 +17,6 @@ import tempfile
 import tomllib
 from dataclasses import dataclass
 from fractions import Fraction
-from importlib.resources import files
 from pathlib import Path
 from typing import TYPE_CHECKING, NamedTuple, TypedDict
 
@@ -33,6 +32,7 @@ from nemik.critical import assume_done
 from nemik.exact import Rat
 from nemik.index import downstream_weight, open_card, ref_of, repo_of, successors
 from nemik.pacecli import behind_files, pace_exit, pace_process
+from nemik.packaged import files
 from nemik.queuefiles import QUEUE, default_root, workstream_files
 from nemik.realize import residue_gaps
 from nemik.roundcli import NO_LANDINGS, show_round, write_round_file

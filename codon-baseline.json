@@ -136,8 +136,8 @@
   "stripped": "no module named 'rdflib'"
  },
  "runrows": {
-  "as_written": "no module named 'importlib.resources'",
-  "stripped": "no module named 'importlib.resources'"
+  "as_written": "no module named '__future__'",
+  "stripped": "cannot import name 'TYPE_CHECKING' from 'typing'"
  },
  "salience": {
   "as_written": "class decorator got unexpected argument",

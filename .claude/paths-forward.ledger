@@ -9599,3 +9599,41 @@
 2026-12-11T10:59:09Z  status W2650 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
 2026-12-11T11:00:07Z  status W2814 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
 2026-12-11T11:00:13Z  interrupt W2856 minted    -         "Retro: off-round stack W2814 left the published round"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2814
+2026-12-11T11:21:39Z  status W2639 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T11:22:04Z  status W2635 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T11:59:32Z  interrupt W2857 minted    -         "W2636b: nemik-check takes an optional --round-file and names a repo with no ready fill, threaded through survey, the survey cache digest and a planted-fleet test"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2636
+2026-12-11T11:59:32Z  interrupt W2858 minted    -         "W2636c: the unit that runs nemik-check passes the round file it gives nemik-rank (luthen's host-side unit)"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2636
+2026-12-11T12:16:49Z  status W2814 working>landed writer    "working -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T12:17:01Z  status W2631 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T12:17:01Z  status W2650 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T12:17:02Z  status W2320 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T12:17:12Z  status W2320 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T12:18:00Z  status W2320 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T12:25:25Z  status W2631 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T12:31:43Z  status W2320 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T12:32:33Z  status W2631 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T12:50:08Z  interrupt W2859 minted    -         "Move the plain importlib.resources importers onto packaged.py in one stack, touching codon-walls.json"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2476
+2026-12-11T12:50:08Z  interrupt W2860 minted    -         "Move the four awkward importlib.resources importers onto packaged.py, each its own stack"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2476
+2026-12-11T12:50:08Z  interrupt W2861 minted    -         "Pay down codon-walls.json by the fall W2476's packaged.py stacks yield, and name this card as its paydown card"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2476
+2026-12-11T13:24:03Z  tick  W2859 advanced  unblock   "W2859 surveyed: 15 importers, 7 of the 8 files-importers map to packaged.text/raw, wcagjudge needs a path (W2860). W2631 and W2320 are door-refused and blocked on W2476, which is atomized to W2859 W2860 W2861. [blocked by W2476]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T13:31:30Z  status W2859 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T13:49:41Z  tick  W2859 advanced  unblock   "W2859 built: 14 importlib.resources readers import packaged.files, pinned refs/wip/w2859-importers f0d9dcdd, not yet run through bazel (the tick-open scan held the box). Next: nemik_src and codon_walls regen, then the walls census lint targets, then submit as W2861's paydown. [blocked by W2861]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T13:52:18Z  status W2637 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T13:56:52Z  status W2650 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T13:59:15Z  status W2638 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T14:02:08Z  status W2861 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T14:03:01Z  status W2860 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T14:07:49Z  status W2794 ready>done writer    "ready -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T14:25:24Z  status W2640 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T14:27:45Z  interrupt W2862 minted    -         "Answer github and luthen-observability: retire idle .nemik-*-wt worktrees and their bazel output bases so /var/lib/luthen/ephemeral keeps free inodes"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=inbox/2026-12-05-luthen-observability-123-idle-nemik-worktree-bazel-bases.md
+2026-12-11T14:28:06Z  status W2641 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T14:29:30Z  status W2012 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T14:47:13Z  status W2478 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T14:58:28Z  status W2642 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T15:22:25Z  status W2643 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T15:28:36Z  status W2644 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T15:47:38Z  status W2861 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T16:15:39Z  tick  W2842 advanced  unblock   "W2842 print case written in .nemik-w2861-wt tests/test_codon_census.py (NEMIK_CODON_SHOW=a,b compares those modules' current first errors to the baseline, writes nothing). W2861's gate refused on test_codon_wall_calibration: runrows and wcagjudge baseline text is stale. Next: heavy-slot run of the print case, then refresh those two rows in W2861's stack. [blocked by W2861]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T16:18:40Z  status W2861 blocked>working writer    "blocked -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T16:20:14Z  status W2645 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T16:23:18Z  interrupt W2863 minted    -         "Retro: off-round stack W2861 left the published round"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2861

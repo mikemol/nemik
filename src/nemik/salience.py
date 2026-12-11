@@ -16,7 +16,6 @@ from __future__ import annotations
 import tomllib
 from dataclasses import dataclass
 from fractions import Fraction
-from importlib.resources import files
 from typing import TYPE_CHECKING, NamedTuple
 
 from rdflib.namespace import PROV
@@ -25,6 +24,7 @@ from nemik.adapter import NEMIK, OSLC_CM
 from nemik.exact import Rat
 from nemik.flow import Flow, solve
 from nemik.index import downstream_weight, open_card, ref_of, repo_of, successors
+from nemik.packaged import files
 from nemik.score import Weights, load_weights
 from nemik.tomlview import table
 

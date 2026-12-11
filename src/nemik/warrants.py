@@ -11,10 +11,13 @@ parse as JSON-LD, or parses to no statements, is not guessed at: it is returned,
 marks the card.
 """
 
+from __future__ import annotations
+
 import json
 import tomllib
-from importlib.resources import files
 from typing import TYPE_CHECKING
+
+from nemik import packaged
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -33,7 +36,7 @@ def ruling_words(text: str | None = None) -> list[str]:
 
     """
     if text is None:
-        text = files("nemik.data").joinpath("rank-weights.toml").read_text()
+        text = packaged.text("rank-weights.toml")
     document: dict[str, object] = tomllib.loads(text)
     table = document.get("rulings")
     words = table.get("words") if isinstance(table, dict) else None

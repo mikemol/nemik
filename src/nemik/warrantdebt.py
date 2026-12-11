@@ -10,11 +10,13 @@ a commit in this repo does not control. Lower a repo's number in the same change
 cards; a repo absent from the table has a baseline of zero.
 """
 
+from __future__ import annotations
+
 import tomllib
 from collections import Counter
-from importlib.resources import files
 from typing import TYPE_CHECKING
 
+from nemik import packaged
 from nemik.adapter import NEMIK
 from nemik.blocks import ref
 
@@ -33,7 +35,7 @@ def baseline(text: str | None = None) -> dict[str, int]:
 
     """
     if text is None:
-        text = files("nemik.data").joinpath("rank-weights.toml").read_text()
+        text = packaged.text("rank-weights.toml")
     document: dict[str, object] = tomllib.loads(text)
     table = document.get("warrant_debt")
     found: dict[str, int] = {}

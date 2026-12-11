@@ -15,13 +15,13 @@ from __future__ import annotations
 import argparse
 import tomllib
 from datetime import UTC, datetime, timedelta
-from importlib.resources import files
 from pathlib import Path
 from typing import NamedTuple
 
 from rdflib import Graph
 from rdflib.namespace import DCTERMS
 
+from nemik import packaged
 from nemik.blocks import ref
 from nemik.check import survey
 from nemik.queuefiles import default_root
@@ -57,7 +57,7 @@ def limits(text: str | None = None) -> tuple[float, float, int]:
 
     """
     if text is None:
-        text = files("nemik.data").joinpath("rank-weights.toml").read_text()
+        text = packaged.text("rank-weights.toml")
     parsed: object = tomllib.loads(text)
     t = table(table(parsed).get("pacing"))
     return (

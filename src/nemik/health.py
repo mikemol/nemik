@@ -12,12 +12,12 @@ crossed a threshold.
 from __future__ import annotations
 
 import tomllib
-from importlib.resources import files
 from typing import TYPE_CHECKING, NamedTuple, cast
 
 from nemik import tomlview
 from nemik.blocks import operator_asks
 from nemik.index import cards
+from nemik.packaged import files
 
 if TYPE_CHECKING:
     from rdflib import Graph

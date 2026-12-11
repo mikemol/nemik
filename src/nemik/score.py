@@ -11,10 +11,11 @@ from __future__ import annotations
 
 import tomllib
 from dataclasses import dataclass
-from importlib.resources import files
 
 from mikemol.pathsforward.model import RefusedError
 from mikemol.pathsforward.vector import parse
+
+from nemik.packaged import files
 
 
 @dataclass(frozen=True)

@@ -25,7 +25,6 @@ import re
 import sys
 import time
 import tomllib
-from importlib.resources import files
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -38,6 +37,7 @@ from nemik import cachestore
 from nemik.adapter import ledger_graph
 from nemik.blocks import EXPLICIT, operator_asks, with_salience
 from nemik.check import survey
+from nemik.packaged import files
 from nemik.queuefiles import LEDGER, default_root, workstream_files
 from nemik.say import say, say_raw
 from nemik.tomlview import strings, table

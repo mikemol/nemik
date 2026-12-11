@@ -15,15 +15,17 @@ holds this reader to its verdicts on every shape W534 audited.
 isinstance, which is the boundary a Codon port keeps (nemik:W560).
 """
 
+from __future__ import annotations
+
 import json
 import re
 from datetime import datetime
-from importlib.resources import files
 from typing import TYPE_CHECKING
 
 from rdflib import RDF, Graph, Literal, URIRef
 from rdflib.namespace import PROV, RDFS, XSD
 
+from nemik import packaged
 from nemik.adapter import BASE, NEMIK, bind, stray_words
 
 if TYPE_CHECKING:
@@ -54,9 +56,7 @@ def _schema() -> dict[str, object]:
         TypeError: When the file does not hold a JSON object.
 
     """
-    loaded = decode(
-        files("nemik.data").joinpath("run-row.schema.json").read_text(encoding="utf-8")
-    )
+    loaded = decode(packaged.text("run-row.schema.json"))
     if not isinstance(loaded, dict):
         message = "run-row.schema.json is not a JSON object"
         raise TypeError(message)
