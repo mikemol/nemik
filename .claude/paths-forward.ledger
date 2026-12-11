@@ -9582,3 +9582,20 @@
 2026-12-11T08:47:56Z  status W2090 working>landed writer    "working -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
 2026-12-11T08:59:12Z  status W2611 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
 2026-12-11T09:00:50Z  status W2611 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T09:01:58Z  status W2320 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T09:28:46Z  interrupt W2851 minted    -         "W2616a: a pure impasse function over pace rows, paydown cards and waitsFor edges, planted-case tests red first, Codon-compilable"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2616
+2026-12-11T09:28:46Z  interrupt W2852 minted    -         "W2616b: wire the CrossRepoImpasse Warning into check._fleet_checks after _sla_findings with a planted-fleet test"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2616
+2026-12-11T09:28:46Z  interrupt W2853 minted    -         "W2616c: Codon census and baseline rows for the new impasse code, measured by the gate"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2616
+2026-12-11T09:30:28Z  status W2611 working>landed writer    "working -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T09:30:29Z  status W2320 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T09:51:20Z  status W2320 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T09:52:01Z  status W2320 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T10:23:32Z  tick  W2465 advanced  collapse  "W2611 and W2090 landed (9f0c5aa, 2ae100e); W2320 refused at the door for a retro-handoff fall nemik cannot make (kept 246, would drop 0), which W2465's own fix cannot clear either; W2616 atomized to W2851 (impasse.py written, test_impasse 1 of 1 passes, not red first), W2650 cherry-picked clean onto main [blocked by W2840]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T10:26:32Z  interrupt W2854 minted    -         "nemik-calendar-write is killed at its LimitCPU=600 in 9 of 12 runs in 3 h and never finishes those applies, so find why one apply costs 10 CPU minutes"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2617
+2026-12-11T10:26:53Z  interrupt W2855 minted    -         "nemik-export skips its fleet parse when the queue digest has not moved, as W2217 does for the round, since it runs back to back at about 5 CPU minutes a run"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2617
+2026-12-11T10:27:03Z  status W2617 ready>done writer    "ready -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T10:50:17Z  tick  W2814 advanced  collapse  "W2814: the vendored mtools sha da4c84b is the parent of W2937 (one second apart), so the door runs without W2937's own-id cap and W3486; a revendor to published head eab878db0 plans cleanly in dry run (11 wheels, pyproject, MODULE.bazel, uv.lock). W2617 done with W2854 and W2855 carded; W2320, W2650, W2851 wait on the owed row [blocked by W2465]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T10:55:07Z  status W2631 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T10:59:09Z  status W2650 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T11:00:07Z  status W2814 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T11:00:13Z  interrupt W2856 minted    -         "Retro: off-round stack W2814 left the published round"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2814
