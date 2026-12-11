@@ -68,8 +68,8 @@
   "stripped": "no module named 'argparse'"
  },
  "idle": {
-  "as_written": "no module named 'tomllib'",
-  "stripped": "no module named 'tomllib'"
+  "as_written": "no module named '__future__'",
+  "stripped": "cannot import name 'TYPE_CHECKING' from 'typing'"
  },
  "importer": {
   "as_written": "no module named '__future__'",
@@ -204,10 +204,6 @@
   "stripped": "syntax error, unexpected ','"
  },
  "warrantdebt": {
-  "as_written": "no module named 'tomllib'",
-  "stripped": "no module named 'tomllib'"
- },
- "warrants": {
   "as_written": "no module named 'tomllib'",
   "stripped": "no module named 'tomllib'"
  },

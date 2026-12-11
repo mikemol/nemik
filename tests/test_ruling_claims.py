@@ -2,6 +2,8 @@
 # Copyright (c) 2026 Mike Mol
 """nemik:W597: a card that claims an operator ruling in prose, with no warrant, is warned."""
 
+from __future__ import annotations
+
 import json
 from typing import TYPE_CHECKING
 
@@ -53,10 +55,9 @@ def _messages(tmp_path: Path, card: dict[str, object]) -> list[str]:
 
 
 def test_the_claim_phrases_are_declared_data() -> None:
-    """The phrases come from rank-weights.toml, and an absent table means none."""
+    """The phrases are lowercase and declared in nemik.rulingwords (tests/test_rulingwords.py)."""
     assert "operator ruling" in ruling_words()
-    assert ruling_words("x = 1\n") == []
-    assert ruling_words('[rulings]\nwords = ["Said So"]\n') == ["said so"]
+    assert all(word == word.lower() for word in ruling_words())
 
 
 def test_an_open_card_claiming_a_ruling_without_a_warrant_is_warned(

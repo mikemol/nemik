@@ -436,6 +436,7 @@ TESTS_PY = [
     "tests/test_ruff_ratchet.py",
     "tests/test_ruler_table.py",
     "tests/test_ruling_claims.py",
+    "tests/test_rulingwords.py",
     "tests/test_run_row_schema.py",
     "tests/test_run_words.py",
     "tests/test_runlogs.py",

@@ -132,6 +132,7 @@ NEMIK_PY = [
     "src/nemik/roundfile.py",
     "src/nemik/roundgauges.py",
     "src/nemik/roundof.py",
+    "src/nemik/rulingwords.py",
     "src/nemik/runlogs.py",
     "src/nemik/runrows.py",
     "src/nemik/salience.py",

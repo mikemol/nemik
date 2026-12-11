@@ -9637,3 +9637,43 @@
 2026-12-11T16:18:40Z  status W2861 blocked>working writer    "blocked -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
 2026-12-11T16:20:14Z  status W2645 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
 2026-12-11T16:23:18Z  interrupt W2863 minted    -         "Retro: off-round stack W2861 left the published round"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2861
+2026-12-11T16:23:37Z  status W2842 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T16:28:52Z  status W2000 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T16:46:55Z  status W2861 working>landed writer    "working -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T16:46:56Z  status W2859 working>landed writer    "working -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T17:21:11Z  tick  W2864 minted    -         "Answer github:W418: propose a larger paydown bundle with its cells, the size ceiling and the first cell, and say whether the shim walls open a ratchet file"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=github:W418
+2026-12-11T17:21:54Z  tick  W2752 advanced  unblock   "W2752: refs/review/w2752-r2 a36a7a0f cherry-picks clean onto a25ea02e, but the baseline tool prints 'kept 246, would drop 0' with the new shapes, so it does not pay retro-handoff-baseline.json (owed 1). Fall needs a baselined retro superseded with real handoff fields. Claimed github:W418's bundle ask as W2864. [blocked by W2476]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T17:22:09Z  status W2859 landed>done writer    "landed -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T17:24:28Z  interrupt W2865 minted    -         "Classify codon-baseline.json's 116 cells by first-error text into a data file beside the census, cheapest module first, and probe the first candidate in both modes"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2864
+2026-12-11T17:24:28Z  interrupt W2866 minted    -         "Group the 246 retro-handoff-baseline ids by owning repo with whether the instrument can now be run by self, and send github the grouping"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2864
+2026-12-11T17:24:28Z  interrupt W2867 minted    -         "Read W2603 and answer github whether the shim walls open their own ratchet file"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2864
+2026-12-11T17:30:00Z  prune W2637 edge-pruned writer    "nemik:W2859"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T17:30:00Z  status W2637 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T17:57:30Z  tick  W2865 advanced  collapse  "Classified the 58 baseline modules (116 cells) by wall count and wall incidence; shortlist of six 2-wall modules; probed waitlog and warrants as written [blocked by W2476]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T18:21:22Z  tick  W2865 advanced  collapse  "Re-ranked the 58 baseline modules by wall kind (no all-cheap module; warrants named, tomllib its one structural wall), closed the warrants mismatch with a stripped probe, pinned table and scripts at refs/wip/w2865-classes; W2866 and W2867 answers sent to github [blocked by W2866]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T18:24:17Z  interrupt W2868 minted    -         "Plan the tomllib shim: direct importer by git grep, minimal reader or build-time conversion, walls fall measured on a worktree edit, warrants as first whole module"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2865
+2026-12-11T18:24:18Z  interrupt W2869 minted    -         "Ask whether RetroHandoffProbeShape should read a handoff with residue none as not owed, measured on github's 15 ids, and whether that needs the operator"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2866
+2026-12-11T18:25:43Z  status W2869 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T18:51:33Z  tick  W2868 advanced  collapse  "Mapped the 13 direct tomllib importers and their TOML inputs, probed the two other one-wall modules stripped, stated the window arithmetic on W2476 (one warrants stack pays codon-baseline's owed 2); answered github's residue-none question and carded it as an operator decision [blocked by W2869]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T18:53:45Z  interrupt W2870 minted    -         "Convert packaged rank-weights.toml and bands.toml to build-time data Codon reads, with a test that it equals the TOML"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2868
+2026-12-11T18:53:45Z  interrupt W2871 minted    -         "Build the warrants stack in a worktree: packaged conversion, TYPE_CHECKING onto nemik._typing, future import dropped, so warrants compiles whole"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2868
+2026-12-11T18:53:45Z  interrupt W2872 minted    -         "Add a runtime TOML reader for the operator-side files (pins, check, calendars, vtodo) or leave them on tomllib"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2868
+2026-12-11T18:57:41Z  tick  W2873 minted    -         "Measure the guarded-import gap: codon-walls.json passes TYPE_CHECKING-guarded imports that Codon still resolves, hiding walls in baseline modules"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2871
+2026-12-11T18:59:27Z  tick  W2874 minted    -         "Land the retro-handoff baseline drop of six ids (github R102 R104 R106 R111 R112 R113) with tools/retro_handoff_baseline.py --write"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2866
+2026-12-11T19:24:05Z  tick  W2871 advanced  collapse  "Built the warrants edit in a worktree and probed it in a staged census tree: tomllib is not the only wall (packaged import form, guarded collections.abc, str | None); pinned at refs/wip/w2871-warrants; counted 40 guarded-import modules (W2873); built the six-id retro-handoff baseline drop (W2874) pinned at refs/wip/w2874-baseline [blocked by W2873]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T19:26:40Z  status W2871 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T19:26:49Z  status W2871 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T19:26:56Z  status W2874 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T19:28:09Z  status W2637 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T19:30:35Z  status W2874 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T19:30:44Z  interrupt W2875 minted    -         "nemik-rank --pace prints retro-handoff-baseline.json as owed 1 but the paydown door says NOT OWED, all ids another repo's; make the two agree"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2874
+2026-12-11T19:31:01Z  status W2871 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T19:34:07Z  status W2795 ready>done writer    "ready -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T19:51:59Z  status W2308 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T19:59:28Z  status W2871 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T19:59:28Z  status W2873 ready>done writer    "ready -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T20:19:53Z  status W2871 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T20:26:59Z  tick  W2873 advanced  collapse  "Measured which idioms Codon refuses (guarded collections.abc and rdflib, str | None; pathlib and json.loads pass), then built the warrants stack W2871 (typed rulingwords, attach moved to adapter) that drops warrants from the baseline by 2 cells and walls by 14; pinned at refs/wip/w2871-warrants, stack file written, cheap set and gate next [blocked by W2871]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T20:28:12Z  status W2646 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T20:30:49Z  status W2646 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T20:35:41Z  status W2646 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f

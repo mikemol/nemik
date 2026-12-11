@@ -441,11 +441,38 @@ def _add_wants(g: Graph, repo: str, node: URIRef, w: model.Json) -> None:
         g.add((node, NEMIK.wantText, Literal(want)))
 
 
+def _attach_warrants(g: Graph, w: model.Json) -> list[str]:
+    """Read a waypoint's `warrants` into the graph (nemik:W598).
+
+    Args:
+        g: The graph being built for the waypoint's queue.
+        w: The waypoint as its queue stores it.
+
+    Returns:
+        The start of each entry that did not parse as JSON-LD (empty when all did).
+
+    """
+    entries = w.get("warrants")
+    if not isinstance(entries, list):
+        return []
+    bad: list[str] = []
+    for entry in entries:
+        before = len(g)
+        try:
+            g.parse(data=json.dumps(entry), format="json-ld")
+        except (ValueError, TypeError, KeyError):
+            bad.append(str(entry)[:80])
+            continue
+        if len(g) == before:  # parsed, but said nothing: it is not a warrant
+            bad.append(str(entry)[:80])
+    return bad
+
+
 def _add_warrants(g: Graph, node: URIRef, w: model.Json) -> None:
     """Add the card's warrants, a ruling claim in prose, and its touches."""
     # nemik:W598: the card's warrants (PROV-O JSON-LD, mtools:W1384) join the graph; one
     # that does not parse is marked, not guessed at.
-    for bad in warrants.attach(g, w):
+    for bad in _attach_warrants(g, w):
         g.add((node, NEMIK.malformedWarrant, Literal(bad)))
     if warrants.claims_ruling(w):  # nemik:W597: an operator ruling in prose, no warrant
         g.add((node, NEMIK.claimsRuling, Literal("operator ruling in prose")))

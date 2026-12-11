@@ -5,7 +5,6 @@
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
   "rdflib": "reached",
-  "tomllib": "reached",
   "typing.cast": "reached",
   "urllib.parse": "reached"
  },
@@ -114,7 +113,6 @@
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
   "rdflib": "reached",
-  "tomllib": "reached",
   "typing.cast": "reached",
   "urllib.parse": "reached"
  },
@@ -171,7 +169,6 @@
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
   "rdflib": "reached",
-  "tomllib": "reached",
   "typing.cast": "reached",
   "urllib.parse": "reached"
  },
@@ -256,7 +253,6 @@
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
   "rdflib": "reached",
-  "tomllib": "reached",
   "typing.cast": "reached",
   "urllib.parse": "reached"
  },
@@ -339,7 +335,6 @@
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
   "rdflib": "reached",
-  "tomllib": "reached",
   "typing.cast": "reached",
   "urllib.parse": "reached"
  },
@@ -470,7 +465,6 @@
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
   "rdflib": "reached",
-  "tomllib": "reached",
   "typing.cast": "reached",
   "urllib.parse": "reached"
  },
@@ -480,7 +474,6 @@
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
   "rdflib": "reached",
-  "tomllib": "reached",
   "typing.cast": "reached",
   "urllib.parse": "reached"
  },
@@ -490,7 +483,6 @@
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
   "rdflib": "reached",
-  "tomllib": "reached",
   "typing.cast": "reached",
   "urllib.parse": "reached"
  },
@@ -563,7 +555,6 @@
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
   "rdflib": "reached",
-  "tomllib": "reached",
   "typing.cast": "reached",
   "urllib.parse": "reached"
  },
@@ -646,7 +637,6 @@
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
   "rdflib": "reached",
-  "tomllib": "reached",
   "typing.cast": "reached",
   "urllib.parse": "reached"
  },
@@ -758,10 +748,6 @@
   "urllib.parse": "reached",
   "weakref": "reached"
  },
- "warrants": {
-  "TYPE_CHECKING": "reached",
-  "tomllib": "reached"
- },
  "wcagjudge": {
   "TYPE_CHECKING": "reached",
   "bare '*,' keyword-only marker": "reached",
@@ -780,7 +766,6 @@
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
   "rdflib": "reached",
-  "tomllib": "reached",
   "typing.cast": "reached",
   "urllib.parse": "reached"
  },
@@ -790,7 +775,6 @@
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
   "rdflib": "reached",
-  "tomllib": "reached",
   "typing.cast": "reached",
   "urllib.parse": "reached"
  },
