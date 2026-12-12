@@ -2,16 +2,17 @@
 # Copyright (c) 2026 Mike Mol
 """Tests for waitlog: the longest-waiting card per pair as log records (nemik:W886)."""
 
+from __future__ import annotations
+
 from typing import TYPE_CHECKING
 
-from nemik.waitlog import ENDPOINT, FAILED, emit, entries
+from nemik import waitlog, waitrows
+from nemik.waitlog import ENDPOINT, FAILED, Oldest, emit, entries
 
 if TYPE_CHECKING:
     from pathlib import Path
 
     from mikemol.otlp.sender import Post
-
-    from nemik.waitrows import Oldest
 
 NOW = 1_700_000_000_000_000_000
 OK = 200
@@ -79,3 +80,11 @@ def test_unnamed_endpoint_and_refused_send_are_failures(tmp_path: Path) -> None:
     assert emit(OLDEST, NOW, missing, _answer(OK)) == FAILED
     named = _endpoints(tmp_path, "http://host:9428")
     assert emit(OLDEST, NOW, named, _answer(REFUSED)) == FAILED
+
+
+def test_the_oldest_tuple_here_is_the_one_waitrows_reads() -> None:
+    """nemik:W2904: waitlog declares the tuple so it need not import waitrows; the two are equal.
+
+    MUTANT: a field added to one declaration and not the other makes the two aliases differ.
+    """
+    assert waitlog.Oldest == waitrows.Oldest

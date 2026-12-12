@@ -9734,3 +9734,167 @@
 2026-12-12T02:12:46Z  status W2180 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
 2026-12-12T02:16:41Z  status W2196 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
 2026-12-12T02:22:00Z  interrupt W2885 minted    -         "Retro: off-round stack W1759, W2882, W985 left the published round"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W1759
+2026-12-12T02:23:08Z  status W2204 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T02:28:42Z  status W2207 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T02:30:00Z  status W1956 working>landed writer    "working -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T02:30:02Z  status W1839 working>landed writer    "working -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T02:30:04Z  status W2872 working>landed writer    "working -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T02:30:06Z  status W1759 working>landed writer    "working -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T02:30:08Z  status W1762 working>landed writer    "working -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T02:30:10Z  status W985 working>landed writer    "working -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T02:30:12Z  status W2041 working>landed writer    "working -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T02:30:57Z  status W2045 working>landed writer    "working -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T02:30:58Z  status W2049 working>landed writer    "working -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T02:31:00Z  status W2060 working>landed writer    "working -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T02:31:01Z  status W1985 working>landed writer    "working -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T02:31:02Z  status W2036 working>landed writer    "working -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T02:31:04Z  status W2070 working>landed writer    "working -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T02:31:05Z  status W2071 working>landed writer    "working -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T02:32:03Z  status W1759 landed>done writer    "landed -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T02:32:03Z  status W2521 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T02:32:04Z  status W1762 landed>done writer    "landed -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T02:32:06Z  status W1985 landed>done writer    "landed -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T02:32:06Z  status W1986 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T02:32:07Z  status W2036 landed>done writer    "landed -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T02:32:09Z  status W2049 landed>done writer    "landed -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T02:32:11Z  status W2060 landed>done writer    "landed -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T02:32:12Z  status W2070 landed>done writer    "landed -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T02:32:30Z  status W2082 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T02:32:32Z  status W2083 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T02:32:34Z  status W2116 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T02:32:35Z  status W2120 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T02:32:37Z  status W2121 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T02:32:39Z  status W2141 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T02:32:40Z  status W2153 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T02:32:42Z  status W2204 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T02:32:43Z  status W2207 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T02:32:45Z  status W2180 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T02:32:50Z  status W2196 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T02:54:31Z  status W2082 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T02:56:34Z  status W1986 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T02:57:28Z  status W2083 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T02:58:56Z  status W2116 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T03:02:29Z  status W2120 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T03:05:47Z  status W2121 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T03:09:28Z  status W2141 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T03:12:43Z  status W2082 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T03:14:00Z  status W2082 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T03:14:49Z  status W2082 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T03:15:17Z  status W2153 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T03:26:54Z  status W2083 blocked>working writer    "blocked -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T03:30:57Z  lease W966 lapsed    --        "lease on file:src/nemik/forecastshingle.py!w held by (unlocked) lapsed unrenewed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T03:30:57Z  lease W966 lapsed    --        "lease on file:docs/forecast-features.md!w held by (unlocked) lapsed unrenewed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T03:30:57Z  lease W2405 lapsed    --        "lease on file:src/nemik/web/collapse.js!w held by (unlocked) lapsed unrenewed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T03:30:57Z  lease W2405 lapsed    --        "lease on file:tests/test_collapse_marks.py!w held by (unlocked) lapsed unrenewed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T03:57:08Z  tick  W2196 advanced  unblock   "W2196 rebased on main, pinned refs/wip/w2196-main 30094876, its three bazel tests running; W2180 repin write refused for want of a --writer flag in mikemol-repin, gap recorded; W2083 mutant kill recorded [reason: github:W120: the host's pass on the stack3 cards (W2083 W2116 W2141 W2153 W2204 W2120 W2121) is the next gate and is not mine to give; the only bazel slot is held by W2196's tests (cites github:W120, W2083, W2116, W2141, W2153, W2120, W2121)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T03:58:37Z  interrupt W2886 minted    -         "Ask mtools: mikemol-repin --revendor takes a --writer path and a no-sync mode, so a worktree whose venv is under bazel-bin can revendor"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T04:01:13Z  status W2180 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T04:27:18Z  tick  W2887 minted    -         "Codon instance: nemik.serve stops using argparse and __future__ so its baseline row (argparse, __future__) can fall"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2180
+2026-12-12T04:27:22Z  status W1974 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T04:27:22Z  status W2180 working>done writer    "working -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T04:27:25Z  tick  W2180 advanced  collapse  "W2180 probe: vendored rulerseq compiles and runs under the pinned Codon, no baseline row names mikemol, card closed done, serve argparse residue carded W2887, W1974 unblocked [blocked by W2887]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T04:28:30Z  status W1974 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T04:51:46Z  tick  W1974 advanced  collapse  "W1974 re-blocked on a fresh probe (procrun select, opa_eval shutil); W2476 table of 17 mikemol modules probed under pinned Codon: 15 fail even staged, hooks and rulerseq compile; retro R610 filed [blocked by W2887]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T05:18:29Z  tick  W2196 advanced  unblock   "W2196 stack file cut from refs/wip/w2196-main 30094876 (3 tests pass), awaiting the host's word on tree 6269184c; W2887 serve.py read: argparse is the first rung only; retro R611 filed and W2476 falsification recorded [rolled; advanced 0]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T05:20:26Z  tick  W2196 advanced  unblock   "W2196 deploys true set and tree review of 6269184c requested from github-67; R612 filed; W2871 after-landing steps still to quote [reason: github:W120: github-67's tree word on W2196 tree 6269184c, requested this tick, gates the submit; the stack3 cards wait on the same review (cites github:W120)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T05:21:02Z  status W2196 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T05:21:41Z  status W2196 blocked>working writer    "blocked -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T05:21:43Z  interrupt W2888 minted    -         "Retro: off-round stack W2196 left the published round"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2196
+2026-12-12T05:28:26Z  status W2204 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T05:33:31Z  status W2207 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T05:58:02Z  status W2210 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T05:59:40Z  status W2219 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T06:01:07Z  status W2219 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T06:02:50Z  interrupt W2889 minted    -         "test_layout test_repo_toggles_and_salience_order saw no card with a view ring in a gate of main plus W2196 (assert 0 > 0)"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2196
+2026-12-12T06:03:00Z  status W2196 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T06:03:19Z  status W2219 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T06:06:42Z  status W2219 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T06:07:40Z  status W2219 blocked>working writer    "blocked -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T06:08:28Z  status W2219 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T06:49:14Z  tick  W2889 advanced  unblock   "W2889 flake carded with the web-code reading, diagnostic pinned refs/wip/w2889-diag d3520e66, test_layout under bazel; W2219 PASS-SUBMIT but the paydown guard refuses it and W2196 alone [reason: github:W120: W2219 and W2196 have the host's PASS-SUBMIT but the paydown guard needs a codon ratchet fall (baseline 2, walls 3) in the same stack, and the stack3 cards still wait on the host's words (cites github:W120, W2219, W2196)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T06:56:27Z  status W2222 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T07:01:52Z  status W2229 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T07:34:26Z  interrupt W2890 minted    -         "serve.py: replace argparse with nemik.flags in main, keeping from __future__ import annotations"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2887
+2026-12-12T07:34:26Z  interrupt W2891 minted    -         "serve.py: drop from __future__ import annotations by moving the runtime-used TYPE_CHECKING imports out of the block (ruff TC004, about 75 findings)"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2887
+2026-12-12T07:36:34Z  status W2890 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T07:36:40Z  tick  W2890 advanced  collapse  "W2887 atomized into W2890 (argparse swap, built at refs/wip/w2890 168f8659, bazel running) and W2891 (the future import: about 75 TC004 findings). W2229 rebased and PASS-SUBMIT by github (72bbec9e); W2222 mutant caught (cb0c1393). Seven UNCLAIMED review asks (github:W250-W255, W262) claimed on W2807. [rolled; advanced 0]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T07:47:19Z  tick  W2890 advanced  collapse  "W2890 built and measured (refs/wip/w2890 388098a2; architecture, ratchets and the serve CLI tests pass; serve now stops at the TypedDict total=False class, so no cell empties): W2887's premise that serve's row can fall is wrong. No nemik-only module is one fix from compiling (alarm: bare star then more), so the four reviewed or built stacks (W2229 PASS-SUBMIT 72bbec9e, W2196, W2219, W2222) cannot clear the paydown guard until a ratchet fall exists: the nearest is flow behind mtools:W2902. [reason: the paydown guard refuses every stack until a module empties a baseline cell, and the nearest fall (flow, W2499 built and reviewed) waits on mtools:W2902 (cites mtools:W2902)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T07:51:32Z  status W2236 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T07:52:13Z  status W2239 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T07:58:31Z  status W2241 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T08:01:18Z  interrupt W2892 minted    -         "nemik-history aggregate modes other than --weekly and --density: do they read and ignore --where"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2241
+2026-12-12T08:02:17Z  status W2242 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T08:03:03Z  status W2243 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T08:12:35Z  status W2248 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T08:32:28Z  status W2578 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T08:43:21Z  status W2578 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T14:24:18Z  tick  W2578 advanced  unblock   "W2578 revised for github R1 and R2 (refs/review/w2578-r2-main 843890e0, gate 5ff5f690, mutant 19f55b1c), PASS-SUBMIT received; ten stacks pass review and wait on the codon paydown, no row one fix from compiling [reason: paydown guard: codon-baseline owes 2 and codon-walls 3, every compile chain ends at mtools:W3226 (flow) or mtools:W3203 and W3202 (score, pins), none carried by a nemik-only edit (cites mtools:W3226, mtools:W3203)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T14:32:01Z  tick  W2893 minted    -         "test_load_overlap case b: the route logs which request it continued and what the page's request-failed event said, so the extra failures are named at the next gate recurrence"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2877
+2026-12-12T14:32:01Z  tick  W2894 minted    -         "The edit hook ruff floor (py313) and the ratchet's (py314) disagree on TC003 against TC004 for one import: report to mtools as a defect, no waiver"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2877
+2026-12-12T14:47:24Z  tick  W2895 minted    -         "pacewrite self-check skips a flat series: a row whose best window fell 0 and owes 1 no longer prints, the burst case (owed 109, small best) still does"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=github:W420
+2026-12-12T14:58:52Z  tick  W2578 advanced  collapse  "Measured the tick-open cost from the tool's own lines (nemik-inbound wall 1695.48 s cpu 1508.12 s, previous 1258.16 s and 1216.2 s: CPU bound, and no phase-timing mode exists), carded W2895 (pacewrite flat-series self-check, github:W420), atomized W2877 into W2893 and W2894, answered luthen's self-check question; no stack submitted, codon owed 2 and 3 [reason: paydown guard: codon-baseline owes 2 and codon-walls 3, every compile chain ends at mtools:W3226 or mtools:W3203, none carried by a nemik-only edit (cites mtools:W3226, mtools:W3203)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T15:01:13Z  interrupt W2896 minted    -         "nemik-inbound prints wall and cpu seconds per phase so the 28 minute tick-open cost is split, baseline 1258 s then 1695 s wall"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=nemik:W2578
+2026-12-12T15:03:30Z  status W2896 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T15:13:26Z  status W2896 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T15:14:43Z  status W2896 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T15:19:16Z  status W2896 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T15:20:07Z  status W2896 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T15:20:43Z  status W2896 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T16:23:26Z  interrupt W2897 minted    -         "nemik-inbound spends 1378 s wall in its orphan-letters phase, split_orphans plus fold_commands in nemik.letters: find what is quadratic and cut it"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=nemik:W2896
+2026-12-12T16:23:36Z  tick  W2896 advanced  unblock   "Took the real nemik-inbound --timing reading (orphan letters 1378.77 s of 1739.95 s wall, survey 360.40 s) and carded the cost as W2897, evaluated W2266's four PromQL witnesses against the store (two fire, one false, one on gauges absent from the store), no stack submitted, codon owed 2 and 3 [reason: paydown guard: codon-baseline owes 2 and codon-walls 3, every compile chain ends at mtools:W3226 or mtools:W3203, none carried by a nemik-only edit (cites mtools:W3226, mtools:W3203)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T16:25:18Z  interrupt W2898 minted    -         "A tick-close --reason citing repo:W<n> is refused unless that card's status line at a published sha is quoted in evidence, so the citation miss of nemik:R616 to R618 cannot recur"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=nemik:W2578
+2026-12-12T16:25:19Z  interrupt W2899 minted    -         "nemik_net_inflow_per_day and nemik_waypoint_age_seconds are defined in metrics.py but absent from the store: find whether the exporter omits them or the unit that writes them does not run"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=nemik:W2266
+2026-12-12T17:03:01Z  status W2897 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T17:06:28Z  interrupt W2900 minted    -         "Profile nemik-metrics --runs: median 1017 CPU s of a 1200 s cap, killed on about 55 of 567 relay passes in 7 days"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=nemik:W2899
+2026-12-12T17:09:00Z  status W2900 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T17:18:57Z  tick  W2897 advanced  unblock   "W2897: orphans() skips dot-named dirs; gate green, mutant red, ref refs/review/w2897 ef97bdfc sent to github. W2899 cause confirmed by luthen (cap 1200 CPU s, killed on about 55 of 567 passes); W2900 minted to profile nemik-metrics. [reason: paydown guard holds every passed stack (owes codon-baseline 2, codon-walls 3; chain endpoints mtools:W3226 and mtools:W3203); W2265 has no work left on it (cites mtools:W3226, mtools:W3203)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T17:26:46Z  interrupt W2901 minted    -         "Survey lap of nemik-inbound reads 260 s wall for one graph of every queue; find what in it costs that"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=nemik:W2897
+2026-12-12T17:27:49Z  status W2901 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T17:54:52Z  tick  W2901 advanced  unblock   "W2901: read check.survey and blocks_cli, candidate cause is survey(check=True) with discarded findings; phase probe bjg9te5yx running over the real root. W2897 timing witness taken the tick before (orphan lap 30.82 s wall). [reason: paydown guard holds every passed stack (owes codon-baseline 2, codon-walls 3; chain endpoints mtools:W3226 and mtools:W3203); the W2901 probe is a CPU run in flight (cites mtools:W3226, mtools:W3203)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T18:07:05Z  interrupt W2902 minted    -         "SHACL is 132 s CPU of the checked fleet survey: find whether a per-repo incremental run is possible for nemik-check and nemik-serve"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=nemik:W2901
+2026-12-12T18:09:19Z  tick  W2901 advanced  unblock   "W2901: check=False at both survey sites; gate green (87a9d480), mutant red (7aa93bd2), ref refs/review/w2901 cc342779, github-67 PASS-SUBMIT on tree a11d6996. Combined timing with W2896 and W2897: survey 29.64 s, orphan 22.30 s (was 259.87 s and about 1378 s). W2902 minted for SHACL. [reason: paydown guard holds every passed stack (owes codon-baseline 2, codon-walls 34 at the 17:53:47Z pace; chain endpoints mtools:W3226 and mtools:W3203); W2265 has no work left on it (cites mtools:W3226, mtools:W3203)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T18:11:21Z  interrupt W2903 minted    -         "A dropped card's file leases (W924: BUILD.bazel, tools/shardselect.py, tests/conftest.py, tests/test_shard_select.py) lapse every tick, and no writer mode releases them"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=nemik:W2901
+2026-12-12T18:29:45Z  tick  W2904 minted    -         "Find single-site codon-walls entries the three held tool-latency stacks can ride in one stack with a rider, naming each entry"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=nemik:W2840
+2026-12-12T18:58:09Z  tick  W2900 advanced  unblock   "W2900: read metrics.py (no --family means check=True for nemik_findings) and started a per-family CPU probe on the real root; first five families read (findings 34.46 s CPU, salience 36.77 s, graph families 14 to 16 s each). W2840 ask withdrawn after github-67's answer; W2904 minted for rider entries. [reason: paydown guard holds every passed stack (owes codon-baseline 2, codon-walls 34 at the 17:53:47Z pace; chain endpoints mtools:W3226 and mtools:W3203); W2265 has no work left on it (cites mtools:W3226, mtools:W3203)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T19:16:16Z  status W2266 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T19:16:19Z  status W2265 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T19:28:44Z  status W2279 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T19:46:00Z  status W2309 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T19:47:59Z  status W2312 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T19:52:20Z  status W2309 blocked>working writer    "blocked -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T19:53:29Z  status W2317 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T19:54:08Z  status W2309 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T19:54:10Z  status W2317 blocked>working writer    "blocked -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T19:59:22Z  status W2309 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T20:00:56Z  status W2317 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T20:03:25Z  status W2317 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T20:04:06Z  status W2317 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T20:26:44Z  status W2317 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T20:27:40Z  status W2317 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T20:27:52Z  status W2332 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T20:29:03Z  status W2317 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T20:29:43Z  status W2332 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T20:48:10Z  status W2882 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T20:48:16Z  status W2578 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T21:17:20Z  status W2334 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T21:17:36Z  tick  W2334 advanced  unblock   "W2334, W2342, W2347 rebased onto main as refs/review/*-main (c9370a69, e6015a03, d2c958e4), each read back against its manifest; W2334 gate bec27cbef running; W2894 config read (py313 deliberate, W2362); W2900 readings sent to luthen; W2309 W2317 W2332 passed by github-67; W2265 W2266 W2578 W2317 blocked on W2904 [reason: W2342 and W2347 gates wait on the md127-heavy membudget claim held by the W2334 gate bec27cbef (one heavy bazel run at a time, standing 20 and the membudget claim:label:md127-heavy); the stacks stay held by the codon paydown (baseline owes 2, walls 34), which nemik:W2904 resolves (cites nemik:W2904)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T21:21:44Z  status W2342 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T21:22:51Z  status W2334 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T21:25:23Z  status W2334 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T21:25:24Z  status W2342 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T21:25:39Z  status W2347 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T21:30:25Z  status W2346 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T21:32:43Z  status W2347 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T21:36:57Z  status W2346 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T21:37:09Z  status W2348 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T21:39:05Z  status W2348 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T22:22:49Z  status W2353 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T22:23:05Z  tick  W2353 advanced  unblock   "W2353 and W2355/W2356 rebased onto main (refs/review/w2353-main 1deb4a17, w2355-w2356-main c429f544), diffs read back; W2353 gate bksofn5sv running; W2904 K probes by reading: shaclcache casts, pins tomllib, waitlog Oldest via waitrows and shims are not cheap riders, route is extracting Oldest; W2346 W2348 W2334 W2342 W2347 hold words, stacks held by the codon paydown [reason: the W2355/W2356 gate waits on the md127-heavy membudget claim held by the W2353 gate bksofn5sv (one heavy bazel run at a time, standing 20); every passed stack is held by the codon paydown (baseline owes 2, walls 34 at the 17:53:47Z pace), which nemik:W2904 resolves and whose first rider is the Oldest extraction (cites nemik:W2904)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T22:25:23Z  status W2353 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T22:30:42Z  status W2904 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T22:31:15Z  status W2355 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T22:36:19Z  status W2356 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T22:40:35Z  status W2358 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T22:50:40Z  status W2359 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T22:58:46Z  status W2367 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T23:29:04Z  status W2384 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f

@@ -9,17 +9,18 @@ names `victorialogs-http`, so the dashboard's number links to a card a reader ca
 """
 
 import json
-from typing import TYPE_CHECKING
 
 from mikemol.endpoints.resolve import base_url
 from mikemol.otlp.logs import Entry, request
 from mikemol.otlp.metrics import resource_here
 from mikemol.otlp.sender import LOGS_PATH, Post, SendError, post, send
 
-if TYPE_CHECKING:
-    from google.protobuf.message import Message
-
-    from nemik.waitrows import Oldest
+# nemik:W2904: one pair's longest wait as waitrows reads it from the graph: the waiting repo, the
+# blocking repo, the age in seconds, the waiting card and the card it waits on. waitrows declares
+# the same tuple (tests/test_waitlog.py holds the two equal): this module cannot import it, because
+# waitrows imports the rdflib graph code and this one must not, and a guarded import of it was the
+# TYPE_CHECKING wall the pinned Codon refuses.
+Oldest = tuple[str, str, int, str, str]
 
 ENDPOINT = "victorialogs-http"
 SERVICE = "nemik-waits"
@@ -119,7 +120,7 @@ def emit(
         return FAILED
     resource = resource_here(SERVICE, NAMESPACE)
     for record in records:
-        built: Message = request(resource, record)
+        built = request(resource, record)
         try:
             send(base.rstrip("/") + LOGS_PATH, built.SerializeToString(), poster)
         except SendError:

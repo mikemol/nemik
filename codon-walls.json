@@ -686,7 +686,6 @@
   "zlib": "reached"
  },
  "waitlog": {
-  "TYPE_CHECKING": "reached",
   "mikemol.* (third-party)": "reached"
  },
  "waitrows": {
