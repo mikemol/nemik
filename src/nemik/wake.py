@@ -19,7 +19,6 @@ through its venv, when that tree exists beside the root.
 
 from __future__ import annotations
 
-import argparse
 import json
 import operator
 import os
@@ -35,10 +34,11 @@ from rdflib.namespace import DCTERMS
 from nemik.adapter import BASE, NEMIK, OSLC_CM
 from nemik.alarm import Schedule, fires_between
 from nemik.blocks import inbound, operator_asks, with_salience
+from nemik.flags import command_line, parse_flags
 from nemik.luthenseries import load
 from nemik.pacecli import EXPORT_TREE
 from nemik.queuefiles import default_root
-from nemik.say import say
+from nemik.say import say, warn
 
 if TYPE_CHECKING:
     from rdflib import Graph
@@ -560,8 +560,34 @@ def series_path(args: Options) -> Path:
     return here if here.exists() else EXPORT_TREE / "luthen-series.json"
 
 
-class Options(argparse.Namespace):
-    """nemik-wake's parsed command line, typed so each option reads as its own type."""
+VALUED = [
+    "--root",
+    "--liveness",
+    "--nudges-state",
+    "--since",
+    "--until",
+    "--series",
+    "--series-max-age",
+    "--repo",
+]
+SWITCHES = [
+    "--all",
+    "--json",
+    "--nudge",
+    "--alarms",
+    "--series-lines",
+    "--series-only",
+    "--only",
+]
+DEFAULT_SERIES_MAX_AGE = 900
+BAD_USAGE = 2  # argparse's exit status for a command line it could not read
+USAGE = (
+    "usage: nemik-wake [--root ROOT] [--liveness FILE] [--all] [--json] [--nudge] [...]"
+)
+
+
+class Options:
+    """nemik-wake's command line (nemik:W1956: read with nemik.flags, not argparse)."""
 
     root: Path
     liveness: str | None
@@ -578,75 +604,63 @@ class Options(argparse.Namespace):
     repo: list[str] | None
     series: Path | None
     series_max_age: int
+    errors: list[str]
+
+    def __init__(self, words: list[str]) -> None:
+        """Read the options out of the words after the program name.
+
+        Args:
+            words: the command line.
+
+        """
+        flags = parse_flags(words, VALUED, SWITCHES)
+        self.errors = list(flags.errors)
+        self.errors.extend(f"unrecognized arguments: {word}" for word in flags.rest)
+        self.root = Path(flags.first("--root", str(default_root())))
+        self.liveness = flags.first("--liveness", "") or None
+        self.all = flags.has("--all")
+        self.json = flags.has("--json")
+        self.nudge = flags.has("--nudge")
+        self.nudges_state = Path(flags.first("--nudges-state", str(nudges_path())))
+        self.alarms = flags.has("--alarms")
+        self.since = flags.first("--since", "") or None
+        self.until = flags.first("--until", "") or None
+        self.series_lines = flags.has("--series-lines")
+        self.series_only = flags.has("--series-only")
+        self.only = flags.has("--only")
+        self.repo = flags.every("--repo") or None
+        given = flags.first("--series", "")
+        self.series = Path(given) if given else None
+        self.series_max_age = DEFAULT_SERIES_MAX_AGE
+        age = flags.first("--series-max-age", "")
+        if age:
+            try:
+                self.series_max_age = int(age)
+            except ValueError:
+                self.errors.append(
+                    f"argument --series-max-age: invalid int value: {age!r}"
+                )
 
 
 def parse_args(argv: list[str] | None) -> Options:
-    """Parse nemik-wake's command line.
+    """Parse nemik-wake's command line, exiting 2 as argparse did when it cannot be read.
+
+    Args:
+        argv: the command line, or None for sys.argv.
 
     Returns:
         The parsed options.
 
+    Raises:
+        SystemExit: 2, after naming each error, when the command line could not be read.
+
     """
-    ap = argparse.ArgumentParser(
-        prog="nemik-wake", description=(__doc__ or "").splitlines()[0]
-    )
-    ap.add_argument(
-        "--root",
-        type=Path,
-        default=default_root(),
-        help="~/github, or the export layout root",
-    )
-    ap.add_argument("--liveness", help="loop_liveness JSON file, or - for stdin")
-    ap.add_argument("--all", action="store_true", help="include awake workstreams")
-    ap.add_argument("--json", action="store_true", help="machine-readable output")
-    ap.add_argument(
-        "--nudge",
-        action="store_true",
-        help="print only rows due a nudge now (backoff/dedup via --nudges-state); with --alarms, "
-        "only firings not yet delivered",
-    )
-    ap.add_argument("--nudges-state", type=Path, default=nudges_path())
-    ap.add_argument(
-        "--alarms",
-        action="store_true",
-        help="list alarms that fired on open waypoints in [--since, --until) (nemik:W149)",
-    )
-    ap.add_argument(
-        "--since", help="ISO-8601 instant (default: 15 minutes before --until)"
-    )
-    ap.add_argument("--until", help="ISO-8601 instant (default: now)")
-    ap.add_argument(
-        "--series-lines",
-        action="store_true",
-        help="print one line per repo, <repo> <verdict> <as_of>, from luthen's series snapshot",
-    )
-    ap.add_argument(
-        "--series",
-        type=Path,
-        help="the snapshot (default: <root>/luthen-series.json)",
-    )
-    ap.add_argument(
-        "--series-max-age",
-        type=int,
-        default=900,
-        help="seconds after which the series snapshot is refused (default 900)",
-    )
-    ap.add_argument(
-        "--series-only",
-        action="store_true",
-        help="read the series alone, loading no queue; the repos are its own plus --repo",
-    )
-    ap.add_argument(
-        "--only",
-        action="store_true",
-        help="with --series-only: print just the repos named with --repo",
-    )
-    ap.add_argument(
-        "--repo",
-        action="append",
-        help="a repo to report even if the series has none (repeat); it reads no sample",
-    )
-    return ap.parse_args(argv, namespace=Options())
+    options = Options(command_line() if argv is None else argv)
+    if options.errors:
+        warn(USAGE)
+        warn("nemik-wake: error: " + "; ".join(options.errors))
+        raise SystemExit(BAD_USAGE)
+    return options
 
 
 def _report_alarms(g: Graph, args: Options, live: Liveness, source: str) -> None:
