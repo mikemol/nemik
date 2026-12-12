@@ -9,6 +9,7 @@ import os
 import re
 import threading
 import time
+import warnings
 from collections import Counter
 from pathlib import Path
 
@@ -42,6 +43,11 @@ ONE = "aeternum"  # a repo of the fixture fleet, whose piece the late-failure ca
 KEPT = f"() => Object.keys(pieceCache).some(k => k.endsWith('graph/{ONE}.json'))"
 START_LOAD = "() => { load(); }"  # not awaited: the round waits on a held piece
 WAITS = 2000  # evaluations a held request may take to reach the route handler
+
+
+def _note(message: str) -> None:
+    """Leave a line in the pytest warnings summary, which test.log keeps for a passing run too."""
+    warnings.warn(message, stacklevel=2)
 
 
 @pytest.fixture()
@@ -143,19 +149,26 @@ def test_pieces_the_server_refuses_once_are_asked_again_by_the_next_round(
 ) -> None:
     """The first round's first FAILED_AT_FIRST piece requests are aborted: the poll retries them."""
     seen: Counter[str] = Counter()
+    refused: list[str] = []
+    broke: list[str] = []
 
     def refuse_first(route: Route) -> None:
         seen[route.request.url] += 1
         if sum(seen.values()) <= FAILED_AT_FIRST:
+            refused.append(route.request.url.removeprefix(served))
             route.abort()
         else:
             route.continue_()
+
+    def note_failure(request: Request) -> None:
+        broke.append(f"{request.url}: {request.failure}")
 
     with sync_playwright() as p:
         browser = _browser(p)
         page = browser.new_page()
         page.clock.install()
         page.route(PIECE, refuse_first)
+        page.on("requestfailed", note_failure)
         webpage.watch(page)
         page.goto(served)
         webpage.until(page, BEGUN)
@@ -166,7 +179,17 @@ def test_pieces_the_server_refuses_once_are_asked_again_by_the_next_round(
             webpage.evaluate_value(page, "() => [...window.__pieceFailures]")
         )
         browser.close()
-    assert len(failed) == FAILED_AT_FIRST, f"failures recorded: {failed}"
+    # every refusal is recorded as a failure; a host under load can fail a request the route let
+    # through (nemik:W2882: the gate recorded 14 for 10, four pieces failing twice with no request
+    # reaching the server), which the retry check below holds to its own count, so more failures
+    # than refusals are allowed and shown with the browser's own account of them
+    assert len(refused) == FAILED_AT_FIRST, f"refused: {refused}"
+    assert not Counter(refused) - Counter(failed), (
+        f"refused {refused} but failures {failed}; the browser reported {broke}"
+    )
+    extra = Counter(failed) - Counter(refused)
+    if extra:  # a pass with extras still leaves W2882's data, in the warnings summary
+        _note(f"nemik:W2882 extra failures {dict(extra)}; the browser reported {broke}")
     attempts = Counter(fetched)
     again = {k: n - 1 for k, n in attempts.items() if n > 1}
     assert again == dict(Counter(failed)), f"retries {again} vs failures {failed}"
