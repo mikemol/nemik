@@ -1,0 +1,104 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Mike Mol
+"""nemik:W2872: tomlreader.loads equals tomllib.loads on four packaged files and a table of cases.
+
+It refuses the INVALID documents below; it does not yet refuse a table redefinition after an inline
+table or dotted key, control characters in strings, or `0x_1`, which tomllib refuses.
+"""
+
+import tomllib
+
+import pytest
+
+from nemik import packaged, tomlreader
+
+PACKAGED = ["bands.toml", "connectors.toml", "rank-weights.toml", "workflows.toml"]
+TRIPLE = '"' * 3
+VALID = [
+    "",
+    "a = 1\n",
+    "a = -1\nb = +2\nc = 1_000\nd = 0x1F\ne = 0o17\nf = 0b101\n",
+    "a = 1.5\nb = -0.5e3\nc = 1e2\nd = inf\ne = -inf\nf = 6.0_2\n",
+    "a = true\nb = false\n",
+    'a = "x"\nb = \'y\'\nc = "t\\tq\\"b\\\\"\nd = "\\u00e9\\U0001F600"\n',
+    "a = [1, 2, 3]\nb = []\nc = [ [1], [2, 3], ]\nd = [\n 1, # one\n 2,\n]\n",
+    "a = { x = 1, y = { z = 2 } }\nb = {}\n",
+    "[t]\na = 1\n[t.u]\nb = 2\n[v]\nc = 3\n",
+    "[[p]]\na = 1\n[[p]]\na = 2\n[p.q]\nr = 3\n",
+    "a.b.c = 1\na.b.d = 2\n",
+    '"quoted key" = 1\n\'lit key\' = 2\n"a.b" = 3\n',
+    "# comment\na = 1 # trailing\n\n\n[t] # header comment\nb = 2\n",
+    f"a = {TRIPLE}\nline one\nline two{TRIPLE}\n",
+    f'a = {TRIPLE}x\\\n     y{TRIPLE}\nb = {TRIPLE}q""{TRIPLE}\n',
+    "a = '''\nraw \\n text'''\nb = '''x''''\n",
+    "a = 1\r\nb = 2\r\n",
+    "[a.b]\nx = 1\n[a]\ny = 2\n",
+]
+INVALID = [
+    "a = \n",
+    "a = 1\na = 2\n",
+    "a = 1 b = 2\n",
+    "[t]\n[t]\n",
+    "a = 'unterminated\n",
+    'a = "bad \\q escape"\n',
+    "a = 01\n",
+    "a = 1__0\n",
+    "a = [1, 2\n",
+    "a = {x = 1,}\n",
+    "= 1\n",
+    "a = .5\n",
+    "a = 5.\n",
+]
+
+
+def _reference(text: str) -> object:
+    """Read `text` with tomllib, typed as an object so no Any leaks into the tests.
+
+    Returns:
+        What `tomllib.loads` read.
+
+    """
+    parsed: dict[str, object] = tomllib.loads(text)
+    return parsed
+
+
+def _reference_refuses(text: str) -> bool:
+    """Say whether tomllib refuses `text` (its TOMLDecodeError is a ValueError).
+
+    Returns:
+        True when reading it raised.
+
+    """
+    refused = False
+    try:
+        _reference(text)
+    except ValueError:
+        refused = True
+    return refused
+
+
+@pytest.mark.parametrize("name", PACKAGED)
+def test_every_packaged_toml_file_reads_equal(name: str) -> None:
+    """The files nemik reads at run time are the same under both readers."""
+    text = packaged.text(name)
+    assert tomlreader.loads(text) == _reference(text)
+
+
+@pytest.mark.parametrize("text", VALID)
+def test_a_valid_document_reads_equal(text: str) -> None:
+    """Each valid document gives the dict tomllib gives, floats and nesting included."""
+    assert tomlreader.loads(text) == _reference(text)
+
+
+@pytest.mark.parametrize("text", INVALID)
+def test_an_invalid_document_is_refused_by_both(text: str) -> None:
+    """A document tomllib refuses raises TomlError here, not a wrong dict."""
+    assert _reference_refuses(text)
+    with pytest.raises(tomlreader.TomlError):
+        tomlreader.loads(text)
+
+
+def test_a_date_is_refused_with_a_named_error() -> None:
+    """No file nemik reads holds a date, so one is refused rather than guessed at."""
+    with pytest.raises(tomlreader.TomlError, match="dates and times"):
+        tomlreader.loads("d = 1979-05-27\n")
