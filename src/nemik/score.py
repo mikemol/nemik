@@ -229,7 +229,8 @@ def tagged_band(
     its required fall is owed that paydown ahead of feature work (operator 2026-10-24, host
     695f3e0a lines 92679 and 93406), beside velocity and not above it (line 100702): nemik:W993.
     The tagged bands are the ones bands.toml's [tag] table declares, most urgent first (nemik:W2039:
-    the gate-repair band above velocity); with none declared only the velocity tag counts.
+    the gate-repair band above velocity); velocity's own tag always counts, after the declared
+    ones, so a [tag] table that omits it does not switch velocity off (nemik:W2045).
 
     Args:
         b: The band the card's vector gave.
@@ -243,7 +244,10 @@ def tagged_band(
         ratchet's file tag; otherwise the band and why given.
 
     """
-    for tagged, tag in tags or ((VELOCITY, VELOCITY),):
+    declared = list(tags)
+    if not any(band == VELOCITY for band, _ in tags):
+        declared.append((VELOCITY, VELOCITY))
+    for tagged, tag in declared:
         if tag in touches:
             return tagged, f"touches {tag}"
     for tag in sorted(touches):

@@ -238,3 +238,29 @@ def test_without_a_tag_table_only_the_velocity_tag_counts() -> None:
     assert bands.gate == ()
     assert tagged_band("normal", "x", {"velocity"}, tags=bands.tags)[0] == "velocity"
     assert tagged_band("normal", "x", {GATE}, tags=bands.tags) == ("normal", "x")
+
+
+GATE_ONLY = """
+order = ["gate-repair", "velocity", "normal"]
+unscored = "normal"
+unmatched = "normal"
+[tag]
+gate-repair = "repairs-the-gate"
+"""
+
+
+def test_a_tag_table_that_omits_velocity_does_not_switch_velocity_off() -> None:
+    """nemik:W2045: declaring only gate-repair leaves the velocity tag and a behind ratchet live.
+
+    MUTANT: the loop over the declared tags alone dropped velocity once any tag was declared.
+    """
+    bands = load_bands(GATE_ONLY)
+    assert [band for band, _ in bands.tags] == [GATE]
+    assert tagged_band("normal", "x", {"velocity"}, tags=bands.tags)[0] == "velocity"
+    behind = frozenset({"file:x"})
+    got = tagged_band("normal", "x", {"file:x"}, behind, bands.tags)
+    assert got[0] == "velocity"
+    # the declared tag still outranks it, and a card with neither is untouched
+    both = {"velocity", "repairs-the-gate"}
+    assert tagged_band("normal", "x", both, tags=bands.tags)[0] == GATE
+    assert tagged_band("normal", "x", {"other"}, tags=bands.tags) == ("normal", "x")
