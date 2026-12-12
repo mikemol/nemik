@@ -296,12 +296,16 @@ def orphans(root: Path, repo: str = "") -> list[tuple[str, Path, bool]]:
         if key[1] == "resolved":
             slot = (path.parents[1].name, key[0], key[2])
             resolved[slot] = max(resolved.get(slot, ""), path.name[:10])
+    parsed: dict[str, Tree] = {}
     for path in sorted(root.glob("*/inbox/*.md")):
         owner = path.parents[1].name
         state = root / owner / ".claude" / "paths-forward.json"
         if (repo and owner != repo) or not state.exists():
             continue
-        queue = _load(state)
+        # nemik:W1222: one parse of the owner's queue, not one per letter (the profile found 260)
+        if owner not in parsed:
+            parsed[owner] = _load(state)
+        queue = parsed[owner]
         if (
             path.name not in _queue_text(queue)
             and f"{owner}/inbox/{path.name}" not in fleet
