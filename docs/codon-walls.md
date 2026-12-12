@@ -110,3 +110,41 @@ fall and neither sees the moved code. Rule: a wall may move into a shim only whe
 declared list, with the reason each is not compiled, that the census probes (its first error recorded as
 data) and the incidence tool counts. Until that exists, a stack that relocates a wall says so in its body
 and gives the net count with the shim's walls included.
+
+## Chains measured on 2026-11-28, one error at a time (nemik:W2036, W2685)
+
+Each chain is the pinned Codon's errors in the order it gave them, on a scratch copy with the earlier
+error stubbed, read with `mikemol-codon-probe` on the census's own staging. Where a step is behind
+another repo, the card is named. The chains end at the first wall that no nemik-only edit passes.
+
+- **flow** (the owed entry nearest to compiling): `fractions` (carrier: `nemik.exact` on
+  `refs/wip/w2499`), then `TYPE_CHECKING` from `typing`, then `collections.abc`, then the annotations
+  that spell `Mapping` and `Collection`, which Codon's `typing` also lacks, so they become concrete
+  types. The first is a cross-file type change (`Frac` in `salience`, `blocks`) and waits on
+  mtools:W2902; the others follow it. `heapq` and `OrderedDict` from `collections` compile.
+- **score**: `@dataclass(frozen=True)` (four classes), then `from dataclasses import dataclass` (Codon's
+  dataclass is a builtin, the import fails), then `tomllib`, then `importlib.resources`, then
+  `frozenset` in the public types (`Bands.behind`, `tagged_band`, `Policy.only`), which is a
+  cross-file change. Its mtools side is `pathsforward`: `RefusedError` out of `model.py` into its own
+  module (mtools:W3203) and `vector.py` rewritten for `frozenset`, `zip(strict=)` and
+  `tuple[T, ...]`, all compiled in scratch.
+- **hostapply, pins, endpoint**: `mikemol.procrun.proc` fails at `select`, then `subprocess`: the
+  spawn boundary, mtools:W3202 and W1344. Each has its own earlier error as well.
+- **staticserve** `http.server`, **witnesses_cli** the `endpoint` import, **index** `weakref`
+  (nemik:W1847 carries the release design).
+
+Two negative findings. No entry falls by nemik-only work today (nemik:W2685 holds that reading). And
+Codon compiles `json.loads`, so a JSON reading of bands.toml is available where `tomllib` is not.
+
+The waves (W2024) rank by these chains, not by first error: flow behind W2902, score behind W3203
+plus its own four single-file edits plus the cross-file `frozenset` change, then the spawn boundary.
+
+### What moved after 2026-11-28 (main e2d50f09, 2026-12-11)
+
+The first negative finding no longer holds: `nemik.warrants` compiles under the pinned Codon by
+nemik-only work (nemik:W2871; `codon-baseline.json` 116 to 114 cells, `codon-walls.json` 697 to 683).
+The `tomllib` step in the score and pins chains has a nemik-only spelling in `nemik.tomlreader`
+(nemik:W2872), a pure TOML 1.0 reader held equal to `tomllib.loads` over the four packaged files
+(bands, connectors, rank-weights, workflows) and a table of cases, not over pyproject.toml,
+ruff-house.toml, paper.toml or the files calendars, pins, vtodo and check read; it is not yet
+probe-compiled under Codon, and its twelve importers in src still read `tomllib`. The other chains stand as measured on 2026-11-28.
