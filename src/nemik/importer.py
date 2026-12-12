@@ -17,15 +17,15 @@ blocker can be cited by symbol in the same printed batch: every `--add` first, t
 
 from __future__ import annotations
 
-import argparse
 import json
 import sys
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+from nemik.flags import command_line, parse_flags
 from nemik.issues import read as read_issues
 from nemik.mspdi import read
-from nemik.say import say
+from nemik.say import say, warn
 from nemik.shellquote import quote
 from nemik.tomlview import table, tables
 
@@ -109,33 +109,71 @@ def commands(
     return adds + updates
 
 
-class Options(argparse.Namespace):
+FORMATS = ["mspdi", "issues"]
+USAGE = "usage: nemik-import --from {mspdi,issues} [--state PATH] file"
+BAD_USAGE = 2
+
+
+class Options:
     """The parsed command line: the format, the exported file and the receiving queue."""
 
     fmt: str
     file: Path
     state: Path
+    errors: list[str]
+
+    def __init__(self, fmt: str, file: Path, state: Path, errors: list[str]) -> None:
+        """Hold the three values and whatever the command line got wrong."""
+        self.fmt = fmt
+        self.file = file
+        self.state = state
+        self.errors = errors
+
+
+def read_options(argv: list[str] | None = None) -> Options:
+    """Read the command line with nemik.flags (nemik:W1839: argparse is a Codon wall).
+
+    A missing or unknown --from, a missing file and an unrecognized word are named in `errors`,
+    as argparse refused them; main prints them and exits 2.
+
+    Args:
+        argv: the command line, or None for sys.argv.
+
+    Returns:
+        The options: --from, the file, --state (default .claude/paths-forward.json), the errors.
+
+    """
+    words = command_line() if argv is None else argv
+    flags = parse_flags(words, ["--from", "--state"], [])
+    errors = list(flags.errors)
+    fmt = flags.first("--from", "")
+    if not fmt:
+        errors.append("the following arguments are required: --from")
+    elif fmt not in FORMATS:
+        errors.append(f"argument --from: invalid choice: {fmt!r}")
+    if not flags.rest:
+        errors.append("the following arguments are required: file")
+    errors.extend(f"unrecognized arguments: {word}" for word in flags.rest[1:])
+    return Options(
+        fmt,
+        Path(flags.rest[0] if flags.rest else ""),
+        Path(flags.first("--state", ".claude/paths-forward.json")),
+        errors,
+    )
 
 
 def main(argv: list[str] | None = None) -> int:
     """nemik-import: print the commands that bring another tool's tasks into a queue.
 
     Returns:
-        0, after printing one shell-quoted command per line.
+        0, after printing one shell-quoted command per line; 2 when the command line was wrong.
 
     """
-    ap = argparse.ArgumentParser(
-        prog="nemik-import", description=(main.__doc__ or "").splitlines()[0]
-    )
-    ap.add_argument("--from", dest="fmt", choices=("mspdi", "issues"), required=True)
-    ap.add_argument("file", type=Path, help="the exported file to import")
-    ap.add_argument(
-        "--state",
-        type=Path,
-        default=Path(".claude/paths-forward.json"),
-        help="the receiving queue (read for its counter and existing source ids; never written)",
-    )
-    args = ap.parse_args(argv, namespace=Options())
+    args = read_options(argv)
+    if args.errors:
+        warn(USAGE)
+        warn("nemik-import: error: " + "; ".join(args.errors))
+        return BAD_USAGE
     writer = str(Path(sys.executable).parent / "mikemol-paths-forward")
     for cmd in commands(
         _read(args.fmt, args.file), args.fmt, args.file.name, args.state, writer
