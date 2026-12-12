@@ -258,7 +258,6 @@
  },
  "importer": {
   "TYPE_CHECKING": "reached",
-  "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
   "class decorator with arguments": "reached",
   "dataclasses.dataclass": "reached",
@@ -715,7 +714,6 @@
  },
  "wake": {
   "TYPE_CHECKING": "reached",
-  "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
   "class decorator with arguments": "reached",
   "dataclasses.dataclass": "reached",

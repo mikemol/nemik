@@ -2,11 +2,35 @@
 # Copyright (c) 2026 Mike Mol
 """nemik:W2064: a build the memory limit killed leaves a dir, and the next publish removes it."""
 
+import shutil
 from pathlib import Path
+
+import pytest
 
 from nemik.serve import publish, remove_partial_snaps
 
 FLEET = Path(__file__).parent / "fixtures" / "fleet"
+
+
+def _cannot_remove(path: Path, *, ignore_errors: bool) -> None:
+    """Stand in for rmtree on a dir that cannot be removed: it leaves it, as ignore_errors would."""
+    assert ignore_errors
+    assert path.is_dir()
+
+
+def test_a_dir_that_could_not_be_removed_is_not_counted(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """nemik:W2071: the count is of dirs really gone, so the removal gauge is not inflated.
+
+    MUTANT: counting after rmtree(ignore_errors=True) said 1 for a dir that was still there.
+    """
+    stuck = tmp_path / "snap-20200101T000000Z-7"
+    stuck.mkdir()
+    (stuck / "graph.json").write_text("half")
+    monkeypatch.setattr(shutil, "rmtree", _cannot_remove)
+    assert remove_partial_snaps(tmp_path) == 0
+    assert stuck.is_dir()
 
 
 def test_a_dir_without_source_key_is_removed_and_a_complete_one_stays(

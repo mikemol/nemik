@@ -73,7 +73,7 @@
  },
  "importer": {
   "as_written": "no module named '__future__'",
-  "stripped": "no module named 'argparse'"
+  "stripped": "cannot import name 'TYPE_CHECKING' from 'typing'"
  },
  "index": {
   "as_written": "no module named '__future__'",

@@ -166,6 +166,8 @@ TARGETS = [(src, "") for src in glob(["tests/test_*.py"]) if src != "tests/test_
             + (glob(["tests/*.py", "tools/*.py", "checks/*.py"], exclude = [src, "tests/installed.py", "tests/webpage.py", "tests/pagetext.py", "tests/conftest.py", "tools/cpuline.py", "tools/nemik_client.py", "checks/claims.py"]) if src == "tests/test_order_sensitive_picks.py" else [])
             # nemik:W2055: the per-file lint target's own script, which its test reads
             + (["tools/pycheck_file.sh"] if src == "tests/test_pycheck_file.py" else [])
+            # nemik:W2060: the pipe repro the pre-commit's Broken pipe (nemik:W2053) is reproduced with
+            + (["tools/pipe_repro.sh"] if src == "tests/test_pipe_repro.py" else [])
             # nemik:W521: the gate test reads the hook and the script that runs the //:precommit suite
             + ([".githooks/pre-commit", "tools/gate_staged.sh"] if src == "tests/test_precommit_gate.py" else [])
             # nemik:W589: the replica script's buildctl command line is held to the Containerfile's stage

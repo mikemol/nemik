@@ -9709,3 +9709,28 @@
 2026-12-11T23:36:31Z  status W1985 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
 2026-12-11T23:44:48Z  status W2036 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
 2026-12-11T23:51:34Z  interrupt W2879 minted    -         "Retro: off-round stack W2874, W2877, W966 left the published round"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2874
+2026-12-11T23:55:39Z  status W2658 working>landed writer    "working -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T23:57:14Z  status W2041 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-11T23:59:56Z  status W2045 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T00:04:55Z  status W2049 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T00:06:15Z  status W2060 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T00:10:06Z  status W2070 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T00:11:54Z  status W2071 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T00:20:16Z  status W2081 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T00:25:51Z  status W2082 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T00:28:59Z  interrupt W2880 minted    -         "Pin --help and -h exit 0 in wake and importer, kill the two surviving plants (tomlreader _forget, wake DEFAULT_SERIES_MAX_AGE), check codon_call.py DIFF rows (github:W207 notes)"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=nemik:W2872
+2026-12-12T00:30:06Z  status W2083 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T00:30:09Z  interrupt W2881 minted    -         "Retro: off-round stack W1759, W985 left the published round"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W1759
+2026-12-12T00:47:32Z  interrupt W2882 minted    -         "Explain case b of test_load_overlap: the gate counted 11 failures for 10 expected, and 60 repeat runs never showed it"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=nemik:W2877
+2026-12-12T00:48:08Z  status W2116 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T00:58:28Z  interrupt W2883 minted    -         "Take the mutant target enumeration of the index pin tests off the glob and list each target by name (R505 C11 residue)"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=nemik:W2120
+2026-12-12T00:59:03Z  status W2120 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T01:30:10Z  status W2121 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T01:32:24Z  interrupt W2884 minted    -         "Cut the one-runfiles-tree-per-test-target cost: 592 SymlinkTree actions were 71 percent of a 6297 s gate"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=github:W418
+2026-12-12T01:36:08Z  status W2141 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T01:56:17Z  status W2153 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T02:00:45Z  status W2160 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T02:04:23Z  status W2162 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T02:12:46Z  status W2180 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T02:16:41Z  status W2196 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T02:22:00Z  interrupt W2885 minted    -         "Retro: off-round stack W1759, W2882, W985 left the published round"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W1759

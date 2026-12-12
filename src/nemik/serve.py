@@ -1937,7 +1937,10 @@ def remove_partial_snaps(base: Path) -> int:
     for snap in base.glob("snap-*"):
         if snap.is_dir() and not (snap / "source-key").exists():
             shutil.rmtree(snap, ignore_errors=True)
-            removed += 1
+            # nemik:W2071: ignore_errors hides a failed removal, so the count is of dirs that are
+            # really gone, or the removal gauge (nemik:W2065) would claim work that never happened
+            if not snap.exists():
+                removed += 1
     return removed
 
 
