@@ -122,15 +122,37 @@ def sizes_of(repo: str, landings: Path) -> list[int]:
     return stack_sizes(mine)[-RECENT:]
 
 
+def _fruit_note(row: dict[str, object]) -> str:
+    """Say what the low-hanging-fruit class is, on the row that stands in for it (nemik:W2041).
+
+    The stand-in's own salience is its own, while the ranking weighed it as the class
+    (nemik:W178); a salience-0 card in a slot read as an error without this.
+
+    Returns:
+        "[fruit xN w=W] " for a stand-in of N cards weighing W, else the empty text.
+
+    """
+    fruit = row.get("fruit")
+    if not isinstance(fruit, dict):
+        return ""
+    members = fruit.get("members")
+    count = len(members) if isinstance(members, list) else 0
+    return f"[fruit x{count} w={fruit.get('class_weight')}] "
+
+
 def _ranked(rows: list[dict[str, object]]) -> list[tuple[str, str, str]]:
     """Reduce nemik-rank's rows to (symbol, salience text, title).
 
     Returns:
-        One tuple per row, in the order given.
+        One tuple per row, in the order given; a fruit stand-in's title leads with its class.
 
     """
     return [
-        (str(r["symbol"]), f"{float(str(r['salience'] or 0)):.4g}", str(r["title"]))
+        (
+            str(r["symbol"]),
+            f"{float(str(r['salience'] or 0)):.4g}",
+            _fruit_note(r) + str(r["title"]),
+        )
         for r in rows
     ]
 

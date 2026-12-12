@@ -2,20 +2,19 @@
 # Copyright (c) 2026 Mike Mol
 """nemik:W1024: the round printed for a repo takes its size from the stacks it landed."""
 
+from pathlib import Path
 
-from typing import TYPE_CHECKING
+import pytest
 
 from nemik.landings import Landing, document
 from nemik.roundcli import (
     NO_LANDINGS,
     round_document,
     round_lines,
+    show_round,
     sizes_of,
     write_round_file,
 )
-
-if TYPE_CHECKING:
-    from pathlib import Path
 
 RANKED = [
     ("W5", "9.0", "first"),
@@ -29,6 +28,17 @@ ROWS: list[dict[str, object]] = [
     {"symbol": "W2", "salience": "4.5", "title": "second"},
     {"symbol": "W9", "salience": "1.0", "title": "third"},
 ]
+# nemik:W2041: W1259's case, a salience-0 stand-in for a class of leaf cards.
+FRUIT: dict[str, object] = {
+    "symbol": "FRUIT",
+    "title": "low-hanging fruit (3)",
+    "members": ["W7", "W8", "W3"],
+    "class_weight": 12,
+}
+WITH_STAND_IN: list[dict[str, object]] = [
+    *ROWS,
+    {"symbol": "W7", "salience": "0", "title": "leaf", "fruit": FRUIT},
+]
 
 
 def _file(tmp_path: Path) -> Path:
@@ -41,7 +51,7 @@ def _file(tmp_path: Path) -> Path:
     gates = [("alpha", "100"), ("alpha", "100"), ("alpha", "200")]
     gates += [("alpha", "300")] * 3 + [("beta", "400")] * 5
     rows = [Landing(repo, "sha", "W1", int(gate), "t") for repo, gate in gates]
-    path = tmp_path / "landings.json"
+    path = Path(tmp_path, "landings.json")
     path.write_text(document(rows, "2026-10-25T00:00:00Z"), encoding="utf-8")
     return path
 
@@ -95,3 +105,26 @@ def test_the_round_file_is_written_whole_to_the_path_named(tmp_path: Path) -> No
     write_round_file({"alpha": ROWS}, NO_LANDINGS, path)
     assert path.read_text(encoding="utf-8").splitlines()[0].startswith('{"as_of": "')
     assert [p.name for p in path.parent.iterdir()] == ["round.json"]
+
+
+def test_a_fruit_stand_in_says_it_stands_for_a_class_and_what_the_class_weighs(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """W1259's case: a salience-0 card in a slot names its class, its size and its weight.
+
+    MUTANT: with no note the line reads as a salience-0 card holding a slot for no reason.
+    """
+    show_round("alpha", [*WITH_STAND_IN[:2], WITH_STAND_IN[3]], NO_LANDINGS)
+    lines = capsys.readouterr().out.splitlines()
+    stand_in = next(line for line in lines if " W7 " in f" {line} ")
+    assert "[fruit x3 w=12]" in stand_in
+    assert "salience        0" in stand_in
+    assert not any("[fruit" in line for line in lines if line is not stand_in)
+
+
+def test_the_note_changes_no_ranking_and_no_round_file_line() -> None:
+    """The note is a print only: the round file holds the same symbols and saliences."""
+    plain = [{k: v for k, v in r.items() if k != "fruit"} for r in WITH_STAND_IN]
+    assert round_document({"alpha": WITH_STAND_IN}, NO_LANDINGS, STAMP) == (
+        round_document({"alpha": plain}, NO_LANDINGS, STAMP)
+    )
