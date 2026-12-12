@@ -110,6 +110,7 @@ class PodSpec(TypedDict, total=False):
     """The pod spec."""
 
     containers: list[Container]
+    initContainers: list[Container]
     volumes: list[Volume]
 
 
@@ -256,10 +257,119 @@ def test_one_publish_runs_at_a_time_in_the_pod() -> None:
     assert "&" not in script.replace("&&", "").replace(">&2", "")
     assert "nohup" not in script
     assert "xargs" not in script
-    for name, container in containers.items():
-        if name != "builder":
-            text = " ".join(container.get("command", []) + container.get("args", []))
-            assert "--publish" not in text, name
+    assert _publishers(_pod()) == ["builder"]
+    assert _writers(_pod()) == ["builder"]
+
+
+SNAPSHOTS = "snapshots"
+
+
+def _every_container(pod: PodSpec) -> list[Container]:
+    """Every container the pod runs: its initContainers first, then its containers.
+
+    Returns:
+        The containers in pod order; a spec without initContainers contributes none.
+
+    """
+    return [*pod.get("initContainers", []), *pod["containers"]]
+
+
+def _writers(pod: PodSpec) -> list[str]:
+    """Name every container or initContainer that mounts the snapshots volume writable.
+
+    This is the structural fact the one-publisher rule rests on (nemik:W2070): whatever a second
+    publisher is called, however its command is wrapped, it can only write the snapshots if it
+    mounts that volume without readOnly.
+
+    Returns:
+        The names, in pod order.
+
+    """
+    return [
+        c["name"]
+        for c in _every_container(pod)
+        if any(
+            m["name"] == SNAPSHOTS and not m.get("readOnly")
+            for m in c.get("volumeMounts", [])
+        )
+    ]
+
+
+def _publishers(pod: PodSpec) -> list[str]:
+    """Name every container or initContainer whose command line runs nemik-serve --publish.
+
+    Returns:
+        The names, in pod order.
+
+    """
+    found = []
+    for c in _every_container(pod):
+        words = [*c.get("command", []), *c.get("args", [])]
+        text = " ".join(words)
+        if "nemik-serve" in text and "--publish" in text:
+            found.append(c["name"])
+    return found
+
+
+def _pod_with(extra: Container, *, init: bool = False) -> PodSpec:
+    """Build the real pod with one more container, as an initContainer or a sidecar.
+
+    Returns:
+        A copy of the pod spec carrying the extra container.
+
+    """
+    pod = _pod()
+    if init:
+        return {**pod, "initContainers": [*pod.get("initContainers", []), extra]}
+    return {**pod, "containers": [*pod["containers"], extra]}
+
+
+WRITABLE: list[Mount] = [{"name": SNAPSHOTS, "mountPath": "/srv"}]
+
+
+def test_a_second_publisher_under_any_name_or_wrapper_is_seen() -> None:
+    """nemik:W2070: a sidecar, an initContainer and a wrapped command each add a writer.
+
+    MUTANT: the old check read the other containers' command text for --publish, so a sidecar
+    that wrapped the publish in `sh -c "$CMD"`, or wrote /srv some other way, passed it.
+    """
+    named: Container = {"name": "publisher2", "volumeMounts": WRITABLE}
+    wrapped: Container = {
+        "name": "helper",
+        "command": ["sh", "-c", "exec $PUBLISH"],
+        "volumeMounts": WRITABLE,
+    }
+    literal: Container = {
+        "name": "second",
+        "command": ["/app/.venv/bin/nemik-serve", "--publish", "/srv"],
+        "volumeMounts": [{"name": SNAPSHOTS, "mountPath": "/srv", "readOnly": True}],
+    }
+    assert _writers(_pod_with(named)) == ["builder", "publisher2"]
+    assert _writers(_pod_with(wrapped)) == ["builder", "helper"]
+    assert _writers(_pod_with(named, init=True)) == ["publisher2", "builder"]
+    # a read-only mount that still runs the publish verb is caught by the other read
+    assert _writers(_pod_with(literal)) == ["builder"]
+    assert _publishers(_pod_with(literal)) == ["builder", "second"]
+
+
+def test_a_reader_that_mounts_the_snapshots_read_only_is_not_a_writer() -> None:
+    """The control: the real server mounts the volume read-only and counts for neither read."""
+    pod = _pod()
+    assert "server" not in _writers(pod)
+    assert "server" not in _publishers(pod)
+
+
+def test_a_sidecar_writing_another_volume_is_not_a_snapshots_writer() -> None:
+    """The control for the volume name: a writable mount of some other volume is no publisher.
+
+    MUTANT: a read that took any writable mount for a snapshots writer called every sidecar with a
+    scratch directory a second publisher (it survived until this case was planted).
+    """
+    scratch: Container = {
+        "name": "scratch",
+        "volumeMounts": [{"name": "scratch", "mountPath": "/scratch"}],
+    }
+    assert _writers(_pod_with(scratch)) == ["builder"]
 
 
 def test_the_snapshot_is_written_by_the_builder_and_only_read_by_the_server() -> None:
