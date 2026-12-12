@@ -11,6 +11,8 @@ from atomize_walls import (
     sites_of,
     size_of,
     wall_title,
+    wave_note,
+    waves,
 )
 from codon_closure import Row, own_row
 
@@ -84,3 +86,23 @@ def test_the_writer_answer_is_read_for_the_new_symbol() -> None:
     """`W12 added; ...` gives W12; anything else gives nothing."""
     assert minted("W12 added; state_hash=v2:abc\n") == "W12"
     assert not minted("REFUSED: nope")
+
+
+def test_the_waves_take_the_wall_that_brings_most_rows_close_per_module() -> None:
+    """Not the cheapest wall: `wide` scores 2.0 over 3 modules, `cheap` 0.5 over 1."""
+    needs = {"a": ["cheap", "wide"], "b": ["wide"], "c": ["wide", "dear"]}
+    sites = {
+        "cheap": ["m1"],
+        "wide": ["m1", "m2", "m3"],
+        "dear": ["m1", "m2", "m3", "m4"],
+    }
+    order = waves(needs, sites)
+    assert [kind for kind, _free, _cost in order] == ["wide", "cheap", "dear"]
+    assert [free for _kind, free, _cost in order] == [1, 2, 3]
+    assert [cost for _kind, _free, cost in order] == [3, 1, 4]
+
+
+def test_a_wave_note_says_the_wave_the_cost_and_the_rows_freed() -> None:
+    """The card's next step names its place in the order."""
+    note = wave_note(2, 19, 5, 3)
+    assert note.startswith("Wave 2 of 19: change 3 module(s); 5 rows compile")

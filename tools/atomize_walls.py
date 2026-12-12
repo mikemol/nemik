@@ -142,6 +142,51 @@ def plan(rows: dict[str, Row], listed: list[str]) -> tuple[list[Spec], list[Spec
     return walls, rows_out
 
 
+def waves(
+    needs: dict[str, list[str]], sites: dict[str, list[str]]
+) -> list[tuple[str, int, int]]:
+    """Order the wall kinds greedily by how close each makes the rows to free, per module to change.
+
+    A kind scores, over the rows still blocked that carry it, one over each row's remaining kinds,
+    divided by the number of modules that carry it themselves (at least one). The best kind is
+    taken, the rows are re-counted, and so on; ties go to the kind name.
+
+    Returns:
+        (kind, the rows free once it and every earlier kind are fixed, its module count), in order.
+
+    """
+    remaining = {name: set(kinds) for name, kinds in needs.items()}
+    left = sorted({kind for kinds in remaining.values() for kind in kinds})
+    order: list[tuple[str, int, int]] = []
+    while left:
+
+        def score(kind: str) -> float:
+            near = sum(1 / len(kinds) for kinds in remaining.values() if kind in kinds)
+            return near / max(1, len(sites.get(kind, [])))
+
+        scores = {kind: score(kind) for kind in left}
+        best = max(left, key=scores.__getitem__)
+        left.remove(best)
+        for kinds in remaining.values():
+            kinds.discard(best)
+        free = sum(1 for kinds in remaining.values() if not kinds)
+        order.append((best, free, max(1, len(sites.get(best, [])))))
+    return order
+
+
+def wave_note(position: int, total: int, free: int, cost: int) -> str:
+    """Say a wall's place in the order, for its card's next step.
+
+    Returns:
+        One sentence: its wave, its module count, and the rows free once it is fixed.
+
+    """
+    return (
+        f"Wave {position} of {total}: change {cost} module(s); {free} rows compile once the walls "
+        "through this wave are fixed (docs/codon-walls.md)."
+    )
+
+
 def parse_queue(text: str) -> dict[str, str]:
     """Read the writer's --queue listing into {exact title: symbol}.
 
@@ -206,13 +251,16 @@ def ensure(title: str, existing: dict[str, str]) -> str:
     return symbol
 
 
-def apply(walls: list[Spec], rows_out: list[Spec], kinds: list[str]) -> None:
+def apply(
+    walls: list[Spec], rows_out: list[Spec], kinds: list[str], notes: dict[str, str]
+) -> None:
     """Write the cards through the writer, reusing any whose title exists.
 
     Args:
         walls: The wall specs, in the order of `kinds`.
         rows_out: The row specs.
         kinds: The kind name of each wall spec.
+        notes: Each kind's wave note, written as the card's next step.
 
     """
     existing = parse_queue(writer("--queue"))
@@ -223,6 +271,7 @@ def apply(walls: list[Spec], rows_out: list[Spec], kinds: list[str]) -> None:
         writer(
             "--update", symbol[kind], "--manifest", *spec.manifest, "--size", spec.size
         )
+        writer("--update", symbol[kind], "--next", notes[kind])
     for spec in rows_out:
         sym = ensure(spec.title, existing)
         blockers = [symbol[k] for k in spec.waits_on]
@@ -261,13 +310,21 @@ def main() -> int:
     needs = needs_of(rows, listed)
     kinds = sorted({kind for found in needs.values() for kind in found})
     under = Counter(kind for found in needs.values() for kind in found)
+    order = waves(needs, sites_of(rows))
+    notes = {
+        kind: wave_note(i + 1, len(order), free, cost)
+        for i, (kind, free, cost) in enumerate(order)
+    }
     sys.stdout.write(
         f"{len(walls)} wall cards, {len(rows_out)} row cards, {sum(under.values())} edges\n"
     )
-    for kind, count in under.most_common():
-        sys.stdout.write(f"  {kind}: under {count} rows\n")
+    for i, (kind, free, cost) in enumerate(order):
+        sys.stdout.write(
+            f"  wave {i + 1}: {kind} ({cost} modules, under {under[kind]} rows, "
+            f"{free} free after)\n"
+        )
     if "--apply" in sys.argv:
-        apply(walls, rows_out, kinds)
+        apply(walls, rows_out, kinds, notes)
     return 0
 
 
