@@ -9965,3 +9965,76 @@
 2026-12-13T04:58:06Z  status W2440 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
 2026-12-13T04:58:06Z  status W2445 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
 2026-12-13T05:08:04Z  tick  W2916 minted    -         "Retro: off-round stack W2388, W2394 left the published round"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2388
+2026-12-13T05:26:17Z  tick  W2904 advanced  unblock   "carrier 5 (tree b1900a3a, github PASS-SUBMIT, luthen-observability yes) submitted 2026-12-13T05:07:55Z as background gate bob0rsfp2; first submit 05:07:14Z failed on a missing REPO argument. Built refs/review/w2482-main 33de2dc6, w2465-main e5b14d2a and w2454-main a7fc4e5f, none gated; no second bazel run while the gate runs. [reason: nemik:W2904's carrier gate bob0rsfp2 is in flight; the three rebased refs share its bazel and generated lists and gate after it ends (cites nemik:W2904)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T05:28:36Z  interrupt W2917 minted    -         "Answer luthen-observability:W2471: Alert: pod working set approaching its memory limit (nemik builders first)"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=luthen-observability:W2471
+2026-12-13T05:29:08Z  status W2440 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T05:29:40Z  status W2445 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T05:32:35Z  status W2483 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T05:51:38Z  status W2486 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T05:52:52Z  status W2496 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T05:53:00Z  status W2496 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T05:58:34Z  status W2507 ready>done writer    "ready -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T06:03:40Z  status W2513 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T06:04:21Z  status W2517 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T06:04:44Z  status W2517 working>landed writer    "working -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T06:28:31Z  status W2519 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T06:29:23Z  status W2521 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T06:45:39Z  status W2904 working>landed writer    "working -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T06:45:42Z  status W2388 working>landed writer    "working -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T06:45:45Z  status W2394 working>landed writer    "working -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T06:45:48Z  status W2429 working>landed writer    "working -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T06:45:59Z  status W2431 working>landed writer    "working -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T06:46:02Z  status W2432 working>landed writer    "working -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T06:46:08Z  status W2433 working>landed writer    "working -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T06:46:12Z  status W2437 working>landed writer    "working -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T07:11:37Z  tick  W2476 advanced  unblock   "carrier 7 built (refs/review/w2476-carrier7 2e837fbb, cheap set green); W2522 and W2525 splits in refs/review/w2522-main, cheap set running [reason: carrier 7 waits on github's word on tree ef8fa045, github:W120, asked by message this tick (cites github:W120)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T07:15:36Z  status W2522 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T07:15:42Z  status W2525 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T07:17:24Z  interrupt W2918 minted    -         "nemik-check warns on a sentence of 60 or more characters kept verbatim in the text of two cards of one repo"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=resumes:W52
+2026-12-13T07:17:46Z  status W2531 ready>done writer    "ready -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T07:20:40Z  status W2522 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T07:20:45Z  status W2525 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T07:21:36Z  status W2522 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T07:22:27Z  status W2525 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T07:25:01Z  interrupt W2919 minted    -         "Retro: off-round stack W2486 left the published round"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2486
+2026-12-13T07:27:53Z  status W2522 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T07:27:56Z  status W2525 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T07:29:35Z  status W2522 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T07:29:38Z  status W2525 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T07:35:43Z  status W2532 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T07:56:18Z  status W2539 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T07:57:31Z  status W2539 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T07:58:07Z  status W2539 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T08:01:08Z  status W2540 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T08:09:54Z  status W2539 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T08:10:20Z  status W2539 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T08:10:51Z  status W2541 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T08:17:32Z  status W2539 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T08:17:56Z  status W2539 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T08:29:37Z  interrupt W2920 minted    -         "A TOML reader over the Val tree with class-level field annotations, probed under the pinned Codon with a recursive table and array case"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2548
+2026-12-13T08:29:41Z  status W2548 ready>done writer    "ready -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T08:54:18Z  status W2549 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T09:01:54Z  status W2550 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T09:04:33Z  status W2551 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T09:13:52Z  status W2555 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T09:19:54Z  status W2551 working>done writer    "working -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T09:25:23Z  status W2556 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T09:25:40Z  interrupt W2921 minted    -         "nemik.httpwire: parse_request(bytes) to (method, path) and response(code, ctype, body) to bytes, pure, tested against http.server's own framing"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2556
+2026-12-13T09:25:47Z  interrupt W2922 minted    -         "Probe under the pinned Codon a thread-per-connection accept loop on socket (listen backlog 128, port 0 reported) that answers a GET with httpwire bytes"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2556
+2026-12-13T09:25:59Z  status W1912 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T09:25:59Z  status W1937 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T09:25:59Z  status W2556 working>done writer    "working -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T09:29:04Z  status W1912 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T09:30:12Z  status W2549 working>done writer    "working -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T09:30:13Z  status W2034 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T09:30:13Z  status W2550 working>done writer    "working -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T09:30:14Z  status W2555 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T09:30:15Z  status W1937 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T09:54:42Z  status W2034 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T09:55:52Z  status W2555 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T10:31:49Z  status W2557 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T10:31:59Z  status W2558 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T10:37:47Z  status W2560 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T10:41:44Z  tick  W2557 advanced  sweep     "W2557 W2558 W2555 built on refs/review/w2557-main, five bazel targets green; stack needs the carrier-8 gate slot first (luthen's yes pending) [blocked by W2476]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T10:52:14Z  status W2560 working>done writer    "working -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T11:25:59Z  tick  W2564 advanced  sweep     "W2564 universe test written (tests/test_retro_shapes_universe.py on wip/w2564-universe), bazel run in flight; carrier 8 resubmit waits for luthen-observability's full gate [reason: carrier 8 full gate waits on luthen-observability:W2510 (their cut gate, 25 to 40 min, their message 2026-12-13: 'you get the slot next'); carrier stack nemik:W2476 cannot start a second full gate meanwhile (cites luthen-observability:W2510, nemik:W2476)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
