@@ -9943,3 +9943,25 @@
 2026-12-13T03:21:00Z  prune W2908 edge-pruned writer    "nemik:W2909"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
 2026-12-13T03:21:00Z  status W2908 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
 2026-12-13T03:23:27Z  status W2908 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T03:24:28Z  status W2908 blocked>working writer    "blocked -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T03:29:48Z  interrupt W2910 minted    -         "W1217a1: tools/codon_walls.py's closure takes a switch to count TYPE_CHECKING-guarded imports, so one closure serves walls and build inputs"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2447
+2026-12-13T03:29:48Z  interrupt W2911 minted    -         "W1217a2: retire module_closures from tools/codon_closure.py once W1217a1 lands, recut refs/review/w2447 and w2448 on the one closure"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2447
+2026-12-13T03:45:07Z  status W2904 working>landed writer    "working -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T03:45:12Z  status W2908 working>landed writer    "working -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T03:45:18Z  interrupt W2912 minted    -         "Answer luthen-observability:W2443: drift check findmnt against the ephemeral mount unit"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=luthen-observability:W2443
+2026-12-13T03:45:20Z  interrupt W2913 minted    -         "Answer luthen-observability:W2468: generic alert for a registered metric family with no samples"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=luthen-observability:W2468
+2026-12-13T03:45:21Z  interrupt W2914 minted    -         "Answer luthen-observability:W3739: host cgroups export no I/O stall, so a slow k3s.service goes unseen"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=luthen-observability:W3739
+2026-12-13T03:49:46Z  status W2448 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T03:59:03Z  status W2452 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T04:24:41Z  status W2904 landed>working writer    "landed -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T04:26:09Z  tick  W2915 minted    -         "Retro: off-round stack W2388, W2394, W2904 left the published round"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2388
+2026-12-13T04:29:29Z  tick  W2904 advanced  unblock   "W2904 hostapply rider, github PASS-SUBMIT on carrier 3 tree a2ce307d, stack_w2904c submitted twice: 04:24:57Z refused at the door (nemik_tests.bzl in two entries), 04:26:03Z gated once and REFUSED by the ratchet inside the gate: src/nemik/roundcli.py PLR0913 1 > baseline 0 and PLR0917 1 > baseline 0, culprit entry 3/7 W2394; nothing landed, HEAD still 4ffe0b2. Tick-open bh9eex6w2 exited 4 after printing 'tick open as claude-nemik'. [blocked by W2394]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T04:32:02Z  status W2908 landed>done writer    "landed -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T04:37:30Z  status W2454 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T04:49:45Z  status W2465 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T04:53:55Z  status W2482 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T04:58:06Z  prune W2440 edge-pruned writer    "nemik:W2908"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T04:58:06Z  prune W2445 edge-pruned writer    "nemik:W2908"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T04:58:06Z  status W2440 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T04:58:06Z  status W2445 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T05:08:04Z  tick  W2916 minted    -         "Retro: off-round stack W2388, W2394 left the published round"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2388

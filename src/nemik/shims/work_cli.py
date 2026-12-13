@@ -48,6 +48,19 @@ def in_gate(repo_dir: Path) -> set[str]:
     return work.in_gate(repo_dir, env())
 
 
+def commit_queue_answer(repo_dir: Path) -> tuple[int, str]:
+    """Ask mikemol-commit for the repo's live commit queue, unread (nemik:W2437).
+
+    `in_gate` reads a failure as no waypoints, which is right for a check and wrong for a witness:
+    a witness must tell an empty queue from one it could not read, so this returns the answer whole.
+
+    Returns:
+        The exit status and standard output of `mikemol-commit REPO --in-gate --json`.
+
+    """
+    return work.run_committer([str(repo_dir), "--in-gate", "--json"], env())
+
+
 def cli() -> int:
     """Run nemik-work: main over the process's own arguments and this process's Env.
 

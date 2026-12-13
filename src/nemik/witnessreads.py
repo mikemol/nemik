@@ -108,6 +108,7 @@ FIELDS: dict[str, list[str]] = {
     "alert": ["state"],
     "promql": ["values", "empty"],
     "apply": ["applied", "unobservable", "at", "digest", "as_of", "stale"],
+    "commit_queue": ["entries", "empty", "waypoints"],
 }
 
 

@@ -36,7 +36,7 @@ from nemik.flags import command_line, parse_flags
 from nemik.hostapply import fact, load
 from nemik.queuefiles import QUEUE, default_root, workstream_files
 from nemik.say import say, warn
-from nemik.shims.work_cli import run_writer
+from nemik.shims.work_cli import commit_queue_answer, run_writer
 from nemik.workrows import edges_of
 
 if TYPE_CHECKING:
@@ -47,6 +47,83 @@ if TYPE_CHECKING:
 _REF = re.compile(r'input\.(\w+)\["((?:[^"\\]|\\.)*)"\]')
 
 Fact = dict[str, object]
+
+
+def _queue_entry(row: object) -> Fact | None:
+    """Read one entry of the committer's answer: its key, state and waypoints, all text.
+
+    Returns:
+        The entry, or None when it is not an object holding a text key, a text state and a list of
+        text waypoints.
+
+    """
+    if not isinstance(row, dict):
+        return None
+    held = cast("dict[str, object]", row)
+    key, state, named = held.get("key"), held.get("state"), held.get("waypoints")
+    if not isinstance(key, str) or not isinstance(state, str):
+        return None
+    if not isinstance(named, list):
+        return None
+    waypoints = cast("list[object]", named)
+    if not all(isinstance(symbol, str) for symbol in waypoints):
+        return None
+    return {"key": key, "state": state, "waypoints": [str(w) for w in waypoints]}
+
+
+def commit_queue_fact(code: int, out: str) -> Fact | None:
+    """Read `mikemol-commit REPO --in-gate --json` into the commit_queue fact (nemik:W2437).
+
+    Pure: the committer's exit status and output in, the fact out. An answer that could not be
+    read is None, which a witness sees as undefined and never as an empty queue: a failed run, text
+    that is not JSON, a value that is not a list, or one entry of another shape.
+
+    Args:
+        code: The committer's exit status.
+        out: Its standard output.
+
+    Returns:
+        `entries` (each a key, a state and its waypoints, in the committer's order), `empty`, and
+        `waypoints` (every symbol any entry names, sorted); None when the answer cannot be read.
+
+    """
+    if code != 0:
+        return None
+    try:
+        raw = cast("object", json.loads(out))
+    except ValueError:
+        return None
+    if not isinstance(raw, list):
+        return None
+    entries: list[Fact] = []
+    named: set[str] = set()
+    for row in cast("list[object]", raw):
+        entry = _queue_entry(row)
+        if entry is None:
+            return None
+        entries.append(entry)
+        named.update(cast("list[str]", entry["waypoints"]))
+    return {"entries": entries, "empty": not entries, "waypoints": sorted(named)}
+
+
+def _commit_queue(key: str) -> Fact | None:
+    """`<repo>`: the commits that repo's gate holds now, queued or gating.
+
+    Returns:
+        commit_queue_fact of the committer's answer for the clone under the nemik root, or None
+        when the key is not a plain repo name or names no clone there.
+
+    """
+    path = default_root() / key
+    # Queue data, not trusted: a plain repo name that is a clone under the root.
+    if (
+        not re.fullmatch(r"[\w.-]+", key)
+        or key in {".", ".."}
+        or not (path / ".git").exists()
+    ):
+        return None
+    code, out = commit_queue_answer(path)
+    return commit_queue_fact(code, out)
 
 
 def redact_home(text: str) -> str:
@@ -297,6 +374,7 @@ OBSERVERS: dict[str, Callable[[str], Fact | None]] = {
     "alert": _alert,
     "promql": _promql,
     "apply": _apply,
+    "commit_queue": _commit_queue,
 }
 
 
