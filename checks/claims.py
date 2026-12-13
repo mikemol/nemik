@@ -355,6 +355,8 @@ def hub_modules_depend_on_everything_below() -> None:
     # old regex could not see are in them: metrics also reads cachestore, forecast, history and
     # tiers (the saved solves, the forecast, the git history and the burn-down tiers); serve reads
     # cachestore, lastgood (the last good snapshot) and snaplink.
+    # nemik:W2558: serve removes a snapshot tree through rmtree, a leaf over pathlib with no
+    # nemik import, so shutil's wall leaves it.
     expected = {
         "metrics": lower
         | {
@@ -383,6 +385,7 @@ def hub_modules_depend_on_everything_below() -> None:
             "cachestore",
             "lastgood",
             "snaplink",
+            "rmtree",
             "exportwire",
             "runlogs",
             "withheldage",

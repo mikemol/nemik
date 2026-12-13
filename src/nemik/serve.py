@@ -23,7 +23,6 @@ import hashlib
 import json
 import operator
 import os
-import shutil
 import sys
 import threading
 import time
@@ -86,6 +85,7 @@ from nemik.pieces import GraphDoc, split
 from nemik.queuefiles import LEDGER, QUEUE, default_root, workstream_files
 from nemik.queuerows import fleet_queues
 from nemik.rank import goals, load_composition, rank
+from nemik.rmtree import rmtree
 from nemik.roundcli import bindings_of
 from nemik.roundfile import ROUND_FILE
 from nemik.roundgauges import round_board
@@ -113,6 +113,18 @@ def _replace(path: Path, text: str) -> None:
     tmp = path.with_name(f".{path.name}.{os.getpid()}")
     tmp.write_text(text, encoding="utf-8")
     tmp.replace(path)
+
+
+def _remove_tree(path: Path) -> None:
+    """Remove a directory tree, leaving it in place if any removal fails.
+
+    nemik:W2558: nemik.rmtree replaces shutil.rmtree(ignore_errors=True), which is a Codon wall.
+    A failed removal is swallowed as before; callers that count removals test `exists()` after.
+    """
+    try:
+        rmtree(str(path))
+    except OSError:
+        return
 
 
 def _count_pass(base: Path, snapshot: Path, outcome: str) -> None:
@@ -1936,7 +1948,7 @@ def remove_partial_snaps(base: Path) -> int:
         return removed
     for snap in base.glob("snap-*"):
         if snap.is_dir() and not (snap / "source-key").exists():
-            shutil.rmtree(snap, ignore_errors=True)
+            _remove_tree(snap)
             # nemik:W2071: ignore_errors hides a failed removal, so the count is of dirs that are
             # really gone, or the removal gauge (nemik:W2065) would claim work that never happened
             if not snap.exists():
@@ -1997,7 +2009,7 @@ def publish(
         if previous.is_dir():
             snaplink.link_unchanged(snap, previous)
     except BaseException:
-        shutil.rmtree(snap, ignore_errors=True)
+        _remove_tree(snap)
         raise
     cachestore.save(base / ".cache")
     count_built(base, snap)
@@ -2006,7 +2018,7 @@ def publish(
     link.symlink_to(snap.name)
     Path(link).replace(base / "current")
     for old in sorted(p for p in base.glob("snap-*") if p.is_dir())[:-keep]:
-        shutil.rmtree(old, ignore_errors=True)
+        _remove_tree(old)
     # nemik:W1086: the next pod serves this at once; a full claim must not fail a good build
     try:
         lastgood.save(snap, base / ".cache")
