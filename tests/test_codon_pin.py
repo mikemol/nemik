@@ -44,3 +44,42 @@ def test_the_future_import_is_rejected_by_name(tmp_path: Path) -> None:
     run = installed.run(str(CODON), "run", str(program))
     assert run.returncode != 0
     assert "__future__" in run.stderr
+
+
+KWONLY = "def f(a: int, *, flag: bool = False) -> int:\n    return a\n\nprint(f(1))\n"
+OPTIONS = (
+    "class Options:\n"
+    "    flag: bool\n\n"
+    "    def __init__(self, flag: bool = False) -> None:\n"
+    "        self.flag = flag\n\n\n"
+    "def h(a: int, options: Options) -> int:\n"
+    "    return a + (1 if options.flag else 0)\n\n\n"
+    "def g(a: int, flag: bool = False) -> int:\n"
+    "    return a + (1 if flag else 0)\n\n"
+    "print(h(1, Options(flag=True)), g(1, True))\n"
+)
+OPTIONS_OUTPUT = "2 2"
+
+
+def test_a_bare_star_keyword_only_marker_is_a_syntax_error(tmp_path: Path) -> None:
+    """The pin still refuses `*,`, so a boolean positional is fixed by an options object.
+
+    nemik:W2609 (mtools:W2752): ruff's FBT001 and FBT002 want a star in front of a boolean; the
+    pinned Codon rejects it at the comma. MUTANT: a Codon pin that accepts it fails this test, and
+    the answer is then to tell mtools:W2752 and drop tools/codon_walls.py's BARE_STAR row with a
+    declared rebaseline (a fall by a better measurement), not to adopt the star by hand.
+    """
+    program = tmp_path / "kwonly.py"
+    program.write_text(KWONLY)
+    run = installed.run(str(CODON), "run", str(program))
+    assert run.returncode != 0, "the pinned Codon accepts a bare star: see nemik:W2609"
+    assert "syntax error" in run.stderr
+
+
+def test_an_options_object_and_a_boolean_positional_compile(tmp_path: Path) -> None:
+    """The options-object form (RankOptions) and a plain boolean positional both run."""
+    program = tmp_path / "options.py"
+    program.write_text(OPTIONS)
+    run = installed.run(str(CODON), "run", str(program))
+    assert run.returncode == 0, run.stderr
+    assert run.stdout.strip() == OPTIONS_OUTPUT
