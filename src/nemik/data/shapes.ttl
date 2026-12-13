@@ -482,6 +482,11 @@ nemik:WarrantRecordShape a sh:NodeShape ;
 
 # A retro with no precommit is narrative only (nemik:W648, gate G0): nothing recorded what the card
 # predicted at mint time, so the retro cannot say how the prediction missed.
+#
+# nemik:W2563, why this shape carries NO supersession clause: nemik.retroingest.in_scope admits a
+# retro to the graph only when its precommit is a non-empty text (retroingest line 142), so a retro
+# this shape would flag, one with no precommit, never reaches a queue graph at all, and there is no
+# row here for supersession to retire. The shape judges only a graph built from some other source.
 nemik:RetroPrecommitShape a sh:NodeShape ;
     sh:targetClass nemik:Retro ;
     sh:severity sh:Info ;
@@ -510,6 +515,12 @@ nemik:RetroRootShape a sh:NodeShape ;
                     NOT EXISTS { $this <https://github.com/mikemol/nemik/ns#trigger> ?t . FILTER(STRLEN(STR(?t)) > 0) }
                     || NOT EXISTS { $this <https://github.com/mikemol/nemik/ns#root> ?r . FILTER(STRLEN(STR(?r)) > 0) }
                 )
+                # nemik:W2563: only a LIVE retro is judged (see the sustain shape): a different retro
+                # has an EDGE (supersedes) to this retro's node, and a superseded retro is history.
+                FILTER NOT EXISTS {
+                    ?other <https://github.com/mikemol/nemik/ns#supersedes> $this .
+                    FILTER(?other != $this)
+                }
             }""" ] ;
     sh:sparql [
         sh:message "the root equals the trigger: the trigger is the symptom, the root is why it could happen" ;
@@ -518,6 +529,10 @@ nemik:RetroRootShape a sh:NodeShape ;
                 $this <https://github.com/mikemol/nemik/ns#trigger> ?t ;
                       <https://github.com/mikemol/nemik/ns#root> ?r .
                 FILTER(STR(?t) = STR(?r))
+                FILTER NOT EXISTS {
+                    ?other <https://github.com/mikemol/nemik/ns#supersedes> $this .
+                    FILTER(?other != $this)
+                }
             }""" ] .
 
 # A retro's root names a condition, not a person or a lapse (nemik:W649, gate G5). A lexical check: it
@@ -532,6 +547,11 @@ nemik:RetroBlamelessShape a sh:NodeShape ;
             SELECT $this WHERE {
                 $this <https://github.com/mikemol/nemik/ns#root> ?r .
                 FILTER(REGEX(CONCAT(" ", STR(?r), " "), "[^a-z](forgot|forgetting|forgotten|failed to|failure to|should have|shouldn't have|should not have|careless|carelessly|negligent|negligence|sloppy|lazy|laziness|incompetent|didn't bother|did not bother|ignored|neglected|human error|operator error|user error|blame|blamed|fault of|their fault|his fault|her fault)[^a-z]", "i"))
+                # nemik:W2563: only a LIVE retro is judged, as the root shape does
+                FILTER NOT EXISTS {
+                    ?other <https://github.com/mikemol/nemik/ns#supersedes> $this .
+                    FILTER(?other != $this)
+                }
             }""" ] .
 
 # A retro records what to sustain as well as what to fix (nemik:W649, gate G6). Empty is thin, said in
@@ -576,6 +596,13 @@ nemik:RetroFindingShape a sh:NodeShape ;
                 $this a <https://github.com/mikemol/nemik/ns#RetroFinding> .
                 FILTER NOT EXISTS { $this <https://github.com/mikemol/nemik/ns#findingCard> ?c }
                 FILTER NOT EXISTS { $this <https://github.com/mikemol/nemik/ns#certifyChange> ?v }
+                # nemik:W2563: only a LIVE retro's finding is judged: a different retro has an EDGE
+                # (supersedes) to the retro that owns this finding, reached by the finding edge
+                FILTER NOT EXISTS {
+                    ?other <https://github.com/mikemol/nemik/ns#supersedes> ?owner .
+                    ?owner <https://github.com/mikemol/nemik/ns#finding> $this .
+                    FILTER(?other != ?owner)
+                }
             }""" ] ;
     sh:sparql [
         sh:message "a retro finding's card needs an owner (findingOwner), a due date (due) and a witness (findingWitness)" ;
@@ -587,6 +614,11 @@ nemik:RetroFindingShape a sh:NodeShape ;
                     || NOT EXISTS { $this <https://github.com/mikemol/nemik/ns#due> ?d . FILTER(STRLEN(STR(?d)) > 0) }
                     || NOT EXISTS { $this <https://github.com/mikemol/nemik/ns#findingWitness> ?w . FILTER(STRLEN(STR(?w)) > 0) }
                 )
+                FILTER NOT EXISTS {
+                    ?other <https://github.com/mikemol/nemik/ns#supersedes> ?owner .
+                    ?owner <https://github.com/mikemol/nemik/ns#finding> $this .
+                    FILTER(?other != ?owner)
+                }
             }""" ] .
 
 # A retro handoff names its instrument, its channel and who operates it (nemik:W755, gate G8). Another
@@ -605,6 +637,14 @@ nemik:RetroHandoffShape a sh:NodeShape ;
                     || NOT EXISTS { $this <https://github.com/mikemol/nemik/ns#handoffChannel> ?c . FILTER(STRLEN(STR(?c)) > 0) }
                     || NOT EXISTS { $this <https://github.com/mikemol/nemik/ns#handoffOperator> ?o . FILTER(STR(?o) IN ("self", "other")) }
                 )
+                # nemik:W2563: only a LIVE retro's handoff is judged, as the sustain and probe clauses
+                # judge only live rows: a different retro has an EDGE (supersedes) to the retro that
+                # owns this handoff, and a superseded retro is history.
+                FILTER NOT EXISTS {
+                    ?other <https://github.com/mikemol/nemik/ns#supersedes> ?r .
+                    ?r <https://github.com/mikemol/nemik/ns#handoff> $this .
+                    FILTER(?other != ?r)
+                }
             }""" ] .
 
 # The self-probe half of G8 is its own shape (nemik:W2357), so a result can be told apart by its
@@ -645,6 +685,11 @@ nemik:RetroEnforcementShape a sh:NodeShape ;
             SELECT $this WHERE {
                 $this <https://github.com/mikemol/nemik/ns#enforcementLayer> ?l .
                 FILTER(!(STR(?l) IN ("memory", "instructions", "trigger", "hook", "gate")))
+                # nemik:W2563: only a LIVE retro is judged, as the root shape does
+                FILTER NOT EXISTS {
+                    ?other <https://github.com/mikemol/nemik/ns#supersedes> $this .
+                    FILTER(?other != $this)
+                }
             }""" ] ;
     sh:sparql [
         sh:message "a recurring failure class is fixed below the hook layer (memory, instructions or trigger): move the fix to a hook or a gate, or declare the failure a one-off (oneOff true)" ;
@@ -655,6 +700,10 @@ nemik:RetroEnforcementShape a sh:NodeShape ;
                 FILTER(STR(?r) = "true")
                 FILTER(STR(?l) IN ("memory", "instructions", "trigger"))
                 FILTER NOT EXISTS { $this <https://github.com/mikemol/nemik/ns#oneOff> ?o . FILTER(STR(?o) = "true") }
+                FILTER NOT EXISTS {
+                    ?other <https://github.com/mikemol/nemik/ns#supersedes> $this .
+                    FILTER(?other != $this)
+                }
             }""" ] .
 
 # A retro carries a computed delta (nemik:W651, gate G2): what changed between the prediction and the
@@ -671,6 +720,11 @@ nemik:RetroDeltaShape a sh:NodeShape ;
                 FILTER NOT EXISTS {
                     $this <https://github.com/mikemol/nemik/ns#delta> ?d .
                     FILTER(STRLEN(STR(?d)) > 0)
+                }
+                # nemik:W2563: only a LIVE retro is judged, as the root shape does
+                FILTER NOT EXISTS {
+                    ?other <https://github.com/mikemol/nemik/ns#supersedes> $this .
+                    FILTER(?other != $this)
                 }
             }""" ] .
 
@@ -690,8 +744,18 @@ nemik:RetroTimelineShape a sh:NodeShape ;
                     $this <https://github.com/mikemol/nemik/ns#frozenTimeline> ?h .
                     FILTER(STRLEN(STR(?h)) > 0)
                 }
+                # nemik:W2563: only a LIVE retro is judged, as the root shape does
+                FILTER NOT EXISTS {
+                    ?other <https://github.com/mikemol/nemik/ns#supersedes> $this .
+                    FILTER(?other != $this)
+                }
             }""" ] .
 
+# nemik:W2563, why the pass and fixpoint shapes below carry NO supersession clause: nothing in src
+# emits a passOf, passNumber, passFinding or fixpointLabel triple (nemik.retroingest reads the queue's
+# retro rows, which carry no passes), so neither shape judges any node of a queue graph and there is
+# no row for supersession to retire. Add the clause when an ingest emits them.
+#
 # A review pass may not re-find what an earlier pass found (nemik:W983, gate G4): independence is made
 # by subtracting the union of earlier findings from the admissible set, so a repeat means the pass
 # did not decorrelate, however it was worded. Findings are compared by their key, so a rephrased
