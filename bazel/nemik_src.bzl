@@ -126,6 +126,7 @@ NEMIK_PY = [
     "src/nemik/retroingest.py",
     "src/nemik/retrolayers.py",
     "src/nemik/retroreport.py",
+    "src/nemik/retrostub.py",
     "src/nemik/rolling.py",
     "src/nemik/rolls.py",
     "src/nemik/roundcli.py",
