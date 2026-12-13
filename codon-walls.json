@@ -54,7 +54,6 @@
   "zlib": "reached"
  },
  "cachestore": {
-  "TYPE_CHECKING": "reached",
   "hashlib": "reached",
   "importlib.metadata": "reached",
   "pyshacl": "reached",
@@ -537,7 +536,6 @@
   "typing.cast": "reached"
  },
  "shaclinc": {
-  "TYPE_CHECKING": "reached",
   "pyshacl": "reached",
   "rdflib": "reached",
   "typing.cast": "reached"

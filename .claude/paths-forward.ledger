@@ -9898,3 +9898,48 @@
 2026-12-12T22:50:40Z  status W2359 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
 2026-12-12T22:58:46Z  status W2367 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
 2026-12-12T23:29:04Z  status W2384 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T23:31:11Z  status W2387 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T23:41:04Z  status W2388 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-12T23:58:55Z  status W2390 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T00:04:03Z  status W2394 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T00:15:44Z  status W2408 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T00:27:16Z  status W2419 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T00:27:56Z  status W2424 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T00:30:11Z  status W2429 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T00:30:55Z  status W2431 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T00:37:47Z  status W2432 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T00:38:40Z  status W2433 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T00:47:14Z  status W2434 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T00:48:26Z  status W2437 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T00:58:08Z  lease W2387 lapsed    --        "lease on file:README.md!w held by (unlocked) lapsed unrenewed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T00:58:08Z  lease W2387 lapsed    --        "lease on file:tests/test_skill.py!w held by (unlocked) lapsed unrenewed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T00:58:08Z  lease W2388 lapsed    --        "lease on file:tools/image_solve.sh!w held by (unlocked) lapsed unrenewed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T00:58:08Z  lease W2388 lapsed    --        "lease on file:Containerfile!w held by (unlocked) lapsed unrenewed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T00:58:08Z  lease W2394 lapsed    --        "lease on file:src/nemik/roundcli.py!w held by (unlocked) lapsed unrenewed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T00:58:08Z  lease W2394 lapsed    --        "lease on file:tests/test_round_stable.py!w held by (unlocked) lapsed unrenewed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T00:58:08Z  prune W2847 edge-pruned writer    "mtools:W3514"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T00:58:08Z  status W2847 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T01:00:35Z  tick  W2905 minted    -         "W1002d: serve calls pacepublish.stale_ready_lines each publish so the stale-ready gauge reaches the store"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2434
+2026-12-13T01:00:35Z  tick  W2906 minted    -         "W1002e: a store reader puts the stale-ready series onto the landing clock"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2434
+2026-12-13T01:22:06Z  tick  W2904 advanced  sweep     "W2904 first rider landed (96a2a445), second rider (refs/review/w2904-shaclinc, github-67 PASS-SUBMIT on tree 0b7420f2) killed twice by the kine-latency guard with no test failing and held for luthen's quiet message; nine held cards rebased onto the landed main as refs/review/*-main (W2388, W2394, W2419, W2424, W2429, W2431, W2432, W2433, W2434, W2437), W2434 atomized into W2905 and W2906 [reason: resource guard: kine-latency tripped twice on the W2904 second rider's landing gate; luthen-observability asked to message when p99 is under 0.1 s for 10 minutes, no resubmit before then; the held stacks wait on nemik:W2904 (cites nemik:W2904)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T01:25:42Z  status W2438 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T01:26:43Z  interrupt W2907 minted    -         "weather: kine p99 under 0.1 s for 10 minutes, luthen's bar for resubmitting nemik's landing gate"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=nemik:W2904
+2026-12-13T01:26:47Z  interrupt W2908 minted    -         "Resubmit the W2904 carrier stack to the landing gate once the kine-latency witness holds, then read the verdict"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=nemik:W2907
+2026-12-13T01:27:00Z  status W2908 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T01:27:10Z  status W2907 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T01:28:46Z  status W2907 blocked>done writer    "blocked -> done"
+2026-12-13T01:29:20Z  prune W2908 edge-pruned writer    "nemik:W2907"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T01:49:46Z  status W2908 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T02:00:00Z  tick  W2577 advanced  unblock   "W2577 rebased clean onto main as refs/review/w2577-main ac2a685a (tree ebd7080f) and github PASS-SUBMIT on that tree; W2355/W2356 PASS-SUBMIT on tree 08f28291; W2907 witness done and W2908 ready; no landing, the gate waits on luthen's kine quiet (mtools gate running, p99 max 0.44 s at 01:48Z) [reason: landing gate held for luthen-observability's kine-latency quiet message; luthen-observability:W1808 landed and an mtools gate still runs (cites luthen-observability:W1808)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T02:02:01Z  status W2440 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T02:28:12Z  status W2441 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T02:29:43Z  status W2445 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T02:52:45Z  tick  W2908 blocked   unblock   "No quiet message from luthen-observability since its 02:00Z reading (mtools gate running, 10-minute p99 max 0.44 s at 01:48Z), and a direct kine read was refused at 127.0.0.1:30829; no gate staged. Held refs ready for the gate: refs/review/w2577-main3 9c38aa3f (github word on tree 6d093520), w2440-main 8898f6ef, w2445-main fcb7686f. [reason: landing gate held for luthen-observability's quiet message and a fresh 10-minute kine p99 max under 0.1; mtools gate was running at its last reading (luthen-observability:W1808 landed, not the block) (cites luthen-observability:W1808)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T02:54:29Z  interrupt W2909 minted    -         "weather 2: kine p99 10-minute max under 0.1 at the moment of a resubmit, a fresh witness after W2907 held once and then went false"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=nemik:W2908
+2026-12-13T02:54:37Z  status W2909 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T02:54:38Z  status W2908 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T02:59:16Z  status W2909 blocked>done writer    "blocked -> done"
+2026-12-13T03:21:00Z  tick  W2909 advanced  unblock   "W2909 witness held at 2026-12-13T02:59:16Z, value 0.0023977777777778697 (10-minute max of kine p99); W2387 rebased clean as refs/review/w2387-main 78977874 tree 86b7ad3e. luthen-observability asked to confirm quiet (msg c473674b); no gate staged until its yes, since W2907's hold went false within 20 minutes. [blocked by W2908]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T03:21:00Z  prune W2908 edge-pruned writer    "nemik:W2909"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T03:21:00Z  status W2908 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T03:23:27Z  status W2908 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f

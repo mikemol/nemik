@@ -18,7 +18,7 @@ that breaks the claim fails there instead of going stale silently.
 from __future__ import annotations
 
 import re
-from typing import TYPE_CHECKING, cast
+from typing import cast
 
 from pyshacl import validate
 from rdflib import RDF, Graph
@@ -28,15 +28,14 @@ from rdflib.term import Node, URIRef
 from nemik.shaclcache import cached_sparql_parse
 from nemik.shapedepth import UNBOUNDED, predicates, radius
 
-if TYPE_CHECKING:
-    from collections.abc import Iterable, Mapping
-
 # (severity IRI, message, source shape IRI): nemik:W2357 keys on the shape, never the message
 Result = tuple[str, str, str]
 
 Held = dict[str, tuple[frozenset[tuple[Node, Node, Node]], dict[Node, list[Result]]]]
 _LAST: Held = {}
-_NS: Mapping[str, object] = {"sh": SH}
+# nemik:W2904: a dict, not collections.abc.Mapping: that import, once the TYPE_CHECKING guard on it
+# was gone, is a wall the pinned Codon refuses and every importer of this module would reach
+_NS: dict[str, object] = {"sh": SH}
 HUB = 40  # a node with more neighbours than this (a workstream) is judged, not walked through
 # nemik:W2255: the one type that makes a hub a workstream, by its whole IRI: a type from another
 # vocabulary that happens to be called Workstream must not put the hub restriction on an umbrella
@@ -78,8 +77,9 @@ def shacl_results(data: Graph, shapes: Graph) -> dict[Node, list[Result]]:
     with cached_sparql_parse():
         _, report, _ = validate(data, shacl_graph=shapes)
     out: dict[Node, list[Result]] = {}
+    # nemik:W2904: a claim that the result iterates as four-term rows, spelled with a builtin
     rows = cast(
-        "Iterable[tuple[Node, Node, Node, Node]]",
+        "list[tuple[Node, Node, Node, Node]]",
         report.query(
             "SELECT ?f ?s ?m ?src WHERE { ?r sh:focusNode ?f ; "
             "sh:resultSeverity ?s ; sh:resultMessage ?m ; sh:sourceShape ?src }",

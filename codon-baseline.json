@@ -157,7 +157,7 @@
  },
  "shaclinc": {
   "as_written": "no module named '__future__'",
-  "stripped": "no module named 'pyshacl'"
+  "stripped": "cannot import name 'cast' from 'typing'"
  },
  "stackable": {
   "as_written": "no module named 'rdflib'",
