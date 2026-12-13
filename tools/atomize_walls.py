@@ -17,12 +17,14 @@ import json
 import re
 import sys
 from collections import Counter
+from fractions import Fraction
 from pathlib import Path
 from typing import NamedTuple
 
 from codon_closure import Row, closure, own_row
 from mikemol.procrun.proc import capture
 
+ZERO = Fraction(0)
 STATE = ".claude/paths-forward.json"
 MERGE = {"@dataclass": "dataclass", "dataclasses": "dataclass"}
 WHAT = {
@@ -160,8 +162,15 @@ def waves(
     order: list[tuple[str, int, int]] = []
     while left:
 
-        def score(kind: str) -> float:
-            near = sum(1 / len(kinds) for kinds in remaining.values() if kind in kinds)
+        def score(kind: str) -> Fraction:
+            near = sum(
+                (
+                    Fraction(1, len(kinds))
+                    for kinds in remaining.values()
+                    if kind in kinds
+                ),
+                ZERO,
+            )
             return near / max(1, len(sites.get(kind, [])))
 
         scores = {kind: score(kind) for kind in left}

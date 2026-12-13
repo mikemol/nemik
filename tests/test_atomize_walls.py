@@ -102,6 +102,18 @@ def test_the_waves_take_the_wall_that_brings_most_rows_close_per_module() -> Non
     assert [cost for _kind, _free, cost in order] == [3, 1, 4]
 
 
+def test_a_near_tie_is_ordered_by_the_name_never_by_rounding() -> None:
+    """`A` scores ten rows of a tenth, exactly 1, and `B` one whole row, exactly 1: a tie.
+
+    MUTANT: the float score sums ten tenths to 0.9999999999999999, so `B` would win by rounding.
+    """
+    needs = {f"r{i}": ["A", *(f"z{i}_{j}" for j in range(9))] for i in range(10)}
+    needs["single"] = ["B"]
+    order = waves(needs, {})
+    assert order[0][0] == "A"
+    assert order[1][0] == "B"
+
+
 def test_a_wave_note_says_the_wave_the_cost_and_the_rows_freed() -> None:
     """The card's next step names its place in the order."""
     note = wave_note(2, 19, 5, 3)
