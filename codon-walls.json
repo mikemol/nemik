@@ -9,7 +9,6 @@
   "urllib.parse": "reached"
  },
  "alarm": {
-  "bare '*,' keyword-only marker": "reached",
   "datetime": "reached",
   "dateutil": "reached",
   "mikemol.* (third-party)": "reached"

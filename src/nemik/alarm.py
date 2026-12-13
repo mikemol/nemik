@@ -80,7 +80,6 @@ def fires_between(
     trigger: str,
     start: datetime,
     end: datetime,
-    *,
     schedule: Schedule | None = None,
     done: dict[str, str] | None = None,
 ) -> list[tuple[datetime, str]]:

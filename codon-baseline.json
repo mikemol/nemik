@@ -4,8 +4,8 @@
   "stripped": "no module named 'collections.abc'"
  },
  "alarm": {
-  "as_written": "syntax error, unexpected ','",
-  "stripped": "syntax error, unexpected ','"
+  "as_written": "no module named '__future__'",
+  "stripped": "cannot import name 'UTC' from 'datetime'"
  },
  "blocks": {
   "as_written": "no module named '__future__'",
