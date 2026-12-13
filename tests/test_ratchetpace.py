@@ -6,11 +6,34 @@ from nemik.ratchetpace import (
     BEHIND,
     NO_HORIZON,
     OK,
+    STALE_READY,
     horizon,
     seed,
     verdict,
     window_fall,
 )
+
+AGED_IN = [3, 3, 3, 5, 6]  # a stale-ready count that rose with no card closed
+ROSE = -3
+
+
+def test_the_stale_ready_count_is_a_named_ratchet() -> None:
+    """nemik:W2433: it sits beside the file ratchets under its own name."""
+    assert STALE_READY == "queue/stale-ready"
+
+
+def test_a_count_that_rose_is_behind_by_a_negative_fall() -> None:
+    """Cards aged past the bound: the fall is negative, so it is below the floor of one."""
+    assert verdict(AGED_IN, 2, 0) == (BEHIND, ROSE, 1)
+    assert horizon(AGED_IN, 2) == NO_HORIZON
+
+
+def test_a_count_that_rose_and_was_paid_back_is_ok_and_zero_owes_nothing() -> None:
+    """Falling again after a rise is ok; at zero nothing is owed; a later rise is behind again."""
+    assert verdict([3, 6, 6, 5, 4], 2, 0) == (OK, 2, 1)
+    assert verdict([2, 1, 0, 0, 0], 2, 0) == (OK, 0, 0)
+    assert verdict([0, 0, 0, 0, 2], 2, 0) == (BEHIND, -2, 1)
+
 
 WINDOW = 2
 WIDE = 10  # the pace's real window of landings

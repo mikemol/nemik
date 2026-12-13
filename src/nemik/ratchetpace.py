@@ -11,9 +11,18 @@ below one while the value is above zero (a nonzero ratchet is a priority marker,
 2026-10-24, line 92679), and it only rises: the caller keeps the largest requirement it has
 stated and passes it back as `prior`. Integer arithmetic only, and no import, so the Codon census
 compiles it.
+
+nemik:W2433 (of W1002): the stale-ready count is a ratchet series beside the file ratchets, under
+the name STALE_READY. It is a census count, not a file's findings, so two things differ and neither
+needs a second judgement. It is sampled on a clock, so it reaches this module already resampled
+onto the repo's landing clock, the way the open-commitment count is (commitmentpace.resample, whose
+UNMEASURED points commitmentpace.judge keeps out). And it can RISE with no landing, as cards age
+past the bound: a rise is a negative observed fall, which is below any requirement, so the repo
+reads behind until it has fallen again, and a count back at zero owes nothing.
 """
 
 WINDOW = 10  # landed commits in one window
+STALE_READY = "queue/stale-ready"  # the ratchet name of ageing.stale_count's series
 MIN_WINDOWS = 3  # whole earlier windows a trend needs before it seeds a requirement
 OK = "ok"
 BEHIND = "behind"
