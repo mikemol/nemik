@@ -4,9 +4,18 @@
 
 W2391 made the round's WIDTH a function of the ranked set. W2407 pins the working cards into the
 round and fills the rest from the ready cards by rank, so a card's state moves only its own place.
+nemik:W2394 puts the collision information W1082's `busy` carried back as a LABEL on the line.
 """
 
-from nemik.roundcli import NO_LANDINGS, round_lines, size_for, stackable_of
+from nemik.roundcli import (
+    NO_LANDINGS,
+    labelled,
+    round_document,
+    round_lines,
+    shares_of,
+    size_for,
+    stackable_of,
+)
 
 CARDS = "ABCDEFGH"
 DISJOINT = {card: [card.lower()] for card in CARDS}
@@ -129,3 +138,52 @@ def test_a_working_set_wider_than_the_width_is_the_round_and_a_warning() -> None
     _, cards = _round(rows)
     assert cards == list(CARDS)
     assert any(line.startswith("warning:") for line in lines), lines
+
+
+def test_a_card_that_shares_a_file_with_a_working_card_is_labelled() -> None:
+    """The eight-card layout: B, C and D share x with working A; E to H and A are not labelled.
+
+    MUTANT: labelling the working card itself, or a disjoint card, or not labelling a sharer.
+    """
+    rows = _rows(SHARED, frozenset({"A"}))
+    assert shares_of(rows) == {
+        "B": "shares x with A",
+        "C": "shares x with A",
+        "D": "shares x with A",
+    }
+
+
+def test_the_label_is_the_first_shared_file_with_the_first_working_card() -> None:
+    """With A and B working in the chain, C shares y with B and D shares nothing with either."""
+    marks = shares_of(_rows(CHAIN, frozenset({"A", "B"})))
+    assert marks == {"C": "shares y with B"}
+
+
+def test_nothing_shares_when_no_card_is_working() -> None:
+    """No working card, no label: the information is about a card in progress."""
+    for layout in LAYOUTS:
+        assert shares_of(_rows(layout, frozenset())) == {}
+
+
+def test_the_label_ends_the_line_and_moves_no_card() -> None:
+    """The round with labels holds the same cards in the same order as without them."""
+    rows = _rows(SHARED, frozenset({"A"}))
+    plain = _lines(rows)
+    marked = labelled(plain, shares_of(rows))
+    cards = [line.split()[1] for line in marked if line[:1].isspace()]
+    assert cards == [line.split()[1] for line in plain if line[:1].isspace()]
+    tagged = [line for line in marked if line.endswith("[shares x with A]")]
+    assert [line.split()[1] for line in tagged] == ["B", "C", "D"]
+    assert not [line for line in plain if "shares" in line]
+    assert marked[0] == plain[0]
+
+
+def test_the_round_file_carries_no_label() -> None:
+    """The round file's egress form is luthen's: the label is on the CLI line only.
+
+    MUTANT: writing the label through round_document puts `shares` in the round file.
+    """
+    rows = _rows(SHARED, frozenset({"A"}))
+    text = round_document({"r": rows}, NO_LANDINGS, "2026-11-28T00:00:00Z")
+    assert "A" in text
+    assert "shares" not in text

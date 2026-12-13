@@ -47,6 +47,36 @@ def _working(rows: list[dict[str, object]]) -> list[str]:
     return [str(r["symbol"]) for r in rows if r.get("state") == "working"]
 
 
+def shares_of(rows: list[dict[str, object]]) -> dict[str, str]:
+    """Name each card that shares a file with a card being worked (nemik:W2394).
+
+    nemik:W2391 stopped the round's membership and width from depending on state, so the round no
+    longer says that a ready card collides with a card in progress; this is that information as a
+    label on the card's line, not as a move out of the round.
+
+    Args:
+        rows: nemik-rank's rows for a repo, best first, each with a state and a manifest.
+
+    Returns:
+        {symbol: 'shares <file> with <working symbol>'} for each card that is not itself being
+        worked and whose manifest holds a file a working card's manifest holds: the first such
+        working card in rank order and the first shared file by name. Empty when nothing shares.
+
+    """
+    marks: dict[str, str] = {}
+    held = [r for r in rows if r.get("state") == "working"]
+    for row in rows:
+        if row.get("state") == "working":
+            continue
+        mine = set(_files(row))
+        for owner in held:
+            common = sorted(mine & set(_files(owner)))
+            if common:
+                marks[str(row["symbol"])] = f"shares {common[0]} with {owner['symbol']}"
+                break
+    return marks
+
+
 def stackable_of(rows: list[dict[str, object]]) -> int:
     """Count the cards of the ranking that can stack without sharing a file (nemik:W1082).
 
@@ -167,7 +197,10 @@ def show_round(repo: str, rows: list[dict[str, object]], landings: Path) -> None
 
     """
     ranked = _ranked(rows)
-    lines = round_lines(repo, ranked, landings, stackable_of(rows), _working(rows))
+    lines = labelled(
+        round_lines(repo, ranked, landings, stackable_of(rows), _working(rows)),
+        shares_of(rows),
+    )
     sys.stdout.write("\n".join(lines) + "\n")
 
 
@@ -264,3 +297,23 @@ def round_lines(
             for symbol, place, salience in taken
         ),
     ]
+
+
+def labelled(lines: list[str], shares: dict[str, str]) -> list[str]:
+    """End each card line of a round with the label of its card, when it has one (nemik:W2394).
+
+    Args:
+        lines: The round, as round_lines printed it.
+        shares: A label per card that shares a file with a card being worked (shares_of).
+
+    Returns:
+        The same lines in the same order; a card line whose symbol has a label ends in it, and
+        the header and warning lines are untouched, so a label moves no card.
+
+    """
+    out = []
+    for line in lines:
+        words = line.split()
+        card = words[2:3] == ["salience"] and words[1] in shares
+        out.append(f"{line}  [{shares[words[1]]}]" if card else line)
+    return out
