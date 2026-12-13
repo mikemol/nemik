@@ -226,6 +226,49 @@ def emit(
     return len(readings)
 
 
+def emit_logs(
+    oldest: list[waitlog.Oldest],
+    time_ns: int,
+    environ: dict[str, str],
+    poster: Post = post,
+) -> int:
+    """Send the wait log records, one request each (nemik:W2567, nemik:W886).
+
+    waitlog builds the bodies and names the URL; this shell takes the host name and posts.
+
+    Args:
+        oldest: Per pair, the longest-waiting card and its blocker.
+        time_ns: When the readings were true, in Unix nanoseconds.
+        environ: The environment the endpoint name resolves through.
+        poster: The HTTP seam, replaced in tests.
+
+    Returns:
+        The number of records sent; 0 when nothing waits, -1 when the endpoint is unnamed or a
+        send failed.
+
+    """
+    here = resource_here(waitlog.SERVICE, waitlog.NAMESPACE)
+    speaker = waitlog.speaker(
+        here.service_name,
+        here.service_namespace,
+        here.host_name,
+        here.service_version,
+    )
+    bodies = waitlog.requests(oldest, time_ns, speaker)
+    if not bodies:
+        return 0
+    url = waitlog.logs_url(environ)
+    if not url:
+        return -1
+    try:
+        for body in bodies:
+            send(url, body, poster)
+    except SendError as error:
+        sys.stderr.write(f"nemik-waitemit: {error}\n")
+        return -1
+    return len(bodies)
+
+
 def main(argv: list[str] | None = None) -> int:
     """Survey the fleet's queues and emit the wait series and its log records.
 
@@ -251,7 +294,7 @@ def main(argv: list[str] | None = None) -> int:
         post,
         wake_readings(g, options.root, now),
     )
-    logged = waitlog.emit(oldest_waits(g), now, environ)
+    logged = emit_logs(oldest_waits(g), now, environ)
     if sent < 0 or logged < 0:
         return 1
     sys.stdout.write(f"nemik-waitemit: {sent} samples, {logged} log records\n")

@@ -6,14 +6,17 @@ The wait gauges (waitemit) carry the two repos as labels and never a card symbol
 would multiply the series. The symbols belong here: one log record per waiting-and-blocking pair
 naming the card that has waited longest and the card it waits on, sent to the log store luthen
 names `victorialogs-http`, so the dashboard's number links to a card a reader can open.
+
+nemik:W2567: this module imports no mikemol library and takes no function argument. It builds the
+request bodies (nemik.otlpwire) and names the store's URL (nemik.endpointurl); the shell, waitemit,
+posts them, because the pinned Codon has no `collections.abc` and the post is the library's.
 """
 
 import json
 
-from mikemol.endpoints.resolve import base_url
-from mikemol.otlp.logs import Entry, request
-from mikemol.otlp.metrics import resource_here
-from mikemol.otlp.sender import LOGS_PATH, Post, SendError, post, send
+from nemik.endpointurl import base_url
+from nemik.otlpshapes import Resource
+from nemik.otlpwire import log_record, logs
 
 # nemik:W2904: one pair's longest wait as waitrows reads it from the graph: the waiting repo, the
 # blocking repo, the age in seconds, the waiting card and the card it waits on. waitrows declares
@@ -21,11 +24,13 @@ from mikemol.otlp.sender import LOGS_PATH, Post, SendError, post, send
 # waitrows imports the rdflib graph code and this one must not, and a guarded import of it was the
 # TYPE_CHECKING wall the pinned Codon refuses.
 Oldest = tuple[str, str, int, str, str]
+# One log record: the body, the time in Unix nanoseconds, the severity text and the labels.
+Record = tuple[str, int, str, dict[str, str]]
 
 ENDPOINT = "victorialogs-http"
+LOGS_PATH = "/insert/opentelemetry/v1/logs"
 SERVICE = "nemik-waits"
 NAMESPACE = "nemik"
-FAILED = -1
 CONTEXT = "https://www.w3.org/ns/activitystreams"
 
 
@@ -74,7 +79,7 @@ def activity(
     return json.dumps(document, sort_keys=True)
 
 
-def entries(oldest: list[Oldest], time_ns: int) -> list[Entry]:
+def entries(oldest: list[Oldest], time_ns: int) -> list[Record]:
     """Write one log record per pair of repos.
 
     Args:
@@ -82,11 +87,12 @@ def entries(oldest: list[Oldest], time_ns: int) -> list[Entry]:
         time_ns: When the readings were true, in Unix nanoseconds.
 
     Returns:
-        The records, the two repos as attributes and an ActivityStreams Update as the body.
+        The records, each `(body, time_ns, "INFO", labels)`: an ActivityStreams Update as the body
+        and the two repos as labels.
 
     """
     return [
-        Entry(
+        (
             activity(waiting, waiting_cite, ticks, blocker_cite, time_ns),
             time_ns,
             "INFO",
@@ -96,33 +102,51 @@ def entries(oldest: list[Oldest], time_ns: int) -> list[Entry]:
     ]
 
 
-def emit(
-    oldest: list[Oldest], time_ns: int, environ: dict[str, str], poster: Post = post
-) -> int:
-    """Send the records to the log store, one request each.
+def speaker(service: str, namespace: str, host: str, version: str) -> Resource:
+    """Name who is speaking, from the readings the shell took of the host.
+
+    Returns:
+        The resource the log requests carry.
+
+    """
+    return Resource(service, namespace, host, version)
+
+
+def requests(oldest: list[Oldest], time_ns: int, resource: Resource) -> list[bytes]:
+    """Build one ExportLogsServiceRequest per pair of repos.
 
     Args:
         oldest: Per pair, the longest-waiting card and its blocker.
         time_ns: When the readings were true, in Unix nanoseconds.
-        environ: The environment the endpoint name resolves through.
-        poster: The HTTP seam, replaced in tests.
+        resource: Who is speaking, with the host name the shell read.
 
     Returns:
-        The number of records sent; 0 when there is nothing to send, FAILED when the endpoint is
-        unnamed or a send failed.
+        The serialised requests, in the order of `oldest`; none when nothing waits.
 
     """
-    records = entries(oldest, time_ns)
-    if not records:
-        return 0
+    return [
+        logs(
+            resource.service_name,
+            resource.service_namespace,
+            resource.host_name,
+            resource.service_version,
+            log_record(body, stamp, severity, labels),
+        )
+        for body, stamp, severity, labels in entries(oldest, time_ns)
+    ]
+
+
+def logs_url(environ: dict[str, str]) -> str:
+    """Name the URL the log store takes records at.
+
+    Args:
+        environ: The environment the endpoint name resolves through.
+
+    Returns:
+        The store's logs URL, or an empty string when the endpoint is unnamed.
+
+    """
     base = base_url(ENDPOINT, environ)
-    if base is None:
-        return FAILED
-    resource = resource_here(SERVICE, NAMESPACE)
-    for record in records:
-        built = request(resource, record)
-        try:
-            send(base.rstrip("/") + LOGS_PATH, built.SerializeToString(), poster)
-        except SendError:
-            return FAILED
-    return len(records)
+    if not base:
+        return ""
+    return base.rstrip("/") + LOGS_PATH

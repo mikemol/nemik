@@ -30,6 +30,9 @@ MANTISSA_BITS = 52
 EXPONENT_BIAS = 1023
 SIGN_BIT = 63
 SUBNORMAL_SCALE = 1022
+SEVERITY_INFO = 9
+SEVERITY_WARN = 13
+SEVERITY_ERROR = 17
 
 
 def varint(value: int) -> bytes:
@@ -231,4 +234,83 @@ def gauges(
     for one in series:
         metrics.extend(message(2, metric(one)))
     scoped = message(2, message(1, text(1, SCOPE)) + bytes(metrics))
+    return message(1, message(1, resource) + scoped)
+
+
+def severity_number(severity: str) -> int:
+    """Give the OTLP severity number of INFO, WARN or ERROR (nemik:W1952).
+
+    Args:
+        severity: The severity text.
+
+    Returns:
+        9 for INFO, 13 for WARN, 17 for ERROR.
+
+    Raises:
+        ValueError: When the text is none of the three, as the library refuses it.
+
+    """
+    if severity == "INFO":
+        return SEVERITY_INFO
+    if severity == "WARN":
+        return SEVERITY_WARN
+    if severity == "ERROR":
+        return SEVERITY_ERROR
+    reason = f"unknown severity {severity!r}; one of ['ERROR', 'INFO', 'WARN']"
+    raise ValueError(reason)
+
+
+def log_record(body: str, time_ns: int, severity: str, labels: dict[str, str]) -> bytes:
+    """Write a LogRecord: time, severity number and text, the string body, then the labels.
+
+    Args:
+        body: The record's text, a string AnyValue written even when empty.
+        time_ns: When it happened, in Unix nanoseconds; left out when zero.
+        severity: INFO, WARN or ERROR.
+        labels: The record's attributes.
+
+    Returns:
+        The LogRecord body.
+
+    """
+    out = bytearray()
+    if time_ns != 0:
+        out.extend(field(1, 1, fixed64(time_ns)))
+    out.extend(field(2, 0, varint(severity_number(severity))))
+    out.extend(text(3, severity))
+    out.extend(message(5, message(1, body.encode("utf-8"))))
+    out.extend(attributes(labels, 6))
+    return bytes(out)
+
+
+def logs(
+    service_name: str,
+    service_namespace: str,
+    host_name: str,
+    service_version: str,
+    record: bytes,
+) -> bytes:
+    """Write one ExportLogsServiceRequest carrying one LogRecord under one resource.
+
+    Args:
+        service_name: The resource's service.name.
+        service_namespace: The resource's service.namespace.
+        host_name: The resource's host.name.
+        service_version: The resource's service.version; may be empty.
+        record: The LogRecord body, from log_record.
+
+    Returns:
+        The serialised request.
+
+    """
+    resource = attributes(
+        {
+            "service.name": service_name,
+            "service.namespace": service_namespace,
+            "host.name": host_name,
+            "service.version": service_version,
+        },
+        1,
+    )
+    scoped = message(2, message(1, text(1, SCOPE)) + message(2, record))
     return message(1, message(1, resource) + scoped)

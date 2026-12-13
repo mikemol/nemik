@@ -680,9 +680,6 @@
   "weakref": "reached",
   "zlib": "reached"
  },
- "waitlog": {
-  "mikemol.* (third-party)": "reached"
- },
  "waitrows": {
   "TYPE_CHECKING": "reached",
   "argparse": "reached",
