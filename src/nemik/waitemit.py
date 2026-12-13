@@ -10,6 +10,10 @@ rank position among the blockers (0 when none is a ready leaf). The labels are t
 only; a card symbol is never a label, and the cards go in log records (waitlog, nemik:W886). It
 runs on the host (`python -m nemik.waitemit`), since the pod has neither the queues of the other
 repos nor luthen's endpoints file.
+
+The request body is written by nemik.otlpwire (nemik:W2567), not by the protobuf classes of
+mikemol.otlp, so this module no longer imports google.protobuf; mikemol.otlp supplies the
+readings, the resource and the sender only.
 """
 
 import argparse
@@ -17,22 +21,18 @@ import os
 import sys
 import time
 from pathlib import Path
-from typing import TYPE_CHECKING
 
 from mikemol.endpoints.resolve import base_url
-from mikemol.otlp.metrics import Resource, Sample, gauges, resource_here
+from mikemol.otlp.metrics import Resource, Sample, resource_here
 from mikemol.otlp.sender import METRICS_PATH, Post, SendError, post, send
 from rdflib import Graph
 
-from nemik import waitlog
+from nemik import otlpwire, waitlog
 from nemik.check import survey
 from nemik.score import load_weights
 from nemik.waitrows import UNRANKED, Edge, oldest_waits, wait_edges
 from nemik.waitseries import samples
 from nemik.wake import WakeRow, read_liveness, roster, workstreams
-
-if TYPE_CHECKING:
-    from google.protobuf.message import Message
 
 ENDPOINT = "vmsingle-http"
 SERVICE = "nemik-waits"
@@ -137,15 +137,57 @@ def wake_readings(g: Graph, root: Path, time_ns: int) -> tuple[Sample, ...]:
     return tuple(wake_samples(roster(g, live), workstreams(g), time_ns))
 
 
+def series_of(
+    readings: list[Sample],
+) -> list[tuple[str, str, list[tuple[int, int, int, float, dict[str, str]]]]]:
+    """Group the readings by metric name, in first-seen order, as `(name, unit, points)`.
+
+    Each point is `(time_ns, kind, whole, real, labels)`, as nemik.otlpwire reads it: an integer
+    value is sent whole, anything else as a double.
+
+    Args:
+        readings: The samples to send.
+
+    Returns:
+        One series per metric name; the unit is the first reading's, as mikemol.otlp does.
+
+    """
+    groups: dict[str, list[Sample]] = {}
+    for sample in readings:
+        groups.setdefault(sample.name, []).append(sample)
+    return [
+        (
+            name,
+            group[0].unit,
+            [
+                (
+                    s.time_ns,
+                    otlpwire.WHOLE if isinstance(s.value, int) else otlpwire.REAL,
+                    int(s.value),
+                    float(s.value),
+                    {k: str(v) for k, v in (s.labels or {}).items()},
+                )
+                for s in group
+            ],
+        )
+        for name, group in groups.items()
+    ]
+
+
 def payload(resource: Resource, readings: list[Sample]) -> bytes:
     """Serialise the readings as one OTLP metrics request.
 
     Returns:
-        The protobuf body.
+        The protobuf body, written by nemik.otlpwire.
 
     """
-    request: Message = gauges(resource, readings)
-    return request.SerializeToString()
+    return otlpwire.gauges(
+        resource.service_name,
+        resource.service_namespace,
+        resource.host_name,
+        resource.service_version,
+        series_of(readings),
+    )
 
 
 def emit(
