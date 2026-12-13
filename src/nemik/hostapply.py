@@ -25,14 +25,11 @@ from __future__ import annotations
 import json
 import re
 from datetime import datetime
-from typing import TYPE_CHECKING
+from pathlib import Path
 
 from mikemol.procrun.proc import Completed, TimeoutExpired, capture
 
 from nemik.marks import MAX_AGE_SECONDS
-
-if TYPE_CHECKING:
-    from pathlib import Path
 
 EXPORT = "host-apply.json"
 # A waypoint cites a row as `host:<id>` (nemik:W256); the id is the row's key in the export.
@@ -306,7 +303,7 @@ def load(root: Path, *, run_exporter: bool = True) -> HostApply | None:
         ValueError: when what was read is not a version 1 export.
 
     """
-    path = root / EXPORT
+    path = Path(root) / EXPORT
     done: Completed | None = None
     try:
         if path.exists():

@@ -232,7 +232,6 @@
   "zlib": "reached"
  },
  "hostapply": {
-  "TYPE_CHECKING": "reached",
   "bare '*,' keyword-only marker": "reached",
   "mikemol.* (third-party)": "reached"
  },
