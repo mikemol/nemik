@@ -8,8 +8,9 @@ that difficult commitments languish (line 93549). nemik-rank had no aging term, 
 forever. The bound is learned, not typed: the 90th percentile, by nearest rank, of the seconds
 finished small cards took from issue to completion, with none learned from fewer than ten. A card
 is overdue by the whole bounds its age holds beyond the first two: it is untouched for more than
-one bound when nemik-check warns, and it starts to outrank fresh work after a second one, so the
-slope is the bound itself and no constant is typed here. Integers only, no import, so the Codon
+one bound at the line W1001 means nemik-check to warn at (no check imports this module yet), and
+it starts to outrank fresh work after a second one, so the slope is the bound itself and no
+constant is typed here. Integers only, no import, so the Codon
 census compiles it.
 """
 
@@ -54,3 +55,23 @@ def overdue(age: int, bound: int) -> int:
     if bound <= 0 or age < GRACE_BOUNDS * bound:
         return 0
     return age // bound - 1
+
+
+def stale_count(ages: list[int], bound: int) -> int:
+    """Count a repo's ready cards that have gone untouched for more than one bound.
+
+    This is the line W1001 means nemik-check to warn at (no check imports it yet), so the count
+    is the ratchet series of W1002: it is the cards a repo has left sitting, whether or not they
+    yet outrank fresh work.
+
+    Args:
+        ages: The seconds since each of the repo's ready cards was last issued or worked.
+        bound: The learned bound in seconds, or NO_BOUND.
+
+    Returns:
+        The cards whose age is above the bound, and 0 when no bound is learned.
+
+    """
+    if bound <= 0:
+        return 0
+    return sum(1 for age in ages if age > bound)
