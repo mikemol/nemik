@@ -2,7 +2,9 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2026 Mike Mol
 #
-# nemik:W866: solve the Containerfile with the pinned BuildKit frontend, so an image build that cannot
+# nemik:W866: solve the Containerfile with the frontend its `# syntax=` line names (docker/dockerfile:1.7,
+# a TAG not a digest: measured nemik:W2388, the daemon's dockerfile.v0 pulls that image, and the forge's
+# build runs the same buildctl command, so both read one frontend), so an image build that cannot
 # even be converted (nemik:W865: COPY --from took a variable, "failed to parse stage name", and no
 # image shipped for hours) fails the commit and not the forge's build. It builds the `gated` path,
 # which is the shared final stage and takes seconds; the `test` path differs only in which stage the
