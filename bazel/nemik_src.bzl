@@ -15,6 +15,8 @@ NEMIK_PY = [
     "src/nemik/apischema.py",
     "src/nemik/ask.py",
     "src/nemik/ask_cli.py",
+    "src/nemik/balanceratio.py",
+    "src/nemik/bandsdata.py",
     "src/nemik/baselinetop.py",
     "src/nemik/blocks.py",
     "src/nemik/blocks_cli.py",

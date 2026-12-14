@@ -10276,3 +10276,29 @@
 2026-12-13T23:55:54Z  interrupt W2936 minted    -         "W2646a: name the balance ratio r for an out-of-spec deviation, cite gcalc laws.py no-wall, state orientation as the side of 1"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2646
 2026-12-13T23:55:54Z  interrupt W2937 minted    -         "W2646b: rank demand by r + 1/r, subtraction-free, with a test that orders equal to |log r| on rationals"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2646
 2026-12-13T23:55:54Z  interrupt W2938 minted    -         "W2646c: carry both rails (V_diff, V_cm) so unknown and contradicted deviations stay distinct, with a test of each"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2646
+2026-12-14T00:24:59Z  status W1943 working>landed writer    "working -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T00:25:03Z  status W2870 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T00:25:03Z  status W2932 working>done writer    "working -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T00:30:15Z  interrupt W2939 minted    -         "Adapter reads direct_url.json with isinstance narrowing, not typing.cast, and codon-walls.json drops 19 pairs, as the pace rider for W2870"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2870
+2026-12-14T00:30:55Z  status W2870 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T00:32:21Z  interrupt W2940 minted    -         "W2618a: split the 310 recurring-below-hook rows by repo from task bbpf5b5ha's output and record the nemik count"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2618
+2026-12-14T00:32:21Z  interrupt W2941 minted    -         "W2618b: write the recurring-below-hook baseline beside retro-handoff-baseline.json from the nemik count"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2618
+2026-12-14T00:32:21Z  interrupt W2942 minted    -         "W2618c: add the falling-only test that fails when the nemik count rises above the baseline"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2618
+2026-12-14T00:33:27Z  tick  W2939 advanced  unblock   "gate 5 landed W2932 and W1943 (417adb1, 218bba4); built W2870 on main as refs/wip/w2870-r2 1760eaa6 with the W2939 rider (673 to 654 walls); W2936 statement written; W2646 design settled and atomized; W2618 atomized [reason: the md127 heavy slot is held by luthen-observability for its reviewed land (luthen-observability:W2546, their message about 00:10Z), so the bazel run for W2870 and W2939 and any stack wait on their end line; nemik-stale also lists four STALE modules that need bazel build //:.venv, the same slot (cites luthen-observability:W2546, W2870)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T00:33:47Z  status W1943 landed>done writer    "landed -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T00:36:02Z  status W1943 done>landed writer    "done -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T00:48:23Z  status W2668 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T01:08:41Z  status W2669 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T01:25:27Z  tick  W2937 advanced  unblock   "built W2936 and W2937 as nemik.balanceratio plus tests, pinned refs/wip/w2936 9c9d78ee; blocked W2669 on W2196 and W2668 on W2204 with shared files named; no inbound asks [reason: the md127 heavy slot is held by luthen-observability for its W2546-9 land (their message about 00:10Z, no end line yet), so bazel build //:.venv and the bazel targets for W2936, W2937, W2939 and W2870 wait on it (cites W2546, W2870)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T01:41:42Z  status W2939 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T01:41:44Z  status W2870 blocked>working writer    "blocked -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T01:41:45Z  status W2936 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T01:42:57Z  tick  W2943 minted    -         "Retro: off-round stack W2870, W2936 left the published round"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2870
+2026-12-14T01:44:20Z  tick  W2944 minted    -         "nemik-witnesses gains a logs observer: input.logsql[query] returns the hit count from VictoriaLogs, for luthen-observability:W3785"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=luthen-observability:W3785
+2026-12-14T01:53:05Z  status W2870 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T01:53:10Z  status W2936 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T01:53:10Z  status W2939 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T02:00:29Z  tick  W2944 advanced  unblock   "W2944 logs-observer design and scan result written on the card, W2870 stack held for luthen's end line on the W2546 slot, no unclaimed inbound asks [reason: the md127 heavy slot is luthen-observability:W2546's and its end line has not arrived, so the W2870 stack waits on it, and W2944 builds next on a scratch worktree (cites luthen-observability:W2546, W2870)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T02:01:16Z  status W2939 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T02:01:18Z  status W2936 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T02:01:20Z  status W2870 blocked>working writer    "blocked -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f

@@ -33,6 +33,8 @@ TESTS_PY = [
     "tests/test_ask_parse.py",
     "tests/test_ask_priority.py",
     "tests/test_atomize_walls.py",
+    "tests/test_balanceratio.py",
+    "tests/test_bandsdata.py",
     "tests/test_baseline.py",
     "tests/test_baselines_empty.py",
     "tests/test_baselinetop.py",

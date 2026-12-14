@@ -15,7 +15,25 @@ from dataclasses import dataclass
 from mikemol.pathsforward.model import RefusedError
 from mikemol.pathsforward.vector import parse
 
+from nemik.bandsdata import GATE, ORDER, RULES, TAG, UNMATCHED, UNSCORED
 from nemik.packaged import files
+
+
+def packaged_bands() -> Bands:
+    """Build the packaged band table from nemik.bandsdata, which a test holds equal to bands.toml.
+
+    Returns:
+        The bands as load_bands() reads them from the packaged TOML, with no TOML parse.
+
+    """
+    rules = {
+        b: tuple({m: frozenset(v) for m, v in r.items()} for r in RULES.get(b, []))
+        for b in ORDER
+    }
+    tags = tuple((b, TAG[b]) for b in ORDER if b in TAG)
+    return Bands(
+        tuple(ORDER), rules, UNSCORED, UNMATCHED, frozenset(), tags, tuple(GATE)
+    )
 
 
 @dataclass(frozen=True)
@@ -150,7 +168,7 @@ def load_bands(text: str | None = None) -> Bands:
 
     """
     if text is None:
-        text = files("nemik.data").joinpath("bands.toml").read_text()
+        return packaged_bands()
     parsed: object = tomllib.loads(text)
     d = _table(parsed)
     order = tuple(_strings(d["order"]))
