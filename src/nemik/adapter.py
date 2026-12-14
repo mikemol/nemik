@@ -14,7 +14,7 @@ import re
 import sys
 from datetime import datetime
 from importlib.metadata import PackageNotFoundError, distribution
-from typing import TYPE_CHECKING, cast
+from typing import cast
 from urllib.parse import quote, unquote
 
 from mikemol.pathsforward import attach, ledger, model, store
@@ -22,6 +22,7 @@ from rdflib import RDF, Graph, Literal, Namespace, URIRef
 from rdflib.namespace import DCTERMS, PROV, RDFS, XSD
 
 from nemik import editverbs, retroingest, urnbase, warrants, witnessreads
+from nemik._typing import TYPE_CHECKING
 
 # nemik:W2526: the IRIs live in nemik.vocab as plain strings; the terms are built here
 from nemik.vocab import NEMIK_BASE, OSLC_BASE, OSLC_CM_BASE, STATE_NAMES

@@ -1,6 +1,5 @@
 {
  "adapter": {
-  "TYPE_CHECKING": "reached",
   "hashlib": "reached",
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",

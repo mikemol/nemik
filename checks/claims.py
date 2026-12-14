@@ -273,7 +273,8 @@ def adapter_is_the_foundation_layer() -> None:
     only), urnbase (the urn base), vocab (the IRI bases and status words as strings, nemik:W2526),
     warrants (a card's warrants as triples) and witnessreads (the witness field readers). Each is
     a leaf of the layering below adapter (acyclicity checks none imports it back); a new import
-    must be declared here.
+    must be declared here. nemik._typing, the TYPE_CHECKING shim that Codon compiles (nemik:W2932),
+    is not a layer and is not counted: it holds one constant and imports nothing of nemik.
     """
     base = {
         "editverbs",
@@ -283,7 +284,7 @@ def adapter_is_the_foundation_layer() -> None:
         "warrants",
         "witnessreads",
     }
-    deps = _imports_nemik(_src("adapter.py"))
+    deps = _imports_nemik(_src("adapter.py")) - {"_typing"}
     _require(deps == base, f"adapter.py's nemik imports changed: {sorted(deps)}")
 
 
