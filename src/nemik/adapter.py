@@ -14,7 +14,6 @@ import re
 import sys
 from datetime import datetime
 from importlib.metadata import PackageNotFoundError, distribution
-from typing import cast
 from urllib.parse import quote, unquote
 
 from mikemol.pathsforward import attach, ledger, model, store
@@ -54,13 +53,13 @@ def editable_install() -> bool:
         return False
     # PEP 610: a JSON object whose `dir_info` object carries the `editable` flag; anything else is
     # not an editable install, and each step is narrowed from what the next one reads.
-    loaded = cast("object", json.loads(text))
+    loaded: object = json.loads(text)
     if not isinstance(loaded, dict):
         return False
-    info = cast("dict[str, object]", loaded).get("dir_info")
+    info = loaded.get("dir_info")
     if not isinstance(info, dict):
         return False
-    return bool(cast("dict[str, object]", info).get("editable"))
+    return bool(info.get("editable"))
 
 
 if editable_install():

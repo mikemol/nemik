@@ -4,7 +4,6 @@
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
   "rdflib": "reached",
-  "typing.cast": "reached",
   "urllib.parse": "reached"
  },
  "alarm": {
@@ -24,7 +23,6 @@
   "rdflib": "reached",
   "tomllib": "reached",
   "typing.TypedDict": "reached",
-  "typing.cast": "reached",
   "urllib.parse": "reached",
   "weakref": "reached"
  },
@@ -110,7 +108,6 @@
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
   "rdflib": "reached",
-  "typing.cast": "reached",
   "urllib.parse": "reached"
  },
  "check": {
@@ -149,7 +146,6 @@
   "rdflib": "reached",
   "tomllib": "reached",
   "typing.TypedDict": "reached",
-  "typing.cast": "reached",
   "urllib.parse": "reached",
   "weakref": "reached"
  },
@@ -166,7 +162,6 @@
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
   "rdflib": "reached",
-  "typing.cast": "reached",
   "urllib.parse": "reached"
  },
  "forecast": {
@@ -249,7 +244,6 @@
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
   "rdflib": "reached",
-  "typing.cast": "reached",
   "urllib.parse": "reached"
  },
  "importer": {
@@ -265,7 +259,6 @@
   "rdflib": "reached",
   "tomllib": "reached",
   "typing.TypedDict": "reached",
-  "typing.cast": "reached",
   "urllib.parse": "reached",
   "weakref": "reached",
   "xml.parsers": "reached"
@@ -319,7 +312,6 @@
   "rdflib": "reached",
   "tomllib": "reached",
   "typing.TypedDict": "reached",
-  "typing.cast": "reached",
   "urllib.parse": "reached",
   "weakref": "reached",
   "xml.parsers": "reached"
@@ -330,7 +322,6 @@
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
   "rdflib": "reached",
-  "typing.cast": "reached",
   "urllib.parse": "reached"
  },
  "overlaps": {
@@ -460,7 +451,6 @@
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
   "rdflib": "reached",
-  "typing.cast": "reached",
   "urllib.parse": "reached"
  },
  "runlogs": {
@@ -469,7 +459,6 @@
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
   "rdflib": "reached",
-  "typing.cast": "reached",
   "urllib.parse": "reached"
  },
  "runrows": {
@@ -478,7 +467,6 @@
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
   "rdflib": "reached",
-  "typing.cast": "reached",
   "urllib.parse": "reached"
  },
  "salience": {
@@ -492,7 +480,6 @@
   "mikemol.* (third-party)": "reached",
   "rdflib": "reached",
   "tomllib": "reached",
-  "typing.cast": "reached",
   "urllib.parse": "reached",
   "weakref": "reached"
  },
@@ -548,7 +535,6 @@
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
   "rdflib": "reached",
-  "typing.cast": "reached",
   "urllib.parse": "reached"
  },
  "stackable_cli": {
@@ -630,7 +616,6 @@
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
   "rdflib": "reached",
-  "typing.cast": "reached",
   "urllib.parse": "reached"
  },
  "vtodo": {
@@ -716,7 +701,6 @@
   "rdflib": "reached",
   "tomllib": "reached",
   "typing.TypedDict": "reached",
-  "typing.cast": "reached",
   "urllib.parse": "reached",
   "weakref": "reached"
  },
@@ -732,7 +716,6 @@
   "rdflib": "reached",
   "tomllib": "reached",
   "typing.TypedDict": "reached",
-  "typing.cast": "reached",
   "urllib.parse": "reached",
   "weakref": "reached"
  },
@@ -754,7 +737,6 @@
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
   "rdflib": "reached",
-  "typing.cast": "reached",
   "urllib.parse": "reached"
  },
  "withheldage": {
@@ -763,7 +745,6 @@
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
   "rdflib": "reached",
-  "typing.cast": "reached",
   "urllib.parse": "reached"
  },
  "witnesses": {
