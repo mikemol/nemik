@@ -28,7 +28,6 @@ import tomllib
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from mikemol.pathsforward.ics import escape, serialize
 from mikemol.pathsforward.vtimezone import vtimezone
 from mikemol.procrun.proc import capture_bytes
 from rdflib import Graph
@@ -37,6 +36,7 @@ from nemik import cachestore
 from nemik.adapter import ledger_graph
 from nemik.blocks import EXPLICIT, operator_asks, with_salience
 from nemik.check import survey
+from nemik.icswrite import escape, serialize
 from nemik.packaged import files
 from nemik.queuefiles import LEDGER, default_root, workstream_files
 from nemik.say import say, say_raw

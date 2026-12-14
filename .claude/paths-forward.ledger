@@ -10156,3 +10156,123 @@
 2026-12-13T19:30:58Z  status W2625 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
 2026-12-13T19:31:14Z  status W2625 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
 2026-12-13T19:50:17Z  interrupt W2928 minted    -         "Retro: off-round stack W1943, W2609 left the published round"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W1943
+2026-12-13T19:58:47Z  status W2625 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T19:59:05Z  status W2625 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T19:59:14Z  tick  W2625 advanced  sweep     "W2625 slice 7 read W2705 to W2712, no manifest to set; stack of W1943 W1958 W1949 W1952 W2609 is in the gate [blocked by W2609]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:02:46Z  status W2625 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:02:55Z  status W2625 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:03:24Z  status W2625 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:03:29Z  status W2625 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:04:47Z  status W2625 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:05:04Z  status W2625 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:19:40Z  status W2625 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:19:48Z  status W2625 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:20:08Z  status W2625 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:20:30Z  status W2625 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:28:10Z  status W2625 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:28:35Z  status W2625 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:28:39Z  tick  W2625 advanced  sweep     "W2625 slice 13 set manifests on W2761 W2764 W2765 W2766 W2767; the stack of W1943 W1958 W1949 W1952 W2609 is still in the gate [blocked by W2609]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:30:35Z  status W2625 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:30:41Z  status W2625 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:51:47Z  status W966 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:51:47Z  status W976 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:51:47Z  status W994 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:51:47Z  status W1872 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:51:47Z  status W1986 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:51:47Z  status W2082 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:51:47Z  status W2153 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:51:47Z  status W2222 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:51:47Z  status W2229 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:51:47Z  status W2236 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:51:47Z  status W2239 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:51:47Z  status W2241 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:51:47Z  status W2242 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:51:47Z  status W2243 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:51:47Z  status W2248 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:51:47Z  status W2356 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:51:47Z  status W2405 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:51:47Z  status W2646 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:51:47Z  status W2870 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:51:47Z  status W2890 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:51:47Z  status W2897 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:51:47Z  status W2901 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:52:21Z  status W2870 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:52:39Z  status W2870 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:58:13Z  status W2625 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:58:24Z  status W1912 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:58:24Z  status W1937 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:58:24Z  status W2034 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:58:24Z  status W2355 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:58:24Z  status W2384 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:58:24Z  status W2387 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:58:24Z  status W2419 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:58:24Z  status W2424 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:58:24Z  status W2438 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:58:24Z  status W2454 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:58:24Z  status W2465 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:58:24Z  status W2482 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:58:24Z  status W2513 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:58:24Z  status W2522 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:58:24Z  status W2525 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:58:24Z  status W2555 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:58:24Z  status W2557 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:58:24Z  status W2574 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:58:24Z  status W2575 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:58:24Z  status W2577 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:58:24Z  status W2590 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:58:24Z  status W2594 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:58:24Z  status W2597 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:58:24Z  status W2598 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:58:24Z  status W2599 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:58:24Z  status W2600 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:58:24Z  status W2615 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:58:24Z  status W2618 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:58:24Z  status W2619 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:58:32Z  status W2083 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:58:32Z  status W2874 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:58:32Z  status W2900 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:58:39Z  status W2625 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T20:58:47Z  tick  W2625 advanced  sweep     "W2625 released all 54 unnamed working marks to ready across two passes, so working_unnamed.py exits 0; the stack of W1943 W1958 W1949 W1952 W2609 is still in the gate [blocked by W2609]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T21:01:07Z  status W2874 ready>done writer    "ready -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T21:13:34Z  interrupt W2929 minted    -         "Run src/nemik/ledgerrows.py and tests/test_ledgerrows.py (refs/wip/w2598 23f08799) through bazel, register both in the bazel lists, stack them"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2598
+2026-12-13T21:13:34Z  interrupt W2930 minted    -         "Give adapter.ledger_rows_counted the outcome so each ledger line yields (time, kind, symbol, outcome), with a test"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2598
+2026-12-13T21:13:34Z  interrupt W2931 minted    -         "Wire serve.private_files to publish ledger.json from ledgerrows, list it in serve.static_data and the field manifest, with a serve test once serve.py is free"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2598
+2026-12-13T21:24:56Z  status W2870 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T21:27:05Z  status W2870 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T21:27:40Z  status W2870 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T21:29:04Z  status W966 ready>done writer    "ready -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T21:28:51Z  prune W967 edge-pruned writer    "nemik:W966"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T21:28:51Z  status W967 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T21:29:23Z  tick  W966 advanced  sweep     "W966 read against git (835373fb and a8aa92de are ancestors, no issue_blocked or stint_share in src) and marked done, which released its two lapsed locks; W976's manifest widened; the stack of W1943 W1958 W1949 W1952 W2609 is still in the gate [blocked by W2609]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T21:56:56Z  status W1943 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T21:57:00Z  status W1958 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T21:57:06Z  status W1949 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T21:57:08Z  status W1952 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T21:57:17Z  status W2609 blocked>done writer    "blocked -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T21:57:17Z  status W2870 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T22:11:17Z  tick  W1943 advanced  unblock   "vtodo.py switched onto nemik.icswrite on refs/wip/w1943-vtodo a4aafa73; five bazel targets pass (8764382a); manifests set on W2765, W2768 to W2770 [reason: the next heavy step, gating W1943's stack and the W2639 chain, needs the md127 slot that luthen-observability:W2546 holds after my end line; asked below (cites luthen-observability:W2546)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T22:13:16Z  status W2609 done>landed writer    "done -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T22:14:35Z  status W1943 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T22:16:31Z  status W1943 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T22:16:44Z  interrupt W2932 minted    -         "Rider for the W1943 vtodo stack: lower codon-walls.json by the walls one module sheds, so the pace guard admits the stack"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W1943
+2026-12-13T22:17:11Z  tick  W1943 advanced  unblock   "W1943 submit refused by the pace guard (codon-walls required fall 34, stack lowers none); released to ready, minted W2932 for the rider and read the wall table [blocked by W2932]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T22:17:27Z  status W2609 landed>done writer    "landed -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T22:21:10Z  status W2932 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T22:21:31Z  status W2932 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T22:23:17Z  status W2870 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T22:33:59Z  tick  W2932 advanced  collapse  "traced ask_cli's tempfile key to the work_cli seam and tried withheld.py: neither is a rider; W2932 records both and the next step is one census run on a swapped candidate [reason: W1943 and W2870 stacks wait on a rider that lowers codon-walls.json (mikemol-commit pace refusal); W2932 names it and needs one test_codon_census run under the md127 slot (cites W1943, W2870)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T22:39:45Z  status W2932 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T23:01:09Z  tick  W2933 minted    -         "Retro: off-round stack W1943, W2932 left the published round"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W1943
+2026-12-13T23:01:11Z  status W2932 blocked>working writer    "blocked -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T23:01:13Z  status W1943 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T23:04:50Z  tick  W2934 minted    -         "Retro: off-round stack W1943 left the published round"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W1943
+2026-12-13T23:31:03Z  status W2932 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T23:31:04Z  status W1943 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T23:31:30Z  tick  W2932 advanced  unblock   "combined rider and vtodo stack gated three times: pace door, architecture claim fixed, then a guard interrupt (kine-latency) with three serve-start timeouts; not landed, causes unmeasured [reason: the third gate was cut by the kine-latency guard and three nemik-serve starts timed out; W2932 holds the stack and its next step waits on luthen-observability:W2546's reading of kine-latency for 23:05Z to 23:25Z, asked in my end line (cites luthen-observability:W2546)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T23:33:35Z  interrupt W2935 minted    -         "Release the four lapsed file leases of dropped W924: --update refuses residue, so no verb frees them and each close prints them"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W924
+2026-12-13T23:34:04Z  status W2932 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T23:38:57Z  status W2932 blocked>working writer    "blocked -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T23:38:59Z  status W1943 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-13T23:55:54Z  interrupt W2936 minted    -         "W2646a: name the balance ratio r for an out-of-spec deviation, cite gcalc laws.py no-wall, state orientation as the side of 1"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2646
+2026-12-13T23:55:54Z  interrupt W2937 minted    -         "W2646b: rank demand by r + 1/r, subtraction-free, with a test that orders equal to |log r| on rationals"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2646
+2026-12-13T23:55:54Z  interrupt W2938 minted    -         "W2646c: carry both rails (V_diff, V_cm) so unknown and contradicted deviations stay distinct, with a test of each"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2646
