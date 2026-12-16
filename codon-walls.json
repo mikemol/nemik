@@ -198,7 +198,6 @@
   "rdflib": "reached",
   "tomllib": "reached",
   "typing.TypedDict": "reached",
-  "typing.cast": "reached",
   "urllib.parse": "reached",
   "weakref": "reached"
  },

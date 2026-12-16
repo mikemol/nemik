@@ -12,7 +12,7 @@ crossed a threshold.
 from __future__ import annotations
 
 import tomllib
-from typing import TYPE_CHECKING, NamedTuple, cast
+from typing import TYPE_CHECKING, NamedTuple
 
 from nemik import tomlview
 from nemik.blocks import operator_asks
@@ -46,9 +46,18 @@ def _floors(value: object) -> tuple[float, float]:
     Returns:
         The two floors as floats.
 
+    Raises:
+        TypeError: when the value is not a list; a string, a number, a boolean and a table are
+            all refused. A string such as "12" was read as (1.0, 2.0) before and is now refused.
+            A list that is too short still raises IndexError, and an element that is not a
+            number still raises ValueError or TypeError from float(): only the container is
+            checked here.
+
     """
-    pair = cast("list[float]", value)
-    return float(pair[0]), float(pair[1])
+    if not isinstance(value, list):
+        msg = f"a floor pair is declared as a list, got {value!r}"
+        raise TypeError(msg)
+    return float(value[0]), float(value[1])
 
 
 def thresholds(text: str | None = None) -> dict[str, tuple[float, float]]:

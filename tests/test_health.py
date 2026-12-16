@@ -42,6 +42,29 @@ def test_declared_thresholds_are_read_for_each_signal() -> None:
     assert set(thresholds()) == set(LIMITS)  # the packaged table declares all three
 
 
+@pytest.mark.parametrize(
+    "declared",
+    ["0.4", "3", "true", '"12"', '""', '"ab"', "{ a = 1 }"],
+    ids=[
+        "float",
+        "int",
+        "bool",
+        "digit-string",
+        "empty-string",
+        "text-string",
+        "table",
+    ],
+)
+def test_a_declared_floor_that_is_not_a_list_is_refused(declared: str) -> None:
+    """A floor that is a number, a boolean, a string or a table is a TypeError naming the list.
+
+    The string "12" was read as the pair (1.0, 2.0) when the value was cast, not checked; it is
+    refused now, on purpose. Only the container is checked: a short list still raises IndexError.
+    """
+    with pytest.raises(TypeError, match="a floor pair is declared as a list"):
+        thresholds(f"[health]\nblocked_share = {declared}\n")
+
+
 def test_a_repo_is_green_until_a_signal_crosses_its_floor() -> None:
     """A repo is green until a signal crosses its floor."""
     green = health(_repo(["ready", "ready", "blocked"]), "a", LIMITS)

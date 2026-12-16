@@ -10302,3 +10302,452 @@
 2026-12-14T02:01:16Z  status W2939 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
 2026-12-14T02:01:18Z  status W2936 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
 2026-12-14T02:01:20Z  status W2870 blocked>working writer    "blocked -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T02:15:24Z  status W2670 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T02:29:54Z  status W2672 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T02:55:43Z  tick  W2944 advanced  unblock   "W2944 logsql observer built and pinned refs/wip/w2944 against luthen's real lines, W2672 built and W2034 named refs/wip/w2034, W2670 and W2672 blocked on W2870 with the shared lists named, no unclaimed inbound asks [reason: the W2870 stack is gating (bzh3gjvgr holds the one gate and its md127 slot, luthen-observability:W2546) and the three built cards share bazel lists with it, so they queue after its landing (cites luthen-observability:W2546, W2870)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T03:27:03Z  tick  W2938 advanced  unblock   "W2938 balanceratio Codon probe rerun as written printed nothing, stripped mode unknown, W2870 gate read alive by pgrep, no unclaimed inbound asks [reason: the W2870 stack is still inflight in the gate (bzh3gjvgr, precommit running on the md127 slot, luthen-observability:W2546) and the built cards W2670, W2672, W2944, W2034 and W2675 share bazel lists with it, so they queue after its landing (cites luthen-observability:W2546, W2870, W2670, W2672)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T04:02:12Z  status W2939 working>landed writer    "working -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T04:02:18Z  status W2936 working>landed writer    "working -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T04:02:24Z  status W2870 working>landed writer    "working -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T04:02:31Z  status W2937 ready>landed writer    "ready -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T04:02:33Z  status W2938 ready>landed writer    "ready -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T04:04:01Z  status W2670 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T04:04:01Z  status W2672 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T04:10:10Z  tick  W2870 advanced  unblock   "W2870 stack landed: e826032f W2939, f994b686 W2936 W2937 W2938, 66dc89d9 W2870 on main after 620 tests passed, venv rebuilt and fresh, slot handed back to luthen, W2675 rebased and wired on refs/wip/w2675, W2670 shown to depend on the unlanded W2229, no unclaimed inbound asks [reason: the md127 heavy slot is luthen's again (end sent, luthen-observability:W2546 cuts run) so the next stack of W2675 or W2229 with W2670 waits for their end line, and each needs a fresh pace read and rider first (cites luthen-observability:W2546)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T04:44:19Z  tick  W2670 advanced  collapse  "built W2229 entry 1174d5c9 and withheld rider ef9798c2 on named refs, walls 654 to 652, not gated [reason: the bazel run and submit of this stack need luthen's heavy slot on md127, luthen-observability:W2546, and no yes has arrived since I handed it back (cites luthen-observability:W2546)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T04:45:51Z  status W1952 ready>landed writer    "ready -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T04:45:53Z  status W1949 ready>landed writer    "ready -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T04:45:54Z  status W1958 ready>landed writer    "ready -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T04:46:04Z  interrupt W2945 minted    -         "waitemit.py switches onto nemik.endpointurl and nemik.otlpshapes, leaving mikemol.otlp and mikemol.endpoints"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W1949
+2026-12-14T04:46:05Z  interrupt W2946 minted    -         "wake.py switches onto nemik.rewakeage, leaving mikemol.hooks.rewake"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W1958
+2026-12-14T04:59:28Z  tick  W2670 advanced  collapse  "read the door rule in ratchet_pace.py (touch, no quantity), quoted the pace line, built the five-entry chain refs/wip/w2670-chain 2e4b4940 on main, not gated [reason: the bazel run and the submit of the five-entry chain need luthen's heavy slot on md127, luthen-observability:W2546, and no yes has arrived since I handed it back (cites luthen-observability:W2546)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T05:03:15Z  status W2670 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T05:17:53Z  status W2672 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T05:26:07Z  status W2675 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T05:32:05Z  tick  W2672 advanced  sweep     "revised W2672 for github's REVISE: refs/wip/w2670-chain6 3f070732 tree 8cbc59b1, sent with sha and tree, not run through bazel [reason: github-67 set one gate at a time (skills W222-r1, mtools, luthen, then nemik) and will name nemik, and W2672's revision awaits its review word, both under the host's standing review queue github:W120 (cites github:W120)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T05:34:20Z  status W2680 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T05:42:04Z  interrupt W2947 minted    -         "Unify the two-line page-deadline lift that nemik.pdf.unbounded and tests/webpage.py watch both carry (github-67, W2672 cold read)"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2672
+2026-12-14T05:53:10Z  status W2682 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T05:58:48Z  tick  W2034 advanced  unblock   "probed tomlread and sha256 on 2a340027 under the pinned Codon in the census form, both printed nothing, census and bazel not run [reason: bazel for the W2034 tests and census waits for github-67 to name nemik in the one-gate order (skills, mtools, luthen, then nemik's six-entry chain), the host's review and gate queue github:W120 (cites github:W120)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T06:03:49Z  status W2748 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T06:19:16Z  redact W2748 redacted  --        "sha256:2292607cb598 n=1"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T06:19:46Z  status W2749 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T06:31:27Z  tick  W2748 advanced  collapse  "W2748 tool and test written and pinned at refs/wip/w2748-stack-bodies 22f12249, not run under bazel [reason: github-67 one-gate order: nothing of nemik's runs under bazel until it names nemik, see github:W120 (cites github:W120)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T06:33:05Z  status W2756 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T06:39:37Z  interrupt W2948 minted    -         "adapter._stamped merges 54 graphs with += (1.45M rdflib triple adds, 31 s of 89 s profiled nemik-check): add each queue's triples to one graph once"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=nemik:W2756
+2026-12-14T06:39:38Z  interrupt W2949 minted    -         "history.citing_epochs runs one git call per card (224 calls, 10 s of 89 s profiled nemik-check): read each repo's log once and index it by waypoint"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=nemik:W2756
+2026-12-14T06:39:48Z  status W2756 working>done writer    "working -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T06:53:41Z  interrupt W2950 minted    -         "nemik.witnesses: list every cross-repo blocked_on whose target card is landed, done or dropped in its repo, read through git objects at a published sha, as a read-only finding"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2757
+2026-12-14T06:53:41Z  interrupt W2951 minted    -         "nemik.witnesses --apply: lift a cross-repo blocker whose target has landed, through the pinned writer, once the finding agrees with the target's own status"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2757
+2026-12-14T06:53:41Z  interrupt W2952 minted    -         "nemik-check: report a block with no machine-checkable release (not a card, no witness, no operator-ask record), a count by repo, so the fleet sweep W2755 has its input"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2757
+2026-12-14T06:53:48Z  status W2951 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T07:04:25Z  tick  W2950 advanced  unblock   "W2950 finder and test pinned at refs/wip/w2950-released-blocks 7e91ab34, not run under bazel [reason: github-67 one-gate order: nothing of nemik's runs under bazel until it names nemik, see github:W120 (cites github:W120)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T07:26:37Z  interrupt W2953 minted    -         "Close or witness each nemik card that is landed and holds waiters (W2904, W2861, W2839, W2517, W2440 first): a landed card waits on its witness, so the waiters wait with it"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=nemik:W2757
+2026-12-14T07:26:40Z  status W2953 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T07:26:53Z  status W2953 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T07:27:43Z  status W2758 ready>done writer    "ready -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T07:32:09Z  tick  W2953 advanced  unblock   "W2440 and W2517 read: both carry witnesses, W2517's code path reads sound, the deployed image pin asked of luthen-observability [reason: github-67 one-gate order holds bazel for nemik, see github:W120, and W2517's next read is luthen-observability's pin (cites github:W120, W2517)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T07:34:16Z  interrupt W2954 minted    -         "The deployed nemik image has been pinned at 2f97b8fe since 2026-11-20 while main moved on: find whether Forgejo builds failed or none ran, since every landed card with an image witness waits on it"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=nemik:W2517
+2026-12-14T07:35:01Z  status W2954 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T07:41:27Z  status W2954 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T07:42:16Z  interrupt W2955 minted    -         "Containerfile test stage runs the whole suite as one process under the default medium CPU budget (600 s of the 1946 s it needs): give that RUN its own TEST_SIZE so the run ends by its tests and prints its failure summary"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=nemik:W2954
+2026-12-14T07:42:17Z  interrupt W2956 minted    -         "Name the 7 tests that fail in the image's test stage at 66dc89d9 (14 at 9f0c5aa) once the failure summary prints, and card each with its cause"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=nemik:W2954
+2026-12-14T07:44:59Z  status W2759 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T07:45:32Z  status W2034 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T07:46:52Z  interrupt W2957 minted    -         "Publish the cross-repo wait SLO as three gauges with no repo label (learned target age in seconds, -1 when unlearnable, open cross-repo waits, open waits past the target): build the (age, answered) rows from card events in the publish pass"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=luthen-observability:W2850
+2026-12-14T07:47:57Z  interrupt W2958 minted    -         "tools/codon_census.py: add first_error_at returning the compiler's file:line beside the message, leaving first_error and the baseline strings unchanged, with a test over a coloured stderr sample"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2760
+2026-12-14T07:47:57Z  interrupt W2959 minted    -         "tools/codon_walls.py: a wall the compiler found that raises codon-walls.json writes its own rebaselines.json entry carrying first_error_at's file:line and operator line 142675, never by hand"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2760
+2026-12-14T07:47:57Z  interrupt W2960 minted    -         "tests: a rise in codon-walls.json with no tool-written rebaselines entry is refused, and one carrying the compiler's file:line and the operator line is accepted"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2760
+2026-12-14T07:48:06Z  status W2959 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T07:59:24Z  tick  W2958 advanced  unblock   "W2958 first_error_at and its test pinned at refs/wip/w2958-first-error-at 34ed8429, not run under bazel [reason: github-67 one-gate order: nothing of nemik's runs under bazel until it names nemik, see github:W120 (cites github:W120)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T08:03:45Z  status W2761 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T08:03:53Z  status W2761 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T08:04:39Z  status W2761 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T08:05:48Z  status W2761 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T08:06:23Z  interrupt W2961 minted    -         "tools/codon_walls.py evaluates the wall table at one pin on the before tree and the after tree, so the fall the code made is separated from the fall the probe made"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2761
+2026-12-14T08:06:23Z  interrupt W2962 minted    -         "tools/codon_walls.py writes the probe-made remainder as a per-module rebaselines.json entry with its witness (line, verdict before and after, pin), a rise and a fall through the same entry"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2761
+2026-12-14T08:06:23Z  interrupt W2963 minted    -         "search the host transcript for the operator's ruling on a fall caused by a probe or pin change, cite it on W2761, and bring github any line that contradicts"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2761
+2026-12-14T08:08:53Z  status W2963 ready>done writer    "ready -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T08:16:52Z  status W2764 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T08:25:33Z  interrupt W2964 minted    -         "Read what nemik-check already says per queue (its provenance lines name each queue committed or uncommitted) and how queuefiles.workstream_files resolves a queue, and write the findings on this card: which readers use the working tree today"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2766
+2026-12-14T08:25:33Z  interrupt W2965 minted    -         "Design which committed state a fleet reader reads (HEAD of the repo's published branch, the index, or a ref) and what a reader says about a queue with uncommitted changes, as a document under docs/ for review"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2766
+2026-12-14T08:25:33Z  interrupt W2966 minted    -         "Order the readers' move to a committed read (check, operator, inbound, rank, wake, witnesses), one card per reader, after the design is reviewed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2766
+2026-12-14T08:25:48Z  status W2964 ready>done writer    "ready -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T08:29:04Z  tick  W2965 advanced  unblock   "W2965 design doc pinned at refs/wip/w2965-committed-reads-doc 43775feb, sent to github for review [reason: a design for review: no reader moves before github reads docs/committed-queue-reads.md, see github:W160, and bazel for nemik waits on github:W120 (cites github:W160, github:W120)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T08:33:24Z  status W2767 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T08:43:56Z  status W2768 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T08:57:34Z  interrupt W2967 minted    -         "nemik-check reads each queue from refs/queue/<repo> (fallback published tip) and labels ref@sha, a fault when cards differ, review first (nemik:W2965)"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2965
+2026-12-14T08:58:08Z  interrupt W2968 minted    -         "nemik-inbound reads each queue from refs/queue/<repo> (fallback published tip) with the state on the label, review first (nemik:W2965)"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2965
+2026-12-14T08:59:33Z  interrupt W2969 minted    -         "nemik-wake and nemik-witnesses read a release from refs/queue/<repo>, a release read from a commit is a fact (nemik:W2757), review first (nemik:W2965)"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2965
+2026-12-14T08:59:36Z  interrupt W2970 minted    -         "nemik-rank and nemik-operator read queues from refs/queue/<repo>, nemik-operator first read for how it reads a queue today, review first (nemik:W2965)"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2965
+2026-12-14T08:59:41Z  interrupt W2971 minted    -         "The remaining workstream_files readers move to refs/queue/<repo> one card each after check and inbound, listed from nemik:W2964 (nemik:W2965)"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2965
+2026-12-14T08:59:46Z  status W2967 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T08:59:51Z  status W2968 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T08:59:55Z  status W2969 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T08:59:59Z  status W2970 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T09:04:54Z  status W2769 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T09:05:02Z  tick  W2769 advanced  unblock   "W2769 blocked on nemik:W2765, tests/test_lastgood_peer.py absent on origin/main [reason: W2765 lands behind the one gate and luthen's W2854-2 holds it, see github:W120 (cites github:W120)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T09:14:10Z  status W2770 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T09:28:22Z  tick  W2670 advanced  unblock   "W2670 chain7 9fdf6c6a presubmit rerun in flight (bj429z1r2), nothing submitted [reason: presubmit on chain7 still running and github's word on the three fix commits is owed, see github:W120 (cites github:W120)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T09:33:15Z  status W2773 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T09:37:17Z  status W2774 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T09:58:19Z  tick  W2670 advanced  unblock   "W2670 holds for luthen's W2854 gate, in-gate [] for nemik, no word from github that it ended [reason: github-67's one-gate order has luthen gating W2854 and nemik next, see github:W120 (cites github:W120)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T10:05:04Z  status W2229 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T10:05:09Z  status W2670 blocked>working writer    "blocked -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T10:05:15Z  status W2896 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T10:05:19Z  status W2901 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T10:08:27Z  status W2897 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T10:08:32Z  status W2672 blocked>working writer    "blocked -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T10:09:19Z  status W2775 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T10:12:27Z  status W967 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T10:21:50Z  status W976 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T10:28:15Z  tick  W2670 advanced  unblock   "W2670 presubmit on chain7 (b8my53cp7) still running past the 625-target test step, round lists the six cards, nothing submitted [reason: the presubmit holds nemik's one bazel gate until it prints its tree line, see github:W120 (cites github:W120)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T10:30:57Z  interrupt W2972 minted    -         "Answer luthen-observability:W3798: add nemik_queue_dirty, nemik_queue_dirty_seconds and nemik_queue_dirty_unknown to GRAPH_FREE in src/nemik/metrics.py so naming them does not survey every queue (39 user + 1.5 sys CPU s against 0.8 + 0.5)"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=luthen-observability:W3798
+2026-12-14T10:34:05Z  status W994 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T10:40:55Z  status W1872 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T10:50:36Z  status W1912 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T10:58:20Z  tick  W2670 advanced  unblock   "W2670 presubmit on chain7 (brgjdf0xx) running 16 min at 10:58Z, tail Analyzed 625 targets, no tree line [reason: the presubmit holds the one bazel gate until it prints its tree line, see github:W120 (cites github:W120)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T11:11:28Z  status W1937 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T11:19:39Z  status W1986 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T11:32:46Z  tick  W2973 minted    -         "Answer github: 2026-12-04 /var/lib/luthen/ephemeral hit 0 free inodes, scratch bazel bases hold them"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=inbox/2026-12-04-github-your-scratch-bazel-bases-hold-inodes.md
+2026-12-14T11:42:47Z  tick  W2974 minted    -         "Witness: kine 10-minute max p99 under 0.1 s, then W2670 chain7 presubmit reruns once to the tree line"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T11:43:10Z  status W2974 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T11:52:35Z  status W2082 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T11:52:35Z  status W2083 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T11:52:35Z  status W2153 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T11:52:40Z  tick  W2670 blocked   witness   "presubmit4 on chain7 stopped by iowatch at kine 1.439 s over its 1 s line, no tree line, nothing submitted. github-67 ruled: rerun once only after the kine witness holds. Minted W2974 (witness) and W2973 (inode letter claim), sent the readings to mtools W3434 and luthen-observability W3729 as co-occurrence candidates, blocked W1937, W1986, W2082, W2083, W2153 on named blockers. [reason: the chain7 rerun waits on the kine witness nemik:W2974 (kine 10-minute max under 0.1 s), ruled by github-67, and every other ready top card needs bazel (cites nemik:W2974)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T11:54:37Z  status W2222 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T11:57:30Z  status W2974 blocked>done writer    "blocked -> done"
+2026-12-14T11:58:23Z  prune W2082 edge-pruned writer    "nemik:W2974"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T11:58:23Z  prune W2083 edge-pruned writer    "nemik:W2974"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T11:58:23Z  prune W2153 edge-pruned writer    "nemik:W2974"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T11:58:23Z  prune W2222 edge-pruned writer    "nemik:W2974"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T11:58:23Z  status W2082 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T11:58:23Z  status W2083 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T11:58:23Z  status W2153 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T11:58:23Z  status W2222 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T12:06:29Z  tick  W2975 minted    -         "Presubmit of chain7 is stopped by iowatch at 1 s by its own bazel analysis rise"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=nemik:W2670
+2026-12-14T12:06:40Z  status W2975 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T12:07:33Z  tick  W2976 minted    -         "tools/iowatch.py is untracked on main: put it and a test into git, since it can SIGINT a gate"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=nemik:W2975
+2026-12-14T12:17:53Z  tick  W2977 minted    -         "iowatch reads its kine limit and hold from the host guard row in guards.toml, not a literal 1.0 default"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=nemik:W2975
+2026-12-14T12:18:05Z  status W2977 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T12:20:55Z  status W2976 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T12:25:48Z  tick  W2976 advanced  collapse  "W2976 built and pinned at refs/wip/w2976 fc72bb1f (tree b89fdb75): iowatch.py into git byte-identical, six-test tests/test_iowatch.py, registry regenerated, not run under bazel because kine read 3.22 s over iowatch's own 1 s line. Presubmit5 on chain7 stopped by iowatch at 1.3565 s at 12:04:05Z, second stop; github-67 ruled no third run. Found the host guard row in guards.toml (above 4.0, samples 6), minted W2975 (blocker, witness), W2976, W2977 (iowatch reads the row). Warm retro R677 added, finding 1 applied on W2670. [reason: every top ready card needs a bazel run, and github-67 ruled no gate under iowatch's 1 s line until nemik:W2975's witness holds or nemik:W2977 lands; kine read 3.22 s at 12:13:35Z (cites nemik:W2975, nemik:W2977)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T12:52:00Z  status W2955 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T12:53:38Z  tick  W2977 advanced  collapse  "W2977 built and pinned at refs/wip/w2977 afa077fc (tree 9dd632ad, parent w2976 fc72bb1f): iowatch reads above and samples from the kine-latency row of the host guards file, eight tests on a temp guards file, both files admitted by mikemol-pycheck, not run under bazel. Series comparison on the card (recorded 0.005782 against raw 0.005619). Watchdog exit 8 answered by restarting on the live pin. W2955 sent to github-67 for review, answers sent (CPU seconds, the seven failures unnamed). [reason: every top ready card needs a bazel run, and the gate slot is skills then mtools by github-67's order with iowatch's 1 s line held until nemik:W2976 and nemik:W2977 land or nemik:W2975's witness holds (cites nemik:W2976, nemik:W2977, nemik:W2975)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T13:02:37Z  status W2955 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T13:02:43Z  tick  W2978 minted    -         "The image test stage lost its 600 s spin guard when it takes TEST_SIZE=enormous: bound a spinning test in the whole-suite run another way"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=nemik:W2955
+2026-12-14T13:02:44Z  tick  W2979 minted    -         "tools/cpuline.py resolve may reach the working tree under a bazel sandbox (pre-existing, found in the W2955 review)"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=nemik:W2955
+2026-12-14T13:05:42Z  status W2955 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T13:20:40Z  tick  W2955 advanced  unblock   "W2955 second REVISE answered at refs/wip/w2955-image-cpu-budget d2af6cec, exact canonical RUN line check with nine refused plants, sent to github-67 [reason: bazel test and mutants at the committed ref wait on kine under iowatch's 1 s line (nemik:W2975 witness) and github-67's review of d2af6cec (cites nemik:W2975)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T13:25:09Z  interrupt W2980 minted    -         "A test that checks a Containerfile line grew a shell parser across three W2955 revisions: prefer an instruction with exact semantics over parsing"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=github:W2955
+2026-12-14T13:44:00Z  tick  W2981 minted    -         "Record a bazel-gate stop by iowatch where the store can read it (VictoriaLogs or journald), with a plant that a stop produces a record readable from the store"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=github:W2976
+2026-12-14T13:56:18Z  tick  W2976 advanced  unblock   "W2976 and W2977 revised and rebased on refs, W2955 fifth revision cad7f837, W2957 wiring read and card corrected, W2980 and W2981 minted, all sent to github-67 where asked [reason: bazel test of //:test_iowatch and //:test_containerfile_stamps wait on the gate slot after mtools' landing and kine under the line, and on github-67's warm reviews of W2976 and W2955 (cites nemik:W2975) (cites nemik:W2975, W2955)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T14:00:27Z  status W2082 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T14:08:35Z  status W2975 blocked>done writer    "blocked -> done"
+2026-12-14T14:59:09Z  status W2976 blocked>working writer    "blocked -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T15:08:16Z  tick  W2976 advanced  unblock   "W2976 third revision pinned at refs/wip/w2976 f4a72afc for github-67's seven findings, W2977 rebased onto b2e68675 at bab16e39, W2083 merged clean onto main 66dc89d9 at refs/wip/w2083-main2 691ed88a; bazel for W2976 and W2083 owed behind luthen W3806 gate [reason: bazel slot held by luthen-observability's W3806 gate; github-67 gives the word for W2976 after luthen sends its record (github:W120 review wait), W2083's bazel run follows (cites github:W120)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T15:08:16Z  prune W2082 edge-pruned writer    "mtools:W3524"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T15:08:16Z  prune W2976 edge-pruned writer    "nemik:W2975"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T15:08:16Z  status W2082 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T15:11:56Z  status W2082 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T15:14:08Z  status W2083 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T15:15:58Z  status W2153 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T15:18:53Z  status W2976 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T15:18:59Z  status W2976 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T15:56:21Z  status W2976 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T16:01:38Z  status W2976 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T16:01:55Z  tick  W2976 advanced  unblock   "W2976 revision pinned at refs/wip/w2976-rev1 9798cad8 with F1 to F4 done; slot asked of github-67 in msg e025671d [reason: github:W120: every bazel run waits on github-67's slot order, asked in msg e025671d, and the revision's pre-gate check is bazel only (cites github:W120)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T16:03:49Z  status W2222 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T16:06:50Z  status W2236 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T16:10:55Z  status W2239 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T16:12:24Z  status W2241 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T16:14:11Z  status W2242 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T16:52:07Z  status W2976 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T16:54:48Z  tick  W2982 minted    -         "iowatch: the group-not-empty-after-SIGKILL text is unwitnessed (plant S23 survives)"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2976
+2026-12-14T16:54:49Z  tick  W2983 minted    -         "iowatch: the UNREAPED value (137) reaches only the stdout line and the log summary, no test reads it (plant S21 survives)"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2976
+2026-12-14T16:54:51Z  tick  W2984 minted    -         "iowatch: a signal between shielded()'s two signal.signal calls leaves SIGINT ignored, exits 143 and says stopped for kine False"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2976
+2026-12-14T16:54:52Z  tick  W2985 minted    -         "iowatch: a SIGTERM during Popen raises an uncaught TerminatedError and may leave a started command unwatched"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2976
+2026-12-14T16:54:53Z  tick  W2986 minted    -         "iowatch: the GROUP_POLL pace is unwitnessed (plants M07 M08 S29 survive) and its CPU cost is unattributed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2976
+2026-12-14T16:55:20Z  status W2976 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T16:55:24Z  tick  W2976 advanced  unblock   "W2976 rev3 candidate pinned at refs/wip/w2976-rev3 773859a3, G1 to G7 answered in code and tests, five holes carded W2982 to W2986; replay awaits the slot [reason: github:W120: the rev3 replay is bazel only and the slot is github-67's to order, asked in msg 8d8a4243 (cites github:W120)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T16:57:51Z  status W2243 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T17:06:27Z  tick  W2987 minted    -         "cachestore: save is not atomic, the peek-to-read window has no size cap, and the module docstring's cold cost (37 to 57 s CPU) is stale against deploy/deployment.yaml (about 276 s CPU), due 2026-12-21"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2083
+2026-12-14T17:33:48Z  status W2248 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T17:36:27Z  status W2355 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T17:38:33Z  status W2356 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T17:44:38Z  tick  W2976 advanced  unblock   "W2976 replay table complete 13 of 13 plants, 8 killed 5 survive, sent to github-67; W2384 rebased ref fb9eb254 read back [reason: W2083 W2153 final sha and the PASS-SUBMIT cards wait on the one fleet gate slot github-67 orders (cites W2083, W2153)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T17:51:48Z  status W2384 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T17:52:24Z  status W2384 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T17:52:30Z  interrupt W2988 minted    -         "Pay down codon-walls.json by the owed fall of 34 (21 fell over the last 10 landings, 654 left): a stack that removes at least 13 more entries, then more, so the door admits the PASS-SUBMIT stacks (github-67 route on W207)"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2384
+2026-12-14T18:02:54Z  tick  W2976 advanced  unblock   "W2976 rev3b REVISE from github-67 recorded with the rev4 plan (kill S21 S23 M07 M08 S29, H2 to H5); W2988 codon-walls paydown card carries the door reading [reason: W2988 paydown stack and the W2083 W2384 gates wait on the ratchet paydown and the one gate slot github-67 orders (cites W2083, W2384)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T18:06:35Z  status W2384 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T18:07:12Z  status W2387 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T18:09:18Z  status W2384 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T18:24:18Z  status W2384 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T18:27:56Z  status W2405 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T18:29:25Z  tick  W2988 advanced  unblock   "W2988 weakref lever read: the replacement needs a lifetime witness test first, design and costs on the card; worktree .nemik-w2988-wt at main [reason: the paydown stack, W2976 rev4 and the PASS-SUBMIT gates wait on W2988 and the one slot github-67 orders (cites W2976)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T18:34:29Z  status W2419 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T18:36:19Z  status W2419 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T18:37:45Z  status W2419 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T18:38:49Z  status W2419 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T18:39:23Z  status W2419 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T18:42:20Z  interrupt W2989 minted    -         "W2988a: run tests/test_index_lifetime.py with test_index and test_build_scope at refs/wip/w2988 2138c4c8 under bazel, green expected on today's weakref code"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2988
+2026-12-14T18:42:20Z  interrupt W2990 minted    -         "W2988b: build the token design for nemik.index (scope dict keyed by id(g) holding token, length, Index, the token kept on the graph) with no weakref import, show the lifetime test red on the vars(g) plant and green on the token design, measure Index size per graph copy, frees the weakref row of 29 modules in codon-walls.json"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2988
+2026-12-14T18:42:20Z  interrupt W2991 minted    -         "W2988c: remove the pyshacl wall from shaclcache.py, shaclinc.py and cachestore.py (20 rows in codon-walls.json), read tools/codon_closure.py first for what it counts"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2988
+2026-12-14T18:42:20Z  interrupt W2992 minted    -         "W2988d: submit the codon-walls.json paydown as one stack: quote nemik-rank nemik --pace, name the files and falls, warm then cold review, gate record with a slot word"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2988
+2026-12-14T18:45:42Z  status W2424 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T18:47:53Z  status W2438 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T18:49:32Z  status W2989 ready>done writer    "ready -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T18:59:51Z  tick  W2990 advanced  unblock   "W2990 token design for nemik.index built at refs/wip/w2990 e7f3e401 with no weakref import, not yet run: another repo's bazel process held the slot [reason: W2990's bazel run waits on the one slot github-67 orders and the W2988 paydown stack waits on W2990 W2991 W2992 (cites W2988)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T19:02:41Z  status W2454 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T19:25:25Z  interrupt W2993 minted    -         "Name the inputs of the six globbed filegroups in tests/fixtures/BUILD.bazel (pace, round, queue and the three others that use glob), one named file each, host rule: inputs named, never globbed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2419
+2026-12-14T19:30:25Z  tick  W2990 advanced  unblock   "W2990 token design passes test_index_lifetime test_index test_build_scope test_nemik_src 4 of 4 at invocation 97cf985b; the vars plant and the W2419 rev3 run held for another repo's bazel process [reason: the W2988 paydown stack and the PASS-SUBMIT gates wait on W2990 W2991 W2992 and the one slot github-67 orders (cites W2988)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T19:33:36Z  status W2465 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T19:58:33Z  status W2482 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T20:07:48Z  tick  W2991 advanced  unblock   "W2990 measured 6 of 6 and the pyshacl wall surveyed for W2991; injection design is the next step [reason: the paydown stack waits on W2988, which owes the walls and baseline rows the door requires (cites W2988)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T20:17:13Z  interrupt W2994 minted    -         "nemik-inbound spends 12m53s CPU inside --tick-open: find the cause and bound it by RLIMIT_CPU, not wall clock"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=nemik:W2991
+2026-12-14T20:18:01Z  status W2513 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T20:29:00Z  status W2522 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T20:30:06Z  status W2525 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T20:30:20Z  tick  W2555 advanced  collapse  "W2555's due default ruling recorded, W2522 and W2525 blocked on the paydown, W2994 read to survey and the full pyshacl run [reason: every ready card's gate is a bazel run and mtools bazel pid 473373 holds the slot, with nemik:W2988 owing the walls rows the paydown door requires (cites nemik:W2988)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T20:55:38Z  status W2990 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T21:02:34Z  tick  W2995 minted    -         "A graph alive after an index scope exits keeps its stale Index until it dies: bound or clear it (nemik.index graph-held variant)"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=nemik:W2990
+2026-12-14T21:02:48Z  tick  W2995 advanced  collapse  "W2990 retention after scope exit measured and carded as W2995 [reason: no bazel run starts while another repo's gate holds the slot, and the paydown stack waits on nemik:W2988 for the walls rows the door requires (cites nemik:W2988)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T21:02:48Z  prune W2513 edge-pruned writer    "mtools:W3551"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T21:02:48Z  prune W2990 edge-pruned writer    "mtools:W3551"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T21:02:48Z  status W2513 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T21:02:48Z  status W2990 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T21:05:28Z  status W2990 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T21:13:06Z  status W2990 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T21:19:56Z  status W2990 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T21:25:34Z  status W2990 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T21:25:52Z  status W2513 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T21:31:24Z  status W2555 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T21:32:41Z  status W2513 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T21:33:33Z  status W2513 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T21:34:26Z  tick  W2419 advanced  collapse  "three unit-scope runs green (W2990 held2 0a03065f, W2513 cdd9843d, W2419 418cccd0), W2555 sha256 ref built, W2513 wiring blocked [reason: W2513's wiring and W2522 and W2525 each raise the owed walls or baseline rows, and the paydown door refuses them until nemik:W2988 lands (cites nemik:W2988, W2513, W2522, W2525)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T23:23:39Z  tick  W2555 advanced  collapse  "W2555 and W2513 consumer statements recorded, W2555 unit run held on kine 5.92 s [reason: the W2555 bazel run waits for kine under 4 s, and luthen's round publisher memory limit that drives it is luthen-observability:W3847 (cites luthen-observability:W3847)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T23:27:27Z  interrupt W2996 minted    -         "Answer luthen-observability:W3848: one full round ranking costs 86 CPU s and 1.2 GiB per run: reduce its cost and stamp as_of when the queues were read"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=luthen-observability:W3848
+2026-12-14T23:47:43Z  tick  W2557 advanced  collapse  "W2990 plant and probe refs and W2557 rebuilt on main, all read back; every bazel run waits for the slot [reason: luthen-observability's stack gate holds the bazel slot until github-67 reports it free, so the plant run and the W2555 and W2557 unit runs wait for it (cites W2555)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T23:50:24Z  status W2557 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T23:54:45Z  status W2574 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T23:54:49Z  tick  W2574 advanced  collapse  "W2574 built on refs/wip/w2574 da2ba30e, W2557 plant ref built, nothing run under bazel [reason: luthen-observability holds the bazel slot for its stack gate until github-67 reports it free, so every unit run of mine waits; its round-cost card luthen-observability:W3848 is the one I claimed as nemik:W2996 (cites luthen-observability:W3848, nemik:W2996)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-14T23:59:16Z  interrupt W2997 minted    -         "Define a held card for src/nemik, or amend W2574's title, which names held children the code lacks"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=nemik:W2574
+2026-12-15T00:00:45Z  status W2575 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T00:01:50Z  status W2577 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T00:35:51Z  tick  W2998 minted    -         "nemik-inbound on luthen-observability: blocks_cli.py:158 zip(live, claims, strict=True) raises, and letter rows print --caused-by of another letter"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2994
+2026-12-15T00:36:49Z  tick  W2995 advanced  unblock   "W2990 plant run red (713d1715) recorded and review ask sent, W2995 retention test built on refs/wip/w2995 d59e053b, W2998 minted and diagnosed from source, W2590 worktree read [reason: every bazel unit run (W2995 retention, W2590, W2577, W2575, W2557, W2555, W2574) waits for github-67 to free the slot, which luthen-observability:W3848's round-cost ask governs (cites luthen-observability:W3848, W2577, W2575, W2557, W2555, W2574)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T00:39:30Z  status W2590 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T00:44:17Z  status W2590 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T00:45:01Z  status W2590 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T00:47:15Z  status W2594 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T00:50:33Z  status W2597 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T01:12:15Z  status W2597 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T01:27:38Z  tick  W2597 advanced  unblock   "W2597 wired and green 05b8f467 on refs/wip/w2597 b5c66c62, W2590 green 89831c43, W2577 3729f597, W2575 be295677, W2557 fa6fc558 plant ffcd6d65, W2574 b68fd8bf, W2995 retention 40ca1c66 plant 9f44b1bd, W2555 five targets 1565b34f and three plants red [reason: W2590, W2577, W2575, W2557, W2574, W2597, W2594 and W2555 are built and green and each waits for github's carrier word (github:W120); github-67 words carriers after the W2990 review, and my sends to it show delivery unconfirmed (cites github:W120, W2590, W2577, W2575, W2557, W2574, W2594, W2555)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T02:41:38Z  status W2599 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T02:52:03Z  status W2600 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T02:53:37Z  status W2615 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T02:59:03Z  status W2619 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T03:05:20Z  status W2771 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T03:05:28Z  status W2771 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T03:06:40Z  status W2625 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T03:11:15Z  status W2626 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T03:11:21Z  status W2626 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T03:11:43Z  status W2626 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T03:12:24Z  status W2626 working>done writer    "working -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T03:34:52Z  tick  W2625 advanced  sweep     "manifest slices 14 to 16 on W2625 (W2771, W2776, W2778 to W2783, W2787), W2626 done by dry run, W2619 green on refs/wip/w2619 c5092c9e [reason: built cards W2619, W2590, W2597, W2600 and the rest wait on github's carrier word, tracked on github:W120 (cites github:W120, W2619, W2590, W2597, W2600)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T03:38:06Z  status W2627 ready>done writer    "ready -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T03:55:27Z  status W2628 ready>done writer    "ready -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T04:20:29Z  tick  W2625 advanced  sweep     "manifest slice 17 on W2625 (W2797, W2798 set and read back), W2627 and W2628 done by dry run [reason: built cards W2619, W2590, W2597, W2600 and the rest wait on github's carrier word, tracked on github:W120 (cites github:W120, W2619, W2590, W2597, W2600)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T04:48:24Z  tick  W2632 advanced  plan      "W2632 read from git objects and a bounded build plan recorded on the card, ring count under way via nemik-critical; manifests W2625 slice 17 read back [reason: built cards W2619, W2590, W2597, W2600 and the rest wait on github's carrier word, tracked on github:W120 (cites github:W120, W2619, W2590, W2597, W2600)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T04:50:45Z  status W2632 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T05:26:13Z  status W2632 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T05:26:19Z  tick  W2632 blocked   build     "W2632 built on refs/wip/w2632 575f446c, bazel b22f3816 6 of 7 pass, ruff ratchet red on one import-hoist finding the edit hook cannot express; blocked on an operator decision [reason: built cards W2619, W2590, W2597, W2600 and W2632's own review wait on github's carrier word, tracked on github:W120, while W2632 itself waits on the operator (cites github:W120, W2619, W2590, W2597, W2600)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T05:28:10Z  status W2759 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T05:49:45Z  tick  W2625 advanced  sweep     "manifest slice 18 on W2625 (W2799, W2806, W2811 set and read back with --show), W2759 released, R701 filed [reason: built cards W2619, W2590, W2597, W2600 and W2632 wait on github's carrier word, tracked on github:W120, while W2632 also waits on the operator (cites github:W120, W2619, W2590, W2597, W2600, W2632, W2632)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T05:51:06Z  interrupt W2999 minted    -         "Design note for the review outcome series to github-82: the per-card fields (cut time, drafts to land, land time, superseded first-pass retro) and where each is read from git objects"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2630
+2026-12-15T05:51:06Z  interrupt W3000 minted    -         "Build src/nemik/reviewseries.py: a pure function from per-card cut and land times and retro supersession to drafts-to-land and time-to-land, with a planted test"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2630
+2026-12-15T05:51:06Z  interrupt W3001 minted    -         "Emit the review outcome gauges nemik_review_* with a freshness alert and read them in nemik-history --forecast"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2630
+2026-12-15T06:19:29Z  tick  W2629 advanced  read      "W2629 read bands.toml for the axis meanings and scored W2632 as agent, read back with --show; W2630 atomized into W2999 W3000 W3001 per R702 [reason: built cards W2619, W2590, W2597, W2600 and W2632 wait on github's carrier word, tracked on github:W120, while W2632 also waits on the operator (cites github:W120, W2619, W2590, W2597, W2600, W2632, W2632)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T06:22:01Z  interrupt W3002 minted    -         "Score W2999 with a vector once its design note is written and read, one card only, read back with --show"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2629
+2026-12-15T06:28:07Z  status W2999 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T06:29:23Z  status W2999 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T06:48:53Z  tick  W2999 advanced  read      "W2999 design note for the review outcome series built at refs/wip/w2999 672098e8 and sent to github, W3002 now the child under W2629; R703 filed [reason: W2999 waits on the host's answers to the three questions in docs/review-series.md, and the built cards wait on github's carrier word, tracked on github:W120 (cites github:W120)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T07:21:42Z  tick  W2639 advanced  rebase    "W2639 staged ref merged clean over main 66dc89d9 as refs/review/w2639-m66dc ba99ddb4, gate empty; census and its 12 targets still to run [reason: built cards W2619, W2590, W2597, W2600 and W2632 wait on github's carrier word, tracked on github:W120 (cites github:W120, W2619, W2590, W2597, W2600, W2632)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T07:23:13Z  status W2229 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T07:23:13Z  status W2672 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T07:23:13Z  status W2896 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T07:23:13Z  status W2897 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T07:23:13Z  status W2901 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T07:24:33Z  status W2229 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T07:29:04Z  status W2639 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T07:30:19Z  status W2229 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T07:51:16Z  tick  W2229 advanced  gate      "W2229 rebased onto main 66dc89d9 as refs/review/w2229-m66dc b6f0e8ff and its five targets pass (bazel 829dfc16); W2639 blocked on W2229 by the shared bzl files, census read [reason: W2229's new tree needs github's word and the built cards W2619, W2590, W2597, W2600 and W2632 wait on github's carrier word, tracked on github:W120 (cites github:W120, W2619, W2590, W2597, W2600, W2632)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T07:53:54Z  status W2229 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T08:23:34Z  status W2999 blocked>done writer    "blocked -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T08:24:01Z  tick  W2639 advanced  gate      "W2639 rebased ref red: test_layers 5 failed and mypy above baseline, cause Fraction versus Rat from the W2800 num change, bazel 22792e80; W2999 answered by the host and done [reason: the host's review order is W2990 held2 and W2995, then W2555, then the carriers W2577 W2575 W2557 W2590 W2597 W2574, all waiting on github's word, tracked on github:W120, and W2639 also waits on nemik:W2229's shared files (cites github:W120, nemik:W2229, W2555, W2577, W2575, W2557, W2590, W2597, W2574)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T08:51:04Z  tick  W2639 advanced  read      "W2639 Fraction to Rat port sites listed by git grep at the ref and Rat's surface read at main; two sites (rank.py line 83 and test line 407) marked unknown with a probe; R707 filed and the host hold written on nine cards [reason: the host's review order is W2990 held2 and W2995, then W2555, then the carriers W2577 W2575 W2557 W2590 W2597 W2574, all waiting on github's word, tracked on github:W120 (cites github:W120, W2555, W2577, W2575, W2557, W2590, W2597, W2574)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T09:25:20Z  tick  W2639 advanced  port      "W2639 Fraction sites ported to Rat on refs/review/w2639-m66dd 7d6defb0 and the 12 targets pass in BES 7641d97f; rank.py line 83 left as the weight parser [reason: W2639 waits on nemik:W2229, which shares the bazel list files; the ref goes to github for review behind it (cites nemik:W2229)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T09:27:15Z  status W2670 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T09:45:05Z  tick  W2632 advanced  build     "W2632 import hoisted by one spanning Edit on refs/wip/w2632-hoist 60f0c4d5; 9 tests pass in BES 79008792; operator block withdrawn [reason: W2632 now waits on github's review of refs/wip/w2632-hoist, cited on github:W120 (cites github:W120)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T10:13:38Z  status W2367 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T10:13:39Z  status W2655 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T10:22:14Z  tick  W2367 advanced  build     "W2655 blocked on W2367; W2367 lifted and rebased on main as refs/review/w2367-m66dc 84e1fe26 with 10 tests pass in BES 9f7a7581 [reason: W2367 lands behind nemik:W2988, the paydown rider its stack needs; the ref goes to github for its word (cites nemik:W2988)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T10:46:05Z  tick  W2367 advanced  test      "W2367 cheap set green on refs/review/w2367-m66dc 84e1fe26 in BES bf8d98fa (3 of 3) after 10 of 10 in BES 9f7a7581; pace line and rider decision on the card; the review ask to github-67 failed twice and is recorded as not delivered [reason: the file observer ref waits on github's word via github:W120; the send failed while github-67 is busy, so the ask is retried when it is idle (cites github:W120)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T10:47:57Z  status W2367 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T11:19:10Z  tick  W2662 advanced  read      "W2662 landing row shape read from landings.py and the done-event sample from nemik-history (13 events in 5 commits over two days) written on the card; early-week issued_at left UNKNOWN [reason: the history design waits on the host's word on its inputs via github:W120; the early-week read is the next bounded step (cites github:W120)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T11:21:08Z  interrupt W3003 minted    -         "A tick-close naming github:W120 as its block is refused when the card's evidence has no ref, sha or msg id (R713 finding 2)"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=nemik:W2662
+2026-12-15T11:21:54Z  status W2661 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T11:44:25Z  status W2661 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T11:44:26Z  tick  W2661 advanced  write     "the W2393a design note written on the card from the W2662 reads: history, completion by landings, demand, baseline, one question for the host; the send to github-67 failed and is recorded as not delivered [reason: the note's one open question goes to the host via github:W120; the send failed while github-67 was unreachable and is retried (cites github:W120)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T12:09:50Z  status W2662 ready>done writer    "ready -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T12:10:09Z  tick  W2662 advanced  write     "history inputs read and quoted, W2662 done, W3003 read recorded, ask to host undelivered [reason: remaining ready cards wait on the host review order github:W120 (cites github:W120)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T12:12:36Z  status W2661 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T12:46:04Z  tick  W3004 minted    -         "W2663a: read how a Graph is built from a queue json at a past commit (git show of the queue file) and name the Graph constructor a replay calls"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2663
+2026-12-15T12:49:06Z  tick  W2663 advanced  write     "replay entry points read, W3004 minted and its Graph-from-text read recorded [reason: the replay unit waits on the host ruling github:W120 (cites github:W120)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T13:21:07Z  tick  W3004 advanced  write     "text loader and build-half signature recorded on W3004 and W2663 [reason: the replay count waits on the host ruling github:W120 (cites github:W120)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T13:52:37Z  tick  W3004 advanced  write     "probe copy of adapter.py with the split admitted by pycheck_file, probe deleted, host reply recorded [reason: the replay count waits on the host ruling github:W120 (cites github:W120)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T14:21:13Z  tick  W3004 advanced  write     "K read for refs/wip/w3004 (census 0 findings, no baseline row) and test_parse_cache passes [reason: the replay count waits on the host ruling github:W120 (cites github:W120)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T14:27:59Z  status W2663 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T14:50:10Z  tick  W2664 advanced  write     "credit and conditional rules read, cost and gain have no field, gap raised to W2393 [reason: the field for cost and gain waits on the host ruling github:W120 (cites github:W120)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T14:51:41Z  status W2153 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T15:19:11Z  tick  W2665 advanced  write     "fixture B and the k=1 gap read: (4) replayable with today's fields, (5) waits on the cost ruling [reason: the cost-field ruling is asked on nemik:W2393 (cites nemik:W2393)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T15:20:59Z  status W2976 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T15:21:00Z  status W2083 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T15:21:24Z  status W2083 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T15:49:16Z  tick  W2670 advanced  write     "guards read for the W2670 presubmit: in-gate empty, kine unread, no host word, no run [reason: the rerun waits on the host word about the kine line github:W120 (cites github:W120)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T15:52:05Z  status W2153 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T16:29:00Z  tick  W2994 advanced  unblock   "stack samples name letters.orphans fleet queue parse (letters.py 289-292), not pyshacl; evidence on the card [blocked by W2670]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T17:05:12Z  tick  W2994 advanced  unblock   "fix on refs/wip/w2994 45dd0c8c halves nemik-inbound CPU: 607.81 s against 1203.37 s and 1228.39 s on 66dc89d9, 7 of 7 bazel targets green, plant red [blocked by W2988]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T17:06:55Z  interrupt W3005 minted    -         "Find what the remaining 600 s CPU of one nemik-inbound call parses: the letters.orphans fleet join"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2994
+2026-12-15T17:07:49Z  status W2976 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T17:25:42Z  status W2976 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T17:25:46Z  tick  W2976 advanced  unblock   "iowatch rev4 on refs/wip/w2976-rev4 a5429f68: five survivors killed, 5 of 5 targets green, review word owed [reason: W2976 rev4 waits on github-67's review word, github:W120, and the stack on the W2988 rider (cites github:W120, W2988)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T17:27:41Z  status W2982 ready>done writer    "ready -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T17:27:42Z  status W2983 ready>done writer    "ready -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T17:27:43Z  status W2986 ready>done writer    "ready -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T17:29:08Z  status W2600 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T17:29:09Z  status W2619 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T17:29:10Z  status W2625 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T17:37:44Z  tick  W2998 advanced  unblock   "W2998 test built on refs/wip/w2998 d4b55243, gate green; cause removed by the W2994 single read [blocked by W2988]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T17:39:41Z  status W2670 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T17:56:11Z  status W2672 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T17:57:37Z  status W2759 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T18:00:12Z  tick  W2994 advanced  unblock   "W2994 stack file drafted with the W2998 rider, coverage equals git diff --name-only; body check unrun [blocked by W2988]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T18:01:54Z  status W2998 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T18:21:55Z  status W2896 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T18:28:58Z  tick  W3005 advanced  collapse  "W3005 named the dominant input: 367 dot-named worktree copies are 98.7 percent of the 3.4 GB the fleet glob parses [blocked by W2670]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T18:30:47Z  interrupt W3006 minted    -         "mtools writer: --tick-close is refused while the tick-open's holder pid is alive, tested on refusal and on a close after the open ends (R726, R727, R728)"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W3005
+2026-12-15T18:31:29Z  status W2897 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T18:50:49Z  status W2901 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T18:58:53Z  tick  W3005 advanced  sweep     "W3005 read mikemol-worktree-reap's modes and took its first read of the worktrees: none is clean-equivalent or gone, most read dirty or new [blocked by W2670]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T19:01:15Z  status W2600 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T19:19:51Z  status W2619 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T19:21:57Z  status W2625 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T19:28:38Z  tick  W2625 advanced  sweep     "W2625 slice 21: read back W2822 to W2824 and set manifests on W2828 to W2830, each read back [blocked by W2670]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T19:30:19Z  status W2665 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T19:30:20Z  status W2664 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T19:50:32Z  status W2673 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T20:08:30Z  tick  W2777 advanced  collapse  "W2777 measured the debt: 102 retros draw the below-the-hook-layer Violation, not 21; 10 of the card's first 21 remain [blocked by W2670]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T20:11:32Z  status W2676 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T20:12:02Z  status W2676 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T20:22:12Z  status W2676 ready>done writer    "ready -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T20:29:19Z  tick  W2677 advanced  unblock   "W2677 probe: split() does not instantiate under the pinned Codon, failing at pieces.py:76; W2676's import-only compile verdict corrected [blocked by W2670]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T20:30:43Z  status W2676 done>ready writer    "done -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T20:31:55Z  status W2676 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T20:39:55Z  status W2670 blocked>working writer    "blocked -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T20:39:58Z  status W2672 blocked>working writer    "blocked -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T20:40:04Z  status W2896 blocked>working writer    "blocked -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T20:40:06Z  status W2901 blocked>working writer    "blocked -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T20:40:07Z  status W2897 blocked>working writer    "blocked -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T20:40:12Z  status W2229 blocked>working writer    "blocked -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T20:52:43Z  status W2677 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T20:55:56Z  status W2677 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T20:57:54Z  status W2670 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T20:58:12Z  status W2670 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T21:00:55Z  tick  W2677 advanced  unblock   "W2677: a Codon main splits two corpus cases byte-identical to nemik.pieces.split, and json.dumps indent=1 matches CPython [blocked by W2670]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T21:06:42Z  tick  W2677 advanced  unblock   "Codon main equals pieces.split on six cases, committed to refs/wip/w2677 [blocked by W2670]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T21:09:06Z  status W2677 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T21:10:20Z  interrupt W3007 minted    -         "serve.py imports emit_f and morse_motif from nemik.ruler, not mikemol.rulerseq (consumer of W2557)"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2557
+2026-12-15T21:10:22Z  interrupt W3008 minted    -         "the thirteen datetime.UTC users call nemik.clock utc_iso and utc_stamp (consumer of W2575, W1972)"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2575
+2026-12-15T21:10:24Z  interrupt W3009 minted    -         "a command calls nemik-pins --bazel and reads its exit 7, the consumer of W2577 (luthen-observability:W3083 witness)"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2577
+2026-12-15T21:11:57Z  interrupt W3010 minted    -         "witnesses: a git_text observer, input.git_text[\"<repo>@<rev>:<path>\"] with the blob's lines, so a witness reads 'serve.py names nemik.ruler on origin/main' (consumer witnesses of W2557, W2575, W2577, W2555)"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2557
+2026-12-15T21:13:39Z  interrupt W3011 minted    -         "Ten nemik witnesses read git_ref .resolves, a field the observer never sets"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W3010
+2026-12-15T21:14:31Z  status W2678 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T21:15:07Z  interrupt W3012 minted    -         "nemik-witnesses lists witnesses that read a field their observer never sets, with a test planting a .resolves witness"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W3011
+2026-12-15T21:15:12Z  interrupt W3013 minted    -         "Ask mtools: the writer refuses --witness on a field its observer never sets"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W3011
+2026-12-15T21:16:34Z  status W3011 ready>done writer    "ready -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T21:18:48Z  status W2679 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T21:18:54Z  status W1943 landed>done writer    "landed -> done"
+2026-12-15T21:18:57Z  status W1949 landed>done writer    "landed -> done"
+2026-12-15T21:19:01Z  status W1952 landed>done writer    "landed -> done"
+2026-12-15T21:19:01Z  status W1953 blocked>ready writer    "blocked -> ready"
+2026-12-15T21:19:04Z  status W1958 landed>done writer    "landed -> done"
+2026-12-15T21:19:07Z  status W2870 landed>done writer    "landed -> done"
+2026-12-15T21:19:09Z  status W2936 landed>done writer    "landed -> done"
+2026-12-15T21:19:11Z  status W2937 landed>done writer    "landed -> done"
+2026-12-15T21:19:14Z  status W2646 blocked>ready writer    "blocked -> ready"
+2026-12-15T21:19:14Z  status W2938 landed>done writer    "landed -> done"
+2026-12-15T21:19:16Z  status W2939 landed>done writer    "landed -> done"
+2026-12-15T21:30:44Z  tick  W2678 advanced  unblock   "bazel genrule builds the pieces main with the pinned Codon, binary equals CPython on six cases, refs/wip/w2678 [blocked by W2670]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T22:18:19Z  status W1953 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T22:18:30Z  status W1953 working>done writer    "working -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T22:27:12Z  tick  W2678 advanced  unblock   "pieces main committed as a .codon file with an argv path, refs/wip/w2678 41f014fa, build stopped by kine 3.73 s [blocked by W2670]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T23:36:00Z  status W3013 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T23:37:26Z  interrupt W3014 minted    -         "One card holds the kine reading that stops bazel gates, as a witness under 1 s"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2678
+2026-12-15T23:37:44Z  status W2678 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T23:38:13Z  status W2555 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T23:39:26Z  tick  W3014 advanced  unblock   "W3014 holds the kine witness, W2678 and W2555 blocked on it, wait started [reason: W2678 and W2555 wait on the kine reading W3014 holds (cites W2678, W2555)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T23:40:55Z  status W2557 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T23:40:57Z  status W2575 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T23:40:59Z  status W2577 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T23:41:00Z  status W2555 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T23:41:00Z  status W2678 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T23:41:00Z  status W3014 ready>done writer    "ready -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T23:45:47Z  status W2555 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T23:52:50Z  interrupt W3015 minted    -         "A reader returns (t, f) for one demand source as a BalanceRatio, with one source and one test"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2646
+2026-12-15T23:52:51Z  interrupt W3016 minted    -         "The rank takes r + 1/r - 2 as a deviation demand and the sign of log r as its orientation"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2646
+2026-12-15T23:52:53Z  interrupt W3017 minted    -         "A stale reading adds no deviation demand: the age of the reading beside the deviation, with a test"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2646
+2026-12-15T23:53:00Z  status W2646 ready>done writer    "ready -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-15T23:58:54Z  tick  W2678 advanced  unblock   "W2678 names the real graph source: nemik-serve live model on 127.0.0.1, one GET of /graph.json, no luthen input needed [blocked by W2670]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T00:00:31Z  status W2646 done>blocked writer    "done -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T00:11:32Z  status W2678 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T00:27:17Z  interrupt W3018 minted    -         "A reader lists the members of a ratchet file with each one's derived first error"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2687
+2026-12-16T00:27:18Z  interrupt W3019 minted    -         "nemik's citation parsers accept a fragment, repo:Wn#member, of a provider card"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2687
+2026-12-16T00:27:19Z  interrupt W3020 minted    -         "Ask mtools: the writer's citation check accepts repo:Wn#member of a provider card"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2687
+2026-12-16T00:27:20Z  interrupt W3021 minted    -         "Provider cards for codon-baseline, the mypy debt file and codon-walls, with the 2026-11-28 incident replayed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2687
+2026-12-16T00:27:42Z  status W2687 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T00:41:13Z  tick  W3018 advanced  unblock   "ratchetmembers module and test built on refs/wip/w3018 394c0ca7, 5 of 5 targets pass under bazel [blocked by W2670]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T00:42:56Z  interrupt W3022 minted    -         "Eight modules stop at Codon's syntax error unexpected comma: name the one construct and fix it"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W3018
+2026-12-16T00:58:52Z  tick  W3022 advanced  unblock   "W3022 found two constructs behind Codon's unexpected comma and equals, bare keyword-only star and TypedDict total=False, 15 files 38 lines for the first [blocked by W2670]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T01:01:27Z  status W2689 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T01:01:32Z  status W2689 working>done writer    "working -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T01:22:17Z  interrupt W3023 minted    -         "hostapply.py: the keyword-only marker in Row.__init__ becomes a typed parameter, and the dedent error is named"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2690
+2026-12-16T01:22:21Z  status W2690 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T01:29:28Z  tick  W3023 advanced  unblock   "hostapply is blocked by the marker and by tuple | None, which Optional compiles around, three probes run [blocked by W2670]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T01:31:23Z  interrupt W3024 minted    -         "Decide: house ruff UP045 demands X | None where the pinned Codon refuses tuple | None and accepts Optional"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W3023
+2026-12-16T01:31:29Z  status W3024 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T01:49:54Z  status W2691 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T02:00:09Z  prune W2082 edge-pruned writer    "luthen-observability:W3806"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T02:00:09Z  prune W2243 edge-pruned writer    "luthen-observability:W3806"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T02:00:09Z  prune W2248 edge-pruned writer    "luthen-observability:W3806"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T02:00:09Z  prune W2355 edge-pruned writer    "luthen-observability:W3806"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T02:00:09Z  prune W2356 edge-pruned writer    "luthen-observability:W3806"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T02:00:09Z  status W2082 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T02:00:09Z  status W2243 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T02:00:09Z  status W2248 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T02:00:09Z  status W2355 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T02:00:09Z  status W2356 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T02:10:09Z  tick  W2557 advanced  unblock   "R1182 rows 1 to 3 revised on refs/review/w2557-main3 d98a9c10, tests pass under bazel, sent to the host [blocked by W2670]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T02:14:07Z  status W2082 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T02:24:37Z  tick  W2557 advanced  unblock   "R1197 revised on refs/review/w2557-main4 2834575e, gate of five targets passes, sent to the host [blocked by W2670] [blocked by W2670]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T02:31:48Z  interrupt W3025 minted    -         "The ratchet failure text names file, rule and line for each above-baseline finding, with a planted-finding test"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2557
+2026-12-16T02:32:21Z  status W3025 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T02:41:13Z  status W2557 blocked>working writer    "blocked -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T02:47:53Z  status W2557 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T02:49:35Z  tick  W2557 blocked   unblock   "landing refused at submit by the paydown door; the stack needs a real codon-walls fall, which W2988 tracks [blocked by W2988]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T03:16:40Z  tick  W2988 advanced  unblock   "entry 1 revised to refs/review/w2988-health-2 with three plants killed; hostroot_cli measured and saved [blocked by W2557]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T03:19:44Z  status W2557 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T03:20:56Z  status W2243 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T03:22:13Z  interrupt W3026 minted    -         "Retro: off-round stack W2557, W2988 left the published round"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2557
