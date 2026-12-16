@@ -100,6 +100,7 @@
   "from rdflib.namespace import SH",
   "from rdflib.namespace import XSD",
   "from rdflib.plugins.sparql import processor",
+  "from rdflib.query import ResultRow",
   "from rdflib.term import Node",
   "from rdflib.term import URIRef",
   "from rdflib.util import from_n3",

@@ -10806,3 +10806,11 @@
 2026-12-16T08:08:18Z  status W2725 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
 2026-12-16T08:30:40Z  status W2726 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
 2026-12-16T08:33:53Z  status W2727 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T08:40:27Z  status W2729 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T08:46:33Z  status W2729 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T08:59:40Z  tick  W3033 minted    -         "Tell a SHACL report query that no longer matches from a clean graph in rows_by_focus, due 2026-12-30 (github:R1229 F2)"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2988
+2026-12-16T09:21:18Z  tick  W2988 advanced  unblock   "shaclinc-5 passes 17 of 17 on a bazel check and waits on the host slot word, cachestore-2 cut behind it, W2729 first pass, W3033 minted [reason: github:W120 host slot word for shaclinc-5 (ref 84213866, tree aa379ae6), sent as host message 605483d6-a9d2-47d2-95c3-f20eb2f37819 (cites github:W120)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T09:24:22Z  status W2729 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T09:29:21Z  status W2731 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T10:01:23Z  tick  W2988 advanced  unblock   "shaclinc gate interrupted by the kine guard (573 of 576 fresh, 576 pass, nothing landed), host ruling kept stack blob and freeze worktree, history and serve prep put on the card, W2731 blocked on W2988 under the paydown door, watchdog restarted after exit 8 [reason: github:W426 host weather card: the kine ten minute max must be under 1 s before the shaclinc slot word and any bazel run; host message in reply to 54df9401-c34b-4727-8165-bdfb03fb08b9 (cites github:W426)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T10:03:53Z  status W2732 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f

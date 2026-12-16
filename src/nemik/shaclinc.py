@@ -18,11 +18,11 @@ that breaks the claim fails there instead of going stale silently.
 from __future__ import annotations
 
 import re
-from typing import cast
 
 from pyshacl import validate
 from rdflib import RDF, Graph
 from rdflib.namespace import SH
+from rdflib.query import ResultRow
 from rdflib.term import Node, URIRef
 
 from nemik.shaclcache import cached_sparql_parse
@@ -76,18 +76,43 @@ def shacl_results(data: Graph, shapes: Graph) -> dict[Node, list[Result]]:
     # nemik:W254: pyshacl hands rdflib the same constraint text for every focus node; parse it once.
     with cached_sparql_parse():
         _, report, _ = validate(data, shacl_graph=shapes)
-    out: dict[Node, list[Result]] = {}
-    # nemik:W2904: a claim that the result iterates as four-term rows, spelled with a builtin
-    rows = cast(
-        "list[tuple[Node, Node, Node, Node]]",
+    rows: list[object] = []
+    rows.extend(
         report.query(
             "SELECT ?f ?s ?m ?src WHERE { ?r sh:focusNode ?f ; "
             "sh:resultSeverity ?s ; sh:resultMessage ?m ; sh:sourceShape ?src }",
             initNs=_NS,
-        ),
+        )
     )
-    for f, sev, msg, src in rows:
-        out.setdefault(f, []).append((str(sev), str(msg), str(src)))
+    return rows_by_focus(rows)
+
+
+def rows_by_focus(rows: list[object]) -> dict[Node, list[Result]]:
+    """Read the SHACL report's SELECT rows by the names of their four variables.
+
+    A row that leaves one of the four variables unbound is a KeyError. A query that yields no rows
+    returns {}, which is the contract for a clean graph: this cannot tell "no violations" from a
+    query that no longer matches anything.
+
+    Args:
+        rows: The rows the report query yielded.
+
+    Returns:
+        The results by focus node, each with the shape that produced it.
+
+    Raises:
+        TypeError: a row is not an rdflib ResultRow (the query is no longer a SELECT).
+
+    """
+    out: dict[Node, list[Result]] = {}
+    for row in rows:
+        if not isinstance(row, ResultRow):
+            msg = f"the SHACL report query yielded a {type(row).__name__}, not a ResultRow"
+            raise TypeError(msg)
+        bound = row.asdict()
+        out.setdefault(bound["f"], []).append(
+            (str(bound["s"]), str(bound["m"]), str(bound["src"]))
+        )
     return out
 
 

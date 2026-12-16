@@ -496,6 +496,7 @@ TESTS_PY = [
     "tests/test_shaclinc.py",
     "tests/test_shaclinc_hub_card.py",
     "tests/test_shaclinc_new_shape.py",
+    "tests/test_shaclinc_rows.py",
     "tests/test_shaclinc_umbrella.py",
     "tests/test_shaclinc_unwatched.py",
     "tests/test_shaclinc_workstream_hub.py",

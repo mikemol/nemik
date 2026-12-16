@@ -516,8 +516,7 @@
  },
  "shaclinc": {
   "pyshacl": "reached",
-  "rdflib": "reached",
-  "typing.cast": "reached"
+  "rdflib": "reached"
  },
  "shims.ask_cli": {
   "tempfile": "reached"
