@@ -25,6 +25,11 @@ NOT_READ = [
     (0, '[{"key": 1, "state": "queued", "waypoints": []}]'),
     (0, '[{"key": "1", "state": "queued"}]'),
     (0, '[{"key": "1", "state": "queued", "waypoints": [7]}]'),
+    (0, '[{"key": "1", "state": "queued", "waypoints": ["W7", 7]}]'),
+    (0, '[{"key": "1", "state": 3, "waypoints": []}]'),
+    (0, '[{"key": "1", "state": "queued", "waypoints": "W7"}]'),
+    (0, '[{"key": "1", "state": "queued", "waypoints": {"W7": 1}}]'),
+    (0, '[{"key": "1", "state": "queued", "waypoints": []}, 5]'),
 ]
 NO_SUCH_REPO = "no-such-repo-w2437"
 
@@ -66,3 +71,70 @@ def test_a_witness_over_an_unreadable_repo_is_undefined() -> None:
     doc, missing = witnesses.facts(query)
     assert missing == [f'commit_queue["{NO_SUCH_REPO}"]']
     assert "commit_queue" not in doc
+
+
+def test_fact_of_reads_a_table_of_facts_and_refuses_anything_else() -> None:
+    """A table answers by key; a non-table is a named TypeError and a bad key a KeyError."""
+    row: dict[str, object] = {"applied": True}
+    held: dict[str, object] = {"apply": {"home": row}, "bad": "text", "worse": ["home"]}
+    assert witnesses.fact_of(held, "apply", "home") == row
+    for observer in ("bad", "worse"):
+        with pytest.raises(TypeError, match="table of facts"):
+            witnesses.fact_of(held, observer, "home")
+    with pytest.raises(KeyError):
+        witnesses.fact_of(held, "apply", "absent")
+
+
+def _answer(values: list[object]) -> dict[str, object]:
+    """Build the answer `opa eval --format json` prints, one result holding these values.
+
+    Returns:
+        The answer, whose first result holds one expression per value.
+
+    """
+    return {"result": [{"expressions": [{"value": value} for value in values]}]}
+
+
+@pytest.mark.parametrize(
+    ("parsed", "verdict"),
+    [
+        (_answer([True]), "true"),
+        (_answer([True, True]), "true"),
+        (_answer([True, False]), "false"),
+        (_answer([False]), "false"),
+        (_answer([]), "true"),
+        ({}, "false"),
+        ({"result": []}, "false"),
+        ({"result": None}, "false"),
+        ([], "undefined"),
+        ("text", "undefined"),
+        ({"result": "x"}, "undefined"),
+        ({"result": ["x"]}, "undefined"),
+        ({"result": [{"expressions": "x"}]}, "undefined"),
+        ({"result": [{"expressions": ["x"]}]}, "undefined"),
+        ({"result": [{"expressions": [{"text": 1}]}]}, "undefined"),
+        # only the False singleton is false: a falsy value of another type is not
+        (_answer([0]), "true"),
+        (_answer([None]), "true"),
+        (_answer([""]), "true"),
+        (_answer([{}]), "true"),
+        # each guard stopped by a shape only that guard stops
+        ({"result": {"a": 1}}, "undefined"),
+        ({"result": 5}, "undefined"),
+        ({"result": [{}]}, "undefined"),
+        ({"result": [{"expressions": None}]}, "undefined"),
+        ({"result": [{"expressions": {}}]}, "undefined"),
+        ({"result": [{"expressions": ""}]}, "undefined"),
+        ({"result": [{"expressions": ["value"]}]}, "undefined"),
+        ({"result": [{"expressions": [["value"]]}]}, "undefined"),
+        # the first result alone is read, and every expression of it is
+        ({"result": [{"expressions": [{"value": True}]}, "x"]}, "true"),
+        ({"result": [{"expressions": [{"value": True}]}, _answer([False])]}, "true"),
+        (_answer([False, True]), "false"),
+        # a False followed by an unreadable expression is unreadable, where it once read false
+        ({"result": [{"expressions": [{"value": False}, 7]}]}, "undefined"),
+    ],
+)
+def test_an_opa_answer_is_read_by_its_shape(parsed: object, verdict: str) -> None:
+    """An answer is true, false or undefined by what it holds; another shape is undefined."""
+    assert witnesses.verdict_of(parsed) == verdict

@@ -10751,3 +10751,42 @@
 2026-12-16T03:19:44Z  status W2557 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
 2026-12-16T03:20:56Z  status W2243 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
 2026-12-16T03:22:13Z  interrupt W3026 minted    -         "Retro: off-round stack W2557, W2988 left the published round"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2557
+2026-12-16T03:24:42Z  status W2248 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T03:26:25Z  status W2355 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T04:24:15Z  status W2356 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T04:28:30Z  status W2692 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T04:46:16Z  status W2696 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T04:56:01Z  status W1914 blocked>ready writer    "blocked -> ready"
+2026-12-16T04:56:01Z  status W2557 ready>done writer    "ready -> done"
+2026-12-16T04:56:43Z  status W2988 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T04:58:51Z  status W2988 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T04:59:14Z  tick  W2557 advanced  unblock   "stack W2557+W2988 landed (2b28c593, f89f0630), codon-walls 654 to 653; entry 2 hostroot_cli re-cut at refs/review/w2988-hostroot-main f9e819cb, measured 652, offered to the host [blocked by W2988]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T05:01:36Z  status W2557 done>landed writer    "done -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T05:02:37Z  status W3026 ready>done writer    "ready -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T05:03:09Z  tick  W3026 advanced  sweep     "scratch worktree .nemik-stack-w2557-wt removed by the plain rule with a proof line on W2988, W3026 answered and closed, W2557 marked landed with deploys true, warm retro R744 added; hostroot re-cut waits on the host's warm read [blocked by W2988]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T05:04:51Z  interrupt W3027 minted    -         "Round selection admits a card that pays an owed ratchet, with a test that plants one and a submit that prints no off-round text"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W3026
+2026-12-16T05:06:13Z  status W2557 landed>done writer    "landed -> done"
+2026-12-16T05:07:08Z  interrupt W3028 minted    -         "Answer luthen-observability:W3881: the writer accepts a host:port or IP literal in --evidence-append, which a card must not carry"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=luthen-observability:W3881
+2026-12-16T05:07:10Z  interrupt W3029 minted    -         "hostroot_cli narrowing: test_pace_build pins vcs_info as list or string, commit_id as int or null, read_text returning None and PackageNotFoundError"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2988
+2026-12-16T05:07:14Z  interrupt W3030 minted    -         "hostroot_cli narrowing type decision: info and commit become Any where the casts carried object, so choose a typed spelling"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2988
+2026-12-16T05:07:26Z  status W2988 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T05:08:25Z  status W1914 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T05:12:11Z  interrupt W3031 minted    -         "W2988 paydown beyond typing.cast: 7 rows from the rare walls playwright 1, xml.parsers 2, http.server 2, importlib.resources 2"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2988
+2026-12-16T05:16:29Z  status W2697 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T05:20:05Z  status W2698 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T05:21:24Z  status W2699 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T05:24:27Z  status W2701 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T05:29:38Z  tick  W2988 advanced  unblock   "two-entry stack hostroot then witnesses prepared as a stack file and frozen worktree, held for the host's slot word; guards read, in-gate list empty [reason: the stack's submit waits on the host's slot word, tracked by github:W120 (luthen's stack holds the one gate slot) (cites github:W120)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T05:33:42Z  status W2704 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T05:53:53Z  status W2705 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T05:55:31Z  interrupt W3032 minted    -         "Retro: off-round stack W2988 left the published round"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2988
+2026-12-16T05:55:54Z  status W2706 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T05:57:07Z  status W2707 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T06:09:34Z  tick  W2988 advanced  unblock   "four-target check on witnesses-2: mypy, census and witnesses tests pass, ruff ratchet fails on my test helper (DOC201 1, FBT003 6); fix cut as refs/review/w2988-witnesses-3, host's warm and cold on witnesses-2 pending [reason: the resubmit waits on the host's warm and cold review of the witnesses cut, tracked by github:W120 (a review wait, not a gate-slot wait: the slot is free) (cites github:W120)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T06:26:08Z  status W2708 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T06:28:07Z  redact W2988 redacted  --        "sha256:c613e78528b5 n=1"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T06:28:56Z  status W2709 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T06:31:50Z  status W2710 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T06:33:37Z  tick  W2988 advanced  unblock   "four-target check on witnesses-4 passed 4 of 4 (invocation 0e936778); W2708, W2709, W2710 blocked on W2988 with the paydown reason; old raised-before claim redacted [reason: full resubmit waits on the host's word and luthen's gate slot, github:W120 (cites github:W120)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T06:38:26Z  status W2711 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T06:42:08Z  status W2712 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f

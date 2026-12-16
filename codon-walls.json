@@ -234,7 +234,6 @@
   "http.client": "reached",
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
-  "typing.cast": "reached",
   "urllib.parse": "reached"
  },
  "idle": {
@@ -383,7 +382,6 @@
   "mikemol.* (third-party)": "reached",
   "tempfile": "reached",
   "typing.TypedDict": "reached",
-  "typing.cast": "reached",
   "urllib.parse": "reached"
  },
  "pins": {
@@ -727,7 +725,6 @@
   "mikemol.* (third-party)": "reached",
   "tempfile": "reached",
   "typing.TypedDict": "reached",
-  "typing.cast": "reached",
   "urllib.parse": "reached"
  },
  "withheld": {
@@ -754,7 +751,6 @@
   "mikemol.* (third-party)": "reached",
   "tempfile": "reached",
   "typing.TypedDict": "reached",
-  "typing.cast": "reached",
   "urllib.parse": "reached"
  },
  "witnesses_cli": {
@@ -765,7 +761,6 @@
   "mikemol.* (third-party)": "reached",
   "tempfile": "reached",
   "typing.TypedDict": "reached",
-  "typing.cast": "reached",
   "urllib.parse": "reached"
  }
 }

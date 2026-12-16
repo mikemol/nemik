@@ -25,7 +25,7 @@ import time
 import urllib.parse
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import TYPE_CHECKING, TypedDict, cast
+from typing import TYPE_CHECKING, TypedDict
 
 from mikemol.pathsforward.opa_eval import OpaUnavailableError, resolve
 from mikemol.procrun.proc import capture
@@ -59,13 +59,13 @@ def _queue_entry(row: object) -> Fact | None:
     """
     if not isinstance(row, dict):
         return None
-    held = cast("dict[str, object]", row)
+    held: dict[str, object] = row
     key, state, named = held.get("key"), held.get("state"), held.get("waypoints")
     if not isinstance(key, str) or not isinstance(state, str):
         return None
     if not isinstance(named, list):
         return None
-    waypoints = cast("list[object]", named)
+    waypoints: list[object] = named
     if not all(isinstance(symbol, str) for symbol in waypoints):
         return None
     return {"key": key, "state": state, "waypoints": [str(w) for w in waypoints]}
@@ -90,19 +90,23 @@ def commit_queue_fact(code: int, out: str) -> Fact | None:
     if code != 0:
         return None
     try:
-        raw = cast("object", json.loads(out))
+        raw: object = json.loads(out)
     except ValueError:
         return None
     if not isinstance(raw, list):
         return None
+    rows: list[object] = raw
     entries: list[Fact] = []
     named: set[str] = set()
-    for row in cast("list[object]", raw):
+    for row in rows:
         entry = _queue_entry(row)
         if entry is None:
             return None
         entries.append(entry)
-        named.update(cast("list[str]", entry["waypoints"]))
+        symbols = entry["waypoints"]
+        if isinstance(symbols, list):
+            names: list[object] = symbols
+            named.update(str(symbol) for symbol in names)
     return {"entries": entries, "empty": not entries, "waypoints": sorted(named)}
 
 
@@ -299,7 +303,7 @@ def _get(env: str, path: str, params: dict[str, str]) -> Body | None:
     )
     try:
         status, raw = _read(parts)
-        body: Body = cast("Body", json.loads(raw))
+        body: Body = json.loads(raw)
     except (OSError, ValueError, http.client.HTTPException):
         return None
     if status >= HTTP_ERROR:
@@ -404,6 +408,8 @@ def facts(query: str, now: datetime | None = None) -> tuple[Fact, list[str]]:
 def fact_of(doc: Fact, observer: str, key: str) -> Fact:
     """Read one observed fact out of an input document that `facts` built.
 
+    An observer or a key the document lacks is a KeyError from the index itself, not raised here.
+
     Args:
         doc: The input document.
         observer: The observer's name, as in `input.<observer>["<key>"]`.
@@ -412,8 +418,18 @@ def fact_of(doc: Fact, observer: str, key: str) -> Fact:
     Returns:
         The fact the observer gave for the key.
 
+    Raises:
+        TypeError: When the document holds the observer as anything but a table of facts.
+
     """
-    return cast("dict[str, Fact]", doc[observer])[key]
+    observed = doc[observer]
+    if not isinstance(observed, dict):
+        msg = (
+            f"the input document holds {observer} as a table of facts, got {observed!r}"
+        )
+        raise TypeError(msg)
+    table: dict[str, Fact] = observed
+    return table[key]
 
 
 def opa_json(query: str, doc: object, data: list[str]) -> object:
@@ -444,6 +460,58 @@ def opa_json(query: str, doc: object, data: list[str]) -> object:
     return answer
 
 
+def _result_values(results: list[object]) -> list[object] | None:
+    """Read the expression values of the first result of an opa answer.
+
+    Returns:
+        The values, or None when the first result is not an object holding a list of objects that
+        each hold a value.
+
+    """
+    first = results[0]
+    if not isinstance(first, dict):
+        return None
+    held: dict[str, object] = first
+    listed = held.get("expressions")
+    if not isinstance(listed, list):
+        return None
+    expressions: list[object] = listed
+    values: list[object] = []
+    for expression in expressions:
+        if not isinstance(expression, dict):
+            return None
+        cell: dict[str, object] = expression
+        if "value" not in cell:
+            return None
+        values.append(cell["value"])
+    return values
+
+
+def verdict_of(parsed: object) -> str:
+    """Give 'true', 'false' or 'undefined' for one parsed `opa eval` answer.
+
+    Returns:
+        'false' for an answer with no result, or with a false expression in its first result;
+        'true' when every expression of the first result is not false; 'undefined' when the
+        answer is not the shape opa prints (an object whose result is a list of objects, each
+        holding a list of expressions that each hold a value).
+
+    """
+    if not isinstance(parsed, dict):
+        return "undefined"
+    held: dict[str, object] = parsed
+    found = held.get("result") or []
+    if not isinstance(found, list):
+        return "undefined"
+    results: list[object] = found
+    if not results:
+        return "false"
+    values = _result_values(results)
+    if values is None:
+        return "undefined"
+    return "true" if all(value is not False for value in values) else "false"
+
+
 def evaluate(query: str, doc: Fact, missing: list[str]) -> str:
     """Give 'true', 'false' or 'undefined'.
 
@@ -453,15 +521,7 @@ def evaluate(query: str, doc: Fact, missing: list[str]) -> str:
     """
     if missing:
         return "undefined"
-    parsed = opa_json(query, doc, [])
-    if not isinstance(parsed, dict):
-        return "undefined"
-    result = cast("OpaAnswer", parsed).get("result") or []
-    return (
-        "true"
-        if result and all(e["value"] is not False for e in result[0]["expressions"])
-        else "false"
-    )
+    return verdict_of(opa_json(query, doc, []))
 
 
 def is_rego(query: str, lang: str = "") -> bool:
