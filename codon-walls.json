@@ -53,8 +53,7 @@
   "hashlib": "reached",
   "importlib.metadata": "reached",
   "pyshacl": "reached",
-  "rdflib": "reached",
-  "typing.cast": "reached"
+  "rdflib": "reached"
  },
  "calendars": {
   "TYPE_CHECKING": "reached",

@@ -48,6 +48,7 @@ TESTS_PY = [
     "tests/test_cache_stamp.py",
     "tests/test_cache_user.py",
     "tests/test_cachestore.py",
+    "tests/test_cachestore_shapes.py",
     "tests/test_calendar_boundary.py",
     "tests/test_calendar_write.py",
     "tests/test_calendars.py",

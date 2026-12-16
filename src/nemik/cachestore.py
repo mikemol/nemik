@@ -23,7 +23,6 @@ import os
 import time
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
-from typing import cast
 
 from rdflib.term import Node
 from rdflib.util import from_n3
@@ -180,7 +179,7 @@ def save(directory: Path, name: str = NAME) -> int:
     return len(body)
 
 
-def _term(text: str) -> Node:
+def _term(text: object) -> Node:
     """Read one term back from its n3 text.
 
     Returns:
@@ -190,11 +189,108 @@ def _term(text: str) -> Node:
         TypeError: the text is not an RDF term (load treats it as a cold start).
 
     """
-    got = from_n3(text)
+    got = from_n3(_text(text))
     if not isinstance(got, Node):
         msg = f"not an RDF term: {text}"
         raise TypeError(msg)
     return got
+
+
+def _object(raw: object) -> dict[object, object]:
+    """Check that a decoded JSON value is an object.
+
+    Returns:
+        The object, its keys and values still unchecked.
+
+    Raises:
+        TypeError: the value is not an object (load treats it as a cold start).
+
+    """
+    if not isinstance(raw, dict):
+        msg = f"cache value is a {type(raw).__name__}, not an object"
+        raise TypeError(msg)
+    got: dict[object, object] = raw
+    return got
+
+
+def _array(raw: object) -> list[object]:
+    """Check that a decoded JSON value is an array.
+
+    Returns:
+        The array, its items still unchecked.
+
+    Raises:
+        TypeError: the value is not an array (load treats it as a cold start).
+
+    """
+    if not isinstance(raw, list):
+        msg = f"cache value is a {type(raw).__name__}, not an array"
+        raise TypeError(msg)
+    got: list[object] = raw
+    return got
+
+
+def _exact(raw: object, length: int) -> list[object]:
+    """Check that a decoded JSON value is an array of exactly `length` items.
+
+    Returns:
+        The array.
+
+    Raises:
+        TypeError: the value is not an array, or has another length (load treats it as a cold
+            start, as the unpack it replaces raised ValueError for the same file).
+
+    """
+    got = _array(raw)
+    if len(got) != length:
+        msg = f"cache value has {len(got)} items, not {length}"
+        raise TypeError(msg)
+    return got
+
+
+def _text(raw: object) -> str:
+    """Check that a decoded JSON value is a string.
+
+    Returns:
+        The string.
+
+    Raises:
+        TypeError: the value is not a string (load treats it as a cold start).
+
+    """
+    if not isinstance(raw, str):
+        msg = f"cache value is a {type(raw).__name__}, not a string"
+        raise TypeError(msg)
+    got: str = raw
+    return got
+
+
+def _index(raw: object) -> int:
+    """Check that a decoded JSON value is an integer, not a boolean.
+
+    Returns:
+        The integer.
+
+    Raises:
+        TypeError: the value is not an integer (load treats it as a cold start).
+
+    """
+    if isinstance(raw, bool) or not isinstance(raw, int):
+        msg = f"cache value is a {type(raw).__name__}, not an integer"
+        raise TypeError(msg)
+    got: int = raw
+    return got
+
+
+def _result(raw: object) -> shaclinc.Result:
+    """Read one SHACL result row: severity, message and source shape.
+
+    Returns:
+        The row.
+
+    """
+    row = _exact(raw, 3)
+    return (_text(row[0]), _text(row[1]), _text(row[2]))
 
 
 def _held_value(raw: object, table: list[Node]) -> shaclinc.Held:
@@ -205,19 +301,17 @@ def _held_value(raw: object, table: list[Node]) -> shaclinc.Held:
 
     """
     held: shaclinc.Held = {}
-    for key, run in cast("dict[str, object]", raw).items():
-        body = cast("dict[str, object]", run)
-        triples = frozenset(
-            (table[s], table[p], table[o])
-            for s, p, o in cast("list[list[int]]", body["triples"])
+    for key, run in _object(raw).items():
+        body = _object(run)
+        triples: frozenset[tuple[Node, Node, Node]] = frozenset(
+            (table[_index(t[0])], table[_index(t[1])], table[_index(t[2])])
+            for t in [_exact(row, 3) for row in _array(body["triples"])]
         )
-        results = {
-            table[cast("int", row[0])]: [
-                (sev, msg, src) for sev, msg, src in cast("list[list[str]]", row[1])
-            ]
-            for row in cast("list[list[object]]", body["results"])
-        }
-        held[key] = (triples, results)
+        results: dict[Node, list[shaclinc.Result]] = {}
+        for row in _array(body["results"]):
+            pair = _exact(row, 2)
+            results[table[_index(pair[0])]] = [_result(r) for r in _array(pair[1])]
+        held[_text(key)] = (triples, results)
     return held
 
 
@@ -225,7 +319,10 @@ def _solves_value(raw: object) -> object:
     """Read a tagged flow value back into Fractions, tuples, dicts and Flow solves.
 
     Returns:
-        The value _solves_json was given.
+        The value _solves_json was given, its parts still unchecked.
+
+    Raises:
+        TypeError: a tagged list carries a tag _solves_json never writes.
 
     """
     if not isinstance(raw, list):
@@ -233,22 +330,107 @@ def _solves_value(raw: object) -> object:
     items: list[object] = raw
     tag = items[0]
     if tag == "F":
-        return Rat(int(cast("str", items[1]), 16), int(cast("str", items[2]), 16))
+        return Rat(int(_text(items[1]), 16), int(_text(items[2]), 16))
     if tag == "T":
-        return tuple(_solves_value(v) for v in cast("list[object]", items[1]))
+        return tuple(_solves_value(v) for v in _array(items[1]))
     if tag == "D":
-        pairs = cast("list[list[object]]", items[1])
-        return {_solves_value(k): _solves_value(v) for k, v in pairs}
+        return {
+            _solves_value(pair[0]): _solves_value(pair[1])
+            for pair in [_exact(p, 2) for p in _array(items[1])]
+        }
+    if tag != "W":
+        msg = f"cache value has the tag {tag!r}, which is not one this file writes"
+        raise TypeError(msg)
     return flow.Flow(
-        salience=cast("dict[str, Rat]", _solves_value(items[1])),
-        fibre=cast("dict[str, dict[str, Rat]]", _solves_value(items[2])),
-        stranded=cast("dict[str, Rat]", _solves_value(items[3])),
-        potential=cast("dict[str, Rat]", _solves_value(items[4])),
-        current=cast("dict[tuple[str, str], Rat]", _solves_value(items[5])),
+        salience=_rats(_solves_value(items[1])),
+        fibre=_fibre(_solves_value(items[2])),
+        stranded=_rats(_solves_value(items[3])),
+        potential=_rats(_solves_value(items[4])),
+        current=_current(_solves_value(items[5])),
     )
 
 
-def _blob(directory: Path, name: str) -> dict[str, object]:
+def _rat(raw: object) -> Rat:
+    """Check that a decoded value is a Fraction.
+
+    Returns:
+        The Fraction.
+
+    Raises:
+        TypeError: the value is not a Fraction (load treats it as a cold start).
+
+    """
+    if not isinstance(raw, Rat):
+        msg = f"cache value is a {type(raw).__name__}, not a Fraction"
+        raise TypeError(msg)
+    got: Rat = raw
+    return got
+
+
+def _rats(raw: object) -> dict[str, Rat]:
+    """Check that a decoded value maps names to Fractions.
+
+    Returns:
+        The map.
+
+    """
+    return {_text(k): _rat(v) for k, v in _object(raw).items()}
+
+
+def _fibre(raw: object) -> dict[str, dict[str, Rat]]:
+    """Check that a decoded value maps names to maps of names to Fractions.
+
+    Returns:
+        The map.
+
+    """
+    return {_text(k): _rats(v) for k, v in _object(raw).items()}
+
+
+def _current(raw: object) -> dict[tuple[str, str], Rat]:
+    """Check that a decoded value maps pairs of names to Fractions.
+
+    Returns:
+        The map.
+
+    Raises:
+        TypeError: a key is not a tuple (a tuple of another length is a ValueError; load treats
+            both as a cold start).
+
+    """
+    out: dict[tuple[str, str], Rat] = {}
+    for k, v in _object(raw).items():
+        if not isinstance(k, tuple):
+            msg = f"cache value is a {type(k).__name__}, not a pair"
+            raise TypeError(msg)
+        parts: tuple[object, ...] = k
+        first, second = parts
+        key = (_text(first), _text(second))
+        out[key] = _rat(v)
+    return out
+
+
+def _solves(raw: object) -> dict[flow.SolveKey, flow.Flow]:
+    """Check that a decoded value maps solve keys to Flow solves.
+
+    Returns:
+        The solves.
+
+    Raises:
+        TypeError: a value is not a Flow (load treats it as a cold start).
+
+    """
+    out: dict[flow.SolveKey, flow.Flow] = {}
+    for k, v in _object(raw).items():
+        if not isinstance(v, flow.Flow):
+            msg = f"cache value is a {type(v).__name__}, not a Flow"
+            raise TypeError(msg)
+        solve: flow.Flow = v
+        out[_text(k)] = solve
+    return out
+
+
+def _blob(directory: Path, name: str) -> dict[object, object]:
     """Read the cache file as the JSON object it holds.
 
     Returns:
@@ -256,11 +438,11 @@ def _blob(directory: Path, name: str) -> dict[str, object]:
 
     """
     parsed: object = json.loads((directory / name).read_bytes())
-    return cast("dict[str, object]", parsed)
+    return _object(parsed)
 
 
 def _decode(
-    blob: dict[str, object],
+    blob: dict[object, object],
 ) -> tuple[shaclinc.Held, dict[flow.SolveKey, flow.Flow]]:
     """Read both caches out of a blob whose stamp already matches.
 
@@ -268,9 +450,9 @@ def _decode(
         The SHACL runs and the flow solves.
 
     """
-    table = [_term(text) for text in cast("list[str]", blob["terms"])]
+    table = [_term(text) for text in _array(blob["terms"])]
     held = _held_value(blob["shaclinc"], table)
-    return held, cast("dict[flow.SolveKey, flow.Flow]", _solves_value(blob["flow"]))
+    return held, _solves(_solves_value(blob["flow"]))
 
 
 def _worth_parsing(path: Path) -> bool:
@@ -297,6 +479,14 @@ def _worth_parsing(path: Path) -> bool:
 
 def load(directory: Path, name: str = NAME) -> bool:
     """Restore both caches from `directory`; False (a cold start) for anything not this code's.
+
+    A file of this build's stamp whose shape is wrong (a value of another type, an array of
+    another length, an unknown tag) is a cold start. Two malformed values are NOT. A Fraction
+    with a zero denominator raises ZeroDivisionError, which needs a matching stamp because the
+    decode raises it. A very deep nesting raises RecursionError from json.loads, which runs before
+    the stamp is compared, so it needs no stamp: any file under MAX_BYTES whose head is not the
+    stamp head reaches it. Neither is caught here or by the callers (check.py and vtodo.py through
+    restore_user, serve.py through load), so a build can die at start (nemik:W3034).
 
     Returns:
         True when both caches were restored, False for a cold start.

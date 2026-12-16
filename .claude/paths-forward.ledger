@@ -10814,3 +10814,21 @@
 2026-12-16T09:29:21Z  status W2731 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
 2026-12-16T10:01:23Z  tick  W2988 advanced  unblock   "shaclinc gate interrupted by the kine guard (573 of 576 fresh, 576 pass, nothing landed), host ruling kept stack blob and freeze worktree, history and serve prep put on the card, W2731 blocked on W2988 under the paydown door, watchdog restarted after exit 8 [reason: github:W426 host weather card: the kine ten minute max must be under 1 s before the shaclinc slot word and any bazel run; host message in reply to 54df9401-c34b-4727-8165-bdfb03fb08b9 (cites github:W426)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
 2026-12-16T10:03:53Z  status W2732 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T10:05:33Z  status W2737 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T10:16:04Z  status W2739 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T10:19:04Z  status W2740 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T10:21:15Z  status W2741 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T10:28:34Z  status W2742 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T10:31:52Z  status W2751 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T10:41:36Z  status W2752 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T10:43:10Z  status W2754 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T10:45:25Z  status W2755 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T10:53:31Z  status W2765 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T10:55:09Z  status W2771 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T10:59:02Z  status W2772 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T11:09:59Z  tick  W3034 minted    -         "Decide how cachestore load meets a zero-denominator Fraction and deep nesting: catch in load or check at decode, due 2026-12-30 (github:R1234 F4)"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2988
+2026-12-16T11:28:03Z  tick  W3035 minted    -         "cachestore _index accepts a negative index and reads table[-1]; refuse raw < 0 with a case"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2988
+2026-12-16T11:28:18Z  tick  W2988 advanced  unblock   "cachestore-7 cut (71f2d119, tree 33cb39d9), mutants killed, F3 W3035 minted, W3034 ingress points recorded; waiting on host diff read and F6 ruling [reason: github:W120 host review of cachestore-7 and the F6 decoder-cost ruling gate the targeted check and the gate slot (cites github:W120)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T11:30:09Z  interrupt W3036 minted    -         "cachestore _decode builds each triple through three _index calls; a single _triple helper may cut per-triple cost"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2988
+2026-12-16T11:31:41Z  status W2776 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T12:06:59Z  status W2777 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
