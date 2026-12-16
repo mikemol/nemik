@@ -485,6 +485,7 @@ TESTS_PY = [
     "tests/test_serve_floor_asks.py",
     "tests/test_serve_fresh_withheld.py",
     "tests/test_serve_gate.py",
+    "tests/test_serve_graphdoc.py",
     "tests/test_serve_history_oldest.py",
     "tests/test_serve_history_waits.py",
     "tests/test_serve_hostroot.py",

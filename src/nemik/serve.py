@@ -33,7 +33,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from importlib.metadata import PackageNotFoundError, version
 from importlib.resources import files
 from pathlib import Path
-from typing import TYPE_CHECKING, TypedDict, cast
+from typing import TYPE_CHECKING, TypedDict
 
 from mikemol.rulerseq import emit_f, morse_motif
 from rdflib import RDF, Graph, URIRef
@@ -1669,6 +1669,7 @@ def build_static_unscoped(
 
     Raises:
         ValueError: a document holds fields no manifest declares, so nothing is published.
+        TypeError: graph.json is not an object, so nothing is published.
 
     """
     refs = (
@@ -1682,7 +1683,11 @@ def build_static_unscoped(
         raise ValueError("unmanifested fields, refusing to publish: " + ", ".join(bad))
     # nemik:W415: graph.json's pieces, cut after the checks above from the document they checked,
     # so they hold nothing graph.json may not; graph.json stays until the page reads pieces (W416).
-    graph = cast("GraphDoc", docs["graph.json"])
+    document = docs["graph.json"]
+    if not isinstance(document, dict):
+        message = f"graph.json is a {type(document).__name__}, not an object"
+        raise TypeError(message)
+    graph: GraphDoc = document
     for piece, cut in split(graph).items():
         docs[f"graph/{piece}.json"] = cut
     # nemik:W440: the contract the published files keep, generated from the field manifest and

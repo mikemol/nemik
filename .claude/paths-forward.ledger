@@ -10860,3 +10860,35 @@
 2026-12-16T14:55:29Z  status W2797 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
 2026-12-16T14:56:59Z  status W2798 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
 2026-12-16T14:59:12Z  status W2799 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T15:49:16Z  status W3040 ready>done writer    "ready -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T15:49:18Z  status W3039 working>done writer    "working -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T15:49:23Z  status W2801 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T15:49:30Z  tick  W3040 landed    collapse  "history entry landed c0a66861, walls 645 to 628, gate 418e6f62, W3039 and W3040 done [reason: the ready cards left are blocked on the paydown door W2988 or wait on github:W120 for a host word, so the next stack needs the host's review order (cites github:W120, W2988)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T16:03:06Z  tick  W3041 advanced  collapse  "W3041 built at refs/review/w3041-serve-1, walls 628 to 627, sent to the host [reason: W3041's review and check wait on the host's word, github:W120 (cites github:W120)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T16:06:11Z  status W2806 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T16:11:22Z  status W2808 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T16:19:19Z  interrupt W3044 minted    -         "Keep the 16 real fleet flow problems reproducible as a stored corpus the compiled and CPython runs both read"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2811
+2026-12-16T16:19:19Z  interrupt W3045 minted    -         "Pin Rat versus int and float edge cases in flow with tests that fail on a changed result"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2811
+2026-12-16T16:19:19Z  interrupt W3046 minted    -         "Add Codon cases for INT64_MIN, a zero divisor and hash to the flow differential"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2811
+2026-12-16T16:19:19Z  interrupt W3047 minted    -         "flow.solve keys its cache on a repr of its inputs: an input past 4300 decimal digits raises where main keyed on a tuple"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2811
+2026-12-16T16:19:19Z  interrupt W3048 minted    -         "tests/test_cache_stamp.py follows only from-nemik-dot-x imports: import nemik.x or from nemik import x in a solve module escapes the stamp test"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2811
+2026-12-16T16:21:26Z  status W2813 ready>done writer    "ready -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T16:24:17Z  status W2815 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T16:53:14Z  tick  W3041 held      collapse  "W3041-2 held for the host's re-check word behind Luthen's stack12 landing [reason: the W3041-2 re-check waits on the host's word after Luthen's stack12 landing, github:W120 (cites github:W120)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T16:58:07Z  status W3040 done>landed writer    "done -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T16:58:08Z  status W3039 done>landed writer    "done -> landed"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T16:58:14Z  status W3041 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T16:58:15Z  status W2806 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T17:23:01Z  status W3039 landed>done writer    "landed -> done"
+2026-12-16T17:23:03Z  tick  W2801 advanced  collapse  "W2801 ask restated with the object-store cost, a default and a date; W2815 given a next step; W3039 and W3040 landed with a git_ref witness [reason: W3041-2's re-check waits on the host's word, github:W120, and W2801 waits on the operator ask restated in its blocked_on (cites github:W120, W3041)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T17:23:03Z  status W3040 landed>done writer    "landed -> done"
+2026-12-16T17:24:29Z  status W2806 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T17:48:38Z  tick  W2801 advanced  collapse  "W2801 ask restated with 3 sampled worktree reads: real source edits of 5 and 9 paths, so --save costs kilobytes each; trial-of-10 default dated 2026-12-19 [reason: W3041-2's re-check still waits on the host's word, github:W120, and W2801 waits on the operator ask in its blocked_on (cites github:W120, W3041)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T17:51:33Z  status W2816 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T17:58:04Z  interrupt W3049 minted    -         "Answer luthen-observability:W3910: Ask nemik: luthen-observability checks.loop_liveness.ledgers() restates what a w"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=luthen-observability:W3910
+2026-12-16T17:59:22Z  status W3049 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T18:18:52Z  tick  W3049 advanced  collapse  "claimed luthen-observability:W3910 as W3049, read its published queue (no W3910 there), blocked it on the peer restating the ask [reason: W3049 waits on luthen-observability:W3910 restated in full, and W3041-2's re-check waits on the host's word, github:W120 (cites luthen-observability:W3910, github:W120, W3041)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T18:26:26Z  status W2817 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T18:29:52Z  status W2822 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T18:49:40Z  status W3049 blocked>ready writer    "blocked -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T18:55:09Z  tick  W3050 minted    -         "Retro: off-round stack W3041 left the published round"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W3041
