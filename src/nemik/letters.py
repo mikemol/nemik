@@ -25,12 +25,9 @@ or NamedTuple. What acts on the filesystem or the writer lives in nemik.check (`
 import re
 import time
 from datetime import date
+from pathlib import Path
 
-from nemik._typing import TYPE_CHECKING
 from nemik.tracker import DICT, LIST, STR, Tree, parse_tree
-
-if TYPE_CHECKING:
-    from pathlib import Path
 
 _HEADER = re.compile(
     r"^(?:#\s*)?([A-Za-z0-9][\w.-]*)\s*(?:→|->)\s*([A-Za-z0-9][\w.-]*)\s*[:(]"
@@ -117,6 +114,24 @@ def _first_line(path: Path) -> str:
     return next((ln.strip() for ln in text if ln.strip()), "")
 
 
+def _fleet(root: Path, pattern: str) -> list[Path]:
+    """Give the matches of `*/<dir>/<name>` under workstreams, leaving out dot-named ones.
+
+    nemik:W3056: a dot-named directory beside the repos is a git worktree carrying one repo's queue
+    and inbox at another commit (nemik.queuefiles leaves it out too). `*` matches it, and parsing
+    every copy was most of the inbound hook's CPU.
+
+    Returns:
+        The matching paths in order.
+
+    """
+    return [
+        p
+        for p in sorted(Path(root).glob(pattern))
+        if not p.parents[1].name.startswith(".")
+    ]
+
+
 def headers(root: Path) -> tuple[list[Letter], list[tuple[str, str]]]:
     """(addressed letters, [(inbox, file)] with no `from → to` header) under every `<repo>/inbox`.
 
@@ -126,7 +141,7 @@ def headers(root: Path) -> tuple[list[Letter], list[tuple[str, str]]]:
     """
     addressed: list[Letter] = []
     unaddressed: list[tuple[str, str]] = []
-    for path in sorted(root.glob("*/inbox/*.md")):
+    for path in _fleet(root, "*/inbox/*.md"):
         inbox = path.parents[1].name
         found = _HEADER.match(_first_line(path))
         if found:
@@ -288,16 +303,16 @@ def orphans(root: Path, repo: str = "") -> list[tuple[str, Path, bool]]:
     # file.
     fleet = "\n".join(
         _queue_text(_load(state))
-        for state in sorted(root.glob("*/.claude/paths-forward.json"))
+        for state in _fleet(root, "*/.claude/paths-forward.json")
     )
     resolved: dict[tuple[str, str, str], str] = {}
-    for path in sorted(root.glob("*/inbox/*.md")):
+    for path in _fleet(root, "*/inbox/*.md"):
         key = alert_key(path)
         if key[1] == "resolved":
             slot = (path.parents[1].name, key[0], key[2])
             resolved[slot] = max(resolved.get(slot, ""), path.name[:10])
     parsed: dict[str, Tree] = {}
-    for path in sorted(root.glob("*/inbox/*.md")):
+    for path in _fleet(root, "*/inbox/*.md"):
         owner = path.parents[1].name
         state = root / owner / ".claude" / "paths-forward.json"
         if (repo and owner != repo) or not state.exists():

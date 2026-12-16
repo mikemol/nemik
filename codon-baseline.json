@@ -60,8 +60,8 @@
   "stripped": "syntax error, unexpected ','"
  },
  "hostapply": {
-  "as_written": "syntax error, unexpected ','",
-  "stripped": "syntax error, unexpected ','"
+  "as_written": "no module named '__future__'",
+  "stripped": "no module named 'mikemol.procrun.proc'"
  },
  "hostroot_cli": {
   "as_written": "no module named 'argparse'",

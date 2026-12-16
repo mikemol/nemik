@@ -59,7 +59,7 @@ from nemik.critical import parse_args as critical_args
 from nemik.critical import report as critical_report
 from nemik.digest import collapse, delta
 from nemik.floorasks import floor_asks, unresolved
-from nemik.hostapply import HOST_REF, load
+from nemik.hostapply import HOST_REF, load_file
 from nemik.idle import findings as idle_findings
 from nemik.idle import stale_findings as stale_tick_findings
 from nemik.index import successors
@@ -764,7 +764,7 @@ def _mark_unresolved(root: Path, merged: Graph) -> None:
     it was.
     """
     try:
-        export = load(root, run_exporter=False)
+        export = load_file(root)
     except ValueError:
         return
     if export is None:

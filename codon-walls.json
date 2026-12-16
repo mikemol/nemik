@@ -217,7 +217,6 @@
   "zlib": "reached"
  },
  "hostapply": {
-  "bare '*,' keyword-only marker": "reached",
   "mikemol.* (third-party)": "reached"
  },
  "hostroot_cli": {

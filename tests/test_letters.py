@@ -74,6 +74,23 @@ def test_fold_proposes_a_waypoint_for_each_letter_no_waypoint_cites(
     assert str(queue) in cmd
 
 
+def test_a_dot_named_worktree_beside_the_repos_is_not_a_workstream(
+    tmp_path: Path,
+) -> None:
+    """A dot-named worktree's queue owns no letter and its inbox is not read."""
+    # nemik:W3056: a worktree copy of a queue is another commit of one repo, not a workstream.
+    copy = tmp_path / ".nemik-x-wt" / ".claude" / "paths-forward.json"
+    real = tmp_path / "nemik" / ".claude" / "paths-forward.json"
+    empty = '{"waypoints": [], "residue": []'
+    for queue, note in ((copy, ', "note": "nemik/inbox/loose.md"}'), (real, "}")):
+        queue.parent.mkdir(parents=True)
+        queue.write_text(empty + note, encoding="utf-8")
+    _letter(tmp_path, "nemik", "loose.md", "life → nemik: a question")
+    _letter(tmp_path, ".nemik-x-wt", "copied.md", "life → nemik: a copy")
+    assert [path.name for _, path, _ in orphans(tmp_path)] == ["loose.md"]
+    assert [ltr.name for ltr in headers(tmp_path)[0]] == ["loose.md"]
+
+
 def test_an_orphan_whose_waypoints_are_all_closed_is_archived_not_folded(
     tmp_path: Path,
 ) -> None:

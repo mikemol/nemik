@@ -9,10 +9,22 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from nemik.hostapply import effect_of, fact, load, parse, restarts_of
+from nemik.hostapply import effect_of, fact, load, load_file, parse, restarts_of
 
 if TYPE_CHECKING:
     from pathlib import Path
+
+
+def test_load_file_never_runs_the_exporter(tmp_path: Path) -> None:
+    """An installed exporter is left alone by the file-only read, and run by load."""
+    python = tmp_path / "luthen-observability" / ".venv" / "bin" / "python"
+    python.parent.mkdir(parents=True)
+    python.write_text("#!/bin/sh\nexit 3\n", encoding="utf-8")
+    python.chmod(0o700)
+    assert load_file(tmp_path) is None
+    with pytest.raises(ValueError, match="exited 3"):
+        load(tmp_path)
+
 
 NOW = "2026-10-09T06:00:00Z"
 ROW_OK = {"at": "2026-10-09T05:47:12Z", "digest": "ab" * 32}

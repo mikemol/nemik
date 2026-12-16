@@ -110,15 +110,13 @@ class Row:
         activate: str,
         after: tuple[str, ...],
         applied: tuple[str, str] | None,
-        *,
-        unobservable: bool = False,
     ) -> None:
-        """Hold one row's id, kind, ordering, applied stamp and whether it could be observed."""
+        """Hold one row's id, kind, ordering and applied stamp; observable until marked not."""
         self.id = row_id
         self.activate = activate
         self.after = after
         self.applied = applied
-        self.unobservable = unobservable
+        self.unobservable = False
 
     def __eq__(self, other: object) -> bool:
         """Say whether another Row has the same fields.
@@ -239,9 +237,9 @@ def _row(raw: object, kinds: dict[str, Kind], problems: list[str]) -> Row | None
     stamp = (str(applied.get("at")), str(applied.get("digest"))) if applied else None
     after = tuple(str(x) for x in _list(body.get("after")))
     # An absent flag (an export older than luthen's W680) reads as observable, the old behaviour.
-    return Row(
-        ident, activate, after, stamp, unobservable=body.get("unobservable") is True
-    )
+    made = Row(ident, activate, after, stamp)
+    made.unobservable = body.get("unobservable") is True
+    return made
 
 
 def parse(doc: object) -> HostApply:
@@ -289,12 +287,32 @@ def parse(doc: object) -> HostApply:
     )
 
 
-def load(root: Path, *, run_exporter: bool = True) -> HostApply | None:
+def load_file(root: Path) -> HostApply | None:
+    """Read `<root>/host-apply.json` and nothing else.
+
+    A survey runs on every command and must not start a subprocess, so it reads this way.
+
+    Returns:
+        the export, or None when there is no file.
+
+    Raises:
+        ValueError: when what was read is not a version 1 export.
+
+    """
+    path = Path(root) / EXPORT
+    try:
+        if not path.exists():
+            return None
+        return parse(_loads(path.read_text(encoding="utf-8")))
+    except (OSError, json.JSONDecodeError) as exc:
+        msg = f"host-apply export unreadable: {exc}"
+        raise ValueError(msg) from exc
+
+
+def load(root: Path) -> HostApply | None:
     """Read `<root>/host-apply.json`, else run luthen's exporter from its venv.
 
     The same two sources, in the same order, as nemik's liveness read (`nemik.wake.read_liveness`).
-    `run_exporter=False` reads the file only: a survey runs on every command and must not start a
-    subprocess.
 
     Returns:
         the export, or None when there is neither a file nor a runnable exporter.
@@ -303,12 +321,12 @@ def load(root: Path, *, run_exporter: bool = True) -> HostApply | None:
         ValueError: when what was read is not a version 1 export.
 
     """
-    path = Path(root) / EXPORT
+    read = load_file(root)
+    if read is not None:
+        return read
     done: Completed | None = None
     try:
-        if path.exists():
-            return parse(_loads(path.read_text(encoding="utf-8")))
-        done = _run_exporter(root, run_exporter=run_exporter)
+        done = _run_exporter(root)
         if done is not None and done.returncode == 0:
             return parse(_loads(done.stdout))
     except (OSError, json.JSONDecodeError, TimeoutExpired) as exc:
@@ -320,16 +338,16 @@ def load(root: Path, *, run_exporter: bool = True) -> HostApply | None:
     return None
 
 
-def _run_exporter(root: Path, *, run_exporter: bool) -> Completed | None:
-    """Run luthen's exporter from its venv, when it is asked for and installed.
+def _run_exporter(root: Path) -> Completed | None:
+    """Run luthen's exporter from its venv, when it is installed.
 
     Returns:
-        The finished process, or None when the exporter is not asked for or has no venv.
+        The finished process, or None when the exporter has no venv.
 
     """
     luthen = root / LUTHEN
     python = luthen / ".venv" / "bin" / "python"
-    if not (run_exporter and python.exists()):
+    if not python.exists():
         return None
     return capture(
         [str(python), "-m", EXPORTER], cwd=luthen, timeout=EXPORTER_TIMEOUT_S
