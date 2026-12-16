@@ -24,7 +24,7 @@ import sys
 from datetime import UTC, datetime
 from importlib.metadata import PackageNotFoundError, distribution
 from pathlib import Path
-from typing import TYPE_CHECKING, cast
+from typing import TYPE_CHECKING
 
 from nemik.endpoint import EXPORT_SINCE, vlogs_lines, vm_export, vm_series
 from nemik.hostroot import HostRow, latest, records
@@ -93,19 +93,11 @@ def build_sha() -> str:
     """
     try:
         text = distribution("nemik").read_text("direct_url.json")
-        loaded = cast("object", json.loads(text or ""))
+        loaded: object = json.loads(text or "")
     except (PackageNotFoundError, ValueError):
         return UNKNOWN_BUILD
-    info = (
-        cast("dict[str, object]", loaded).get("vcs_info")
-        if isinstance(loaded, dict)
-        else None
-    )
-    commit = (
-        cast("dict[str, object]", info).get("commit_id")
-        if isinstance(info, dict)
-        else None
-    )
+    info = loaded.get("vcs_info") if isinstance(loaded, dict) else None
+    commit = info.get("commit_id") if isinstance(info, dict) else None
     if (
         isinstance(commit, str)
         and len(commit) == SHA_LENGTH
