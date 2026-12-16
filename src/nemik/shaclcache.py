@@ -25,7 +25,7 @@ One survey at a time is what nemik-serve's Model asks for anyway.
 from __future__ import annotations
 
 import threading
-from typing import NamedTuple, cast
+from typing import NamedTuple
 
 from rdflib.plugins.sparql import processor
 
@@ -50,19 +50,27 @@ def _lazy(text: str) -> _Text:
 def _install() -> tuple[object, object]:
     # install the lazy parse and a cached translate in rdflib's processor, under the lock the
     # caller holds; give back the two originals for _restore
-    module = cast("dict[str, object]", vars(processor))
-    parse = cast("Callable[[str], object]", module["parseQuery"])
-    translate = cast(
-        "Callable[[object, object, object], object]", module["translateQuery"]
-    )
+    module: dict[str, object] = vars(processor)
+    found_parse = module["parseQuery"]
+    found_translate = module["translateQuery"]
+    # nemik:W2988: these two reads were typing.casts, which asserted the shape unchecked; both are
+    # read before anything is patched, so a slot that is not callable leaves the module as it was
+    if not callable(found_parse) or not callable(found_translate):
+        msg = "rdflib.plugins.sparql.processor parseQuery and translateQuery must be callable"
+        raise TypeError(msg)
+    parse: Callable[[str], object] = found_parse
+    translate: Callable[[object, object, object], object] = found_translate
     queries: dict[tuple[str, object, str], object] = {}
 
     def cached(tree: object, base: object = None, init_ns: object = None) -> object:
         if not isinstance(tree, _Text):
             return translate(tree, base, init_ns)
-        namespaces: dict[str, object] = (
-            cast("dict[str, object]", init_ns) if init_ns else {}
-        )
+        namespaces: dict[str, object] = {}
+        if isinstance(init_ns, dict):
+            namespaces = init_ns
+        elif init_ns:
+            # a namespace set that is not a dict has no key here: translate it without the cache
+            return translate(parse(tree.text), base, init_ns)
         key = (tree.text, base, repr(sorted(namespaces.items(), key=str)))
         if key not in queries:
             queries[key] = translate(parse(tree.text), base, init_ns)
@@ -74,7 +82,7 @@ def _install() -> tuple[object, object]:
 
 def _restore(parse: object, translate: object) -> None:
     # put the two originals _install gave back into rdflib's processor
-    module = cast("dict[str, object]", vars(processor))
+    module: dict[str, object] = vars(processor)
     module["parseQuery"], module["translateQuery"] = parse, translate
 
 

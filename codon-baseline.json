@@ -153,7 +153,7 @@
  },
  "shaclcache": {
   "as_written": "no module named '__future__'",
-  "stripped": "cannot import name 'cast' from 'typing'"
+  "stripped": "no module named 'rdflib.plugins.sparql'"
  },
  "shaclinc": {
   "as_written": "no module named '__future__'",
