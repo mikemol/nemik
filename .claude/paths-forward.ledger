@@ -10832,3 +10832,31 @@
 2026-12-16T11:30:09Z  interrupt W3036 minted    -         "cachestore _decode builds each triple through three _index calls; a single _triple helper may cut per-triple cost"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2988
 2026-12-16T11:31:41Z  status W2776 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
 2026-12-16T12:06:59Z  status W2777 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T12:08:34Z  status W2778 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T12:28:06Z  interrupt W3037 minted    -         "Answer luthen-observability:W3892: nemik-check Warning on a working card that has no ref under refs/wip or refs/review"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=luthen-observability:W3892
+2026-12-16T12:28:11Z  interrupt W3038 minted    -         "Answer luthen-observability:W3893: admit a card to round.json at mint by its vector band"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=luthen-observability:W3893
+2026-12-16T12:29:31Z  status W2779 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T12:34:29Z  interrupt W3039 minted    -         "history: the two getattr casts become one _asked helper over an annotated object read"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2988
+2026-12-16T12:34:29Z  interrupt W3040 minted    -         "history: the QueueDoc cast in _queue_doc becomes a checked parse of the queue"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2988
+2026-12-16T12:34:29Z  interrupt W3041 minted    -         "serve: the GraphDoc cast at line 1685 becomes a checked read"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2988
+2026-12-16T12:35:10Z  status W3039 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T12:41:16Z  tick  W3040 advanced  unblock   "cachestore landed d5e2f0e8 (gate b39ced1e), history-2 cut (9296a04e, walls 645 to 628, slim equal on the real queue), waiting on host review and the bazel word [reason: github:W120 host warm and cold review of refs/review/w2988-history-2 and its targeted-check word gate the next step (cites github:W120)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T12:58:29Z  status W2780 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T13:21:08Z  status W2781 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T13:29:01Z  status W2782 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T13:55:55Z  tick  W3042 minted    -         "history Waypoint alias claims str or list[str] values; real cards hold numbers and null, so a typed read of weight is false"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W3040
+2026-12-16T14:02:16Z  tick  W3040 advanced  unblock   "history-4 cut (8f98fcce, tree 5bd6dc80) on the host cold rows F1 to F6; replay of 4118 queue blobs equal; W3042 carded; waiting on the host targeted-check word [reason: github:W120 host targeted-check word and gate slot for refs/review/w2988-history-4 gate the next step (cites github:W120)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T14:04:42Z  status W2783 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T14:13:08Z  status W2784 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T14:19:39Z  status W2786 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T14:21:07Z  status W2787 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T14:24:30Z  status W2789 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T14:25:22Z  interrupt W3043 minted    -         "A per-line reader for the ratchet's mypy findings that is not bazel: the ratchet prints counts only"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W3040
+2026-12-16T14:25:49Z  status W2790 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T14:29:35Z  status W2793 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T14:38:27Z  status W3043 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T14:43:12Z  tick  W3040 advanced  unblock   "history-7 bisect read per file: misc 2 stay in queuedoc; history-8 cut; W3043 ask to mtools filed [reason: history-8 check waits on the host's targeted-check word, github:W120 (cites github:W120)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T14:53:35Z  status W2796 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T14:55:29Z  status W2797 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T14:56:59Z  status W2798 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T14:59:12Z  status W2799 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f

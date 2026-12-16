@@ -24,7 +24,7 @@ from dataclasses import dataclass, field
 from datetime import UTC, date, datetime, timedelta
 from itertools import starmap
 from pathlib import Path
-from typing import NamedTuple, TypedDict, cast
+from typing import NamedTuple, TypedDict
 
 from mikemol.procrun.proc import capture_bytes
 
@@ -138,9 +138,18 @@ def is_series(args: argparse.Namespace, *, extra: tuple[str, ...] = ()) -> bool:
         True when any of SERIES_MODES, or of `extra`, is set.
 
     """
-    return any(
-        bool(cast("object", getattr(args, mode))) for mode in SERIES_MODES + extra
-    )
+    return any(_asked(args, mode) for mode in SERIES_MODES + extra)
+
+
+def _asked(args: argparse.Namespace, mode: str) -> bool:
+    """Say whether the option named `mode` is set on the parsed options.
+
+    Returns:
+        True when the option's value is truthy.
+
+    """
+    value: object = getattr(args, mode)
+    return bool(value)
 
 
 def _oldest_first(card: tuple[str, float]) -> float:
@@ -241,17 +250,44 @@ QueueDoc = dict[str, list[Waypoint]]
 # kept for the process and, compressed, under the user cache directory: a later build reads and
 # parses only the blobs it has not seen. Best effort: a cache it cannot write is just a cold read.
 _SLIM: dict[str, QueueDoc] = {}
+# the two keys of a committed queue that the history readers use
+_QUEUE_KEYS = ("waypoints", "residue")
 
 
 def _queue_doc(raw: str | bytes) -> QueueDoc:
     """Parse one committed queue's JSON as the QueueDoc its callers read it as.
 
     Returns:
-        The parsed document; its shape is the writer's, checked by nobody here.
+        The document with the two keys the history readers use, `waypoints` and `residue`, each
+        empty when the file has none; every other key is left out, so a parsed queue is never
+        the empty dict that means "no queue". The values inside a waypoint are the writer's,
+        checked by nobody here.
+
+    Raises:
+        TypeError: the document is not a JSON object, or `waypoints` or `residue` is present and
+            is not a list of objects (the slim cache read treats it as a miss).
 
     """
     value: object = json.loads(raw)
-    return cast("QueueDoc", value)
+    if not isinstance(value, dict):
+        msg = f"queue document is a {type(value).__name__}, not an object"
+        raise TypeError(msg)
+    parts: dict[str, object] = value
+    doc: QueueDoc = {key: [] for key in _QUEUE_KEYS}
+    for key in _QUEUE_KEYS:
+        if key not in parts:
+            continue
+        part = parts[key]
+        if not isinstance(part, list):
+            msg = f"queue key {key} is a {type(part).__name__}, not a list"
+            raise TypeError(msg)
+        items: list[object] = part
+        if not all(isinstance(item, dict) for item in items):
+            msg = f"queue key {key} holds an item that is not an object"
+            raise TypeError(msg)
+        cards: list[Waypoint] = part
+        doc[key] = cards
+    return doc
 
 
 def _slim_path(oid: str) -> Path:
@@ -269,6 +305,8 @@ def _slim_known(oid: str) -> bool:
     except zlib.error:
         return False
     except ValueError:
+        return False
+    except TypeError:
         return False
     return True
 
@@ -2551,7 +2589,7 @@ def live_queue(repo: Path, committed: QueueDoc) -> QueueDoc:
         return committed
     try:
         return queue_at(repo, "HEAD", known=path.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
+    except (OSError, TypeError, ValueError):
         return committed
 
 
@@ -2875,7 +2913,7 @@ def _sweep(window: str, days: int, names: list[str], dirs: dict[str, Path]) -> i
     """
     try:
         lines = sweep_text(window, days, names, dirs, datetime.now(UTC))
-    except ValueError as error:
+    except (TypeError, ValueError) as error:
         sys.stderr.write(f"nemik-history: --sweep: {error}\n")
         return 2
     sys.stdout.write("\n".join(lines) + "\n")
@@ -2943,7 +2981,7 @@ def _replay(window: str, at_spec: str, names: list[str], dirs: dict[str, Path]) 
     """
     try:
         text = replay_text(window, at_spec, names, dirs)
-    except ValueError as error:
+    except (TypeError, ValueError) as error:
         sys.stderr.write(f"nemik-history: --replay: {error}\n")
         return 2
     sys.stdout.write(text + "\n")
@@ -2966,7 +3004,7 @@ def _by_cause(baseline: str, names: list[str], dirs: dict[str, Path]) -> int:
             continue
         try:
             split = None if born_in(dirs[name], spec) else _causes_for(dirs[name], spec)
-        except ValueError as error:
+        except (TypeError, ValueError) as error:
             sys.stderr.write(f"{name}: {error}\n")
             return 2
         if split is not None:
@@ -3009,7 +3047,7 @@ def _compact(baseline: str, names: list[str], dirs: dict[str, Path]) -> int:
         try:
             born = born_in(dirs[name], spec)
             counts = None if born else _counts_for(dirs[name], spec)
-        except ValueError as error:
+        except (TypeError, ValueError) as error:
             sys.stderr.write(f"{name}: {error}\n")
             return 2
         if born:
@@ -3188,7 +3226,7 @@ def _series(args: Opts, names: list[str], dirs: dict[str, Path]) -> int:
         ("oldest", _oldest),
         ("landed_open", _landed_open),
     ):
-        if cast("object", getattr(args, mode)):
+        if _asked(args, mode):
             return run(args, names, dirs)
     now = datetime.now(UTC)
     rolled: dict[str, list[WeeklyRow]] = {}
