@@ -21,8 +21,8 @@ cite).
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING
 
+from nemik._typing import TYPE_CHECKING
 from nemik.index import cards
 
 if TYPE_CHECKING:

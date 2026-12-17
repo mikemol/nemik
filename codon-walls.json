@@ -99,7 +99,6 @@
   "zlib": "reached"
  },
  "catalog": {
-  "TYPE_CHECKING": "reached",
   "hashlib": "reached",
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
@@ -150,7 +149,6 @@
   "urllib.parse": "reached"
  },
  "exportcli": {
-  "TYPE_CHECKING": "reached",
   "argparse": "reached",
   "hashlib": "reached",
   "importlib.metadata": "reached",
@@ -256,7 +254,6 @@
   "weakref": "reached"
  },
  "issues": {
-  "TYPE_CHECKING": "reached",
   "class decorator with arguments": "reached",
   "dataclasses.dataclass": "reached",
   "dataclasses.field": "reached",
@@ -375,7 +372,6 @@
   "tomllib": "reached"
  },
  "projection": {
-  "TYPE_CHECKING": "reached",
   "class decorator with arguments": "reached",
   "dataclasses.dataclass": "reached",
   "dataclasses.field": "reached",
@@ -585,7 +581,6 @@
   "urllib.parse": "reached"
  },
  "trs": {
-  "TYPE_CHECKING": "reached",
   "hashlib": "reached",
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
@@ -701,7 +696,6 @@
   "urllib.parse": "reached"
  },
  "withheld": {
-  "TYPE_CHECKING": "reached",
   "hashlib": "reached",
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",

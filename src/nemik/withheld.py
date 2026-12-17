@@ -16,8 +16,8 @@ content, not losing the dependency). An edge between two withheld items is dropp
 from __future__ import annotations
 
 import json
-from typing import TYPE_CHECKING
 
+from nemik._typing import TYPE_CHECKING
 from nemik.adapter import BASE
 
 if TYPE_CHECKING:

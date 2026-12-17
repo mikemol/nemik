@@ -40,7 +40,6 @@ KEYWORD_ONLY = "syntax error, unexpected ','"
 # until the model (or the operator's ruling, nemik:W2820) covers it.
 KNOWN_GAPS = {
     "adapter": "a guarded collections.abc use the model does not see",
-    "withheld": "a guarded collections.abc use the model does not see",
     "withheldage": "a guarded collections.abc use the model does not see",
     "witnesses": "a class keyword argument, a wall the model has no label for",
     "witnesses_cli": "the package init nemik.__init__ is a wall inside the package",
