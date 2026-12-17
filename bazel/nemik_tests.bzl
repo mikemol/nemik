@@ -234,6 +234,7 @@ TESTS_PY = [
     "tests/test_image_replica.py",
     "tests/test_image_replica_runner.py",
     "tests/test_image_solve.py",
+    "tests/test_impasse.py",
     "tests/test_import_closure.py",
     "tests/test_importer.py",
     "tests/test_importer_options.py",

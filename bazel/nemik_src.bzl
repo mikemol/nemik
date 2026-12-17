@@ -73,6 +73,7 @@ NEMIK_PY = [
     "src/nemik/hostroot_cli.py",
     "src/nemik/icswrite.py",
     "src/nemik/idle.py",
+    "src/nemik/impasse.py",
     "src/nemik/importer.py",
     "src/nemik/inbound_issues.py",
     "src/nemik/index.py",
