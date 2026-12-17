@@ -10930,3 +10930,49 @@
 2026-12-16T23:15:30Z  status W1975 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
 2026-12-16T23:17:38Z  status W1975 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
 2026-12-16T23:22:16Z  status W1975 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-16T23:59:07Z  status W2833 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T00:01:32Z  status W2833 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T00:15:06Z  tick  W3056 advanced  unblock   "dot-3 landed 0c54772 and pushed: the letter readers skip dot-worktrees. W2833 forced arm and fix saved unrun on refs/review/w2833-1. Agreed the courier zone move (mtools:W3034). R766 combined timing not run. No inbound claim: tick-open stopped before the gate on the host word. [reason: host-ordered check and gate of nemik:W3056 took the tick (cites github:W120, W2806, W2988) (cites nemik:W3056, github:W120, W2806, W2988)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T00:16:37Z  status W2897 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T00:16:38Z  status W3056 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T00:17:15Z  status W2897 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T00:17:51Z  status W2897 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T00:22:57Z  status W2834 ready>done writer    "ready -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T00:28:04Z  status W2835 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T00:36:11Z  status W2833 blocked>working writer    "blocked -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T00:36:37Z  tick  W3056 advanced  unblock   "inbound hook measured on the landed tree: exit 0, 243.0 s wall, 231.27 s cpu, no unclaimed asks. W2833 passed green and red arms and is submitted on the host gate word. W2897-2 checked 3 of 3, unlanded. [reason: W2833 gate in flight and the other advanced cards wait on the host (cites github:W120, W2806, W2988, nemik:W2833) (cites github:W120, nemik:W2833, W2833, W2806, W2988)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T00:37:41Z  status W2833 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T00:39:14Z  status W2833 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T01:01:11Z  tick  W1975 advanced  unblock   "carrier stack cut and passed by host review: carrier-2 8b238d89 (W1975, W2897, W2833), unrun. Inbound hook 78.85 s wall, 77.05 s cpu, no unclaimed asks. [reason: waiting on the host check word, which follows luthen's run (cites github:W120, W2806, W2988, nemik:W1975) (cites github:W120, nemik:W1975, W2806, W2988)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T01:05:34Z  status W2847 ready>done writer    "ready -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T01:05:35Z  status W2841 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T01:15:25Z  status W2848 ready>done writer    "ready -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T01:26:14Z  status W1975 blocked>working writer    "blocked -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T01:26:15Z  status W2897 blocked>working writer    "blocked -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T01:26:16Z  status W2833 blocked>working writer    "blocked -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T01:26:36Z  interrupt W3059 minted    -         "Retro: off-round stack W1975, W2833, W2897 left the published round"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W1975
+2026-12-17T01:26:52Z  status W2849 ready>done writer    "ready -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T01:28:33Z  status W2850 ready>done writer    "ready -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T01:40:05Z  status W1975 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T01:40:09Z  status W2897 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T01:40:12Z  status W2833 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T01:46:49Z  status W3059 ready>done writer    "ready -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T01:46:54Z  tick  W1975 advanced  unblock   "carrier-2 gate stopped by the kine guard, nothing landed, holding for a new slot word. No unclaimed asks, inbound hook 318.12 s wall, 311.71 s cpu. W3059 retro answered. [reason: host hold: kine p99 over 1.0, no resubmit until the host sends a slot word (cites github:W120, W2806, W2988, nemik:W1975) (cites github:W120, nemik:W1975, W2806, W2988)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T01:48:17Z  interrupt W3060 minted    -         "Stop-hook ready-work nudge names a card while no tick is open: require an open tick before the named card is worked, with a test (retro R770)"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W1975
+2026-12-17T01:48:22Z  status W3060 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T01:53:14Z  status W1975 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T01:53:15Z  status W2897 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T01:53:17Z  status W2833 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T01:53:30Z  interrupt W3061 minted    -         "Retro: off-round stack W1975, W2833, W2897 left the published round"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W1975
+2026-12-17T01:54:21Z  status W2851 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T01:59:28Z  status W2852 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T02:07:31Z  status W1975 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T02:07:32Z  status W2897 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T02:07:33Z  status W2833 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T02:13:15Z  tick  W2833 advanced  unblock   "carrier-2 refused on test_web_size, fixed as carrier-3 36152944 (graph.js 607 lines), host review PASS, unrun. No unclaimed asks, inbound hook 257.83 s wall, 251.44 s cpu. [reason: waiting on the host check word, which follows luthen's entry (cites github:W120, W2806, W2988, nemik:W2833) (cites github:W120, nemik:W2833, W2806, W2988)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T02:17:13Z  status W1975 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T02:30:00Z  status W2833 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T03:00:39Z  status W1975 blocked>working writer    "blocked -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T03:00:42Z  status W2897 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T03:00:44Z  status W2833 blocked>working writer    "blocked -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T03:02:24Z  tick  W3062 minted    -         "Retro: off-round stack W1975 left the published round"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W1975

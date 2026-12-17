@@ -704,6 +704,33 @@ def test_every_card_label_meets_four_and_a_half_to_one(
     assert low == [], (low, f"page reports core.wasm failed to load: {core_failed}")
 
 
+def test_card_labels_stay_readable_when_core_wasm_fails_to_load(server: str) -> None:
+    """With core.wasm refused, dark-theme card labels still meet 4.5:1 (nemik:W2833)."""
+    with sync_playwright() as p:
+        browser = _launch(p)
+        page = browser.new_page(
+            viewport={"width": 1700, "height": 1250}, color_scheme="dark"
+        )
+
+        def refuse(route: Route) -> None:
+            route.abort()
+
+        page.route("**/core.wasm", refuse)
+        webpage.watch(page)
+        page.goto(server)
+        webpage.until(
+            page,
+            "() => typeof cy !== 'undefined' && cy && cy.nodes('[symbol]').length > 0",
+        )
+        webpage.until(page, "() => !document.getElementById('chainsoff').hidden")
+        page.check("#showDone")
+        _settle(page)
+        pairs = _contrast_pairs(webpage.evaluate_value(page, CONTRAST))
+        browser.close()
+    assert {s for s, _ in pairs} >= {"ready", "blocked", "done"}
+    assert sorted({(s, r) for s, r in pairs if r < WCAG_TEXT_CONTRAST}) == []
+
+
 def test_side_panel_sections_fold_and_the_choice_survives_a_reload(server: str) -> None:
     """Side panel sections fold, and a closed section stays closed after a reload.
 

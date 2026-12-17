@@ -417,8 +417,8 @@ function fitReadable(treemapOn, repos) {
 // has the higher contrast ratio against its rendered fill, so every state colour in either theme clears
 // 4.5:1 without a hand-picked pairing per token. (Tiles and unclaimed placeholders style their own text.)
 const INKS = ["#111111", "#ffffff"];
-// nemik:W829: the luminance is core/text.py through core.wasm (0 without the module).
-function luminance(css) { return coreWasm ? coreWasm.luminance(css) : 0; }
+// nemik:W829: luminance is core/text.py through core.wasm; nemik:W2833: if that fails to load, the WCAG formula here keeps labels readable.
+function luminance(css) { return coreWasm ? coreWasm.luminance(css) : css.match(/[\d.]+/g).slice(0, 3).reduce((s, v, i) => s + [0.2126, 0.7152, 0.0722][i] * (v / 255 <= 0.03928 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4), 0); }
 const contrast = (a, b) => { const [x, y] = [luminance(a), luminance(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 const hexRgb = h => `rgb(${parseInt(h.slice(1, 3), 16)},${parseInt(h.slice(3, 5), 16)},${parseInt(h.slice(5, 7), 16)})`;
 function labelInk() {
