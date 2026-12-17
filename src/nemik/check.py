@@ -62,6 +62,7 @@ from nemik.floorasks import floor_asks, unresolved
 from nemik.hostapply import HOST_REF, load_file
 from nemik.idle import findings as idle_findings
 from nemik.idle import stale_findings as stale_tick_findings
+from nemik.impasse import impasses
 from nemik.index import successors
 from nemik.landings import read_document
 from nemik.letters import (
@@ -76,7 +77,10 @@ from nemik.letters import (
     split_orphans,
 )
 from nemik.marks import MARKS, bad_instants, mark_source, marks_from_text
+from nemik.pacecli import EXPORT_TREE, behind_files, pace_gap
+from nemik.pacepublish import PACE_FILE
 from nemik.packaged import files
+from nemik.paydownrank import paydown_cards
 from nemik.queuefiles import LEDGER, QUEUE, default_root, workstream_files
 from nemik.realize import policy_version, runtime_valid, verdicts
 from nemik.realize import rows as realize_rows
@@ -94,6 +98,7 @@ from nemik.rolling import bound as landing_bound
 from nemik.rolling import counts as landing_counts
 from nemik.rolling import message as rolling_message
 from nemik.rolls import idle_run, stalled
+from nemik.roundfile import no_fill_findings, round_sizes
 from nemik.say import say
 from nemik.shaclinc import identified as shacl_identified
 from nemik.shims.work_cli import in_gate
@@ -103,7 +108,7 @@ from nemik.wake import report as wake_report
 from nemik.workrows import NO_BOUND, ready_stamps, small_done_stamps, upper_quantile
 
 if TYPE_CHECKING:
-    from collections.abc import Iterator
+    from collections.abc import Callable, Iterator
     from datetime import date
 
     from rdflib.term import Node
@@ -121,6 +126,95 @@ STALE_TEXT = (STALE, SUSTAIN_STALE)
 IDLE_STALE_MINUTES = 90  # nemik:W1838: the default bound on a live tick
 IDLE_TICKS = 16  # the default idle run length that warns
 IDLE_OUTCOMES = ["idle"]  # the default outcomes that mean idle
+
+
+def _pace_path() -> Path:
+    """Name the pace file the behind rows are read from, an input of the survey (nemik:W2852).
+
+    Returns:
+        The export tree's pace file.
+
+    """
+    return EXPORT_TREE / PACE_FILE
+
+
+def _pace_gap_findings(root: Path, by_repo: dict[str, list[Finding]]) -> None:
+    """Warn nemik when the fleet's pace cannot be read, so silence never means no impasse.
+
+    Only the fleet root is judged: another root is a test's or a copy's, with no pace of its own.
+    """
+    if root.resolve() != default_root().resolve():
+        return
+    if gap := pace_gap(_pace_path()):
+        by_repo.setdefault("nemik", []).append(("Warning", "--", gap))
+
+
+def add_impasse_warnings(
+    merged: Graph,
+    by_repo: dict[str, list[Finding]],
+    repos: list[str],
+    behind_of: Callable[[str], list[str]] = behind_files,
+) -> None:
+    """Warn a repo behind a ratchet whose paydown only another repo can clear (nemik:W2852).
+
+    The paydown cards are the repo's open cards touching a behind ratchet's file, and the waits
+    are each card's waitsFor targets, except a done or dropped one and the operator. A target
+    with no state, such as a repo named bare or an unread peer's card, is still a wait.
+    `behind_of` names a repo's behind ratchets as `file:<path>` tags; by default it reads the
+    pace file.
+    """
+    behind = [
+        (repo, tag.removeprefix("file:")) for repo in repos for tag in behind_of(repo)
+    ]
+    open_states = (NEMIK.Ready, NEMIK.Working, NEMIK.Blocked)
+    live = {
+        card for state in open_states for card in merged.subjects(OSLC_CM.state, state)
+    }
+    closed = {
+        *merged.subjects(OSLC_CM.state, NEMIK.Done),
+        *merged.subjects(None, NEMIK.Dropped),
+    }
+    waits: dict[str, list[str]] = {}
+    for waiter, _, target in merged.triples((None, NEMIK.waitsFor, None)):
+        # a bare repo's workstream reads `b:`, and the operator's node `operator:`
+        cite = ref(target).removesuffix(":")
+        if target not in closed and cite != "operator":
+            waits.setdefault(ref(waiter), []).append(cite)
+    paydown: dict[str, list[str]] = {}
+    for repo, _ in behind:
+        touches = {
+            ref(card): [str(tag) for tag in merged.objects(card, NEMIK.touches)]
+            for card in live
+            if ref(card).partition(":")[0] == repo
+        }
+        ratchets = [name for owner, name in behind if owner == repo]
+        paydown[repo] = paydown_cards(touches, ratchets)
+    for repo, ratchet, cleared_by in impasses(behind, paydown, waits):
+        text = (
+            f"is behind its paydown rate on {ratchet} and every open card paying a behind "
+            f"ratchet waits on another repo ({', '.join(cleared_by)}): file a paydown card "
+            "this repo can work, or tell those repos the ratchet waits on them"
+        )
+        by_repo.setdefault(repo, []).append(("Warning", "--", text))
+
+
+def _no_fill_findings(
+    round_text: str, merged: Graph, by_repo: dict[str, list[Finding]]
+) -> None:
+    """Warn a repo whose working cards meet or exceed its round's width (nemik:W2636).
+
+    The widths are the card counts of the round file's text; no text, no finding.
+    """
+    working: dict[str, int] = {}
+    for card in merged.subjects(OSLC_CM.state, NEMIK.Working):
+        repo = ref(card).partition(":")[0]
+        working[repo] = working.get(repo, 0) + 1
+    stats = [
+        (repo, size, working.get(repo, 0), 0)
+        for repo, size in round_sizes(round_text).items()
+    ]
+    for repo, text in no_fill_findings(stats):
+        by_repo.setdefault(repo, []).append(("Warning", "--", text))
 
 
 def idle_declared(text: str) -> tuple[int, list[str]]:
@@ -1195,9 +1289,14 @@ def _letter_findings(
 
 
 def _fleet_checks(
-    root: Path, merged: Graph, by_repo: dict[str, list[Finding]], repos: list[str]
+    root: Path,
+    merged: Graph,
+    by_repo: dict[str, list[Finding]],
+    repos: list[str],
+    round_text: str = "",
 ) -> None:
     """Run the fleet checks that read the merged graph and add their findings to `by_repo`."""
+    _no_fill_findings(round_text, merged, by_repo)
     _cycle_findings(merged, by_repo)
     weights_toml = files("nemik.data").joinpath("rank-weights.toml").read_text()
     _saturation_findings(
@@ -1212,6 +1311,9 @@ def _fleet_checks(
     _sla_findings(
         merged, by_repo, _declared_int(weights_toml, "sla", "cross_repo_ticks", 48)
     )
+    # nemik:W2852: a ratchet impasse only another repo can clear (W2616).
+    add_impasse_warnings(merged, by_repo, repos)
+    _pace_gap_findings(root, by_repo)
     # nemik:W577: a loop that ticks idle with nothing workable is told to disarm or name its wait.
     _add_notes(by_repo, idle_notes(root, merged, repos, weights_toml))
     # nemik:W1997: a card waiting on a blocker that keeps landing, from the landings document.
@@ -1239,6 +1341,7 @@ def survey(
     *,
     check: bool = True,
     gate: str = "mark",
+    round_text: str = "",
 ) -> Iterator[tuple[str, Graph | None, list[Finding]]]:
     """Yield (repo, graph, findings) per queue; graph is None when mtools refuses the file.
 
@@ -1255,6 +1358,9 @@ def survey(
     nemik:W783: `gate` is "mark" to ask mikemol-commit which cards a commit stack names (a spawn,
     for the CLIs that run beside the committer) and anything else to skip it: nemik-serve never
     starts a process, so it passes "".
+
+    nemik:W2636: `round_text` is the round file's text; a repo whose working cards fill its round
+    is warned, and "" warns nobody.
 
     Yields:
         One (repo, graph, findings) row per queue.
@@ -1278,7 +1384,7 @@ def survey(
         return
     by_repo = _shacl_by_repo(root, merged, graphs)
     lap("shacl")
-    _fleet_checks(root, merged, by_repo, list(graphs))
+    _fleet_checks(root, merged, by_repo, list(graphs), round_text)
     lap("fleet_checks")
     for repo, g in graphs.items():
         if g is None:
@@ -1594,7 +1700,7 @@ def _content_of(path: Path) -> bytes:
         return b""
 
 
-def survey_inputs(root: Path, *, digest: bool) -> list[bytes]:
+def survey_inputs(root: Path, *, digest: bool, round_text: str = "") -> list[bytes]:
     """Name what a fleet survey's answer rests on (nemik:W763, W765).
 
     The answer is a function of nemik's own code and data, each queue file and its ledger, the
@@ -1609,13 +1715,13 @@ def survey_inputs(root: Path, *, digest: bool) -> list[bytes]:
 
     """
     here = Path(__file__).resolve().parent
-    parts = [b"digest" if digest else b"full"]
+    parts = [b"digest" if digest else b"full", round_text.encode()]
     parts.extend(
         path.read_bytes()
         for path in sorted(here.rglob("*"))
         if path.suffix in CODE_SUFFIXES and path.is_file()
     )
-    outside = [root / name for name in ROOT_READS]
+    outside = [_pace_path(), *(root / name for name in ROOT_READS)]
     for repo, state in workstream_files(root, QUEUE):
         parts.append(repo.encode())
         parts.extend(_content_of(kept) for kept in (state, state.with_name(LEDGER)))
@@ -1654,7 +1760,9 @@ def finding_lines(
     return lines, int(violates)
 
 
-def survey_lines(root: Path, *, digest: bool) -> tuple[list[str], int, Graph]:
+def survey_lines(
+    root: Path, *, digest: bool, round_text: str = ""
+) -> tuple[list[str], int, Graph]:
     """Run the fleet survey and print-ready lines for it.
 
     Returns:
@@ -1663,7 +1771,7 @@ def survey_lines(root: Path, *, digest: bool) -> tuple[list[str], int, Graph]:
     """
     lines: list[str] = []
     merged, failed = bind(Graph()), 0
-    for repo, g, findings in survey(root):
+    for repo, g, findings in survey(root, round_text=round_text):
         said, bad = finding_lines(repo, findings, digest=digest)
         lines.extend(said)
         failed += bad
@@ -1672,7 +1780,9 @@ def survey_lines(root: Path, *, digest: bool) -> tuple[list[str], int, Graph]:
     return lines, failed, merged
 
 
-def cached_survey(root: Path, *, digest: bool) -> tuple[list[str], int]:
+def cached_survey(
+    root: Path, *, digest: bool, round_text: str = ""
+) -> tuple[list[str], int]:
     """Answer the fleet survey from the last run when none of its inputs changed (nemik:W763).
 
     Only the real fleet root is kept, as survey does for its caches. The answer is held with the
@@ -1685,9 +1795,11 @@ def cached_survey(root: Path, *, digest: bool) -> tuple[list[str], int]:
 
     """
     if root.resolve() != default_root().resolve():
-        lines, failed, _ = survey_lines(root, digest=digest)
+        lines, failed, _ = survey_lines(root, digest=digest, round_text=round_text)
         return lines, failed
-    key = cachestore.content_key(survey_inputs(root, digest=digest))
+    key = cachestore.content_key(
+        survey_inputs(root, digest=digest, round_text=round_text)
+    )
     path = cachestore.user_dir() / DIGEST_FILE
     try:
         held: object = json.loads(path.read_text(encoding="utf-8"))
@@ -1698,7 +1810,7 @@ def cached_survey(root: Path, *, digest: bool) -> tuple[list[str], int]:
         said, bad = doc.get("lines"), doc.get("failed")
         if isinstance(said, list) and isinstance(bad, int):
             return [str(line) for line in said], bad
-    lines, failed, _ = survey_lines(root, digest=digest)
+    lines, failed, _ = survey_lines(root, digest=digest, round_text=round_text)
     payload: dict[str, object] = {"key": key, "lines": lines, "failed": failed}
     body = json.dumps(payload)
     try:
@@ -1797,7 +1909,12 @@ def summary_line(found: list[str], failed: int) -> str:
 
 
 def run_survey(
-    root: Path, *, digest: bool, dump: Path | None, since: str | None = None
+    root: Path,
+    *,
+    digest: bool,
+    dump: Path | None,
+    since: str | None = None,
+    round_text: str = "",
 ) -> int:
     """Print the provenance and the fleet survey, and give the failure count (nemik:W763, W766).
 
@@ -1811,10 +1928,10 @@ def run_survey(
     """
     lines = list(provenance(root))
     if dump:
-        found, failed, merged = survey_lines(root, digest=digest)
+        found, failed, merged = survey_lines(root, digest=digest, round_text=round_text)
         merged.serialize(destination=dump, format="turtle")
     else:
-        found, failed = cached_survey(root, digest=digest)
+        found, failed = cached_survey(root, digest=digest, round_text=round_text)
     lines.extend(found)
     if since:
         lines = unseen(lines, Path(since))
@@ -1837,6 +1954,7 @@ class Options(argparse.Namespace):
     older_than: int | None
     apply: bool
     report: str | None
+    round_file: Path | None
     digest: bool
     since: str | None
 
@@ -2014,6 +2132,13 @@ def main(argv: list[str] | None = None) -> None:
         help="print only what changed since the digest saved in FILE, then a count of the "
         "unchanged lines, and save this digest there; one file per reader (nemik:W766)",
     )
+    ap.add_argument(
+        "--round-file",
+        type=Path,
+        metavar="PATH",
+        help="the round file nemik-rank wrote; a repo whose working cards meet or exceed its "
+        "round's width is warned (nemik:W2636). Without it, no such warning",
+    )
     args = ap.parse_args(argv, namespace=Options())
     if args.realizability:
         sys.exit(_realizability(args.root))
@@ -2035,7 +2160,14 @@ def main(argv: list[str] | None = None) -> None:
 
     digest: bool = args.digest
     try:
-        failed = run_survey(args.root, digest=digest, dump=args.dump, since=args.since)
+        drawn = args.round_file.read_text(encoding="utf-8") if args.round_file else ""
+        failed = run_survey(
+            args.root,
+            digest=digest,
+            dump=args.dump,
+            since=args.since,
+            round_text=drawn,
+        )
     except (OSError, ValueError, TypeError, KeyError, RuntimeError) as error:
         # nemik:W1031: a crash is a cause too; name it on stdout, where the parser reads
         sys.stdout.write(f"NEMIK-CHECK error: {type(error).__name__}: {error}\n")

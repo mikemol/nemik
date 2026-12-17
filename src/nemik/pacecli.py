@@ -199,6 +199,31 @@ def behind_files(repo: str) -> list[str]:
     ]
 
 
+def pace_gap(path: Path) -> str:
+    """Say why a pace file cannot judge every ratchet, so an unread one never reads as fine.
+
+    Args:
+        path: The pace file.
+
+    Returns:
+        "" when the file reads and no row is unknown; else what cannot be judged.
+
+    """
+    try:
+        _, _, rows = read_pace(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return f"the pace file {path} could not be read: no ratchet impasse is judged"
+    unknown = [
+        f"{repo} {ratchet}" for repo, ratchet, state, _, _ in rows if state == UNKNOWN
+    ]
+    if not unknown:
+        return ""
+    return (
+        f"{len(unknown)} ratchet(s) are unknown in the pace file and not judged for an "
+        f"impasse, among them {', '.join(unknown[:5])}"
+    )
+
+
 def _repo_in(words: list[str]) -> str:
     """Find the repo a --pace command line names: its first word that is not an option.
 

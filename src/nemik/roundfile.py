@@ -44,6 +44,51 @@ def round_text(as_of: str, rounds: list[Taken]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def round_sizes(text: str) -> dict[str, int]:
+    """Count each repo's cards in a round file written by round_text.
+
+    Args:
+        text: The round file's text.
+
+    Returns:
+        The number of round cards per repo, from the lines that start with the repo key; the
+        head line and any other line count for nothing.
+
+    """
+    key = '{"repo": "'
+    sizes: dict[str, int] = {}
+    for line in text.splitlines():
+        if line.startswith(key):
+            repo = line[len(key) :].split('"')[0]
+            sizes[repo] = sizes.get(repo, 0) + 1
+    return sizes
+
+
+def no_fill_findings(stats: list[Stat]) -> list[tuple[str, str]]:
+    """Name each repo whose working cards meet or exceed its round's width (nemik:W2636).
+
+    Such a round is all working cards, so no ready card fills it: the repo's work is in flight
+    inventory the round cannot rank past.
+
+    Args:
+        stats: (repo, round size, working cards, working cards outside the round) per repo.
+
+    Returns:
+        (repo, the warning text with the working count and the width), in the order given. A repo
+        working nothing is never named, whatever its width.
+
+    """
+    found: list[tuple[str, str]] = []
+    for repo, size, working, _outside in stats:
+        if working > 0 and working >= size:
+            text = (
+                f"{working} working card(s) against a round width {size} leave no ready "
+                "fill: the round is all in-flight work"
+            )
+            found.append((repo, text))
+    return found
+
+
 def drift_text(outside: int, working: int) -> str:
     """Write the share of the working set that lies outside the round.
 

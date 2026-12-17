@@ -78,7 +78,8 @@ def test_an_unchanged_fleet_is_surveyed_once(
     root = _root(tmp_path)
     calls: list[int] = []
 
-    def survey(_root: Path, *, digest: bool) -> tuple[list[str], int, Graph]:
+    def survey(_root: Path, **options: object) -> tuple[list[str], int, Graph]:
+        digest = options["digest"] is True
         calls.append(int(digest))
         return ["OK        a"], 0, Graph()
 
