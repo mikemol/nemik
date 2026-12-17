@@ -363,7 +363,6 @@
   "tempfile": "reached"
  },
  "pendingdeliver": {
-  "TYPE_CHECKING": "reached",
   "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
   "datetime": "reached",
@@ -695,7 +694,6 @@
   "weakref": "reached"
  },
  "wcagjudge": {
-  "TYPE_CHECKING": "reached",
   "bare '*,' keyword-only marker": "reached",
   "datetime": "reached",
   "http.client": "reached",
@@ -722,7 +720,6 @@
   "urllib.parse": "reached"
  },
  "witnesses": {
-  "TYPE_CHECKING": "reached",
   "bare '*,' keyword-only marker": "reached",
   "datetime": "reached",
   "http.client": "reached",

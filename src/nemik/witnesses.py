@@ -25,12 +25,13 @@ import time
 import urllib.parse
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import TYPE_CHECKING, TypedDict
+from typing import TypedDict
 
 from mikemol.pathsforward.opa_eval import OpaUnavailableError, resolve
 from mikemol.procrun.proc import capture
 
 from nemik import edgeletters
+from nemik._typing import TYPE_CHECKING
 from nemik.delivery import owed, stamp
 from nemik.flags import command_line, parse_flags
 from nemik.hostapply import fact, load
