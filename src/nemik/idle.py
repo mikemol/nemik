@@ -19,8 +19,8 @@ from __future__ import annotations
 import json
 import time
 from pathlib import Path
-from typing import TYPE_CHECKING
 
+from nemik._typing import TYPE_CHECKING
 from nemik.adapter import BASE, NEMIK, OSLC_CM, ledger_rows, tick_outcomes
 from nemik.tomlview import table
 

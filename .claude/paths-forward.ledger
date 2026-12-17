@@ -10976,3 +10976,35 @@
 2026-12-17T03:00:42Z  status W2897 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
 2026-12-17T03:00:44Z  status W2833 blocked>working writer    "blocked -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
 2026-12-17T03:02:24Z  tick  W3062 minted    -         "Retro: off-round stack W1975 left the published round"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W1975
+2026-12-17T03:02:29Z  tick  W2833 advanced  unblock   "carrier-3 36152944 (W1975, W2897, W2833) submitted to the gate on github:W120's slot word, over 0c547723, verdict pending. Inbound hook at tick-open: wall 175.19s cpu 168.97s. [reason: one token spender and a gate in flight: carrier-3 is gating, no other work until its verdict (cites github:W120, W2806, W2988) (cites github:W120, W2806, W2988)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T03:04:35Z  status W2853 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T03:24:35Z  status W2854 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T03:27:06Z  status W2833 working>done writer    "working -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T03:27:07Z  status W2897 working>done writer    "working -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T03:27:08Z  status W1975 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T03:27:31Z  status W2854 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T03:36:39Z  status W2855 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T03:40:39Z  tick  W2855 advanced  unblock   "W2851, W2854 and W2855 are in refs/review/w2851-w2855 6d5ccacd over c8ee0e06, unchecked. waitemit and calendar-write both ran the full check and discarded it. Inbound hook at tick-open: wall 400.14s cpu 373.95s. [reason: waiting on the host for a diff read and a check or gate word, and luthen has the slot (cites github:W120, W2806, W2988) (cites github:W120, W2806, W2988)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T03:45:35Z  status W1975 ready>blocked writer    "ready -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T03:46:27Z  status W2851 blocked>working writer    "blocked -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T03:46:28Z  status W2854 blocked>working writer    "blocked -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T03:46:29Z  status W2855 blocked>working writer    "blocked -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T03:48:30Z  status W2851 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T03:48:31Z  status W2854 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T03:48:32Z  status W2855 working>ready writer    "working -> ready"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T03:48:54Z  status W2851 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T03:48:55Z  status W2854 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T03:48:57Z  status W2855 ready>working writer    "ready -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T03:50:11Z  status W1975 blocked>working writer    "blocked -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T03:50:25Z  interrupt W3063 minted    -         "Retro: off-round stack W1975, W2851, W2854, W2855 left the published round"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W1975
+2026-12-17T03:52:33Z  status W2856 ready>done writer    "ready -> done"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T03:53:34Z  interrupt W3064 minted    -         "Before a gate submit, run the pre-commit cheap checks (tools/nemik_src.py lists, the paydown door) over the stack tree so a refusal is found without spending the host gate slot (due 2026-12-23, host)"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f  evidence=W2851
+2026-12-17T04:01:26Z  status W2851 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T04:01:28Z  status W2854 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T04:01:30Z  status W2855 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T04:01:32Z  status W1975 working>blocked writer    "working -> blocked"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T04:11:03Z  tick  W3064 advanced  unblock   "Four trees of refs/review/w2851-lint 4b55adaa pass the generated-list and rebaseline checks, host passed the diff read, no check word yet. Inbound hook at tick-open: wall 403.96s cpu 391.96s. [reason: waiting on the host check word while luthen holds the slot (cites github:W120, W2806, W2988) (cites github:W120, W2806, W2988)]"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T04:36:57Z  status W2851 blocked>working writer    "blocked -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T04:36:58Z  status W2854 blocked>working writer    "blocked -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T04:36:59Z  status W2855 blocked>working writer    "blocked -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f
+2026-12-17T04:37:00Z  status W1975 blocked>working writer    "blocked -> working"  session=ca6f3699-66ac-4ffa-a3ca-6ececbab791f

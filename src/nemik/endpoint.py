@@ -19,10 +19,10 @@ import json
 import os
 import sys
 import urllib.parse
-from typing import TYPE_CHECKING
 
 from mikemol.procrun.proc import Completed, TimeoutExpired, capture
 
+from nemik._typing import TYPE_CHECKING
 from nemik.queuefiles import default_root
 
 if TYPE_CHECKING:

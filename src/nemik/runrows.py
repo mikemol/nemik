@@ -20,12 +20,12 @@ from __future__ import annotations
 import json
 import re
 from datetime import datetime
-from typing import TYPE_CHECKING
 
 from rdflib import RDF, Graph, Literal, URIRef
 from rdflib.namespace import PROV, RDFS, XSD
 
 from nemik import packaged
+from nemik._typing import TYPE_CHECKING
 from nemik.adapter import BASE, NEMIK, bind, stray_words
 
 if TYPE_CHECKING:

@@ -3,7 +3,7 @@
 
 state file: `.claude/paths-forward.json`
 
-counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f654ea8204bfc73c`
+counter 3064 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:4aa22574914d6279`
 
 | # | symbol | status |
 |---|---|---|
@@ -16,1190 +16,1190 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
 | 7 | W2672 | working |
 | 8 | W2896 | working |
 | 9 | W2901 | working |
-| 10 | W1975 | ready |
-| 11 | W2988 | ready |
-| 12 | W2958 | ready |
-| 13 | W2853 | ready |
-| 14 | W2857 | ready |
-| 15 | W2858 | ready |
-| 16 | W2865 | ready |
-| 17 | W2866 | ready |
-| 18 | W2867 | ready |
-| 19 | W2878 | ready |
-| 20 | W2890 | ready |
-| 21 | W2893 | ready |
-| 22 | W2894 | ready |
-| 23 | W2905 | ready |
-| 24 | W2906 | ready |
-| 25 | W2910 | ready |
-| 26 | W2911 | ready |
-| 27 | W2929 | ready |
-| 28 | W2930 | ready |
-| 29 | W2931 | ready |
-| 30 | W2940 | ready |
-| 31 | W2941 | ready |
-| 32 | W2942 | ready |
-| 33 | W2952 | ready |
-| 34 | W2960 | ready |
-| 35 | W2961 | ready |
-| 36 | W2962 | ready |
-| 37 | W2965 | ready |
-| 38 | W2966 | ready |
-| 39 | W3000 | ready |
-| 40 | W3001 | ready |
-| 41 | W3002 | ready |
-| 42 | W3044 | ready |
-| 43 | W3045 | ready |
-| 44 | W3046 | ready |
-| 45 | W3047 | ready |
-| 46 | W3048 | ready |
-| 47 | W2833 | ready |
-| 48 | W2886 | ready |
-| 49 | W2889 | ready |
-| 50 | W2912 | ready |
-| 51 | W2913 | ready |
-| 52 | W2914 | ready |
-| 53 | W2917 | ready |
-| 54 | W2918 | ready |
-| 55 | W2921 | ready |
-| 56 | W2922 | ready |
-| 57 | W2957 | ready |
-| 58 | W2972 | ready |
-| 59 | W2990 | ready |
-| 60 | W2991 | ready |
-| 61 | W2992 | ready |
-| 62 | W2994 | ready |
-| 63 | W2995 | ready |
-| 64 | W2996 | ready |
-| 65 | W3004 | ready |
-| 66 | W3018 | ready |
-| 67 | W3019 | ready |
-| 68 | W3020 | ready |
-| 69 | W3021 | ready |
-| 70 | W3023 | ready |
-| 71 | W3027 | ready |
-| 72 | W3028 | ready |
-| 73 | W3031 | ready |
-| 74 | W3037 | ready |
-| 75 | W3038 | ready |
-| 76 | W3051 | ready |
-| 77 | W3055 | ready |
-| 78 | W2854 | ready |
-| 79 | W2855 | ready |
-| 80 | W2856 | ready |
-| 81 | W2862 | ready |
-| 82 | W2863 | ready |
-| 83 | W2875 | ready |
-| 84 | W2876 | ready |
-| 85 | W2879 | ready |
-| 86 | W2880 | ready |
-| 87 | W2881 | ready |
-| 88 | W2883 | ready |
-| 89 | W2884 | ready |
-| 90 | W2885 | ready |
-| 91 | W2888 | ready |
-| 92 | W2892 | ready |
-| 93 | W2895 | ready |
-| 94 | W2897 | ready |
-| 95 | W2898 | ready |
-| 96 | W2899 | ready |
-| 97 | W2900 | ready |
-| 98 | W2902 | ready |
-| 99 | W2903 | ready |
-| 100 | W2915 | ready |
-| 101 | W2916 | ready |
-| 102 | W2919 | ready |
-| 103 | W2923 | ready |
-| 104 | W2924 | ready |
-| 105 | W2927 | ready |
-| 106 | W2928 | ready |
-| 107 | W2933 | ready |
-| 108 | W2934 | ready |
-| 109 | W2935 | ready |
-| 110 | W2943 | ready |
-| 111 | W2944 | ready |
-| 112 | W2945 | ready |
-| 113 | W2946 | ready |
-| 114 | W2947 | ready |
-| 115 | W2948 | ready |
-| 116 | W2949 | ready |
-| 117 | W2953 | ready |
-| 118 | W2954 | ready |
-| 119 | W2956 | ready |
-| 120 | W2971 | ready |
-| 121 | W2973 | ready |
-| 122 | W2978 | ready |
-| 123 | W2979 | ready |
-| 124 | W2980 | ready |
-| 125 | W2981 | ready |
-| 126 | W2984 | ready |
-| 127 | W2985 | ready |
-| 128 | W2987 | ready |
-| 129 | W2993 | ready |
-| 130 | W2997 | ready |
-| 131 | W3003 | ready |
-| 132 | W3005 | ready |
-| 133 | W3006 | ready |
-| 134 | W3007 | ready |
-| 135 | W3008 | ready |
-| 136 | W3009 | ready |
-| 137 | W3010 | ready |
-| 138 | W3012 | ready |
-| 139 | W3015 | ready |
-| 140 | W3016 | ready |
-| 141 | W3017 | ready |
-| 142 | W3022 | ready |
-| 143 | W3029 | ready |
-| 144 | W3030 | ready |
-| 145 | W3032 | ready |
-| 146 | W3033 | ready |
-| 147 | W3034 | ready |
-| 148 | W3035 | ready |
-| 149 | W3036 | ready |
-| 150 | W3042 | ready |
-| 151 | W3050 | ready |
-| 152 | W3054 | ready |
-| 153 | W3056 | ready |
-| 154 | W3057 | ready |
-| 155 | W3061 | ready |
-| 156 | W1139 | blocked |
-| 157 | W1075 | blocked |
-| 158 | W1048 | blocked |
-| 159 | W1098 | blocked |
-| 160 | W1325 | blocked |
-| 161 | W1179 | blocked |
-| 162 | W1141 | blocked |
-| 163 | W1106 | blocked |
-| 164 | W1128 | blocked |
-| 165 | W902 | blocked |
-| 166 | W1028 | blocked |
-| 167 | W1257 | blocked |
-| 168 | W1215 | blocked |
-| 169 | W913 | blocked |
-| 170 | W1258 | blocked |
-| 171 | W1272 | blocked |
-| 172 | W976 | blocked |
-| 173 | W1169 | blocked |
-| 174 | W1016 | blocked |
-| 175 | W1022 | blocked |
-| 176 | W1515 | blocked |
-| 177 | W1042 | blocked |
-| 178 | W1026 | blocked |
-| 179 | W1020 | blocked |
-| 180 | W910 | blocked |
-| 181 | W1007 | blocked |
-| 182 | W1008 | blocked |
-| 183 | W1009 | blocked |
-| 184 | W1764 | blocked |
-| 185 | W1969 | blocked |
-| 186 | W1847 | blocked |
-| 187 | W1923 | blocked |
-| 188 | W1002 | blocked |
-| 189 | W846 | blocked |
-| 190 | W1763 | blocked |
-| 191 | W1765 | blocked |
-| 192 | W1766 | blocked |
-| 193 | W1768 | blocked |
-| 194 | W1767 | blocked |
-| 195 | W1032 | blocked |
-| 196 | W1812 | blocked |
-| 197 | W1877 | blocked |
-| 198 | W1487 | blocked |
-| 199 | W1488 | blocked |
-| 200 | W1489 | blocked |
-| 201 | W1879 | blocked |
-| 202 | W1878 | blocked |
-| 203 | W1926 | blocked |
-| 204 | W1769 | blocked |
-| 205 | W994 | blocked |
-| 206 | W1770 | blocked |
-| 207 | W1815 | blocked |
-| 208 | W1773 | blocked |
-| 209 | W1893 | blocked |
-| 210 | W1843 | landed |
-| 211 | W1897 | landed |
-| 212 | W1799 | blocked |
-| 213 | W1948 | landed |
-| 214 | W1813 | blocked |
-| 215 | W1814 | blocked |
-| 216 | W1968 | blocked |
-| 217 | W1937 | blocked |
-| 218 | W1904 | blocked |
-| 219 | W1859 | blocked |
-| 220 | W1771 | blocked |
-| 221 | W1894 | blocked |
-| 222 | W1973 | blocked |
-| 223 | W1818 | blocked |
-| 224 | W1964 | blocked |
-| 225 | W1967 | blocked |
-| 226 | W1772 | blocked |
-| 227 | W1940 | blocked |
-| 228 | W1907 | blocked |
-| 229 | W1895 | blocked |
-| 230 | W1939 | blocked |
-| 231 | W1938 | landed |
-| 232 | W1965 | blocked |
-| 233 | W1905 | blocked |
-| 234 | W1783 | blocked |
-| 235 | W1906 | blocked |
-| 236 | W1966 | blocked |
-| 237 | W1774 | blocked |
-| 238 | W1899 | blocked |
-| 239 | W1830 | blocked |
-| 240 | W1817 | blocked |
-| 241 | W1782 | blocked |
-| 242 | W750 | blocked |
-| 243 | W1816 | blocked |
-| 244 | W1890 | landed |
-| 245 | W1873 | blocked |
-| 246 | W1831 | blocked |
-| 247 | W1832 | blocked |
-| 248 | W1876 | blocked |
-| 249 | W1796 | blocked |
-| 250 | W1898 | blocked |
-| 251 | W1891 | blocked |
-| 252 | W1838 | blocked |
-| 253 | W1819 | blocked |
-| 254 | W1972 | blocked |
-| 255 | W1892 | blocked |
-| 256 | W1963 | blocked |
-| 257 | W1872 | blocked |
-| 258 | W1918 | blocked |
-| 259 | W1826 | blocked |
-| 260 | W1930 | blocked |
-| 261 | W1884 | blocked |
-| 262 | W1870 | blocked |
-| 263 | W1875 | blocked |
-| 264 | W1836 | blocked |
-| 265 | W1936 | landed |
-| 266 | W1961 | blocked |
-| 267 | W1896 | blocked |
-| 268 | W1806 | blocked |
-| 269 | W1957 | blocked |
-| 270 | W1778 | blocked |
-| 271 | W1902 | blocked |
-| 272 | W1922 | blocked |
-| 273 | W1974 | blocked |
-| 274 | W1827 | blocked |
-| 275 | W1837 | blocked |
-| 276 | W1834 | blocked |
-| 277 | W1809 | blocked |
-| 278 | W1921 | blocked |
-| 279 | W1820 | blocked |
-| 280 | W1962 | blocked |
-| 281 | W1811 | blocked |
-| 282 | W986 | blocked |
-| 283 | W1775 | blocked |
-| 284 | W1900 | blocked |
-| 285 | W1789 | blocked |
-| 286 | W1920 | blocked |
-| 287 | W1810 | blocked |
-| 288 | W1776 | blocked |
-| 289 | W1955 | blocked |
-| 290 | W1954 | blocked |
-| 291 | W1784 | blocked |
-| 292 | W1835 | blocked |
-| 293 | W1779 | blocked |
-| 294 | W1798 | blocked |
-| 295 | W1903 | blocked |
-| 296 | W1956 | landed |
-| 297 | W1960 | blocked |
-| 298 | W1925 | blocked |
-| 299 | W1828 | blocked |
-| 300 | W1777 | blocked |
-| 301 | W1797 | blocked |
-| 302 | W1845 | blocked |
-| 303 | W1901 | blocked |
-| 304 | W1825 | blocked |
-| 305 | W1959 | blocked |
-| 306 | W1833 | blocked |
-| 307 | W1924 | blocked |
-| 308 | W1880 | blocked |
-| 309 | W1829 | blocked |
-| 310 | W1823 | blocked |
-| 311 | W1785 | blocked |
-| 312 | W1911 | blocked |
-| 313 | W1912 | blocked |
-| 314 | W1883 | blocked |
-| 315 | W1821 | blocked |
-| 316 | W1857 | blocked |
-| 317 | W1824 | blocked |
-| 318 | W1881 | blocked |
-| 319 | W1888 | blocked |
-| 320 | W1822 | blocked |
-| 321 | W1839 | landed |
-| 322 | W1916 | landed |
-| 323 | W1841 | blocked |
-| 324 | W1802 | blocked |
-| 325 | W1801 | blocked |
-| 326 | W1865 | blocked |
-| 327 | W1807 | blocked |
-| 328 | W1885 | blocked |
-| 329 | W1868 | blocked |
-| 330 | W1780 | blocked |
-| 331 | W1886 | blocked |
-| 332 | W1928 | blocked |
-| 333 | W1882 | blocked |
-| 334 | W1803 | blocked |
-| 335 | W1889 | blocked |
-| 336 | W1866 | blocked |
-| 337 | W1781 | blocked |
-| 338 | W1945 | blocked |
-| 339 | W1790 | blocked |
-| 340 | W1887 | blocked |
-| 341 | W1932 | blocked |
-| 342 | W1804 | blocked |
-| 343 | W1861 | blocked |
-| 344 | W1800 | blocked |
-| 345 | W1860 | blocked |
-| 346 | W1935 | blocked |
-| 347 | W1808 | blocked |
-| 348 | W1863 | blocked |
-| 349 | W1864 | blocked |
-| 350 | W1942 | blocked |
-| 351 | W1792 | blocked |
-| 352 | W1136 | blocked |
-| 353 | W1805 | blocked |
-| 354 | W1862 | blocked |
-| 355 | W1056 | blocked |
-| 356 | W1867 | blocked |
-| 357 | W1933 | blocked |
-| 358 | W1927 | blocked |
-| 359 | W1787 | blocked |
-| 360 | W1941 | blocked |
-| 361 | W1786 | blocked |
-| 362 | W1946 | blocked |
-| 363 | W1187 | blocked |
-| 364 | W1108 | blocked |
-| 365 | W1929 | blocked |
-| 366 | W1931 | blocked |
-| 367 | W1944 | blocked |
-| 368 | W1788 | blocked |
-| 369 | W1277 | blocked |
-| 370 | W1280 | blocked |
-| 371 | W1934 | blocked |
-| 372 | W1793 | blocked |
-| 373 | W1947 | blocked |
-| 374 | W1791 | blocked |
-| 375 | W1951 | blocked |
-| 376 | W1795 | blocked |
-| 377 | W1853 | blocked |
-| 378 | W534 | blocked |
-| 379 | W1950 | blocked |
-| 380 | W1794 | blocked |
-| 381 | W508 | blocked |
-| 382 | W516 | blocked |
-| 383 | W1909 | blocked |
-| 384 | W1910 | blocked |
-| 385 | W1854 | blocked |
-| 386 | W352 | blocked |
-| 387 | W353 | blocked |
-| 388 | W1851 | blocked |
-| 389 | W1913 | blocked |
-| 390 | W1855 | blocked |
-| 391 | W500 | blocked |
-| 392 | W1914 | blocked |
-| 393 | W1908 | blocked |
-| 394 | W1917 | blocked |
-| 395 | W1915 | blocked |
-| 396 | W511 | blocked |
-| 397 | W188 | blocked |
-| 398 | W224 | blocked |
-| 399 | W1184 | blocked |
-| 400 | W47 | blocked |
-| 401 | W1038 | blocked |
-| 402 | W1052 | blocked |
-| 403 | W1079 | blocked |
-| 404 | W1178 | blocked |
-| 405 | W1244 | blocked |
-| 406 | W1347 | blocked |
-| 407 | W1518 | blocked |
-| 408 | W1661 | blocked |
-| 409 | W1760 | blocked |
-| 410 | W461 | blocked |
-| 411 | W491 | blocked |
-| 412 | W1070 | blocked |
-| 413 | W1175 | blocked |
-| 414 | W1225 | blocked |
-| 415 | W1226 | blocked |
-| 416 | W1249 | blocked |
-| 417 | W1276 | blocked |
-| 418 | W1399 | blocked |
-| 419 | W1568 | blocked |
-| 420 | W1648 | blocked |
-| 421 | W490 | blocked |
-| 422 | W2467 | blocked |
-| 423 | W1694 | blocked |
-| 424 | W2475 | blocked |
-| 425 | W1698 | blocked |
-| 426 | W1705 | blocked |
-| 427 | W2807 | blocked |
-| 428 | W2476 | blocked |
-| 429 | W1736 | blocked |
-| 430 | W2034 | blocked |
-| 431 | W1731 | blocked |
-| 432 | W2384 | blocked |
-| 433 | W2457 | blocked |
-| 434 | W2466 | blocked |
-| 435 | W1700 | blocked |
-| 436 | W1712 | blocked |
-| 437 | W1717 | blocked |
-| 438 | W1750 | blocked |
-| 439 | W2464 | blocked |
-| 440 | W2469 | blocked |
-| 441 | W2650 | blocked |
-| 442 | W581 | blocked |
-| 443 | W925 | blocked |
-| 444 | W1740 | blocked |
-| 445 | W1979 | blocked |
-| 446 | W1986 | blocked |
-| 447 | W1994 | blocked |
-| 448 | W2127 | blocked |
-| 449 | W2196 | blocked |
-| 450 | W2230 | blocked |
-| 451 | W2281 | blocked |
-| 452 | W2300 | blocked |
-| 453 | W2345 | landed |
-| 454 | W2367 | blocked |
-| 455 | W2434 | blocked |
-| 456 | W2454 | blocked |
-| 457 | W2579 | blocked |
-| 458 | W2737 | blocked |
-| 459 | W423 | blocked |
-| 460 | W569 | blocked |
-| 461 | W700 | blocked |
-| 462 | W908 | blocked |
-| 463 | W1017 | blocked |
-| 464 | W1035 | blocked |
-| 465 | W1036 | blocked |
-| 466 | W1057 | blocked |
-| 467 | W1217 | blocked |
-| 468 | W1660 | blocked |
-| 469 | W1703 | blocked |
-| 470 | W1706 | blocked |
-| 471 | W1729 | blocked |
-| 472 | W1732 | blocked |
-| 473 | W1754 | blocked |
-| 474 | W1756 | blocked |
-| 475 | W1981 | blocked |
-| 476 | W2012 | blocked |
-| 477 | W2028 | blocked |
-| 478 | W2081 | blocked |
-| 479 | W2168 | blocked |
-| 480 | W2199 | blocked |
-| 481 | W2248 | blocked |
-| 482 | W2265 | blocked |
-| 483 | W2313 | blocked |
-| 484 | W2317 | blocked |
-| 485 | W2328 | blocked |
-| 486 | W2355 | blocked |
-| 487 | W2358 | blocked |
-| 488 | W2360 | blocked |
-| 489 | W2369 | blocked |
-| 490 | W2419 | blocked |
-| 491 | W2420 | blocked |
-| 492 | W2426 | blocked |
-| 493 | W2432 | landed |
-| 494 | W2440 | landed |
-| 495 | W2441 | blocked |
-| 496 | W2455 | blocked |
-| 497 | W2500 | blocked |
-| 498 | W2501 | blocked |
-| 499 | W2505 | blocked |
-| 500 | W2523 | blocked |
-| 501 | W2534 | landed |
-| 502 | W2535 | blocked |
-| 503 | W2539 | blocked |
-| 504 | W2540 | blocked |
-| 505 | W2578 | blocked |
-| 506 | W2587 | blocked |
-| 507 | W2590 | blocked |
-| 508 | W2594 | blocked |
-| 509 | W2598 | blocked |
-| 510 | W2600 | blocked |
-| 511 | W2622 | blocked |
-| 512 | W2623 | blocked |
-| 513 | W2639 | blocked |
-| 514 | W2651 | blocked |
-| 515 | W2652 | blocked |
-| 516 | W2653 | blocked |
-| 517 | W2663 | blocked |
-| 518 | W2696 | blocked |
-| 519 | W2697 | blocked |
-| 520 | W2701 | blocked |
-| 521 | W2704 | blocked |
-| 522 | W2706 | blocked |
-| 523 | W2708 | blocked |
-| 524 | W2710 | blocked |
-| 525 | W2712 | blocked |
-| 526 | W2714 | blocked |
-| 527 | W2715 | blocked |
-| 528 | W2718 | blocked |
-| 529 | W2720 | blocked |
-| 530 | W2721 | blocked |
-| 531 | W2723 | blocked |
-| 532 | W2724 | blocked |
-| 533 | W2726 | blocked |
-| 534 | W2729 | blocked |
-| 535 | W2731 | blocked |
-| 536 | W2754 | blocked |
-| 537 | W2772 | blocked |
-| 538 | W2788 | blocked |
-| 539 | W2789 | blocked |
-| 540 | W2872 | landed |
-| 541 | W283 | blocked |
-| 542 | W286 | blocked |
-| 543 | W287 | blocked |
-| 544 | W289 | blocked |
-| 545 | W292 | blocked |
-| 546 | W294 | blocked |
-| 547 | W295 | blocked |
-| 548 | W297 | blocked |
-| 549 | W369 | blocked |
-| 550 | W370 | blocked |
-| 551 | W424 | blocked |
-| 552 | W568 | blocked |
-| 553 | W575 | blocked |
-| 554 | W578 | blocked |
-| 555 | W579 | blocked |
-| 556 | W580 | blocked |
-| 557 | W643 | blocked |
-| 558 | W693 | blocked |
-| 559 | W709 | blocked |
-| 560 | W788 | blocked |
-| 561 | W789 | blocked |
-| 562 | W837 | blocked |
-| 563 | W909 | blocked |
-| 564 | W926 | blocked |
-| 565 | W927 | blocked |
-| 566 | W938 | blocked |
-| 567 | W967 | blocked |
-| 568 | W970 | blocked |
-| 569 | W1018 | blocked |
-| 570 | W1021 | blocked |
-| 571 | W1023 | blocked |
-| 572 | W1037 | blocked |
-| 573 | W1047 | blocked |
-| 574 | W1050 | blocked |
-| 575 | W1058 | blocked |
-| 576 | W1076 | blocked |
-| 577 | W1095 | blocked |
-| 578 | W1103 | blocked |
-| 579 | W1218 | blocked |
-| 580 | W1282 | blocked |
-| 581 | W1665 | blocked |
-| 582 | W1666 | blocked |
-| 583 | W1695 | blocked |
-| 584 | W1707 | blocked |
-| 585 | W1709 | blocked |
-| 586 | W1711 | blocked |
-| 587 | W1713 | blocked |
-| 588 | W1718 | blocked |
-| 589 | W1733 | blocked |
-| 590 | W1735 | blocked |
-| 591 | W1739 | blocked |
-| 592 | W1745 | blocked |
-| 593 | W1746 | blocked |
-| 594 | W1749 | blocked |
-| 595 | W1982 | blocked |
-| 596 | W1983 | blocked |
-| 597 | W1987 | blocked |
-| 598 | W1988 | blocked |
-| 599 | W1995 | blocked |
-| 600 | W1996 | blocked |
-| 601 | W2000 | blocked |
-| 602 | W2013 | blocked |
-| 603 | W2021 | blocked |
-| 604 | W2035 | blocked |
-| 605 | W2038 | blocked |
-| 606 | W2040 | blocked |
-| 607 | W2041 | landed |
-| 608 | W2045 | landed |
-| 609 | W2058 | blocked |
-| 610 | W2071 | landed |
-| 611 | W2072 | blocked |
-| 612 | W2073 | blocked |
-| 613 | W2083 | blocked |
-| 614 | W2089 | blocked |
-| 615 | W2090 | landed |
-| 616 | W2092 | blocked |
-| 617 | W2107 | blocked |
-| 618 | W2110 | blocked |
-| 619 | W2122 | blocked |
-| 620 | W2151 | blocked |
-| 621 | W2152 | blocked |
-| 622 | W2153 | blocked |
-| 623 | W2156 | blocked |
-| 624 | W2160 | blocked |
-| 625 | W2162 | blocked |
-| 626 | W2193 | blocked |
-| 627 | W2194 | blocked |
-| 628 | W2195 | blocked |
-| 629 | W2197 | blocked |
-| 630 | W2200 | blocked |
-| 631 | W2204 | blocked |
-| 632 | W2207 | blocked |
-| 633 | W2208 | blocked |
-| 634 | W2209 | blocked |
-| 635 | W2210 | blocked |
-| 636 | W2215 | blocked |
-| 637 | W2219 | blocked |
-| 638 | W2222 | blocked |
-| 639 | W2231 | blocked |
-| 640 | W2236 | blocked |
-| 641 | W2237 | blocked |
-| 642 | W2239 | blocked |
-| 643 | W2240 | blocked |
-| 644 | W2241 | blocked |
-| 645 | W2242 | blocked |
-| 646 | W2243 | blocked |
-| 647 | W2244 | blocked |
-| 648 | W2245 | blocked |
-| 649 | W2249 | blocked |
-| 650 | W2250 | blocked |
-| 651 | W2266 | blocked |
-| 652 | W2279 | blocked |
-| 653 | W2282 | blocked |
-| 654 | W2285 | blocked |
-| 655 | W2286 | blocked |
-| 656 | W2301 | blocked |
-| 657 | W2311 | blocked |
-| 658 | W2314 | blocked |
-| 659 | W2315 | blocked |
-| 660 | W2318 | blocked |
-| 661 | W2320 | blocked |
-| 662 | W2326 | blocked |
-| 663 | W2335 | blocked |
-| 664 | W2336 | blocked |
-| 665 | W2346 | blocked |
-| 666 | W2353 | blocked |
-| 667 | W2356 | blocked |
-| 668 | W2359 | blocked |
-| 669 | W2368 | blocked |
-| 670 | W2370 | blocked |
-| 671 | W2393 | blocked |
-| 672 | W2405 | blocked |
-| 673 | W2408 | blocked |
-| 674 | W2409 | blocked |
-| 675 | W2421 | blocked |
-| 676 | W2424 | blocked |
-| 677 | W2427 | blocked |
-| 678 | W2429 | landed |
-| 679 | W2431 | landed |
-| 680 | W2433 | landed |
-| 681 | W2435 | blocked |
-| 682 | W2437 | landed |
-| 683 | W2438 | blocked |
-| 684 | W2439 | blocked |
-| 685 | W2442 | blocked |
-| 686 | W2443 | blocked |
-| 687 | W2445 | landed |
-| 688 | W2447 | blocked |
-| 689 | W2448 | blocked |
-| 690 | W2449 | blocked |
-| 691 | W2452 | blocked |
-| 692 | W2453 | blocked |
-| 693 | W2456 | blocked |
-| 694 | W2458 | blocked |
-| 695 | W2459 | blocked |
-| 696 | W2460 | blocked |
-| 697 | W2461 | blocked |
-| 698 | W2462 | blocked |
-| 699 | W2468 | blocked |
-| 700 | W2470 | blocked |
-| 701 | W2478 | blocked |
-| 702 | W2489 | blocked |
-| 703 | W2496 | blocked |
-| 704 | W2498 | blocked |
-| 705 | W2509 | blocked |
-| 706 | W2536 | blocked |
-| 707 | W2541 | blocked |
-| 708 | W2555 | blocked |
-| 709 | W2575 | blocked |
-| 710 | W2580 | blocked |
-| 711 | W2588 | blocked |
-| 712 | W2591 | blocked |
-| 713 | W2593 | blocked |
-| 714 | W2595 | blocked |
-| 715 | W2599 | blocked |
-| 716 | W2601 | blocked |
-| 717 | W2604 | blocked |
-| 718 | W2605 | blocked |
-| 719 | W2606 | blocked |
-| 720 | W2607 | blocked |
-| 721 | W2618 | blocked |
-| 722 | W2619 | blocked |
-| 723 | W2620 | blocked |
-| 724 | W2624 | blocked |
-| 725 | W2629 | blocked |
-| 726 | W2654 | blocked |
-| 727 | W2661 | blocked |
-| 728 | W2664 | blocked |
-| 729 | W2665 | blocked |
-| 730 | W2679 | blocked |
-| 731 | W2690 | blocked |
-| 732 | W2691 | blocked |
-| 733 | W2692 | blocked |
-| 734 | W2693 | blocked |
-| 735 | W2694 | blocked |
-| 736 | W2695 | blocked |
-| 737 | W2698 | blocked |
-| 738 | W2699 | blocked |
-| 739 | W2700 | blocked |
-| 740 | W2702 | blocked |
-| 741 | W2705 | blocked |
-| 742 | W2707 | blocked |
-| 743 | W2709 | blocked |
-| 744 | W2711 | blocked |
-| 745 | W2713 | blocked |
-| 746 | W2716 | blocked |
-| 747 | W2719 | blocked |
-| 748 | W2722 | blocked |
-| 749 | W2725 | blocked |
-| 750 | W2727 | blocked |
-| 751 | W2728 | blocked |
-| 752 | W2730 | blocked |
-| 753 | W2732 | blocked |
-| 754 | W2739 | blocked |
-| 755 | W2740 | blocked |
-| 756 | W2741 | blocked |
-| 757 | W2742 | blocked |
-| 758 | W2745 | blocked |
-| 759 | W2746 | blocked |
-| 760 | W2747 | blocked |
-| 761 | W2750 | blocked |
-| 762 | W2751 | blocked |
-| 763 | W2752 | blocked |
-| 764 | W2753 | blocked |
-| 765 | W2765 | blocked |
-| 766 | W2778 | blocked |
-| 767 | W2779 | blocked |
-| 768 | W2787 | blocked |
-| 769 | W2790 | blocked |
-| 770 | W2804 | blocked |
-| 771 | W2808 | blocked |
-| 772 | W2815 | blocked |
-| 773 | W2816 | blocked |
-| 774 | W2817 | blocked |
-| 775 | W2818 | landed |
-| 776 | W2819 | landed |
-| 777 | W2820 | blocked |
-| 778 | W2828 | blocked |
-| 779 | W2829 | blocked |
-| 780 | W2830 | blocked |
-| 781 | W2851 | blocked |
-| 782 | W2852 | blocked |
-| 783 | W2860 | blocked |
-| 784 | W2861 | landed |
-| 785 | W2871 | landed |
-| 786 | W2959 | blocked |
-| 787 | W459 | blocked |
-| 788 | W506 | blocked |
-| 789 | W512 | blocked |
-| 790 | W563 | blocked |
-| 791 | W570 | blocked |
-| 792 | W674 | blocked |
-| 793 | W675 | blocked |
-| 794 | W680 | blocked |
-| 795 | W749 | blocked |
-| 796 | W751 | blocked |
-| 797 | W852 | blocked |
-| 798 | W877 | blocked |
-| 799 | W881 | blocked |
-| 800 | W914 | blocked |
-| 801 | W922 | blocked |
-| 802 | W941 | blocked |
-| 803 | W963 | blocked |
-| 804 | W984 | blocked |
-| 805 | W985 | landed |
-| 806 | W1030 | blocked |
-| 807 | W1055 | blocked |
-| 808 | W1072 | blocked |
-| 809 | W1113 | blocked |
-| 810 | W1173 | blocked |
-| 811 | W1198 | blocked |
-| 812 | W1219 | blocked |
-| 813 | W1224 | blocked |
-| 814 | W1438 | blocked |
-| 815 | W1524 | blocked |
-| 816 | W1652 | blocked |
-| 817 | W1653 | blocked |
-| 818 | W1696 | blocked |
-| 819 | W1701 | blocked |
-| 820 | W1704 | blocked |
-| 821 | W1710 | blocked |
-| 822 | W1715 | blocked |
-| 823 | W1721 | blocked |
-| 824 | W1722 | blocked |
-| 825 | W1723 | blocked |
-| 826 | W1724 | blocked |
-| 827 | W1727 | blocked |
-| 828 | W1730 | blocked |
-| 829 | W1734 | blocked |
-| 830 | W1738 | blocked |
-| 831 | W1741 | blocked |
-| 832 | W1742 | blocked |
-| 833 | W1743 | blocked |
-| 834 | W1748 | blocked |
-| 835 | W1751 | blocked |
-| 836 | W1752 | blocked |
-| 837 | W1755 | blocked |
-| 838 | W1757 | blocked |
-| 839 | W1992 | blocked |
-| 840 | W1998 | blocked |
-| 841 | W2001 | blocked |
-| 842 | W2009 | blocked |
-| 843 | W2010 | blocked |
-| 844 | W2014 | blocked |
-| 845 | W2015 | blocked |
-| 846 | W2019 | blocked |
-| 847 | W2022 | blocked |
-| 848 | W2023 | blocked |
-| 849 | W2024 | blocked |
-| 850 | W2025 | blocked |
-| 851 | W2026 | landed |
-| 852 | W2027 | blocked |
-| 853 | W2031 | blocked |
-| 854 | W2033 | blocked |
-| 855 | W2046 | blocked |
-| 856 | W2047 | blocked |
-| 857 | W2051 | blocked |
-| 858 | W2054 | blocked |
-| 859 | W2056 | blocked |
-| 860 | W2061 | blocked |
-| 861 | W2068 | blocked |
-| 862 | W2075 | blocked |
-| 863 | W2079 | blocked |
-| 864 | W2082 | blocked |
-| 865 | W2085 | blocked |
-| 866 | W2086 | blocked |
-| 867 | W2100 | blocked |
-| 868 | W2101 | blocked |
-| 869 | W2105 | blocked |
-| 870 | W2109 | blocked |
-| 871 | W2111 | blocked |
-| 872 | W2112 | blocked |
-| 873 | W2113 | blocked |
-| 874 | W2114 | blocked |
-| 875 | W2116 | blocked |
-| 876 | W2120 | blocked |
-| 877 | W2121 | blocked |
-| 878 | W2128 | blocked |
-| 879 | W2129 | blocked |
-| 880 | W2130 | blocked |
-| 881 | W2131 | blocked |
-| 882 | W2141 | blocked |
-| 883 | W2143 | blocked |
-| 884 | W2148 | blocked |
-| 885 | W2150 | blocked |
-| 886 | W2157 | blocked |
-| 887 | W2166 | blocked |
-| 888 | W2177 | blocked |
-| 889 | W2181 | blocked |
-| 890 | W2191 | blocked |
-| 891 | W2201 | blocked |
-| 892 | W2202 | blocked |
-| 893 | W2205 | blocked |
-| 894 | W2206 | blocked |
-| 895 | W2224 | blocked |
-| 896 | W2226 | blocked |
-| 897 | W2227 | blocked |
-| 898 | W2228 | blocked |
-| 899 | W2232 | blocked |
-| 900 | W2233 | blocked |
-| 901 | W2234 | blocked |
-| 902 | W2238 | blocked |
-| 903 | W2246 | blocked |
-| 904 | W2247 | blocked |
-| 905 | W2258 | blocked |
-| 906 | W2287 | blocked |
-| 907 | W2288 | blocked |
-| 908 | W2289 | blocked |
-| 909 | W2290 | blocked |
-| 910 | W2291 | blocked |
-| 911 | W2292 | blocked |
-| 912 | W2293 | blocked |
-| 913 | W2294 | blocked |
-| 914 | W2295 | blocked |
-| 915 | W2296 | blocked |
-| 916 | W2297 | blocked |
-| 917 | W2302 | blocked |
-| 918 | W2303 | blocked |
-| 919 | W2304 | blocked |
-| 920 | W2308 | blocked |
-| 921 | W2309 | blocked |
-| 922 | W2310 | blocked |
-| 923 | W2312 | blocked |
-| 924 | W2322 | blocked |
-| 925 | W2324 | blocked |
-| 926 | W2325 | blocked |
-| 927 | W2327 | blocked |
-| 928 | W2329 | blocked |
-| 929 | W2330 | blocked |
-| 930 | W2332 | blocked |
-| 931 | W2334 | blocked |
-| 932 | W2338 | landed |
-| 933 | W2339 | blocked |
-| 934 | W2340 | blocked |
-| 935 | W2341 | blocked |
-| 936 | W2342 | blocked |
-| 937 | W2347 | blocked |
-| 938 | W2348 | blocked |
-| 939 | W2361 | blocked |
-| 940 | W2372 | landed |
-| 941 | W2375 | blocked |
-| 942 | W2386 | landed |
-| 943 | W2387 | blocked |
-| 944 | W2390 | blocked |
-| 945 | W2394 | landed |
-| 946 | W2406 | blocked |
-| 947 | W2450 | blocked |
-| 948 | W2465 | blocked |
-| 949 | W2477 | blocked |
-| 950 | W2480 | blocked |
-| 951 | W2482 | blocked |
-| 952 | W2495 | blocked |
-| 953 | W2506 | blocked |
-| 954 | W2512 | blocked |
-| 955 | W2513 | blocked |
-| 956 | W2516 | blocked |
-| 957 | W2517 | landed |
-| 958 | W2519 | landed |
-| 959 | W2521 | landed |
-| 960 | W2522 | blocked |
-| 961 | W2525 | blocked |
-| 962 | W2532 | blocked |
-| 963 | W2558 | landed |
-| 964 | W2561 | blocked |
-| 965 | W2564 | landed |
-| 966 | W2565 | landed |
-| 967 | W2567 | landed |
-| 968 | W2584 | blocked |
-| 969 | W2592 | blocked |
-| 970 | W2614 | blocked |
-| 971 | W2630 | blocked |
-| 972 | W2632 | blocked |
-| 973 | W2655 | blocked |
-| 974 | W2670 | blocked |
-| 975 | W2673 | blocked |
-| 976 | W2674 | blocked |
-| 977 | W2676 | blocked |
-| 978 | W2771 | blocked |
-| 979 | W2776 | blocked |
-| 980 | W2784 | blocked |
-| 981 | W2786 | blocked |
-| 982 | W2792 | landed |
-| 983 | W2793 | blocked |
-| 984 | W2796 | blocked |
-| 985 | W2799 | blocked |
-| 986 | W2822 | blocked |
-| 987 | W2823 | blocked |
-| 988 | W2824 | blocked |
-| 989 | W2825 | blocked |
-| 990 | W2826 | blocked |
-| 991 | W2827 | blocked |
-| 992 | W2831 | landed |
-| 993 | W2838 | landed |
-| 994 | W2844 | blocked |
-| 995 | W2868 | blocked |
-| 996 | W2869 | blocked |
-| 997 | W2887 | blocked |
-| 998 | W3013 | blocked |
-| 999 | W3049 | blocked |
-| 1000 | W17 | blocked |
-| 1001 | W282 | blocked |
-| 1002 | W346 | blocked |
-| 1003 | W364 | blocked |
-| 1004 | W422 | blocked |
-| 1005 | W486 | blocked |
-| 1006 | W517 | blocked |
-| 1007 | W561 | blocked |
-| 1008 | W571 | blocked |
-| 1009 | W613 | blocked |
-| 1010 | W691 | blocked |
-| 1011 | W695 | blocked |
-| 1012 | W743 | blocked |
-| 1013 | W764 | blocked |
-| 1014 | W768 | blocked |
-| 1015 | W781 | blocked |
-| 1016 | W812 | blocked |
-| 1017 | W899 | blocked |
-| 1018 | W905 | blocked |
-| 1019 | W923 | blocked |
-| 1020 | W934 | blocked |
-| 1021 | W964 | blocked |
-| 1022 | W1073 | blocked |
-| 1023 | W1077 | blocked |
-| 1024 | W1092 | blocked |
-| 1025 | W1400 | blocked |
-| 1026 | W1674 | blocked |
-| 1027 | W1675 | blocked |
-| 1028 | W1677 | blocked |
-| 1029 | W1679 | blocked |
-| 1030 | W1680 | blocked |
-| 1031 | W1681 | blocked |
-| 1032 | W1682 | blocked |
-| 1033 | W1683 | blocked |
-| 1034 | W1684 | blocked |
-| 1035 | W1685 | blocked |
-| 1036 | W1686 | blocked |
-| 1037 | W1687 | blocked |
-| 1038 | W1689 | blocked |
-| 1039 | W1690 | blocked |
-| 1040 | W1691 | blocked |
-| 1041 | W1692 | blocked |
-| 1042 | W1697 | blocked |
-| 1043 | W1699 | blocked |
-| 1044 | W1702 | blocked |
-| 1045 | W1708 | blocked |
-| 1046 | W1714 | blocked |
-| 1047 | W1716 | blocked |
-| 1048 | W1719 | landed |
-| 1049 | W1720 | blocked |
-| 1050 | W1725 | blocked |
-| 1051 | W1726 | blocked |
-| 1052 | W1728 | blocked |
-| 1053 | W1737 | blocked |
-| 1054 | W1744 | blocked |
-| 1055 | W1747 | blocked |
-| 1056 | W1753 | blocked |
-| 1057 | W1984 | blocked |
-| 1058 | W1993 | blocked |
-| 1059 | W2053 | blocked |
-| 1060 | W2064 | blocked |
-| 1061 | W2091 | blocked |
-| 1062 | W2106 | blocked |
-| 1063 | W2192 | blocked |
-| 1064 | W2213 | blocked |
-| 1065 | W2298 | blocked |
-| 1066 | W2349 | blocked |
-| 1067 | W2363 | blocked |
-| 1068 | W2365 | landed |
-| 1069 | W2373 | blocked |
-| 1070 | W2374 | blocked |
-| 1071 | W2376 | blocked |
-| 1072 | W2377 | blocked |
-| 1073 | W2378 | blocked |
-| 1074 | W2379 | landed |
-| 1075 | W2380 | blocked |
-| 1076 | W2381 | blocked |
-| 1077 | W2382 | landed |
-| 1078 | W2388 | landed |
-| 1079 | W2389 | blocked |
-| 1080 | W2392 | blocked |
-| 1081 | W2403 | blocked |
-| 1082 | W2436 | blocked |
-| 1083 | W2471 | blocked |
-| 1084 | W2472 | blocked |
-| 1085 | W2473 | blocked |
-| 1086 | W2481 | blocked |
-| 1087 | W2483 | blocked |
-| 1088 | W2484 | blocked |
-| 1089 | W2485 | blocked |
-| 1090 | W2486 | landed |
-| 1091 | W2487 | blocked |
-| 1092 | W2491 | blocked |
-| 1093 | W2503 | blocked |
-| 1094 | W2504 | blocked |
-| 1095 | W2508 | blocked |
-| 1096 | W2511 | blocked |
-| 1097 | W2520 | blocked |
-| 1098 | W2524 | blocked |
-| 1099 | W2528 | blocked |
-| 1100 | W2530 | blocked |
-| 1101 | W2533 | blocked |
-| 1102 | W2538 | blocked |
-| 1103 | W2543 | blocked |
-| 1104 | W2544 | blocked |
-| 1105 | W2545 | landed |
-| 1106 | W2546 | landed |
-| 1107 | W2552 | landed |
-| 1108 | W2553 | blocked |
-| 1109 | W2554 | blocked |
-| 1110 | W2559 | blocked |
-| 1111 | W2562 | blocked |
-| 1112 | W2563 | landed |
-| 1113 | W2566 | blocked |
-| 1114 | W2569 | blocked |
-| 1115 | W2570 | blocked |
-| 1116 | W2571 | blocked |
-| 1117 | W2572 | blocked |
-| 1118 | W2573 | blocked |
-| 1119 | W2576 | blocked |
-| 1120 | W2577 | blocked |
-| 1121 | W2582 | blocked |
-| 1122 | W2589 | blocked |
-| 1123 | W2597 | blocked |
-| 1124 | W2602 | landed |
-| 1125 | W2603 | blocked |
-| 1126 | W2608 | blocked |
-| 1127 | W2610 | blocked |
-| 1128 | W2611 | landed |
-| 1129 | W2612 | blocked |
-| 1130 | W2615 | blocked |
-| 1131 | W2616 | blocked |
-| 1132 | W2621 | blocked |
-| 1133 | W2631 | blocked |
-| 1134 | W2635 | blocked |
-| 1135 | W2636 | blocked |
-| 1136 | W2637 | blocked |
-| 1137 | W2638 | blocked |
-| 1138 | W2640 | blocked |
-| 1139 | W2641 | blocked |
-| 1140 | W2642 | blocked |
-| 1141 | W2643 | blocked |
-| 1142 | W2644 | blocked |
-| 1143 | W2645 | blocked |
-| 1144 | W2646 | blocked |
-| 1145 | W2649 | blocked |
-| 1146 | W2656 | blocked |
-| 1147 | W2657 | blocked |
-| 1148 | W2658 | landed |
-| 1149 | W2659 | blocked |
-| 1150 | W2668 | blocked |
-| 1151 | W2669 | blocked |
-| 1152 | W2675 | blocked |
-| 1153 | W2680 | blocked |
-| 1154 | W2682 | blocked |
-| 1155 | W2687 | blocked |
-| 1156 | W2688 | blocked |
-| 1157 | W2748 | blocked |
-| 1158 | W2749 | blocked |
-| 1159 | W2755 | blocked |
-| 1160 | W2757 | blocked |
-| 1161 | W2759 | blocked |
-| 1162 | W2760 | blocked |
-| 1163 | W2761 | blocked |
-| 1164 | W2762 | blocked |
-| 1165 | W2763 | blocked |
-| 1166 | W2764 | blocked |
-| 1167 | W2766 | blocked |
-| 1168 | W2767 | blocked |
-| 1169 | W2768 | blocked |
-| 1170 | W2769 | blocked |
-| 1171 | W2770 | blocked |
-| 1172 | W2773 | blocked |
-| 1173 | W2774 | blocked |
-| 1174 | W2775 | blocked |
-| 1175 | W2777 | blocked |
-| 1176 | W2780 | blocked |
-| 1177 | W2781 | blocked |
-| 1178 | W2782 | blocked |
-| 1179 | W2783 | blocked |
-| 1180 | W2797 | blocked |
-| 1181 | W2798 | blocked |
-| 1182 | W2800 | blocked |
-| 1183 | W2801 | blocked |
-| 1184 | W2806 | blocked |
-| 1185 | W2811 | blocked |
-| 1186 | W2814 | landed |
-| 1187 | W2835 | blocked |
-| 1188 | W2836 | blocked |
-| 1189 | W2837 | blocked |
-| 1190 | W2839 | landed |
-| 1191 | W2840 | blocked |
-| 1192 | W2841 | blocked |
-| 1193 | W2842 | blocked |
+| 10 | W2988 | ready |
+| 11 | W2958 | ready |
+| 12 | W2857 | ready |
+| 13 | W2858 | ready |
+| 14 | W2865 | ready |
+| 15 | W2866 | ready |
+| 16 | W2867 | ready |
+| 17 | W2878 | ready |
+| 18 | W2890 | ready |
+| 19 | W2893 | ready |
+| 20 | W2894 | ready |
+| 21 | W2905 | ready |
+| 22 | W2906 | ready |
+| 23 | W2910 | ready |
+| 24 | W2911 | ready |
+| 25 | W2929 | ready |
+| 26 | W2930 | ready |
+| 27 | W2931 | ready |
+| 28 | W2940 | ready |
+| 29 | W2941 | ready |
+| 30 | W2942 | ready |
+| 31 | W2952 | ready |
+| 32 | W2960 | ready |
+| 33 | W2961 | ready |
+| 34 | W2962 | ready |
+| 35 | W2965 | ready |
+| 36 | W2966 | ready |
+| 37 | W3000 | ready |
+| 38 | W3001 | ready |
+| 39 | W3002 | ready |
+| 40 | W3044 | ready |
+| 41 | W3045 | ready |
+| 42 | W3046 | ready |
+| 43 | W3047 | ready |
+| 44 | W3048 | ready |
+| 45 | W2886 | ready |
+| 46 | W2889 | ready |
+| 47 | W2912 | ready |
+| 48 | W2913 | ready |
+| 49 | W2914 | ready |
+| 50 | W2917 | ready |
+| 51 | W2918 | ready |
+| 52 | W2921 | ready |
+| 53 | W2922 | ready |
+| 54 | W2957 | ready |
+| 55 | W2972 | ready |
+| 56 | W2990 | ready |
+| 57 | W2991 | ready |
+| 58 | W2992 | ready |
+| 59 | W2994 | ready |
+| 60 | W2995 | ready |
+| 61 | W2996 | ready |
+| 62 | W3004 | ready |
+| 63 | W3018 | ready |
+| 64 | W3019 | ready |
+| 65 | W3020 | ready |
+| 66 | W3021 | ready |
+| 67 | W3023 | ready |
+| 68 | W3027 | ready |
+| 69 | W3028 | ready |
+| 70 | W3031 | ready |
+| 71 | W3037 | ready |
+| 72 | W3038 | ready |
+| 73 | W3051 | ready |
+| 74 | W3055 | ready |
+| 75 | W2862 | ready |
+| 76 | W2863 | ready |
+| 77 | W2875 | ready |
+| 78 | W2876 | ready |
+| 79 | W2879 | ready |
+| 80 | W2880 | ready |
+| 81 | W2881 | ready |
+| 82 | W2883 | ready |
+| 83 | W2884 | ready |
+| 84 | W2885 | ready |
+| 85 | W2888 | ready |
+| 86 | W2892 | ready |
+| 87 | W2895 | ready |
+| 88 | W2898 | ready |
+| 89 | W2899 | ready |
+| 90 | W2900 | ready |
+| 91 | W2902 | ready |
+| 92 | W2903 | ready |
+| 93 | W2915 | ready |
+| 94 | W2916 | ready |
+| 95 | W2919 | ready |
+| 96 | W2923 | ready |
+| 97 | W2924 | ready |
+| 98 | W2927 | ready |
+| 99 | W2928 | ready |
+| 100 | W2933 | ready |
+| 101 | W2934 | ready |
+| 102 | W2935 | ready |
+| 103 | W2943 | ready |
+| 104 | W2944 | ready |
+| 105 | W2945 | ready |
+| 106 | W2946 | ready |
+| 107 | W2947 | ready |
+| 108 | W2948 | ready |
+| 109 | W2949 | ready |
+| 110 | W2953 | ready |
+| 111 | W2954 | ready |
+| 112 | W2956 | ready |
+| 113 | W2971 | ready |
+| 114 | W2973 | ready |
+| 115 | W2978 | ready |
+| 116 | W2979 | ready |
+| 117 | W2980 | ready |
+| 118 | W2981 | ready |
+| 119 | W2984 | ready |
+| 120 | W2985 | ready |
+| 121 | W2987 | ready |
+| 122 | W2993 | ready |
+| 123 | W2997 | ready |
+| 124 | W3003 | ready |
+| 125 | W3005 | ready |
+| 126 | W3006 | ready |
+| 127 | W3007 | ready |
+| 128 | W3008 | ready |
+| 129 | W3009 | ready |
+| 130 | W3010 | ready |
+| 131 | W3012 | ready |
+| 132 | W3015 | ready |
+| 133 | W3016 | ready |
+| 134 | W3017 | ready |
+| 135 | W3022 | ready |
+| 136 | W3029 | ready |
+| 137 | W3030 | ready |
+| 138 | W3032 | ready |
+| 139 | W3033 | ready |
+| 140 | W3034 | ready |
+| 141 | W3035 | ready |
+| 142 | W3036 | ready |
+| 143 | W3042 | ready |
+| 144 | W3050 | ready |
+| 145 | W3054 | ready |
+| 146 | W3056 | ready |
+| 147 | W3057 | ready |
+| 148 | W3061 | ready |
+| 149 | W3062 | ready |
+| 150 | W3063 | ready |
+| 151 | W3064 | ready |
+| 152 | W1139 | blocked |
+| 153 | W1075 | blocked |
+| 154 | W1048 | blocked |
+| 155 | W1098 | blocked |
+| 156 | W1325 | blocked |
+| 157 | W1179 | blocked |
+| 158 | W1141 | blocked |
+| 159 | W1106 | blocked |
+| 160 | W1128 | blocked |
+| 161 | W902 | blocked |
+| 162 | W1028 | blocked |
+| 163 | W1257 | blocked |
+| 164 | W1215 | blocked |
+| 165 | W913 | blocked |
+| 166 | W1258 | blocked |
+| 167 | W1272 | blocked |
+| 168 | W976 | blocked |
+| 169 | W1169 | blocked |
+| 170 | W1016 | blocked |
+| 171 | W1022 | blocked |
+| 172 | W1515 | blocked |
+| 173 | W1042 | blocked |
+| 174 | W1026 | blocked |
+| 175 | W1020 | blocked |
+| 176 | W910 | blocked |
+| 177 | W1007 | blocked |
+| 178 | W1008 | blocked |
+| 179 | W1009 | blocked |
+| 180 | W1764 | blocked |
+| 181 | W1969 | blocked |
+| 182 | W1847 | blocked |
+| 183 | W1923 | blocked |
+| 184 | W1002 | blocked |
+| 185 | W846 | blocked |
+| 186 | W1763 | blocked |
+| 187 | W1765 | blocked |
+| 188 | W1766 | blocked |
+| 189 | W1768 | blocked |
+| 190 | W1767 | blocked |
+| 191 | W1032 | blocked |
+| 192 | W1812 | blocked |
+| 193 | W1877 | blocked |
+| 194 | W1487 | blocked |
+| 195 | W1488 | blocked |
+| 196 | W1489 | blocked |
+| 197 | W1879 | blocked |
+| 198 | W1878 | blocked |
+| 199 | W1926 | blocked |
+| 200 | W1769 | blocked |
+| 201 | W994 | blocked |
+| 202 | W1770 | blocked |
+| 203 | W1815 | blocked |
+| 204 | W1773 | blocked |
+| 205 | W1893 | blocked |
+| 206 | W1843 | landed |
+| 207 | W1897 | landed |
+| 208 | W1799 | blocked |
+| 209 | W1948 | landed |
+| 210 | W1813 | blocked |
+| 211 | W1814 | blocked |
+| 212 | W1968 | blocked |
+| 213 | W1937 | blocked |
+| 214 | W1904 | blocked |
+| 215 | W1859 | blocked |
+| 216 | W1771 | blocked |
+| 217 | W1894 | blocked |
+| 218 | W1973 | blocked |
+| 219 | W1818 | blocked |
+| 220 | W1964 | blocked |
+| 221 | W1967 | blocked |
+| 222 | W1772 | blocked |
+| 223 | W1940 | blocked |
+| 224 | W1907 | blocked |
+| 225 | W1895 | blocked |
+| 226 | W1939 | blocked |
+| 227 | W1938 | landed |
+| 228 | W1965 | blocked |
+| 229 | W1905 | blocked |
+| 230 | W1783 | blocked |
+| 231 | W1906 | blocked |
+| 232 | W1966 | blocked |
+| 233 | W1774 | blocked |
+| 234 | W1899 | blocked |
+| 235 | W1830 | blocked |
+| 236 | W1817 | blocked |
+| 237 | W1782 | blocked |
+| 238 | W750 | blocked |
+| 239 | W1816 | blocked |
+| 240 | W1890 | landed |
+| 241 | W1873 | blocked |
+| 242 | W1831 | blocked |
+| 243 | W1832 | blocked |
+| 244 | W1876 | blocked |
+| 245 | W1796 | blocked |
+| 246 | W1898 | blocked |
+| 247 | W1891 | blocked |
+| 248 | W1838 | blocked |
+| 249 | W1819 | blocked |
+| 250 | W1972 | blocked |
+| 251 | W1892 | blocked |
+| 252 | W1963 | blocked |
+| 253 | W1872 | blocked |
+| 254 | W1918 | blocked |
+| 255 | W1826 | blocked |
+| 256 | W1930 | blocked |
+| 257 | W1884 | blocked |
+| 258 | W1870 | blocked |
+| 259 | W1875 | blocked |
+| 260 | W1836 | blocked |
+| 261 | W1936 | landed |
+| 262 | W1961 | blocked |
+| 263 | W1896 | blocked |
+| 264 | W1806 | blocked |
+| 265 | W1957 | blocked |
+| 266 | W1778 | blocked |
+| 267 | W1902 | blocked |
+| 268 | W1922 | blocked |
+| 269 | W1974 | blocked |
+| 270 | W1827 | blocked |
+| 271 | W1975 | blocked |
+| 272 | W1837 | blocked |
+| 273 | W1834 | blocked |
+| 274 | W1809 | blocked |
+| 275 | W1921 | blocked |
+| 276 | W1820 | blocked |
+| 277 | W1962 | blocked |
+| 278 | W1811 | blocked |
+| 279 | W986 | blocked |
+| 280 | W1775 | blocked |
+| 281 | W1900 | blocked |
+| 282 | W1789 | blocked |
+| 283 | W1920 | blocked |
+| 284 | W1810 | blocked |
+| 285 | W1776 | blocked |
+| 286 | W1955 | blocked |
+| 287 | W1954 | blocked |
+| 288 | W1784 | blocked |
+| 289 | W1835 | blocked |
+| 290 | W1779 | blocked |
+| 291 | W1798 | blocked |
+| 292 | W1903 | blocked |
+| 293 | W1956 | landed |
+| 294 | W1960 | blocked |
+| 295 | W1925 | blocked |
+| 296 | W1828 | blocked |
+| 297 | W1777 | blocked |
+| 298 | W1797 | blocked |
+| 299 | W1845 | blocked |
+| 300 | W1901 | blocked |
+| 301 | W1825 | blocked |
+| 302 | W1959 | blocked |
+| 303 | W1833 | blocked |
+| 304 | W1924 | blocked |
+| 305 | W1880 | blocked |
+| 306 | W1829 | blocked |
+| 307 | W1823 | blocked |
+| 308 | W1785 | blocked |
+| 309 | W1911 | blocked |
+| 310 | W1912 | blocked |
+| 311 | W1883 | blocked |
+| 312 | W1821 | blocked |
+| 313 | W1857 | blocked |
+| 314 | W1824 | blocked |
+| 315 | W1881 | blocked |
+| 316 | W1888 | blocked |
+| 317 | W1822 | blocked |
+| 318 | W1839 | landed |
+| 319 | W1916 | landed |
+| 320 | W1841 | blocked |
+| 321 | W1802 | blocked |
+| 322 | W1801 | blocked |
+| 323 | W1865 | blocked |
+| 324 | W1807 | blocked |
+| 325 | W1885 | blocked |
+| 326 | W1868 | blocked |
+| 327 | W1780 | blocked |
+| 328 | W1886 | blocked |
+| 329 | W1928 | blocked |
+| 330 | W1882 | blocked |
+| 331 | W1803 | blocked |
+| 332 | W1889 | blocked |
+| 333 | W1866 | blocked |
+| 334 | W1781 | blocked |
+| 335 | W1945 | blocked |
+| 336 | W1790 | blocked |
+| 337 | W1887 | blocked |
+| 338 | W1932 | blocked |
+| 339 | W1804 | blocked |
+| 340 | W1861 | blocked |
+| 341 | W1800 | blocked |
+| 342 | W1860 | blocked |
+| 343 | W1935 | blocked |
+| 344 | W1808 | blocked |
+| 345 | W1863 | blocked |
+| 346 | W1864 | blocked |
+| 347 | W1942 | blocked |
+| 348 | W1792 | blocked |
+| 349 | W1136 | blocked |
+| 350 | W1805 | blocked |
+| 351 | W1862 | blocked |
+| 352 | W1056 | blocked |
+| 353 | W1867 | blocked |
+| 354 | W1933 | blocked |
+| 355 | W1927 | blocked |
+| 356 | W1787 | blocked |
+| 357 | W1941 | blocked |
+| 358 | W1786 | blocked |
+| 359 | W1946 | blocked |
+| 360 | W1187 | blocked |
+| 361 | W1108 | blocked |
+| 362 | W1929 | blocked |
+| 363 | W1931 | blocked |
+| 364 | W1944 | blocked |
+| 365 | W1788 | blocked |
+| 366 | W1277 | blocked |
+| 367 | W1280 | blocked |
+| 368 | W1934 | blocked |
+| 369 | W1793 | blocked |
+| 370 | W1947 | blocked |
+| 371 | W1791 | blocked |
+| 372 | W1951 | blocked |
+| 373 | W1795 | blocked |
+| 374 | W1853 | blocked |
+| 375 | W534 | blocked |
+| 376 | W1950 | blocked |
+| 377 | W1794 | blocked |
+| 378 | W508 | blocked |
+| 379 | W516 | blocked |
+| 380 | W1909 | blocked |
+| 381 | W1910 | blocked |
+| 382 | W1854 | blocked |
+| 383 | W352 | blocked |
+| 384 | W353 | blocked |
+| 385 | W1851 | blocked |
+| 386 | W1913 | blocked |
+| 387 | W1855 | blocked |
+| 388 | W500 | blocked |
+| 389 | W1914 | blocked |
+| 390 | W1908 | blocked |
+| 391 | W1917 | blocked |
+| 392 | W1915 | blocked |
+| 393 | W511 | blocked |
+| 394 | W188 | blocked |
+| 395 | W224 | blocked |
+| 396 | W1184 | blocked |
+| 397 | W47 | blocked |
+| 398 | W1038 | blocked |
+| 399 | W1052 | blocked |
+| 400 | W1079 | blocked |
+| 401 | W1178 | blocked |
+| 402 | W1244 | blocked |
+| 403 | W1347 | blocked |
+| 404 | W1518 | blocked |
+| 405 | W1661 | blocked |
+| 406 | W1760 | blocked |
+| 407 | W461 | blocked |
+| 408 | W491 | blocked |
+| 409 | W1070 | blocked |
+| 410 | W1175 | blocked |
+| 411 | W1225 | blocked |
+| 412 | W1226 | blocked |
+| 413 | W1249 | blocked |
+| 414 | W1276 | blocked |
+| 415 | W1399 | blocked |
+| 416 | W1568 | blocked |
+| 417 | W1648 | blocked |
+| 418 | W490 | blocked |
+| 419 | W2467 | blocked |
+| 420 | W1694 | blocked |
+| 421 | W2475 | blocked |
+| 422 | W1698 | blocked |
+| 423 | W1705 | blocked |
+| 424 | W2807 | blocked |
+| 425 | W2476 | blocked |
+| 426 | W1736 | blocked |
+| 427 | W2034 | blocked |
+| 428 | W1731 | blocked |
+| 429 | W2384 | blocked |
+| 430 | W2457 | blocked |
+| 431 | W2466 | blocked |
+| 432 | W1700 | blocked |
+| 433 | W1712 | blocked |
+| 434 | W1717 | blocked |
+| 435 | W1750 | blocked |
+| 436 | W2464 | blocked |
+| 437 | W2469 | blocked |
+| 438 | W2650 | blocked |
+| 439 | W581 | blocked |
+| 440 | W925 | blocked |
+| 441 | W1740 | blocked |
+| 442 | W1979 | blocked |
+| 443 | W1986 | blocked |
+| 444 | W1994 | blocked |
+| 445 | W2127 | blocked |
+| 446 | W2196 | blocked |
+| 447 | W2230 | blocked |
+| 448 | W2281 | blocked |
+| 449 | W2300 | blocked |
+| 450 | W2345 | landed |
+| 451 | W2367 | blocked |
+| 452 | W2434 | blocked |
+| 453 | W2454 | blocked |
+| 454 | W2579 | blocked |
+| 455 | W2737 | blocked |
+| 456 | W423 | blocked |
+| 457 | W569 | blocked |
+| 458 | W700 | blocked |
+| 459 | W908 | blocked |
+| 460 | W1017 | blocked |
+| 461 | W1035 | blocked |
+| 462 | W1036 | blocked |
+| 463 | W1057 | blocked |
+| 464 | W1217 | blocked |
+| 465 | W1660 | blocked |
+| 466 | W1703 | blocked |
+| 467 | W1706 | blocked |
+| 468 | W1729 | blocked |
+| 469 | W1732 | blocked |
+| 470 | W1754 | blocked |
+| 471 | W1756 | blocked |
+| 472 | W1981 | blocked |
+| 473 | W2012 | blocked |
+| 474 | W2028 | blocked |
+| 475 | W2081 | blocked |
+| 476 | W2168 | blocked |
+| 477 | W2199 | blocked |
+| 478 | W2248 | blocked |
+| 479 | W2265 | blocked |
+| 480 | W2313 | blocked |
+| 481 | W2317 | blocked |
+| 482 | W2328 | blocked |
+| 483 | W2355 | blocked |
+| 484 | W2358 | blocked |
+| 485 | W2360 | blocked |
+| 486 | W2369 | blocked |
+| 487 | W2419 | blocked |
+| 488 | W2420 | blocked |
+| 489 | W2426 | blocked |
+| 490 | W2432 | landed |
+| 491 | W2440 | landed |
+| 492 | W2441 | blocked |
+| 493 | W2455 | blocked |
+| 494 | W2500 | blocked |
+| 495 | W2501 | blocked |
+| 496 | W2505 | blocked |
+| 497 | W2523 | blocked |
+| 498 | W2534 | landed |
+| 499 | W2535 | blocked |
+| 500 | W2539 | blocked |
+| 501 | W2540 | blocked |
+| 502 | W2578 | blocked |
+| 503 | W2587 | blocked |
+| 504 | W2590 | blocked |
+| 505 | W2594 | blocked |
+| 506 | W2598 | blocked |
+| 507 | W2600 | blocked |
+| 508 | W2622 | blocked |
+| 509 | W2623 | blocked |
+| 510 | W2639 | blocked |
+| 511 | W2651 | blocked |
+| 512 | W2652 | blocked |
+| 513 | W2653 | blocked |
+| 514 | W2663 | blocked |
+| 515 | W2696 | blocked |
+| 516 | W2697 | blocked |
+| 517 | W2701 | blocked |
+| 518 | W2704 | blocked |
+| 519 | W2706 | blocked |
+| 520 | W2708 | blocked |
+| 521 | W2710 | blocked |
+| 522 | W2712 | blocked |
+| 523 | W2714 | blocked |
+| 524 | W2715 | blocked |
+| 525 | W2718 | blocked |
+| 526 | W2720 | blocked |
+| 527 | W2721 | blocked |
+| 528 | W2723 | blocked |
+| 529 | W2724 | blocked |
+| 530 | W2726 | blocked |
+| 531 | W2729 | blocked |
+| 532 | W2731 | blocked |
+| 533 | W2754 | blocked |
+| 534 | W2772 | blocked |
+| 535 | W2788 | blocked |
+| 536 | W2789 | blocked |
+| 537 | W2872 | landed |
+| 538 | W283 | blocked |
+| 539 | W286 | blocked |
+| 540 | W287 | blocked |
+| 541 | W289 | blocked |
+| 542 | W292 | blocked |
+| 543 | W294 | blocked |
+| 544 | W295 | blocked |
+| 545 | W297 | blocked |
+| 546 | W369 | blocked |
+| 547 | W370 | blocked |
+| 548 | W424 | blocked |
+| 549 | W568 | blocked |
+| 550 | W575 | blocked |
+| 551 | W578 | blocked |
+| 552 | W579 | blocked |
+| 553 | W580 | blocked |
+| 554 | W643 | blocked |
+| 555 | W693 | blocked |
+| 556 | W709 | blocked |
+| 557 | W788 | blocked |
+| 558 | W789 | blocked |
+| 559 | W837 | blocked |
+| 560 | W909 | blocked |
+| 561 | W926 | blocked |
+| 562 | W927 | blocked |
+| 563 | W938 | blocked |
+| 564 | W967 | blocked |
+| 565 | W970 | blocked |
+| 566 | W1018 | blocked |
+| 567 | W1021 | blocked |
+| 568 | W1023 | blocked |
+| 569 | W1037 | blocked |
+| 570 | W1047 | blocked |
+| 571 | W1050 | blocked |
+| 572 | W1058 | blocked |
+| 573 | W1076 | blocked |
+| 574 | W1095 | blocked |
+| 575 | W1103 | blocked |
+| 576 | W1218 | blocked |
+| 577 | W1282 | blocked |
+| 578 | W1665 | blocked |
+| 579 | W1666 | blocked |
+| 580 | W1695 | blocked |
+| 581 | W1707 | blocked |
+| 582 | W1709 | blocked |
+| 583 | W1711 | blocked |
+| 584 | W1713 | blocked |
+| 585 | W1718 | blocked |
+| 586 | W1733 | blocked |
+| 587 | W1735 | blocked |
+| 588 | W1739 | blocked |
+| 589 | W1745 | blocked |
+| 590 | W1746 | blocked |
+| 591 | W1749 | blocked |
+| 592 | W1982 | blocked |
+| 593 | W1983 | blocked |
+| 594 | W1987 | blocked |
+| 595 | W1988 | blocked |
+| 596 | W1995 | blocked |
+| 597 | W1996 | blocked |
+| 598 | W2000 | blocked |
+| 599 | W2013 | blocked |
+| 600 | W2021 | blocked |
+| 601 | W2035 | blocked |
+| 602 | W2038 | blocked |
+| 603 | W2040 | blocked |
+| 604 | W2041 | landed |
+| 605 | W2045 | landed |
+| 606 | W2058 | blocked |
+| 607 | W2071 | landed |
+| 608 | W2072 | blocked |
+| 609 | W2073 | blocked |
+| 610 | W2083 | blocked |
+| 611 | W2089 | blocked |
+| 612 | W2090 | landed |
+| 613 | W2092 | blocked |
+| 614 | W2107 | blocked |
+| 615 | W2110 | blocked |
+| 616 | W2122 | blocked |
+| 617 | W2151 | blocked |
+| 618 | W2152 | blocked |
+| 619 | W2153 | blocked |
+| 620 | W2156 | blocked |
+| 621 | W2160 | blocked |
+| 622 | W2162 | blocked |
+| 623 | W2193 | blocked |
+| 624 | W2194 | blocked |
+| 625 | W2195 | blocked |
+| 626 | W2197 | blocked |
+| 627 | W2200 | blocked |
+| 628 | W2204 | blocked |
+| 629 | W2207 | blocked |
+| 630 | W2208 | blocked |
+| 631 | W2209 | blocked |
+| 632 | W2210 | blocked |
+| 633 | W2215 | blocked |
+| 634 | W2219 | blocked |
+| 635 | W2222 | blocked |
+| 636 | W2231 | blocked |
+| 637 | W2236 | blocked |
+| 638 | W2237 | blocked |
+| 639 | W2239 | blocked |
+| 640 | W2240 | blocked |
+| 641 | W2241 | blocked |
+| 642 | W2242 | blocked |
+| 643 | W2243 | blocked |
+| 644 | W2244 | blocked |
+| 645 | W2245 | blocked |
+| 646 | W2249 | blocked |
+| 647 | W2250 | blocked |
+| 648 | W2266 | blocked |
+| 649 | W2279 | blocked |
+| 650 | W2282 | blocked |
+| 651 | W2285 | blocked |
+| 652 | W2286 | blocked |
+| 653 | W2301 | blocked |
+| 654 | W2311 | blocked |
+| 655 | W2314 | blocked |
+| 656 | W2315 | blocked |
+| 657 | W2318 | blocked |
+| 658 | W2320 | blocked |
+| 659 | W2326 | blocked |
+| 660 | W2335 | blocked |
+| 661 | W2336 | blocked |
+| 662 | W2346 | blocked |
+| 663 | W2353 | blocked |
+| 664 | W2356 | blocked |
+| 665 | W2359 | blocked |
+| 666 | W2368 | blocked |
+| 667 | W2370 | blocked |
+| 668 | W2393 | blocked |
+| 669 | W2405 | blocked |
+| 670 | W2408 | blocked |
+| 671 | W2409 | blocked |
+| 672 | W2421 | blocked |
+| 673 | W2424 | blocked |
+| 674 | W2427 | blocked |
+| 675 | W2429 | landed |
+| 676 | W2431 | landed |
+| 677 | W2433 | landed |
+| 678 | W2435 | blocked |
+| 679 | W2437 | landed |
+| 680 | W2438 | blocked |
+| 681 | W2439 | blocked |
+| 682 | W2442 | blocked |
+| 683 | W2443 | blocked |
+| 684 | W2445 | landed |
+| 685 | W2447 | blocked |
+| 686 | W2448 | blocked |
+| 687 | W2449 | blocked |
+| 688 | W2452 | blocked |
+| 689 | W2453 | blocked |
+| 690 | W2456 | blocked |
+| 691 | W2458 | blocked |
+| 692 | W2459 | blocked |
+| 693 | W2460 | blocked |
+| 694 | W2461 | blocked |
+| 695 | W2462 | blocked |
+| 696 | W2468 | blocked |
+| 697 | W2470 | blocked |
+| 698 | W2478 | blocked |
+| 699 | W2489 | blocked |
+| 700 | W2496 | blocked |
+| 701 | W2498 | blocked |
+| 702 | W2509 | blocked |
+| 703 | W2536 | blocked |
+| 704 | W2541 | blocked |
+| 705 | W2555 | blocked |
+| 706 | W2575 | blocked |
+| 707 | W2580 | blocked |
+| 708 | W2588 | blocked |
+| 709 | W2591 | blocked |
+| 710 | W2593 | blocked |
+| 711 | W2595 | blocked |
+| 712 | W2599 | blocked |
+| 713 | W2601 | blocked |
+| 714 | W2604 | blocked |
+| 715 | W2605 | blocked |
+| 716 | W2606 | blocked |
+| 717 | W2607 | blocked |
+| 718 | W2618 | blocked |
+| 719 | W2619 | blocked |
+| 720 | W2620 | blocked |
+| 721 | W2624 | blocked |
+| 722 | W2629 | blocked |
+| 723 | W2654 | blocked |
+| 724 | W2661 | blocked |
+| 725 | W2664 | blocked |
+| 726 | W2665 | blocked |
+| 727 | W2679 | blocked |
+| 728 | W2690 | blocked |
+| 729 | W2691 | blocked |
+| 730 | W2692 | blocked |
+| 731 | W2693 | blocked |
+| 732 | W2694 | blocked |
+| 733 | W2695 | blocked |
+| 734 | W2698 | blocked |
+| 735 | W2699 | blocked |
+| 736 | W2700 | blocked |
+| 737 | W2702 | blocked |
+| 738 | W2705 | blocked |
+| 739 | W2707 | blocked |
+| 740 | W2709 | blocked |
+| 741 | W2711 | blocked |
+| 742 | W2713 | blocked |
+| 743 | W2716 | blocked |
+| 744 | W2719 | blocked |
+| 745 | W2722 | blocked |
+| 746 | W2725 | blocked |
+| 747 | W2727 | blocked |
+| 748 | W2728 | blocked |
+| 749 | W2730 | blocked |
+| 750 | W2732 | blocked |
+| 751 | W2739 | blocked |
+| 752 | W2740 | blocked |
+| 753 | W2741 | blocked |
+| 754 | W2742 | blocked |
+| 755 | W2745 | blocked |
+| 756 | W2746 | blocked |
+| 757 | W2747 | blocked |
+| 758 | W2750 | blocked |
+| 759 | W2751 | blocked |
+| 760 | W2752 | blocked |
+| 761 | W2753 | blocked |
+| 762 | W2765 | blocked |
+| 763 | W2778 | blocked |
+| 764 | W2779 | blocked |
+| 765 | W2787 | blocked |
+| 766 | W2790 | blocked |
+| 767 | W2804 | blocked |
+| 768 | W2808 | blocked |
+| 769 | W2815 | blocked |
+| 770 | W2816 | blocked |
+| 771 | W2817 | blocked |
+| 772 | W2818 | landed |
+| 773 | W2819 | landed |
+| 774 | W2820 | blocked |
+| 775 | W2828 | blocked |
+| 776 | W2829 | blocked |
+| 777 | W2830 | blocked |
+| 778 | W2851 | blocked |
+| 779 | W2852 | blocked |
+| 780 | W2853 | blocked |
+| 781 | W2860 | blocked |
+| 782 | W2861 | landed |
+| 783 | W2871 | landed |
+| 784 | W2959 | blocked |
+| 785 | W459 | blocked |
+| 786 | W506 | blocked |
+| 787 | W512 | blocked |
+| 788 | W563 | blocked |
+| 789 | W570 | blocked |
+| 790 | W674 | blocked |
+| 791 | W675 | blocked |
+| 792 | W680 | blocked |
+| 793 | W749 | blocked |
+| 794 | W751 | blocked |
+| 795 | W852 | blocked |
+| 796 | W877 | blocked |
+| 797 | W881 | blocked |
+| 798 | W914 | blocked |
+| 799 | W922 | blocked |
+| 800 | W941 | blocked |
+| 801 | W963 | blocked |
+| 802 | W984 | blocked |
+| 803 | W985 | landed |
+| 804 | W1030 | blocked |
+| 805 | W1055 | blocked |
+| 806 | W1072 | blocked |
+| 807 | W1113 | blocked |
+| 808 | W1173 | blocked |
+| 809 | W1198 | blocked |
+| 810 | W1219 | blocked |
+| 811 | W1224 | blocked |
+| 812 | W1438 | blocked |
+| 813 | W1524 | blocked |
+| 814 | W1652 | blocked |
+| 815 | W1653 | blocked |
+| 816 | W1696 | blocked |
+| 817 | W1701 | blocked |
+| 818 | W1704 | blocked |
+| 819 | W1710 | blocked |
+| 820 | W1715 | blocked |
+| 821 | W1721 | blocked |
+| 822 | W1722 | blocked |
+| 823 | W1723 | blocked |
+| 824 | W1724 | blocked |
+| 825 | W1727 | blocked |
+| 826 | W1730 | blocked |
+| 827 | W1734 | blocked |
+| 828 | W1738 | blocked |
+| 829 | W1741 | blocked |
+| 830 | W1742 | blocked |
+| 831 | W1743 | blocked |
+| 832 | W1748 | blocked |
+| 833 | W1751 | blocked |
+| 834 | W1752 | blocked |
+| 835 | W1755 | blocked |
+| 836 | W1757 | blocked |
+| 837 | W1992 | blocked |
+| 838 | W1998 | blocked |
+| 839 | W2001 | blocked |
+| 840 | W2009 | blocked |
+| 841 | W2010 | blocked |
+| 842 | W2014 | blocked |
+| 843 | W2015 | blocked |
+| 844 | W2019 | blocked |
+| 845 | W2022 | blocked |
+| 846 | W2023 | blocked |
+| 847 | W2024 | blocked |
+| 848 | W2025 | blocked |
+| 849 | W2026 | landed |
+| 850 | W2027 | blocked |
+| 851 | W2031 | blocked |
+| 852 | W2033 | blocked |
+| 853 | W2046 | blocked |
+| 854 | W2047 | blocked |
+| 855 | W2051 | blocked |
+| 856 | W2054 | blocked |
+| 857 | W2056 | blocked |
+| 858 | W2061 | blocked |
+| 859 | W2068 | blocked |
+| 860 | W2075 | blocked |
+| 861 | W2079 | blocked |
+| 862 | W2082 | blocked |
+| 863 | W2085 | blocked |
+| 864 | W2086 | blocked |
+| 865 | W2100 | blocked |
+| 866 | W2101 | blocked |
+| 867 | W2105 | blocked |
+| 868 | W2109 | blocked |
+| 869 | W2111 | blocked |
+| 870 | W2112 | blocked |
+| 871 | W2113 | blocked |
+| 872 | W2114 | blocked |
+| 873 | W2116 | blocked |
+| 874 | W2120 | blocked |
+| 875 | W2121 | blocked |
+| 876 | W2128 | blocked |
+| 877 | W2129 | blocked |
+| 878 | W2130 | blocked |
+| 879 | W2131 | blocked |
+| 880 | W2141 | blocked |
+| 881 | W2143 | blocked |
+| 882 | W2148 | blocked |
+| 883 | W2150 | blocked |
+| 884 | W2157 | blocked |
+| 885 | W2166 | blocked |
+| 886 | W2177 | blocked |
+| 887 | W2181 | blocked |
+| 888 | W2191 | blocked |
+| 889 | W2201 | blocked |
+| 890 | W2202 | blocked |
+| 891 | W2205 | blocked |
+| 892 | W2206 | blocked |
+| 893 | W2224 | blocked |
+| 894 | W2226 | blocked |
+| 895 | W2227 | blocked |
+| 896 | W2228 | blocked |
+| 897 | W2232 | blocked |
+| 898 | W2233 | blocked |
+| 899 | W2234 | blocked |
+| 900 | W2238 | blocked |
+| 901 | W2246 | blocked |
+| 902 | W2247 | blocked |
+| 903 | W2258 | blocked |
+| 904 | W2287 | blocked |
+| 905 | W2288 | blocked |
+| 906 | W2289 | blocked |
+| 907 | W2290 | blocked |
+| 908 | W2291 | blocked |
+| 909 | W2292 | blocked |
+| 910 | W2293 | blocked |
+| 911 | W2294 | blocked |
+| 912 | W2295 | blocked |
+| 913 | W2296 | blocked |
+| 914 | W2297 | blocked |
+| 915 | W2302 | blocked |
+| 916 | W2303 | blocked |
+| 917 | W2304 | blocked |
+| 918 | W2308 | blocked |
+| 919 | W2309 | blocked |
+| 920 | W2310 | blocked |
+| 921 | W2312 | blocked |
+| 922 | W2322 | blocked |
+| 923 | W2324 | blocked |
+| 924 | W2325 | blocked |
+| 925 | W2327 | blocked |
+| 926 | W2329 | blocked |
+| 927 | W2330 | blocked |
+| 928 | W2332 | blocked |
+| 929 | W2334 | blocked |
+| 930 | W2338 | landed |
+| 931 | W2339 | blocked |
+| 932 | W2340 | blocked |
+| 933 | W2341 | blocked |
+| 934 | W2342 | blocked |
+| 935 | W2347 | blocked |
+| 936 | W2348 | blocked |
+| 937 | W2361 | blocked |
+| 938 | W2372 | landed |
+| 939 | W2375 | blocked |
+| 940 | W2386 | landed |
+| 941 | W2387 | blocked |
+| 942 | W2390 | blocked |
+| 943 | W2394 | landed |
+| 944 | W2406 | blocked |
+| 945 | W2450 | blocked |
+| 946 | W2465 | blocked |
+| 947 | W2477 | blocked |
+| 948 | W2480 | blocked |
+| 949 | W2482 | blocked |
+| 950 | W2495 | blocked |
+| 951 | W2506 | blocked |
+| 952 | W2512 | blocked |
+| 953 | W2513 | blocked |
+| 954 | W2516 | blocked |
+| 955 | W2517 | landed |
+| 956 | W2519 | landed |
+| 957 | W2521 | landed |
+| 958 | W2522 | blocked |
+| 959 | W2525 | blocked |
+| 960 | W2532 | blocked |
+| 961 | W2558 | landed |
+| 962 | W2561 | blocked |
+| 963 | W2564 | landed |
+| 964 | W2565 | landed |
+| 965 | W2567 | landed |
+| 966 | W2584 | blocked |
+| 967 | W2592 | blocked |
+| 968 | W2614 | blocked |
+| 969 | W2630 | blocked |
+| 970 | W2632 | blocked |
+| 971 | W2655 | blocked |
+| 972 | W2670 | blocked |
+| 973 | W2673 | blocked |
+| 974 | W2674 | blocked |
+| 975 | W2676 | blocked |
+| 976 | W2771 | blocked |
+| 977 | W2776 | blocked |
+| 978 | W2784 | blocked |
+| 979 | W2786 | blocked |
+| 980 | W2792 | landed |
+| 981 | W2793 | blocked |
+| 982 | W2796 | blocked |
+| 983 | W2799 | blocked |
+| 984 | W2822 | blocked |
+| 985 | W2823 | blocked |
+| 986 | W2824 | blocked |
+| 987 | W2825 | blocked |
+| 988 | W2826 | blocked |
+| 989 | W2827 | blocked |
+| 990 | W2831 | landed |
+| 991 | W2838 | landed |
+| 992 | W2844 | blocked |
+| 993 | W2868 | blocked |
+| 994 | W2869 | blocked |
+| 995 | W2887 | blocked |
+| 996 | W3013 | blocked |
+| 997 | W3049 | blocked |
+| 998 | W17 | blocked |
+| 999 | W282 | blocked |
+| 1000 | W346 | blocked |
+| 1001 | W364 | blocked |
+| 1002 | W422 | blocked |
+| 1003 | W486 | blocked |
+| 1004 | W517 | blocked |
+| 1005 | W561 | blocked |
+| 1006 | W571 | blocked |
+| 1007 | W613 | blocked |
+| 1008 | W691 | blocked |
+| 1009 | W695 | blocked |
+| 1010 | W743 | blocked |
+| 1011 | W764 | blocked |
+| 1012 | W768 | blocked |
+| 1013 | W781 | blocked |
+| 1014 | W812 | blocked |
+| 1015 | W899 | blocked |
+| 1016 | W905 | blocked |
+| 1017 | W923 | blocked |
+| 1018 | W934 | blocked |
+| 1019 | W964 | blocked |
+| 1020 | W1073 | blocked |
+| 1021 | W1077 | blocked |
+| 1022 | W1092 | blocked |
+| 1023 | W1400 | blocked |
+| 1024 | W1674 | blocked |
+| 1025 | W1675 | blocked |
+| 1026 | W1677 | blocked |
+| 1027 | W1679 | blocked |
+| 1028 | W1680 | blocked |
+| 1029 | W1681 | blocked |
+| 1030 | W1682 | blocked |
+| 1031 | W1683 | blocked |
+| 1032 | W1684 | blocked |
+| 1033 | W1685 | blocked |
+| 1034 | W1686 | blocked |
+| 1035 | W1687 | blocked |
+| 1036 | W1689 | blocked |
+| 1037 | W1690 | blocked |
+| 1038 | W1691 | blocked |
+| 1039 | W1692 | blocked |
+| 1040 | W1697 | blocked |
+| 1041 | W1699 | blocked |
+| 1042 | W1702 | blocked |
+| 1043 | W1708 | blocked |
+| 1044 | W1714 | blocked |
+| 1045 | W1716 | blocked |
+| 1046 | W1719 | landed |
+| 1047 | W1720 | blocked |
+| 1048 | W1725 | blocked |
+| 1049 | W1726 | blocked |
+| 1050 | W1728 | blocked |
+| 1051 | W1737 | blocked |
+| 1052 | W1744 | blocked |
+| 1053 | W1747 | blocked |
+| 1054 | W1753 | blocked |
+| 1055 | W1984 | blocked |
+| 1056 | W1993 | blocked |
+| 1057 | W2053 | blocked |
+| 1058 | W2064 | blocked |
+| 1059 | W2091 | blocked |
+| 1060 | W2106 | blocked |
+| 1061 | W2192 | blocked |
+| 1062 | W2213 | blocked |
+| 1063 | W2298 | blocked |
+| 1064 | W2349 | blocked |
+| 1065 | W2363 | blocked |
+| 1066 | W2365 | landed |
+| 1067 | W2373 | blocked |
+| 1068 | W2374 | blocked |
+| 1069 | W2376 | blocked |
+| 1070 | W2377 | blocked |
+| 1071 | W2378 | blocked |
+| 1072 | W2379 | landed |
+| 1073 | W2380 | blocked |
+| 1074 | W2381 | blocked |
+| 1075 | W2382 | landed |
+| 1076 | W2388 | landed |
+| 1077 | W2389 | blocked |
+| 1078 | W2392 | blocked |
+| 1079 | W2403 | blocked |
+| 1080 | W2436 | blocked |
+| 1081 | W2471 | blocked |
+| 1082 | W2472 | blocked |
+| 1083 | W2473 | blocked |
+| 1084 | W2481 | blocked |
+| 1085 | W2483 | blocked |
+| 1086 | W2484 | blocked |
+| 1087 | W2485 | blocked |
+| 1088 | W2486 | landed |
+| 1089 | W2487 | blocked |
+| 1090 | W2491 | blocked |
+| 1091 | W2503 | blocked |
+| 1092 | W2504 | blocked |
+| 1093 | W2508 | blocked |
+| 1094 | W2511 | blocked |
+| 1095 | W2520 | blocked |
+| 1096 | W2524 | blocked |
+| 1097 | W2528 | blocked |
+| 1098 | W2530 | blocked |
+| 1099 | W2533 | blocked |
+| 1100 | W2538 | blocked |
+| 1101 | W2543 | blocked |
+| 1102 | W2544 | blocked |
+| 1103 | W2545 | landed |
+| 1104 | W2546 | landed |
+| 1105 | W2552 | landed |
+| 1106 | W2553 | blocked |
+| 1107 | W2554 | blocked |
+| 1108 | W2559 | blocked |
+| 1109 | W2562 | blocked |
+| 1110 | W2563 | landed |
+| 1111 | W2566 | blocked |
+| 1112 | W2569 | blocked |
+| 1113 | W2570 | blocked |
+| 1114 | W2571 | blocked |
+| 1115 | W2572 | blocked |
+| 1116 | W2573 | blocked |
+| 1117 | W2576 | blocked |
+| 1118 | W2577 | blocked |
+| 1119 | W2582 | blocked |
+| 1120 | W2589 | blocked |
+| 1121 | W2597 | blocked |
+| 1122 | W2602 | landed |
+| 1123 | W2603 | blocked |
+| 1124 | W2608 | blocked |
+| 1125 | W2610 | blocked |
+| 1126 | W2611 | landed |
+| 1127 | W2612 | blocked |
+| 1128 | W2615 | blocked |
+| 1129 | W2616 | blocked |
+| 1130 | W2621 | blocked |
+| 1131 | W2631 | blocked |
+| 1132 | W2635 | blocked |
+| 1133 | W2636 | blocked |
+| 1134 | W2637 | blocked |
+| 1135 | W2638 | blocked |
+| 1136 | W2640 | blocked |
+| 1137 | W2641 | blocked |
+| 1138 | W2642 | blocked |
+| 1139 | W2643 | blocked |
+| 1140 | W2644 | blocked |
+| 1141 | W2645 | blocked |
+| 1142 | W2646 | blocked |
+| 1143 | W2649 | blocked |
+| 1144 | W2656 | blocked |
+| 1145 | W2657 | blocked |
+| 1146 | W2658 | landed |
+| 1147 | W2659 | blocked |
+| 1148 | W2668 | blocked |
+| 1149 | W2669 | blocked |
+| 1150 | W2675 | blocked |
+| 1151 | W2680 | blocked |
+| 1152 | W2682 | blocked |
+| 1153 | W2687 | blocked |
+| 1154 | W2688 | blocked |
+| 1155 | W2748 | blocked |
+| 1156 | W2749 | blocked |
+| 1157 | W2755 | blocked |
+| 1158 | W2757 | blocked |
+| 1159 | W2759 | blocked |
+| 1160 | W2760 | blocked |
+| 1161 | W2761 | blocked |
+| 1162 | W2762 | blocked |
+| 1163 | W2763 | blocked |
+| 1164 | W2764 | blocked |
+| 1165 | W2766 | blocked |
+| 1166 | W2767 | blocked |
+| 1167 | W2768 | blocked |
+| 1168 | W2769 | blocked |
+| 1169 | W2770 | blocked |
+| 1170 | W2773 | blocked |
+| 1171 | W2774 | blocked |
+| 1172 | W2775 | blocked |
+| 1173 | W2777 | blocked |
+| 1174 | W2780 | blocked |
+| 1175 | W2781 | blocked |
+| 1176 | W2782 | blocked |
+| 1177 | W2783 | blocked |
+| 1178 | W2797 | blocked |
+| 1179 | W2798 | blocked |
+| 1180 | W2800 | blocked |
+| 1181 | W2801 | blocked |
+| 1182 | W2806 | blocked |
+| 1183 | W2811 | blocked |
+| 1184 | W2814 | landed |
+| 1185 | W2835 | blocked |
+| 1186 | W2836 | blocked |
+| 1187 | W2837 | blocked |
+| 1188 | W2839 | landed |
+| 1189 | W2840 | blocked |
+| 1190 | W2841 | blocked |
+| 1191 | W2842 | blocked |
+| 1192 | W2854 | blocked |
+| 1193 | W2855 | blocked |
 | 1194 | W2864 | blocked |
 | 1195 | W2877 | blocked |
 | 1196 | W2882 | blocked |
@@ -2153,852 +2153,855 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
 | 2144 | W2802 | done |
 | 2145 | W2803 | done |
 | 2146 | W2805 | done |
-| 2147 | W2843 | done |
-| 2148 | W2847 | done |
-| 2149 | W2859 | done |
-| 2150 | W2870 | done |
-| 2151 | W2873 | done |
-| 2152 | W2874 | done |
-| 2153 | W2936 | done |
-| 2154 | W2937 | done |
-| 2155 | W2938 | done |
-| 2156 | W2939 | done |
-| 2157 | W2963 | done |
-| 2158 | W2964 | done |
-| 2159 | W2989 | done |
-| 2160 | W2999 | done |
-| 2161 | W3039 | done |
-| 2162 | W3040 | done |
-| 2163 | W3041 | done |
-| 2164 | W1 | done |
-| 2165 | W2 | done |
-| 2166 | W3 | done |
-| 2167 | W5 | done |
-| 2168 | W6 | done |
-| 2169 | W7 | done |
-| 2170 | W8 | done |
-| 2171 | W9 | done |
-| 2172 | W10 | done |
-| 2173 | W12 | done |
-| 2174 | W13 | done |
-| 2175 | W14 | done |
-| 2176 | W16 | done |
-| 2177 | W18 | done |
-| 2178 | W19 | done |
-| 2179 | W20 | done |
-| 2180 | W22 | done |
-| 2181 | W23 | done |
-| 2182 | W24 | done |
-| 2183 | W25 | done |
-| 2184 | W26 | done |
-| 2185 | W27 | done |
-| 2186 | W28 | done |
-| 2187 | W29 | done |
-| 2188 | W30 | done |
-| 2189 | W31 | done |
-| 2190 | W32 | done |
-| 2191 | W33 | done |
-| 2192 | W40 | done |
-| 2193 | W42 | done |
-| 2194 | W44 | done |
-| 2195 | W48 | done |
-| 2196 | W49 | done |
-| 2197 | W50 | done |
-| 2198 | W51 | done |
-| 2199 | W54 | done |
-| 2200 | W55 | done |
-| 2201 | W58 | done |
-| 2202 | W67 | done |
-| 2203 | W69 | done |
-| 2204 | W70 | done |
-| 2205 | W71 | done |
-| 2206 | W72 | done |
-| 2207 | W77 | done |
-| 2208 | W78 | done |
-| 2209 | W85 | done |
-| 2210 | W86 | done |
-| 2211 | W87 | done |
-| 2212 | W93 | done |
-| 2213 | W101 | done |
-| 2214 | W110 | done |
-| 2215 | W111 | done |
-| 2216 | W112 | done |
-| 2217 | W114 | done |
-| 2218 | W115 | done |
-| 2219 | W117 | done |
-| 2220 | W119 | done |
-| 2221 | W120 | done |
-| 2222 | W125 | done |
-| 2223 | W126 | done |
-| 2224 | W135 | done |
-| 2225 | W137 | done |
-| 2226 | W139 | done |
-| 2227 | W140 | done |
-| 2228 | W142 | done |
-| 2229 | W144 | done |
-| 2230 | W146 | done |
-| 2231 | W152 | done |
-| 2232 | W181 | done |
-| 2233 | W182 | done |
-| 2234 | W184 | done |
-| 2235 | W185 | done |
-| 2236 | W186 | done |
-| 2237 | W187 | done |
-| 2238 | W189 | done |
-| 2239 | W194 | done |
-| 2240 | W195 | done |
-| 2241 | W196 | done |
-| 2242 | W197 | done |
-| 2243 | W198 | done |
-| 2244 | W199 | done |
-| 2245 | W200 | done |
-| 2246 | W201 | done |
-| 2247 | W202 | done |
-| 2248 | W214 | done |
-| 2249 | W222 | done |
-| 2250 | W225 | done |
-| 2251 | W227 | done |
-| 2252 | W228 | done |
-| 2253 | W252 | done |
-| 2254 | W255 | done |
-| 2255 | W258 | done |
-| 2256 | W259 | done |
-| 2257 | W264 | done |
-| 2258 | W265 | done |
-| 2259 | W266 | done |
-| 2260 | W298 | done |
-| 2261 | W299 | done |
-| 2262 | W300 | done |
-| 2263 | W302 | done |
-| 2264 | W303 | done |
-| 2265 | W304 | done |
-| 2266 | W306 | done |
-| 2267 | W307 | done |
-| 2268 | W309 | done |
-| 2269 | W310 | done |
-| 2270 | W311 | done |
-| 2271 | W312 | done |
-| 2272 | W319 | done |
-| 2273 | W320 | done |
-| 2274 | W321 | done |
-| 2275 | W323 | done |
-| 2276 | W329 | done |
-| 2277 | W330 | done |
-| 2278 | W331 | done |
-| 2279 | W332 | done |
-| 2280 | W337 | done |
-| 2281 | W358 | done |
-| 2282 | W377 | done |
-| 2283 | W378 | done |
-| 2284 | W379 | done |
-| 2285 | W387 | done |
-| 2286 | W389 | done |
-| 2287 | W391 | done |
-| 2288 | W426 | done |
-| 2289 | W428 | done |
-| 2290 | W436 | done |
-| 2291 | W450 | done |
-| 2292 | W458 | done |
-| 2293 | W467 | done |
-| 2294 | W474 | done |
-| 2295 | W476 | done |
-| 2296 | W477 | done |
-| 2297 | W482 | done |
-| 2298 | W484 | done |
-| 2299 | W489 | done |
-| 2300 | W494 | done |
-| 2301 | W520 | done |
-| 2302 | W539 | done |
-| 2303 | W541 | done |
-| 2304 | W544 | done |
-| 2305 | W545 | done |
-| 2306 | W546 | done |
-| 2307 | W550 | done |
-| 2308 | W572 | done |
-| 2309 | W573 | done |
-| 2310 | W574 | done |
-| 2311 | W576 | done |
-| 2312 | W577 | done |
-| 2313 | W597 | done |
-| 2314 | W600 | done |
-| 2315 | W601 | done |
-| 2316 | W602 | done |
-| 2317 | W603 | done |
-| 2318 | W604 | done |
-| 2319 | W606 | done |
-| 2320 | W607 | done |
-| 2321 | W610 | done |
-| 2322 | W611 | done |
-| 2323 | W614 | done |
-| 2324 | W617 | done |
-| 2325 | W618 | done |
-| 2326 | W619 | done |
-| 2327 | W620 | done |
-| 2328 | W625 | done |
-| 2329 | W626 | done |
-| 2330 | W627 | done |
-| 2331 | W628 | done |
-| 2332 | W629 | done |
-| 2333 | W630 | done |
-| 2334 | W631 | done |
-| 2335 | W632 | done |
-| 2336 | W633 | done |
-| 2337 | W637 | done |
-| 2338 | W638 | done |
-| 2339 | W639 | done |
-| 2340 | W640 | done |
-| 2341 | W641 | done |
-| 2342 | W644 | done |
-| 2343 | W647 | done |
-| 2344 | W653 | done |
-| 2345 | W668 | done |
-| 2346 | W672 | done |
-| 2347 | W676 | done |
-| 2348 | W677 | done |
-| 2349 | W682 | done |
-| 2350 | W683 | done |
-| 2351 | W685 | done |
-| 2352 | W686 | done |
-| 2353 | W689 | done |
-| 2354 | W697 | done |
-| 2355 | W702 | done |
-| 2356 | W705 | done |
-| 2357 | W716 | done |
-| 2358 | W717 | done |
-| 2359 | W718 | done |
-| 2360 | W720 | done |
-| 2361 | W724 | done |
-| 2362 | W725 | done |
-| 2363 | W729 | done |
-| 2364 | W730 | done |
-| 2365 | W733 | done |
-| 2366 | W737 | done |
-| 2367 | W740 | done |
-| 2368 | W741 | done |
-| 2369 | W742 | done |
-| 2370 | W757 | done |
-| 2371 | W758 | done |
-| 2372 | W762 | done |
-| 2373 | W763 | done |
-| 2374 | W765 | done |
-| 2375 | W766 | done |
-| 2376 | W769 | done |
-| 2377 | W770 | done |
-| 2378 | W772 | done |
-| 2379 | W778 | done |
-| 2380 | W794 | done |
-| 2381 | W798 | done |
-| 2382 | W799 | done |
-| 2383 | W819 | done |
-| 2384 | W825 | done |
-| 2385 | W830 | done |
-| 2386 | W835 | done |
-| 2387 | W843 | done |
-| 2388 | W844 | done |
-| 2389 | W845 | done |
-| 2390 | W866 | done |
-| 2391 | W867 | done |
-| 2392 | W873 | done |
-| 2393 | W874 | done |
-| 2394 | W878 | done |
-| 2395 | W880 | done |
-| 2396 | W882 | done |
-| 2397 | W890 | done |
-| 2398 | W896 | done |
-| 2399 | W897 | done |
-| 2400 | W898 | done |
-| 2401 | W903 | done |
-| 2402 | W904 | done |
-| 2403 | W915 | done |
-| 2404 | W920 | done |
-| 2405 | W928 | done |
-| 2406 | W929 | done |
-| 2407 | W939 | done |
-| 2408 | W940 | done |
-| 2409 | W942 | done |
-| 2410 | W943 | done |
-| 2411 | W944 | done |
-| 2412 | W945 | done |
-| 2413 | W950 | done |
-| 2414 | W951 | done |
-| 2415 | W960 | done |
-| 2416 | W961 | done |
-| 2417 | W962 | done |
-| 2418 | W980 | done |
-| 2419 | W983 | done |
-| 2420 | W1013 | done |
-| 2421 | W1019 | done |
-| 2422 | W1029 | done |
-| 2423 | W1031 | done |
-| 2424 | W1033 | done |
-| 2425 | W1034 | done |
-| 2426 | W1039 | done |
-| 2427 | W1040 | done |
-| 2428 | W1043 | done |
-| 2429 | W1044 | done |
-| 2430 | W1045 | done |
-| 2431 | W1046 | done |
-| 2432 | W1051 | done |
-| 2433 | W1054 | done |
-| 2434 | W1060 | done |
-| 2435 | W1061 | done |
-| 2436 | W1062 | done |
-| 2437 | W1064 | done |
-| 2438 | W1065 | done |
-| 2439 | W1066 | done |
-| 2440 | W1068 | done |
-| 2441 | W1069 | done |
-| 2442 | W1071 | done |
-| 2443 | W1074 | done |
-| 2444 | W1082 | done |
-| 2445 | W1084 | done |
-| 2446 | W1085 | done |
-| 2447 | W1087 | done |
-| 2448 | W1089 | done |
-| 2449 | W1090 | done |
-| 2450 | W1091 | done |
-| 2451 | W1105 | done |
-| 2452 | W1107 | done |
-| 2453 | W1109 | done |
-| 2454 | W1110 | done |
-| 2455 | W1111 | done |
-| 2456 | W1112 | done |
-| 2457 | W1116 | done |
-| 2458 | W1119 | done |
-| 2459 | W1120 | done |
-| 2460 | W1125 | done |
-| 2461 | W1126 | done |
-| 2462 | W1127 | done |
-| 2463 | W1129 | done |
-| 2464 | W1131 | done |
-| 2465 | W1132 | done |
-| 2466 | W1133 | done |
-| 2467 | W1134 | done |
-| 2468 | W1137 | done |
-| 2469 | W1138 | done |
-| 2470 | W1142 | done |
-| 2471 | W1143 | done |
-| 2472 | W1148 | done |
-| 2473 | W1151 | done |
-| 2474 | W1153 | done |
-| 2475 | W1154 | done |
-| 2476 | W1155 | done |
-| 2477 | W1156 | done |
-| 2478 | W1157 | done |
-| 2479 | W1158 | done |
-| 2480 | W1159 | done |
-| 2481 | W1160 | done |
-| 2482 | W1161 | done |
-| 2483 | W1162 | done |
-| 2484 | W1164 | done |
-| 2485 | W1165 | done |
-| 2486 | W1166 | done |
-| 2487 | W1168 | done |
-| 2488 | W1170 | done |
-| 2489 | W1171 | done |
-| 2490 | W1172 | done |
-| 2491 | W1174 | done |
-| 2492 | W1177 | done |
-| 2493 | W1180 | done |
-| 2494 | W1181 | done |
-| 2495 | W1182 | done |
-| 2496 | W1183 | done |
-| 2497 | W1185 | done |
-| 2498 | W1188 | done |
-| 2499 | W1190 | done |
-| 2500 | W1191 | done |
-| 2501 | W1194 | done |
-| 2502 | W1195 | done |
-| 2503 | W1196 | done |
-| 2504 | W1199 | done |
-| 2505 | W1200 | done |
-| 2506 | W1201 | done |
-| 2507 | W1202 | done |
-| 2508 | W1203 | done |
-| 2509 | W1204 | done |
-| 2510 | W1205 | done |
-| 2511 | W1206 | done |
-| 2512 | W1207 | done |
-| 2513 | W1208 | done |
-| 2514 | W1209 | done |
-| 2515 | W1210 | done |
-| 2516 | W1211 | done |
-| 2517 | W1212 | done |
-| 2518 | W1213 | done |
-| 2519 | W1221 | done |
-| 2520 | W1223 | done |
-| 2521 | W1227 | done |
-| 2522 | W1228 | done |
-| 2523 | W1230 | done |
-| 2524 | W1233 | done |
-| 2525 | W1234 | done |
-| 2526 | W1235 | done |
-| 2527 | W1236 | done |
-| 2528 | W1237 | done |
-| 2529 | W1245 | done |
-| 2530 | W1252 | done |
-| 2531 | W1256 | done |
-| 2532 | W1259 | done |
-| 2533 | W1260 | done |
-| 2534 | W1262 | done |
-| 2535 | W1281 | done |
-| 2536 | W1283 | done |
-| 2537 | W1284 | done |
-| 2538 | W1285 | done |
-| 2539 | W1286 | done |
-| 2540 | W1287 | done |
-| 2541 | W1288 | done |
-| 2542 | W1289 | done |
-| 2543 | W1290 | done |
-| 2544 | W1291 | done |
-| 2545 | W1292 | done |
-| 2546 | W1294 | done |
-| 2547 | W1295 | done |
-| 2548 | W1296 | done |
-| 2549 | W1297 | done |
-| 2550 | W1298 | done |
-| 2551 | W1299 | done |
-| 2552 | W1300 | done |
-| 2553 | W1301 | done |
-| 2554 | W1302 | done |
-| 2555 | W1303 | done |
-| 2556 | W1304 | done |
-| 2557 | W1305 | done |
-| 2558 | W1306 | done |
-| 2559 | W1307 | done |
-| 2560 | W1308 | done |
-| 2561 | W1309 | done |
-| 2562 | W1310 | done |
-| 2563 | W1311 | done |
-| 2564 | W1312 | done |
-| 2565 | W1313 | done |
-| 2566 | W1314 | done |
-| 2567 | W1315 | done |
-| 2568 | W1316 | done |
-| 2569 | W1317 | done |
-| 2570 | W1318 | done |
-| 2571 | W1319 | done |
-| 2572 | W1320 | done |
-| 2573 | W1321 | done |
-| 2574 | W1322 | done |
-| 2575 | W1324 | done |
-| 2576 | W1326 | done |
-| 2577 | W1327 | done |
-| 2578 | W1328 | done |
-| 2579 | W1329 | done |
-| 2580 | W1330 | done |
-| 2581 | W1331 | done |
-| 2582 | W1332 | done |
-| 2583 | W1333 | done |
-| 2584 | W1334 | done |
-| 2585 | W1335 | done |
-| 2586 | W1336 | done |
-| 2587 | W1337 | done |
-| 2588 | W1338 | done |
-| 2589 | W1339 | done |
-| 2590 | W1340 | done |
-| 2591 | W1341 | done |
-| 2592 | W1342 | done |
-| 2593 | W1343 | done |
-| 2594 | W1344 | done |
-| 2595 | W1346 | done |
-| 2596 | W1348 | done |
-| 2597 | W1349 | done |
-| 2598 | W1350 | done |
-| 2599 | W1351 | done |
-| 2600 | W1352 | done |
-| 2601 | W1353 | done |
-| 2602 | W1354 | done |
-| 2603 | W1355 | done |
-| 2604 | W1356 | done |
-| 2605 | W1357 | done |
-| 2606 | W1358 | done |
-| 2607 | W1359 | done |
-| 2608 | W1360 | done |
-| 2609 | W1361 | done |
-| 2610 | W1362 | done |
-| 2611 | W1363 | done |
-| 2612 | W1364 | done |
-| 2613 | W1365 | done |
-| 2614 | W1366 | done |
-| 2615 | W1367 | done |
-| 2616 | W1368 | done |
-| 2617 | W1369 | done |
-| 2618 | W1370 | done |
-| 2619 | W1371 | done |
-| 2620 | W1372 | done |
-| 2621 | W1373 | done |
-| 2622 | W1374 | done |
-| 2623 | W1375 | done |
-| 2624 | W1376 | done |
-| 2625 | W1377 | done |
-| 2626 | W1378 | done |
-| 2627 | W1379 | done |
-| 2628 | W1380 | done |
-| 2629 | W1381 | done |
-| 2630 | W1386 | done |
-| 2631 | W1387 | done |
-| 2632 | W1388 | done |
-| 2633 | W1389 | done |
-| 2634 | W1390 | done |
-| 2635 | W1391 | done |
-| 2636 | W1392 | done |
-| 2637 | W1393 | done |
-| 2638 | W1394 | done |
-| 2639 | W1397 | done |
-| 2640 | W1398 | done |
-| 2641 | W1401 | done |
-| 2642 | W1402 | done |
-| 2643 | W1403 | done |
-| 2644 | W1404 | done |
-| 2645 | W1405 | done |
-| 2646 | W1406 | done |
-| 2647 | W1407 | done |
-| 2648 | W1408 | done |
-| 2649 | W1409 | done |
-| 2650 | W1413 | done |
-| 2651 | W1415 | done |
-| 2652 | W1416 | done |
-| 2653 | W1417 | done |
-| 2654 | W1419 | done |
-| 2655 | W1420 | done |
-| 2656 | W1421 | done |
-| 2657 | W1422 | done |
-| 2658 | W1423 | done |
-| 2659 | W1424 | done |
-| 2660 | W1425 | done |
-| 2661 | W1426 | done |
-| 2662 | W1427 | done |
-| 2663 | W1428 | done |
-| 2664 | W1429 | done |
-| 2665 | W1430 | done |
-| 2666 | W1431 | done |
-| 2667 | W1432 | done |
-| 2668 | W1433 | done |
-| 2669 | W1434 | done |
-| 2670 | W1435 | done |
-| 2671 | W1436 | done |
-| 2672 | W1437 | done |
-| 2673 | W1439 | done |
-| 2674 | W1440 | done |
-| 2675 | W1441 | done |
-| 2676 | W1442 | done |
-| 2677 | W1443 | done |
-| 2678 | W1444 | done |
-| 2679 | W1445 | done |
-| 2680 | W1446 | done |
-| 2681 | W1447 | done |
-| 2682 | W1448 | done |
-| 2683 | W1449 | done |
-| 2684 | W1450 | done |
-| 2685 | W1451 | done |
-| 2686 | W1452 | done |
-| 2687 | W1453 | done |
-| 2688 | W1454 | done |
-| 2689 | W1455 | done |
-| 2690 | W1456 | done |
-| 2691 | W1457 | done |
-| 2692 | W1458 | done |
-| 2693 | W1459 | done |
-| 2694 | W1460 | done |
-| 2695 | W1461 | done |
-| 2696 | W1462 | done |
-| 2697 | W1463 | done |
-| 2698 | W1464 | done |
-| 2699 | W1465 | done |
-| 2700 | W1466 | done |
-| 2701 | W1467 | done |
-| 2702 | W1468 | done |
-| 2703 | W1469 | done |
-| 2704 | W1470 | done |
-| 2705 | W1471 | done |
-| 2706 | W1472 | done |
-| 2707 | W1473 | done |
-| 2708 | W1474 | done |
-| 2709 | W1475 | done |
-| 2710 | W1476 | done |
-| 2711 | W1477 | done |
-| 2712 | W1478 | done |
-| 2713 | W1479 | done |
-| 2714 | W1480 | done |
-| 2715 | W1481 | done |
-| 2716 | W1482 | done |
-| 2717 | W1483 | done |
-| 2718 | W1484 | done |
-| 2719 | W1485 | done |
-| 2720 | W1486 | done |
-| 2721 | W1494 | done |
-| 2722 | W1512 | done |
-| 2723 | W1513 | done |
-| 2724 | W1516 | done |
-| 2725 | W1517 | done |
-| 2726 | W1519 | done |
-| 2727 | W1520 | done |
-| 2728 | W1521 | done |
-| 2729 | W1523 | done |
-| 2730 | W1529 | done |
-| 2731 | W1530 | done |
-| 2732 | W1531 | done |
-| 2733 | W1532 | done |
-| 2734 | W1533 | done |
-| 2735 | W1534 | done |
-| 2736 | W1535 | done |
-| 2737 | W1536 | done |
-| 2738 | W1537 | done |
-| 2739 | W1538 | done |
-| 2740 | W1539 | done |
-| 2741 | W1540 | done |
-| 2742 | W1541 | done |
-| 2743 | W1542 | done |
-| 2744 | W1543 | done |
-| 2745 | W1544 | done |
-| 2746 | W1545 | done |
-| 2747 | W1546 | done |
-| 2748 | W1547 | done |
-| 2749 | W1548 | done |
-| 2750 | W1550 | done |
-| 2751 | W1551 | done |
-| 2752 | W1552 | done |
-| 2753 | W1553 | done |
-| 2754 | W1554 | done |
-| 2755 | W1555 | done |
-| 2756 | W1556 | done |
-| 2757 | W1557 | done |
-| 2758 | W1558 | done |
-| 2759 | W1559 | done |
-| 2760 | W1560 | done |
-| 2761 | W1561 | done |
-| 2762 | W1562 | done |
-| 2763 | W1563 | done |
-| 2764 | W1564 | done |
-| 2765 | W1565 | done |
-| 2766 | W1566 | done |
-| 2767 | W1567 | done |
-| 2768 | W1569 | done |
-| 2769 | W1570 | done |
-| 2770 | W1571 | done |
-| 2771 | W1572 | done |
-| 2772 | W1573 | done |
-| 2773 | W1574 | done |
-| 2774 | W1575 | done |
-| 2775 | W1576 | done |
-| 2776 | W1577 | done |
-| 2777 | W1578 | done |
-| 2778 | W1579 | done |
-| 2779 | W1580 | done |
-| 2780 | W1581 | done |
-| 2781 | W1582 | done |
-| 2782 | W1583 | done |
-| 2783 | W1584 | done |
-| 2784 | W1585 | done |
-| 2785 | W1586 | done |
-| 2786 | W1587 | done |
-| 2787 | W1588 | done |
-| 2788 | W1590 | done |
-| 2789 | W1591 | done |
-| 2790 | W1593 | done |
-| 2791 | W1594 | done |
-| 2792 | W1595 | done |
-| 2793 | W1596 | done |
-| 2794 | W1597 | done |
-| 2795 | W1598 | done |
-| 2796 | W1599 | done |
-| 2797 | W1600 | done |
-| 2798 | W1601 | done |
-| 2799 | W1602 | done |
-| 2800 | W1606 | done |
-| 2801 | W1607 | done |
-| 2802 | W1608 | done |
-| 2803 | W1612 | done |
-| 2804 | W1613 | done |
-| 2805 | W1614 | done |
-| 2806 | W1615 | done |
-| 2807 | W1616 | done |
-| 2808 | W1617 | done |
-| 2809 | W1618 | done |
-| 2810 | W1619 | done |
-| 2811 | W1620 | done |
-| 2812 | W1621 | done |
-| 2813 | W1622 | done |
-| 2814 | W1623 | done |
-| 2815 | W1624 | done |
-| 2816 | W1625 | done |
-| 2817 | W1626 | done |
-| 2818 | W1627 | done |
-| 2819 | W1628 | done |
-| 2820 | W1629 | done |
-| 2821 | W1630 | done |
-| 2822 | W1631 | done |
-| 2823 | W1632 | done |
-| 2824 | W1633 | done |
-| 2825 | W1634 | done |
-| 2826 | W1635 | done |
-| 2827 | W1636 | done |
-| 2828 | W1637 | done |
-| 2829 | W1638 | done |
-| 2830 | W1639 | done |
-| 2831 | W1640 | done |
-| 2832 | W1642 | done |
-| 2833 | W1643 | done |
-| 2834 | W1644 | done |
-| 2835 | W1645 | done |
-| 2836 | W1646 | done |
-| 2837 | W1647 | done |
-| 2838 | W1649 | done |
-| 2839 | W1650 | done |
-| 2840 | W1651 | done |
-| 2841 | W1654 | done |
-| 2842 | W1655 | done |
-| 2843 | W1656 | done |
-| 2844 | W1657 | done |
-| 2845 | W1658 | done |
-| 2846 | W1659 | done |
-| 2847 | W1662 | done |
-| 2848 | W1663 | done |
-| 2849 | W1664 | done |
-| 2850 | W1667 | done |
-| 2851 | W1668 | done |
-| 2852 | W1669 | done |
-| 2853 | W1670 | done |
-| 2854 | W1671 | done |
-| 2855 | W1672 | done |
-| 2856 | W1673 | done |
-| 2857 | W1676 | done |
-| 2858 | W1678 | done |
-| 2859 | W1688 | done |
-| 2860 | W1693 | done |
-| 2861 | W1758 | done |
-| 2862 | W2002 | done |
-| 2863 | W2003 | done |
-| 2864 | W2004 | done |
-| 2865 | W2005 | done |
-| 2866 | W2006 | done |
-| 2867 | W2007 | done |
-| 2868 | W2008 | done |
-| 2869 | W2016 | done |
-| 2870 | W2032 | done |
-| 2871 | W2037 | done |
-| 2872 | W2039 | done |
-| 2873 | W2043 | done |
-| 2874 | W2048 | done |
-| 2875 | W2055 | done |
-| 2876 | W2062 | done |
-| 2877 | W2063 | done |
-| 2878 | W2065 | done |
-| 2879 | W2080 | done |
-| 2880 | W2084 | done |
-| 2881 | W2094 | done |
-| 2882 | W2103 | done |
-| 2883 | W2104 | done |
-| 2884 | W2115 | done |
-| 2885 | W2125 | done |
-| 2886 | W2136 | done |
-| 2887 | W2144 | done |
-| 2888 | W2149 | done |
-| 2889 | W2155 | done |
-| 2890 | W2161 | done |
-| 2891 | W2163 | done |
-| 2892 | W2164 | done |
-| 2893 | W2165 | done |
-| 2894 | W2169 | done |
-| 2895 | W2171 | done |
-| 2896 | W2172 | done |
-| 2897 | W2173 | done |
-| 2898 | W2174 | done |
-| 2899 | W2175 | done |
-| 2900 | W2176 | done |
-| 2901 | W2178 | done |
-| 2902 | W2179 | done |
-| 2903 | W2182 | done |
-| 2904 | W2185 | done |
-| 2905 | W2186 | done |
-| 2906 | W2187 | done |
-| 2907 | W2188 | done |
-| 2908 | W2189 | done |
-| 2909 | W2190 | done |
-| 2910 | W2203 | done |
-| 2911 | W2214 | done |
-| 2912 | W2217 | done |
-| 2913 | W2218 | done |
-| 2914 | W2221 | done |
-| 2915 | W2223 | done |
-| 2916 | W2225 | done |
-| 2917 | W2235 | done |
-| 2918 | W2251 | done |
-| 2919 | W2253 | done |
-| 2920 | W2254 | done |
-| 2921 | W2255 | done |
-| 2922 | W2256 | done |
-| 2923 | W2257 | done |
-| 2924 | W2259 | done |
-| 2925 | W2262 | done |
-| 2926 | W2263 | done |
-| 2927 | W2267 | done |
-| 2928 | W2268 | done |
-| 2929 | W2269 | done |
-| 2930 | W2270 | done |
-| 2931 | W2271 | done |
-| 2932 | W2272 | done |
-| 2933 | W2273 | done |
-| 2934 | W2274 | done |
-| 2935 | W2275 | done |
-| 2936 | W2276 | done |
-| 2937 | W2277 | done |
-| 2938 | W2278 | done |
-| 2939 | W2283 | done |
-| 2940 | W2305 | done |
-| 2941 | W2306 | done |
-| 2942 | W2307 | done |
-| 2943 | W2364 | done |
-| 2944 | W2383 | done |
-| 2945 | W2385 | done |
-| 2946 | W2407 | done |
-| 2947 | W2463 | done |
-| 2948 | W2490 | done |
-| 2949 | W2537 | done |
-| 2950 | W2542 | done |
-| 2951 | W2547 | done |
-| 2952 | W2560 | done |
-| 2953 | W2581 | done |
-| 2954 | W2609 | done |
-| 2955 | W2617 | done |
-| 2956 | W2633 | done |
-| 2957 | W2660 | done |
-| 2958 | W2666 | done |
-| 2959 | W2667 | done |
-| 2960 | W2671 | done |
-| 2961 | W2681 | done |
-| 2962 | W2684 | done |
-| 2963 | W2685 | done |
-| 2964 | W2717 | done |
-| 2965 | W2744 | done |
-| 2966 | W2758 | done |
-| 2967 | W2785 | done |
-| 2968 | W2791 | done |
-| 2969 | W2809 | done |
-| 2970 | W2810 | done |
-| 2971 | W2812 | done |
-| 2972 | W2813 | done |
-| 2973 | W2821 | done |
-| 2974 | W2832 | done |
-| 2975 | W2834 | done |
-| 2976 | W2848 | done |
-| 2977 | W2849 | done |
-| 2978 | W2850 | done |
-| 2979 | W2907 | done |
-| 2980 | W2908 | done |
-| 2981 | W2909 | done |
-| 2982 | W2926 | done |
-| 2983 | W2932 | done |
-| 2984 | W2974 | done |
-| 2985 | W2975 | done |
-| 2986 | W2982 | done |
-| 2987 | W2983 | done |
-| 2988 | W2986 | done |
-| 2989 | W3011 | done |
-| 2990 | W3014 | done |
-| 2991 | W3026 | done |
-| 2992 | W3059 | done |
+| 2147 | W2833 | done |
+| 2148 | W2843 | done |
+| 2149 | W2847 | done |
+| 2150 | W2859 | done |
+| 2151 | W2870 | done |
+| 2152 | W2873 | done |
+| 2153 | W2874 | done |
+| 2154 | W2936 | done |
+| 2155 | W2937 | done |
+| 2156 | W2938 | done |
+| 2157 | W2939 | done |
+| 2158 | W2963 | done |
+| 2159 | W2964 | done |
+| 2160 | W2989 | done |
+| 2161 | W2999 | done |
+| 2162 | W3039 | done |
+| 2163 | W3040 | done |
+| 2164 | W3041 | done |
+| 2165 | W1 | done |
+| 2166 | W2 | done |
+| 2167 | W3 | done |
+| 2168 | W5 | done |
+| 2169 | W6 | done |
+| 2170 | W7 | done |
+| 2171 | W8 | done |
+| 2172 | W9 | done |
+| 2173 | W10 | done |
+| 2174 | W12 | done |
+| 2175 | W13 | done |
+| 2176 | W14 | done |
+| 2177 | W16 | done |
+| 2178 | W18 | done |
+| 2179 | W19 | done |
+| 2180 | W20 | done |
+| 2181 | W22 | done |
+| 2182 | W23 | done |
+| 2183 | W24 | done |
+| 2184 | W25 | done |
+| 2185 | W26 | done |
+| 2186 | W27 | done |
+| 2187 | W28 | done |
+| 2188 | W29 | done |
+| 2189 | W30 | done |
+| 2190 | W31 | done |
+| 2191 | W32 | done |
+| 2192 | W33 | done |
+| 2193 | W40 | done |
+| 2194 | W42 | done |
+| 2195 | W44 | done |
+| 2196 | W48 | done |
+| 2197 | W49 | done |
+| 2198 | W50 | done |
+| 2199 | W51 | done |
+| 2200 | W54 | done |
+| 2201 | W55 | done |
+| 2202 | W58 | done |
+| 2203 | W67 | done |
+| 2204 | W69 | done |
+| 2205 | W70 | done |
+| 2206 | W71 | done |
+| 2207 | W72 | done |
+| 2208 | W77 | done |
+| 2209 | W78 | done |
+| 2210 | W85 | done |
+| 2211 | W86 | done |
+| 2212 | W87 | done |
+| 2213 | W93 | done |
+| 2214 | W101 | done |
+| 2215 | W110 | done |
+| 2216 | W111 | done |
+| 2217 | W112 | done |
+| 2218 | W114 | done |
+| 2219 | W115 | done |
+| 2220 | W117 | done |
+| 2221 | W119 | done |
+| 2222 | W120 | done |
+| 2223 | W125 | done |
+| 2224 | W126 | done |
+| 2225 | W135 | done |
+| 2226 | W137 | done |
+| 2227 | W139 | done |
+| 2228 | W140 | done |
+| 2229 | W142 | done |
+| 2230 | W144 | done |
+| 2231 | W146 | done |
+| 2232 | W152 | done |
+| 2233 | W181 | done |
+| 2234 | W182 | done |
+| 2235 | W184 | done |
+| 2236 | W185 | done |
+| 2237 | W186 | done |
+| 2238 | W187 | done |
+| 2239 | W189 | done |
+| 2240 | W194 | done |
+| 2241 | W195 | done |
+| 2242 | W196 | done |
+| 2243 | W197 | done |
+| 2244 | W198 | done |
+| 2245 | W199 | done |
+| 2246 | W200 | done |
+| 2247 | W201 | done |
+| 2248 | W202 | done |
+| 2249 | W214 | done |
+| 2250 | W222 | done |
+| 2251 | W225 | done |
+| 2252 | W227 | done |
+| 2253 | W228 | done |
+| 2254 | W252 | done |
+| 2255 | W255 | done |
+| 2256 | W258 | done |
+| 2257 | W259 | done |
+| 2258 | W264 | done |
+| 2259 | W265 | done |
+| 2260 | W266 | done |
+| 2261 | W298 | done |
+| 2262 | W299 | done |
+| 2263 | W300 | done |
+| 2264 | W302 | done |
+| 2265 | W303 | done |
+| 2266 | W304 | done |
+| 2267 | W306 | done |
+| 2268 | W307 | done |
+| 2269 | W309 | done |
+| 2270 | W310 | done |
+| 2271 | W311 | done |
+| 2272 | W312 | done |
+| 2273 | W319 | done |
+| 2274 | W320 | done |
+| 2275 | W321 | done |
+| 2276 | W323 | done |
+| 2277 | W329 | done |
+| 2278 | W330 | done |
+| 2279 | W331 | done |
+| 2280 | W332 | done |
+| 2281 | W337 | done |
+| 2282 | W358 | done |
+| 2283 | W377 | done |
+| 2284 | W378 | done |
+| 2285 | W379 | done |
+| 2286 | W387 | done |
+| 2287 | W389 | done |
+| 2288 | W391 | done |
+| 2289 | W426 | done |
+| 2290 | W428 | done |
+| 2291 | W436 | done |
+| 2292 | W450 | done |
+| 2293 | W458 | done |
+| 2294 | W467 | done |
+| 2295 | W474 | done |
+| 2296 | W476 | done |
+| 2297 | W477 | done |
+| 2298 | W482 | done |
+| 2299 | W484 | done |
+| 2300 | W489 | done |
+| 2301 | W494 | done |
+| 2302 | W520 | done |
+| 2303 | W539 | done |
+| 2304 | W541 | done |
+| 2305 | W544 | done |
+| 2306 | W545 | done |
+| 2307 | W546 | done |
+| 2308 | W550 | done |
+| 2309 | W572 | done |
+| 2310 | W573 | done |
+| 2311 | W574 | done |
+| 2312 | W576 | done |
+| 2313 | W577 | done |
+| 2314 | W597 | done |
+| 2315 | W600 | done |
+| 2316 | W601 | done |
+| 2317 | W602 | done |
+| 2318 | W603 | done |
+| 2319 | W604 | done |
+| 2320 | W606 | done |
+| 2321 | W607 | done |
+| 2322 | W610 | done |
+| 2323 | W611 | done |
+| 2324 | W614 | done |
+| 2325 | W617 | done |
+| 2326 | W618 | done |
+| 2327 | W619 | done |
+| 2328 | W620 | done |
+| 2329 | W625 | done |
+| 2330 | W626 | done |
+| 2331 | W627 | done |
+| 2332 | W628 | done |
+| 2333 | W629 | done |
+| 2334 | W630 | done |
+| 2335 | W631 | done |
+| 2336 | W632 | done |
+| 2337 | W633 | done |
+| 2338 | W637 | done |
+| 2339 | W638 | done |
+| 2340 | W639 | done |
+| 2341 | W640 | done |
+| 2342 | W641 | done |
+| 2343 | W644 | done |
+| 2344 | W647 | done |
+| 2345 | W653 | done |
+| 2346 | W668 | done |
+| 2347 | W672 | done |
+| 2348 | W676 | done |
+| 2349 | W677 | done |
+| 2350 | W682 | done |
+| 2351 | W683 | done |
+| 2352 | W685 | done |
+| 2353 | W686 | done |
+| 2354 | W689 | done |
+| 2355 | W697 | done |
+| 2356 | W702 | done |
+| 2357 | W705 | done |
+| 2358 | W716 | done |
+| 2359 | W717 | done |
+| 2360 | W718 | done |
+| 2361 | W720 | done |
+| 2362 | W724 | done |
+| 2363 | W725 | done |
+| 2364 | W729 | done |
+| 2365 | W730 | done |
+| 2366 | W733 | done |
+| 2367 | W737 | done |
+| 2368 | W740 | done |
+| 2369 | W741 | done |
+| 2370 | W742 | done |
+| 2371 | W757 | done |
+| 2372 | W758 | done |
+| 2373 | W762 | done |
+| 2374 | W763 | done |
+| 2375 | W765 | done |
+| 2376 | W766 | done |
+| 2377 | W769 | done |
+| 2378 | W770 | done |
+| 2379 | W772 | done |
+| 2380 | W778 | done |
+| 2381 | W794 | done |
+| 2382 | W798 | done |
+| 2383 | W799 | done |
+| 2384 | W819 | done |
+| 2385 | W825 | done |
+| 2386 | W830 | done |
+| 2387 | W835 | done |
+| 2388 | W843 | done |
+| 2389 | W844 | done |
+| 2390 | W845 | done |
+| 2391 | W866 | done |
+| 2392 | W867 | done |
+| 2393 | W873 | done |
+| 2394 | W874 | done |
+| 2395 | W878 | done |
+| 2396 | W880 | done |
+| 2397 | W882 | done |
+| 2398 | W890 | done |
+| 2399 | W896 | done |
+| 2400 | W897 | done |
+| 2401 | W898 | done |
+| 2402 | W903 | done |
+| 2403 | W904 | done |
+| 2404 | W915 | done |
+| 2405 | W920 | done |
+| 2406 | W928 | done |
+| 2407 | W929 | done |
+| 2408 | W939 | done |
+| 2409 | W940 | done |
+| 2410 | W942 | done |
+| 2411 | W943 | done |
+| 2412 | W944 | done |
+| 2413 | W945 | done |
+| 2414 | W950 | done |
+| 2415 | W951 | done |
+| 2416 | W960 | done |
+| 2417 | W961 | done |
+| 2418 | W962 | done |
+| 2419 | W980 | done |
+| 2420 | W983 | done |
+| 2421 | W1013 | done |
+| 2422 | W1019 | done |
+| 2423 | W1029 | done |
+| 2424 | W1031 | done |
+| 2425 | W1033 | done |
+| 2426 | W1034 | done |
+| 2427 | W1039 | done |
+| 2428 | W1040 | done |
+| 2429 | W1043 | done |
+| 2430 | W1044 | done |
+| 2431 | W1045 | done |
+| 2432 | W1046 | done |
+| 2433 | W1051 | done |
+| 2434 | W1054 | done |
+| 2435 | W1060 | done |
+| 2436 | W1061 | done |
+| 2437 | W1062 | done |
+| 2438 | W1064 | done |
+| 2439 | W1065 | done |
+| 2440 | W1066 | done |
+| 2441 | W1068 | done |
+| 2442 | W1069 | done |
+| 2443 | W1071 | done |
+| 2444 | W1074 | done |
+| 2445 | W1082 | done |
+| 2446 | W1084 | done |
+| 2447 | W1085 | done |
+| 2448 | W1087 | done |
+| 2449 | W1089 | done |
+| 2450 | W1090 | done |
+| 2451 | W1091 | done |
+| 2452 | W1105 | done |
+| 2453 | W1107 | done |
+| 2454 | W1109 | done |
+| 2455 | W1110 | done |
+| 2456 | W1111 | done |
+| 2457 | W1112 | done |
+| 2458 | W1116 | done |
+| 2459 | W1119 | done |
+| 2460 | W1120 | done |
+| 2461 | W1125 | done |
+| 2462 | W1126 | done |
+| 2463 | W1127 | done |
+| 2464 | W1129 | done |
+| 2465 | W1131 | done |
+| 2466 | W1132 | done |
+| 2467 | W1133 | done |
+| 2468 | W1134 | done |
+| 2469 | W1137 | done |
+| 2470 | W1138 | done |
+| 2471 | W1142 | done |
+| 2472 | W1143 | done |
+| 2473 | W1148 | done |
+| 2474 | W1151 | done |
+| 2475 | W1153 | done |
+| 2476 | W1154 | done |
+| 2477 | W1155 | done |
+| 2478 | W1156 | done |
+| 2479 | W1157 | done |
+| 2480 | W1158 | done |
+| 2481 | W1159 | done |
+| 2482 | W1160 | done |
+| 2483 | W1161 | done |
+| 2484 | W1162 | done |
+| 2485 | W1164 | done |
+| 2486 | W1165 | done |
+| 2487 | W1166 | done |
+| 2488 | W1168 | done |
+| 2489 | W1170 | done |
+| 2490 | W1171 | done |
+| 2491 | W1172 | done |
+| 2492 | W1174 | done |
+| 2493 | W1177 | done |
+| 2494 | W1180 | done |
+| 2495 | W1181 | done |
+| 2496 | W1182 | done |
+| 2497 | W1183 | done |
+| 2498 | W1185 | done |
+| 2499 | W1188 | done |
+| 2500 | W1190 | done |
+| 2501 | W1191 | done |
+| 2502 | W1194 | done |
+| 2503 | W1195 | done |
+| 2504 | W1196 | done |
+| 2505 | W1199 | done |
+| 2506 | W1200 | done |
+| 2507 | W1201 | done |
+| 2508 | W1202 | done |
+| 2509 | W1203 | done |
+| 2510 | W1204 | done |
+| 2511 | W1205 | done |
+| 2512 | W1206 | done |
+| 2513 | W1207 | done |
+| 2514 | W1208 | done |
+| 2515 | W1209 | done |
+| 2516 | W1210 | done |
+| 2517 | W1211 | done |
+| 2518 | W1212 | done |
+| 2519 | W1213 | done |
+| 2520 | W1221 | done |
+| 2521 | W1223 | done |
+| 2522 | W1227 | done |
+| 2523 | W1228 | done |
+| 2524 | W1230 | done |
+| 2525 | W1233 | done |
+| 2526 | W1234 | done |
+| 2527 | W1235 | done |
+| 2528 | W1236 | done |
+| 2529 | W1237 | done |
+| 2530 | W1245 | done |
+| 2531 | W1252 | done |
+| 2532 | W1256 | done |
+| 2533 | W1259 | done |
+| 2534 | W1260 | done |
+| 2535 | W1262 | done |
+| 2536 | W1281 | done |
+| 2537 | W1283 | done |
+| 2538 | W1284 | done |
+| 2539 | W1285 | done |
+| 2540 | W1286 | done |
+| 2541 | W1287 | done |
+| 2542 | W1288 | done |
+| 2543 | W1289 | done |
+| 2544 | W1290 | done |
+| 2545 | W1291 | done |
+| 2546 | W1292 | done |
+| 2547 | W1294 | done |
+| 2548 | W1295 | done |
+| 2549 | W1296 | done |
+| 2550 | W1297 | done |
+| 2551 | W1298 | done |
+| 2552 | W1299 | done |
+| 2553 | W1300 | done |
+| 2554 | W1301 | done |
+| 2555 | W1302 | done |
+| 2556 | W1303 | done |
+| 2557 | W1304 | done |
+| 2558 | W1305 | done |
+| 2559 | W1306 | done |
+| 2560 | W1307 | done |
+| 2561 | W1308 | done |
+| 2562 | W1309 | done |
+| 2563 | W1310 | done |
+| 2564 | W1311 | done |
+| 2565 | W1312 | done |
+| 2566 | W1313 | done |
+| 2567 | W1314 | done |
+| 2568 | W1315 | done |
+| 2569 | W1316 | done |
+| 2570 | W1317 | done |
+| 2571 | W1318 | done |
+| 2572 | W1319 | done |
+| 2573 | W1320 | done |
+| 2574 | W1321 | done |
+| 2575 | W1322 | done |
+| 2576 | W1324 | done |
+| 2577 | W1326 | done |
+| 2578 | W1327 | done |
+| 2579 | W1328 | done |
+| 2580 | W1329 | done |
+| 2581 | W1330 | done |
+| 2582 | W1331 | done |
+| 2583 | W1332 | done |
+| 2584 | W1333 | done |
+| 2585 | W1334 | done |
+| 2586 | W1335 | done |
+| 2587 | W1336 | done |
+| 2588 | W1337 | done |
+| 2589 | W1338 | done |
+| 2590 | W1339 | done |
+| 2591 | W1340 | done |
+| 2592 | W1341 | done |
+| 2593 | W1342 | done |
+| 2594 | W1343 | done |
+| 2595 | W1344 | done |
+| 2596 | W1346 | done |
+| 2597 | W1348 | done |
+| 2598 | W1349 | done |
+| 2599 | W1350 | done |
+| 2600 | W1351 | done |
+| 2601 | W1352 | done |
+| 2602 | W1353 | done |
+| 2603 | W1354 | done |
+| 2604 | W1355 | done |
+| 2605 | W1356 | done |
+| 2606 | W1357 | done |
+| 2607 | W1358 | done |
+| 2608 | W1359 | done |
+| 2609 | W1360 | done |
+| 2610 | W1361 | done |
+| 2611 | W1362 | done |
+| 2612 | W1363 | done |
+| 2613 | W1364 | done |
+| 2614 | W1365 | done |
+| 2615 | W1366 | done |
+| 2616 | W1367 | done |
+| 2617 | W1368 | done |
+| 2618 | W1369 | done |
+| 2619 | W1370 | done |
+| 2620 | W1371 | done |
+| 2621 | W1372 | done |
+| 2622 | W1373 | done |
+| 2623 | W1374 | done |
+| 2624 | W1375 | done |
+| 2625 | W1376 | done |
+| 2626 | W1377 | done |
+| 2627 | W1378 | done |
+| 2628 | W1379 | done |
+| 2629 | W1380 | done |
+| 2630 | W1381 | done |
+| 2631 | W1386 | done |
+| 2632 | W1387 | done |
+| 2633 | W1388 | done |
+| 2634 | W1389 | done |
+| 2635 | W1390 | done |
+| 2636 | W1391 | done |
+| 2637 | W1392 | done |
+| 2638 | W1393 | done |
+| 2639 | W1394 | done |
+| 2640 | W1397 | done |
+| 2641 | W1398 | done |
+| 2642 | W1401 | done |
+| 2643 | W1402 | done |
+| 2644 | W1403 | done |
+| 2645 | W1404 | done |
+| 2646 | W1405 | done |
+| 2647 | W1406 | done |
+| 2648 | W1407 | done |
+| 2649 | W1408 | done |
+| 2650 | W1409 | done |
+| 2651 | W1413 | done |
+| 2652 | W1415 | done |
+| 2653 | W1416 | done |
+| 2654 | W1417 | done |
+| 2655 | W1419 | done |
+| 2656 | W1420 | done |
+| 2657 | W1421 | done |
+| 2658 | W1422 | done |
+| 2659 | W1423 | done |
+| 2660 | W1424 | done |
+| 2661 | W1425 | done |
+| 2662 | W1426 | done |
+| 2663 | W1427 | done |
+| 2664 | W1428 | done |
+| 2665 | W1429 | done |
+| 2666 | W1430 | done |
+| 2667 | W1431 | done |
+| 2668 | W1432 | done |
+| 2669 | W1433 | done |
+| 2670 | W1434 | done |
+| 2671 | W1435 | done |
+| 2672 | W1436 | done |
+| 2673 | W1437 | done |
+| 2674 | W1439 | done |
+| 2675 | W1440 | done |
+| 2676 | W1441 | done |
+| 2677 | W1442 | done |
+| 2678 | W1443 | done |
+| 2679 | W1444 | done |
+| 2680 | W1445 | done |
+| 2681 | W1446 | done |
+| 2682 | W1447 | done |
+| 2683 | W1448 | done |
+| 2684 | W1449 | done |
+| 2685 | W1450 | done |
+| 2686 | W1451 | done |
+| 2687 | W1452 | done |
+| 2688 | W1453 | done |
+| 2689 | W1454 | done |
+| 2690 | W1455 | done |
+| 2691 | W1456 | done |
+| 2692 | W1457 | done |
+| 2693 | W1458 | done |
+| 2694 | W1459 | done |
+| 2695 | W1460 | done |
+| 2696 | W1461 | done |
+| 2697 | W1462 | done |
+| 2698 | W1463 | done |
+| 2699 | W1464 | done |
+| 2700 | W1465 | done |
+| 2701 | W1466 | done |
+| 2702 | W1467 | done |
+| 2703 | W1468 | done |
+| 2704 | W1469 | done |
+| 2705 | W1470 | done |
+| 2706 | W1471 | done |
+| 2707 | W1472 | done |
+| 2708 | W1473 | done |
+| 2709 | W1474 | done |
+| 2710 | W1475 | done |
+| 2711 | W1476 | done |
+| 2712 | W1477 | done |
+| 2713 | W1478 | done |
+| 2714 | W1479 | done |
+| 2715 | W1480 | done |
+| 2716 | W1481 | done |
+| 2717 | W1482 | done |
+| 2718 | W1483 | done |
+| 2719 | W1484 | done |
+| 2720 | W1485 | done |
+| 2721 | W1486 | done |
+| 2722 | W1494 | done |
+| 2723 | W1512 | done |
+| 2724 | W1513 | done |
+| 2725 | W1516 | done |
+| 2726 | W1517 | done |
+| 2727 | W1519 | done |
+| 2728 | W1520 | done |
+| 2729 | W1521 | done |
+| 2730 | W1523 | done |
+| 2731 | W1529 | done |
+| 2732 | W1530 | done |
+| 2733 | W1531 | done |
+| 2734 | W1532 | done |
+| 2735 | W1533 | done |
+| 2736 | W1534 | done |
+| 2737 | W1535 | done |
+| 2738 | W1536 | done |
+| 2739 | W1537 | done |
+| 2740 | W1538 | done |
+| 2741 | W1539 | done |
+| 2742 | W1540 | done |
+| 2743 | W1541 | done |
+| 2744 | W1542 | done |
+| 2745 | W1543 | done |
+| 2746 | W1544 | done |
+| 2747 | W1545 | done |
+| 2748 | W1546 | done |
+| 2749 | W1547 | done |
+| 2750 | W1548 | done |
+| 2751 | W1550 | done |
+| 2752 | W1551 | done |
+| 2753 | W1552 | done |
+| 2754 | W1553 | done |
+| 2755 | W1554 | done |
+| 2756 | W1555 | done |
+| 2757 | W1556 | done |
+| 2758 | W1557 | done |
+| 2759 | W1558 | done |
+| 2760 | W1559 | done |
+| 2761 | W1560 | done |
+| 2762 | W1561 | done |
+| 2763 | W1562 | done |
+| 2764 | W1563 | done |
+| 2765 | W1564 | done |
+| 2766 | W1565 | done |
+| 2767 | W1566 | done |
+| 2768 | W1567 | done |
+| 2769 | W1569 | done |
+| 2770 | W1570 | done |
+| 2771 | W1571 | done |
+| 2772 | W1572 | done |
+| 2773 | W1573 | done |
+| 2774 | W1574 | done |
+| 2775 | W1575 | done |
+| 2776 | W1576 | done |
+| 2777 | W1577 | done |
+| 2778 | W1578 | done |
+| 2779 | W1579 | done |
+| 2780 | W1580 | done |
+| 2781 | W1581 | done |
+| 2782 | W1582 | done |
+| 2783 | W1583 | done |
+| 2784 | W1584 | done |
+| 2785 | W1585 | done |
+| 2786 | W1586 | done |
+| 2787 | W1587 | done |
+| 2788 | W1588 | done |
+| 2789 | W1590 | done |
+| 2790 | W1591 | done |
+| 2791 | W1593 | done |
+| 2792 | W1594 | done |
+| 2793 | W1595 | done |
+| 2794 | W1596 | done |
+| 2795 | W1597 | done |
+| 2796 | W1598 | done |
+| 2797 | W1599 | done |
+| 2798 | W1600 | done |
+| 2799 | W1601 | done |
+| 2800 | W1602 | done |
+| 2801 | W1606 | done |
+| 2802 | W1607 | done |
+| 2803 | W1608 | done |
+| 2804 | W1612 | done |
+| 2805 | W1613 | done |
+| 2806 | W1614 | done |
+| 2807 | W1615 | done |
+| 2808 | W1616 | done |
+| 2809 | W1617 | done |
+| 2810 | W1618 | done |
+| 2811 | W1619 | done |
+| 2812 | W1620 | done |
+| 2813 | W1621 | done |
+| 2814 | W1622 | done |
+| 2815 | W1623 | done |
+| 2816 | W1624 | done |
+| 2817 | W1625 | done |
+| 2818 | W1626 | done |
+| 2819 | W1627 | done |
+| 2820 | W1628 | done |
+| 2821 | W1629 | done |
+| 2822 | W1630 | done |
+| 2823 | W1631 | done |
+| 2824 | W1632 | done |
+| 2825 | W1633 | done |
+| 2826 | W1634 | done |
+| 2827 | W1635 | done |
+| 2828 | W1636 | done |
+| 2829 | W1637 | done |
+| 2830 | W1638 | done |
+| 2831 | W1639 | done |
+| 2832 | W1640 | done |
+| 2833 | W1642 | done |
+| 2834 | W1643 | done |
+| 2835 | W1644 | done |
+| 2836 | W1645 | done |
+| 2837 | W1646 | done |
+| 2838 | W1647 | done |
+| 2839 | W1649 | done |
+| 2840 | W1650 | done |
+| 2841 | W1651 | done |
+| 2842 | W1654 | done |
+| 2843 | W1655 | done |
+| 2844 | W1656 | done |
+| 2845 | W1657 | done |
+| 2846 | W1658 | done |
+| 2847 | W1659 | done |
+| 2848 | W1662 | done |
+| 2849 | W1663 | done |
+| 2850 | W1664 | done |
+| 2851 | W1667 | done |
+| 2852 | W1668 | done |
+| 2853 | W1669 | done |
+| 2854 | W1670 | done |
+| 2855 | W1671 | done |
+| 2856 | W1672 | done |
+| 2857 | W1673 | done |
+| 2858 | W1676 | done |
+| 2859 | W1678 | done |
+| 2860 | W1688 | done |
+| 2861 | W1693 | done |
+| 2862 | W1758 | done |
+| 2863 | W2002 | done |
+| 2864 | W2003 | done |
+| 2865 | W2004 | done |
+| 2866 | W2005 | done |
+| 2867 | W2006 | done |
+| 2868 | W2007 | done |
+| 2869 | W2008 | done |
+| 2870 | W2016 | done |
+| 2871 | W2032 | done |
+| 2872 | W2037 | done |
+| 2873 | W2039 | done |
+| 2874 | W2043 | done |
+| 2875 | W2048 | done |
+| 2876 | W2055 | done |
+| 2877 | W2062 | done |
+| 2878 | W2063 | done |
+| 2879 | W2065 | done |
+| 2880 | W2080 | done |
+| 2881 | W2084 | done |
+| 2882 | W2094 | done |
+| 2883 | W2103 | done |
+| 2884 | W2104 | done |
+| 2885 | W2115 | done |
+| 2886 | W2125 | done |
+| 2887 | W2136 | done |
+| 2888 | W2144 | done |
+| 2889 | W2149 | done |
+| 2890 | W2155 | done |
+| 2891 | W2161 | done |
+| 2892 | W2163 | done |
+| 2893 | W2164 | done |
+| 2894 | W2165 | done |
+| 2895 | W2169 | done |
+| 2896 | W2171 | done |
+| 2897 | W2172 | done |
+| 2898 | W2173 | done |
+| 2899 | W2174 | done |
+| 2900 | W2175 | done |
+| 2901 | W2176 | done |
+| 2902 | W2178 | done |
+| 2903 | W2179 | done |
+| 2904 | W2182 | done |
+| 2905 | W2185 | done |
+| 2906 | W2186 | done |
+| 2907 | W2187 | done |
+| 2908 | W2188 | done |
+| 2909 | W2189 | done |
+| 2910 | W2190 | done |
+| 2911 | W2203 | done |
+| 2912 | W2214 | done |
+| 2913 | W2217 | done |
+| 2914 | W2218 | done |
+| 2915 | W2221 | done |
+| 2916 | W2223 | done |
+| 2917 | W2225 | done |
+| 2918 | W2235 | done |
+| 2919 | W2251 | done |
+| 2920 | W2253 | done |
+| 2921 | W2254 | done |
+| 2922 | W2255 | done |
+| 2923 | W2256 | done |
+| 2924 | W2257 | done |
+| 2925 | W2259 | done |
+| 2926 | W2262 | done |
+| 2927 | W2263 | done |
+| 2928 | W2267 | done |
+| 2929 | W2268 | done |
+| 2930 | W2269 | done |
+| 2931 | W2270 | done |
+| 2932 | W2271 | done |
+| 2933 | W2272 | done |
+| 2934 | W2273 | done |
+| 2935 | W2274 | done |
+| 2936 | W2275 | done |
+| 2937 | W2276 | done |
+| 2938 | W2277 | done |
+| 2939 | W2278 | done |
+| 2940 | W2283 | done |
+| 2941 | W2305 | done |
+| 2942 | W2306 | done |
+| 2943 | W2307 | done |
+| 2944 | W2364 | done |
+| 2945 | W2383 | done |
+| 2946 | W2385 | done |
+| 2947 | W2407 | done |
+| 2948 | W2463 | done |
+| 2949 | W2490 | done |
+| 2950 | W2537 | done |
+| 2951 | W2542 | done |
+| 2952 | W2547 | done |
+| 2953 | W2560 | done |
+| 2954 | W2581 | done |
+| 2955 | W2609 | done |
+| 2956 | W2617 | done |
+| 2957 | W2633 | done |
+| 2958 | W2660 | done |
+| 2959 | W2666 | done |
+| 2960 | W2667 | done |
+| 2961 | W2671 | done |
+| 2962 | W2681 | done |
+| 2963 | W2684 | done |
+| 2964 | W2685 | done |
+| 2965 | W2717 | done |
+| 2966 | W2744 | done |
+| 2967 | W2758 | done |
+| 2968 | W2785 | done |
+| 2969 | W2791 | done |
+| 2970 | W2809 | done |
+| 2971 | W2810 | done |
+| 2972 | W2812 | done |
+| 2973 | W2813 | done |
+| 2974 | W2821 | done |
+| 2975 | W2832 | done |
+| 2976 | W2834 | done |
+| 2977 | W2848 | done |
+| 2978 | W2849 | done |
+| 2979 | W2850 | done |
+| 2980 | W2856 | done |
+| 2981 | W2897 | done |
+| 2982 | W2907 | done |
+| 2983 | W2908 | done |
+| 2984 | W2909 | done |
+| 2985 | W2926 | done |
+| 2986 | W2932 | done |
+| 2987 | W2974 | done |
+| 2988 | W2975 | done |
+| 2989 | W2982 | done |
+| 2990 | W2983 | done |
+| 2991 | W2986 | done |
+| 2992 | W3011 | done |
+| 2993 | W3014 | done |
+| 2994 | W3026 | done |
+| 2995 | W3059 | done |
 
 ## waypoints
 
@@ -3039,125 +3042,113 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      it named. G0 first.
 9. **W2901** (working) Survey lap of nemik-inbound reads 260 s wall for one graph of every queue; find what in it costs
    that
-10. **W1975** (ready) Codon instance witnesses: nemik.witnesses stops using TYPE_CHECKING blocks
-   - next: Swap witnesses.py to TYPE_CHECKING from nemik._typing: an import-cone probe says it now lowers 3 pairs on its
-     own (witnesses, pendingdeliver, wcagjudge). Confirm with tools/codon_walls.py in a worktree. CORRECTION of the
-     W2832 rule: do NOT add 'from __future__ import annotations' to a module in the Codon census - W2897 found the
-     census fails with 'no module named __future__'. To pass the py313 hook TC004, import the name at runtime with a
-     runtime use, as W2897 did.
-11. **W2988** (ready) Pay down codon-walls.json by the owed fall of 34 (21 fell over the last 10 landings, 654 left): a
+10. **W2988** (ready) Pay down codon-walls.json by the owed fall of 34 (21 fell over the last 10 landings, 654 left): a
    stack that removes at least 13 more entries, then more, so the door admits the PASS-SUBMIT stacks (github-67 route on
    W207)
    - next: Cut the history entry: replace the three typing.cast sites in history.py by isinstance checks, with a planted
      test and a measured codon_walls fall on an extract, on a new ref off d5e2f0e8
-12. **W2958** (ready) tools/codon_census.py: add first_error_at returning the compiler's file:line beside the message,
+11. **W2958** (ready) tools/codon_census.py: add first_error_at returning the compiler's file:line beside the message,
    leaving first_error and the baseline strings unchanged, with a test over a coloured stderr sample
    - next: capture a syntax-error stderr with mikemol-codon-probe on a git archive copy, add it as a second fixture,
      then ask github for a word on the ref
-13. **W2853** (ready) W2616c: Codon census and baseline rows for the new impasse code, measured by the gate
-14. **W2857** (ready) W2636b: nemik-check takes an optional --round-file and names a repo with no ready fill, threaded
+12. **W2857** (ready) W2636b: nemik-check takes an optional --round-file and names a repo with no ready fill, threaded
    through survey, the survey cache digest and a planted-fleet test
    - next: Edit survey, survey_inputs, Options and main to carry round_text, add _no_fill_findings, planted-fleet test;
      then the heavy-slot bazel run of test_round_no_fill, test_check, test_nemik_src, census and both ratchets
-15. **W2858** (ready) W2636c: the unit that runs nemik-check passes the round file it gives nemik-rank (luthen's
+13. **W2858** (ready) W2636c: the unit that runs nemik-check passes the round file it gives nemik-rank (luthen's
    host-side unit)
-16. **W2865** (ready) Classify codon-baseline.json's 116 cells by first-error text into a data file beside the census,
+14. **W2865** (ready) Classify codon-baseline.json's 116 cells by first-error text into a data file beside the census,
    cheapest module first, and probe the first candidate in both modes
-17. **W2866** (ready) Group the 246 retro-handoff-baseline ids by owning repo with whether the instrument can now be run
+15. **W2866** (ready) Group the 246 retro-handoff-baseline ids by owning repo with whether the instrument can now be run
    by self, and send github the grouping
-18. **W2867** (ready) Read W2603 and answer github whether the shim walls open their own ratchet file
-19. **W2878** (ready) Split nemik.index: cards(), _read and the graph-reading builder move to a graph adapter module,
+16. **W2867** (ready) Read W2603 and answer github whether the shim walls open their own ratchet file
+17. **W2878** (ready) Split nemik.index: cards(), _read and the graph-reading builder move to a graph adapter module,
    index.py keeps Scope and Index over plain keys
    - next: In a worktree of main: move cards(), _read, the term constants (STATE, ENABLES, WAITS_FOR, TICKS_BLOCKED,
      DONE, BLOCKED) and the graph-reading body of index() to src/nemik/graphindex.py; index.py keeps Scope, indexed and
      an Index whose maps are keyed by plain str cites; repoint the nine importers (blocks, check, critical, health,
      projection, rank, salience, serve, waitrows); probe-compile index.py under the pinned Codon; measure
      codon-walls.json before and after.
-20. **W2890** (ready) serve.py: replace argparse with nemik.flags in main, keeping from __future__ import annotations
+18. **W2890** (ready) serve.py: replace argparse with nemik.flags in main, keeping from __future__ import annotations
    - next: Residue: do not submit refs/wip/w2890 as a rider. Revisit serve.py only for the TypedDict total=False wall
      (W2891 holds the future import); apply W2871's per-file-ignores pattern then
-21. **W2893** (ready) test_load_overlap case b: the route logs which request it continued and what the page's
+19. **W2893** (ready) test_load_overlap case b: the route logs which request it continued and what the page's
    request-failed event said, so the extra failures are named at the next gate recurrence
-22. **W2894** (ready) The edit hook ruff floor (py313) and the ratchet's (py314) disagree on TC003 against TC004 for one
+20. **W2894** (ready) The edit hook ruff floor (py313) and the ratchet's (py314) disagree on TC003 against TC004 for one
    import: report to mtools as a defect, no waiver
-23. **W2905** (ready) W1002d: serve calls pacepublish.stale_ready_lines each publish so the stale-ready gauge reaches
+21. **W2905** (ready) W1002d: serve calls pacepublish.stale_ready_lines each publish so the stale-ready gauge reaches
    the store
-24. **W2906** (ready) W1002e: a store reader puts the stale-ready series onto the landing clock
-25. **W2910** (ready) W1217a1: tools/codon_walls.py's closure takes a switch to count TYPE_CHECKING-guarded imports, so
+22. **W2906** (ready) W1002e: a store reader puts the stale-ready series onto the landing clock
+23. **W2910** (ready) W1217a1: tools/codon_walls.py's closure takes a switch to count TYPE_CHECKING-guarded imports, so
    one closure serves walls and build inputs
-26. **W2911** (ready) W1217a2: retire module_closures from tools/codon_closure.py once W1217a1 lands, recut
+24. **W2911** (ready) W1217a2: retire module_closures from tools/codon_closure.py once W1217a1 lands, recut
    refs/review/w2447 and w2448 on the one closure
-27. **W2929** (ready) Run src/nemik/ledgerrows.py and tests/test_ledgerrows.py (refs/wip/w2598 23f08799) through bazel,
+25. **W2929** (ready) Run src/nemik/ledgerrows.py and tests/test_ledgerrows.py (refs/wip/w2598 23f08799) through bazel,
    register both in the bazel lists, stack them
    - next: Worktree .nemik-w2598-wt holds refs/wip/w2598 23f08799: read both files, regenerate the bazel lists with
      tools/nemik_src.py --write, probe-compile under Codon, run the registered targets through bazel after the in-gate
      stack lands, stack.
-28. **W2930** (ready) Give adapter.ledger_rows_counted the outcome so each ledger line yields (time, kind, symbol,
+26. **W2930** (ready) Give adapter.ledger_rows_counted the outcome so each ledger line yields (time, kind, symbol,
    outcome), with a test
    - next: Read adapter.ledger_rows_counted and its callers, add the outcome to the rows it returns (or a sibling),
      write the test, bazel the adapter targets and the ratchets.
-29. **W2931** (ready) Wire serve.private_files to publish ledger.json from ledgerrows, list it in serve.static_data and
+27. **W2931** (ready) Wire serve.private_files to publish ledger.json from ledgerrows, list it in serve.static_data and
    the field manifest, with a serve test once serve.py is free
    - next: After W2929 and W2930 and the in-gate stack's landing: wire serve.private_files, serve.static_data and the
      manifest for ledger.json, add the serve test, bazel the serve targets and the ratchets, stack.
-30. **W2940** (ready) W2618a: split the 310 recurring-below-hook rows by repo from task bbpf5b5ha's output and record
+28. **W2940** (ready) W2618a: split the 310 recurring-below-hook rows by repo from task bbpf5b5ha's output and record
    the nemik count
-31. **W2941** (ready) W2618b: write the recurring-below-hook baseline beside retro-handoff-baseline.json from the nemik
+29. **W2941** (ready) W2618b: write the recurring-below-hook baseline beside retro-handoff-baseline.json from the nemik
    count
-32. **W2942** (ready) W2618c: add the falling-only test that fails when the nemik count rises above the baseline
-33. **W2952** (ready) nemik-check: report a block with no machine-checkable release (not a card, no witness, no
+30. **W2942** (ready) W2618c: add the falling-only test that fails when the nemik count rises above the baseline
+31. **W2952** (ready) nemik-check: report a block with no machine-checkable release (not a card, no witness, no
    operator-ask record), a count by repo, so the fleet sweep W2755 has its input
-34. **W2960** (ready) tests: a rise in codon-walls.json with no tool-written rebaselines entry is refused, and one
+32. **W2960** (ready) tests: a rise in codon-walls.json with no tool-written rebaselines entry is refused, and one
    carrying the compiler's file:line and the operator line is accepted
    - next: find the gate rule that reads rebaselines.json for a rise (tools/rebaselines_gate.py) and test the walls case
      against it
-35. **W2961** (ready) tools/codon_walls.py evaluates the wall table at one pin on the before tree and the after tree, so
+33. **W2961** (ready) tools/codon_walls.py evaluates the wall table at one pin on the before tree and the after tree, so
    the fall the code made is separated from the fall the probe made
-36. **W2962** (ready) tools/codon_walls.py writes the probe-made remainder as a per-module rebaselines.json entry with
+34. **W2962** (ready) tools/codon_walls.py writes the probe-made remainder as a per-module rebaselines.json entry with
    its witness (line, verdict before and after, pin), a rise and a fall through the same entry
-37. **W2965** (ready) Design which committed state a fleet reader reads (HEAD of the repo's published branch, the index,
+35. **W2965** (ready) Design which committed state a fleet reader reads (HEAD of the repo's published branch, the index,
    or a ref) and what a reader says about a queue with uncommitted changes, as a document under docs/ for review
    - next: Wait for mtools:W3541, then work W2967 and send it to github for review
-38. **W2966** (ready) Order the readers' move to a committed read (check, operator, inbound, rank, wake, witnesses), one
+36. **W2966** (ready) Order the readers' move to a committed read (check, operator, inbound, rank, wake, witnesses), one
    card per reader, after the design is reviewed
-39. **W3000** (ready) Build src/nemik/reviewseries.py: a pure function from per-card cut and land times and retro
+37. **W3000** (ready) Build src/nemik/reviewseries.py: a pure function from per-card cut and land times and retro
    supersession to drafts-to-land and time-to-land, with a planted test
-40. **W3001** (ready) Emit the review outcome gauges nemik_review_* with a freshness alert and read them in
+38. **W3001** (ready) Emit the review outcome gauges nemik_review_* with a freshness alert and read them in
    nemik-history --forecast
-41. **W3002** (ready) Score W2999 with a vector once its design note is written and read, one card only, read back with
+39. **W3002** (ready) Score W2999 with a vector once its design note is written and read, one card only, read back with
    --show
-42. **W3044** (ready) Keep the 16 real fleet flow problems reproducible as a stored corpus the compiled and CPython runs
+40. **W3044** (ready) Keep the 16 real fleet flow problems reproducible as a stored corpus the compiled and CPython runs
    both read
-43. **W3045** (ready) Pin Rat versus int and float edge cases in flow with tests that fail on a changed result
-44. **W3046** (ready) Add Codon cases for INT64_MIN, a zero divisor and hash to the flow differential
-45. **W3047** (ready) flow.solve keys its cache on a repr of its inputs: an input past 4300 decimal digits raises where
+41. **W3045** (ready) Pin Rat versus int and float edge cases in flow with tests that fail on a changed result
+42. **W3046** (ready) Add Codon cases for INT64_MIN, a zero divisor and hash to the flow differential
+43. **W3047** (ready) flow.solve keys its cache on a repr of its inputs: an input past 4300 decimal digits raises where
    main keyed on a tuple
-46. **W3048** (ready) tests/test_cache_stamp.py follows only from-nemik-dot-x imports: import nemik.x or from nemik
+44. **W3048** (ready) tests/test_cache_stamp.py follows only from-nemik-dot-x imports: import nemik.x or from nemik
    import x in a solve module escapes the stamp test
-47. **W2833** (ready) web labelInk reads luminance 0 until core.wasm loads, so a dark-theme card read before the load
-   fails the 4.5:1 test (a race)
-   - next: The hypothesis (labelInk with luminance 0 when coreWasm is null) is tested by forcing the interleaving: a
-     test that holds core.wasm's fetch in the page (Playwright route) and reads contrast, expected RED before a fix and
-     GREEN after it. Until then the diagnostic stands guard: the next red names core_failed.
-48. **W2886** (ready) Ask mtools: mikemol-repin --revendor takes a --writer path and a no-sync mode, so a worktree whose
+45. **W2886** (ready) Ask mtools: mikemol-repin --revendor takes a --writer path and a no-sync mode, so a worktree whose
    venv is under bazel-bin can revendor
-49. **W2889** (ready) test_layout test_repo_toggles_and_salience_order saw no card with a view ring in a gate of main
+46. **W2889** (ready) test_layout test_repo_toggles_and_salience_order saw no card with a view ring in a gate of main
    plus W2196 (assert 0 > 0)
    - next: Include refs/wip/w2889-diag in the paydown stack with W2196 and W2219; read the next test_layout failure's
      message; do not close until a recurrence is explained or 3 more clean gate readings
-50. **W2912** (ready) Answer luthen-observability:W2443: drift check findmnt against the ephemeral mount unit
-51. **W2913** (ready) Answer luthen-observability:W2468: generic alert for a registered metric family with no samples
-52. **W2914** (ready) Answer luthen-observability:W3739: host cgroups export no I/O stall, so a slow k3s.service goes
+47. **W2912** (ready) Answer luthen-observability:W2443: drift check findmnt against the ephemeral mount unit
+48. **W2913** (ready) Answer luthen-observability:W2468: generic alert for a registered metric family with no samples
+49. **W2914** (ready) Answer luthen-observability:W3739: host cgroups export no I/O stall, so a slow k3s.service goes
    unseen
-53. **W2917** (ready) Answer luthen-observability:W2471: Alert: pod working set approaching its memory limit (nemik
+50. **W2917** (ready) Answer luthen-observability:W2471: Alert: pod working set approaching its memory limit (nemik
    builders first)
-54. **W2918** (ready) nemik-check warns on a sentence of 60 or more characters kept verbatim in the text of two cards of
+51. **W2918** (ready) nemik-check warns on a sentence of 60 or more characters kept verbatim in the text of two cards of
    one repo
-55. **W2921** (ready) nemik.httpwire: parse_request(bytes) to (method, path) and response(code, ctype, body) to bytes,
+52. **W2921** (ready) nemik.httpwire: parse_request(bytes) to (method, path) and response(code, ctype, body) to bytes,
    pure, tested against http.server's own framing
-56. **W2922** (ready) Probe under the pinned Codon a thread-per-connection accept loop on socket (listen backlog 128,
+53. **W2922** (ready) Probe under the pinned Codon a thread-per-connection accept loop on socket (listen backlog 128,
    port 0 reported) that answers a GET with httpwire bytes
-57. **W2957** (ready) Publish the cross-repo wait SLO as three gauges with no repo label (learned target age in seconds,
+54. **W2957** (ready) Publish the cross-repo wait SLO as three gauges with no repo label (learned target age in seconds,
    -1 when unlearnable, open cross-repo waits, open waits past the target): build the (age, answered) rows from card
    events in the publish pass
    - next: Wire it with one history read per repo: in src/nemik/serve.py history_doc call history.commit_snapshots once
@@ -3167,165 +3158,149 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      serve.py, then edit at refs/wip/w2957 and bazel test //:test_waitslo_rows //:test_waitslo //:test_codon_census
      //:test_script_registries //:test_nemik_src //:test_ruff_ratchet //:test_mypy_ratchet when kine is under 1 s, then
      tell luthen-observability the gauge names.
-58. **W2972** (ready) Answer luthen-observability:W3798: add nemik_queue_dirty, nemik_queue_dirty_seconds and
+55. **W2972** (ready) Answer luthen-observability:W3798: add nemik_queue_dirty, nemik_queue_dirty_seconds and
    nemik_queue_dirty_unknown to GRAPH_FREE in src/nemik/metrics.py so naming them does not survey every queue (39 user +
    1.5 sys CPU s against 0.8 + 0.5)
    - next: Run bazel test //:test_metrics_queue_dirty_free //:test_metrics_gating //:test_nemik_src //:test_codon_census
      when nemik's slot allows, send the ref to github for review, then tell luthen-observability the sha
-59. **W2990** (ready) W2988b: build the token design for nemik.index (scope dict keyed by id(g) holding token, length,
+56. **W2990** (ready) W2988b: build the token design for nemik.index (scope dict keyed by id(g) holding token, length,
    Index, the token kept on the graph) with no weakref import, show the lifetime test red on the vars(g) plant and green
    on the token design, measure Index size per graph copy, frees the weakref row of 29 modules in codon-walls.json
    - next: When the slot is free: one bazel run of test_index_lifetime on refs/wip/w2990-plant-second-path cbd14bf1
      (expect red) and one on held2 (green again); then the review ask with held2, the plant ref, the probes ref and the
      retention numbers
-60. **W2991** (ready) W2988c: remove the pyshacl wall from shaclcache.py, shaclinc.py and cachestore.py (20 rows in
+57. **W2991** (ready) W2988c: remove the pyshacl wall from shaclcache.py, shaclinc.py and cachestore.py (20 rows in
    codon-walls.json), read tools/codon_closure.py first for what it counts
    - next: Design the validator injection for shaclinc: choose the single leaf module that keeps the pyshacl import,
      count its importers with tools/codon_closure.py, then edit shaclinc/check/cachestore and the tests that call
      findings
-61. **W2992** (ready) W2988d: submit the codon-walls.json paydown as one stack: quote nemik-rank nemik --pace, name the
+58. **W2992** (ready) W2988d: submit the codon-walls.json paydown as one stack: quote nemik-rank nemik --pace, name the
    files and falls, warm then cold review, gate record with a slot word
-62. **W2994** (ready) nemik-inbound spends 12m53s CPU inside --tick-open: find the cause and bound it by RLIMIT_CPU, not
+59. **W2994** (ready) nemik-inbound spends 12m53s CPU inside --tick-open: find the cause and bound it by RLIMIT_CPU, not
    wall clock
    - next: Find the door's stack body check (list the pinned bin, read the door's help, find-the-tool), run it on
      .claude/stack_w2994.json with its exit code printed and quote its name and mode here; tools/stack_bodies.py does
      not exist (R727). The stack shares src/nemik/blocks_cli.py with the W2670 stack, which goes first (edge on W2998);
      then add the W2988 rider entry once W2990-W2992 land
-63. **W2995** (ready) A graph alive after an index scope exits keeps its stale Index until it dies: bound or clear it
+60. **W2995** (ready) A graph alive after an index scope exits keeps its stale Index until it dies: bound or clear it
    (nemik.index graph-held variant)
    - next: Real-queue Index size with a stop time set before launch and a printed partial (the only work not held); the
      review word on d59e053b waits on github:W120 under the host's hold, and the writer refuses to block this card
      because it enables W2990, an umbrella child
-64. **W2996** (ready) Answer luthen-observability:W3848: one full round ranking costs 86 CPU s and 1.2 GiB per run:
+61. **W2996** (ready) Answer luthen-observability:W3848: one full round ranking costs 86 CPU s and 1.2 GiB per run:
    reduce its cost and stamp as_of when the queues were read
    - next: Read nemik-rank --round-file's path (nemik:W2407) for where the 86 CPU s and 1.2 GiB go: print a cProfile top
      10 and the peak RSS of one run on a committed ref; then bound the cost and stamp as_of at the time the queues were
      read, not at write time
-65. **W3004** (ready) W2663a: read how a Graph is built from a queue json at a past commit (git show of the queue file)
+62. **W3004** (ready) W2663a: read how a Graph is built from a queue json at a past commit (git show of the queue file)
    and name the Graph constructor a replay calls
    - next: Decide with W2663 whether the rider-bound stack for the split is built now (a stack needs W2988 first) or the
      replay waits on the host ruling; do not write a stack file before the rider exists
-66. **W3018** (ready) A reader lists the members of a ratchet file with each one's derived first error
+63. **W3018** (ready) A reader lists the members of a ratchet file with each one's derived first error
    - next: Ask the host to review refs/wip/w3018 394c0ca7 with its plant 14d8bc3c, after the review of the held cards,
      then carry the module in a stack.
-67. **W3019** (ready) nemik's citation parsers accept a fragment, repo:Wn#member, of a provider card
-68. **W3020** (ready) Ask mtools: the writer's citation check accepts repo:Wn#member of a provider card
-69. **W3021** (ready) Provider cards for codon-baseline, the mypy debt file and codon-walls, with the 2026-11-28
+64. **W3019** (ready) nemik's citation parsers accept a fragment, repo:Wn#member, of a provider card
+65. **W3020** (ready) Ask mtools: the writer's citation check accepts repo:Wn#member of a provider card
+66. **W3021** (ready) Provider cards for codon-baseline, the mypy debt file and codon-walls, with the 2026-11-28
    incident replayed
-70. **W3023** (ready) hostapply.py: the keyword-only marker in Row.__init__ becomes a typed parameter, and the dedent
+67. **W3023** (ready) hostapply.py: the keyword-only marker in Row.__init__ becomes a typed parameter, and the dedent
    error is named
    - next: Card the conflict for an owner decision: which spelling the house keeps, or whether a per-responsibility ruff
      ignore for UP045 in the Codon modules is granted (a reviewed change to pyproject, not mine to choose). Then cut
      hostapply's marker leaf.
-71. **W3027** (ready) Round selection admits a card that pays an owed ratchet, with a test that plants one and a submit
+68. **W3027** (ready) Round selection admits a card that pays an owed ratchet, with a test that plants one and a submit
    that prints no off-round text
    - next: Read how nemik-rank --round selects its members and where mtools' round_check reads it; write the test first:
      plant a ready card that touches an owed ratchet file, assert it appears in the round, and assert mikemol-commit
      prints no off-round text for its stack. The submit half is mtools' (the door and the round check); card it there if
      the rank half alone cannot make the print vanish.
-72. **W3028** (ready) Answer luthen-observability:W3881: the writer accepts a host:port or IP literal in
+69. **W3028** (ready) Answer luthen-observability:W3881: the writer accepts a host:port or IP literal in
    --evidence-append, which a card must not carry
-73. **W3031** (ready) W2988 paydown beyond typing.cast: 7 rows from the rare walls playwright 1, xml.parsers 2,
+70. **W3031** (ready) W2988 paydown beyond typing.cast: 7 rows from the rare walls playwright 1, xml.parsers 2,
    http.server 2, importlib.resources 2
    - next: Find the importing modules for each rare wall in the tree (tools/codon_walls.py measure, per wall, by
      closure): playwright (1 module), xml.parsers (2), http.server (2), importlib.resources (2); for each, say what the
      import is for and whether a Codon-compilable spelling exists. Cut the wall whose module set is smallest first; each
      wall is a measured fall equal to its row count.
-74. **W3037** (ready) Answer luthen-observability:W3892: nemik-check Warning on a working card that has no ref under
+71. **W3037** (ready) Answer luthen-observability:W3892: nemik-check Warning on a working card that has no ref under
    refs/wip or refs/review
-75. **W3038** (ready) Answer luthen-observability:W3893: admit a card to round.json at mint by its vector band
-76. **W3051** (ready) nemik-inbound prints the whole ask text, not a title clipped at 110 chars, with a test on a title
+72. **W3038** (ready) Answer luthen-observability:W3893: admit a card to round.json at mint by its vector band
+73. **W3051** (ready) nemik-inbound prints the whole ask text, not a title clipped at 110 chars, with a test on a title
    longer than 110 chars
    - next: Find where nemik-inbound clips the title (src/nemik inbound reader), print the whole text, add a test on a
      title longer than 110 characters; the stack must touch an owed ratchet file, so pair it with a walls paydown
-77. **W3055** (ready) A failed image build is readable from a metric or log we ship: step outcome per build, with luthen
+74. **W3055** (ready) A failed image build is readable from a metric or log we ship: step outcome per build, with luthen
    and mtools, so no Forgejo run log is needed
-78. **W2854** (ready) nemik-calendar-write is killed at its LimitCPU=600 in 9 of 12 runs in 3 h and never finishes those
-   applies, so find why one apply costs 10 CPU minutes
-79. **W2855** (ready) nemik-export skips its fleet parse when the queue digest has not moved, as W2217 does for the
-   round, since it runs back to back at about 5 CPU minutes a run
-80. **W2856** (ready) Retro: off-round stack W2814 left the published round
-   - next: Answer with a retro root: the graph defect that kept the card out of the round, or the reason for leaving the
-     rank. off-round stack admitted. Outside the round: W2814: the queue does not say why: ranked below the round's
-     width, a fruit-class member behind its stand-in, or taken after the round was published. Round cards passed over:
-     W2476, W2794, W2465, W2012. Round file: round.json. Filed at submit, before the gate: the stack may not have
-     landed.
-81. **W2862** (ready) Answer github and luthen-observability: retire idle .nemik-*-wt worktrees and their bazel output
+75. **W2862** (ready) Answer github and luthen-observability: retire idle .nemik-*-wt worktrees and their bazel output
    bases so /var/lib/luthen/ephemeral keeps free inodes
-82. **W2863** (ready) Retro: off-round stack W2861 left the published round
+76. **W2863** (ready) Retro: off-round stack W2861 left the published round
    - next: Answer with a retro root: the graph defect that kept the card out of the round, or the reason for leaving the
      rank. off-round stack admitted. Outside the round: W2861: an umbrella, which is not ranked, with open work directly
      under it: W2842 (ready). Round cards passed over: W2842, W2859, W2000, W2795, W2531. Round file: round.json. Filed
      at submit, before the gate: the stack may not have landed.
-83. **W2875** (ready) nemik-rank --pace prints retro-handoff-baseline.json as owed 1 but the paydown door says NOT OWED,
+77. **W2875** (ready) nemik-rank --pace prints retro-handoff-baseline.json as owed 1 but the paydown door says NOT OWED,
    all ids another repo's; make the two agree
-84. **W2876** (ready) Retro: off-round stack W2874, W966 left the published round
+78. **W2876** (ready) Retro: off-round stack W2874, W966 left the published round
    - next: Answer with a retro root: the graph defect that kept the card out of the round, or the reason for leaving the
      rank. off-round stack admitted. Outside the round: W2874: an umbrella, which is not ranked, with open work directly
      under it: W2476 (blocked); W966: an umbrella, which is not ranked, with open work directly under it: W2507 (ready).
      Round cards passed over: W2870, W2872, W2405, W976, W2646. Round file: round.json. Filed at submit, before the
      gate: the stack may not have landed.
-85. **W2879** (ready) Retro: off-round stack W2874, W2877, W966 left the published round
+79. **W2879** (ready) Retro: off-round stack W2874, W2877, W966 left the published round
    - next: Answer with a retro root: the graph defect that kept the card out of the round, or the reason for leaving the
      rank. off-round stack admitted. Outside the round: W2874: an umbrella, which is not ranked, with open work directly
      under it: W2476 (blocked); W2877: the queue does not say why: ranked below the round's width, a fruit-class member
      behind its stand-in, or taken after the round was published; W966: an umbrella, which is not ranked, with open work
      directly under it: W2507 (ready). Round cards passed over: W2872, W2870, W2405, W1956, W1985, W976, W1762, W2036,
      W994, W1872, W1839, W2646. Round file: round.json. Filed at submit, before the gate: the stack may not have landed.
-86. **W2880** (ready) Pin --help and -h exit 0 in wake and importer, kill the two surviving plants (tomlreader _forget,
+80. **W2880** (ready) Pin --help and -h exit 0 in wake and importer, kill the two surviving plants (tomlreader _forget,
    wake DEFAULT_SERIES_MAX_AGE), check codon_call.py DIFF rows (github:W207 notes)
-87. **W2881** (ready) Retro: off-round stack W1759, W985 left the published round
+81. **W2881** (ready) Retro: off-round stack W1759, W985 left the published round
    - next: Answer with a retro root: the graph defect that kept the card out of the round, or the reason for leaving the
      rank. off-round stack admitted. Outside the round: W1759: an umbrella, which is not ranked, with open work directly
      under it: W2521 (blocked); W985: an umbrella, which is not ranked, with open work directly under it: W2512
      (blocked). Round cards passed over: W2870, W2405, W976, W994, W1872, W2646. Round file: round.json. Filed at
      submit, before the gate: the stack may not have landed.
-88. **W2883** (ready) Take the mutant target enumeration of the index pin tests off the glob and list each target by
+82. **W2883** (ready) Take the mutant target enumeration of the index pin tests off the glob and list each target by
    name (R505 C11 residue)
-89. **W2884** (ready) Cut the one-runfiles-tree-per-test-target cost: 592 SymlinkTree actions were 71 percent of a 6297
+83. **W2884** (ready) Cut the one-runfiles-tree-per-test-target cost: 592 SymlinkTree actions were 71 percent of a 6297
    s gate
-90. **W2885** (ready) Retro: off-round stack W1759, W2882, W985 left the published round
+84. **W2885** (ready) Retro: off-round stack W1759, W2882, W985 left the published round
    - next: Answer with a retro root: the graph defect that kept the card out of the round, or the reason for leaving the
      rank. off-round stack admitted. Outside the round: W1759: an umbrella, which is not ranked, with open work directly
      under it: W2521 (blocked); W2882: the queue does not say why: ranked below the round's width, a fruit-class member
      behind its stand-in, or taken after the round was published; W985: an umbrella, which is not ranked, with open work
      directly under it: W2512 (blocked). Round cards passed over: W2870, W2405, W976, W994, W1872, W2646. Round file:
      round.json. Filed at submit, before the gate: the stack may not have landed.
-91. **W2888** (ready) Retro: off-round stack W2196 left the published round
+85. **W2888** (ready) Retro: off-round stack W2196 left the published round
    - next: Answer with a retro root: the graph defect that kept the card out of the round, or the reason for leaving the
      rank. off-round stack admitted. Outside the round: W2196: an umbrella, which is not ranked, with open work directly
      under it: W2197 (blocked). Round cards passed over: W2870, W2405, W976, W1986, W1872, W994, W2082, W2153, W2646.
      Round file: round.json. Filed at submit, before the gate: the stack may not have landed.
-92. **W2892** (ready) nemik-history aggregate modes other than --weekly and --density: do they read and ignore --where
+86. **W2892** (ready) nemik-history aggregate modes other than --weekly and --density: do they read and ignore --where
    - next: Read nemik.history main for each mode that takes --where (--toil, --baseline and the rest): list those whose
      rows are aggregates and still accept a --where that changes nothing; refuse each the way W2241 does, or say why not
-93. **W2895** (ready) pacewrite self-check skips a flat series: a row whose best window fell 0 and owes 1 no longer
+87. **W2895** (ready) pacewrite self-check skips a flat series: a row whose best window fell 0 and owes 1 no longer
    prints, the burst case (owed 109, small best) still does
    - next: Edit pacewrite.contradictions to skip the bound line when best is 0 and owed is 1. Test: a flat series with
      owed 1 yields no line, a series with owed 109 and best 3 still yields one. G0 first, then bazel.
-94. **W2897** (ready) nemik-inbound spends 1378 s wall in its orphan-letters phase, split_orphans plus fold_commands in
-   nemik.letters: find what is quadratic and cut it
-   - next: Take the timing witness: a measurement tree with refs/review/w2896-main (the --timing flag) plus
-     refs/review/w2897 (the filter), run nemik-inbound nemik --timing from it, read the orphan lap (under 60 s wall) and
-     check fold_commands and the inbox glob in the same run. Then submit on the PASS-SUBMIT after re-reading the pace
-     and stating whether letters lowers a codon-baseline cell (quote the baseline diff).
-95. **W2898** (ready) A tick-close --reason citing repo:W`<n>` is refused unless that card's status line at a published
+88. **W2898** (ready) A tick-close --reason citing repo:W`<n>` is refused unless that card's status line at a published
    sha is quoted in evidence, so the citation miss of nemik:R616 to R618 cannot recur
    - next: Mtools writer owns --tick-close: read the pinned writer source for where --reason is parsed
      (mikemol/pathsforward), then ask mtools for the check. Witness: a close whose reason cites an unquoted repo:W`<n>`
      is refused.
-96. **W2899** (ready) nemik_net_inflow_per_day and nemik_waypoint_age_seconds are defined in metrics.py but absent from
+89. **W2899** (ready) nemik_net_inflow_per_day and nemik_waypoint_age_seconds are defined in metrics.py but absent from
    the store: find whether the exporter omits them or the unit that writes them does not run
    - next: Read the series list the store holds for job nemik (nemik-witnesses --wait on name-only queries), compare
      with metrics.py's emitted names, then find the unit that publishes them. Witness: nemik_net_inflow_per_day returns
      a value, or the card names who restores the series.
-97. **W2900** (ready) Profile nemik-metrics --runs: median 1017 CPU s of a 1200 s cap, killed on about 55 of 567 relay
+90. **W2900** (ready) Profile nemik-metrics --runs: median 1017 CPU s of a 1200 s cap, killed on about 55 of 567 relay
    passes in 7 days
-98. **W2902** (ready) SHACL is 132 s CPU of the checked fleet survey: find whether a per-repo incremental run is
+91. **W2902** (ready) SHACL is 132 s CPU of the checked fleet survey: find whether a per-repo incremental run is
    possible for nemik-check and nemik-serve
-99. **W2903** (ready) A dropped card's file leases (W924: BUILD.bazel, tools/shardselect.py, tests/conftest.py,
+92. **W2903** (ready) A dropped card's file leases (W924: BUILD.bazel, tools/shardselect.py, tests/conftest.py,
    tests/test_shard_select.py) lapse every tick, and no writer mode releases them
-100. **W2915** (ready) Retro: off-round stack W2388, W2394, W2904 left the published round
+93. **W2915** (ready) Retro: off-round stack W2388, W2394, W2904 left the published round
    - next: Answer with a retro root: the graph defect that kept the card out of the round, or the reason for leaving the
      rank. off-round stack admitted. Outside the round: W2388: an umbrella, which is not ranked, with open work directly
      under it: W2384 (working); W2394: an umbrella, which is not ranked, with open work directly under it: W2384
@@ -3334,7 +3309,7 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      W2431, W2355, W2356, W2890, W1872, W2424, W2900, W2387, W994, W2438, W2222, W2082, W2153, W2236, W2239, W2241,
      W2242, W2243, W2248, W2646, W2897, W2901. Round file: round.json. Filed at submit, before the gate: the stack may
      not have landed.
-101. **W2916** (ready) Retro: off-round stack W2388, W2394 left the published round
+94. **W2916** (ready) Retro: off-round stack W2388, W2394 left the published round
    - next: Answer with a retro root: the graph defect that kept the card out of the round, or the reason for leaving the
      rank. off-round stack admitted. Outside the round: W2388: an umbrella, which is not ranked, with open work directly
      under it: W2384 (working); W2394: an umbrella, which is not ranked, with open work directly under it: W2384
@@ -3342,29 +3317,29 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      W1872, W2424, W2900, W2387, W2465, W2482, W994, W2438, W2222, W2082, W2153, W2236, W2239, W2241, W2242, W2243,
      W2248, W2646, W2897, W2901. Round file: round.json. Filed at submit, before the gate: the stack may not have
      landed.
-102. **W2919** (ready) Retro: off-round stack W2486 left the published round
+95. **W2919** (ready) Retro: off-round stack W2486 left the published round
    - next: Answer with a retro root: the graph defect that kept the card out of the round, or the reason for leaving the
      rank. off-round stack admitted. Outside the round: W2486: an umbrella, which is not ranked, with open work directly
      under it: W2384 (working). Round cards passed over: W2870, W2405, W2419, W2454, W976, W1986, W2229, W2522, W966,
      W2355, W2356, W2525, W2890, W1872, W2424, W2900, W994, W2387, W2465, W2482, W2438, W2513, W2222, W2082, W2153,
      W2236, W2239, W2241, W2242, W2243, W2248, W2646, W2897, W2901. Round file: round.json. Filed at submit, before the
      gate: the stack may not have landed.
-103. **W2923** (ready) A stack file's entry paths are checked against the carrier tree's changed files before the door
-   is called, both sets printed
+96. **W2923** (ready) A stack file's entry paths are checked against the carrier tree's changed files before the door is
+   called, both sets printed
    - next: Add a pre-submit step that prints the union of a stack file's entry paths and git diff --name-only of the
      carrier tree against HEAD and refuses when they differ; witness: the next carrier's pre-submit line shows both sets
      equal, owner nemik session, due 2026-12-14. Instance: carrier 7's stack omitted codon-baseline.json and the gate
      refused on test_codon_wall_calibration (2026-12-13).
-104. **W2924** (ready) Retro: off-round stack W2563 left the published round
+97. **W2924** (ready) Retro: off-round stack W2563 left the published round
    - next: Answer with a retro root: the graph defect that kept the card out of the round, or the reason for leaving the
      rank. off-round stack admitted. Outside the round: W2563: an umbrella, which is not ranked, with open work directly
      under it: W2564 (working). Round cards passed over: W2870, W2034, W2405, W2419, W2454, W976, W1986, W2229, W2522,
      W966, W2555, W2355, W2356, W2525, W2890, W1937, W1872, W2557, W2424, W2900, W994, W2387, W2465, W2482, W2438,
      W2513, W2222, W2082, W2153, W2236, W2239, W2241, W2242, W2243, W2248, W2646, W2897, W2901. Round file: round.json.
      Filed at submit, before the gate: the stack may not have landed.
-105. **W2927** (ready) R3 for W2609: the bare-star arm of test_codon_pin asserts the star or its column, not any syntax
+98. **W2927** (ready) R3 for W2609: the bare-star arm of test_codon_pin asserts the star or its column, not any syntax
    error
-106. **W2928** (ready) Retro: off-round stack W1943, W2609 left the published round
+99. **W2928** (ready) Retro: off-round stack W1943, W2609 left the published round
    - next: Answer with a retro root: the graph defect that kept the card out of the round, or the reason for leaving the
      rank. off-round stack admitted. Outside the round: W1943: an umbrella, which is not ranked, with open work directly
      under it: W2565 (landed); W2609: stored blocked, and only ready and working cards are ranked. Round cards passed
@@ -3372,157 +3347,157 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      W2555, W2890, W2355, W2356, W2525, W2594, W1937, W1872, W2557, W2424, W2900, W994, W2387, W2465, W2482, W2598,
      W2600, W2618, W2619, W2438, W2599, W2513, W2222, W2082, W2153, W2236, W2239, W2241, W2242, W2243, W2248, W2646,
      W2897, W2901. Round file: round.json. Filed at submit, before the gate: the stack may not have landed.
-107. **W2933** (ready) Retro: off-round stack W1943, W2932 left the published round
+100. **W2933** (ready) Retro: off-round stack W1943, W2932 left the published round
    - next: Answer with a retro root: the graph defect that kept the card out of the round, or the reason for leaving the
      rank. off-round stack admitted. Outside the round: W1943: an umbrella, which is not ranked, with open work directly
      under it: W2565 (landed); W2932: stored blocked, and only ready and working cards are ranked. Round cards passed
      over: W2646, W2034, W2574, W2776, W2786, W2793. Round file: round.json. Filed at submit, before the gate: the stack
      may not have landed.
-108. **W2934** (ready) Retro: off-round stack W1943 left the published round
+101. **W2934** (ready) Retro: off-round stack W1943 left the published round
    - next: Answer with a retro root: the graph defect that kept the card out of the round, or the reason for leaving the
      rank. off-round stack admitted. Outside the round: W1943: an umbrella, which is not ranked, with open work directly
      under it: W2565 (landed). Round cards passed over: W2646, W2034, W2574, W2776, W2786. Round file: round.json. Filed
      at submit, before the gate: the stack may not have landed.
-109. **W2935** (ready) Release the four lapsed file leases of dropped W924: --update refuses residue, so no verb frees
+102. **W2935** (ready) Release the four lapsed file leases of dropped W924: --update refuses residue, so no verb frees
    them and each close prints them
    - next: read the writer's lease code in the installed mikemol.pathsforward for a release verb on a residue symbol; if
      none, ask mtools for one citing this card
-110. **W2943** (ready) Retro: off-round stack W2870, W2936 left the published round
+103. **W2943** (ready) Retro: off-round stack W2870, W2936 left the published round
    - next: Answer with a retro root: the graph defect that kept the card out of the round, or the reason for leaving the
      rank. off-round stack admitted. Outside the round: W2870: an umbrella, which is not ranked, with open work directly
      under it: W2939 (working); W2936: the queue does not say why: ranked below the round's width, a fruit-class member
      behind its stand-in, or taken after the round was published. Round cards passed over: W2670, W2034, W2574, W2776,
      W2786. Round file: round.json. Filed at submit, before the gate: the stack may not have landed.
-111. **W2944** (ready) nemik-witnesses gains a logs observer: input.logsql[query] returns the hit count from
+104. **W2944** (ready) nemik-witnesses gains a logs observer: input.logsql[query] returns the hit count from
    VictoriaLogs, for luthen-observability:W3785
    - next: After W2870 lands, rebase refs/wip/w2944 onto main and submit with a ratchet rider by the pace read.
-112. **W2945** (ready) waitemit.py switches onto nemik.endpointurl and nemik.otlpshapes, leaving mikemol.otlp and
+105. **W2945** (ready) waitemit.py switches onto nemik.endpointurl and nemik.otlpshapes, leaving mikemol.otlp and
    mikemol.endpoints
-113. **W2946** (ready) wake.py switches onto nemik.rewakeage, leaving mikemol.hooks.rewake
-114. **W2947** (ready) Unify the two-line page-deadline lift that nemik.pdf.unbounded and tests/webpage.py watch both
+106. **W2946** (ready) wake.py switches onto nemik.rewakeage, leaving mikemol.hooks.rewake
+107. **W2947** (ready) Unify the two-line page-deadline lift that nemik.pdf.unbounded and tests/webpage.py watch both
    carry (github-67, W2672 cold read)
-115. **W2948** (ready) adapter._stamped merges 54 graphs with += (1.45M rdflib triple adds, 31 s of 89 s profiled
+108. **W2948** (ready) adapter._stamped merges 54 graphs with += (1.45M rdflib triple adds, 31 s of 89 s profiled
    nemik-check): add each queue's triples to one graph once
-116. **W2949** (ready) history.citing_epochs runs one git call per card (224 calls, 10 s of 89 s profiled nemik-check):
+109. **W2949** (ready) history.citing_epochs runs one git call per card (224 calls, 10 s of 89 s profiled nemik-check):
    read each repo's log once and index it by waypoint
-117. **W2953** (ready) Close or witness each nemik card that is landed and holds waiters (W2904, W2861, W2839, W2517,
+110. **W2953** (ready) Close or witness each nemik card that is landed and holds waiters (W2904, W2861, W2839, W2517,
    W2440 first): a landed card waits on its witness, so the waiters wait with it
    - next: read W2904, W2861 and W2839 for a witness, then ask luthen-observability about the W2517 image pin
-118. **W2954** (ready) The deployed nemik image has been pinned at 2f97b8fe since 2026-11-20 while main moved on: find
+111. **W2954** (ready) The deployed nemik image has been pinned at 2f97b8fe since 2026-11-20 while main moved on: find
    whether Forgejo builds failed or none ran, since every landed card with an image witness waits on it
    - next: mint the Containerfile cards and send a review ref
-119. **W2956** (ready) Name the 7 tests that fail in the image's test stage at 66dc89d9 (14 at 9f0c5aa) once the failure
+112. **W2956** (ready) Name the 7 tests that fail in the image's test stage at 66dc89d9 (14 at 9f0c5aa) once the failure
    summary prints, and card each with its cause
-120. **W2971** (ready) The remaining workstream_files readers move to refs/queue/`<repo>` one card each after check and
+113. **W2971** (ready) The remaining workstream_files readers move to refs/queue/`<repo>` one card each after check and
    inbound, listed from nemik:W2964 (nemik:W2965)
-121. **W2973** (ready) Answer github: 2026-12-04 /var/lib/luthen/ephemeral hit 0 free inodes, scratch bazel bases hold
+114. **W2973** (ready) Answer github: 2026-12-04 /var/lib/luthen/ephemeral hit 0 free inodes, scratch bazel bases hold
    them
-122. **W2978** (ready) The image test stage lost its 600 s spin guard when it takes TEST_SIZE=enormous: bound a spinning
+115. **W2978** (ready) The image test stage lost its 600 s spin guard when it takes TEST_SIZE=enormous: bound a spinning
    test in the whole-suite run another way
    - next: Decide how the whole-suite image run bounds a spinning test without the 600 s per-test budget: a per-test
      timeout or a no-progress witness, never a wall timer; carry the first run's cpu line (own, children, wall) here;
      design on this card, then a card for the edit.
-123. **W2979** (ready) tests/test_containerfile_stamps.py reads the Containerfile through
+116. **W2979** (ready) tests/test_containerfile_stamps.py reads the Containerfile through
    Path(__file__).resolve().parents[1], which may reach the working tree under a bazel sandbox
    - next: Read how tests/test_containerfile_stamps.py reaches the Containerfile under a bazel sandbox (the
      Containerfile is a declared input, resolve() follows a runfiles symlink to the real tree), measure it in a
      throwaway py_test per the hermeticity skill, and decide: read through the runfiles path without resolve().
-124. **W2980** (ready) A test that checks a Containerfile line grew a shell parser across three W2955 revisions: prefer
+117. **W2980** (ready) A test that checks a Containerfile line grew a shell parser across three W2955 revisions: prefer
    an instruction with exact semantics over parsing
-125. **W2981** (ready) Record a bazel-gate stop by iowatch where the store can read it (VictoriaLogs or journald), with
+118. **W2981** (ready) Record a bazel-gate stop by iowatch where the store can read it (VictoriaLogs or journald), with
    a plant that a stop produces a record readable from the store
-126. **W2984** (ready) iowatch: a signal between shielded()'s two signal.signal calls leaves SIGINT ignored, exits 143
+119. **W2984** (ready) iowatch: a signal between shielded()'s two signal.signal calls leaves SIGINT ignored, exits 143
    and says stopped for kine False
-127. **W2985** (ready) iowatch: a SIGTERM during Popen raises an uncaught TerminatedError and may leave a started
+120. **W2985** (ready) iowatch: a SIGTERM during Popen raises an uncaught TerminatedError and may leave a started
    command unwatched
-128. **W2987** (ready) cachestore: save is not atomic, the peek-to-read window has no size cap, and the module
+121. **W2987** (ready) cachestore: save is not atomic, the peek-to-read window has no size cap, and the module
    docstring's cold cost (37 to 57 s CPU) is stale against deploy/deployment.yaml (about 276 s CPU), due 2026-12-21
    - next: Read cachestore.py's save and its peek-to-read path, write a plant that interrupts a save and a size cap on
      the peek, and correct the module docstring's cold-cost note against deploy/deployment.yaml (about 276 s CPU against
      the 37 to 57 s it states); due 2026-12-21
-129. **W2993** (ready) Name the inputs of the six globbed filegroups in tests/fixtures/BUILD.bazel (pace, round, queue
+122. **W2993** (ready) Name the inputs of the six globbed filegroups in tests/fixtures/BUILD.bazel (pace, round, queue
    and the three others that use glob), one named file each, host rule: inputs named, never globbed
    - next: List the glob( filegroups in tests/fixtures/BUILD.bazel with git grep, read which files each holds, replace
      each glob with the named files (tools/nemik_src.py and test_test_inputs as witnesses), build on a named ref off
      main.
-130. **W2997** (ready) Define a held card for src/nemik, or amend W2574's title, which names held children the code
+123. **W2997** (ready) Define a held card for src/nemik, or amend W2574's title, which names held children the code
    lacks
    - next: Decide with the owner of W2574: define held (a card status or a flag the adapter reads) so stuck() can read
      it, or amend W2574's title to human and other-repo blocks only; the ref refs/wip/w2574 da2ba30e omits held
-131. **W3003** (ready) A tick-close naming github:W120 as its block is refused when the card's evidence has no ref, sha
+124. **W3003** (ready) A tick-close naming github:W120 as its block is refused when the card's evidence has no ref, sha
    or msg id (R713 finding 2)
    - next: Read the pinned writer's tick-close refusal for 'a reason that cites the card it is about' (mtools hooks or
      pathsforward source at the live pin sha 66dc89d9 install), then card the missing mode to mtools: refuse
      --blocked-by github:W120 when the closed card's evidence names no ref, sha or message id; with a test of the
      refusal and of an accepted close that carries one.
-132. **W3005** (ready) Find what the remaining 600 s CPU of one nemik-inbound call parses: the letters.orphans fleet
+125. **W3005** (ready) Find what the remaining 600 s CPU of one nemik-inbound call parses: the letters.orphans fleet
    join
    - next: git status --short of one old dirty worktree, then W2801 runs --save and --remove; witness: nemik-inbound CPU
      on the W2994 plus W2897 trees
-133. **W3006** (ready) mtools writer: --tick-close is refused while the tick-open's holder pid is alive, tested on
+126. **W3006** (ready) mtools writer: --tick-close is refused while the tick-open's holder pid is alive, tested on
    refusal and on a close after the open ends (R726, R727, R728)
-134. **W3007** (ready) serve.py imports emit_f and morse_motif from nemik.ruler, not mikemol.rulerseq (consumer of
+127. **W3007** (ready) serve.py imports emit_f and morse_motif from nemik.ruler, not mikemol.rulerseq (consumer of
    W2557)
-135. **W3008** (ready) the thirteen datetime.UTC users call nemik.clock utc_iso and utc_stamp (consumer of W2575, W1972)
-136. **W3009** (ready) a command calls nemik-pins --bazel and reads its exit 7, the consumer of W2577
+128. **W3008** (ready) the thirteen datetime.UTC users call nemik.clock utc_iso and utc_stamp (consumer of W2575, W1972)
+129. **W3009** (ready) a command calls nemik-pins --bazel and reads its exit 7, the consumer of W2577
    (luthen-observability:W3083 witness)
-137. **W3010** (ready) witnesses: a git_text observer, input.git_text["`<repo>`@`<rev>`:`<path>`"] with the blob's
+130. **W3010** (ready) witnesses: a git_text observer, input.git_text["`<repo>`@`<rev>`:`<path>`"] with the blob's
    lines, so a witness reads 'serve.py names nemik.ruler on origin/main' (consumer witnesses of W2557, W2575, W2577,
    W2555)
-138. **W3012** (ready) nemik-witnesses lists witnesses that read a field their observer never sets, with a test planting
+131. **W3012** (ready) nemik-witnesses lists witnesses that read a field their observer never sets, with a test planting
    a .resolves witness
-139. **W3015** (ready) A reader returns (t, f) for one demand source as a BalanceRatio, with one source and one test
-140. **W3016** (ready) The rank takes r + 1/r - 2 as a deviation demand and the sign of log r as its orientation
-141. **W3017** (ready) A stale reading adds no deviation demand: the age of the reading beside the deviation, with a
+132. **W3015** (ready) A reader returns (t, f) for one demand source as a BalanceRatio, with one source and one test
+133. **W3016** (ready) The rank takes r + 1/r - 2 as a deviation demand and the sign of log r as its orientation
+134. **W3017** (ready) A stale reading adds no deviation demand: the age of the reading beside the deviation, with a
    test
-142. **W3022** (ready) Eight modules stop at Codon's syntax error unexpected comma: name the one construct and fix it
+135. **W3022** (ready) Eight modules stop at Codon's syntax error unexpected comma: name the one construct and fix it
    - next: Probe two tiny files with mikemol-codon-probe: a class with the class-level annotation applied: tuple[str,
      str] | None and no marker, and a def with only the marker. Then R740 finding 2: the census stage on calendars.py
      against the recorded baseline.
-143. **W3029** (ready) hostroot_cli narrowing: test_pace_build pins vcs_info as list or string, commit_id as int or
+136. **W3029** (ready) hostroot_cli narrowing: test_pace_build pins vcs_info as list or string, commit_id as int or
    null, read_text returning None and PackageNotFoundError
    - next: Read tests/test_pace_build.py, add cases for vcs_info as a list and a string, commit_id as an int and null,
      read_text returning None and PackageNotFoundError, each refused or tolerated by the rule the code now states; run
      through bazel only, once the host gives the slot word.
-144. **W3030** (ready) hostroot_cli narrowing type decision: info and commit become Any where the casts carried object,
+137. **W3030** (ready) hostroot_cli narrowing type decision: info and commit become Any where the casts carried object,
    so choose a typed spelling
    - next: Decide whether info and commit carry object (mypy refuses attribute use on it) or a TypedDict-free dict[str,
      object] read after isinstance; the house mypy flags Any expressions, so the decision picks the spelling that keeps
      disallow_any_expr clean and Codon-compilable; write it in hostroot_cli's docstring.
-145. **W3032** (ready) Retro: off-round stack W2988 left the published round
+138. **W3032** (ready) Retro: off-round stack W2988 left the published round
    - next: Answer with a retro root: the graph defect that kept the card out of the round, or the reason for leaving the
      rank. off-round stack admitted. Outside the round: W2988: an umbrella, which is not ranked, with open work directly
      under it: W2990 (ready), W2991 (ready), W2992 (ready), W3027 (ready), W3031 (ready). Round cards passed over:
      W2574, W2625, W2677, W2678, W2672, W2896, W2897, W2901. Round file: round.json. Filed at submit, before the gate:
      the stack may not have landed.
-146. **W3033** (ready) Tell a SHACL report query that no longer matches from a clean graph in rows_by_focus, due
+139. **W3033** (ready) Tell a SHACL report query that no longer matches from a clean graph in rows_by_focus, due
    2026-12-30 (github:R1229 F2)
-147. **W3034** (ready) Decide how cachestore load meets a zero-denominator Fraction and deep nesting: catch in load or
+140. **W3034** (ready) Decide how cachestore load meets a zero-denominator Fraction and deep nesting: catch in load or
    check at decode, due 2026-12-30 (github:R1234 F4)
-148. **W3035** (ready) cachestore _index accepts a negative index and reads table[-1]; refuse raw < 0 with a case
-149. **W3036** (ready) cachestore _decode builds each triple through three _index calls; a single _triple helper may cut
+141. **W3035** (ready) cachestore _index accepts a negative index and reads table[-1]; refuse raw < 0 with a case
+142. **W3036** (ready) cachestore _decode builds each triple through three _index calls; a single _triple helper may cut
    per-triple cost
-150. **W3042** (ready) history Waypoint alias claims str or list[str] values; real cards hold numbers and null, so a
+143. **W3042** (ready) history Waypoint alias claims str or list[str] values; real cards hold numbers and null, so a
    typed read of weight is false
    - next: Choose the read: (a) a TypedDict Card with total=False for the fields history reads (symbol, status,
      issued_at, blocked_kind, blocked_on, completed, weight) so a null and a number are typed as the file holds them, or
      (b) widen Waypoint to dict[str, object] and narrow at the three readers (_open_status line 991, _issued_since line
      2424, _cause_of line 2601, and the born rows at line 962). Then census the keys the queue really holds (count types
      per key on the real 12.4 MB queue) before choosing, so the type is the file's.
-151. **W3050** (ready) Retro: off-round stack W3041 left the published round
+144. **W3050** (ready) Retro: off-round stack W3041 left the published round
    - next: Answer with a retro root: the graph defect that kept the card out of the round, or the reason for leaving the
      rank. off-round stack admitted. Outside the round: W3041: stored blocked, and only ready and working cards are
      ranked. Round cards passed over: W2574, W2625, W2677, W2678, W2672, W2896, W2897, W2901. Round file: round.json.
      Filed at submit, before the gate: the stack may not have landed.
-152. **W3054** (ready) Alert on the newest nemik image's age: the image went about three weeks without building and
+145. **W3054** (ready) Alert on the newest nemik image's age: the image went about three weeks without building and
    nothing alerted (with luthen)
-153. **W3056** (ready) nemik-inbound nemik spun for over 15 CPU minutes inside tick-open (2026-12-16): find the slow
+146. **W3056** (ready) nemik-inbound nemik spun for over 15 CPU minutes inside tick-open (2026-12-16): find the slow
    path, bound it, and pin it with a test
    - next: Refactor hostapply's three keyword-only signatures without a positional bool to drop its wall row, pair it
      with W3053 r2 or this stack, rewrite the commit message as the host asked, then send the ref
-154. **W3057** (ready) Triage 18 unclaimed inbox edge letters that nemik-inbound prints (2026-12-10 to 12-16): answer or
+147. **W3057** (ready) Triage 18 unclaimed inbox edge letters that nemik-inbound prints (2026-12-10 to 12-16): answer or
    fold each, one mtools card done per letter
-155. **W3061** (ready) Retro: off-round stack W1975, W2833, W2897 left the published round
+148. **W3061** (ready) Retro: off-round stack W1975, W2833, W2897 left the published round
    - next: Answer with a retro root: the graph defect that kept the card out of the round, or the reason for leaving the
      rank. off-round stack admitted. Outside the round: W1975: an umbrella, which is not ranked, with open work directly
      under it: W2831 (landed); W2833: the queue does not say why: ranked below the round's width, a fruit-class member
@@ -3530,71 +3505,87 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      round's width, a fruit-class member behind its stand-in, or taken after the round was published. Round cards passed
      over: W2574, W2625, W2677, W2678, W3053, W2672, W2896, W2901. Round file: round.json. Filed at submit, before the
      gate: the stack may not have landed.
-156. **W1139** (blocked) The pace carries cards and landing-rate rows beside the ratchets, each with its horizon in days
+149. **W3062** (ready) Retro: off-round stack W1975 left the published round
+   - next: Answer with a retro root: the graph defect that kept the card out of the round, or the reason for leaving the
+     rank. off-round stack admitted. Outside the round: W1975: an umbrella, which is not ranked, with open work directly
+     under it: W2831 (landed). Round cards passed over: W2574, W2625, W2677, W2678, W3053, W2672, W2896, W2901. Round
+     file: round.json. Filed at submit, before the gate: the stack may not have landed.
+150. **W3063** (ready) Retro: off-round stack W1975, W2851, W2854, W2855 left the published round
+   - next: Answer with a retro root: the graph defect that kept the card out of the round, or the reason for leaving the
+     rank. off-round stack admitted. Outside the round: W1975: an umbrella, which is not ranked, with open work directly
+     under it: W2831 (landed); W2851: the queue does not say why: ranked below the round's width, a fruit-class member
+     behind its stand-in, or taken after the round was published; W2854: the queue does not say why: ranked below the
+     round's width, a fruit-class member behind its stand-in, or taken after the round was published; W2855: the queue
+     does not say why: ranked below the round's width, a fruit-class member behind its stand-in, or taken after the
+     round was published. Round cards passed over: W2574, W2625, W2677, W2678, W3053, W2672, W2896, W2901. Round file:
+     round.json. Filed at submit, before the gate: the stack may not have landed.
+151. **W3064** (ready) Before a gate submit, run the pre-commit cheap checks (tools/nemik_src.py lists, the paydown
+   door) over the stack tree so a refusal is found without spending the host gate slot (due 2026-12-23, host)
+152. **W1139** (blocked) The pace carries cards and landing-rate rows beside the ratchets, each with its horizon in days
    at the landing rate
    - blocked on: W1981, W1982, W1983
    - next: The cards and landing-rate rows: read how the per-card series (W1138) and the pace rows consume weekly(),
      then add the cards-opened/closed and landing-rate columns for a queue with no git history, reading the stamps-only
      snapshots; test on the same queue outside a repository
-157. **W1075** (blocked) Take an idle-host staging figure for one test target and split it by input (venv, Chromium,
+153. **W1075** (blocked) Take an idle-host staging figure for one test target and split it by input (venv, Chromium,
    opa, Codon, corpus)
    - blocked on: W2168
    - next: 2026-11-06: when the host is idle (load below 4), run bazel test //:test_score --nocache_test_results and
      record elapsed and critical path; then list which of venv, Chromium, opa, Codon, corpus the target stages and write
      the split in docs/per-test-targets.md
-158. **W1048** (blocked) Courier send path: a letter to a peer is written as a GitHub issue in the peer's private repo
+154. **W1048** (blocked) Courier send path: a letter to a peer is written as a GitHub issue in the peer's private repo
    - blocked on: W2281, W2282
    - next: Build the send behind an off-by-default flag with a dry run that prints the issue it would create (repo,
      title, body) and sends nothing; test with a recorded gh api fixture; then mint a blocked card 'operator: act
      `<exact` gh/nemik command>' with the dry-run output attached. No session performs the first real send.
-159. **W1098** (blocked) Move serve._to_json's effort and last-activity onto the ledger summary, published documents
+155. **W1098** (blocked) Move serve._to_json's effort and last-activity onto the ledger summary, published documents
    byte-identical
    - blocked on: W2199, W2200
    - next: 2026-11-07: move serve._to_json's effort and last-activity onto the ledger summary and prove the published
      documents byte-identical with tests/test_ledger_effort.py; src edit, rides the next src stack
-160. **W1325** (blocked) Configuration-mechanism census, fleet half: align each repo's per-surface rows (declaration
+156. **W1325** (blocked) Configuration-mechanism census, fleet half: align each repo's per-surface rows (declaration
    site, change path, load path, review path) side by side and show where the mechanisms differ
    - blocked on: mtools
    - next: On mtools' reply: install or repin as told, run the reader against each repo (git ref only), then decide the
      nemik side-by-side mode and its files.
-161. **W1179** (blocked) Codon in larger steps: thin entry points, one dispatcher and one I/O adapter
+157. **W1179** (blocked) Codon in larger steps: thin entry points, one dispatcher and one I/O adapter
    - blocked on: W2127, W2128
    - next: UMBRELLA, not workable itself (2026-11-17 groom): the pace still owes codon-baseline.json (128 leaves, none
      fell); the leaf flips are the children: W2180 (rulerseq probe, ready now), W2127 (spawn wall, mtools:W1344), W2128
      (dataclasses wall, mtools:W1341, form decided), W2119 and W2120 (weakref in index.py 31 pairs, zlib in history.py
      19 pairs); W2125 (3.14 floor) is done. Work a child; this card closes when codon-baseline.json has fallen as the
      pace requires. The old 'wait for github-14's ruling' step was answered on 2026-11-10 (landed 882fd2c).
-162. **W1141** (blocked) Per-module Bazel libraries from mtools' importdag graph, so a src change reruns only the tests
+158. **W1141** (blocked) Per-module Bazel libraries from mtools' importdag graph, so a src change reruns only the tests
    that import it and not test_layout
    - blocked on: W2208, W2209, W2210
    - next: Do not cite 233 as a W1141 result. The after-count needs a first gate of a tree whose src edit has not been
      run before.
-163. **W1106** (blocked) Warn on a now-tier repo with ready cards and no landing past a learned bound, since sessionless
+159. **W1106** (blocked) Warn on a now-tier repo with ready cards and no landing past a learned bound, since sessionless
    repos are invisible to the idle check
    - blocked on: W2229, W2230, W2231
    - next: A learned bound (the repo's own median days between landings, never a typed threshold) and a shape: a
      now-tier repo with ready cards and no landing past it is a Warning, and a gauge nemik_repo_dark{repo}; el-openglo
      has 68 ready and no commit since 10-19, gcalculus 3 and none since 10-16; the landing dates come from
      nemik-hostroot --landings
-164. **W1128** (blocked) nemik-history takes one --where predicate language (status, age, flag, repo, blocked_on, title;
+160. **W1128** (blocked) nemik-history takes one --where predicate language (status, age, flag, repo, blocked_on, title;
    and, or, not) in every mode
    - blocked on: W2239, W2240, W2241
    - next: Decide which of the remaining history modes read events and so can take the event filter (--forecast and
      --score read events through backfill; --waits and --time-in-state read per-card series), and wire those; the rest
      need their own field set
-165. **W902** (blocked) Decide whether the web view itself should draw vector: measure an SVG renderer against the
+161. **W902** (blocked) Decide whether the web view itself should draw vector: measure an SVG renderer against the
    canvas at the fleet's size
    - blocked on: W2168
    - next: Measure an SVG drawing of the web view against the canvas at the fleet's size (graphSvg of the fleet is 2.4
      MB, 5300 paths, 1800 texts): load, pan and zoom cost in Chromium and Firefox; write docs/vector-web-view.md with
      the numbers and a recommendation
-166. **W1028** (blocked) Port the page's combine step to the core once the documents' schema is fixed: take the next
+162. **W1028** (blocked) Port the page's combine step to the core once the documents' schema is fixed: take the next
    pure function from W815's inventory and call it through core.wasm
    - blocked on: W1179
    - next: Step 1 (pin the three unpinned behaviours of panels.js combine in tests/test_core_combine.py), then the
      plain-data port that compiles under the pinned Codon: waits behind the lowering stack (W2490), refused at submit
      pending a real codon-baseline fall (github-82's ruling E); one bazel gate at a time.
-167. **W1257** (blocked) Class: keyword-only call enforcement that Codon parses, a typed parameter object in place of
+163. **W1257** (blocked) Class: keyword-only call enforcement that Codon parses, a typed parameter object in place of
    '*,' across the ten modules
    - blocked on: W2690
    - next: Probe, with the bazel-cache codon (NEMIK_CODON), whether a plain class with a typed __init__ taking named
@@ -3603,7 +3594,7 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      mikemol.pathsforward or nemik.witnesses/check, so its chain is the imports, not the marker) and write the first
      leaf card for it. Do not drop either ruling: Codon-compatible Python (memory) and the typed-boundary keyword-only
      enforcement W569 wants.
-168. **W1215** (blocked) Adopt the reviewed-loop in nemik: one persistent warm reviewer subagent over this session's
+164. **W1215** (blocked) Adopt the reviewed-loop in nemik: one persistent warm reviewer subagent over this session's
    control law, G0 before each tick-open, G0 and G1 sent after each tick-close, retro JSON added with --add-retro, a
    cold reviewer at each fixpoint
    - blocked on: github:W120
@@ -3614,13 +3605,13 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      github-00's per-ref review satisfy the warm reviewer role, so the cold review runs when github-00 declares a
      fixpoint, or must a warm subagent be re-spawned and seeded from the writer's --retros? Until answered, no fixpoint
      has been declared, so the cold reviewer is not due.
-169. **W913** (blocked) A nemik witness that is already true when its card is minted is refused, and a witness may carry
+165. **W913** (blocked) A nemik witness that is already true when its card is minted is refused, and a witness may carry
    a freshness bound
    - blocked on: W2012, W2013
    - next: Design first: at --add a witness is evaluated once and a true verdict is a defect (a check in nemik-check for
      a ready or blocked witnessed card whose witness holds on today's facts); then an optional fresh_since bound. Read
      witnesses.open_witnesses and the W59 check before editing
-170. **W1258** (blocked) Report a past structured due on any open card (not only operator asks) beside the ready-overdue
+166. **W1258** (blocked) Report a past structured due on any open card (not only operator asks) beside the ready-overdue
    count, without ranking
    - blocked on: W2454, W2455, W2456
    - next: Read first: where NEMIK.due is read today (adapter.py:442 stores it, blocks.py:596 carries it on operator-ask
@@ -3629,55 +3620,55 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      a non-ask card is a REPORT (a count and the oldest, on the pace board beside the age-based ready-overdue cleanup
      count), never a ranking input (operator host 695f3e0a line 94798, W1005 dropped); the report would answer the
      operator's 2026-10-16 ask for monitoring of past-SLA waits (line 70556).
-171. **W1272** (blocked) Wire roundof.ceiling_of into width() with a per-entry cost from the gate_cost series, and test
+167. **W1272** (blocked) Wire roundof.ceiling_of into width() with a per-entry cost from the gate_cost series, and test
    that the declared CEILING holds while either input is unmeasured
    - blocked on: mtools:W2301
    - next: 2026-11-08: wire roundof.ceiling_of into width() in src/nemik/roundof.py with a per-entry cost from the
      gate_cost series (luthen-series.json carries nemik's median_s 5653.4 divided by its target count is NOT a per-entry
      cost: decide the per-entry cost from the cards' influence cones first), and test that the declared CEILING holds
      while either input is unmeasured; src edit, held behind github:W98 and mtools:W2301
-172. **W976** (blocked) Port nemik.critical (slack and the longest chain) to plain Card edges, held to the rdflib
+168. **W976** (blocked) Port nemik.critical (slack and the longest chain) to plain Card edges, held to the rdflib
    version in a test
    - blocked on: nemik:W2670
    - next: After the in-gate stack's bazel run ends: bazel test //:test_cardcritical //:test_codon_census
      //:test_codon_wall_calibration //:test_codon_wall_incidence //:test_nemik_src //:test_ruff_ratchet
      //:test_import_closure on .nemik-w976-main-wt, probe-compile cardcritical.py, cards.py and index.py with the pinned
      Codon, then presubmit and stack.
-173. **W1169** (blocked) nemik-inbound reads a repo's letters from its issues through the gh subprocess (route A of
+169. **W1169** (blocked) nemik-inbound reads a repo's letters from its issues through the gh subprocess (route A of
    docs/courier-read-path.md), off by default, with a recorded gh api JSON as the fixture and a sent-census mode
    linux-sources can compare by value
    - blocked on: W1048
    - next: Built: the pure reader, nemik-inbound --issues/--census (stack568), --by-peer. Remaining: the gh subprocess
      transport (off by default). The sent-census comparison waits on W1048 sends
-174. **W1016** (blocked) A nemik tool traces one test run with the footprint audit and writes the declared reads for
+170. **W1016** (blocked) A nemik tool traces one test run with the footprint audit and writes the declared reads for
    nemik's modules
    - blocked on: W2872
    - next: readstrace is on main. Remaining: trace one real test with bazel test --run_under strace in the md127 slot,
      feed it to readstrace.reads(), and write the declared reads for nemik's modules (compare the classes with each
      test's declared inputs); one bazel run at a time (W2403).
-175. **W1022** (blocked) The page fetches the host-root board and maps its rows to nodes of a read-only host lane
+171. **W1022** (blocked) The page fetches the host-root board and maps its rows to nodes of a read-only host lane
    (state, waitsFor, id)
    - blocked on: W2440, W2441, W2442
    - next: Fetch the host-root board in the served page only, and draw each row as a node of a read-only host lane using
      adapter.resource_uri for its id, with state mapped to the node states and waitsFor to edges and no rank weight
-176. **W1515** (blocked) nemik-witnesses --apply prints one flip line when a witnessed card closes, in ready_wake's
+172. **W1515** (blocked) nemik-witnesses --apply prints one flip line when a witnessed card closes, in ready_wake's
    one-line format, for the one Monitor
    - blocked on: W2000
    - next: Read the apply path in src/nemik/witnesses.py (where a witnessed card is marked done) and match ready_wake's
      line format ('`<repo>`:W`<n>` `<old` status> -> `<new` status>'); add the flip line on apply with a test; no new
      command, so none of the five registries; the queue-event source itself is mtools:W2247 (luthen-observability W1931)
-177. **W1042** (blocked) Size a round by a repo's landings from any commit path, not by multi-entry stacks
+173. **W1042** (blocked) Size a round by a repo's landings from any commit path, not by multi-entry stacks
    - blocked on: mtools:W2127
    - next: When github:W48 says which record the converged commit path writes, size a round by landings per gate time
      from it, and replace roundof.FLOOR with host admission
-178. **W1026** (blocked) The pace board publishes nemik_ready_overdue{repo}: the repo's ready cards past the learned age
+174. **W1026** (blocked) The pace board publishes nemik_ready_overdue{repo}: the repo's ready cards past the learned age
    bound, a cleanup count beside the round gauges
    - blocked on: W2432
    - next: After W2432 lands: have W2434 publish the stale-ready series under the name nemik_ready_overdue{repo} (one
      series, two readers), and add the test that the round and the rank read it as a cleanup count, never as demand
      (tests/test_ready_overdue.py). Reuse the arithmetic nemik-check --ready-neither uses; reuse W2010's held
      stale-ready patch if it fits.
-179. **W1020** (blocked) The builder container skips the rebuild when the inputs' hash is unchanged, with a before and
+175. **W1020** (blocked) The builder container skips the rebuild when the inputs' hash is unchanged, with a before and
    after CPU reading
    - blocked on: nemik:W2517
    - next: Find the series that counts a publish skipped vs built (the W1074 build gauges: ask luthen's store through
@@ -3685,39 +3676,39 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      skipped pass and per built pass over the last N passes; compare to the 0.862-core baseline converted to CPU-seconds
      per pass; no kubectl (ask luthen's channel or read the series in Victoria). If no skip counter exists, card it as
      the gap and add the gauge.
-180. **W910** (blocked) Survey PROV-O, PROV-DM, AIF, SEPIO, ECO, nanopublications, Carneades and ClaimReview with
+176. **W910** (blocked) Survey PROV-O, PROV-DM, AIF, SEPIO, ECO, nanopublications, Carneades and ClaimReview with
    sources, naming for each gap what we could adopt
    - blocked on: W2408, W2409
    - next: Read each standard's primary source and cite it; one paragraph each; for every gap name the tool or
      vocabulary we could adopt (a pinned library, an ontology to import, a SHACL shape set). Needs WebFetch
-181. **W1007** (blocked) The open-commitment count per repo, from mtools' commitment ledger, is a ratchet on the pace
+177. **W1007** (blocked) The open-commitment count per repo, from mtools' commitment ledger, is a ratchet on the pace
    board and gauges
    - blocked on: W2815, W2816, W2817
    - next: Query luthen's store for mikemol.commitments.open{repo} (endpoints_query for the address, a positive control
      first: the label-values call for the metric name) and read its history; if the series exists, ratchetpace takes it
      as a ratchet by name with its freshness rule, tests/test_commitment_pace.py over a planted series (rising, falling,
      empty-store = UNKNOWN); if it does not, ask luthen-observability to emit it, citing nemik:W1007.
-182. **W1008** (blocked) A shape warns on an open commitment that names a card of this repo whose evidence is no newer
+178. **W1008** (blocked) A shape warns on an open commitment that names a card of this repo whose evidence is no newer
    than the statement
    - blocked on: W2509
    - next: Re-run scratchpad/w1008/count.py (or its successor) when W2509 lands: if open rows naming a card exceed about
      20, build the shape per the manifest on a ref; otherwise hand the card back as moot with the count.
-183. **W1009** (blocked) A shape warns on a G0 intent older than the learned bound that no landing has delta-checked
+179. **W1009** (blocked) A shape warns on a G0 intent older than the learned bound that no landing has delta-checked
    - blocked on: mtools:W1934
    - next: When mtools emits each turn's G0 intents with their later delta, warn on an intent older than the learned
      bound that has no landing delta
-184. **W1764** (blocked) Codon instance adapter: nemik.adapter stops using hashlib
+180. **W1764** (blocked) Codon instance adapter: nemik.adapter stops using hashlib
    - blocked on: W2464
    - next: Bundle with the other ready codon instance cards after W2464 lands (github-14, 2026-11-10: never a full gate
      for one pair).
-185. **W1969** (blocked) Codon instance withheld: nemik.withheld stops using TYPE_CHECKING blocks
+181. **W1969** (blocked) Codon instance withheld: nemik.withheld stops using TYPE_CHECKING blocks
    - blocked on: W2475
    - next: Remove TYPE_CHECKING blocks from nemik.withheld (src/nemik/withheld.py): replace the import or construct with
      a Codon-compatible form (the wall's recorded options are in docs/codon-walls.md), in a scratch worktree, probing
      the pinned Codon first, then measure the pair with tools/codon_walls.py before and after. The card closes when the
      pair (withheld, TYPE_CHECKING blocks) leaves codon-walls.json. Bundle with other ready instances in one stack:
      never a full gate for one pair (github-14, 2026-11-10).
-186. **W1847** (blocked) Codon instance index: nemik.index stops using weakref
+182. **W1847** (blocked) Codon instance index: nemik.index stops using weakref
    - blocked on: W2696, W2697, W2698
    - next: Design ruled by github-82 (2026-11-26): option (a), explicit release. weakref stood in for an OWNERSHIP fact
      (who keeps a graph copy alive); state it: the scope owns each copy it hands out (scope.copy(g) registers it,
@@ -3727,20 +3718,20 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      Tests: after a publish the scope holds zero entries for released copies; a peak-memory test on the +140 MB case as
      a SERIES through buildcost, not a spot read. First step: list every site that copies a graph inside indexed()
      (critical.assume_done, the per-repo copies in serve and blocks) and say for each where its release goes.
-187. **W1923** (blocked) Codon instance shaclinc: nemik.shaclinc stops using pyshacl
+183. **W1923** (blocked) Codon instance shaclinc: nemik.shaclinc stops using pyshacl
    - blocked on: W1767
    - next: Remove pyshacl from nemik.shaclinc (src/nemik/shaclinc.py): replace the import or construct with a
      Codon-compatible form (the wall's recorded options are in docs/codon-walls.md), in a scratch worktree, probing the
      pinned Codon first, then measure the pair with tools/codon_walls.py before and after. The card closes when the pair
      (shaclinc, pyshacl) leaves codon-walls.json. Bundle with other ready instances in one stack: never a full gate for
      one pair (github-14, 2026-11-10).
-188. **W1002** (blocked) The count of ready cards past the learned age bound is a ratchet on the pace board, so a repo
+184. **W1002** (blocked) The count of ready cards past the learned age bound is a ratchet on the pace board, so a repo
    whose stale-ready count is not falling lands only commits that close, block, drop or advance stale cards
    - blocked on: W2432, W2433, W2434, W2435
    - next: Count each repo's ready cards past the learned age bound and give the count to the pace judgement as a
      ratchet series named by the stale-ready measure, published on the pace board and gauges beside the file ratchets;
      the gate refusal reads it like any other
-189. **W846** (blocked) test_modes failed once with 'Uncaught ReferenceError: popLater is not defined' at page load,
+185. **W846** (blocked) test_modes failed once with 'Uncaught ReferenceError: popLater is not defined' at page load,
    then passed on rerun of the same tree: find why a head script's definition can be missing when index.html's wiring
    runs
    - blocked on: nemik:W2505
@@ -3748,122 +3739,122 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      listener output across the span since 64c3e570 shows no failed head-script request while the page loaded: read the
      gate logs' page_errors text for 'requestfailed' lines, one query, and record the span. The race itself is
      deconstructed (this entry); the harness retry is the card W2260's follow-up, not this one.
-190. **W1763** (blocked) Codon instance adapter: nemik.adapter stops using collections.abc imports
+186. **W1763** (blocked) Codon instance adapter: nemik.adapter stops using collections.abc imports
    - blocked on: W2464
    - next: Bundle with the other ready codon instance cards after W2464 lands (github-14, 2026-11-10: never a full gate
      for one pair); probe the pinned Codon first for a collections.abc form (note 2026-11-23: 'from collections.abc
      import Collection' is refused by the pinned Codon: no module named collections.abc, so the pair needs a
      replacement, not a retype).
-191. **W1765** (blocked) Codon instance adapter: nemik.adapter stops using importlib.resources and importlib.metadata
+187. **W1765** (blocked) Codon instance adapter: nemik.adapter stops using importlib.resources and importlib.metadata
    - blocked on: W2464
    - next: Bundle with the other ready codon instance cards after W2464 lands (github-14, 2026-11-10: never a full gate
      for one pair).
-192. **W1766** (blocked) Codon instance adapter: nemik.adapter stops using the mikemol libraries
+188. **W1766** (blocked) Codon instance adapter: nemik.adapter stops using the mikemol libraries
    - blocked on: W2464
    - next: Bundle with the other ready codon instance cards after W2464 lands (github-14, 2026-11-10: never a full gate
      for one pair).
-193. **W1768** (blocked) Codon instance adapter: nemik.adapter stops using TYPE_CHECKING blocks
+189. **W1768** (blocked) Codon instance adapter: nemik.adapter stops using TYPE_CHECKING blocks
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler, which changes which (module,
      wall) pairs exist; then bundle with the other ready codon instance cards (github-14, 2026-11-10: never a full gate
      for one pair).
-194. **W1767** (blocked) Codon instance adapter: nemik.adapter stops using rdflib
+190. **W1767** (blocked) Codon instance adapter: nemik.adapter stops using rdflib
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (it will recount guarded
      stdlib-gap imports), which changes which (module, wall) pairs exist; then bundle with the other ready codon
      instance cards (github-14, 2026-11-10: never a full gate for one pair).
-195. **W1032** (blocked) The host job fetches the mikemol.ratchet.value range answer from the metric store into a file
+191. **W1032** (blocked) The host job fetches the mikemol.ratchet.value range answer from the metric store into a file
    and runs nemik-hostroot --answer on a timer
    - blocked on: luthen-observability
    - next: On luthen-observability's answer: if the cause is a writer change on nemik's side (a header or key), fix the
      writer; if the unit or gate, wait for their fix; then read the first live run, close, and attach a freshness
      witness (the file's as_of within N landings).
-196. **W1812** (blocked) Codon instance endpoint: nemik.endpoint stops using http.client
+192. **W1812** (blocked) Codon instance endpoint: nemik.endpoint stops using http.client
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-197. **W1877** (blocked) Codon instance projection: nemik.projection stops using the dataclass decorator and import
+193. **W1877** (blocked) Codon instance projection: nemik.projection stops using the dataclass decorator and import
    - blocked on: W1796
    - next: After W1796: read how Link and Task are compared and hashed by their callers, write them as plain classes
      with __eq__/__hash__ if needed, measure (projection, dataclass).
-198. **W1487** (blocked) serve.py: type Model.doc and the two remaining explicit-any readers as a GraphDoc, so mypy
+194. **W1487** (blocked) serve.py: type Model.doc and the two remaining explicit-any readers as a GraphDoc, so mypy
    falls in serve.py
    - blocked on: luthen-observability
    - next: Type Model.doc and the explicit-any readers as a GraphDoc; K probe with mypy-house.ini on a scratch copy
      first; byte differential of the static view against the parent commit.
-199. **W1488** (blocked) tests/test_layout.py: convert the first group of browser tests to the typed webpage.opened_page
+195. **W1488** (blocked) tests/test_layout.py: convert the first group of browser tests to the typed webpage.opened_page
    path
    - blocked on: W1184
    - next: Convert the first group of browser tests to webpage.opened_page; K probe first; the gate runs the browser
      shards.
-200. **W1489** (blocked) rank.py: type the remaining Any roots (goals rows, fruit row, the dict-typed helpers) as typed
+196. **W1489** (blocked) rank.py: type the remaining Any roots (goals rows, fruit row, the dict-typed helpers) as typed
    rows
    - blocked on: W2462
    - next: Type goals rows, the fruit row and the dict helpers; K probe first; nemik-rank differential.
-201. **W1879** (blocked) Codon instance projection: nemik.projection stops using TYPE_CHECKING blocks
+197. **W1879** (blocked) Codon instance projection: nemik.projection stops using TYPE_CHECKING blocks
    - blocked on: W2475
    - next: When W2475/W2476 card the TYPE_CHECKING codemod: run it as a set, then --write, re-measure; this card closes
      when (projection, TYPE_CHECKING blocks) leaves codon-walls.json.
-202. **W1878** (blocked) Codon instance projection: nemik.projection stops using rdflib
+198. **W1878** (blocked) Codon instance projection: nemik.projection stops using rdflib
    - blocked on: W1767
    - next: After W1767 and the cards port: re-measure (projection, rdflib); no own change expected.
-203. **W1926** (blocked) Codon instance stackable: nemik.stackable stops using rdflib
+199. **W1926** (blocked) Codon instance stackable: nemik.stackable stops using rdflib
    - blocked on: W1767
    - next: Remove rdflib from nemik.stackable (src/nemik/stackable.py): replace the import or construct with a
      Codon-compatible form (the wall's recorded options are in docs/codon-walls.md), in a scratch worktree, probing the
      pinned Codon first, then measure the pair with tools/codon_walls.py before and after. The card closes when the pair
      (stackable, rdflib) leaves codon-walls.json. Bundle with other ready instances in one stack: never a full gate for
      one pair (github-14, 2026-11-10).
-204. **W1769** (blocked) Codon instance alarm: nemik.alarm stops using datetime.UTC
+200. **W1769** (blocked) Codon instance alarm: nemik.alarm stops using datetime.UTC
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler, which changes which (module,
      wall) pairs exist; then bundle with the other ready codon instance cards (github-14, 2026-11-10: never a full gate
      for one pair).
-205. **W994** (blocked) The adapter reads the pace file into the graph as behindOn facts on each workstream, so the
+201. **W994** (blocked) The adapter reads the pace file into the graph as behindOn facts on each workstream, so the
    paydown shape judges real repos
    - blocked on: nemik:W2670
    - next: After the in-gate stack lands: bazel test //:test_pace_ingest //:test_rank_paydown //:test_pace_cli
      //:test_ruff_ratchet //:test_codon_census //:test_nemik_src on .nemik-w994-main-wt rebased on the new main, count
      the paydown shape's findings on a copy of the queue, send github the tree line and the count.
-206. **W1770** (blocked) Codon instance alarm: nemik.alarm stops using the mikemol libraries
+202. **W1770** (blocked) Codon instance alarm: nemik.alarm stops using the mikemol libraries
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler, which changes which (module,
      wall) pairs exist; then bundle with the other ready codon instance cards (github-14, 2026-11-10: never a full gate
      for one pair).
-207. **W1815** (blocked) Codon instance exportcli: nemik.exportcli stops using argparse
+203. **W1815** (blocked) Codon instance exportcli: nemik.exportcli stops using argparse
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-208. **W1773** (blocked) Codon instance ask_cli: nemik.ask_cli stops using argparse
+204. **W1773** (blocked) Codon instance ask_cli: nemik.ask_cli stops using argparse
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler, which changes which (module,
      wall) pairs exist; then bundle with the other ready codon instance cards (github-14, 2026-11-10: never a full gate
      for one pair).
-209. **W1893** (blocked) Codon instance runlogs: nemik.runlogs stops using rdflib
+205. **W1893** (blocked) Codon instance runlogs: nemik.runlogs stops using rdflib
    - blocked on: W1767
    - next: After W1767: a plain run-row list from runrows (the rows the SHACL shapes read) with an rdflib view for the
      shapes; runlogs returns rows plus the bad counts; measure (runlogs, rdflib).
-210. **W1843** (landed) Codon instance index: nemik.index stops using contextlib
-211. **W1897** (landed) Codon instance salience: nemik.salience stops using contextlib
-212. **W1799** (blocked) Codon instance catalog: nemik.catalog stops using rdflib
+206. **W1843** (landed) Codon instance index: nemik.index stops using contextlib
+207. **W1897** (landed) Codon instance salience: nemik.salience stops using contextlib
+208. **W1799** (blocked) Codon instance catalog: nemik.catalog stops using rdflib
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-213. **W1948** (landed) Codon instance waitemit: nemik.waitemit stops using the protobuf message import
+209. **W1948** (landed) Codon instance waitemit: nemik.waitemit stops using the protobuf message import
    - next: Remove the protobuf message import from nemik.waitemit (src/nemik/waitemit.py): replace the import or
      construct with a Codon-compatible form (the wall's recorded options are in docs/codon-walls.md), in a scratch
      worktree, probing the pinned Codon first, then measure the pair with tools/codon_walls.py before and after. The
      card closes when the pair (waitemit, the protobuf message import) leaves codon-walls.json. Bundle with other ready
      instances in one stack: never a full gate for one pair (github-14, 2026-11-10).
-214. **W1813** (blocked) Codon instance endpoint: nemik.endpoint stops using the mikemol libraries
+210. **W1813** (blocked) Codon instance endpoint: nemik.endpoint stops using the mikemol libraries
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-215. **W1814** (blocked) Codon instance endpoint: nemik.endpoint stops using TYPE_CHECKING blocks
+211. **W1814** (blocked) Codon instance endpoint: nemik.endpoint stops using TYPE_CHECKING blocks
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-216. **W1968** (blocked) Codon instance wcagjudge: nemik.wcagjudge stops using importlib.resources and
+212. **W1968** (blocked) Codon instance wcagjudge: nemik.wcagjudge stops using importlib.resources and
    importlib.metadata
    - blocked on: W2476
    - next: Remove importlib.resources and importlib.metadata from nemik.wcagjudge (src/nemik/wcagjudge.py): replace the
@@ -3871,229 +3862,229 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      scratch worktree, probing the pinned Codon first, then measure the pair with tools/codon_walls.py before and after.
      The card closes when the pair (wcagjudge, importlib.resources and importlib.metadata) leaves codon-walls.json.
      Bundle with other ready instances in one stack: never a full gate for one pair (github-14, 2026-11-10).
-217. **W1937** (blocked) Codon instance staticserve: nemik.staticserve stops using http.client
+213. **W1937** (blocked) Codon instance staticserve: nemik.staticserve stops using http.client
    - blocked on: nemik:W2921
    - next: Remove http.client from nemik.staticserve (src/nemik/staticserve.py): replace the import or construct with a
      Codon-compatible form (the wall's recorded options are in docs/codon-walls.md), in a scratch worktree, probing the
      pinned Codon first, then measure the pair with tools/codon_walls.py before and after. The card closes when the pair
      (staticserve, http.client) leaves codon-walls.json. Bundle with other ready instances in one stack: never a full
      gate for one pair (github-14, 2026-11-10).
-218. **W1904** (blocked) Codon instance score: nemik.score stops using the dataclass decorator and import
+214. **W1904** (blocked) Codon instance score: nemik.score stops using the dataclass decorator and import
    - blocked on: W2475
    - next: After W2475/W2476: the dataclass codemod's dry-run set covers score; re-measure (score, dataclass) with
      tools/codon_walls.py.
-219. **W1859** (blocked) Codon instance outbox: nemik.outbox stops using rdflib
+215. **W1859** (blocked) Codon instance outbox: nemik.outbox stops using rdflib
    - blocked on: W1767
    - next: After W1767: read the queue through the row model, take the namespaces from nemik.vocab, and drop DCTERMS;
      then measure (outbox, rdflib).
-220. **W1771** (blocked) Codon instance apischema: nemik.apischema stops using importlib.resources and
+216. **W1771** (blocked) Codon instance apischema: nemik.apischema stops using importlib.resources and
    importlib.metadata
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler, which changes which (module,
      wall) pairs exist; then bundle with the other ready codon instance cards (github-14, 2026-11-10: never a full gate
      for one pair).
-221. **W1894** (blocked) Codon instance runrows: nemik.runrows stops using importlib.resources and importlib.metadata
+217. **W1894** (blocked) Codon instance runrows: nemik.runrows stops using importlib.resources and importlib.metadata
    - blocked on: W1767
    - next: After W1767: take the schema text as a parameter in runrows (the idle.findings pattern), drop
      importlib.resources, measure (runrows, importlib.*) with tools/codon_walls.py.
-222. **W1973** (blocked) Codon instance witnesses: nemik.witnesses stops using http.client
+218. **W1973** (blocked) Codon instance witnesses: nemik.witnesses stops using http.client
    - blocked on: W2578, W2579, W2580
    - next: Send github-82 the DESIGN below; on her PASS build it in a worktree: new src/nemik/httpfetch.py (the adapter:
      http.client and urllib.parse live here), witnesses.py loses both imports and takes the fetcher through a
      module-level seam set by witnesses_cli, a test with a fake fetcher, then tools/codon_walls.py before and after.
-223. **W1818** (blocked) Codon instance flow: nemik.flow stops using fractions
+219. **W1818** (blocked) Codon instance flow: nemik.flow stops using fractions
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-224. **W1964** (blocked) Codon instance warrants: nemik.warrants stops using collections.abc imports
+220. **W1964** (blocked) Codon instance warrants: nemik.warrants stops using collections.abc imports
    - blocked on: W2475
    - next: Remove collections.abc imports from nemik.warrants (src/nemik/warrants.py): replace the import or construct
      with a Codon-compatible form (the wall's recorded options are in docs/codon-walls.md), in a scratch worktree,
      probing the pinned Codon first, then measure the pair with tools/codon_walls.py before and after. The card closes
      when the pair (warrants, collections.abc imports) leaves codon-walls.json. Bundle with other ready instances in one
      stack: never a full gate for one pair (github-14, 2026-11-10).
-225. **W1967** (blocked) Codon instance warrants: nemik.warrants stops using tomllib
+221. **W1967** (blocked) Codon instance warrants: nemik.warrants stops using tomllib
    - blocked on: W2034
    - next: Remove tomllib from nemik.warrants (src/nemik/warrants.py): replace the import or construct with a
      Codon-compatible form (the wall's recorded options are in docs/codon-walls.md), in a scratch worktree, probing the
      pinned Codon first, then measure the pair with tools/codon_walls.py before and after. The card closes when the pair
      (warrants, tomllib) leaves codon-walls.json. Bundle with other ready instances in one stack: never a full gate for
      one pair (github-14, 2026-11-10).
-226. **W1772** (blocked) Codon instance apischema: nemik.apischema stops using TYPE_CHECKING blocks
+222. **W1772** (blocked) Codon instance apischema: nemik.apischema stops using TYPE_CHECKING blocks
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler, which changes which (module,
      wall) pairs exist; then bundle with the other ready codon instance cards (github-14, 2026-11-10: never a full gate
      for one pair).
-227. **W1940** (blocked) Codon instance trs: nemik.trs stops using TYPE_CHECKING blocks
+223. **W1940** (blocked) Codon instance trs: nemik.trs stops using TYPE_CHECKING blocks
    - blocked on: W2475
    - next: Remove TYPE_CHECKING blocks from nemik.trs (src/nemik/trs.py): replace the import or construct with a
      Codon-compatible form (the wall's recorded options are in docs/codon-walls.md), in a scratch worktree, probing the
      pinned Codon first, then measure the pair with tools/codon_walls.py before and after. The card closes when the pair
      (trs, TYPE_CHECKING blocks) leaves codon-walls.json. Bundle with other ready instances in one stack: never a full
      gate for one pair (github-14, 2026-11-10).
-228. **W1907** (blocked) Codon instance score: nemik.score stops using tomllib
+224. **W1907** (blocked) Codon instance score: nemik.score stops using tomllib
    - blocked on: W2034
    - next: After W2034: replace tomllib.loads in score.py (3 sites) with the Val reader and accessors; differential test
      against tomllib on bands.toml and rank-weights.toml; measure (score, tomllib).
-229. **W1895** (blocked) Codon instance runrows: nemik.runrows stops using rdflib
+225. **W1895** (blocked) Codon instance runrows: nemik.runrows stops using rdflib
    - blocked on: W1767
    - next: After W1767: port runrows' graph build to the adapter's rdflib-free core, then measure (runrows, rdflib) with
      tools/codon_walls.py.
-230. **W1939** (blocked) Codon instance trs: nemik.trs stops using rdflib
+226. **W1939** (blocked) Codon instance trs: nemik.trs stops using rdflib
    - blocked on: W1767
    - next: Remove rdflib from nemik.trs (src/nemik/trs.py): replace the import or construct with a Codon-compatible form
      (the wall's recorded options are in docs/codon-walls.md), in a scratch worktree, probing the pinned Codon first,
      then measure the pair with tools/codon_walls.py before and after. The card closes when the pair (trs, rdflib)
      leaves codon-walls.json. Bundle with other ready instances in one stack: never a full gate for one pair (github-14,
      2026-11-10).
-231. **W1938** (landed) Codon instance staticserve: nemik.staticserve stops using shutil
-232. **W1965** (blocked) Codon instance warrants: nemik.warrants stops using importlib.resources and importlib.metadata
+227. **W1938** (landed) Codon instance staticserve: nemik.staticserve stops using shutil
+228. **W1965** (blocked) Codon instance warrants: nemik.warrants stops using importlib.resources and importlib.metadata
    - blocked on: W2476
    - next: Remove importlib.resources and importlib.metadata from nemik.warrants (src/nemik/warrants.py): replace the
      import or construct with a Codon-compatible form (the wall's recorded options are in docs/codon-walls.md), in a
      scratch worktree, probing the pinned Codon first, then measure the pair with tools/codon_walls.py before and after.
      The card closes when the pair (warrants, importlib.resources and importlib.metadata) leaves codon-walls.json.
      Bundle with other ready instances in one stack: never a full gate for one pair (github-14, 2026-11-10).
-233. **W1905** (blocked) Codon instance score: nemik.score stops using importlib.resources and importlib.metadata
+229. **W1905** (blocked) Codon instance score: nemik.score stops using importlib.resources and importlib.metadata
    - blocked on: W2476
    - next: After the codemod verb lands (W2476 / mtools:W2887): re-measure (score, importlib.resources).
-234. **W1783** (blocked) Codon instance cachestore: nemik.cachestore stops using hashlib
+230. **W1783** (blocked) Codon instance cachestore: nemik.cachestore stops using hashlib
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-235. **W1906** (blocked) Codon instance score: nemik.score stops using the mikemol libraries
+231. **W1906** (blocked) Codon instance score: nemik.score stops using the mikemol libraries
    - blocked on: mtools:W1344
    - next: When mtools:W1344 names the Codon-safe mikemol.* boundary: import the vector reader from it, or ask for a
      pure-function parse beside the model; then measure (score, mikemol libraries).
-236. **W1966** (blocked) Codon instance warrants: nemik.warrants stops using rdflib
+232. **W1966** (blocked) Codon instance warrants: nemik.warrants stops using rdflib
    - blocked on: W2475
    - next: Remove rdflib from nemik.warrants (src/nemik/warrants.py): replace the import or construct with a
      Codon-compatible form (the wall's recorded options are in docs/codon-walls.md), in a scratch worktree, probing the
      pinned Codon first, then measure the pair with tools/codon_walls.py before and after. The card closes when the pair
      (warrants, rdflib) leaves codon-walls.json. Bundle with other ready instances in one stack: never a full gate for
      one pair (github-14, 2026-11-10).
-237. **W1774** (blocked) Codon instance blocks: nemik.blocks stops using fractions
+233. **W1774** (blocked) Codon instance blocks: nemik.blocks stops using fractions
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler, which changes which (module,
      wall) pairs exist; then bundle with the other ready codon instance cards (github-14, 2026-11-10: never a full gate
      for one pair).
-238. **W1899** (blocked) Codon instance salience: nemik.salience stops using fractions
+234. **W1899** (blocked) Codon instance salience: nemik.salience stops using fractions
    - blocked on: mtools:W1344
    - next: When mtools:W1344 names a Codon-safe rational (or declines): port flow, score and salience to it in one stack
      with differential tests against fractions.Fraction; then measure (salience, fractions).
-239. **W1830** (blocked) Codon instance hostapply: nemik.hostapply stops using the dataclass decorator and import
+235. **W1830** (blocked) Codon instance hostapply: nemik.hostapply stops using the dataclass decorator and import
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-240. **W1817** (blocked) Codon instance flow: nemik.flow stops using the dataclass decorator and import
+236. **W1817** (blocked) Codon instance flow: nemik.flow stops using the dataclass decorator and import
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-241. **W1782** (blocked) Codon instance cachestore: nemik.cachestore stops using fractions
+237. **W1782** (blocked) Codon instance cachestore: nemik.cachestore stops using fractions
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-242. **W750** (blocked) Improve the climate: date each practice change as an intervention and measure the shift in a
+238. **W750** (blocked) Improve the climate: date each practice change as an intervention and measure the shift in a
    before and after window
    - blocked on: nemik:W2505
    - next: Read back today's intervention (and the 'other' of 2026-10-28 and the stack one) in luthen's VictoriaLogs
      through endpoints_query; add the 2026-11-22 line to docs/climate-interventions.md; the first window (the 2026-10-21
      repin) is old enough to measure.
-243. **W1816** (blocked) Codon instance flow: nemik.flow stops using collections.abc imports
+239. **W1816** (blocked) Codon instance flow: nemik.flow stops using collections.abc imports
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-244. **W1890** (landed) Codon instance realize: nemik.realize stops using datetime.UTC
-245. **W1873** (blocked) Codon instance pendingdeliver: nemik.pendingdeliver stops using datetime.UTC
+240. **W1890** (landed) Codon instance realize: nemik.realize stops using datetime.UTC
+241. **W1873** (blocked) Codon instance pendingdeliver: nemik.pendingdeliver stops using datetime.UTC
    - blocked on: W1972
    - next: After W1972: replace pendingdeliver's datetime.UTC use in the same stack and measure the pair.
-246. **W1831** (blocked) Codon instance hostapply: nemik.hostapply stops using the mikemol libraries
+242. **W1831** (blocked) Codon instance hostapply: nemik.hostapply stops using the mikemol libraries
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-247. **W1832** (blocked) Codon instance hostapply: nemik.hostapply stops using TYPE_CHECKING blocks
+243. **W1832** (blocked) Codon instance hostapply: nemik.hostapply stops using TYPE_CHECKING blocks
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-248. **W1876** (blocked) Codon instance pins: nemik.pins stops using tomllib
+244. **W1876** (blocked) Codon instance pins: nemik.pins stops using tomllib
    - blocked on: W2025
    - next: After W2025's v2 reader: have pins read the receipt through it (installed() reads one array of tables) and
      measure (pins, tomllib).
-249. **W1796** (blocked) Codon instance cards: nemik.cards stops using the dataclass decorator and import
+245. **W1796** (blocked) Codon instance cards: nemik.cards stops using the dataclass decorator and import
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-250. **W1898** (blocked) Codon instance salience: nemik.salience stops using the dataclass decorator and import
+246. **W1898** (blocked) Codon instance salience: nemik.salience stops using the dataclass decorator and import
    - blocked on: W2475
    - next: After the dataclass codemod (W2475/W2476) lands, or score's and flow's own cards: re-measure (salience,
      dataclass) with tools/codon_walls.py.
-251. **W1891** (blocked) Codon instance realize: nemik.realize stops using the mikemol libraries
+247. **W1891** (blocked) Codon instance realize: nemik.realize stops using the mikemol libraries
    - blocked on: mtools:W1344
    - next: On mtools:W1344: port realize's judge calls to the Codon-safe boundary and measure the pair.
-252. **W1838** (blocked) Codon instance idle: nemik.idle stops using tomllib
+248. **W1838** (blocked) Codon instance idle: nemik.idle stops using tomllib
    - blocked on: W2523
    - next: After W2523: re-measure (idle, tomllib).
-253. **W1819** (blocked) Codon instance flow: nemik.flow stops using TYPE_CHECKING blocks
+249. **W1819** (blocked) Codon instance flow: nemik.flow stops using TYPE_CHECKING blocks
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-254. **W1972** (blocked) Codon instance witnesses: nemik.witnesses stops using datetime.UTC
+250. **W1972** (blocked) Codon instance witnesses: nemik.witnesses stops using datetime.UTC
    - blocked on: W2575
    - next: Remove datetime.UTC from nemik.witnesses (src/nemik/witnesses.py): replace the import or construct with a
      Codon-compatible form (the wall's recorded options are in docs/codon-walls.md), in a scratch worktree, probing the
      pinned Codon first, then measure the pair with tools/codon_walls.py before and after. The card closes when the pair
      (witnesses, datetime.UTC) leaves codon-walls.json. Bundle with other ready instances in one stack: never a full
      gate for one pair (github-14, 2026-11-10).
-255. **W1892** (blocked) Codon instance realize: nemik.realize stops using TYPE_CHECKING blocks
+251. **W1892** (blocked) Codon instance realize: nemik.realize stops using TYPE_CHECKING blocks
    - blocked on: W2475
    - next: When W2475/W2476 card the TYPE_CHECKING codemod: it includes adapter.py (and widens the adapter claim to name
      _typing, as it did for vocab); then re-measure the pair.
-256. **W1963** (blocked) Codon instance warrantdebt: nemik.warrantdebt stops using tomllib
+252. **W1963** (blocked) Codon instance warrantdebt: nemik.warrantdebt stops using tomllib
    - blocked on: W2034
    - next: Remove tomllib from nemik.warrantdebt (src/nemik/warrantdebt.py): replace the import or construct with a
      Codon-compatible form (the wall's recorded options are in docs/codon-walls.md), in a scratch worktree, probing the
      pinned Codon first, then measure the pair with tools/codon_walls.py before and after. The card closes when the pair
      (warrantdebt, tomllib) leaves codon-walls.json. Bundle with other ready instances in one stack: never a full gate
      for one pair (github-14, 2026-11-10).
-257. **W1872** (blocked) Codon instance pendingdeliver: nemik.pendingdeliver stops using argparse
+253. **W1872** (blocked) Codon instance pendingdeliver: nemik.pendingdeliver stops using argparse
    - blocked on: nemik:W2670
    - next: After nemik:W2670 lands: rebuild on the new main from refs/review/w1872 (merge-tree is clean), rerun
      tools/codon_walls.py --write for the pair, run test_pendingdeliver, test_pendingdeliver_options, test_codon_census,
      test_nemik_src under bazel, send github the ref and the tree line
-258. **W1918** (blocked) Codon instance shaclcache: nemik.shaclcache stops using collections.abc imports
+254. **W1918** (blocked) Codon instance shaclcache: nemik.shaclcache stops using collections.abc imports
    - blocked on: W2475
    - next: Remove collections.abc imports from nemik.shaclcache (src/nemik/shaclcache.py): replace the import or
      construct with a Codon-compatible form (the wall's recorded options are in docs/codon-walls.md), in a scratch
      worktree, probing the pinned Codon first, then measure the pair with tools/codon_walls.py before and after. The
      card closes when the pair (shaclcache, collections.abc imports) leaves codon-walls.json. Bundle with other ready
      instances in one stack: never a full gate for one pair (github-14, 2026-11-10).
-259. **W1826** (blocked) Codon instance history: nemik.history stops using the dataclass decorator and import
+255. **W1826** (blocked) Codon instance history: nemik.history stops using the dataclass decorator and import
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-260. **W1930** (blocked) Codon instance stalled: nemik.stalled stops using rdflib
+256. **W1930** (blocked) Codon instance stalled: nemik.stalled stops using rdflib
    - blocked on: W1767
    - next: Remove rdflib from nemik.stalled (src/nemik/stalled.py): replace the import or construct with a
      Codon-compatible form (the wall's recorded options are in docs/codon-walls.md), in a scratch worktree, probing the
      pinned Codon first, then measure the pair with tools/codon_walls.py before and after. The card closes when the pair
      (stalled, rdflib) leaves codon-walls.json. Bundle with other ready instances in one stack: never a full gate for
      one pair (github-14, 2026-11-10).
-261. **W1884** (blocked) Codon instance rank: nemik.rank stops using fractions
+257. **W1884** (blocked) Codon instance rank: nemik.rank stops using fractions
    - blocked on: W2505
    - next: When mtools:W2902 gives an atomic multi-file edit or a pinned codemod mode and W2505 clears: the Frac change
      lands across salience, blocks and rank in one stack; re-measure (rank, fractions).
-262. **W1870** (blocked) Codon instance pdf: nemik.pdf stops using the mikemol libraries
+258. **W1870** (blocked) Codon instance pdf: nemik.pdf stops using the mikemol libraries
    - blocked on: mtools:W1344
    - next: On mtools:W1344's answer: if mtools offers a Codon-safe page driver, port pdf to it; otherwise raise the
      scope question on W1685 with this module as the case.
-263. **W1875** (blocked) Codon instance pins: nemik.pins stops using the mikemol libraries
+259. **W1875** (blocked) Codon instance pins: nemik.pins stops using the mikemol libraries
    - blocked on: mtools:W1344
    - next: On mtools:W1344: port pins' capture to the Codon-safe spawn and measure the pair.
-264. **W1836** (blocked) Codon instance idle: nemik.idle stops using importlib.resources and importlib.metadata
+260. **W1836** (blocked) Codon instance idle: nemik.idle stops using importlib.resources and importlib.metadata
    - blocked on: W2523
    - next: After W2523: re-measure (idle, importlib.*).
-265. **W1936** (landed) Codon instance staticserve: nemik.staticserve stops using argparse
-266. **W1961** (blocked) Codon instance warrantdebt: nemik.warrantdebt stops using importlib.resources and
+261. **W1936** (landed) Codon instance staticserve: nemik.staticserve stops using argparse
+262. **W1961** (blocked) Codon instance warrantdebt: nemik.warrantdebt stops using importlib.resources and
    importlib.metadata
    - blocked on: W2476
    - next: Remove importlib.resources and importlib.metadata from nemik.warrantdebt (src/nemik/warrantdebt.py): replace
@@ -4101,404 +4092,411 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      scratch worktree, probing the pinned Codon first, then measure the pair with tools/codon_walls.py before and after.
      The card closes when the pair (warrantdebt, importlib.resources and importlib.metadata) leaves codon-walls.json.
      Bundle with other ready instances in one stack: never a full gate for one pair (github-14, 2026-11-10).
-267. **W1896** (blocked) Codon instance salience: nemik.salience stops using collections.abc imports
+263. **W1896** (blocked) Codon instance salience: nemik.salience stops using collections.abc imports
    - blocked on: W2475
    - next: After W2475's codemod lands: re-measure (salience, collections.abc imports) with tools/codon_walls.py; close
      if the pair left.
-268. **W1806** (blocked) Codon instance check: nemik.check stops using shutil
+264. **W1806** (blocked) Codon instance check: nemik.check stops using shutil
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-269. **W1957** (blocked) Codon instance wake: nemik.wake stops using datetime.UTC
+265. **W1957** (blocked) Codon instance wake: nemik.wake stops using datetime.UTC
    - blocked on: mtools:W1344
    - next: Remove datetime.UTC from nemik.wake (src/nemik/wake.py): replace the import or construct with a
      Codon-compatible form (the wall's recorded options are in docs/codon-walls.md), in a scratch worktree, probing the
      pinned Codon first, then measure the pair with tools/codon_walls.py before and after. The card closes when the pair
      (wake, datetime.UTC) leaves codon-walls.json. Bundle with other ready instances in one stack: never a full gate for
      one pair (github-14, 2026-11-10).
-270. **W1778** (blocked) Codon instance blocks: nemik.blocks stops using tomllib
+266. **W1778** (blocked) Codon instance blocks: nemik.blocks stops using tomllib
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler, which changes which (module,
      wall) pairs exist; mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-271. **W1902** (blocked) Codon instance salience: nemik.salience stops using tomllib
+267. **W1902** (blocked) Codon instance salience: nemik.salience stops using tomllib
    - blocked on: W1807
    - next: After W1807 and score's tomllib: have salience take the parsed weights from its caller; measure (salience,
      tomllib).
-272. **W1922** (blocked) Codon instance shaclinc: nemik.shaclinc stops using collections.abc imports
+268. **W1922** (blocked) Codon instance shaclinc: nemik.shaclinc stops using collections.abc imports
    - blocked on: W2475
    - next: Remove collections.abc imports from nemik.shaclinc (src/nemik/shaclinc.py): replace the import or construct
      with a Codon-compatible form (the wall's recorded options are in docs/codon-walls.md), in a scratch worktree,
      probing the pinned Codon first, then measure the pair with tools/codon_walls.py before and after. The card closes
      when the pair (shaclinc, collections.abc imports) leaves codon-walls.json. Bundle with other ready instances in one
      stack: never a full gate for one pair (github-14, 2026-11-10).
-273. **W1974** (blocked) Codon instance witnesses: nemik.witnesses stops using the mikemol libraries
+269. **W1974** (blocked) Codon instance witnesses: nemik.witnesses stops using the mikemol libraries
    - blocked on: mtools:W1344
    - next: Tell mtools:W1344 that pathsforward.opa_eval also stops at shutil, not only procrun at select; re-probe when
      either lands
-274. **W1827** (blocked) Codon instance history: nemik.history stops using datetime.UTC
+270. **W1827** (blocked) Codon instance history: nemik.history stops using datetime.UTC
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-275. **W1837** (blocked) Codon instance idle: nemik.idle stops using rdflib
+271. **W1975** (blocked) Codon instance witnesses: nemik.witnesses stops using TYPE_CHECKING blocks
+   - blocked on: github:W120
+   - next: Swap witnesses.py to TYPE_CHECKING from nemik._typing: an import-cone probe says it now lowers 3 pairs on its
+     own (witnesses, pendingdeliver, wcagjudge). Confirm with tools/codon_walls.py in a worktree. CORRECTION of the
+     W2832 rule: do NOT add 'from __future__ import annotations' to a module in the Codon census - W2897 found the
+     census fails with 'no module named __future__'. To pass the py313 hook TC004, import the name at runtime with a
+     runtime use, as W2897 did.
+272. **W1837** (blocked) Codon instance idle: nemik.idle stops using rdflib
    - blocked on: nemik:W2522
    - next: Remove rdflib from nemik.idle (src/nemik/idle.py): replace the import or construct with a Codon-compatible
      form (the wall's recorded options are in docs/codon-walls.md), in a scratch worktree, probing the pinned Codon
      first, then measure the pair with tools/codon_walls.py before and after. The card closes when the pair (idle,
      rdflib) leaves codon-walls.json. Bundle with other ready instances in one stack: never a full gate for one pair
      (github-14, 2026-11-10).
-276. **W1834** (blocked) Codon instance hostroot_cli: nemik.hostroot_cli stops using datetime.UTC
+273. **W1834** (blocked) Codon instance hostroot_cli: nemik.hostroot_cli stops using datetime.UTC
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-277. **W1809** (blocked) Codon instance critical: nemik.critical stops using argparse
+274. **W1809** (blocked) Codon instance critical: nemik.critical stops using argparse
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-278. **W1921** (blocked) Codon instance shaclcache: nemik.shaclcache stops using TYPE_CHECKING blocks
+275. **W1921** (blocked) Codon instance shaclcache: nemik.shaclcache stops using TYPE_CHECKING blocks
    - blocked on: W2475
    - next: Remove TYPE_CHECKING blocks from nemik.shaclcache (src/nemik/shaclcache.py): replace the import or construct
      with a Codon-compatible form (the wall's recorded options are in docs/codon-walls.md), in a scratch worktree,
      probing the pinned Codon first, then measure the pair with tools/codon_walls.py before and after. The card closes
      when the pair (shaclcache, TYPE_CHECKING blocks) leaves codon-walls.json. Bundle with other ready instances in one
      stack: never a full gate for one pair (github-14, 2026-11-10).
-279. **W1820** (blocked) Codon instance forecast: nemik.forecast stops using rdflib
+276. **W1820** (blocked) Codon instance forecast: nemik.forecast stops using rdflib
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-280. **W1962** (blocked) Codon instance warrantdebt: nemik.warrantdebt stops using rdflib
+277. **W1962** (blocked) Codon instance warrantdebt: nemik.warrantdebt stops using rdflib
    - blocked on: W1767
    - next: Remove rdflib from nemik.warrantdebt (src/nemik/warrantdebt.py): replace the import or construct with a
      Codon-compatible form (the wall's recorded options are in docs/codon-walls.md), in a scratch worktree, probing the
      pinned Codon first, then measure the pair with tools/codon_walls.py before and after. The card closes when the pair
      (warrantdebt, rdflib) leaves codon-walls.json. Bundle with other ready instances in one stack: never a full gate
      for one pair (github-14, 2026-11-10).
-281. **W1811** (blocked) Codon instance critical: nemik.critical stops using TYPE_CHECKING blocks
+278. **W1811** (blocked) Codon instance critical: nemik.critical stops using TYPE_CHECKING blocks
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-282. **W986** (blocked) A ratchet paydown rate requirement with teeth: a repo is behind when a ratchet's fall over a
+279. **W986** (blocked) A ratchet paydown rate requirement with teeth: a repo is behind when a ratchet's fall over a
    trailing window of landed commits is below a requirement that only rises
    - blocked on: W994, W1002
    - next: Blocked on cards that must land first (W994, W1002): work one of them that is ready, each carries its own
      step; when the last lands, re-read this card's title against what landed and close it or write what is left.
-283. **W1775** (blocked) Codon instance blocks: nemik.blocks stops using importlib.resources and importlib.metadata
+280. **W1775** (blocked) Codon instance blocks: nemik.blocks stops using importlib.resources and importlib.metadata
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler, which changes which (module,
      wall) pairs exist; then bundle with the other ready codon instance cards (github-14, 2026-11-10: never a full gate
      for one pair).
-284. **W1900** (blocked) Codon instance salience: nemik.salience stops using importlib.resources and importlib.metadata
+281. **W1900** (blocked) Codon instance salience: nemik.salience stops using importlib.resources and importlib.metadata
    - blocked on: W1767
    - next: After W1767: pass the weights text into salience.load_weights/load_gate_weights (the idle.findings pattern),
      drop importlib.resources, measure (salience, importlib.*).
-285. **W1789** (blocked) Codon instance calendars: nemik.calendars stops using shutil
+282. **W1789** (blocked) Codon instance calendars: nemik.calendars stops using shutil
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-286. **W1920** (blocked) Codon instance shaclcache: nemik.shaclcache stops using rdflib
+283. **W1920** (blocked) Codon instance shaclcache: nemik.shaclcache stops using rdflib
    - blocked on: W1767
    - next: Remove rdflib from nemik.shaclcache (src/nemik/shaclcache.py): replace the import or construct with a
      Codon-compatible form (the wall's recorded options are in docs/codon-walls.md), in a scratch worktree, probing the
      pinned Codon first, then measure the pair with tools/codon_walls.py before and after. The card closes when the pair
      (shaclcache, rdflib) leaves codon-walls.json. Bundle with other ready instances in one stack: never a full gate for
      one pair (github-14, 2026-11-10).
-287. **W1810** (blocked) Codon instance critical: nemik.critical stops using rdflib
+284. **W1810** (blocked) Codon instance critical: nemik.critical stops using rdflib
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-288. **W1776** (blocked) Codon instance blocks: nemik.blocks stops using the mikemol libraries
+285. **W1776** (blocked) Codon instance blocks: nemik.blocks stops using the mikemol libraries
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler, which changes which (module,
      wall) pairs exist; then bundle with the other ready codon instance cards (github-14, 2026-11-10: never a full gate
      for one pair).
-289. **W1955** (blocked) Codon instance waitrows: nemik.waitrows stops using rdflib
+286. **W1955** (blocked) Codon instance waitrows: nemik.waitrows stops using rdflib
    - blocked on: W1767
    - next: Remove rdflib from nemik.waitrows (src/nemik/waitrows.py): replace the import or construct with a
      Codon-compatible form (the wall's recorded options are in docs/codon-walls.md), in a scratch worktree, probing the
      pinned Codon first, then measure the pair with tools/codon_walls.py before and after. The card closes when the pair
      (waitrows, rdflib) leaves codon-walls.json. Bundle with other ready instances in one stack: never a full gate for
      one pair (github-14, 2026-11-10).
-290. **W1954** (blocked) Codon instance waitlog: nemik.waitlog stops using TYPE_CHECKING blocks
+287. **W1954** (blocked) Codon instance waitlog: nemik.waitlog stops using TYPE_CHECKING blocks
    - blocked on: W2475
    - next: Remove TYPE_CHECKING blocks from nemik.waitlog (src/nemik/waitlog.py): replace the import or construct with a
      Codon-compatible form (the wall's recorded options are in docs/codon-walls.md), in a scratch worktree, probing the
      pinned Codon first, then measure the pair with tools/codon_walls.py before and after. The card closes when the pair
      (waitlog, TYPE_CHECKING blocks) leaves codon-walls.json. Bundle with other ready instances in one stack: never a
      full gate for one pair (github-14, 2026-11-10).
-291. **W1784** (blocked) Codon instance cachestore: nemik.cachestore stops using importlib.resources and
+288. **W1784** (blocked) Codon instance cachestore: nemik.cachestore stops using importlib.resources and
    importlib.metadata
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-292. **W1835** (blocked) Codon instance hostroot_cli: nemik.hostroot_cli stops using importlib.resources and
+289. **W1835** (blocked) Codon instance hostroot_cli: nemik.hostroot_cli stops using importlib.resources and
    importlib.metadata
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-293. **W1779** (blocked) Codon instance blocks: nemik.blocks stops using TYPE_CHECKING blocks
+290. **W1779** (blocked) Codon instance blocks: nemik.blocks stops using TYPE_CHECKING blocks
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler, which changes which (module,
      wall) pairs exist; mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-294. **W1798** (blocked) Codon instance cards: nemik.cards stops using TYPE_CHECKING blocks
+291. **W1798** (blocked) Codon instance cards: nemik.cards stops using TYPE_CHECKING blocks
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-295. **W1903** (blocked) Codon instance salience: nemik.salience stops using TYPE_CHECKING blocks
+292. **W1903** (blocked) Codon instance salience: nemik.salience stops using TYPE_CHECKING blocks
    - blocked on: W2475
    - next: After W2475's codemod lands: re-measure (salience, TYPE_CHECKING blocks) with tools/codon_walls.py; close if
      the pair left.
-296. **W1956** (landed) Codon instance wake: nemik.wake stops using argparse
+293. **W1956** (landed) Codon instance wake: nemik.wake stops using argparse
    - next: Build the w2874c stack: entries W2874, W2658, W966 (as w2874b) then W2877's test fix once its proof run ends,
      W1956, W1839, W1759, W1762, W985, W2872 each as a cumulative tree with registries regenerated; presubmit, send
      github the tree lines.
-297. **W1960** (blocked) Codon instance wake: nemik.wake stops using TYPE_CHECKING blocks
+294. **W1960** (blocked) Codon instance wake: nemik.wake stops using TYPE_CHECKING blocks
    - blocked on: W2475
    - next: Remove TYPE_CHECKING blocks from nemik.wake (src/nemik/wake.py): replace the import or construct with a
      Codon-compatible form (the wall's recorded options are in docs/codon-walls.md), in a scratch worktree, probing the
      pinned Codon first, then measure the pair with tools/codon_walls.py before and after. The card closes when the pair
      (wake, TYPE_CHECKING blocks) leaves codon-walls.json. Bundle with other ready instances in one stack: never a full
      gate for one pair (github-14, 2026-11-10).
-298. **W1925** (blocked) Codon instance shaclinc: nemik.shaclinc stops using TYPE_CHECKING blocks
+295. **W1925** (blocked) Codon instance shaclinc: nemik.shaclinc stops using TYPE_CHECKING blocks
    - blocked on: W2475
    - next: Remove TYPE_CHECKING blocks from nemik.shaclinc (src/nemik/shaclinc.py): replace the import or construct with
      a Codon-compatible form (the wall's recorded options are in docs/codon-walls.md), in a scratch worktree, probing
      the pinned Codon first, then measure the pair with tools/codon_walls.py before and after. The card closes when the
      pair (shaclinc, TYPE_CHECKING blocks) leaves codon-walls.json. Bundle with other ready instances in one stack:
      never a full gate for one pair (github-14, 2026-11-10).
-299. **W1828** (blocked) Codon instance history: nemik.history stops using the mikemol libraries
+296. **W1828** (blocked) Codon instance history: nemik.history stops using the mikemol libraries
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-300. **W1777** (blocked) Codon instance blocks: nemik.blocks stops using rdflib
+297. **W1777** (blocked) Codon instance blocks: nemik.blocks stops using rdflib
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler, which changes which (module,
      wall) pairs exist; then bundle with the other ready codon instance cards (github-14, 2026-11-10: never a full gate
      for one pair).
-301. **W1797** (blocked) Codon instance cards: nemik.cards stops using rdflib
+298. **W1797** (blocked) Codon instance cards: nemik.cards stops using rdflib
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-302. **W1845** (blocked) Codon instance index: nemik.index stops using rdflib
+299. **W1845** (blocked) Codon instance index: nemik.index stops using rdflib
    - blocked on: W2878
    - next: Remove rdflib from nemik.index (src/nemik/index.py): replace the import or construct with a Codon-compatible
      form (the wall's recorded options are in docs/codon-walls.md), in a scratch worktree, probing the pinned Codon
      first, then measure the pair with tools/codon_walls.py before and after. The card closes when the pair (index,
      rdflib) leaves codon-walls.json. Bundle with other ready instances in one stack: never a full gate for one pair
      (github-14, 2026-11-10).
-303. **W1901** (blocked) Codon instance salience: nemik.salience stops using rdflib
+300. **W1901** (blocked) Codon instance salience: nemik.salience stops using rdflib
    - blocked on: W1767
    - next: After W1767: port salience's graph reads to the adapter's rdflib-free core, then measure (salience, rdflib)
      with tools/codon_walls.py.
-304. **W1825** (blocked) Codon instance history: nemik.history stops using argparse
+301. **W1825** (blocked) Codon instance history: nemik.history stops using argparse
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-305. **W1959** (blocked) Codon instance wake: nemik.wake stops using rdflib
+302. **W1959** (blocked) Codon instance wake: nemik.wake stops using rdflib
    - blocked on: W1767
    - next: Remove rdflib from nemik.wake (src/nemik/wake.py): replace the import or construct with a Codon-compatible
      form (the wall's recorded options are in docs/codon-walls.md), in a scratch worktree, probing the pinned Codon
      first, then measure the pair with tools/codon_walls.py before and after. The card closes when the pair (wake,
      rdflib) leaves codon-walls.json. Bundle with other ready instances in one stack: never a full gate for one pair
      (github-14, 2026-11-10).
-306. **W1833** (blocked) Codon instance hostroot_cli: nemik.hostroot_cli stops using argparse
+303. **W1833** (blocked) Codon instance hostroot_cli: nemik.hostroot_cli stops using argparse
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-307. **W1924** (blocked) Codon instance shaclinc: nemik.shaclinc stops using rdflib
+304. **W1924** (blocked) Codon instance shaclinc: nemik.shaclinc stops using rdflib
    - blocked on: W1767
    - next: Remove rdflib from nemik.shaclinc (src/nemik/shaclinc.py): replace the import or construct with a
      Codon-compatible form (the wall's recorded options are in docs/codon-walls.md), in a scratch worktree, probing the
      pinned Codon first, then measure the pair with tools/codon_walls.py before and after. The card closes when the pair
      (shaclinc, rdflib) leaves codon-walls.json. Bundle with other ready instances in one stack: never a full gate for
      one pair (github-14, 2026-11-10).
-308. **W1880** (blocked) Codon instance queuerows: nemik.queuerows stops using datetime.UTC
+305. **W1880** (blocked) Codon instance queuerows: nemik.queuerows stops using datetime.UTC
    - blocked on: W1802
    - next: After W1802 and rank's own datetime row: take the clock as a parameter (as idle does) or use a
      Codon-compatible UTC form in queuerows, then measure the pair.
-309. **W1829** (blocked) Codon instance history: nemik.history stops using rdflib
+306. **W1829** (blocked) Codon instance history: nemik.history stops using rdflib
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-310. **W1823** (blocked) Codon instance health: nemik.health stops using tomllib
+307. **W1823** (blocked) Codon instance health: nemik.health stops using tomllib
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-311. **W1785** (blocked) Codon instance cachestore: nemik.cachestore stops using rdflib
+308. **W1785** (blocked) Codon instance cachestore: nemik.cachestore stops using rdflib
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-312. **W1911** (blocked) Codon instance serve: nemik.serve stops using hashlib
+309. **W1911** (blocked) Codon instance serve: nemik.serve stops using hashlib
    - blocked on: W2555
    - next: After W2555's module lands: convert serve.py to import nemik.sha256 in a scratch ref, then name the landing
      sha here and set the git_ref exists witness.
-313. **W1912** (blocked) Codon instance serve: nemik.serve stops using http.client
+310. **W1912** (blocked) Codon instance serve: nemik.serve stops using http.client
    - blocked on: nemik:W2921, nemik:W2922
    - next: Remove http.client from nemik.serve (src/nemik/serve.py): replace the import or construct with a
      Codon-compatible form (the wall's recorded options are in docs/codon-walls.md), in a scratch worktree, probing the
      pinned Codon first, then measure the pair with tools/codon_walls.py before and after. The card closes when the pair
      (serve, http.client) leaves codon-walls.json. Bundle with other ready instances in one stack: never a full gate for
      one pair (github-14, 2026-11-10).
-314. **W1883** (blocked) Codon instance rank: nemik.rank stops using the dataclass decorator and import
+311. **W1883** (blocked) Codon instance rank: nemik.rank stops using the dataclass decorator and import
    - blocked on: W1796
    - next: After W1796: port rank's dataclasses to plain classes (read each one's callers for __eq__/__hash__/replace
      use first) and re-measure.
-315. **W1821** (blocked) Codon instance health: nemik.health stops using importlib.resources and importlib.metadata
+312. **W1821** (blocked) Codon instance health: nemik.health stops using importlib.resources and importlib.metadata
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-316. **W1857** (blocked) Codon instance mspdi: nemik.mspdi stops using rdflib
+313. **W1857** (blocked) Codon instance mspdi: nemik.mspdi stops using rdflib
    - blocked on: W1767
    - next: After W1767: have mspdi read the pure row model (project over rows) and keep the rdflib view only where a
      graph is wanted, then measure the pair.
-317. **W1824** (blocked) Codon instance health: nemik.health stops using TYPE_CHECKING blocks
+314. **W1824** (blocked) Codon instance health: nemik.health stops using TYPE_CHECKING blocks
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-318. **W1881** (blocked) Codon instance queuerows: nemik.queuerows stops using rdflib
+315. **W1881** (blocked) Codon instance queuerows: nemik.queuerows stops using rdflib
    - blocked on: W1767
    - next: After W1767 and rank's port: re-measure (queuerows, rdflib); no own change expected.
-319. **W1888** (blocked) Codon instance rank: nemik.rank stops using tomllib
+316. **W1888** (blocked) Codon instance rank: nemik.rank stops using tomllib
    - blocked on: W1807
    - next: After W1807: have rank take its parsed weights from its caller, drop tomllib, measure.
-320. **W1822** (blocked) Codon instance health: nemik.health stops using rdflib
+317. **W1822** (blocked) Codon instance health: nemik.health stops using rdflib
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-321. **W1839** (landed) Codon instance importer: nemik.importer stops using argparse
+318. **W1839** (landed) Codon instance importer: nemik.importer stops using argparse
    - next: Read the calibration rerun; on green, rebuild the walls stack on main b5d947b6 (W1956, W1839 with the
      baseline row, W2872), each commit with registries regenerated.
-322. **W1916** (landed) Codon instance serve: nemik.serve stops using shutil
-323. **W1841** (blocked) Codon instance importer: nemik.importer stops using TYPE_CHECKING blocks
+319. **W1916** (landed) Codon instance serve: nemik.serve stops using shutil
+320. **W1841** (blocked) Codon instance importer: nemik.importer stops using TYPE_CHECKING blocks
    - blocked on: nemik:W2525
    - next: Remove TYPE_CHECKING blocks from nemik.importer (src/nemik/importer.py): replace the import or construct with
      a Codon-compatible form (the wall's recorded options are in docs/codon-walls.md), in a scratch worktree, probing
      the pinned Codon first, then measure the pair with tools/codon_walls.py before and after. The card closes when the
      pair (importer, TYPE_CHECKING blocks) leaves codon-walls.json. Bundle with other ready instances in one stack:
      never a full gate for one pair (github-14, 2026-11-10).
-324. **W1802** (blocked) Codon instance check: nemik.check stops using datetime.UTC
+321. **W1802** (blocked) Codon instance check: nemik.check stops using datetime.UTC
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-325. **W1801** (blocked) Codon instance check: nemik.check stops using collections.abc imports
+322. **W1801** (blocked) Codon instance check: nemik.check stops using collections.abc imports
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-326. **W1865** (blocked) Codon instance pacing: nemik.pacing stops using datetime.UTC
+323. **W1865** (blocked) Codon instance pacing: nemik.pacing stops using datetime.UTC
    - blocked on: W1802
    - next: After W1802: replace pacing's datetime.UTC use in the same stack and measure the pair.
-327. **W1807** (blocked) Codon instance check: nemik.check stops using tomllib
+324. **W1807** (blocked) Codon instance check: nemik.check stops using tomllib
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-328. **W1885** (blocked) Codon instance rank: nemik.rank stops using importlib.resources and importlib.metadata
+325. **W1885** (blocked) Codon instance rank: nemik.rank stops using importlib.resources and importlib.metadata
    - blocked on: W1803
    - next: After W1803: take the packaged weights text as a parameter in rank (as idle does), drop importlib.resources,
      and measure.
-329. **W1868** (blocked) Codon instance pacing: nemik.pacing stops using tomllib
+326. **W1868** (blocked) Codon instance pacing: nemik.pacing stops using tomllib
    - blocked on: W1807
    - next: After W1807: have pacing take its parsed numbers from its caller (as idle does) and drop its tomllib import;
      measure the pair.
-330. **W1780** (blocked) Codon instance blocks_cli: nemik.blocks_cli stops using argparse
+327. **W1780** (blocked) Codon instance blocks_cli: nemik.blocks_cli stops using argparse
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part), which
      changes which (module, wall) pairs exist; mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-331. **W1886** (blocked) Codon instance rank: nemik.rank stops using the mikemol libraries
+328. **W1886** (blocked) Codon instance rank: nemik.rank stops using the mikemol libraries
    - blocked on: mtools:W1344
    - next: On mtools:W1344: port the closure's mikemol uses, rank's last, then measure the pair.
-332. **W1928** (blocked) Codon instance stackable_cli: nemik.stackable_cli stops using collections.abc imports
+329. **W1928** (blocked) Codon instance stackable_cli: nemik.stackable_cli stops using collections.abc imports
    - blocked on: W2475
    - next: Remove collections.abc imports from nemik.stackable_cli (src/nemik/stackable_cli.py): replace the import or
      construct with a Codon-compatible form (the wall's recorded options are in docs/codon-walls.md), in a scratch
      worktree, probing the pinned Codon first, then measure the pair with tools/codon_walls.py before and after. The
      card closes when the pair (stackable_cli, collections.abc imports) leaves codon-walls.json. Bundle with other ready
      instances in one stack: never a full gate for one pair (github-14, 2026-11-10).
-333. **W1882** (blocked) Codon instance rank: nemik.rank stops using argparse
+330. **W1882** (blocked) Codon instance rank: nemik.rank stops using argparse
    - blocked on: W1800
    - next: After W1800 and critical's argparse: port rank's parser to nemik.flags with a differential test against the
      frozen argparse, then measure.
-334. **W1803** (blocked) Codon instance check: nemik.check stops using importlib.resources and importlib.metadata
+331. **W1803** (blocked) Codon instance check: nemik.check stops using importlib.resources and importlib.metadata
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-335. **W1889** (blocked) Codon instance rank: nemik.rank stops using TYPE_CHECKING blocks
+332. **W1889** (blocked) Codon instance rank: nemik.rank stops using TYPE_CHECKING blocks
    - blocked on: W2475
    - next: When W2475/W2476 card the TYPE_CHECKING codemod: run it as a set, then --write, re-measure.
-336. **W1866** (blocked) Codon instance pacing: nemik.pacing stops using importlib.resources and importlib.metadata
+333. **W1866** (blocked) Codon instance pacing: nemik.pacing stops using importlib.resources and importlib.metadata
    - blocked on: W1803
    - next: After W1803: take the weights text as a parameter in pacing (as idle.findings does), drop importlib.resources
      and tomllib's read there, measure the pair.
-337. **W1781** (blocked) Codon instance blocks_cli: nemik.blocks_cli stops using rdflib
+334. **W1781** (blocked) Codon instance blocks_cli: nemik.blocks_cli stops using rdflib
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-338. **W1945** (blocked) Codon instance vtodo: nemik.vtodo stops using tomllib
+335. **W1945** (blocked) Codon instance vtodo: nemik.vtodo stops using tomllib
    - blocked on: W2034
    - next: Remove tomllib from nemik.vtodo (src/nemik/vtodo.py): replace the import or construct with a Codon-compatible
      form (the wall's recorded options are in docs/codon-walls.md), in a scratch worktree, probing the pinned Codon
      first, then measure the pair with tools/codon_walls.py before and after. The card closes when the pair (vtodo,
      tomllib) leaves codon-walls.json. Bundle with other ready instances in one stack: never a full gate for one pair
      (github-14, 2026-11-10).
-339. **W1790** (blocked) Codon instance calendars: nemik.calendars stops using tomllib
+336. **W1790** (blocked) Codon instance calendars: nemik.calendars stops using tomllib
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-340. **W1887** (blocked) Codon instance rank: nemik.rank stops using rdflib
+337. **W1887** (blocked) Codon instance rank: nemik.rank stops using rdflib
    - blocked on: W1767
    - next: After W1767: rank reads the row model (its index.py piece already holds the plain-class form from W2526) and
      the rdflib view stays beside it; measure.
-341. **W1932** (blocked) Codon instance starved: nemik.starved stops using datetime.UTC
+338. **W1932** (blocked) Codon instance starved: nemik.starved stops using datetime.UTC
    - blocked on: mtools:W1344
    - next: Remove datetime.UTC from nemik.starved (src/nemik/starved.py): replace the import or construct with a
      Codon-compatible form (the wall's recorded options are in docs/codon-walls.md), in a scratch worktree, probing the
      pinned Codon first, then measure the pair with tools/codon_walls.py before and after. The card closes when the pair
      (starved, datetime.UTC) leaves codon-walls.json. Bundle with other ready instances in one stack: never a full gate
      for one pair (github-14, 2026-11-10).
-342. **W1804** (blocked) Codon instance check: nemik.check stops using the mikemol libraries
+339. **W1804** (blocked) Codon instance check: nemik.check stops using the mikemol libraries
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-343. **W1861** (blocked) Codon instance overlaps: nemik.overlaps stops using the mikemol libraries
+340. **W1861** (blocked) Codon instance overlaps: nemik.overlaps stops using the mikemol libraries
    - blocked on: mtools:W1344
    - next: After mtools:W1344 or W1800/W1854 clear the closure: replace overlaps' capture with nemik.spawn's and measure
      (overlaps, mikemol.*).
-344. **W1800** (blocked) Codon instance check: nemik.check stops using argparse
+341. **W1800** (blocked) Codon instance check: nemik.check stops using argparse
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-345. **W1860** (blocked) Codon instance overlaps: nemik.overlaps stops using argparse
+342. **W1860** (blocked) Codon instance overlaps: nemik.overlaps stops using argparse
    - blocked on: W1800
    - next: After W1800: port overlaps.main's argparse to nemik.flags (read_options as for metrics and mspdi) and measure
      (overlaps, argparse).
-346. **W1935** (blocked) Codon instance starved: nemik.starved stops using tomllib
+343. **W1935** (blocked) Codon instance starved: nemik.starved stops using tomllib
    - blocked on: W2034
    - next: Remove tomllib from nemik.starved (src/nemik/starved.py): replace the import or construct with a
      Codon-compatible form (the wall's recorded options are in docs/codon-walls.md), in a scratch worktree, probing the
      pinned Codon first, then measure the pair with tools/codon_walls.py before and after. The card closes when the pair
      (starved, tomllib) leaves codon-walls.json. Bundle with other ready instances in one stack: never a full gate for
      one pair (github-14, 2026-11-10).
-347. **W1808** (blocked) Codon instance check: nemik.check stops using TYPE_CHECKING blocks
+344. **W1808** (blocked) Codon instance check: nemik.check stops using TYPE_CHECKING blocks
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-348. **W1863** (blocked) Codon instance overlaps: nemik.overlaps stops using TYPE_CHECKING blocks
+345. **W1863** (blocked) Codon instance overlaps: nemik.overlaps stops using TYPE_CHECKING blocks
    - blocked on: W2475
    - next: When W2475 cards the TYPE_CHECKING codemod: run it as a set (dry run), then --write, and re-measure; this
      card closes when (overlaps, TYPE_CHECKING blocks) leaves codon-walls.json.
-349. **W1864** (blocked) Codon instance pacing: nemik.pacing stops using argparse
+346. **W1864** (blocked) Codon instance pacing: nemik.pacing stops using argparse
    - blocked on: W1800
    - next: After W1800: port pacing's parser (class Options, ArgumentParser) to nemik.flags and measure (pacing,
      argparse).
-350. **W1942** (blocked) Codon instance vtodo: nemik.vtodo stops using importlib.resources and importlib.metadata
+347. **W1942** (blocked) Codon instance vtodo: nemik.vtodo stops using importlib.resources and importlib.metadata
    - blocked on: W2476
    - next: Remove importlib.resources and importlib.metadata from nemik.vtodo (src/nemik/vtodo.py): replace the import
      or construct with a Codon-compatible form (the wall's recorded options are in docs/codon-walls.md), in a scratch
      worktree, probing the pinned Codon first, then measure the pair with tools/codon_walls.py before and after. The
      card closes when the pair (vtodo, importlib.resources and importlib.metadata) leaves codon-walls.json. Bundle with
      other ready instances in one stack: never a full gate for one pair (github-14, 2026-11-10).
-351. **W1792** (blocked) Codon instance calwrite: nemik.calwrite stops using collections.abc imports
+348. **W1792** (blocked) Codon instance calwrite: nemik.calwrite stops using collections.abc imports
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-352. **W1136** (blocked) Derive the round ceiling from luthen's W1645 series and drum's admission, with no typed
+349. **W1136** (blocked) Derive the round ceiling from luthen's W1645 series and drum's admission, with no typed
    threshold
    - blocked on: W1272
    - next: Remaining: (2) decide what 'headroom' is (mikemol-gate-jobs --explain prints an instantaneous
@@ -4506,60 +4504,60 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      cost per entry = ? (the sum is per gate, not per entry: decide the per-entry cost, e.g. the sum over the cards'
      influence cones, W1056/mtools landing-cost) and a term that says measured and bound; until then nemik keeps the
      declared CEILING
-353. **W1805** (blocked) Codon instance check: nemik.check stops using rdflib
+350. **W1805** (blocked) Codon instance check: nemik.check stops using rdflib
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-354. **W1862** (blocked) Codon instance overlaps: nemik.overlaps stops using rdflib
+351. **W1862** (blocked) Codon instance overlaps: nemik.overlaps stops using rdflib
    - blocked on: W1767
    - next: After W1767: read the overlaps through the row model and drop the rdflib import; measure (overlaps, rdflib).
-355. **W1056** (blocked) A cost field per card, fed from mtools' landing-cost projection
+352. **W1056** (blocked) A cost field per card, fed from mtools' landing-cost projection
    - blocked on: mtools:W2060
    - next: When mtools:W2060 lands (revendor.EXTRA gains importdag, debtplan, buildtel, plus a first-vendor mode for a
      dist a repo does not name), repin past it, run mikemol-repin --revendor with the first-vendor form for importdag,
      then landcost.py runs mikemol-landing-cost over a card's manifest and parses median/p90 and the unmeasured list;
      unknown cost stays unknown, never zero.
-356. **W1867** (blocked) Codon instance pacing: nemik.pacing stops using rdflib
+353. **W1867** (blocked) Codon instance pacing: nemik.pacing stops using rdflib
    - blocked on: W1767
    - next: After W1767 and the check/blocks ports: re-measure (pacing, rdflib); no own change expected beyond what its
      callees need.
-357. **W1933** (blocked) Codon instance starved: nemik.starved stops using importlib.resources and importlib.metadata
+354. **W1933** (blocked) Codon instance starved: nemik.starved stops using importlib.resources and importlib.metadata
    - blocked on: W2476
    - next: Remove importlib.resources and importlib.metadata from nemik.starved (src/nemik/starved.py): replace the
      import or construct with a Codon-compatible form (the wall's recorded options are in docs/codon-walls.md), in a
      scratch worktree, probing the pinned Codon first, then measure the pair with tools/codon_walls.py before and after.
      The card closes when the pair (starved, importlib.resources and importlib.metadata) leaves codon-walls.json. Bundle
      with other ready instances in one stack: never a full gate for one pair (github-14, 2026-11-10).
-358. **W1927** (blocked) Codon instance stackable_cli: nemik.stackable_cli stops using argparse
+355. **W1927** (blocked) Codon instance stackable_cli: nemik.stackable_cli stops using argparse
    - blocked on: W1800, W1882, W1825
    - next: Remove argparse from nemik.stackable_cli (src/nemik/stackable_cli.py): replace the import or construct with a
      Codon-compatible form (the wall's recorded options are in docs/codon-walls.md), in a scratch worktree, probing the
      pinned Codon first, then measure the pair with tools/codon_walls.py before and after. The card closes when the pair
      (stackable_cli, argparse) leaves codon-walls.json. Bundle with other ready instances in one stack: never a full
      gate for one pair (github-14, 2026-11-10).
-359. **W1787** (blocked) Codon instance calendars: nemik.calendars stops using the mikemol libraries
+356. **W1787** (blocked) Codon instance calendars: nemik.calendars stops using the mikemol libraries
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-360. **W1941** (blocked) Codon instance vtodo: nemik.vtodo stops using argparse
+357. **W1941** (blocked) Codon instance vtodo: nemik.vtodo stops using argparse
    - blocked on: W1800
    - next: Remove argparse from nemik.vtodo (src/nemik/vtodo.py): replace the import or construct with a
      Codon-compatible form (the wall's recorded options are in docs/codon-walls.md), in a scratch worktree, probing the
      pinned Codon first, then measure the pair with tools/codon_walls.py before and after. The card closes when the pair
      (vtodo, argparse) leaves codon-walls.json. Bundle with other ready instances in one stack: never a full gate for
      one pair (github-14, 2026-11-10).
-361. **W1786** (blocked) Codon instance calendars: nemik.calendars stops using argparse
+358. **W1786** (blocked) Codon instance calendars: nemik.calendars stops using argparse
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-362. **W1946** (blocked) Codon instance vtodo: nemik.vtodo stops using TYPE_CHECKING blocks
+359. **W1946** (blocked) Codon instance vtodo: nemik.vtodo stops using TYPE_CHECKING blocks
    - blocked on: W2475
    - next: Remove TYPE_CHECKING blocks from nemik.vtodo (src/nemik/vtodo.py): replace the import or construct with a
      Codon-compatible form (the wall's recorded options are in docs/codon-walls.md), in a scratch worktree, probing the
      pinned Codon first, then measure the pair with tools/codon_walls.py before and after. The card closes when the pair
      (vtodo, TYPE_CHECKING blocks) leaves codon-walls.json. Bundle with other ready instances in one stack: never a full
      gate for one pair (github-14, 2026-11-10).
-363. **W1187** (blocked) Annotate the untyped test helpers that fan Any out to their callers, ranked by call count
+360. **W1187** (blocked) Annotate the untyped test helpers that fan Any out to their callers, ranked by call count
    - blocked on: luthen-observability
    - next: Done in the tree: eight helpers annotated (_wp in umbrella_block, guarantees and frontier; _card and _ask;
      vec; _a), mypy 5248 to 4928 and ruff 2595 to 2569, because one untyped helper turned every caller's result into
@@ -4567,7 +4565,7 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      test_calendars._row, test_wake_alarms._graph, test_withheld._write, test_witnesses.queue and _serve,
      test_fruit._graph, test_weather._q, test_witwait._wait and _script, test_rank._ready; annotate them next, ranked by
      call count
-364. **W1108** (blocked) The pace file carries each ratchet's last paydown time and its tagged paydown card, and
+361. **W1108** (blocked) The pace file carries each ratchet's last paydown time and its tagged paydown card, and
    nemik-rank --pace prints them
    - blocked on: W1665, W1666
    - next: The value is done (W1114, W1115). Remaining, in this order: (1) last paydown time from the series (the last
@@ -4576,39 +4574,39 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      with the date, the landing sha and whether it reached 0 or was retired; see the evidence for what the series
      supplies and what it does not; new row keys need luthen's egress gate to admit them first (tell
      luthen-observability, extend the W1120 fixture)
-365. **W1929** (blocked) Codon instance stackable_cli: nemik.stackable_cli stops using rdflib
+362. **W1929** (blocked) Codon instance stackable_cli: nemik.stackable_cli stops using rdflib
    - blocked on: W1767
    - next: Remove rdflib from nemik.stackable_cli (src/nemik/stackable_cli.py): replace the import or construct with a
      Codon-compatible form (the wall's recorded options are in docs/codon-walls.md), in a scratch worktree, probing the
      pinned Codon first, then measure the pair with tools/codon_walls.py before and after. The card closes when the pair
      (stackable_cli, rdflib) leaves codon-walls.json. Bundle with other ready instances in one stack: never a full gate
      for one pair (github-14, 2026-11-10).
-366. **W1931** (blocked) Codon instance starved: nemik.starved stops using argparse
+363. **W1931** (blocked) Codon instance starved: nemik.starved stops using argparse
    - blocked on: W1800, W1882
    - next: Remove argparse from nemik.starved (src/nemik/starved.py): replace the import or construct with a
      Codon-compatible form (the wall's recorded options are in docs/codon-walls.md), in a scratch worktree, probing the
      pinned Codon first, then measure the pair with tools/codon_walls.py before and after. The card closes when the pair
      (starved, argparse) leaves codon-walls.json. Bundle with other ready instances in one stack: never a full gate for
      one pair (github-14, 2026-11-10).
-367. **W1944** (blocked) Codon instance vtodo: nemik.vtodo stops using rdflib
+364. **W1944** (blocked) Codon instance vtodo: nemik.vtodo stops using rdflib
    - blocked on: W1767
    - next: Remove rdflib from nemik.vtodo (src/nemik/vtodo.py): replace the import or construct with a Codon-compatible
      form (the wall's recorded options are in docs/codon-walls.md), in a scratch worktree, probing the pinned Codon
      first, then measure the pair with tools/codon_walls.py before and after. The card closes when the pair (vtodo,
      rdflib) leaves codon-walls.json. Bundle with other ready instances in one stack: never a full gate for one pair
      (github-14, 2026-11-10).
-368. **W1788** (blocked) Codon instance calendars: nemik.calendars stops using rdflib
+365. **W1788** (blocked) Codon instance calendars: nemik.calendars stops using rdflib
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-369. **W1277** (blocked) Find why the pace file is stale: nemik-rank --pace reads as-of 2026-10-29T04:25:05Z, about 13.5
+366. **W1277** (blocked) Find why the pace file is stale: nemik-rank --pace reads as-of 2026-10-29T04:25:05Z, about 13.5
    h old, so the producer stopped or its egress did
    - blocked on: luthen-observability:W1769
    - next: Wait for the recovery: luthen-observability:W1769 (disk chain) clears DiskPressure, the nemik service
      answers, and the next hourly luthen-nemik-pace.service run writes ratchet-pace.json. Read-back: nemik-rank nemik
      --pace prints a pace of a stamp newer than 2026-10-29T04:25:05Z. The gap in detection is luthen-observability:W1794
      (an age gauge for the pace file and a failed-unit signal).
-370. **W1280** (blocked) Ask whether the gate can compute the lowered ratchet baseline at land time, or keep baselines
+367. **W1280** (blocked) Ask whether the gate can compute the lowered ratchet baseline at land time, or keep baselines
    per file, so paydown stacks stop serializing on one baseline file
    - blocked on: mtools:W2286, mtools:W2167
    - next: Wait on mtools:W1920 (the paydown check). When its rule (c) lands, read how it counts a lowering (the staged
@@ -4617,150 +4615,150 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      ratchet as paid by a measured fall in the staged tree (their option c); option (a), the gate writing the baseline,
      touches the no-expansion rule and needs the operator; option (b), per-file baselines, is a layout change in every
      repo. First step on nemik's side: none until a decision.
-371. **W1934** (blocked) Codon instance starved: nemik.starved stops using rdflib
+368. **W1934** (blocked) Codon instance starved: nemik.starved stops using rdflib
    - blocked on: W1767
    - next: Remove rdflib from nemik.starved (src/nemik/starved.py): replace the import or construct with a
      Codon-compatible form (the wall's recorded options are in docs/codon-walls.md), in a scratch worktree, probing the
      pinned Codon first, then measure the pair with tools/codon_walls.py before and after. The card closes when the pair
      (starved, rdflib) leaves codon-walls.json. Bundle with other ready instances in one stack: never a full gate for
      one pair (github-14, 2026-11-10).
-372. **W1793** (blocked) Codon instance calwrite: nemik.calwrite stops using the mikemol libraries
+369. **W1793** (blocked) Codon instance calwrite: nemik.calwrite stops using the mikemol libraries
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-373. **W1947** (blocked) Codon instance waitemit: nemik.waitemit stops using argparse
+370. **W1947** (blocked) Codon instance waitemit: nemik.waitemit stops using argparse
    - blocked on: W1800, W1956
    - next: Remove argparse from nemik.waitemit (src/nemik/waitemit.py): replace the import or construct with a
      Codon-compatible form (the wall's recorded options are in docs/codon-walls.md), in a scratch worktree, probing the
      pinned Codon first, then measure the pair with tools/codon_walls.py before and after. The card closes when the pair
      (waitemit, argparse) leaves codon-walls.json. Bundle with other ready instances in one stack: never a full gate for
      one pair (github-14, 2026-11-10).
-374. **W1791** (blocked) Codon instance calwrite: nemik.calwrite stops using argparse
+371. **W1791** (blocked) Codon instance calwrite: nemik.calwrite stops using argparse
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-375. **W1951** (blocked) Codon instance waitemit: nemik.waitemit stops using TYPE_CHECKING blocks
+372. **W1951** (blocked) Codon instance waitemit: nemik.waitemit stops using TYPE_CHECKING blocks
    - blocked on: W2475
    - next: Remove TYPE_CHECKING blocks from nemik.waitemit (src/nemik/waitemit.py): replace the import or construct with
      a Codon-compatible form (the wall's recorded options are in docs/codon-walls.md), in a scratch worktree, probing
      the pinned Codon first, then measure the pair with tools/codon_walls.py before and after. The card closes when the
      pair (waitemit, TYPE_CHECKING blocks) leaves codon-walls.json. Bundle with other ready instances in one stack:
      never a full gate for one pair (github-14, 2026-11-10).
-376. **W1795** (blocked) Codon instance calwrite: nemik.calwrite stops using TYPE_CHECKING blocks
+373. **W1795** (blocked) Codon instance calwrite: nemik.calwrite stops using TYPE_CHECKING blocks
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-377. **W1853** (blocked) Codon instance metrics: nemik.metrics stops using datetime.UTC
+374. **W1853** (blocked) Codon instance metrics: nemik.metrics stops using datetime.UTC
    - blocked on: W1802
    - next: After W1802 lands, list which modules in metrics' closure still carry datetime in codon-walls.json, port
      metrics' own use (datetime.UTC) in the same stack, and measure the pair.
-378. **W534** (blocked) One run-row schema for apply, reaper and nudge ledgers: ts, run id, trigger, verdict, detail,
+375. **W534** (blocked) One run-row schema for apply, reaper and nudge ledgers: ts, run id, trigger, verdict, detail,
    inputs digest
    - blocked on: luthen-observability:W1089
    - next: Publish the run-row shape for the five run logs only (W556), then migrate apply-set-runs first (W557)
-379. **W1950** (blocked) Codon instance waitemit: nemik.waitemit stops using rdflib
+376. **W1950** (blocked) Codon instance waitemit: nemik.waitemit stops using rdflib
    - blocked on: W1767
    - next: Remove rdflib from nemik.waitemit (src/nemik/waitemit.py): replace the import or construct with a
      Codon-compatible form (the wall's recorded options are in docs/codon-walls.md), in a scratch worktree, probing the
      pinned Codon first, then measure the pair with tools/codon_walls.py before and after. The card closes when the pair
      (waitemit, rdflib) leaves codon-walls.json. Bundle with other ready instances in one stack: never a full gate for
      one pair (github-14, 2026-11-10).
-380. **W1794** (blocked) Codon instance calwrite: nemik.calwrite stops using rdflib
+377. **W1794** (blocked) Codon instance calwrite: nemik.calwrite stops using rdflib
    - blocked on: W2467
    - next: Waits on W2467: the walls instrument is being made to agree with the compiler (W2469 built in part);
      mechanized paydown (W2473) replaces one-pair-at-a-time instance cards.
-381. **W508** (blocked) Every computation the view needs runs over plain Card data, so it can run in the browser
+378. **W508** (blocked) Every computation the view needs runs over plain Card data, so it can run in the browser
    - blocked on: W976
    - next: Umbrella: inventory done (c97c9ba and this commit); W713 (rank port) and W714 (blocks flags port) remain;
      salience, critical and health follow after them
-382. **W516** (blocked) Withholding semantics live in the owning repos: each repo exports only publishable data and the
+379. **W516** (blocked) Withholding semantics live in the owning repos: each repo exports only publishable data and the
    nemik pod mounts only that export
    - blocked on: W877, W881
    - next: Each repo repins, flags its listed cards, runs --export once and tells nemik (W877 gabion, W878 estate, W879
      el-openglo, W880 linux-sources, W881 substrate; mtools-ad for mtools); when all have an equal withheld set, tell
      luthen-observability, which retires its v1 list on that word, keeping the pod fail-closed
-383. **W1909** (blocked) Codon instance serve: nemik.serve stops using collections.abc imports
+380. **W1909** (blocked) Codon instance serve: nemik.serve stops using collections.abc imports
    - blocked on: W2475
    - next: After W2475's codemod lands: re-measure (serve, collections.abc imports) with tools/codon_walls.py.
-384. **W1910** (blocked) Codon instance serve: nemik.serve stops using datetime.UTC
+381. **W1910** (blocked) Codon instance serve: nemik.serve stops using datetime.UTC
    - blocked on: mtools:W1344
    - next: Remove datetime.UTC from nemik.serve (src/nemik/serve.py): replace the import or construct with a
      Codon-compatible form (the wall's recorded options are in docs/codon-walls.md), in a scratch worktree, probing the
      pinned Codon first, then measure the pair with tools/codon_walls.py before and after. The card closes when the pair
      (serve, datetime.UTC) leaves codon-walls.json. Bundle with other ready instances in one stack: never a full gate
      for one pair (github-14, 2026-11-10).
-385. **W1854** (blocked) Codon instance metrics: nemik.metrics stops using the mikemol libraries
+382. **W1854** (blocked) Codon instance metrics: nemik.metrics stops using the mikemol libraries
    - blocked on: mtools:W1344
    - next: When mtools:W1344 lands (or W1685's per-module stand-in surface is carded), replace metrics' three names with
      the stand-ins in the same stack as check, realize and adapter, then measure the pair.
-386. **W352** (blocked) Liveness board: which repos had workable cards while asleep
+383. **W352** (blocked) Liveness board: which repos had workable cards while asleep
    - blocked on: luthen-observability:W1295
    - next: After the ship (W636): read the pod's wake.json back for series.board true with luthen's repos; then close
-387. **W353** (blocked) Token cost per card: tokens attributed through the ledger lines that used the card
+384. **W353** (blocked) Token cost per card: tokens attributed through the ledger lines that used the card
    - blocked on: luthen-observability:W1295
    - next: Per-card: mtools:W1546 adds session=`<uuid>` to the ledger line (mtools-ad asked whether session.own() is the
      transcript UUID; I think the lock holder is a name, told them); then join it to luthen's session label. Pod
      readback of series tokens after the ship (W636)
-388. **W1851** (blocked) Codon instance metrics: nemik.metrics stops using argparse
+385. **W1851** (blocked) Codon instance metrics: nemik.metrics stops using argparse
    - blocked on: W1800
    - next: After W1800 and stackable_cli's argparse: re-measure (metrics, argparse); no own change expected.
-389. **W1913** (blocked) Codon instance serve: nemik.serve stops using importlib.resources and importlib.metadata
+386. **W1913** (blocked) Codon instance serve: nemik.serve stops using importlib.resources and importlib.metadata
    - blocked on: W2476
    - next: Remove importlib.resources and importlib.metadata from nemik.serve (src/nemik/serve.py): replace the import
      or construct with a Codon-compatible form (the wall's recorded options are in docs/codon-walls.md), in a scratch
      worktree, probing the pinned Codon first, then measure the pair with tools/codon_walls.py before and after. The
      card closes when the pair (serve, importlib.resources and importlib.metadata) leaves codon-walls.json. Bundle with
      other ready instances in one stack: never a full gate for one pair (github-14, 2026-11-10).
-390. **W1855** (blocked) Codon instance metrics: nemik.metrics stops using rdflib
+387. **W1855** (blocked) Codon instance metrics: nemik.metrics stops using rdflib
    - blocked on: W1767
    - next: After W1767 lands the pure row model: move metrics' graph families onto it (the W2526 vocab/index pattern:
      plain strings for the terms, a thin rdflib view beside), then measure the pair.
-391. **W500** (blocked) nemik process grows from 312 MiB to the 768Mi container limit within an hour of each start and
+388. **W500** (blocked) nemik process grows from 312 MiB to the 768Mi container limit within an hour of each start and
    is OOMKilled: find what grows and bound it
    - blocked on: W575
    - next: W502 first: nemik-serve --serve DIR as a file server with no model and no rdflib import
-392. **W1914** (blocked) Codon instance serve: nemik.serve stops using the mikemol libraries
+389. **W1914** (blocked) Codon instance serve: nemik.serve stops using the mikemol libraries
    - blocked on: W2988
    - next: Remove the mikemol libraries from nemik.serve (src/nemik/serve.py): replace the import or construct with a
      Codon-compatible form (the wall's recorded options are in docs/codon-walls.md), in a scratch worktree, probing the
      pinned Codon first, then measure the pair with tools/codon_walls.py before and after. The card closes when the pair
      (serve, the mikemol libraries) leaves codon-walls.json. Bundle with other ready instances in one stack: never a
      full gate for one pair (github-14, 2026-11-10).
-393. **W1908** (blocked) Codon instance serve: nemik.serve stops using argparse
+390. **W1908** (blocked) Codon instance serve: nemik.serve stops using argparse
    - blocked on: W1800
    - next: After W1800: port serve's parser to nemik.flags; measure (serve, argparse).
-394. **W1917** (blocked) Codon instance serve: nemik.serve stops using TYPE_CHECKING blocks
+391. **W1917** (blocked) Codon instance serve: nemik.serve stops using TYPE_CHECKING blocks
    - blocked on: W2475
    - next: Remove TYPE_CHECKING blocks from nemik.serve (src/nemik/serve.py): replace the import or construct with a
      Codon-compatible form (the wall's recorded options are in docs/codon-walls.md), in a scratch worktree, probing the
      pinned Codon first, then measure the pair with tools/codon_walls.py before and after. The card closes when the pair
      (serve, TYPE_CHECKING blocks) leaves codon-walls.json. Bundle with other ready instances in one stack: never a full
      gate for one pair (github-14, 2026-11-10).
-395. **W1915** (blocked) Codon instance serve: nemik.serve stops using rdflib
+392. **W1915** (blocked) Codon instance serve: nemik.serve stops using rdflib
    - blocked on: W1767
    - next: Remove rdflib from nemik.serve (src/nemik/serve.py): replace the import or construct with a Codon-compatible
      form (the wall's recorded options are in docs/codon-walls.md), in a scratch worktree, probing the pinned Codon
      first, then measure the pair with tools/codon_walls.py before and after. The card closes when the pair (serve,
      rdflib) leaves codon-walls.json. Bundle with other ready instances in one stack: never a full gate for one pair
      (github-14, 2026-11-10).
-396. **W511** (blocked) Each repo publishes its own piece, and what it withholds is its own choice at the source
+393. **W511** (blocked) Each repo publishes its own piece, and what it withholds is its own choice at the source
    - blocked on: W516
    - next: After W516's writer-side emission exists: each repo's export is its Source (docs/federation.md); decide with
      mtools and luthen who serves it
-397. **W188** (blocked) Tasks read-back from Google itself (KGAPI fetch with the resource's account), so a write is
+394. **W188** (blocked) Tasks read-back from Google itself (KGAPI fetch with the resource's account), so a write is
    confirmed by a fetch, not the helper's exit or Akonadi's cache
    - blocked on: operator: act provide a read-only Google Tasks API token for the read-back helper (operator ruling
      2026-10-09: they will supply their own); no credential is used before it is given
    - next: Nothing to do until the operator supplies a read-only Google Tasks token as a file path outside the repo (the
      ask is in blocked_on, operator ruling 2026-10-09: they supply their own); then build the read-back from Google
      itself with it, so a write is confirmed by a fetch. No credential is used before it is given.
-398. **W224** (blocked) Nested workstreams: nemik resolves, cites and ranks a workstream that contains others, such as
+395. **W224** (blocked) Nested workstreams: nemik resolves, cites and ranks a workstream that contains others, such as
    the host queue above every repo
    - blocked on: mtools
    - next: Once mtools' citation grammar accepts `<parent>`/`<child>`:W`<n>`: discover queues at depth in
      check.workstream_files, name each by its relative path, and add a nested fixture test. No parent weight aggregation
      (operator ruling 2026-10-09).
-399. **W1184** (blocked) test_layout takes the typed page route (350 mypy, the one browser test left in the baseline)
+396. **W1184** (blocked) test_layout takes the typed page route (350 mypy, the one browser test left in the baseline)
    - blocked on: luthen-observability
    - next: Probe 2026-10-27 (codemod page.evaluate to evaluate_value over the whole file, then mypy): the 350 findings
      are the evaluate answers used as numbers, indexables, iterables, sets and dicts across ~45 tests, so no blanket
@@ -4771,70 +4769,70 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      test_weather_panel...), run //:test_layout shards after each tranche, and keep the file's scheme-parametrized tests
      together. Splitting the file is fine once mtools:W2045 matches moved findings by identity (rule, message, source
      line); until then a split needs zero findings in the new file
-400. **W47** (blocked) Dormant watch: when aeternum (W26), gabion (W11, W14), sre-troubleshooting (W3) or amr-skills
+397. **W47** (blocked) Dormant watch: when aeternum (W26), gabion (W11, W14), sre-troubleshooting (W3) or amr-skills
    (W76, letter in inbox) wakes, nudge or verify its unstated operator blocks
    - blocked on: gabion:W11, gabion:W14, sre-troubleshooting
    - next: Each tick: nemik-wake --json; on a wake event for one of the three, message it citing its `<repo>`:W`<n>`
-401. **W1038** (blocked) Carry mtools' guessed flag through the pace: treat every row as advisory until the label is
+398. **W1038** (blocked) Carry mtools' guessed flag through the pace: treat every row as advisory until the label is
    live, then read it from the export
    - blocked on: luthen-observability
    - next: Confirm the next host pace run reads verdicts; then carry guessed to the pace row as advisory versus binding,
      only after luthen-observability agrees and the W1120 fixture lists the key
-402. **W1052** (blocked) A shared file's writer never emits a form its deployed readers refuse
+399. **W1052** (blocked) A shared file's writer never emits a form its deployed readers refuse
    - blocked on: W1179
    - next: Docs card: refresh docs/shared-file-versions.md (pace head is {as_of, window, build}, add the verdict file)
      then a review ref; take it working only when it is in the round. Waits behind the lowering stack (W2490): nothing
      lands before the pace paydown, and the gate is occupied.
-403. **W1079** (blocked) Warn on a repo with zero velocity-tagged open cards while its landing rate is below its trend
+400. **W1079** (blocked) Warn on a repo with zero velocity-tagged open cards while its landing rate is below its trend
    - blocked on: mtools:W2029
    - next: Waiting on mtools:W2029: nothing to do here until one lands (the nudge backoff and nemik-inbound carry the
      ask); when it lands, re-read this card and take the step its title names.
-404. **W1178** (blocked) Fixture annotation by pycodemod annotate over the test fixtures
+401. **W1178** (blocked) Fixture annotation by pycodemod annotate over the test fixtures
    - blocked on: luthen-observability
    - next: est ~350 mypy plus 94 ANN001; the test_calendars pilot cut ruff by 36 and mypy by 115. Run pycodemod annotate
      over the fixtures. The fixture-name to type map is a planner gap that github-8f is asking mtools for: until it
      lands, annotate by hand the most common fixtures (tmp_path, capsys, monkeypatch) the way W1166 and W1171 did
-405. **W1244** (blocked) Find why //:test_salience timed out at 300 s in the stack 631 gate and passes in 33 s alone
+402. **W1244** (blocked) Find why //:test_salience timed out at 300 s in the stack 631 gate and passes in 33 s alone
    - blocked on: W2452, W2453
    - next: Per R18-F35: get test_salience's PASSED times from the last three green gates (their bazel test.xml or BEP;
      the submit outputs print only failures), the stamps of heavy local commands in 21:24:52Z-21:51:45Z, then cut the
      writer spawns in tests/test_salience.py (in-process fixtures) after stack 633 lands; close on that, not on a green
      gate. Add a standing rule: a gate timeout with no failing assertion compares gate time with alone time.
-406. **W1347** (blocked) tests/test_layout.py splits its 14 autofixable composite assertions, so ruff PT018 falls by 14
+403. **W1347** (blocked) tests/test_layout.py splits its 14 autofixable composite assertions, so ruff PT018 falls by 14
    - blocked on: W1184
    - next: Type the Any values the composite asserts read (test_fruit.py, test_frontier.py, test_read_api.py,
      test_wake_alarms.py, test_witnesses.py, test_layout.py), then split the asserts, so PT018 falls with no mypy rise;
      or take hooks/record_event.py (25 ruff findings, 4 of them D103)
-407. **W1518** (blocked) nemik-witnesses' file observer reports mtime (epoch seconds) and size beside exists, so a
+404. **W1518** (blocked) nemik-witnesses' file observer reports mtime (epoch seconds) and size beside exists, so a
    witness can say a stamp moved (luthen-observability W1927)
    - blocked on: W2466
    - next: Reviewed and PASS-SUBMIT as a riding entry (refs/review/W1518-v1 = 7d4cebf1, presubmit rc 0; v2 adds
      github-00's docstring condition and needs a presubmit); rides the first stack that lowers codon-baseline.json:
      waits on W2466.
-408. **W1661** (blocked) mtools rows read unknown at 15:37:04Z with the ended_series fix live, so its cause is not
+405. **W1661** (blocked) mtools rows read unknown at 15:37:04Z with the ended_series fix live, so its cause is not
    proven
    - blocked on: W2443
    - next: Fold the missing-or-mismatched build-key warning (R242 f1) into W2443's pace-reader change; then close this
      card.
-409. **W1760** (blocked) nemik-rank weighs a card's size in its order, so a cheap wall under many rows outranks an
+406. **W1760** (blocked) nemik-rank weighs a card's size in its order, so a cheap wall under many rows outranks an
    expensive one under slightly more
    - blocked on: W2462
    - next: Waits on W2462 landing (it edits rank.py, a manifest file here, and its stack is queued behind the codon
      paydown); then confirm index.downstream_weight and score.Weights, weigh size in rank.py and score.py with the
      cheap-wall-over-many-rows test.
-410. **W461** (blocked) Apply resources as nemik nodes: read luthen's host root published as a queue-shaped document,
+407. **W461** (blocked) Apply resources as nemik nodes: read luthen's host root published as a queue-shaped document,
    read-only, in nemik-serve
    - blocked on: , W789
    - next: When the stream has lines: read it through the endpoint name (nemik.endpoint), map each id through
      adapter.resource_uri, ingest as a read-only workstream in the view and shapes only, no rank weights
-411. **W491** (blocked) Goals as a node type: declared, not inferred from 'nothing open follows it', realized when all
+408. **W491** (blocked) Goals as a node type: declared, not inferred from 'nothing open follows it', realized when all
    its children are, weighted by graph salience
    - blocked on: W461
    - next: today rank.goals infers a goal (an open card nothing open in its repo follows) and sorts by cross-repo
      weight, so an operator goal nobody else waits on (mtools:W1143) sorts last at 0; a goal type published by its owner
      (W461's federation), realized = all children realized (W488's derivation), its weight from W486's graph salience;
      --goals shows its open count, workable frontier and critical path (as computed for W1143 by hand today)
-412. **W1070** (blocked) Answer luthen-observability:W1668: pin the Containerfile BASE by digest, say whether the image
+409. **W1070** (blocked) Answer luthen-observability:W1668: pin the Containerfile BASE by digest, say whether the image
    tag epoch can come from SOURCE_DATE_EPOCH or the commit time, and declare a registry retention rule keyed to the
    deployed pin
    - blocked on: W2445
@@ -4843,13 +4841,13 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      (digest pin, whether the tag epoch can come from SOURCE_DATE_EPOCH or the commit time, a retention rule keyed to
      the pin now applied), then pin BASE@sha256 in Containerfile with a test_containerfile case that BASE carries a
      digest
-413. **W1175** (blocked) Ruff in larger steps, after the Any-boundary moves: D103 (423 in tests) and D205 (68) by
+410. **W1175** (blocked) Ruff in larger steps, after the Any-boundary moves: D103 (423 in tests) and D205 (68) by
    mechanization, PLC0415 (271) as hoists with an importdag cycle refusal turned into atomize cards, T201 (124 in src)
    into one output module
    - blocked on: luthen-observability
    - next: W1559: hoist those 6 sites (outside the hubs), run test_architecture, test_namespaces, codon_first on the
      four modules and hookcheck, then the stack.
-414. **W1225** (blocked) Mechanize the docstring paydown: a codemod writes the predictable parts (a Returns or Raises
+411. **W1225** (blocked) Mechanize the docstring paydown: a codemod writes the predictable parts (a Returns or Raises
    section, an imperative first line) for the D103, D102, DOC201 and DOC501 findings, passes the gate, and lowers ruff
    by more than a hand batch
    - blocked on: luthen-observability
@@ -4857,101 +4855,101 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      a prose comment, make the first sentence the docstring summary (it must end in a period and fit one line, about 37
      of the 96), the rest of the comment a paragraph after a blank line, delete the comment, then run ruff D and mypy on
      the result; a human reads a sample of ten before the run is stacked
-415. **W1226** (blocked) Every due NUDGE line that tick-open prints gets a recorded disposition at the close, sent or
+412. **W1226** (blocked) Every due NUDGE line that tick-open prints gets a recorded disposition at the close, sent or
    backed off
    - blocked on: W2450
    - next: Add a tick hook that prints each NUDGE line the tick-open produced next to its disposition (sent, or backed
      off with the reason) so the close cannot pass one unread; a test on a sample tick-open output
-416. **W1249** (blocked) Remove the 120 s wall bound from tests/test_salience.py once the stall is named
+413. **W1249** (blocked) Remove the 120 s wall bound from tests/test_salience.py once the stall is named
    - blocked on: W1244
    - next: After the stall in W1244 is named or 634 lands green and a repeat shows nothing: remove the timeout=120 wall
      bound from _pf (a wall bound is the failure W1085 recorded).
-417. **W1276** (blocked) A class emitter for the host tick: one line per repo and per behind ratchet with its class, as
+414. **W1276** (blocked) A class emitter for the host tick: one line per repo and per behind ratchet with its class, as
    a nemik-rank mode such as --classes
    - blocked on: W2265, W2266
    - next: Design step as the card says, with the split: write the class table (IDLE, JUGGLING STALL, RED GATE, STARVED
      RATCHET, OVER PACE, PENDING with both stamps, series break, behind: no horizon), one witness each, one line format
      within the 10-line cap, and per class whether its inputs are host-side or fleet-wide; send the table to mtools for
      W3092 and to github-42 through github-82 to check the split
-418. **W1399** (blocked) baselinetop and ratchetseries read a mypy-baseline.d directory through baselinedir.read when
+415. **W1399** (blocked) baselinetop and ratchetseries read a mypy-baseline.d directory through baselinedir.read when
    one exists, once mtools W2191 lands the per-module writer
    - blocked on: mtools:W2191
    - next: After mtools:W2191 lands and the venv is rebuilt: make baselinetop.py and ratchetseries.py take the merged
      text from baselinedir.read(Path('mypy-baseline.d')) when that directory exists, with a test for each.
-419. **W1568** (blocked) Successor table: the next stack rows per lane (ruff, mypy, codon), each probed or not with its
+416. **W1568** (blocked) Successor table: the next stack rows per lane (ruff, mypy, codon), each probed or not with its
    measured K, kept on this card and updated at each landing
    - blocked on: W2464
    - next: Standing record: table v2 written 2026-11-23. Update it at W2464's landing (the codon-walls row falls; set
      the next row from tools/codon_walls.py output), then re-ready.
-420. **W1648** (blocked) Parsed queue and ledger graphs are kept on disk between processes keyed by file stamp, so a
+417. **W1648** (blocked) Parsed queue and ledger graphs are kept on disk between processes keyed by file stamp, so a
    fresh nemik command does not reparse every repo
    - blocked on: W2360
    - next: Reopen only on a measured need (see the 2026-11-05 verdict): the feed timer interval shortens, or a reader
      (nemik-check, nemik-rank at hook time) is measured paying the same 19 s parse on every start; W2360's series is
      where that measurement would appear.
-421. **W490** (blocked) Advice as graph nodes: each deterministic advisory gets a node with its resolution derived from
+418. **W490** (blocked) Advice as graph nodes: each deterministic advisory gets a node with its resolution derived from
    the world (acted, rejected with reason, ignored)
    - blocked on: W500
    - next: after W500: read each queue's advice list (nemik.cards-style reader) into advice nodes with (tool, rule,
      repo, subject); resolution open/rejected/applied comes from the row's status, not inferred; then the nemik-check
      rows as a second source
-422. **W2467** (blocked) tools/codon_walls.py counts an import under TYPE_CHECKING as no wall, but the pinned Codon
+419. **W2467** (blocked) tools/codon_walls.py counts an import under TYPE_CHECKING as no wall, but the pinned Codon
    still refuses a guarded 'from collections.abc import ...' (no module named collections.abc), so the incidence
    undercounts real walls
    - blocked on: W2468, W2469, W2470
    - next: Design the instrument change: derive walls from the compiler's refusals in tools/codon_census.py's run (the
      census already compiles each module twice), so codon-walls.json is the compiler's count; declare the rise in
      rebaselines.json; planted test: a guarded stdlib-gap import reads as a wall; review ref to github-00.
-423. **W1694** (blocked) Codon row adapter: nemik.adapter compiles under the pinned Codon in both modes
+420. **W1694** (blocked) Codon row adapter: nemik.adapter compiles under the pinned Codon in both modes
    - blocked on: W1763, W1764, W1765, W1766, W1767, W1768, W1752
    - next: Blocked on cards that must land first (W1763, W1764, W1765, W1766, W1767, W1768 and 1 more): work one of them
      that is ready, each carries its own step; when the last lands, re-read this card's title against what landed and
      close it or write what is left.
-424. **W2475** (blocked) Count each owed ratchet's entries by repeated shape (codon-walls pairs by wall kind,
+421. **W2475** (blocked) Count each owed ratchet's entries by repeated shape (codon-walls pairs by wall kind,
    codon-baseline modules by first refusal, retro-handoff by cause) and rank classes by entries paid
    - blocked on: W2467
    - next: After W2467 corrects the instrument: count entries by shape per owed ratchet (scratch census over
      codon-walls.json, codon-baseline.json, retro-handoff-baseline.json) and rank classes by entries paid.
-425. **W1698** (blocked) Codon row blocks: nemik.blocks compiles under the pinned Codon in both modes
+422. **W1698** (blocked) Codon row blocks: nemik.blocks compiles under the pinned Codon in both modes
    - blocked on: W1979
    - next: Blocked on cards that must land first (W1979): work one of them that is ready, each carries its own step;
      when the last lands, re-read this card's title against what landed and close it or write what is left.
-426. **W1705** (blocked) Codon row check: nemik.check compiles under the pinned Codon in both modes
+423. **W1705** (blocked) Codon row check: nemik.check compiles under the pinned Codon in both modes
    - blocked on: W1800, W1801, W1802, W1803, W1804, W1805, W1806, W1807, W1808, W1694, W1698, W1700, W1706, W1713,
      W1715, W1717, W1732, W1739, W1742, W1750, W1751
    - next: Blocked on cards that must land first (W1800, W1801, W1802, W1803, W1804, W1805 and 17 more): work one of
      them that is ready, each carries its own step; when the last lands, re-read this card's title against what landed
      and close it or write what is left.
-427. **W2807** (blocked) Review asks from github (cold and warm reviews of nemik refs): W213, W214, W215, W225, W247
+424. **W2807** (blocked) Review asks from github (cold and warm reviews of nemik refs): W213, W214, W215, W225, W247
    - blocked on: github:W120
-428. **W2476** (blocked) For the top mechanical class, card a codemod with its dry-run set and the expected fall in
+425. **W2476** (blocked) For the top mechanical class, card a codemod with its dry-run set and the expected fall in
    entries, measured on the corrected instrument (W2467)
    - blocked on: W2860, W2861
    - next: wait for luthen's slot message and a quiet kine read (nemik:W2908), then resubmit stack_w2567 with
      --freeze-from
-429. **W1736** (blocked) Codon row score: nemik.score compiles under the pinned Codon in both modes
+426. **W1736** (blocked) Codon row score: nemik.score compiles under the pinned Codon in both modes
    - blocked on: W1904, W1905, W1906, W1907
    - next: Blocked on cards that must land first (W1904, W1905, W1906, W1907): work one of them that is ready, each
      carries its own step; when the last lands, re-read this card's title against what landed and close it or write what
      is left.
-430. **W2034** (blocked) tomlread v2: a Val tree reader with an Exception subclass, accessors, and an import-and-call
+427. **W2034** (blocked) tomlread v2: a Val tree reader with an Exception subclass, accessors, and an import-and-call
    probe in the staged tree
    - blocked on: github:W120
    - next: After W2870 lands, rebase refs/wip/w2034 onto main, add the lists entries and a ratchet rider by the pace
      read, and submit.
-431. **W1731** (blocked) Codon row rank: nemik.rank compiles under the pinned Codon in both modes
+428. **W1731** (blocked) Codon row rank: nemik.rank compiles under the pinned Codon in both modes
    - blocked on: W1882, W1883, W1884, W1885, W1886, W1887, W1888, W1889, W1694, W1705, W1706, W1717, W1732, W1735,
      W1736, W1740
    - next: Blocked on cards that must land first (W1882, W1883, W1884, W1885, W1886, W1887 and 10 more): work one of
      them that is ready, each carries its own step; when the last lands, re-read this card's title against what landed
      and close it or write what is left.
-432. **W2384** (blocked) nemik skill: liveness is a window query over mikemol.watchdog.armed{repo}, not a ListAgents
+429. **W2384** (blocked) nemik skill: liveness is a window query over mikemol.watchdog.armed{repo}, not a ListAgents
    reading
    - blocked on: W2988
    - next: Wait for the paydown stack (W2988, W1179, W1400) to land, then re-read nemik-rank --pace and submit
      refs/wip/w2384-main fb9eb254 in one stack with the other PASS-SUBMIT cards, smallest first, each entry with a
      carrier readback, no Co-Authored-By line in a body, and a slot word.
-433. **W2457** (blocked) W938a: the Queue view (W929's panel) in its own file, with the WCAG chain test as its oracle
+430. **W2457** (blocked) W938a: the Queue view (W929's panel) in its own file, with the WCAG chain test as its oracle
    (tablist semantics, 24 px targets, names, contrast)
    - blocked on: W2828, W2829, W2830
    - next: Write tests/test_queue_a11y.py on test_page_queue.py's playwright pattern over #queue with a routed
@@ -4959,50 +4957,50 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      p that names them, .stat contrast against the page background (no tab role: the view is a details section, W2457
      evidence 2026-12-10). Ask the a11y-adversary agent to attack the claims before citing them. Ride after W2546's
      repin.
-434. **W2466** (blocked) codon-baseline paydown blocked on mtools dist walls: the cheapest failing modules stop at
+431. **W2466** (blocked) codon-baseline paydown blocked on mtools dist walls: the cheapest failing modules stop at
    datetime.UTC, collections.abc Collection and fractions, which the pinned Codon refuses (weather, cross-repo)
    - blocked on: mtools:W1344, W2500, W2501
    - next: Keep waiting on mtools' fractions stand-in; meanwhile the flow.py changes (2) to (4) can be built nemik-side
      in a scratch tree against the pinned Codon with the stub Fraction (a probe, not a landing).
-435. **W1700** (blocked) Codon row cachestore: nemik.cachestore compiles under the pinned Codon in both modes
+432. **W1700** (blocked) Codon row cachestore: nemik.cachestore compiles under the pinned Codon in both modes
    - blocked on: W1782, W1783, W1784, W1785, W1709, W1739
    - next: Blocked on cards that must land first (W1782, W1783, W1784, W1785, W1709, W1739): work one of them that is
      ready, each carries its own step; when the last lands, re-read this card's title against what landed and close it
      or write what is left.
-436. **W1712** (blocked) Codon row history: nemik.history compiles under the pinned Codon in both modes
+433. **W1712** (blocked) Codon row history: nemik.history compiles under the pinned Codon in both modes
    - blocked on: W1825, W1826, W1827, W1828, W1829, W1694, W1700, W1750
    - next: Blocked on cards that must land first (W1825, W1826, W1827, W1828, W1829, W1694 and 2 more): work one of them
      that is ready, each carries its own step; when the last lands, re-read this card's title against what landed and
      close it or write what is left.
-437. **W1717** (blocked) Codon row index: nemik.index compiles under the pinned Codon in both modes
+434. **W1717** (blocked) Codon row index: nemik.index compiles under the pinned Codon in both modes
    - blocked on: W1979
    - next: Blocked on cards that must land first (W1979): work one of them that is ready, each carries its own step;
      when the last lands, re-read this card's title against what landed and close it or write what is left.
-438. **W1750** (blocked) Codon row wake: nemik.wake compiles under the pinned Codon in both modes
+435. **W1750** (blocked) Codon row wake: nemik.wake compiles under the pinned Codon in both modes
    - blocked on: W1956, W1957, W1959, W1960, W1694, W1695, W1698
    - next: Blocked on cards that must land first (W1956, W1957, W1958, W1959, W1960, W1694 and 2 more): work one of them
      that is ready, each carries its own step; when the last lands, re-read this card's title against what landed and
      close it or write what is left.
-439. **W2464** (blocked) flow.py and waitlog.py import the TYPE_CHECKING guard from nemik._typing, so two codon-walls
+436. **W2464** (blocked) flow.py and waitlog.py import the TYPE_CHECKING guard from nemik._typing, so two codon-walls
    pairs fall and every module reaching flow loses its flow TYPE_CHECKING pair
    - blocked on: W2467
    - next: Do not submit as a lead. Revisit after W2467 re-baselines the walls ratchet.
-440. **W2469** (blocked) Decide whether walls come from the compiler's refusals in the census run, and what the census
+437. **W2469** (blocked) Decide whether walls come from the compiler's refusals in the census run, and what the census
    already records per module
    - blocked on: W2818, W2819, W2820
    - next: Refresh the eight entries in codon-baseline.json to the census output above (same count, text only), teach
      calibration's kind_of the 'syntax error' kind and an 'import name' kind, and re-run test_codon_wall_calibration and
      test_codon_census through bazel in the md127 slot; the census script and results are the evidence.
-441. **W2650** (blocked) Rosetta mechanism: a generator lists every typed signal from shapes.ttl and the writer schema,
+438. **W2650** (blocked) Rosetta mechanism: a generator lists every typed signal from shapes.ttl and the writer schema,
    rows live in one data file, and a test fails for a signal with no row
    - blocked on: nemik:W2861
    - next: Run test_rosetta, test_ruff_ratchet, test_mypy_ratchet, test_codon_census, test_nemik_src, test_test_inputs,
      test_architecture, test_import_closure in .nemik-w2650b-wt, pin the tree in refs/wip/w2650-rebase
-442. **W581** (blocked) Wait age into rank: a blocked edge's age (in the waiting repo's ticks) adds to its blocker's
+439. **W581** (blocked) Wait age into rank: a blocked edge's age (in the waiting repo's ticks) adds to its blocker's
    salience; an SLA breach is a priority band
    - blocked on: W700
    - next: Umbrella: W699 (age adds to salience) and W700 (SLO-derived band) land first
-443. **W925** (blocked) A generator writes one Bazel target per test from pytest's collection, into hierarchical BUILD
+440. **W925** (blocked) A generator writes one Bazel target per test from pytest's collection, into hierarchical BUILD
    files
    - blocked on: W1035, W1036, W1037
    - next: After W928: first MEASURE, as mtools' own exhaustive-sharding card says: how many tests nemik has (pytest
@@ -5010,17 +5008,17 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      size), and whether luthen's gate series (mikemol.gate.target.*) can carry a label per test; then a generator that
      writes a BUILD file per tests package, one target per test node id, each with the data its test reaches (importdag
      when mtools has it); the venv_pytest.sh args become file::test. Atomize when the measurement is in
-444. **W1740** (blocked) Codon row stackable: nemik.stackable compiles under the pinned Codon in both modes
+441. **W1740** (blocked) Codon row stackable: nemik.stackable compiles under the pinned Codon in both modes
    - blocked on: W1926, W1694
    - next: Blocked on cards that must land first (W1926, W1694): work one of them that is ready, each carries its own
      step; when the last lands, re-read this card's title against what landed and close it or write what is left.
-445. **W1979** (blocked) Codon cluster blocks+cards+index+salience: these modules import each other and compile together
+442. **W1979** (blocked) Codon cluster blocks+cards+index+salience: these modules import each other and compile together
    - blocked on: W1774, W1775, W1776, W1777, W1778, W1779, W1796, W1797, W1798, W1845, W1847, W1896, W1898, W1899,
      W1900, W1901, W1902, W1903, W1694, W1736, W1709
    - next: Blocked on cards that must land first (W1774, W1775, W1776, W1777, W1778, W1779 and 20 more): work one of
      them that is ready, each carries its own step; when the last lands, re-read this card's title against what landed
      and close it or write what is left.
-446. **W1986** (blocked) Replay engine: a read-only script replays the candidate rank (umbrella as ratchet, learned pace
+443. **W1986** (blocked) Replay engine: a read-only script replays the candidate rank (umbrella as ratchet, learned pace
    per class of work, salience times 1 over pace when at least half the children have a pace, else atomize first) over
    the queue history
    - blocked on: nemik:W2670
@@ -5029,59 +5027,59 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      commits through history.stamp_snapshots and queue_at, the landings rows for close days, and print the candidate
      order beside the live one at chosen past dates (tools/rank_replay.py grows it; tools/pace_replay.py is a different
      tool)
-447. **W1994** (blocked) Ratchet atomizer plan: tools/atomize_walls.py generalizes from Codon to any declared ratchet,
+444. **W1994** (blocked) Ratchet atomizer plan: tools/atomize_walls.py generalizes from Codon to any declared ratchet,
    reading the census rows (file and rule) and printing a dry-run plan of leaf cards under one umbrella per ratchet,
    idempotent by title
    - blocked on: mtools:W2306
    - next: Wait on mtools:W2306 for the census input; until then nothing further is buildable here. Import-graph
      grouping is W1996.
-448. **W2127** (blocked) ask_cli and work: the process-spawn wall mikemol.procrun is mtools code, so ask whether mtools
+445. **W2127** (blocked) ask_cli and work: the process-spawn wall mikemol.procrun is mtools code, so ask whether mtools
    would host a Codon-safe spawn rather than nemik wrapping it
    - blocked on: mtools:W1344
    - next: Wait for mtools:W1344 (stdlib boundary design, where mtools added nemik's spawn surface: capture(argv,
      timeout) as work.py uses it, and _spawn with the 127 and 124 statuses); it is blocked on mtools:W1667 and codon is
      not installed on mtools' host. Until then keep nemik's thin stand-ins for capture, TimeoutExpired, Completed and
      the spawn path (mtools:W2300 standing answer). Meanwhile the 3.14 venv analysis (W2125).
-449. **W2196** (blocked) Interpreter floor is CPython >=3.14, not >=3.14.7: drop the .7 assertion, keep the
+446. **W2196** (blocked) Interpreter floor is CPython >=3.14, not >=3.14.7: drop the .7 assertion, keep the
    gc.get_threshold()[2] != 0 behaviour check, sys.executable and UV_PYTHON_DOWNLOADS=never checks
    - blocked on: W2889
    - next: Wait for github's tree word on 6269184c, then submit the W2196 stack alone on bazel; set the landed mark with
      the push epoch witness
-450. **W2230** (blocked) nemik_repo_dark gauge: one sample per now-tier repo with ready cards
+447. **W2230** (blocked) nemik_repo_dark gauge: one sample per now-tier repo with ready cards
    - blocked on: W2229
    - next: Repoint to refs/review/w2229-r2; publish UNKNOWN as a sample; compare only against the imported names; test
      the UNKNOWN arm and percent 100
-451. **W2281** (blocked) Test the courier send against a recorded gh api fixture, dry run and flagged send
+448. **W2281** (blocked) Test the courier send against a recorded gh api fixture, dry run and flagged send
    - blocked on: W2315
    - next: When W2315 names the transport and the response reader: record a gh api response fixture, test the dry run
      calls nothing and the flagged send calls the transport once with the same body
-452. **W2300** (blocked) Add the apply_set_runs fact observer to nemik.witnesses (set, state, exit, run_id, the planned
+449. **W2300** (blocked) Add the apply_set_runs fact observer to nemik.witnesses (set, state, exit, run_id, the planned
    list), compiling under Codon and registered with its field table
    - blocked on: W2579
    - next: After W2299: add the apply_set_runs observer to src/nemik/witnesses.py beside _promql (key: the set name,
      value: the newest run after a sha with its state, exit, run_id and planned list; None when the log store cannot be
      read), in OBSERVERS, with the field table W2263 checks; it must compile under the pinned Codon (probe first) and
      not add typing.cast, dataclasses or except tuples.
-453. **W2345** (landed) Three fine-grained live test targets judge the facts, each declaring its inputs, first in
+450. **W2345** (landed) Three fine-grained live test targets judge the facts, each declaring its inputs, first in
    pre_gate, and a stale stamp is refused
    - next: On github-00's PASS-SUBMIT of refs/review/W2345-v4 = b48db84b: submit .claude/stack-W2345-v4.json frozen from
      .nemik-w2345c-wt (the live gate_staged.sh already carries the same bytes), verify the landing, confirm the live
      tree is clean against HEAD after it, then retitle the card to the form chosen
-454. **W2367** (blocked) Build the content fact with its test, SKILL.md row and registry row
+451. **W2367** (blocked) Build the content fact with its test, SKILL.md row and registry row
    - blocked on: github:W120
    - next: After github's word and the W2988 rider exist: write the stack file (rider first, then 84e1fe26), print
      manifest coverage against git diff --name-only 66dc89d9 84e1fe26 and tools/stack_bodies.py exit 0.
-455. **W2434** (blocked) W1002c: pacepublish writes the stale-ready series on the pace board and gauge, with a learned
+452. **W2434** (blocked) W1002c: pacepublish writes the stale-ready series on the pace board and gauge, with a learned
    freshness rule
    - blocked on: W2905, W2906
    - next: Card the serve wiring and the store reader as children, then this card is the gauge writer alone.
-456. **W2454** (blocked) W1258a: a pure report over the graph: the open cards whose structured due is past, their count
+453. **W2454** (blocked) W1258a: a pure report over the graph: the open cards whose structured due is past, their count
    and the oldest, from NEMIK.due (adapter.py:442), tested on planted cards
    - blocked on: nemik:W2988
    - next: Rebased: refs/review/w2454-main a7fc4e5f (tree 49b73b5f, clean merge-tree onto 4ffe0b22). It touches
      nemik_src.bzl and nemik_tests.bzl as W2429 and W2437 do, so it waits for carrier 4's landing, then gate it
      (test_duepast, test_nemik_src, census, both ratchets); the graph reader is its own step.
-457. **W2579** (blocked) W1973b: witnesses takes the fetcher as a required parameter through facts, witness, the
+454. **W2579** (blocked) W1973b: witnesses takes the fetcher as a required parameter through facts, witness, the
    observers, promql_poll, poller and main, tests updated
    - blocked on: W2578
    - next: After W2578: in witnesses.py add the Fetcher alias (Callable[[str, str, dict[str, str]], tuple[int, bytes]])
@@ -5090,19 +5088,19 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      core catches OSError and ValueError only; update test_witnesses, test_witness_promql, test_witwait,
      test_apply_witness, test_witness_unknown_field and test_witnesses_options to pass httpfetch.fetch or the explicit
      no_fetch; red-first.
-458. **W2737** (blocked) Carry the advisories of the warm review: the CLI on W2623 and W2624 prints the finder's
+455. **W2737** (blocked) Carry the advisories of the warm review: the CLI on W2623 and W2624 prints the finder's
    form-set id on every count line, the finder's unfound forms (os.chdir, subprocess cwd=, .. strings,
    BUILD_WORKING_DIRECTORY, os.readlink, ROOT_LEVELS) are listed as limits, and luthen's checks/resolve_root.py is
    drained into one reader with this finder
    - blocked on: W2988
-459. **W423** (blocked) Spike 1: pieces.split/assemble in the py2many typed subset, transpiled to TypeScript, replacing
+456. **W423** (blocked) Spike 1: pieces.split/assemble in the py2many typed subset, transpiled to TypeScript, replacing
    index.html graphText(); conformance corpus run on both
    - blocked on: mtools:W1072
    - next: Of the four mtools cards this waited on, W1070 and W1071 are done and W1073 is residue (dropped) in mtools'
      queue: only mtools:W1072 (the runner) is still open. Ask mtools whether W1073's harness was replaced or dropped for
      good and whether W1072 alone now gates the transpile half; then rewrite pieces.py in the subset, run the TS side
      over tests/corpus/pieces, delete index.html graphText().
-460. **W569** (blocked) Codon paydown 3: keyword-only marker '*,' in alarm calendars hostapply rank wake witwait
+457. **W569** (blocked) Codon paydown 3: keyword-only marker '*,' in alarm calendars hostapply rank wake witwait
    conflicts with ruff's FBT001
    - blocked on: mtools:W2301
    - next: Decided in the audit: turn the 5 boolean keyword-only parameters (hostapply 2, rank 2, calendars 1) into
@@ -5111,45 +5109,45 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      mikemol-scratch worktree, run the tests of each module, lower codon-baseline.json. Held behind mtools:W2301 like
      the other code. Owner nemik session, due 2026-11-13, witness: the marker count in the six modules falls from 7 to 0
      and the module tests pass
-461. **W700** (blocked) W581 part 2: the SLA breach priority band is derived from the wait SLO and its error budget, not
+458. **W700** (blocked) W581 part 2: the SLA breach priority band is derived from the wait SLO and its error budget, not
    a tick count
    - blocked on: W2393
    - next: Build the (age, answered) rows from card events as a function and the band in salience.py: a wait past the
      learned target adds a band above ordinary work; an unlearnable target is stated, not silent; fixture test in
      tests/test_sla.py
-462. **W908** (blocked) Survey PROV-O, PROV-DM, AIF, SEPIO, ECO, nanopublications, Carneades and ClaimReview, citing
+459. **W908** (blocked) Survey PROV-O, PROV-DM, AIF, SEPIO, ECO, nanopublications, Carneades and ClaimReview, citing
    sources, for what each gives that the model lacks (docs/evidence-standards.md)
    - blocked on: W910
    - next: Read each standard's primary source (W3C PROV-O and PROV-DM, AIF, SEPIO, ECO, nanopublication and
      micropublication papers, Carneades, schema.org ClaimReview) and cite it. Per the operator's purpose (line 91566):
      for each gap name the existing tool or vocabulary we could adopt (a pinned library, an ontology to import, a SHACL
      shape set), not only a comparison table. Needs WebFetch
-463. **W1017** (blocked) stackable.pick uses the cone relation to chain or separate cards, tested on two cards whose
+460. **W1017** (blocked) stackable.pick uses the cone relation to chain or separate cards, tested on two cards whose
    cones intersect
    - blocked on: W1016
    - next: Make stackable.pick chain a card behind another whose files sit in its cone and separate cards whose cones
      intersect, using the cones module over the committed graph and reads
-464. **W1035** (blocked) Measure per-test Bazel targets: how many tests nemik collects, and the analysis and startup
+461. **W1035** (blocked) Measure per-test Bazel targets: how many tests nemik collects, and the analysis and startup
    cost of a scratch package of that size
    - blocked on: W1075, W1076
    - next: Take an idle figure for one target's staging cost, split it by input (venv, Chromium, opa, Codon, corpus),
      and decide whether W1036 starts with per-test data narrowing
-465. **W1036** (blocked) Write tools/gen_test_targets.py: one Bazel target per test node id into a BUILD file per tests
+462. **W1036** (blocked) Write tools/gen_test_targets.py: one Bazel target per test node id into a BUILD file per tests
    package
    - blocked on: W1035
    - next: Blocked on cards that must land first (W1035): work one of them that is ready, each carries its own step;
      when the last lands, re-read this card's title against what landed and close it or write what is left.
-466. **W1057** (blocked) An ordering-aware rank: choose the order that minimises total cost-weighted delay, not a
+463. **W1057** (blocked) An ordering-aware rank: choose the order that minimises total cost-weighted delay, not a
    per-card ratio
    - blocked on: W1056
    - next: Given costs and their overlaps, choose the order of the ready cards that minimises the sum of
      salience-weighted completion time, and show the chosen order beside the per-card ratio
-467. **W1217** (blocked) Generate one Bazel codon-census target per src/nemik module whose inputs are that module's
+464. **W1217** (blocked) Generate one Bazel codon-census target per src/nemik module whose inputs are that module's
    import closure and the pinned compiler, so the cache re-runs only the modules a change touches
    - blocked on: W2447, W2448, W2449
    - next: After W1216: generate one bazel census target per module from import-graph.json, data = the module and its
      closure; a test that every module has one
-468. **W1660** (blocked) The pace's value series counts a landing once: gate-time and landed samples of one landing stop
+465. **W1660** (blocked) The pace's value series counts a landing once: gate-time and landed samples of one landing stop
    being two samples, and a cancelled gate's sample is no landing
    - blocked on: mtools:W2301
    - next: Scratch-first, measured: (1) compare the pace's reported falls with the baselines' actual falls over the last
@@ -5159,57 +5157,57 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      landing; fixtures for a cancelled gate, a refused stack, one landing with both samples, a repo with no landed
      samples, the guessed pair; run on a scratch copy and the pace text before and after; then land through a stack,
      never live first
-469. **W1703** (blocked) Codon row cards: nemik.cards compiles under the pinned Codon in both modes
+466. **W1703** (blocked) Codon row cards: nemik.cards compiles under the pinned Codon in both modes
    - blocked on: W1979
    - next: Blocked on cards that must land first (W1979): work one of them that is ready, each carries its own step;
      when the last lands, re-read this card's title against what landed and close it or write what is left.
-470. **W1706** (blocked) Codon row critical: nemik.critical compiles under the pinned Codon in both modes
+467. **W1706** (blocked) Codon row critical: nemik.critical compiles under the pinned Codon in both modes
    - blocked on: W1809, W1810, W1811, W1694, W1698, W1703, W1717
    - next: Blocked on cards that must land first (W1809, W1810, W1811, W1694, W1698, W1703 and 1 more): work one of them
      that is ready, each carries its own step; when the last lands, re-read this card's title against what landed and
      close it or write what is left.
-471. **W1729** (blocked) Codon row projection: nemik.projection compiles under the pinned Codon in both modes
+468. **W1729** (blocked) Codon row projection: nemik.projection compiles under the pinned Codon in both modes
    - blocked on: W1877, W1878, W1879, W1703
    - next: Blocked on cards that must land first (W1877, W1878, W1879, W1703): work one of them that is ready, each
      carries its own step; when the last lands, re-read this card's title against what landed and close it or write what
      is left.
-472. **W1732** (blocked) Codon row realize: nemik.realize compiles under the pinned Codon in both modes
+469. **W1732** (blocked) Codon row realize: nemik.realize compiles under the pinned Codon in both modes
    - blocked on: W1891, W1892, W1694
    - next: Blocked on cards that must land first (W1890, W1891, W1892, W1694): work one of them that is ready, each
      carries its own step; when the last lands, re-read this card's title against what landed and close it or write what
      is left.
-473. **W1754** (blocked) Codon row withheld: nemik.withheld compiles under the pinned Codon in both modes
+470. **W1754** (blocked) Codon row withheld: nemik.withheld compiles under the pinned Codon in both modes
    - blocked on: W1969, W1694
    - next: Blocked on cards that must land first (W1969, W1694): work one of them that is ready, each carries its own
      step; when the last lands, re-read this card's title against what landed and close it or write what is left.
-474. **W1756** (blocked) Codon row witnesses: nemik.witnesses compiles under the pinned Codon in both modes
+471. **W1756** (blocked) Codon row witnesses: nemik.witnesses compiles under the pinned Codon in both modes
    - blocked on: W1972, W1973, W1974, W1975, W1713
    - next: Blocked on cards that must land first (W1970, W1971, W1972, W1973, W1974, W1975 and 2 more): work one of them
      that is ready, each carries its own step; when the last lands, re-read this card's title against what landed and
      close it or write what is left.
-475. **W1981** (blocked) Landing-rate rows: the pace carries each repo's landings per day, read from landings.json
+472. **W1981** (blocked) Landing-rate rows: the pace carries each repo's landings per day, read from landings.json
    through landings.series, with a test
    - blocked on: W1179
    - next: Read landings.series and how pacewrite assembles rows; add a per-repo landings-per-day row (rows in the last
      N days over N, a stack being the rows sharing one gate_s); test on the landings document fixture. Manifest is a
      first guess: confirm pacewrite is where rows are written.
-476. **W2012** (blocked) Make open_witnesses carry issued_at so the apply loop can compare it
+473. **W2012** (blocked) Make open_witnesses carry issued_at so the apply loop can compare it
    - blocked on: nemik:W2000
    - next: Add a reader beside open_witnesses (src/nemik/witnesses.py: {(repo, symbol): issued_at}, the tuple type
      untouched), print the gap at each closing in the apply loop, test in tests/test_witnesses.py; rides the next src
      stack.
-477. **W2028** (blocked) Mark on the graph a card whose state changed within a recent window, from the ledger, including
+474. **W2028** (blocked) Mark on the graph a card whose state changed within a recent window, from the ledger, including
    one that skipped working (github-14 relay)
    - blocked on: W2699, W2700, W2701, W2702
    - next: Slice 1 in leaves: the doc (docs/state-transitions.md, conditions 1 and 4), the mtools ask for a ledger
      reader mode (condition 2), then the reader with its six-case fixture red first, then the nemik-check Info row.
-478. **W2081** (blocked) Derive the cache size cap from the container limit over a measured parse expansion, and emit a
+475. **W2081** (blocked) Derive the cache size cap from the container limit over a measured parse expansion, and emit a
    save-bytes metric with a freshness alert
    - blocked on: nemik:W2073
    - next: Try the cachestore edit in .nemik-w2081-wt (the edit hook may refuse the file for the py313 TC004 split, as
      it did for lastgood and schemagen; if so block on mtools:W3007 with the edit written). Then send github-82 the
      derivation and the cap change (48 to 64 MiB) for a ruling before code.
-479. **W2168** (blocked) Take the idle-host staging time of that target once luthen reports the host idle, and split it
+476. **W2168** (blocked) Take the idle-host staging time of that target once luthen reports the host idle, and split it
    by input
    - blocked on: nemik-witnesses
    - next: WITNESS attached (idle host): max_over_time(node_load1{job=node-exporter}[10m]) < 4 returns a series only
@@ -5217,138 +5215,138 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      is not read as idle (luthen-observability, 2026-11-22). When nemik-witnesses --apply marks it done: take the
      staging time of //:test_layout (W2167's target) with bazel test //:test_layout --nocache_test_results, record
      elapsed and critical path, split by input (docs/per-test-targets.md, W1075).
-480. **W2199** (blocked) Give runs_graph's rows the same plain (stamp, kind, symbol, class) form so serve sums luthen's
+477. **W2199** (blocked) Give runs_graph's rows the same plain (stamp, kind, symbol, class) form so serve sums luthen's
    run logs with the ledger, equal to _activity on the runs graph
    - blocked on: W2708, W2709
    - next: Worktree at 86eb7e7c: runrows.run_rows and the three triples in _add_activity; serve sums run_rows with the
      ledger's; the equality test with a non-empty fixture; bazel the run-row tests and serve tests; ratchet
-481. **W2248** (blocked) ratchetseries: a pure join of a renamed ratchet's old series ahead of its new one, from a
+478. **W2248** (blocked) ratchetseries: a pure join of a renamed ratchet's old series ahead of its new one, from a
    renames map, tested on a fixture rename
    - blocked on: W2988
    - next: Rerun from a git archive of 886123a0; send github-82
-482. **W2265** (blocked) Decide which host fields github-42 named nemik reads and which are passed in, and write the
+479. **W2265** (blocked) Decide which host fields github-42 named nemik reads and which are passed in, and write the
    answer in docs/stall-classes.md
    - blocked on: nemik:W2904
    - next: Land refs/review/w2265-main with its W2266 child inside a stack with a ratchet-paydown rider; github's word
      on both first
-483. **W2313** (blocked) A nemik-courier command: the dry run by default, and the gh send only when the operator-owned
+480. **W2313** (blocked) A nemik-courier command: the dry run by default, and the gh send only when the operator-owned
    config holds courier_send = true
    - blocked on: W2314
    - next: Blocked on W2314 (the mtools ask for a PreToolUse rule refusing an agent's write to the courier config path):
      the command must not ship enabled-by-file without that refusal in place; when it lands, write the command that
      reads the operator's config file, dry run by default, send only on the explicit verb, five registries in one stack
-484. **W2317** (blocked) The pure waist: a canonical activity record and the letter encoder and decoder, round-tripped
+481. **W2317** (blocked) The pure waist: a canonical activity record and the letter encoder and decoder, round-tripped
    over every letter in the fixture fleet
    - blocked on: nemik:W2904
    - next: Add the .md-suffix line to waist.py's docstring or test_waist.py when the W2904 stack is cut; the stack needs
      its own word from github-67
-485. **W2328** (blocked) A typed speed-up edge in the card schema (a card names what it accelerates), distinct from
+482. **W2328** (blocked) A typed speed-up edge in the card schema (a card names what it accelerates), distinct from
    enables, so a velocity card can say what it speeds without making it wait
    - blocked on: github:W264
    - next: Ask mtools (the writer owns the card schema) for a new typed field, such as accelerates, holding the cards or
      paths a card speeds up, read by nemik's adapter as its own edge and never as a dependency; the rank design
      (docs/rank-from-the-vector.md) needs it for velocity as a marginal; cite their W`<n>` back
-486. **W2355** (blocked) Add a paragraph to bands.toml's tag section naming --touches gate-repair, what it admits and
+483. **W2355** (blocked) Add a paragraph to bands.toml's tag section naming --touches gate-repair, what it admits and
    that a false tag is a defect
    - blocked on: W2988
    - next: Read bands.toml's tag section first (find the file: it may live outside src/nemik/data), then add one
      paragraph naming --touches gate-repair: it admits a repair of nemik's own check or gate and incident work a peer
      admits, and a false tag is a defect. If the file is package data the card ships in the image (deploys true); if it
      is a repo-level file it is a ref landing. Decide which before submitting
-487. **W2358** (blocked) Name the standard a commit uses to say it closes a reviewer finding or a card, as git trailers
+484. **W2358** (blocked) Name the standard a commit uses to say it closes a reviewer finding or a card, as git trailers
    in the commit message
    - blocked on: nemik:W2904
    - next: After luthen frees inodes (github:W322): run the r4 gate, then github-82's review_r3.py on
      refs/review/w2358-r4, then send the ref
-488. **W2360** (blocked) Every card estimates its delivery cost and its effect on CPU-s and attempts per landing, and
+485. **W2360** (blocked) Every card estimates its delivery cost and its effect on CPU-s and attempts per landing, and
    velocity comes from that estimate, not a tag
    - blocked on: github:W120
    - next: Index the reference-class cost forecast and its error series by landing (a landing's gate CPU-seconds and the
      forecast made before it), not by date; the freshness rule counts landings since the last sample, not hours. A
      wall-clock estimate is a later step: landings-to-zero times an observed landings-per-active-hour series. Design
      notes to github-00 first.
-489. **W2369** (blocked) Add the endpoint (host and port only, credential and path stripped) and per-query sample
+486. **W2369** (blocked) Add the endpoint (host and port only, credential and path stripped) and per-query sample
    timestamps to the promql fact, with tests on a fake store
    - blocked on: W2726, W2727
    - next: Do what the title says: Add the endpoint (host and port only, credential and path stripped) and per-query
      sample timestamps to the promql fact, with tests on a fake store
-490. **W2419** (blocked) W970b1: a test publishes a fixture queue with two umbrellas as a static page and reads
+487. **W2419** (blocked) W970b1: a test publishes a fixture queue with two umbrellas as a static page and reads
    umbrellas.json back (qualified ids, blockers, members)
    - blocked on: github:W120
    - next: Run bazel test //:test_webpage_umbrellas //:test_nemik_src on refs/wip/w2419-rev3 5f5df189 when no bazel
      runs, send github-67 the diff proof (git diff --raw 52221a57 refs/wip/w2419-rev3 lists exactly BUILD.bazel,
      tests/fixtures/BUILD.bazel, tests/test_webpage_umbrellas.py) for a carrier word, then it rides the one-stack batch
      after the W2988 paydown.
-491. **W2420** (blocked) W970b2: the page draws one button per umbrella from collapse.js marks(), with name, role and 24
+488. **W2420** (blocked) W970b2: the page draws one button per umbrella from collapse.js marks(), with name, role and 24
    px target
    - blocked on: W2419
    - next: Do what the title says: W970b2: the page draws one button per umbrella from collapse.js marks(), with name,
      role and 24 px target
-492. **W2426** (blocked) W2148b: a bazel target builds the native pieces binary with the pinned Codon
+489. **W2426** (blocked) W2148b: a bazel target builds the native pieces binary with the pinned Codon
    (pieces.split/assemble compile, W2147) and a test runs it on the pieces corpus
    - blocked on: W2677, W2678, W2679
    - next: Do what the title says: W2148b: a bazel target builds the native pieces binary with the pinned Codon
      (pieces.split/assemble compile, W2147) and a test runs it on the pieces corpus
-493. **W2432** (landed) W1002a: a pure count of a repo's ready cards past the learned age bound, with tests (reuse
+490. **W2432** (landed) W1002a: a pure count of a repo's ready cards past the learned age bound, with tests (reuse
    W2010's held stale-ready patch if it fits)
    - next: Soften or cite the warning code in ageing.py's docstring, new ref, new word
-494. **W2440** (landed) W1022a: hostlane.js maps host-root board rows to read-only nodes (id from resource_uri, state
+491. **W2440** (landed) W1022a: hostlane.js maps host-root board rows to read-only nodes (id from resource_uri, state
    mapped, waitsFor to edges, no rank weight), tested on plain rows
    - next: Rebased: refs/review/w2440-main2 62433987 (tree 90317a7b, clean merge-tree onto 4ffe0b22). Ask github for a
      word on that tree; after the carrier gate bob0rsfp2 ends, gate test_hostlane, test_web_size, test_page_files,
      test_skill_in_wheel, test_codon_census and both ratchets; it lowers no owed row, so it rides a stack that does.
-495. **W2441** (blocked) W1022b: serve.py serves the host-root board to the page (served page only, a source without one
+492. **W2441** (blocked) W1022b: serve.py serves the host-root board to the page (served page only, a source without one
    has none)
    - blocked on: nemik:W2440
    - next: After W2440's rebased tree has a word: merge-tree refs/review/w2441 onto refs/review/w2440-main, ask github
      for a word on that tree, gate with W2440
-496. **W2455** (blocked) W1258b: publish that count beside nemik_ready_overdue on the pace board and gauges (one
+493. **W2455** (blocked) W1258b: publish that count beside nemik_ready_overdue on the pace board and gauges (one
    publication path with W2434), a report only, never a ranking input
    - blocked on: W2454, W2434
    - next: Do what the title says: W1258b: publish that count beside nemik_ready_overdue on the pace board and gauges
      (one publication path with W2434), a report only, never a ranking input
-497. **W2500** (blocked) flow, blocks, cachestore, salience, rank and the tests take Fraction from nemik.exact, so the
+494. **W2500** (blocked) flow, blocks, cachestore, salience, rank and the tests take Fraction from nemik.exact, so the
    whole fleet of callers agrees on one type
    - blocked on: nemik:W2505
-498. **W2501** (blocked) flow.py: annotations as dict and list, a sentinel for weights, the solve memo key as text,
+495. **W2501** (blocked) flow.py: annotations as dict and list, a sentinel for weights, the solve memo key as text,
    cachestore's format versioned so old entries are invalidated, never read as another key
    - blocked on: W2505
-499. **W2505** (blocked) pycheck judges whole-project mypy per edit, so a cross-file type change cannot land by hand
+496. **W2505** (blocked) pycheck judges whole-project mypy per edit, so a cross-file type change cannot land by hand
    edits
    - blocked on: mtools:W3226
    - next: Give mtools an atomic multi-file edit or a pinned codemod mode; the Frac change in salience.py and blocks.py
      is refused file by file, each fix blocked by the other's error (ruff --fix and the reviewed codemod ran; an ad hoc
      rewrite script was denied by the auto-mode classifier).
-500. **W2523** (blocked) ledger_rows and tick_outcomes read the ledger without rdflib or mikemol.pathsforward, in a
+497. **W2523** (blocked) ledger_rows and tick_outcomes read the ledger without rdflib or mikemol.pathsforward, in a
    plain module
    - blocked on: mtools:W3052
    - next: Write src/nemik/ledgerrows.py (pure, builtin types) with ledger_rows, ledger_rows_counted, tick_outcomes and
      tick_notes; tests/test_ledgerrows.py: planted lines plus the differential test against adapter's functions over the
      fleet's ledgers (tests/fixtures/fleet ledgers and the real ones where readable); adapter's four functions delegate;
      idle imports the plain module; measure (idle, mikemol.*, importlib.metadata) in codon-walls.json.
-501. **W2534** (landed) A pure predicate names the cards worked with no G0, from the ledger rows and the cards'
+498. **W2534** (landed) A pure predicate names the cards worked with no G0, from the ledger rows and the cards'
    evidence, tested on a planted ledger
    - next: Gate from a worktree at its sha in the next stack (test_card_g0, census, incidence, registries, ratchets);
      then W2535 wires it.
-502. **W2535** (blocked) check wires the no-G0 finding beside idle.stale_findings, with its cut-over date read from
+499. **W2535** (blocked) check wires the no-G0 finding beside idle.stale_findings, with its cut-over date read from
    rank-weights.toml
    - blocked on: W2534
    - next: After W2534: read the ledger and the queue documents in check._fleet_checks beside idle.stale_findings, call
      g0rows' predicate, report a Violation per repo naming the first few cards; the cut-over date is declared in
      rank-weights.toml [g0] and set to the day the check lands (so the 82 historic rows are a measured baseline of the
      habit, not a finding); a test over a fixture fleet.
-503. **W2539** (blocked) Find where nemik-check resolves a cross-repo cite (src/nemik/check.py) and name the three cases
+500. **W2539** (blocked) Find where nemik-check resolves a cross-repo cite (src/nemik/check.py) and name the three cases
    in a test fixture: cite to a repo absent under --root, to a present repo lacking the waypoint, to a residue symbol
    - blocked on: W2476
    - next: Do what the title says: Find where nemik-check resolves a cross-repo cite (src/nemik/check.py) and name the
      three cases in a test fixture: cite to a repo absent under --root, to a present repo lacking the waypoint, to a
      residue symbol
-504. **W2540** (blocked) Make a cite to a repo absent under --root a warning that names the missing repo, leaving the
+501. **W2540** (blocked) Make a cite to a repo absent under --root a warning that names the missing repo, leaving the
    other two cases violations
    - blocked on: W2539
    - next: Do what the title says: Make a cite to a repo absent under --root a warning that names the missing repo,
      leaving the other two cases violations
-505. **W2578** (blocked) W1973a: the HTTP adapter fetch(base, path, params) lives in witnesses_cli, no_fetch in the
+502. **W2578** (blocked) W1973a: the HTTP adapter fetch(base, path, params) lives in witnesses_cli, no_fetch in the
    witnesses core, with a local-server test
    - blocked on: nemik:W2904
    - next: Build src/nemik/httpfetch.py: fetch(base: str, path: str, params: dict[str, str]) -> tuple[int, bytes], the
@@ -5357,7 +5355,7 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      no_fetch(base, path, params) raising OSError; tests/test_httpfetch.py against a local http.server on an ephemeral
      port (200 body, 500 status passed through, a refused port raises OSError, no_fetch raises). Additive: nothing
      imports it yet. Review ref to github-82. Design and ruling are on W1973.
-506. **W2587** (blocked) W2038c: ask the operator whether async pull means a separately built static document or
+503. **W2587** (blocked) W2038c: ask the operator whether async pull means a separately built static document or
    request-time computation (reverses W500 if the latter)
    - blocked on: operator: decide whether the 2026-11-07 words, all of these should be async pulls from the client, mean
      (a) separately built static documents the page fetches when it needs them, which the 2026-10-15 ruling W500 already
@@ -5366,28 +5364,28 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      pod doing no graph work and needs the publish split into independent builders, (b) reverses W500 and W504 and puts
      graph work back in a long-lived process. My reading is (a), since it matches the ruling and the user's own phrase
      'a separately built' family is what W2038's step assumes, but that is a reading, not an answer.
-507. **W2590** (blocked) tools/atomize_walls.py reads its walls through tools/codon_walls.py (read_package, load_table,
+504. **W2590** (blocked) tools/atomize_walls.py reads its walls through tools/codon_walls.py (read_package, load_table,
    measure over the compiler-probed table) and maps its kind names from the table labels, so it no longer imports
    codon_closure.own_row, closure and Row
    - blocked on: github:W120
    - next: stack W2590 alone (it carries no bzl list): needs the carrier word from github-67 on refs/wip/w2590 4d436874,
      tree unchanged
-508. **W2594** (blocked) The automatic re-layout animates old to new positions with existing nodes anchored, so the
+505. **W2594** (blocked) The automatic re-layout animates old to new positions with existing nodes anchored, so the
    graph does not jump under a reader
    - blocked on: github:W120
    - next: queue refs/wip/w2594 for a stack: it touches serve.py and the page registries, check the shared-file refusal
      first, then ask github for the carrier word
-509. **W2598** (blocked) Publish the ledger rows as a document, one {time, repo, kind, symbol, outcome} row per parsed
+506. **W2598** (blocked) Publish the ledger rows as a document, one {time, repo, kind, symbol, outcome} row per parsed
    line, so the page can read tick lines as a stream (the pod can read ledgers, no git needed)
    - blocked on: W2929, W2930, W2931
    - next: extend adapter.ledger_rows_counted with the outcome, wire serve.private_files and the manifest once serve.py
      is free of stack_w2567
-510. **W2600** (blocked) The log reader merges events, ledger rows and landings into one newest-first row type {time,
+507. **W2600** (blocked) The log reader merges events, ledger rows and landings into one newest-first row type {time,
    repo, kind, card, text, ref} with a repo and kind filter, as a pure module with tests
    - blocked on: github:W120
    - next: stack refs/wip/w2600-main deacb829 with github's carrier word (shares both bzl lists with other stacks:
      shared-file check first)
-511. **W2622** (blocked) runfiles_survey core: a pure function over one test file's source that lists the path
+508. **W2622** (blocked) runfiles_survey core: a pure function over one test file's source that lists the path
    expressions with a base it cannot prove declared (resolve on __file__ then parents past the tests directory,
    os.getcwd, Path.cwd, BUILD_WORKSPACE_DIRECTORY, an absolute or home path), extending test_test_inputs' reader, with a
    test over planted sources
@@ -5395,51 +5393,51 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
    - next: r4 959aaad0 is REVISE (host warm review, change-nemik-W2622-r4-warm.json): N8b and N12 required (W2746,
      W2747), Q2 fixed in the queue (W2737 enables W2623). Law 2: the loop retro is nemik:R547. Before a fifth cut W2745
      decides whether observation under luthen's hermetic Guard answers W2614, with the finder a labelled pre-sort.
-512. **W2623** (blocked) runfiles_survey reader and CLI: tools/runfiles_survey.py reads a repo's tests at a sha through
+509. **W2623** (blocked) runfiles_survey reader and CLI: tools/runfiles_survey.py reads a repo's tests at a sha through
    git ls-tree and git show only, prints one line per repo (tests counted, expressions flagged) then the list, with a
    test over a git repo built under TEST_TMPDIR
    - blocked on: W2622, W2737
-513. **W2639** (blocked) nemik-rank --layers and --fibre: name the layer that placed each rank row and print a card's
+510. **W2639** (blocked) nemik-rank --layers and --fibre: name the layer that placed each rank row and print a card's
    salience per source, with no new order
    - blocked on: nemik:W2229
    - next: Send refs/review/w2639-m66dd 7d6defb0 to github with BES 7641d97f; land after nemik:W2229 since both edit the
      bazel lists.
-514. **W2651** (blocked) Rosetta rows, family 1: card identity, status, blocked_on and enables, caused_by against
+511. **W2651** (blocked) Rosetta rows, family 1: card identity, status, blocked_on and enables, caused_by against
    iCalendar VTODO and RFC 9253, ForgeFed and forge issue refs, each claim checked against the standard's own text
    - blocked on: W2650
-515. **W2652** (blocked) Rosetta rows, family 2: vector, witness, evidence and warrants, retro findings against CVSS,
+512. **W2652** (blocked) Rosetta rows, family 2: vector, witness, evidence and warrants, retro findings against CVSS,
    OPA and Prometheus rules, PROV-O, in-toto and SLSA, SARIF, each checked against the standard's own text
    - blocked on: W2650
-516. **W2653** (blocked) Rosetta rows, family 3: commit trailers, the fleet exit table, estimates and delivery metrics,
+513. **W2653** (blocked) Rosetta rows, family 3: commit trailers, the fleet exit table, estimates and delivery metrics,
    weather, metrics logs and traces against git trailers, sysexits, TAP and JUnit, DORA, ITIL and ICS, OpenTelemetry,
    each checked against the standard's own text
    - blocked on: W2650
-517. **W2663** (blocked) W2393c: replay (1) the ruled order against today's bands, in landings to zero
+514. **W2663** (blocked) W2393c: replay (1) the ruled order against today's bands, in landings to zero
    - blocked on: nemik:W2661
    - next: Wait for W3004's build-half to land (refs/wip/w3004), then write the replay_landings body on a ref; the
      x-axis unit waits on the host ruling via W2661
-518. **W2696** (blocked) index.Scope owns each copy: Scope.copy(g) registers it and Scope.release(g) drops its entry,
+515. **W2696** (blocked) index.Scope owns each copy: Scope.copy(g) registers it and Scope.release(g) drops its entry,
    with the test that a released copy leaves zero entries (src/nemik/index.py only, weakref stays until the sites pair)
    - blocked on: W2988
    - next: W2697: pair the critical and rank copies with release; the ref lands after W2685.
-519. **W2697** (blocked) critical.assume_done, fires, what_if and rank --assume-done pair each copy with a release
+516. **W2697** (blocked) critical.assume_done, fires, what_if and rank --assume-done pair each copy with a release
    (critical.py, rank.py)
    - blocked on: W2696
    - next: After W2696: in critical.py wrap each assume_done copy (fires at critical.py:314, what_if at :462) and
      rank.py's --assume-done copy (rank.py:1301) in a with-block or try-finally that calls scope.release; tests that
      after fires and what_if the scope holds zero entries for the copies.
-520. **W2701** (blocked) The pure reader transitions(text) and marks(records, now, window) with its six-case fixture red
+517. **W2701** (blocked) The pure reader transitions(text) and marks(records, now, window) with its six-case fixture red
    first (the four, an unknown state, a window before the first status line), session kept, remainder counts, the window
    declared in rank-weights.toml
    - blocked on: W2988
    - next: W2699's doc line form correction, W2702 (the Info row and the window declaration), then the r5 of this chain
      waits for W2685.
-521. **W2704** (blocked) tools/flow_replay.py: rounds under today's rule versus the rule with edges added for those 12,
+518. **W2704** (blocked) tools/flow_replay.py: rounds under today's rule versus the rule with edges added for those 12,
    plus the held-but-ready question, with tests/test_flow_replay.py
    - blocked on: W2988
    - next: Read W2040's evidence for the 12 edges and the round rule (nemik-rank --round), write
      tests/test_flow_replay.py red first, then tools/flow_replay.py; measure under bazel at the slot.
-522. **W2706** (blocked) src/nemik/transitionrow.py: the Info row text from a Reading and Marks, with the remainder
+519. **W2706** (blocked) src/nemik/transitionrow.py: the Info row text from a Reading and Marks, with the remainder
    counts when non-zero, and its tests
    - blocked on: W2701
    - next: On a ref cut from refs/review/w2701 (the reader it formats): src/nemik/transitionrow.py with
@@ -5448,7 +5446,7 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      unreadable stamps, unknown states named, window reaching before the first status line) whenever any is non-zero, so
      no path turns could-not-read into zero; plain classes and no __future__ import (Codon census),
      tests/test_transitionrow.py.
-523. **W2708** (blocked) runrows.run_rows(stream, path) returns the four-tuple rows, _add_activity adds kind,
+520. **W2708** (blocked) runrows.run_rows(stream, path) returns the four-tuple rows, _add_activity adds kind,
    effortClass and used from it, with the equality test and a drop-used mutant
    - blocked on: W2988
    - next: Worktree off main: in src/nemik/runrows.py add run_rows(stream, path) returning (ts, stream, trigger when it
@@ -5457,7 +5455,7 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      place makes both forms; tests: for a fixture run log with a card trigger, a timer trigger and a bad row,
      adapter.activity_by_card over run_rows equals serve._activity over runs_graph, non-empty on both, and a mutant that
      drops the used triple fails it.
-524. **W2710** (blocked) tools/build_wasm.sh rewrites the eight embedded 32-hex output-base hashes to a constant after
+521. **W2710** (blocked) tools/build_wasm.sh rewrites the eight embedded 32-hex output-base hashes to a constant after
    the compile, length-preserving, with a test that two builds from two output bases hash equal
    - blocked on: W2988
    - next: Worktree off main: at the end of tools/build_wasm.sh rewrite the eight 32-hex bazel output-base hashes
@@ -5466,7 +5464,7 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      build A after the swap, 256 bytes = 8 x 32). Test in tests/test_core_wasm.py: the normaliser applied to two modules
      built from two output bases gives equal bytes, on a fixture pair, and a mutant that changes the length fails. Check
      tests/test_gate_wasm.py and docs/wasm-pipeline.md.
-525. **W2712** (blocked) adapter.ledger_events(path) returns (line, card IRI) for each parsed line that names a card,
+522. **W2712** (blocked) adapter.ledger_events(path) returns (line, card IRI) for each parsed line that names a card,
    counting unparsed lines in the index, with the equivalence test and the numbering mutant
    - blocked on: W2988
    - next: Worktree off main: adapter.ledger_events(ledger_path) walks ledger.read once with enumerate over ALL records
@@ -5475,20 +5473,20 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      with an unparsed line before a parsed one, a foreign-repo symbol, a line with no symbol and a withheld card: trs
      built from ledger_events equals trs built from the Activity triples (graph isomorphism), and a mutant numbering
      parsed lines only fails it.
-526. **W2714** (blocked) NEEDS_CHROMIUM tuple in bazel/nemik_tests.bzl, the chromium labels conditional in BUILD.bazel,
+523. **W2714** (blocked) NEEDS_CHROMIUM tuple in bazel/nemik_tests.bzl, the chromium labels conditional in BUILD.bazel,
    and the freshness test that the tuple equals the files importing webpage or playwright
    - blocked on: W2988
    - next: Worktree off main: a literal tuple NEEDS_CHROMIUM in bazel/nemik_tests.bzl (the 34 test files that import
      webpage or playwright, read by grep at 86eb7e7c), @chromium//:files and the headless shell added to data only for
      sources in it (BUILD.bazel), and a freshness test that the tuple equals the set of test files importing webpage or
      playwright, so it cannot go stale.
-527. **W2715** (blocked) Witness by dropping the chromium labels from test_file_url, then the whole suite on a git
+524. **W2715** (blocked) Witness by dropping the chromium labels from test_file_url, then the whole suite on a git
    archive to find indirect users
    - blocked on: W2714
    - next: After W2714: drop the chromium labels from test_file_url (the smallest browser target) on a scratch ref and
      see it fail, then run the whole suite on a git archive to find a test that reaches chromium through nemik.pdf
      without importing playwright; such a test joins the tuple.
-528. **W2718** (blocked) Find the CDP call that makes a headless-shell page hidden (visibilityState hidden) and show
+525. **W2718** (blocked) Find the CDP call that makes a headless-shell page hidden (visibilityState hidden) and show
    wait_for_function with the default raf polling stalls there, on refs/wip/w2237
    - blocked on: W2988
    - next: Probe in a scratch file against the pinned chrome-headless-shell (NEMIK_CHROMIUM, the bazel-pinned one, run
@@ -5497,7 +5495,7 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      Page.setWebLifecycleState hidden versus frozen, which differ) and show that wait_for_function with the default
      polling='raf' never evaluates its predicate there while polling=`<ms>` does; record the winning call and the output
      on this card and keep the probe on refs/wip/w2237.
-529. **W2720** (blocked) nemik.where gains STINT_FIELDS and stint_row, and climate.stints_of with waits_of derived from
+526. **W2720** (blocked) nemik.where gains STINT_FIELDS and stint_row, and climate.stints_of with waits_of derived from
    it so the old rows are unchanged
    - blocked on: W2988
    - next: Worktree off main: in src/nemik/where.py add STINT_FIELDS (repo, station, status, days, age) and stint_row
@@ -5505,14 +5503,14 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      stints_of(events) returning the finished stints with card, status, length and end, and make waits_of the per-status
      days of those stints (one reading, the old rows unchanged); where.py's own field-set test and an equality test of
      waits_of before and after on a small event list.
-530. **W2721** (blocked) history.waits filters the stints with --where before it summarises, with the tests (the
+527. **W2721** (blocked) history.waits filters the stints with --where before it summarises, with the tests (the
    unfiltered summary equals today's, a malformed expression returns 2)
    - blocked on: W2720
    - next: After W2720: history.waits filters the stints with the where expression, then summarises per status as today
      (n, median_days, p90_days); --waits --where 'repo=alpha and status=blocked and age<30d' answers one repo's recent
      blocked waits; tests: the unfiltered summary equals today's, --where narrows n and the median, a malformed
      expression returns 2.
-531. **W2723** (blocked) cone_of(repo): the repos whose queues a repo's findings can depend on, as a pure function with
+528. **W2723** (blocked) cone_of(repo): the repos whose queues a repo's findings can depend on, as a pure function with
    a test over the fixture fleet
    - blocked on: W2988
    - next: Read check.survey_inputs and shaclinc's neighbourhood; write cone_of(repo, edges) as a pure function in a new
@@ -5520,20 +5518,20 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      blocked_on cites and acceptable suppliers, transitively one hop as the shapes read it), with tests/test_cone_of.py
      over tests/fixtures/fleet (17 repos): a repo with no cross-repo edges has a cone of itself; an edge adds the peer;
      commit to refs/wip/w2244.
-532. **W2724** (blocked) A per-repo cache key from the repo's cone, so one repo's edit does not invalidate every repo's
+529. **W2724** (blocked) A per-repo cache key from the repo's cone, so one repo's edit does not invalidate every repo's
    warning rows
    - blocked on: W2723
    - next: After W2723: in check.py key each repo's cached warning rows by its cone's queue digests (survey_inputs
      already enumerates the inputs per repo), so one repo's edit leaves the other repos' entries valid; test over the
      fixture fleet that editing one card of one repo invalidates only the repos whose cone contains it.
-533. **W2726** (blocked) witnesses.py: the promql fact carries the endpoint, host and port only with the credential and
+530. **W2726** (blocked) witnesses.py: the promql fact carries the endpoint, host and port only with the credential and
    path stripped, with tests on a fake store
    - blocked on: W2988
    - next: Builds on refs/review/w2367's tree (same file, src/nemik/witnesses.py, so the refs stack): the promql fact
      gains the endpoint the query was sent to, host and port only, with the credential and the path stripped
      (urllib.parse on the configured URL, never the raw string), and tests/test_witnesses_promql_fact.py on a fake
      store: a URL with user:pass and a path reads as host:port only.
-534. **W2729** (blocked) Map the dirty worktrees' paths to cards the same way, reading each worktree's git status, with
+531. **W2729** (blocked) Map the dirty worktrees' paths to cards the same way, reading each worktree's git status, with
    nothing reaped before the host has read the mapping
    - blocked on: W2988
    - next: Read-only: for each of the registered worktrees marked dirty by scratchpad worktrees/classify.py (157 on
@@ -5542,96 +5540,96 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      slug); most of these worktrees now have their work on a refs/review or refs/wip ref (the 158 refs protected on
      2026-11-28), so the mapping first says which dirty paths are already carried by a ref. Nothing reaped, reverted or
      stashed before the host has read it.
-535. **W2731** (blocked) The producer card: stack files and retro files accumulate with no reaper, so each producer
+532. **W2731** (blocked) The producer card: stack files and retro files accumulate with no reaper, so each producer
    writes to a ref or a declared bounded ignored directory (resource exhaustion as a code-shape signal)
    - blocked on: W2988
-536. **W2754** (blocked) A venv without the nemik package (interpreter, pytest and the tools' dependencies only) for
+533. **W2754** (blocked) A venv without the nemik package (interpreter, pytest and the tools' dependencies only) for
    test targets that read src/nemik as named data, so an edit to one module does not change every such target's inputs
    through :.venv
    - blocked on: W2988
-537. **W2772** (blocked) gitqueue shim: rewrap the E501 docstring of refs/review/W2480-v3 and cut it off main with its
+534. **W2772** (blocked) gitqueue shim: rewrap the E501 docstring of refs/review/W2480-v3 and cut it off main with its
    test
    - blocked on: W2988
    - next: Rides the stack after W2831's lands (it lowers no owed row, so it needs a stack that does); then run the
      three gitqueue mutants and name refs/review/w2772 to github.
-538. **W2788** (blocked) A queue's local findings are cached by that queue's committed blob id, so an unchanged queue
+535. **W2788** (blocked) A queue's local findings are cached by that queue's committed blob id, so an unchanged queue
    costs nothing
    - blocked on: W2772
    - next: After W2787 and W2772: key each queue's local findings by its committed blob id in cachestore (beside
      fleet-warnings.json), read the cache for an unchanged queue, with a test that an unchanged blob id reads the cache
      and a changed one rebuilds.
-539. **W2789** (blocked) One cross action over the small per-queue summaries yields the findings that need peers, keyed
+536. **W2789** (blocked) One cross action over the small per-queue summaries yields the findings that need peers, keyed
    by the cone's blob ids
    - blocked on: W2988
-540. **W2872** (landed) Add a runtime TOML reader for the operator-side files (pins, check, calendars, vtodo) or leave
+537. **W2872** (landed) Add a runtime TOML reader for the operator-side files (pins, check, calendars, vtodo) or leave
    them on tomllib
    - next: Write nemik.tomlreader.loads, a pure-Python TOML reader for the subset the nine operator-side call sites read
      (listed in evidence), as strings, lists and dicts only so Codon compiles it; hold it equal to tomllib.loads in a
      test over every real file those call sites read (pyproject.toml, the mtools pyproject files nemik reads,
      uv-receipt.toml, calendars.toml, ics.toml) and over a fuzz of valid TOML; probe-compile under both Codon modes;
      then switch the 13 importers to it in one stack so the 41 walls pairs fall together.
-541. **W283** (blocked) Fold aeternum's inbox into waypoints: nemik-check --letters --fold --repo aeternum --older-than
+538. **W283** (blocked) Fold aeternum's inbox into waypoints: nemik-check --letters --fold --repo aeternum --older-than
    14, apply the mv for the stale, claim or mint a card for each live letter
    - blocked on: aeternum
    - next: Run the command in aeternum's tick, apply the printed mv lines (archive), mint the printed --add for each
      live letter, then report done to nemik:W282.
-542. **W286** (blocked) Fold gabion's inbox into waypoints: nemik-check --letters --fold --repo gabion --older-than 14,
+539. **W286** (blocked) Fold gabion's inbox into waypoints: nemik-check --letters --fold --repo gabion --older-than 14,
    apply the mv for the stale, claim or mint a card for each live letter
    - blocked on: gabion
    - next: Run the command in gabion's tick, apply the printed mv lines (archive), mint the printed --add for each live
      letter, then report done to nemik:W282.
-543. **W287** (blocked) Fold gcalculus's inbox into waypoints: nemik-check --letters --fold --repo gcalculus
+540. **W287** (blocked) Fold gcalculus's inbox into waypoints: nemik-check --letters --fold --repo gcalculus
    --older-than 14, apply the mv for the stale, claim or mint a card for each live letter
    - blocked on: gcalculus
    - next: Run the command in gcalculus's tick, apply the printed mv lines (archive), mint the printed --add for each
      live letter, then report done to nemik:W282.
-544. **W289** (blocked) Fold life's inbox into waypoints: nemik-check --letters --fold --repo life --older-than 14,
+541. **W289** (blocked) Fold life's inbox into waypoints: nemik-check --letters --fold --repo life --older-than 14,
    apply the mv for the stale, claim or mint a card for each live letter
    - blocked on: life
    - next: Run the command in life's tick, apply the printed mv lines (archive), mint the printed --add for each live
      letter, then report done to nemik:W282.
-545. **W292** (blocked) Fold mtools's inbox into waypoints: nemik-check --letters --fold --repo mtools --older-than 14,
+542. **W292** (blocked) Fold mtools's inbox into waypoints: nemik-check --letters --fold --repo mtools --older-than 14,
    apply the mv for the stale, claim or mint a card for each live letter
    - blocked on: mtools
    - next: Run the command in mtools's tick, apply the printed mv lines (archive), mint the printed --add for each live
      letter, then report done to nemik:W282.
-546. **W294** (blocked) Fold resumes's inbox into waypoints: nemik-check --letters --fold --repo resumes --older-than
+543. **W294** (blocked) Fold resumes's inbox into waypoints: nemik-check --letters --fold --repo resumes --older-than
    14, apply the mv for the stale, claim or mint a card for each live letter
    - blocked on: resumes
    - next: Run the command in resumes's tick, apply the printed mv lines (archive), mint the printed --add for each live
      letter, then report done to nemik:W282.
-547. **W295** (blocked) Fold rosettapkg's inbox into waypoints: nemik-check --letters --fold --repo rosettapkg
+544. **W295** (blocked) Fold rosettapkg's inbox into waypoints: nemik-check --letters --fold --repo rosettapkg
    --older-than 14, apply the mv for the stale, claim or mint a card for each live letter
    - blocked on: rosettapkg
    - next: Run the command in rosettapkg's tick, apply the printed mv lines (archive), mint the printed --add for each
      live letter, then report done to nemik:W282.
-548. **W297** (blocked) Fold summit's inbox into waypoints: nemik-check --letters --fold --repo summit --older-than 14,
+545. **W297** (blocked) Fold summit's inbox into waypoints: nemik-check --letters --fold --repo summit --older-than 14,
    apply the mv for the stale, claim or mint a card for each live letter
    - blocked on: summit
    - next: Run the command in summit's tick, apply the printed mv lines (archive), mint the printed --add for each live
      letter, then report done to nemik:W282.
-549. **W369** (blocked) Outbound connectors: mirror cards to Jira, GitHub/Forgejo issues and Project Online via their
+546. **W369** (blocked) Outbound connectors: mirror cards to Jira, GitHub/Forgejo issues and Project Online via their
    APIs
    - blocked on: W963
    - next: GitHub and Forgejo: the plan print (W958) and the request builder (W959) are done; the sender is W963 and
      waits on the operator's scoped tokens. Not started: Jira (its CSV import carries no issue links,
      docs/integration-survey.md) and Project Online, each with its own API and token
-550. **W370** (blocked) Inbound connectors: webhooks or polls from other tools become letters or printed commands
+547. **W370** (blocked) Inbound connectors: webhooks or polls from other tools become letters or printed commands
    - blocked on: nemik:W964
    - next: On the tokens (W964): a poll command that fetches the issues with the token, runs pollevents, and records
      which it acted on; until then nothing in nemik reads a tracker
-551. **W424** (blocked) Spike 2: gcalculus's flow solve as the one portable source, consumed pinned by nemik in Python
+548. **W424** (blocked) Spike 2: gcalculus's flow solve as the one portable source, consumed pinned by nemik in Python
    and in the page
    - blocked on: W423
    - next: Wait on mtools:W1070 and gcalculus:W255; then contribute flow._grounded to gcalculus as the shipped sparse
      solver with the agreement corpus
-552. **W568** (blocked) Codon paydown 2: dict spread {**a, 'k': v} in critical endpoint history serve withheld,
+549. **W568** (blocked) Codon paydown 2: dict spread {**a, 'k': v} in critical endpoint history serve withheld,
    rewritten as an explicit copy and update
    - blocked on: W569
    - next: Use dictops.merged inside each module's own typing pass (the module being typed for Codon), not as a sweep.
      Candidates in the order they could first compile: the pure modules whose only blockers are constructs (critical,
      withheld, history after dataclass and keyword-only are settled by W567 and W569).
-553. **W575** (blocked) Retire the pod's snapshot builder when the client path serves the same views
+550. **W575** (blocked) Retire the pod's snapshot builder when the client path serves the same views
    - blocked on: W506, W516
    - next: The builder (nemik-serve --publish into a shared volume, W504) is the INTERIM ruled on 2026-10-15 for the
      OOM; the operator's later direction is no intermediate artifacts (W506 to W511, W516). RETIREMENT CONDITION: the
@@ -5639,23 +5637,23 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      operator and inbound views from per-repo sources (W509), each repo publishes its own piece (W511, W516), and a test
      shows the views agree with the server-built ones. Then the pod is the static file server alone. Until then the
      builder stays and W505 sizes it.
-554. **W578** (blocked) Fleet flow: per-repo arrival, completion, WIP and Little's-law expected wait, predicting edges
+551. **W578** (blocked) Fleet flow: per-repo arrival, completion, WIP and Little's-law expected wait, predicting edges
    that will breach
    - blocked on: W579
    - next: First signal: per-day per-repo arrival vs completion series; flag any single mint larger than the trailing
      daily completion rate (about 250/day fleet-wide) or any repo net above +50/day. Then per-repo arrival, completion,
      WIP and Little's-law expected wait, predicting edges that will breach; validated against W579 before it predicts.
-555. **W579** (blocked) Edge series: per cross-repo wait edge age, blocker rank position and throughput as series
+552. **W579** (blocked) Edge series: per cross-repo wait edge age, blocker rank position and throughput as series
    through luthen, alert on SLA breach
    - blocked on: W580, W837
    - next: Publish wait-edge series to Victoria via luthen; alert by symptom with a learned baseline on SLA breach; step
      3 of github-8f's chain; peer: luthen-observability for the alert
-556. **W580** (blocked) Rank-enforced picking: expose the next card by rank so --tick-close refuses a close that skipped
+553. **W580** (blocked) Rank-enforced picking: expose the next card by rank so --tick-close refuses a close that skipped
    a workable higher-ranked card
    - blocked on: W581
    - next: Verify fbee013 in mtools' git log; make nemik-rank cheap enough to run once per tick (user-dir cache) and
      pass --rank-from at --tick-close
-557. **W643** (blocked) Stackable set by input-graph cones: cards conflict when manifest dependency cones intersect, and
+554. **W643** (blocked) Stackable set by input-graph cones: cards conflict when manifest dependency cones intersect, and
    chain when one edits the other's cone
    - blocked on: W1016, W1017, W1018
    - next: The repin is done (vendored wheels at c9c0070, past 4704f43, so mikemol.hooks.footprint is available). Next:
@@ -5663,36 +5661,36 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      stackable.pick uses cones.relation to chain or separate cards. Atomize before building: (1) the tool that writes
      reads.json from a traced test run, (2) wiring cones into stackable.pick with a test on two cards whose cones
      intersect, (3) the gate-cost use
-558. **W693** (blocked) serve.py puts each collapse class in the payload and the graph draws it as one expandable
+555. **W693** (blocked) serve.py puts each collapse class in the payload and the graph draws it as one expandable
    umbrella node, and nemik-check reports it as an Info
    - blocked on: W709
    - next: Umbrella: part 1 landed 3e54005; W709 (payload and page node), W710 (Info per umbrella) and W711
      (nemik-collapse CLI) remain
-559. **W709** (blocked) The graph payload and page draw a collapse umbrella node over the blocked cards it rolls up,
+556. **W709** (blocked) The graph payload and page draw a collapse umbrella node over the blocked cards it rolls up,
    with its n-path address
    - blocked on: W970
    - next: Needs bazel build //:.venv to have linked nemik.collapse (no gate running). Then blocks.py adds the umbrella
      nodes from collapse.collapse to the payload, the page draws one mark per umbrella (one mark per state rule; WCAG
      2.5.3 name), tests/test_collapse_payload.py pins the payload
-560. **W788** (blocked) Ask luthen to declare a SystemCallFilter on the serving unit as the runtime rail against
+557. **W788** (blocked) Ask luthen to declare a SystemCallFilter on the serving unit as the runtime rail against
    spawning
    - blocked on: luthen-observability:W1473
    - next: Waits on luthen-observability:W1473; when it lands, record its unit change and confirm
      tests/test_serve_no_spawn.py still passes
-561. **W789** (blocked) The page draws /hostroot.json rows as read-only resource nodes: state to node state, waitsFor to
+558. **W789** (blocked) The page draws /hostroot.json rows as read-only resource nodes: state to node state, waitsFor to
    edges, stale rows marked, no rank weight
    - blocked on: W1022, W1023
    - next: Fetch the host-root board in the served page only (not the static build); draw each row as a node of a
      read-only 'host' lane using adapter.resource_uri for its id, state done/ready/blocked into the existing node
      states, waitsFor into edges, a stale row dimmed with its as_of in the detail line; no rank weight. Browser test as
      the layout tests do
-562. **W837** (blocked) Alert on the wait SLO: multi-window multi-burn-rate over the wait ages, once the operator states
+559. **W837** (blocked) Alert on the wait SLO: multi-window multi-burn-rate over the wait ages, once the operator states
    the SLO and its error budget (W700)
    - blocked on: W700, luthen-observability:W1132
    - next: Blocked on cards that must land first (W700, luthen-observability:W1132): work one of them that is ready,
      each carries its own step; when the last lands, re-read this card's title against what landed and close it or write
      what is left.
-563. **W909** (blocked) From the three documents, recommend the minimum changes that make a quoted, a derived and an
+560. **W909** (blocked) From the three documents, recommend the minimum changes that make a quoted, a derived and an
    own-judgment claim distinct, typed and checkable, tested on real cards
    - blocked on: W908
    - next: After W906 to W908: the minimum changes, as cards, so that operator-said (quoted), host-inferred (derived,
@@ -5700,27 +5698,27 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      five demoted cards and estate's warrants. Per the operator's purpose (line 91566, via github-8f's reading,
      derived): each fix says which agent behaviour it improves, what a session could then reason about or check that it
      cannot today
-564. **W926** (blocked) mtools plans and refuses on per-test targets, not mutants grids only
+561. **W926** (blocked) mtools plans and refuses on per-test targets, not mutants grids only
    - blocked on: mtools
    - next: Ask mtools-ad (sent; claimed as mtools:W1872): shardplan and shardgate know mutants grids; with one target
      per test they must judge a target against its own measured CPU; mtools' own mutants card moved to exhaustive
      sharding the same day (W1833)
-565. **W927** (blocked) A ratchet fails a test that is in no Bazel target or in two
+562. **W927** (blocked) A ratchet fails a test that is in no Bazel target or in two
    - blocked on: W925
    - next: After W925: a test collects every test node id and reads the generated BUILD files; any id in no target, or
      in two, fails; the count per package is kept
-566. **W938** (blocked) Build the four views and the help drawer on the existing panels, one view per change, with the
+563. **W938** (blocked) Build the four views and the help drawer on the existing panels, one view per change, with the
    WCAG chain test as the oracle
    - blocked on: W2457, W2458, W2459, W2460, W2461
    - next: After W937, atomize per view: Queue (W929's panel) first, then Graph, Orders, Health, Help; each view lands
      with the WCAG chain test as its oracle (tablist semantics, 24 px targets, names, contrast) and the page files stay
      under their line ceilings, so new code goes in new files
-567. **W967** (blocked) Forecast trial 4: blocker depth as a feature, scored the same way
+564. **W967** (blocked) Forecast trial 4: blocker depth as a feature, scored the same way
    - blocked on: nemik:W2670
    - next: Read climate.depth_at and forecastshingle's features at main, then write a G0 naming the discrimination bar
      (0.66 at the 2026-10-23 issue, standard error 0.09) before adding the blocker-depth feature in a worktree at main;
      same files as W966 had, which no longer wait.
-568. **W970** (blocked) The page draws one mark per collapse umbrella, named for assistive technology, with the WCAG
+565. **W970** (blocked) The page draws one mark per collapse umbrella, named for assistive technology, with the WCAG
    chain test as its oracle
    - blocked on: W2405
    - next: BUILD (github-00 ruling 2026-11-22: a BUTTON): collapse.js marks(umbrellas) -> rows; one button per umbrella
@@ -5728,57 +5726,57 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      target, a place in tab order. Oracle in tests/test_collapse_marks.py through the real page with a planted
      umbrellas.json: exactly two marks, judge_names and judge_targets and tab-order clean, AND aria-expanded flips on
      activation. Red first.
-569. **W1018** (blocked) The cone relation predicts which tests a commit runs, for gate-cost ordering
+566. **W1018** (blocked) The cone relation predicts which tests a commit runs, for gate-cost ordering
    - blocked on: W1017
    - next: From the cone relation, list the tests a commit's files can reach, so the gate can order by cost
-570. **W1021** (blocked) One builder serves both replicas, with a before and after CPU reading
+567. **W1021** (blocked) One builder serves both replicas, with a before and after CPU reading
    - blocked on: W1020
    - next: Run one builder for both replicas, with the export written once and both replicas serving it, and read the
      CPU again over a measured interval
-571. **W1023** (blocked) Stale host-root rows are dimmed with their as_of in the detail line, tested in the browser
+568. **W1023** (blocked) Stale host-root rows are dimmed with their as_of in the detail line, tested in the browser
    - blocked on: W1022
    - next: Dim a stale host-root row and show its as_of in the detail line, with a browser test as the layout tests do
-572. **W1037** (blocked) Change venv_pytest.sh so a per-test target runs file::test
+569. **W1037** (blocked) Change venv_pytest.sh so a per-test target runs file::test
    - blocked on: W1036
    - next: Blocked on cards that must land first (W1036): work one of them that is ready, each carries its own step;
      when the last lands, re-read this card's title against what landed and close it or write what is left.
-573. **W1047** (blocked) Build the letter courier designed in docs/inbox-as-issues.md: a letter is a GitHub issue, read
+570. **W1047** (blocked) Build the letter courier designed in docs/inbox-as-issues.md: a letter is a GitHub issue, read
    through nemik-inbound
    - blocked on: W1048, W1050
    - next: Blocked on cards that must land first (W1048, W1050): work one of them that is ready, each carries its own
      step; when the last lands, re-read this card's title against what landed and close it or write what is left.
-574. **W1050** (blocked) Retire every repo's sibling inbox write and read, each with a tombstone
+571. **W1050** (blocked) Retire every repo's sibling inbox write and read, each with a tombstone
    - blocked on: W1048
    - next: After the courier's send (W1048) and read (W1049) paths exist: for each repo, retire its sibling inbox write
      and read with a tombstone that cites the commit that moved it to the courier
-575. **W1058** (blocked) A witness that mtools W1503 ranks above the hooks cards whose cost it lowers
+572. **W1058** (blocked) A witness that mtools W1503 ranks above the hooks cards whose cost it lowers
    - blocked on: W1057
    - next: Build a fixture of an enabler card and the later cards whose cost it lowers, and assert the enabler ranks
      first only because landing it first lowers the cost of the rest; then run it on mtools W1503 and its hooks cards
      once the cost field exists
-576. **W1076** (blocked) Decide from the split whether W1036 starts with per-test data narrowing and write the decision
+573. **W1076** (blocked) Decide from the split whether W1036 starts with per-test data narrowing and write the decision
    into docs/per-test-targets.md
    - blocked on: W1075
    - next: Blocked on cards that must land first (W1075): work one of them that is ready, each carries its own step;
      when the last lands, re-read this card's title against what landed and close it or write what is left.
-577. **W1095** (blocked) Replace the ledger's Activity triples in the graph with a per-card summary (effort count by
+574. **W1095** (blocked) Replace the ledger's Activity triples in the graph with a per-card summary (effort count by
    class, last activity, weekly counts) built in one streaming pass, and move serve, blocks, metrics and history onto it
    - blocked on: W1098, W1103
    - next: Read each consumer closely (serve._to_json 800, blocks 537, metrics 550 and 867, history 1541, idle, trs) for
      what exactly it takes from an Activity: card, class, stamp, week; define one summary type; build it in
      ledger_graph's pass; switch consumers one at a time, each with its output unchanged (the published documents must
      be byte-identical); then stop adding Activity triples
-578. **W1103** (blocked) Stop adding the Activity triples to the merged graph once all six consumers read the summary,
+575. **W1103** (blocked) Stop adding the Activity triples to the merged graph once all six consumers read the summary,
    and measure the build's peak
    - blocked on: W1098
    - next: Blocked on cards that must land first (W1098): work one of them that is ready, each carries its own step;
      when the last lands, re-read this card's title against what landed and close it or write what is left.
-579. **W1218** (blocked) Retire the whole-glob codon census test once the per-module targets cover every module, with a
+576. **W1218** (blocked) Retire the whole-glob codon census test once the per-module targets cover every module, with a
    test that the set of targets equals the set of modules
    - blocked on: W1217
    - next: After W1217: drop the whole-glob census target and add a test that the per-module targets equal the set of
      src/nemik modules
-580. **W1282** (blocked) rank.py: a RankRow TypedDict for the rank row dict (objectives, compose, _next), so mypy falls
+577. **W1282** (blocked) rank.py: a RankRow TypedDict for the rank row dict (objectives, compose, _next), so mypy falls
    by the bare-dict cascade
    - blocked on: W1487, W1488, W1489
    - next: G0 first. rank.py has about 150 mypy rows through one bare dict row (objectives line 187, compose line 144,
@@ -5786,127 +5784,127 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      (operator, tier, band, band_name, band_why, weight, downstream, salience) plus symbol and key, then type the
      callers. Disjoint from wake.py (stack 688). Measure with mikemol-pycheck --ratchet before writing the baseline, and
      read the tests that build rows by hand first
-581. **W1665** (blocked) Ratchet forecast series: predicted days to zero per repo and ratchet with issue stamp and
+578. **W1665** (blocked) Ratchet forecast series: predicted days to zero per repo and ratchet with issue stamp and
    explicit impasse state
    - blocked on: github:W90
    - next: Waiting on github:W90: nothing to do here until one lands (the nudge backoff and nemik-inbound carry the
      ask); when it lands, re-read this card and take the step its title names.
-582. **W1666** (blocked) Ratchet forecast overlay: predicted ratchet value per issue and lead, labels copied from
+579. **W1666** (blocked) Ratchet forecast overlay: predicted ratchet value per issue and lead, labels copied from
    luthen.noaa.forecast, error scored per lead
    - blocked on: github:W90
    - next: Waiting on github:W90: nothing to do here until one lands (the nudge backoff and nemik-inbound carry the
      ask); when it lands, re-read this card and take the step its title names.
-583. **W1695** (blocked) Codon row alarm: nemik.alarm compiles under the pinned Codon in both modes
+580. **W1695** (blocked) Codon row alarm: nemik.alarm compiles under the pinned Codon in both modes
    - blocked on: W1769, W1770
    - next: Blocked on cards that must land first (W1769, W1770): work one of them that is ready, each carries its own
      step; when the last lands, re-read this card's title against what landed and close it or write what is left.
-584. **W1707** (blocked) Codon row endpoint: nemik.endpoint compiles under the pinned Codon in both modes
+581. **W1707** (blocked) Codon row endpoint: nemik.endpoint compiles under the pinned Codon in both modes
    - blocked on: W1812, W1813, W1814
    - next: Blocked on cards that must land first (W1812, W1813, W1814): work one of them that is ready, each carries its
      own step; when the last lands, re-read this card's title against what landed and close it or write what is left.
-585. **W1709** (blocked) Codon row flow: nemik.flow compiles under the pinned Codon in both modes
+582. **W1709** (blocked) Codon row flow: nemik.flow compiles under the pinned Codon in both modes
    - blocked on: W1816, W1817, W1818, W1819
    - next: Blocked on cards that must land first (W1816, W1817, W1818, W1819): work one of them that is ready, each
      carries its own step; when the last lands, re-read this card's title against what landed and close it or write what
      is left.
-586. **W1711** (blocked) Codon row health: nemik.health compiles under the pinned Codon in both modes
+583. **W1711** (blocked) Codon row health: nemik.health compiles under the pinned Codon in both modes
    - blocked on: W1821, W1822, W1823, W1824, W1698, W1703
    - next: Blocked on cards that must land first (W1821, W1822, W1823, W1824, W1698, W1703): work one of them that is
      ready, each carries its own step; when the last lands, re-read this card's title against what landed and close it
      or write what is left.
-587. **W1713** (blocked) Codon row hostapply: nemik.hostapply compiles under the pinned Codon in both modes
+584. **W1713** (blocked) Codon row hostapply: nemik.hostapply compiles under the pinned Codon in both modes
    - blocked on: W1830, W1831, W1832
    - next: Blocked on cards that must land first (W1830, W1831, W1832, W1719): work one of them that is ready, each
      carries its own step; when the last lands, re-read this card's title against what landed and close it or write what
      is left.
-588. **W1718** (blocked) Codon row issues: nemik.issues compiles under the pinned Codon in both modes
+585. **W1718** (blocked) Codon row issues: nemik.issues compiles under the pinned Codon in both modes
    - blocked on: W1729
    - next: Blocked on cards that must land first (W1729): work one of them that is ready, each carries its own step;
      when the last lands, re-read this card's title against what landed and close it or write what is left.
-589. **W1733** (blocked) Codon row runlogs: nemik.runlogs compiles under the pinned Codon in both modes
+586. **W1733** (blocked) Codon row runlogs: nemik.runlogs compiles under the pinned Codon in both modes
    - blocked on: W1893, W1734
    - next: Blocked on cards that must land first (W1893, W1734): work one of them that is ready, each carries its own
      step; when the last lands, re-read this card's title against what landed and close it or write what is left.
-590. **W1735** (blocked) Codon row salience: nemik.salience compiles under the pinned Codon in both modes
+587. **W1735** (blocked) Codon row salience: nemik.salience compiles under the pinned Codon in both modes
    - blocked on: W1979
    - next: Blocked on cards that must land first (W1979): work one of them that is ready, each carries its own step;
      when the last lands, re-read this card's title against what landed and close it or write what is left.
-591. **W1739** (blocked) Codon row shaclinc: nemik.shaclinc compiles under the pinned Codon in both modes
+588. **W1739** (blocked) Codon row shaclinc: nemik.shaclinc compiles under the pinned Codon in both modes
    - blocked on: W1922, W1923, W1924, W1925, W1738
    - next: Blocked on cards that must land first (W1922, W1923, W1924, W1925, W1738): work one of them that is ready,
      each carries its own step; when the last lands, re-read this card's title against what landed and close it or write
      what is left.
-592. **W1745** (blocked) Codon row trs: nemik.trs compiles under the pinned Codon in both modes
+589. **W1745** (blocked) Codon row trs: nemik.trs compiles under the pinned Codon in both modes
    - blocked on: W1939, W1940, W1694
    - next: Blocked on cards that must land first (W1939, W1940, W1694): work one of them that is ready, each carries its
      own step; when the last lands, re-read this card's title against what landed and close it or write what is left.
-593. **W1746** (blocked) Codon row vtodo: nemik.vtodo compiles under the pinned Codon in both modes
+590. **W1746** (blocked) Codon row vtodo: nemik.vtodo compiles under the pinned Codon in both modes
    - blocked on: W1941, W1942, W1944, W1945, W1946, W1694, W1698, W1700, W1705
    - next: Blocked on cards that must land first (W1941, W1942, W1943, W1944, W1945, W1946 and 4 more): work one of them
      that is ready, each carries its own step; when the last lands, re-read this card's title against what landed and
      close it or write what is left.
-594. **W1749** (blocked) Codon row waitrows: nemik.waitrows compiles under the pinned Codon in both modes
+591. **W1749** (blocked) Codon row waitrows: nemik.waitrows compiles under the pinned Codon in both modes
    - blocked on: W1955, W1694, W1717, W1731, W1736
    - next: Blocked on cards that must land first (W1955, W1694, W1717, W1731, W1736): work one of them that is ready,
      each carries its own step; when the last lands, re-read this card's title against what landed and close it or write
      what is left.
-595. **W1982** (blocked) Cards rows: the pace carries each repo's cards opened and closed per week from history.weekly,
+592. **W1982** (blocked) Cards rows: the pace carries each repo's cards opened and closed per week from history.weekly,
    stamps-only for a queue with no git history, with a test
    - blocked on: W1179
    - next: Read history.weekly and the stamps-only snapshots (f74763a); add per-repo cards-opened and cards-closed per
      week to the pace rows for a queue with and without git history; test outside a repository. Manifest is a first
      guess: confirm pacewrite is where rows are written.
-596. **W1983** (blocked) Horizon in days: each pace row carries its horizon at the landing rate, the value over the fall
+593. **W1983** (blocked) Horizon in days: each pace row carries its horizon at the landing rate, the value over the fall
    per day, with a test
    - blocked on: W1981
    - next: After W1981: horizon in days per pace row = value over the fall per day at the landing rate (the pace already
      carries horizon in landings); add the days column and test it on a fixture; a row with no fall reads the impasse,
      never blank.
-597. **W1987** (blocked) Replay questions 1 and 2: would the candidate rank have picked mtools' stacked paydown of last
+594. **W1987** (blocked) Replay questions 1 and 2: would the candidate rank have picked mtools' stacked paydown of last
    week, and surfaced mtools:W2300 unprompted
    - blocked on: W1986
    - next: After W1986: run the replay at the dates of mtools' stacked paydown of last week and answer from its report
      whether the candidate order would have ranked those stacks first, and whether the card for mtools:W2300 (the guard
      question, 2026-11-05) would have surfaced unprompted. Write both answers with the dates and the ranks on this card
      and in docs/learned-pace-replay.md.
-598. **W1988** (blocked) Replay questions 3 and 4: would atomize-first have fired on codon before today, and how soon
+595. **W1988** (blocked) Replay questions 3 and 4: would atomize-first have fired on codon before today, and how soon
    does a learned pace appear for a new class of work
    - blocked on: W1986
    - next: After W1986: from the replay, the first date at which the codon umbrella (W1400, the guard's cited paydown
      card) would have had fewer than half its children with a learned pace, so atomize-first fires, and for each class
      of work the number of closes the learned pace needs before it appears (the median needs how many closes). Write
      both with dates and counts on this card and in docs/learned-pace-replay.md.
-599. **W1995** (blocked) Ratchet atomizer close rule: a leaf closes when its row leaves the census, derived from the
+596. **W1995** (blocked) Ratchet atomizer close rule: a leaf closes when its row leaves the census, derived from the
    ratchet and never by hand, with a check that refuses a hand close
    - blocked on: W1994
    - next: After W1994: a leaf closes only when its row has left the census (derive the open set from the ratchet file,
      close the cards of rows that are gone, through the writer), and a nemik-check shape that warns on a leaf closed by
      hand while its row is still in the census. Test on a fixture ratchet that loses one row.
-600. **W1996** (blocked) Ratchet atomizer grouping: group leaf cards by the import graph where one exists, so the flow
+597. **W1996** (blocked) Ratchet atomizer grouping: group leaf cards by the import graph where one exists, so the flow
    salience finds the levers
    - blocked on: W1994
    - next: After W1994: for a ratchet whose rows are Python modules, group leaves by the import graph
      (tools/codon_closure.py own_row deps: the leaves of a module wait on the leaves of the modules it imports), as the
      hierarchy mode already does for Codon; a ratchet without a graph gets leaves under its umbrella only. Test the
      grouping on a fixture graph.
-601. **W2000** (blocked) Add the flip line on apply with a test in tests/test_witnesses.py
+598. **W2000** (blocked) Add the flip line on apply with a test in tests/test_witnesses.py
    - blocked on: nemik:W2476
    - next: 2026-11-07 after W1999: edit src/nemik/witnesses.py to print the flip line on apply and add the case to
      tests/test_witnesses.py; src edit, rides the next src stack
-602. **W2013** (blocked) Refuse to close a witness that held at mint in nemik-witnesses --apply and print VACUOUS, with
+599. **W2013** (blocked) Refuse to close a witness that held at mint in nemik-witnesses --apply and print VACUOUS, with
    a test
    - blocked on: W2012
    - next: 2026-11-08 after W2012: in the apply loop of src/nemik/witnesses.py refuse to close a card whose witness
      holds within one apply interval of issued_at, print VACUOUS repo:Wn, and test it with a card minted and applied in
      one interval; src edit, rides the next src stack
-603. **W2021** (blocked) Keep tools/pace_replay.py as the instrument any window proposal must beat
+600. **W2021** (blocked) Keep tools/pace_replay.py as the instrument any window proposal must beat
    - blocked on: W2466
    - next: 2026-11-10: the held tools/pace_replay.py and tests/test_pace_replay.py are the instrument: a later pace
      window proposal must show fewer than 66 false oks on it (the current rule's count over 1972 scored landings of main
      for codon) before it reaches the host; add the per-time table so a rule can be set against published readings; ride
      the S3 tools stack. Owner nemik session, due 2026-11-10, witness: the instrument landed and its numbers recorded on
      W2020's residue entry
-604. **W2035** (blocked) Migrate the 14 tomllib callers to the tomlread accessors in the dotted import form, with the
+601. **W2035** (blocked) Migrate the 14 tomllib callers to the tomlread accessors in the dotted import form, with the
    census as the sensor
    - blocked on: W2034
    - next: After W2034: move each of the 14 callers (22 tomllib.loads calls, each typed object or dict[str, object] on
@@ -5916,7 +5914,7 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      with the other waves before building more than the first group. Held behind mtools admitting a nemik row. Owner
      nemik session, due 2026-11-14, witness: the census passes and the tomllib kind leaves the closure of the moved
      modules
-605. **W2038** (blocked) Publish each document family on its own from only the inputs it needs, and let the client pull
+602. **W2038** (blocked) Publish each document family on its own from only the inputs it needs, and let the client pull
    the findings and other shapes on demand (the user, 2026-11-07)
    - blocked on: W2587, W2588
    - next: NEW DESIGN, from the W2586 measurement and github-82's ruling (2026-11-27): the lever is the MODEL, not
@@ -5931,53 +5929,53 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      nemik.phases exists), then prototype (a) in a scratch worktree and measure CPU, RSS and whether the output is
      byte-equal to a build over the same frozen files. W2587 (operator question on separate builders) and W2588 (split
      builders) are DEMOTED: splitting families saves at most about 70 s of 590.
-606. **W2040** (blocked) Demand from a held or blocked card flows to its in-graph blockers, tested by replay before and
+603. **W2040** (blocked) Demand from a held or blocked card flows to its in-graph blockers, tested by replay before and
    after on today's graph (github-14, demand is salience)
    - blocked on: W2704, W2705
    - next: Print the 12 no-edge cards that cite an open card and read why adapter line 297 missed each; then
      tools/flow_replay.py (rounds under today rule versus edges added for those 12, plus the held-ready question).
-607. **W2041** (landed) Trace why mtools:W1259 (salience 0) ranks 5th in mtools' round ahead of weighted cards
+604. **W2041** (landed) Trace why mtools:W1259 (salience 0) ranks 5th in mtools' round ahead of weighted cards
    (github-14)
    - next: After the w2874c gate ends: bazel test //:test_roundcli //:test_ruff_ratchet //:test_codon_census on a
      worktree of refs/wip/w2041-main; then ride the next paying stack as an entry.
-608. **W2045** (landed) nemik-rank --item ignores tagged_band and a bands.toml [tag] table without velocity disables
+605. **W2045** (landed) nemik-rank --item ignores tagged_band and a bands.toml [tag] table without velocity disables
    velocity (the two known residues of W2039)
    - next: After the combined walls run: bazel test //:test_gate_repair_band //:test_score //:test_ruff_ratchet on a
      worktree of refs/wip/w2045-main; then item (1): --item in rank.py names the gate-repair band, with a test.
-609. **W2058** (blocked) Check the pre-commit edit under a strict POSIX shell with shellcheck -s sh and busybox sh
+606. **W2058** (blocked) Check the pre-commit edit under a strict POSIX shell with shellcheck -s sh and busybox sh
    - blocked on: operator: act install dash on this host (a package install, one time), or say a pinned busybox or dash
      from a bazel or mtools repository rule is the sanctioned way; no strict POSIX shell exists here and summit lists no
      provider
    - next: Check whether busybox exists, run the hook's snippet and the repro under it, and run the shell checker with
      -s sh
-610. **W2071** (landed) remove_partial_snaps counts only dirs that are really gone, so the W2065 removal gauge is not
+607. **W2071** (landed) remove_partial_snaps counts only dirs that are really gone, so the W2065 removal gauge is not
    inflated
    - next: After the union run: bazel test //:test_publish_partial_snaps //:test_publish_pod_gauges //:test_ruff_ratchet
      on a worktree of refs/wip/w2071-main; entry of the next stack.
-611. **W2072** (blocked) lastgood copies source-key last, so a killed restore leaves no key-bearing partial snapshot dir
+608. **W2072** (blocked) lastgood copies source-key last, so a killed restore leaves no key-bearing partial snapshot dir
    - blocked on: mtools:W3007
    - next: Read lastgood._copy, copy source-key after every other file so an interrupted restore leaves a keyless dir
      the publish-start cleanup removes, and test an interruption before the key. From the cold review of 0c983127
      (github-14, point 3). Check the test file name exists first.
-612. **W2073** (blocked) W2065 gauge hardening: explicit unknown pod label, escaped label values, and a freshness alert
+609. **W2073** (blocked) W2065 gauge hardening: explicit unknown pod label, escaped label values, and a freshness alert
    for both gauges
    - blocked on: luthen-observability:W3113
    - next: Send the item (3) design to github-82 with the review batch; file the freshness-alert requirement (5) with
      luthen-observability citing nemik:W2073.
-613. **W2083** (blocked) A stale cache file under the cap with its stamp not first or after a BOM is still parsed: bound
+610. **W2083** (blocked) A stale cache file under the cap with its stamp not first or after a BOM is still parsed: bound
    that parse
    - blocked on: nemik:W2988
    - next: Read cachestore.load's stamp check: a stale cache file under the cap whose stamp is not first, or that
      follows a BOM, is still parsed. Write a test with such a file, then bound the parse so it is rejected without
      parsing the body.
-614. **W2089** (blocked) BUILD.bazel still globs src/nemik at several places (lines 61, 65, 84, 124, 127, 165 per
+611. **W2089** (blocked) BUILD.bazel still globs src/nemik at several places (lines 61, 65, 84, 124, 127, 165 per
    github-14): replace them with the named NEMIK_PY list under the operator glob ruling (host 152589), which is only
    half done
    - blocked on: nemik:W2384
    - next: List each src/nemik glob in BUILD.bazel with the test it feeds, replace with NEMIK_PY (plus named non-python
      files where a test reads them), one batched bazel run in a quiet window. Found by github-14 cold review of
      held-W2077-redesign.patch 24f5abae.
-615. **W2090** (landed) Gate repair: .githooks/pre-commit line 76 execs real_root/tools/gate_staged.sh, which is HEAD's
+612. **W2090** (landed) Gate repair: .githooks/pre-commit line 76 execs real_root/tools/gate_staged.sh, which is HEAD's
    copy, so the commit that introduces a new gate step is gated WITHOUT that step (fails open for one commit): exec
    tools/gate_staged.sh from the hook's cwd (the snapshot under mikemol-commit) the same way as tools/nemik_src.py, with
    a throwaway-repo test
@@ -5985,213 +5983,213 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      MIKEMOL_REAL_ROOT handling stays, add a hook test (real root with an old gate script, snapshot with a new one, the
      new one runs), one batched bazel run in a quiet window. Found by github-14's cold review of W2077 v5 (4fe1e322),
      residue, non-blocking.
-616. **W2092** (blocked) Witness observer: a file fact that can say a file carries a line, not only that it exists
+613. **W2092** (blocked) Witness observer: a file fact that can say a file carries a line, not only that it exists
    - blocked on: W2367, W2368
    - next: src/nemik/witnesses.py _file(key) returns only {exists}; W2091's cause witness (luthen's bazelrc sandbox_base
      line applied) needs a content fact, e.g. input.file[key].lines or a contains(path, pattern) check with a bounded
      read of local, non-secret files. Add the mode with a test and a SKILL.md and registry row, then put the witness on
      W2091. Found 2026-11-08 reading the observer for github-14's file-witness suggestion.
-617. **W2107** (blocked) A promql witness row names the endpoint queried, the value read with its timestamp and how an
+614. **W2107** (blocked) A promql witness row names the endpoint queried, the value read with its timestamp and how an
    empty result was treated
    - blocked on: W2369, W2370
    - next: Read how src/nemik/witnesses.py prints a witness row and what --apply writes as evidence, add the endpoint,
      the returned values with their timestamp and an empty-result note to both, test with a promql fixture that returns
      a value and one that returns empty (the row must say empty and how it was judged); non-queue code, rides a
      pace-admitted stack after W2077
-618. **W2110** (blocked) A review ref carries its bazel lint and type verdicts before any review ask: test_ruff_ratchet
+615. **W2110** (blocked) A review ref carries its bazel lint and type verdicts before any review ask: test_ruff_ratchet
    and test_mypy_ratchet plus the changed tests green on the exact ref bytes, one check
    - blocked on: W2345, W2346
    - next: Wait for github-00's ruling on the re-scoped design (sent 2026-11-19): the hook's git-fed checks judged by
      fine-grained bazel TEST targets over a facts file the gate collects (git ls-files, the staged queue), each
      declaring its inputs so an unchanged fact is a cache hit, or the fallback of leaving the index checks in the hook.
      Build nothing until ruled. refs/review/W2110-v1 = c146d8df is the REJECTED argument design, kept as a commit
-619. **W2122** (blocked) flow.py: replace Fraction with an integer pair (one of flow's three hard walls, with
+616. **W2122** (blocked) flow.py: replace Fraction with an integer pair (one of flow's three hard walls, with
    dataclasses.dataclass and dataclasses.field)
    - blocked on: W2500
    - next: Re-scope with github-14: the honest cheap lever is the finer measure (codon-walls.json falls with every
      wall), the coarse codon-baseline flip is a multi-tick design per candidate
-620. **W2151** (blocked) A VictoriaLogs apply_set_runs fact observer for witness queries
+617. **W2151** (blocked) A VictoriaLogs apply_set_runs fact observer for witness queries
    - blocked on: W2300, W2301
    - next: Add the observer to the fixed fact observers (set, state, exit, run_id, the planned list) in
      src/nemik/witnesses.py so a waypoint can declare a witness over the next host pass after a sha, with a recorded
      VictoriaLogs answer as fixture; witness: a Rego query over input.apply_set_runs evaluates against the fixture.
      Letter: inbox/2026-11-12-github-acute-witness-evaluation.md.
-621. **W2152** (blocked) A citation to a repo absent under --root reads UNAVAILABLE, not a dangling VIOLATES
+618. **W2152** (blocked) A citation to a repo absent under --root reads UNAVAILABLE, not a dangling VIOLATES
    - blocked on: W2539, W2540, W2541
    - next: Edit src/nemik/check.py so a cite to a repo not under --root is a warning naming the missing repo, while a
      cite to a present repo lacking the waypoint, or to a residue symbol, stays a violation; a partial-root mode keeps
      the full-fleet run strict; witness: nemik-check over a root holding two repos exits 0 on the 274 cross-repo cites,
      tested on a fixture. Letter: inbox/2026-11-12-github-cloud-smoke-test-findings.md finding 2 (operator ruling
      tombstones, not absence).
-622. **W2153** (blocked) nemik-rank --all took more than 300 s on a two-repo cloud root
+619. **W2153** (blocked) nemik-rank --all took more than 300 s on a two-repo cloud root
    - blocked on: nemik:W2083
    - next: Make nemik-rank's survey one-shot: an adapter one_shot context (keep off for the block, restored after) and
      rank reads the merged graph in a helper that uses it; test that nothing is kept after it and that normal caching
      resumes; measure the saving (expect about 3.7 s of 58); then the flow audit's Fraction arithmetic (14 s) and the
      rdflib build itself (13 s, a cheaper form for ranking-only runs)
-623. **W2156** (blocked) Survey every test that resolves a path out of its runfiles, fleet-wide
+620. **W2156** (blocked) Survey every test that resolves a path out of its runfiles, fleet-wide
    - blocked on: W2614
    - next: When W2614's tool exists, run it per repo at each published sha and record the counts here (github-cb ruling
      2026-11-12: fleet-wide); card or fix each flagged test
-624. **W2160** (blocked) Stamp-based alerts cannot tell a new pod's own publish from its restored one
+621. **W2160** (blocked) Stamp-based alerts cannot tell a new pod's own publish from its restored one
    - blocked on: luthen-observability:W3113
    - next: luthen-observability 2026-11-13: a freshly started nemik pod reports the previous pod's restored stamp
      (nemik_snapshot_published_seconds with the OLD pod label), so an alert on stamp age cannot tell the new pod's own
      publish from the restored one until its own pod label appears. Decide where it belongs (nemik's gauge could carry
      whether the stamp is restored or own, or the alert keys on the pod label) and file the ask with luthen if the alert
      is theirs; witness: a new pod's restored stamp reads as restored, not as fresh own publish, in a test on the gauge.
-625. **W2162** (blocked) The bazel toolchain runs 3.14.4, whose incremental collector costs about 20 percent memory
+622. **W2162** (blocked) The bazel toolchain runs 3.14.4, whose incremental collector costs about 20 percent memory
    - blocked on: nemik:W2196
    - next: After W2196 is cut: rebase this worktree on it (so the shared rule is the x.y one), rerun
      test_toolchain_floor and the ratchet, recut refs/review/w2162, send github-82
-626. **W2193** (blocked) Read a findings-only review retro as its own class, judged by the findings shapes only, so the
+623. **W2193** (blocked) Read a findings-only review retro as its own class, judged by the findings shapes only, so the
    428 reviewer retros are not held to the session's fields
    - blocked on: nemik:W2384
    - next: Worktree at 86eb7e7c: add RetroReview to retroingest.in_scope/triples and nemik.ttl; test; run
      test_retro_baseline, test_retro_sustain_baseline, the retro tests and the ratchet; read what RetroFindingShape now
      says over the fleet's findings-only retros
-627. **W2194** (blocked) Split a retro handoff's operator into self, reviewer and human so the 44 reviewer handoffs stop
+624. **W2194** (blocked) Split a retro handoff's operator into self, reviewer and human so the 44 reviewer handoffs stop
    being false positives, and ask mtools for the record-form field
    - blocked on: mtools:W3081
    - next: When mtools:W3081 lands, change RetroHandoffProbeShape: self and reviewer exempt, human and legacy other keep
      the self-probe rule; test over a fixture of each of self, reviewer, human, other
-628. **W2195** (blocked) Hold the 10 recurring-below-hook Violations as a baseline, warn on a list in a boolean field,
+625. **W2195** (blocked) Hold the 10 recurring-below-hook Violations as a baseline, warn on a list in a boolean field,
    and store this stretch's tick retros in scaffold form
    - blocked on: W2618, W2619, W2620
    - next: Read the 10 recurring-below-hook Violations (nemik-check --repo nemik) and take the title's three parts one
      at a time, splitting into cards if more than one is taken: (a) a baseline that can only fall, a ratchet and not a
      waiver; (b) a warning for a list in a boolean field; (c) this stretch's tick retros stored in scaffold form
      (--retro-scaffold).
-629. **W2197** (blocked) Bump the python image digest to the newest 3.14.z as a routine step, not a hold at .7: check
+626. **W2197** (blocked) Bump the python image digest to the newest 3.14.z as a routine step, not a hold at .7: check
    for a newer digest and move the pin
    - blocked on: W2196
    - next: After W2196 lands: land this on top, then ask luthen-observability to read gc.get_threshold() and per-run
      peaks after the ship.
-630. **W2200** (blocked) Switch serve.Model to hold the summed activity beside the graph and _to_json to read it, with
+627. **W2200** (blocked) Switch serve.Model to hold the summed activity beside the graph and _to_json to read it, with
    /graph.json byte-identical to the Activity-triple read (test_ledger_effort)
    - blocked on: W2199
    - next: After W2199: switch serve.Model to hold the summed activity beside the graph and _to_json to read it, with
      /graph.json byte-identical to the Activity-triple read (tests/test_ledger_effort.py).
-631. **W2204** (blocked) PRIORITY: five PreToolUse hooks wired in settings.json have no executable in the bazel-built
+628. **W2204** (blocked) PRIORITY: five PreToolUse hooks wired in settings.json have no executable in the bazel-built
    .venv, so no standing rule is enforced on any edit
    - blocked on: github:W120
    - next: Await github-82's review card for refs/review/w2204; after it lands rebuild //:.venv from main and check the
      five scripts
-632. **W2207** (blocked) A gate run beside the btrfs balance stalled two targets (test_layout shard 6 cpu 43 s in 346 s
+629. **W2207** (blocked) A gate run beside the btrfs balance stalled two targets (test_layout shard 6 cpu 43 s in 346 s
    wall, test_codon_wall_table shard timed out at 300 s)
    - blocked on: W2196
    - next: Read each gate or whole-suite result for a TIMEOUT or a Page.check stall in test_layout or
      test_codon_wall_table once gates run again after W2685; on one record the shard cpu and wall lines and shard or
      bound by resources, never give more time.
-633. **W2208** (blocked) Generate per-module Bazel libraries for src/nemik from mtools' importdag graph, with a
+630. **W2208** (blocked) Generate per-module Bazel libraries for src/nemik from mtools' importdag graph, with a
    freshness test that keeps them equal to the sources
    - blocked on: mtools:W2547
    - next: Waiting on mtools:W2547: nothing to do here until one lands (the nudge backoff and nemik-inbound carry the
      ask); when it lands, re-read this card and take the step its title names.
-634. **W2209** (blocked) Point each test target's data at the libraries its test imports instead of the whole venv,
+631. **W2209** (blocked) Point each test target's data at the libraries its test imports instead of the whole venv,
    test_layout last, each drop witnessed by dropping a label
    - blocked on: W2714, W2715, W2716
    - next: Worktree at 86eb7e7c: NEEDS_CHROMIUM in bazel/nemik_tests.bzl, data conditional in BUILD.bazel, the freshness
      test, a witness run dropping the labels from test_file_url, then the whole suite on a git archive; opa pair second,
      venv last
-635. **W2210** (blocked) Measure the cache after-count on a first gate of a tree whose src edit has not been run before,
+632. **W2210** (blocked) Measure the cache after-count on a first gate of a tree whose src edit has not been run before,
    and report it against the before-count
    - blocked on: github:W120
    - next: Read the next first gate's cache line (executed against cached) from its output and put it beside the 592 of
      592 here; and count the targets whose import closure reaches the six edited modules, as the after-count a
      fine-grained target set would have run
-636. **W2215** (blocked) Document gate-repair tagging in bands.toml and the nemik skill text
+633. **W2215** (blocked) Document gate-repair tagging in bands.toml and the nemik skill text
    - blocked on: W2355
    - next: Add a paragraph to bands.toml's tag section and skills/nemik/SKILL.md naming --touches gate-repair: what it
      admits (a repair of nemik's own check or gate; incident work a peer admits) and that a false tag is a defect;
      tests/test_skill.py renders the skill text.
-637. **W2219** (blocked) Decompose test_shaclinc_sequence until it fits medium and drop its explicit large
+634. **W2219** (blocked) Decompose test_shaclinc_sequence until it fits medium and drop its explicit large
    - blocked on: W2887
    - next: On github's PASS-SUBMIT for tree 48fb88f1, put refs/review/w2219-main in the next stack
-638. **W2222** (blocked) nemik-rank --item prints a card's salience and its largest contributors
+635. **W2222** (blocked) nemik-rank --item prints a card's salience and its largest contributors
    - blocked on: github:W120
    - next: Read the bazel result, run the mutant (drop the no-flow line) at a committed ref, then put refs/wip/w2222 in
      a stack with a paydown rider
-639. **W2231** (blocked) A Warning shape for a dark now-tier repo with ready cards, and the SKILL.md line
+636. **W2231** (blocked) A Warning shape for a dark now-tier repo with ready cards, and the SKILL.md line
    - blocked on: W2230
    - next: When W2230 is cut: worktree on it, add the mark in check, the Warning shape in shapes.ttl, the SKILL.md row
      (test_skill holds it), tests/test_darkrepos_shape.py over a graph with a dark and a not-dark now-tier repo and one
      of another tier
-640. **W2236** (blocked) tests/test_pdf_load_retry.py opens a page without watch and keeps Playwright's 30 s defaults
+637. **W2236** (blocked) tests/test_pdf_load_retry.py opens a page without watch and keeps Playwright's 30 s defaults
    - blocked on: github:W120
    - next: Submit refs/review/w2236-r3-main 5daccba3 (tree 4ec1889a) in a stack with a ratchet-paydown rider (the
      paydown guard refuses a stack that lowers no owed ratchet), then bazel build //:.venv and mark landed
-641. **W2237** (blocked) Browser tests: a page whose animation frames stop (a hidden tab) has no non-wall stop but
+638. **W2237** (blocked) Browser tests: a page whose animation frames stop (a hidden tab) has no non-wall stop but
    bazel's hour
    - blocked on: W2718, W2719
    - next: Prototype in a worktree: find the CDP call that makes a headless-shell page hidden (visibilityState hidden),
      show wait_for_function with the default raf polling stalls there, then make wait_ready poll on an interval and fail
      on hidden; test in tests/test_webpage_frameless.py; commit to refs/wip/w2237 as I go
-642. **W2239** (blocked) nemik-history --forecast and --score take --where over the events they read
+639. **W2239** (blocked) nemik-history --forecast and --score take --where over the events they read
    - blocked on: github:W120
    - next: Rerun from a git archive of 6d4d4f24; send github-82
-643. **W2240** (blocked) nemik-history --waits and --time-in-state take --where over their per-card rows
+640. **W2240** (blocked) nemik-history --waits and --time-in-state take --where over their per-card rows
    - blocked on: W2720, W2721, W2722
    - next: Worktree at 86eb7e7c: where.STINT_FIELDS and stint_row, climate.stints_of with waits_of derived from it (rows
      unchanged), history.waits filtering stints, the tests; then --time-in-state as its own cut; snapshot to
      refs/wip/w2240 as I go
-644. **W2241** (blocked) nemik-history --weekly and --density take --where, or say in --help why they do not
+641. **W2241** (blocked) nemik-history --weekly and --density take --where, or say in --help why they do not
    - blocked on: nemik:W2239
    - next: Submit refs/review/w2239-main f650d7a2 and refs/review/w2241-main 51546d9f together with a ratchet-paydown
      rider, then bazel build //:.venv and mark both landed
-645. **W2242** (blocked) Per-file bazel targets for the codon probe and shellcheck, beside //:pycheck_file
+642. **W2242** (blocked) Per-file bazel targets for the codon probe and shellcheck, beside //:pycheck_file
    - blocked on: github:W120
    - next: Submit refs/review/w2242-r2-main 3f7e9a1e (tree 496dfb05) with a ratchet-paydown rider, then bazel build
      //:.venv; note for mtools: mikemol-codon-probe reads its pin from a sibling MODULE.bazel and downloads the archive
-646. **W2243** (blocked) Tests wait on HTTP and thread timeouts counted in wall seconds: a loaded host fails them
+643. **W2243** (blocked) Tests wait on HTTP and thread timeouts counted in wall seconds: a loaded host fails them
    (test_serve_no_spawn /wake, 120 s)
    - blocked on: W2988
    - next: Submit refs/review/w2243-main bd939a55 with a ratchet-paydown rider, then bazel build //:.venv; the card
      stays open for test_layout.py's connection and the CPU witness pair
-647. **W2244** (blocked) nemik-check --warnings --repo R surveys the whole fleet, then filters to R: validate only R's
+644. **W2244** (blocked) nemik-check --warnings --repo R surveys the whole fleet, then filters to R: validate only R's
    findings
    - blocked on: W2723, W2724, W2725
    - next: Read survey_inputs and shaclinc's neighbourhood; write cone_of(repo) (the repos whose queues R's findings can
      depend on) as a pure function with a test over the fixture fleet; then the per-repo key and the per-repo SHACL
      scope; commit each step to refs/wip/w2244
-648. **W2245** (blocked) Bazel's server startup gives up after 120 wall seconds under load: a gate was refused before it
+645. **W2245** (blocked) Bazel's server startup gives up after 120 wall seconds under load: a gate was refused before it
    ran a test
    - blocked on: luthen-observability:W3146
    - next: When luthen-observability:W3146 lands a bound of that kind, adopt it in .bazelrc with its test
      (tests/test_bazelrc_startup.py); until then no timeout change and no setting
-649. **W2249** (blocked) ended_series does not flag a renamed-away path as ended: a guard test beside the join
+646. **W2249** (blocked) ended_series does not flag a renamed-away path as ended: a guard test beside the join
    - blocked on: W2248
    - next: ended_series flags a series whose last sample is more than 60 s before its repo's newest: a renamed-away old
      key would read as ended; add a test that with the renames map applied (W2248) the old key is gone and the new
      series is judged by its own last sample
-650. **W2250** (blocked) Read the retired gauge's to label (mikemol.ratchet.retired) into the renames map once mtools
+647. **W2250** (blocked) Read the retired gauge's to label (mikemol.ratchet.retired) into the renames map once mtools
    ships it
    - blocked on: mtools:W2385
    - next: mtools:W2356 is done (the writer read it): ask mtools for the exact label name and the sha of
      mikemol.ratchet.retired's to label (they said they would send it when it landed; nothing arrived), then read it
      into the renames map W2248 takes
-651. **W2266** (blocked) Write the stall class table (IDLE, JUGGLING STALL, RED GATE, STARVED RATCHET, OVER PACE,
+648. **W2266** (blocked) Write the stall class table (IDLE, JUGGLING STALL, RED GATE, STARVED RATCHET, OVER PACE,
    PENDING, series break, behind) with one witness each
    - blocked on: nemik:W2904
    - next: Send github-82 refs/review/w2265 and w2266; evaluate each witness against luthen's store through the pinned
      promql observer; ask mtools for the stack count and the verdict mode
-652. **W2279** (blocked) Commit the inbox archive: 69 answered or stale edge letters moved to inbox/archive by
+649. **W2279** (blocked) Commit the inbox archive: 69 answered or stale edge letters moved to inbox/archive by
    nemik-check --letters --fold --apply
    - blocked on: github:W120
    - next: Land refs/review/w2279-main 7e26736b once github's review word is in; check the paydown guard at submit
-653. **W2282** (blocked) Mint the operator card 'operator: act `<exact` command>' carrying the courier dry-run output;
+650. **W2282** (blocked) Mint the operator card 'operator: act `<exact` command>' carrying the courier dry-run output;
    no session sends
    - blocked on: W2281
    - next: After W2281 and W2315: dry-run one real queued letter, mint the card blocked on 'operator: act enable the
      courier send (courier_send = true in the operator-owned config), first target `<repo>`' with the exact command and
      the dry-run output attached
-654. **W2285** (blocked) nemik-witnesses --on FACT evaluates only the witnesses whose text reads that fact, with a test
+651. **W2285** (blocked) nemik-witnesses --on FACT evaluates only the witnesses whose text reads that fact, with a test
    that a land then an apply closes its waiting card
    - blocked on: github:W262
    - next: Wait for github-82's verdict on refs/review/w2285 (1d3b99da, gated 9/9 in a worktree and 9/9 from an
      archive), reviewed as github:W262. If PASS, submit through mikemol-commit (the round question: W2285 is in the
      round once ranked).
-655. **W2286** (blocked) Open-card hygiene: 99 percent have no vector, 47 percent no next step, 27 percent no edge at
+652. **W2286** (blocked) Open-card hygiene: 99 percent have no vector, 47 percent no next step, 27 percent no edge at
    all (census 2026-11-17)
    - blocked on: W2625, W2629
    - next: Remaining after the 2026-11-17 pass: (a) 93 blocked cards with no next step (a blocked card's step may be
@@ -6203,30 +6201,30 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      cards with no manifest (the ratchet allows 0): name the files each will edit or block it; (d) vectors 6 of 713: the
      operator's point is that unscored cards are ranked by coarse bands, so score the cards that matter to a round, read
      first, and carry the band coarseness as its own defect; no default vector is written.
-656. **W2301** (blocked) Test a Rego witness over input.apply_set_runs against the recorded fixture, and an unknown
+653. **W2301** (blocked) Test a Rego witness over input.apply_set_runs against the recorded fixture, and an unknown
    field naming itself
    - blocked on: W2300
    - next: After W2300: tests/test_witnesses_apply_set_runs.py: a Rego witness over input.apply_set_runs evaluates
      against the recorded fixture (a run after a sha closes it, a run before it does not, an empty answer is unknown and
      never done), and a witness reading a field the observer does not produce is named by W2263's check.
-657. **W2311** (blocked) The image tag names the commit the image holds: stamp the cloned tip's commit time AND its own
+654. **W2311** (blocked) The image tag names the commit the image holds: stamp the cloned tip's commit time AND its own
    sha into the tag (today the epoch is the build START and the sha is the event's github.sha, which differs from the
    cloned tip when a push races the clone)
    - blocked on: W2424
    - next: Read how Flux's ImagePolicy orders the tags (deploy/image-automation.yaml extract of the leading number),
      then propose the tag as the cloned tip's commit time (git -C src log -1 --format=%ct) with the same pattern; ask
      luthen whether it owns the policy or only records it; a review ref for build.yml
-658. **W2314** (blocked) Ask mtools for a standing PreToolUse rule that refuses an agent's Write, Edit and Bash
+655. **W2314** (blocked) Ask mtools for a standing PreToolUse rule that refuses an agent's Write, Edit and Bash
    redirection to the courier config path, with its remedy (ask the operator)
    - blocked on: mtools:W2739
    - next: Name the path (W2319), send it to mtools, then wait for mtools:W2739 to land
-659. **W2315** (blocked) Forge waist: one canonical activity between many encoders (cards, letters, witness events) and
+656. **W2315** (blocked) Forge waist: one canonical activity between many encoders (cards, letters, witness events) and
    many forge decoders (local Forgejo, then GitHub)
    - blocked on: W2313, W2317, W2318, W2320
    - next: Design in docs/forge-waist.md (extends docs/inbox-as-issues.md W728), sent to github-00 and reviewed before
      any build; children: the pure waist and letter encoder, the Forgejo decoder, the luthen ask for endpoint and
      identity; W2280 is the GitHub decoder, W2313 is re-planned around the waist
-660. **W2318** (blocked) The Forgejo decoder: an activity to the Forgejo REST request descriptions (create issue,
+657. **W2318** (blocked) The Forgejo decoder: an activity to the Forgejo REST request descriptions (create issue,
    comment, close, list), tested on a recorded fixture with no network
    - blocked on: W2317
    - next: Write the decoder against the Gitea 1.22 API shape with a recorded fixture; the operator ruled (warranted:
@@ -6234,23 +6232,23 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      card gates a Forgejo write; a send once ENABLED still waits on luthen-observability:W2745 (the issues-only bot
      identity, custody as a system unit under its own uid); the first target repo is nemik/nemik, whose pull-mirror
      issue unit is an open point on W2745
-661. **W2320** (blocked) W2315 design doc (docs/forge-waist.md): the forge waist designed and reviewed
+658. **W2320** (blocked) W2315 design doc (docs/forge-waist.md): the forge waist designed and reviewed
    - blocked on: nemik:W2476
    - next: After W2611's gate verdict: re-read pace; if nemik owes nothing run the cheap targets in .nemik-w2320b-wt and
      submit .nemik-stacks/w2320.json
-662. **W2326** (blocked) The open gate card is a typed fact in the graph, not found by its title prefix, so a ranking
+659. **W2326** (blocked) The open gate card is a typed fact in the graph, not found by its title prefix, so a ranking
    can read the red-gate state
    - blocked on: mtools:W3144
    - next: When mtools:W3144 lands and nemik repins to it: read touches gate-red in the adapter as the open gate card's
      typed mark; until then the title prefix stays the convention.
-663. **W2335** (blocked) nemik-rank prints the measured gate CPU of a velocity card's declared targets beside its band
+660. **W2335** (blocked) nemik-rank prints the measured gate CPU of a velocity card's declared targets beside its band
    and changes no order
    - blocked on: W2328
    - next: Per docs/gate-cost-velocity.md step 3: once the reader (W2334) and the typed speed-up field (W2328) exist,
      C(card) = the sum over the card's declared targets of their CPU seconds over a window, printed as one more line of
      nemik-rank --item beside the band, in CPU seconds per window and not a score. A target label that no longer exists
      is a refusal, not a silent zero. No order changes
-664. **W2336** (blocked) A replay over the month the store retains shows a velocity card rises with its measured gate
+661. **W2336** (blocked) A replay over the month the store retains shows a velocity card rises with its measured gate
    cost, before the number enters the order
    - blocked on: W2335
    - next: Per docs/gate-cost-velocity.md: for each landing in the retained month the cost its gate spent (by the commit
@@ -6258,187 +6256,187 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      landing window that no two runs overlapped), and for each velocity card C(card); the card the rank design names as
      one that must rise (W2727, relayed there) must rise with the measured cost and not without it. A replay longer than
      the month needs figures exported by luthen, not re-read
-665. **W2346** (blocked) The hook's duplicated shell checks and their hook tests are retired, bazel on PATH the one line
+662. **W2346** (blocked) The hook's duplicated shell checks and their hook tests are retired, bazel on PATH the one line
    left
    - blocked on: github:W120
    - next: Cold review of the .githooks/pre-commit text (a fresh read-only reviewer, paths of the frozen artifacts
      only); then the W2904 stack; landing_kind src, deploys true
-666. **W2353** (blocked) Replace object in tools/side_by_side.py's cell fields with a recursive Json alias, Absent kept
+663. **W2353** (blocked) Replace object in tools/side_by_side.py's cell fields with a recursive Json alias, Absent kept
    a separate type, and the null case decided
    - blocked on: github:W120
    - next: On github's word, ride the W2904 rider stack, whose tree needs its own word
-667. **W2356** (blocked) Add the same --touches gate-repair paragraph to skills/nemik/SKILL.md so tests/test_skill.py
+664. **W2356** (blocked) Add the same --touches gate-repair paragraph to skills/nemik/SKILL.md so tests/test_skill.py
    renders it
    - blocked on: W2988
-668. **W2359** (blocked) W2325 fixture: band order kept an applier-unfreezing fix out of the round, the rule read from
+665. **W2359** (blocked) W2325 fixture: band order kept an applier-unfreezing fix out of the round, the rule read from
    bands.toml
    - blocked on: nemik:W2904
    - next: Built and green at refs/review/w2359 fd807b49 (tests only, lowers no owed row): rides a stack that lowers an
      owed row; after the W2831 stack lands, rebase and add as a later entry.
-669. **W2368** (blocked) Put the content witness on W2091
+666. **W2368** (blocked) Put the content witness on W2091
    - blocked on: W2367
    - next: Do what the title says: Put the content witness on W2091
-670. **W2370** (blocked) Print the evaluation time, endpoint, sample count and value or the word empty on the witness
+667. **W2370** (blocked) Print the evaluation time, endpoint, sample count and value or the word empty on the witness
    row and in the apply evidence, tests for empty, non-empty, unobservable
    - blocked on: W2369
    - next: Do what the title says: Print the evaluation time, endpoint, sample count and value or the word empty on the
      witness row and in the apply evidence, tests for empty, non-empty, unobservable
-671. **W2393** (blocked) Replay the ranking over landed history: the demand-time integral under the ruled order against
+668. **W2393** (blocked) Replay the ranking over landed history: the demand-time integral under the ruled order against
    today's bands, and the host ruling's open points
    - blocked on: W2661, W2663, W2664, W2665
    - next: Await the ruling on (a), (b) or (c); replay (1) proceeds independently once W2661's unit is ruled
-672. **W2405** (blocked) W970a: collapse.js marks(umbrellas) as a pure function: one row per umbrella with label, name
+669. **W2405** (blocked) W970a: collapse.js marks(umbrellas) as a pure function: one row per umbrella with label, name
    holding it, expanded false, tested on plain rows
    - blocked on: nemik:W2988
    - next: After the inode incident: gate refs/review/w2405 and confirm collapse.js is in the test's runfiles
      (importlib.resources files nemik.web); then W2406 draws the buttons
-673. **W2408** (blocked) PROV-O and PROV-DM: one cited paragraph and what nemik could adopt, in
+670. **W2408** (blocked) PROV-O and PROV-DM: one cited paragraph and what nemik could adopt, in
    docs/evidence-standards.md
    - blocked on: nemik:W2904
    - next: Verify the [summary] claims by reading the tails of PROV-O 3.3 and PROV-DM 5.3 and 5.4; then W2409 (AIF) adds
      its section on this file
-674. **W2409** (blocked) AIF (Argument Interchange Format): one cited paragraph and the gap it names
+671. **W2409** (blocked) AIF (Argument Interchange Format): one cited paragraph and the gap it names
    - blocked on: github:W309
    - next: Fetch the primary text: the paper by its DOI or a publisher page, Rahwan et al. 2007 (Artificial Intelligence
      171(10-15), pp. 897-921), http://www.argumentinterchange.org/ and http://www.aifdb.org; then write the section on
      top of refs/review/w2408
-675. **W2421** (blocked) W970b3: aria-expanded flips on activation and the tab order holds, judged by wcagjudge
+672. **W2421** (blocked) W970b3: aria-expanded flips on activation and the tab order holds, judged by wcagjudge
    - blocked on: W2420
    - next: Do what the title says: W970b3: aria-expanded flips on activation and the tab order holds, judged by
      wcagjudge
-676. **W2424** (blocked) W2311c: build.yml stamps the cloned tip's commit time and its own sha into the tag, with a
+673. **W2424** (blocked) W2311c: build.yml stamps the cloned tip's commit time and its own sha into the tag, with a
    review ref
    - blocked on: nemik:W2988
    - next: Gate //:test_build_workflow_order in the fixed worktree; read the ImagePolicy tie behaviour in
      deploy/image-automation.yaml (note 1)
-677. **W2427** (blocked) W2148c: the static build runs the native binary for hashes.json and graph/*.json; the page
+674. **W2427** (blocked) W2148c: the static build runs the native binary for hashes.json and graph/*.json; the page
    reads them unchanged through sourceGraph
    - blocked on: W2426
    - next: Do what the title says: W2148c: the static build runs the native binary for hashes.json and graph/*.json; the
      page reads them unchanged through sourceGraph
-678. **W2429** (landed) W984a: retrostub.py builds a retro stub (precommit from the card's mint-time next step and
+675. **W2429** (landed) W984a: retrostub.py builds a retro stub (precommit from the card's mint-time next step and
    witness, trigger reopened) for a card reopened from done, from card events, pure and tested
    - next: Do what the title says: W984a: retrostub.py builds a retro stub (precommit from the card's mint-time next
      step and witness, trigger reopened) for a card reopened from done, from card events, pure and tested
-679. **W2431** (landed) W984c: the alert-clearing and ruling-corrects-a-session stubs, one trigger each, after W984a's
+676. **W2431** (landed) W984c: the alert-clearing and ruling-corrects-a-session stubs, one trigger each, after W984a's
    shape
    - next: Do what the title says: W984c: the alert-clearing and ruling-corrects-a-session stubs, one trigger each,
      after W984a's shape
-680. **W2433** (landed) W1002b: ratchetpace takes the stale-ready count as a ratchet series beside the file ratchets
+677. **W2433** (landed) W1002b: ratchetpace takes the stale-ready count as a ratchet series beside the file ratchets
    - next: Do what the title says: W1002b: ratchetpace takes the stale-ready count as a ratchet series beside the file
      ratchets
-681. **W2435** (blocked) W1002d: the gate refusal reads the stale-ready series like any other ratchet
+678. **W2435** (blocked) W1002d: the gate refusal reads the stale-ready series like any other ratchet
    - blocked on: W2434, W2750
    - next: Do what the title says: W1002d: the gate refusal reads the stale-ready series like any other ratchet
-682. **W2437** (landed) W2436a: a nemik-witnesses observer input.commit_queue over every repo's mikemol-commit --in-gate
+679. **W2437** (landed) W2436a: a nemik-witnesses observer input.commit_queue over every repo's mikemol-commit --in-gate
    --json, tested with a planted entry and an unreadable repo as UNKNOWN
    - next: Do what the title says: W2436a: a nemik-witnesses observer input.commit_queue over every repo's
      mikemol-commit --in-gate --json, tested with a planted entry and an unreadable repo as UNKNOWN
-683. **W2438** (blocked) W2436b: nemik-rank --round derives queued for slot (behind W`<n>`) from the union of the repos'
+680. **W2438** (blocked) W2436b: nemik-rank --round derives queued for slot (behind W`<n>`) from the union of the repos'
    queues, never a state or a blocked_on edge
    - blocked on: nemik:W2988
    - next: Built refs/review/w2438-fix 37b9ae89 (tree 6a857edc, on the old base dab71dfa, base 2449eb3f). Not gated: run
      bazel test //:test_slotcolumn //:test_nemik_src //:test_codon_census //:test_ruff_ratchet //:test_mypy_ratchet
      after the carrier gate ends; merge-tree onto main after the carrier lands (the bzl lists conflict with W2429 and
      W2437); then ask github for a word on the new tree.
-684. **W2439** (blocked) W2436c: tools/presubmit.sh takes the repo's commit claim, with a planted HELD_ENV nesting case
+681. **W2439** (blocked) W2436c: tools/presubmit.sh takes the repo's commit claim, with a planted HELD_ENV nesting case
    - blocked on: mtools:W3270
    - next: When mtools:W3270 sends the flag and a sample entry: presubmit.sh calls the mode; tests plant the nested-hold
      case (HELD_ENV) AND a second presubmit that waits on a stub gate sleeping on an event file.
-685. **W2442** (blocked) W1022c: the page draws the host lane from hostlane.js, with the WCAG chain test as oracle
+682. **W2442** (blocked) W1022c: the page draws the host lane from hostlane.js, with the WCAG chain test as oracle
    - blocked on: W2440, W2441
    - next: When W2440 and W2441 are done: load hostlane.js in index.html, fetch /hostroot.json in the served page only,
      add the lane's nodes and edges read-only, and give unknown and stale a mark the WCAG chain test covers.
-686. **W2443** (blocked) A pace file older than N producer runs reads UNKNOWN and says so, instead of PENDING rows (the
+683. **W2443** (blocked) A pace file older than N producer runs reads UNKNOWN and says so, instead of PENDING rows (the
    2026-11-13 stamp sat nine days unnoticed)
    - blocked on: operator: decide when nemik is unparked (parked by 'Park nemik', host L219885, 2026-11-24T02:07:03Z;
      nothing new starts until then)
    - next: UNBUILT, unstarted at the park: build series freshness (a series whose newest sample is older than N gate
      runs, counted against mikemol.gate.run.emitted, reads unknown) and the pace-file freshness, each with a planted
      test; review ref to github-82; mtools:W2884 waits on it.
-687. **W2445** (landed) W1070b: docs/image-pinning.md answers luthen-observability:W1668: digest pin, the tag epoch
+684. **W2445** (landed) W1070b: docs/image-pinning.md answers luthen-observability:W1668: digest pin, the tag epoch
    (W2424's answer), and a retention rule keyed to the deployed pin
    - next: Ask github for a word on refs/review/w2445-main3 6d676124 (tree b9e40861); it lowers no owed ratchet row, so
      it rides a stack that does.
-688. **W2447** (blocked) W1217a: a pure function listing each src/nemik module with its import closure (from
+685. **W2447** (blocked) W1217a: a pure function listing each src/nemik module with its import closure (from
    tools/codon_closure.closure, W1216 being superseded), tested on planted sources
    - blocked on: W2910, W2911
    - next: Unify with tools/codon_walls.py's closure before W2447 or W2448 lands; recut both refs.
-689. **W2448** (blocked) W1217b: a generator writes one bazel census target per module (data = the module, its closure,
+686. **W2448** (blocked) W1217b: a generator writes one bazel census target per module (data = the module, its closure,
    the pinned compiler) into a generated .bzl, with --write and --check like tools/nemik_src.py
    - blocked on: nemik:W2911
    - next: Rides the successor of the W2831 stack together with W2447 (its parent commit a2e9145b is in the same ref):
      regenerate bazel/codon_census_closures.bzl on the new main (tools/census_targets.py), cheap checks via bazel,
      presubmit, send github the tree line.
-690. **W2449** (blocked) W1217c: tests/test_codon_census.py runs one module per target, and a test fails when a module
+687. **W2449** (blocked) W1217c: tests/test_codon_census.py runs one module per target, and a test fails when a module
    has no target
    - blocked on: W2754
    - next: After W2754: parametrize the census test by module, add one target per census module from CENSUS_CLOSURES on
      the package-free venv, and measure a one-module edit to show only its dependents rerun.
-691. **W2452** (blocked) W1244b: replace those spawns with in-process fixtures (the planted queue graph built without a
+688. **W2452** (blocked) W1244b: replace those spawns with in-process fixtures (the planted queue graph built without a
    subprocess), test-only, tests/test_salience.py
    - blocked on: nemik:W2904
    - next: Ask github for a word on tree 41e9915f when the carrier is settled; add test_salience to the stack that
      carries the rider and gate it
-692. **W2453** (blocked) W1244c: record the test's CPU-seconds and wall-seconds in the last three green gates (BEP or
+689. **W2453** (blocked) W1244c: record the test's CPU-seconds and wall-seconds in the last three green gates (BEP or
    test.xml, per R18-F35) so the 300 s kill is read against CPU, not wall
    - blocked on: W2753
    - next: When mtools answers W2753, read the CPU series again; if W2452 lands first, read the wall series after it for
      the change.
-693. **W2456** (blocked) W1258c: answer linux-sources:W498 (a past due on any open card is reported, never ranked) with
+690. **W2456** (blocked) W1258c: answer linux-sources:W498 (a past due on any open card is reported, never ranked) with
    the first reading
    - blocked on: W2454, W2455
    - next: Do what the title says: W1258c: answer linux-sources:W498 (a past due on any open card is reported, never
      ranked) with the first reading
-694. **W2458** (blocked) W938b: the Graph view (the graph, treemap and their filters) in its own file, WCAG chain oracle
+691. **W2458** (blocked) W938b: the Graph view (the graph, treemap and their filters) in its own file, WCAG chain oracle
    - blocked on: W2457
    - next: After W2457: table the four properties against the eleven existing tests for the graph view and its filters,
      then write only the rows that are missing.
-695. **W2459** (blocked) W938c: the Orders view (what needs me; the need-you line from Wake links here) in its own file,
+692. **W2459** (blocked) W938c: the Orders view (what needs me; the need-you line from Wake links here) in its own file,
    WCAG chain oracle
    - blocked on: W2457
    - next: After W2457: say what the Orders view shows that the card list's asks order does not (read W938 and W929 for
      the intent), cut it from cards.js into its own file with its ceiling, and hold it to W2457's oracle from its first
      commit.
-696. **W2460** (blocked) W938d: the Health view (history, weather, wake sleeping repos, findings) in its own file, WCAG
+693. **W2460** (blocked) W938d: the Health view (history, weather, wake sleeping repos, findings) in its own file, WCAG
    chain oracle
    - blocked on: W2457
    - next: After W2457: cut weather, findings, history and wake into src/nemik/web/health.js with a ceiling of its own
      and panels.js's lowered, add it to serve.PAGE_FILES and index.html, and hold it to W2457's oracle.
-697. **W2461** (blocked) W938e: the Help drawer (legend, keys, sources, settings) and the selected-card pane in a fixed
+694. **W2461** (blocked) W938e: the Help drawer (legend, keys, sources, settings) and the selected-card pane in a fixed
    place, stacking below the view at 320 CSS px, WCAG chain oracle
    - blocked on: W2457
    - next: After W2457: find the drawer's parts and the selected-card pane in the page's files, add a 320 CSS px
      viewport case to the oracle (no horizontal scroll, the pane below the view), and move what fails.
-698. **W2462** (blocked) is_umbrella must not read an empty frontier (a dependency cycle) as an umbrella: a landable
+695. **W2462** (blocked) is_umbrella must not read an empty frontier (a dependency cycle) as an umbrella: a landable
    card stuck behind a cycle is a round row
    - blocked on: W2466
    - next: Reviewed and PASS-SUBMIT (refs/review/W2462-v1 = 902a341b, presubmit rc 0) but refused at submit by the pace
      guard until a stack lowers codon-baseline.json; waits on W2466 (a real codon fall, the flow.py changes or the
      mtools walls). Set it working again when the lowering stack is built.
-699. **W2468** (blocked) codon_walls.py counts a guarded stdlib-gap import as a wall, with a planted test that reads red
+696. **W2468** (blocked) codon_walls.py counts a guarded stdlib-gap import as a wall, with a planted test that reads red
    on the old tool
    - blocked on: W2469
    - next: After W2469 part (2) gives the final count: rebase the tool change onto main, cut a review ref with W2470's
      declared rise, and ask github-82 for review.
-700. **W2470** (blocked) Declare the codon-walls rise in rebaselines.json citing W2467 with the old and new pair counts
+697. **W2470** (blocked) Declare the codon-walls rise in rebaselines.json citing W2467 with the old and new pair counts
    from the new tool
    - blocked on: W2469
    - next: Declare the codon-walls rise in rebaselines.json citing W2467 with the old and new pair counts from the
      corrected tool (841 to the new count once W2469's parts (1) and (2) are built); needs the final count, so it waits
      on W2469.
-701. **W2478** (blocked) Supersession for retro handoffs: a superseding row names the one it replaces and the shapes
+698. **W2478** (blocked) Supersession for retro handoffs: a superseding row names the one it replaces and the shapes
    judge only the live row of each chain
    - blocked on: nemik:W2752
    - next: Wait for the three queued presubmits to drain, then run the stack's presubmit ALONE: the repin worktree with
      the live queue and ledger copied in as they stand (no writes in between), then the review ref to github-82.
-702. **W2489** (blocked) queuefiles.workstream_files and the readers take the queue from gitqueue.committed, and an
+699. **W2489** (blocked) queuefiles.workstream_files and the readers take the queue from gitqueue.committed, and an
    UNREAD repo surfaces as UNKNOWN in nemik-check, nemik-rank and nemik-operator, with a test for each
    - blocked on: W2772
    - next: Waits on the lowering stack (W2490), which carries gitqueue.py (W2480's first piece): then
      queuefiles.workstream_files and the readers take the queue from gitqueue.committed, UNREAD surfaces as UNKNOWN in
      nemik-check, nemik-rank and nemik-operator, a test for each; its own ref to github-82.
-703. **W2496** (blocked) roundof pins a ready card whose vector is an incident (S:C with R:H, band critical) so it is in
+700. **W2496** (blocked) roundof pins a ready card whose vector is an incident (S:C with R:H, band critical) so it is in
    the round at the next publish, whatever its rank position behind velocity cards, with a planted test
    - blocked on: W2394
    - next: After carrier 5 lands (W2394 changes roundcli.py): hand merge refs/review/w2496 3b682bd0 onto the landed main
@@ -6446,50 +6444,50 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      labelled(...)), then the gate set of its evidence (test_round_incidents, test_roundcli, test_roundof,
      test_round_stable, test_nemik_src, test_codon_census, test_codon_wall_incidence, test_import_closure, both
      ratchets), then a word from github.
-704. **W2498** (blocked) An umbrella's critical band flows to its unscored leaves (a leaf is at least its umbrella's
+701. **W2498** (blocked) An umbrella's critical band flows to its unscored leaves (a leaf is at least its umbrella's
    band when it is the umbrella's only way to close), and the ranker says unscored as a refusal, not a silent normal
    - blocked on: W2778, W2779
    - next: Do what the title says: An umbrella's critical band flows to its unscored leaves (a leaf is at least its
      umbrella's band when it is the umbrella's only way to close), and the ranker says unscored as a refusal, not a
      silent normal
-705. **W2509** (blocked) Most open commitments name no card, so none can be checked against evidence
+702. **W2509** (blocked) Most open commitments name no card, so none can be checked against evidence
    - blocked on: mtools
    - next: As of 2026-11-22 the published ledger had 722 open rows and only 40 carried names; ask mtools' ledger writer
      to attach the card or file a promise concerns, or to flag a row that cannot be. Cite nemik:W1008 in the letter.
-706. **W2536** (blocked) A letter asks mtools' writer to refuse working to done with no G0
+703. **W2536** (blocked) A letter asks mtools' writer to refuse working to done with no G0
    - blocked on: W2535
    - next: After W2535 lands: write the letter to mtools (inbox form) citing nemik's finding: the writer refuses
      --update --status done on a card that was worked with no G0 note stamped before its ready>working row; give it
      W2450's measurement (82 of 101 ready>working rows since 2026-11-15 had no G0) and ask for the card on their side.
-707. **W2541** (blocked) Add the partial-root mode so the full-fleet run stays strict, and witness: nemik-check over a
+704. **W2541** (blocked) Add the partial-root mode so the full-fleet run stays strict, and witness: nemik-check over a
    root holding two repos exits 0 on the 274 cross-repo cites
    - blocked on: W2540
    - next: Do what the title says: Add the partial-root mode so the full-fleet run stays strict, and witness:
      nemik-check over a root holding two repos exits 0 on the 274 cross-repo cites
-708. **W2555** (blocked) nemik.sha256: a Codon-compilable streaming sha256 hex digest, tested against hashlib vectors,
+705. **W2555** (blocked) nemik.sha256: a Codon-compilable streaming sha256 hex digest, tested against hashlib vectors,
    so serve (and cachestore, adapter) drop hashlib
    - blocked on: github:W120
    - next: github-67's review word on refs/review/w2555-sha256 da005979 with its three plants red (edbb91fc, d0f0efec,
      5689eefa); the consumer statement stands (cachestore conversion held, due 20261217)
-709. **W2575** (blocked) Codon's datetime has no UTC or timezone, and time has no strftime: choose the fleet's one
+706. **W2575** (blocked) Codon's datetime has no UTC or timezone, and time has no strftime: choose the fleet's one
    UTC-now spelling for the datetime.UTC instance cards (W1679's 13), by the pinned Codon's own answer
    - blocked on: nemik-witnesses
    - next: run test_clock, test_codon_census and test_ruff_ratchet through bazel on a checkout of
      refs/review/w2575-main, then gate after stack_w2567 lands
-710. **W2580** (blocked) W1973c: witnesses_cli wires httpfetch.fetch, http.client and urllib.parse leave witnesses.py,
+707. **W2580** (blocked) W1973c: witnesses_cli wires httpfetch.fetch, http.client and urllib.parse leave witnesses.py,
    walls measured
    - blocked on: W2579
    - next: After W2579: witnesses_cli.main passes httpfetch.fetch to witnesses.main(argv, fetch); remove import
      http.client and import urllib.parse from witnesses.py; measure with tools/codon_walls.py (pairs (witnesses,
      http.client) and (witnesses, urllib.parse) and the importers' that no longer reach the adapter), write
      codon-walls.json, bazel census, wall tests and the ratchet.
-711. **W2588** (blocked) W2038d: split the publish into independent builders per input set, with the findings family as
+708. **W2588** (blocked) W2038d: split the publish into independent builders per input set, with the findings family as
    its own artefact
    - blocked on: W2587
    - next: After the measured table (W2586) and the operator's reading (W2587): split build_static_unscoped into one
      builder per input set, each writing its documents into the snapshot on its own cadence, the findings family as its
      own artefact the page fetches on demand; no request-time computation unless W2587 says (b).
-712. **W2591** (blocked) tools/codon_closure.py reports from codon_walls.measure over the baseline names, and its
+709. **W2591** (blocked) tools/codon_closure.py reports from codon_walls.measure over the baseline names, and its
    hand-listed BLOCKED set, own_row and its own closure copy are deleted, with tests/test_codon_closure.py rewritten
    over codon_walls facts
    - blocked on: W2590
@@ -6498,168 +6496,168 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      copy; rewrite tests/test_codon_closure.py to build a tiny package under tmp_path and assert a module inherits every
      wall of the modules it reaches (not exact label strings), cycle ends, report sorted fewest first; update the two
      BUILD.bazel data lines and docs/codon-walls.md lines 27 and 60.
-713. **W2593** (blocked) The page re-runs its full layout by itself once the layout is stale and the pointer has been
+710. **W2593** (blocked) The page re-runs its full layout by itself once the layout is stale and the pointer has been
    idle for a few seconds, with the click button kept as the immediate path (src/nemik/web/render.js patchDraw,
    layoutStale, the relayout button)
    - blocked on: github:W225
    - next: Await github-82's verdict on github:W225
-714. **W2595** (blocked) A browser test in tests/test_incremental_redraw.py: a card moving in or out re-lays out with no
+711. **W2595** (blocked) A browser test in tests/test_incremental_redraw.py: a card moving in or out re-lays out with no
    click, and a pointer that keeps moving holds it off
    - blocked on: W2594
    - next: Do what the title says: A browser test in tests/test_incremental_redraw.py: a card moving in or out re-lays
      out with no click, and a pointer that keeps moving holds it off
-715. **W2599** (blocked) A landing row carries the commit subject, not only the sha, in the landings file or a second
+712. **W2599** (blocked) A landing row carries the commit subject, not only the sha, in the landings file or a second
    source mikemol-commit already holds
    - blocked on: github:W120
    - next: stack refs/wip/w2598-w2599-w2615 8d6788be (the subject source is settled: mtools' writer already sends it);
      needs github's carrier word and a slot
-716. **W2601** (blocked) The web view has a log panel over the merged stream, filterable by repo and kind, each row
+713. **W2601** (blocked) The web view has a log panel over the merged stream, filterable by repo and kind, each row
    linking to its card, with a browser test
    - blocked on: W2598, W2600
    - next: Do what the title says: The web view has a log panel over the merged stream, filterable by repo and kind,
      each row linking to its card, with a browser test
-717. **W2604** (blocked) W2592 v4 FORM: stamps are real calendar instants, compared as instants, and a refusal raises
+714. **W2604** (blocked) W2592 v4 FORM: stamps are real calendar instants, compared as instants, and a refusal raises
    before any byte of the round file is written
    - blocked on: github:W120
    - next: W2605 next; then W2606, W2607; cut refs/review/w2592-v4 when all four are in
-718. **W2605** (blocked) W2592 v4 STAMP: one stamp before the survey on the own read, and on a passed read one stamping
+715. **W2605** (blocked) W2592 v4 STAMP: one stamp before the survey on the own read, and on a passed read one stamping
    producer with an immutable QueueRead
    - blocked on: github:W120
    - next: W2606 next: the promise text, each exclusion named, and the gauge nemik_round_refused_queues with a freshness
      alert (host ruling)
-719. **W2606** (blocked) W2592 v4 PROMISE: the text says what read_at promises and names each exclusion, and a design
+716. **W2606** (blocked) W2592 v4 PROMISE: the text says what read_at promises and names each exclusion, and a design
    ruling on naming refused repos goes to github-82
    - blocked on: github:W120
    - next: W2607 next: the population procedure; then cut v4
-720. **W2607** (blocked) W2592 v4 POPULATION: a printed procedure that constructs the R470 population as test arms in
+717. **W2607** (blocked) W2592 v4 POPULATION: a printed procedure that constructs the R470 population as test arms in
    git, run from git archive under python3 -I
    - blocked on: github:W120
    - next: Send github-82 the v4 ref, the procedure ref and the table; then the gauge W2612 and the head-reader arm when
      luthen-observability:W3125 lands
-721. **W2618** (blocked) Hold the recurring-below-hook Violations as a baseline that can only fall (a ratchet, no
+718. **W2618** (blocked) Hold the recurring-below-hook Violations as a baseline that can only fall (a ratchet, no
    waiver)
    - blocked on: W2940, W2941, W2942
    - next: split the 310 rows by repo from task bbpf5b5ha's output, write the baseline beside
      retro-handoff-baseline.json from the nemik count, and the falling-only test
-722. **W2619** (blocked) Warn on a list stored in a boolean field of a retro record (recurring or one_off holding a
+719. **W2619** (blocked) Warn on a list stored in a boolean field of a retro record (recurring or one_off holding a
    list)
    - blocked on: github:W120
    - next: write the shape, vocabulary, skill row and tests/test_retro_flag_boolean.py (true, false, a list, a text),
      then run through bazel
-723. **W2620** (blocked) Store this stretch's tick retros in scaffold form with --retro-scaffold
+720. **W2620** (blocked) Store this stretch's tick retros in scaffold form with --retro-scaffold
    - blocked on: mtools:W3522
    - next: on the host's rows: run --retro-scaffold on each, have the reviewer fill findings, store through --add-retro
-724. **W2624** (blocked) Run the survey on the fleet at each repo's published sha and record the counts per repo on
+721. **W2624** (blocked) Run the survey on the fleet at each repo's published sha and record the counts per repo on
    nemik:W2156
    - blocked on: W2623
-725. **W2629** (blocked) Vectors on the cards a round reads: score a card when it is read for a round, never in bulk
+722. **W2629** (blocked) Vectors on the cards a round reads: score a card when it is read for a round, never in bulk
    (the operator's 2026-11-17 point, with the band coarseness carried as its own defect)
    - blocked on: W3002
    - next: Score the next card a round reads, one at a time: W2632 is done (2026-12-15); next candidates are W2999 once
      its design note is written and W2328 once read.
-726. **W2654** (blocked) Rosetta inverse map: each standard's vocabulary mapped back into nemik's signal space as exact,
+723. **W2654** (blocked) Rosetta inverse map: each standard's vocabulary mapped back into nemik's signal space as exact,
    partial or GAP, each gap a candidate row with adopt, reject or defer and a reason, rejected rows kept as residue
    - blocked on: W2651, W2652, W2653
-727. **W2661** (blocked) W2393a: design note to the host, what history, what demand, what counts as completion time
+724. **W2661** (blocked) W2393a: design note to the host, what history, what demand, what counts as completion time
    (landings or ticks), the baseline
    - blocked on: github:W120
    - next: Resend the one question (a batch commit marking 8 cards done: 1 landing or 8) when github-67 is reachable,
      with a witness on the reply; the note itself is written.
-728. **W2664** (blocked) W2393d: replay (2) the credit rule and (3) the conditional against the unconditional velocity
+725. **W2664** (blocked) W2393d: replay (2) the credit rule and (3) the conditional against the unconditional velocity
    rule, with the general threshold
    - blocked on: operator: decide where a card's cost and gain G are recorded, a card field or the vector (asked on
      W2393); the replay of the credit and conditional rules needs it
    - next: Wait for a ruling on where cost and G are recorded (a card field, or the vector); nothing to build until then
-729. **W2665** (blocked) W2393e: replay (4) the demand source size with fixture B and (5) the k=1 gap with precedence
+726. **W2665** (blocked) W2393e: replay (4) the demand source size with fixture B and (5) the k=1 gap with precedence
    edges
    - blocked on: W2663
    - next: Wait for W2663's replay body (blocked on W2661); then run the weights sweep for (4). (5) waits on the W2393
      ask
-730. **W2679** (blocked) W2426d: a test runs the binary over tests/corpus/pieces and over serialised bytes
+727. **W2679** (blocked) W2426d: a test runs the binary over tests/corpus/pieces and over serialised bytes
    - blocked on: W2678
    - next: After W2678's binary builds: a test runs it over each case in tests/corpus/pieces and over serialised bytes
      of the real graph, and compares to nemik.pieces.split output byte for byte.
-731. **W2690** (blocked) A leaf per remaining module with a keyword-only marker (15 modules besides alarm, listed by
+728. **W2690** (blocked) A leaf per remaining module with a keyword-only marker (15 modules besides alarm, listed by
    grep), each built after alarm proves the form under mypy and ruff
    - blocked on: W3023
    - next: Work W3023 (hostapply), then witnesses. The other 13 leaves are cut after their library wall falls, each with
      a manifest.
-732. **W2691** (blocked) closes reader: add --no-divider to git interpret-trailers in shims/gittrailers.py, tests for a
+729. **W2691** (blocked) closes reader: add --no-divider to git interpret-trailers in shims/gittrailers.py, tests for a
    body with a --- line (closings read) and a trailer-shaped paragraph above it (not read)
    - blocked on: W2674
    - next: Fold into the r5 recut onto r6's main and send github-82 the path-restricted diff; lands after W2685.
-733. **W2692** (blocked) closes reader: a Closes-Finding trailer with a space before the colon is refused or accepted by
+730. **W2692** (blocked) closes reader: a Closes-Finding trailer with a space before the colon is refused or accepted by
    one named rule, agreed with mtools
    - blocked on: W2988
    - next: Ruled 2026-11-28 by the reader's owner: the reader REFUSES a trailer with a space before the colon
      (ClosesError naming the line), and mtools' body check should refuse it too (asked in the message under
      mtools:W2786). Build with W2691 on the r5 recut: a test with a real git message holding 'Closes-Finding :
      proj:R9-9' that is refused.
-734. **W2693** (blocked) closes reader and mtools writer: one id grammar and one corpus of ids both test suites read (45
+731. **W2693** (blocked) closes reader and mtools writer: one id grammar and one corpus of ids both test suites read (45
    of 150 writer ids refused today, leading-zero k)
    - blocked on: mtools:W3209
    - next: Wait for mtools:W3209's corpus path and sha, and the repo-part answer; then cut closes.py to the agreed
      pattern and add a test that reads the pinned corpus.
-735. **W2694** (blocked) closes reader: bound a 5000-digit k so neither side raises ValueError
+732. **W2694** (blocked) closes reader: bound a 5000-digit k so neither side raises ValueError
    - blocked on: W2358
-736. **W2695** (blocked) closes reader: rule whether a superseded retro's findings are closable
+733. **W2695** (blocked) closes reader: rule whether a superseded retro's findings are closable
    - blocked on: W2358
-737. **W2698** (blocked) the per-repo queue graphs in check, serve and the cli readers release when merged, then weakref
+734. **W2698** (blocked) the per-repo queue graphs in check, serve and the cli readers release when merged, then weakref
    leaves index.py and the (index, weakref) wall pair falls, with a peak-memory series through buildcost
    - blocked on: W2697
    - next: After W2696 and W2697: release the per-repo queue graphs once merged (check.py:751 and :1642,
      serve.py:524-530, the cli readers), then remove weakref from index.py so (index, weakref) leaves codon-walls.json;
      a peak-memory series through buildcost on the +140 MB publish case, not a spot read.
-738. **W2699** (blocked) docs/state-transitions.md: a skip is a reading not a fault, what must be true before a later
+735. **W2699** (blocked) docs/state-transitions.md: a skip is a reading not a fault, what must be true before a later
    slice raises it, what reads the row and how often, why 24 h exceeds that interval
    - blocked on: W2988
    - next: Gate refs/review/w2699 in the fixed worktree against the doc tests, then land after W2685.
-739. **W2700** (blocked) Ask mtools for a ledger reader mode (the writer exposes no read of its status lines), and state
+736. **W2700** (blocked) Ask mtools for a ledger reader mode (the writer exposes no read of its status lines), and state
    our parser as the stopgap with a test that fails when the writer's status-line form changes
    - blocked on: mtools:W3222
    - next: Wait for mtools' card symbol for a ledger status-line reader mode (asked 2026-11-28 by message; the writer's
      modes only append or scan a literal). Meanwhile the stopgap parser lives in W2701's reader with a test that fails
      when the status-line form changes: `<UTC` stamp> status W`<n>` `<from>`->`<to>` `<writer>` session=`<id>`.
-740. **W2702** (blocked) The nemik-check Info row per repo: closed without a working step, with the counts whenever any
+737. **W2702** (blocked) The nemik-check Info row per repo: closed without a working step, with the counts whenever any
    remainder count is non-zero
    - blocked on: W2706, W2707
-741. **W2705** (blocked) Decide from the replay whether the adapter reads the free-text blocked_on form, and whether a
+738. **W2705** (blocked) Decide from the replay whether the adapter reads the free-text blocked_on form, and whether a
    held ready card is a demand source (the other half of the premise)
    - blocked on: W2704
    - next: After W2704's replay: decide whether a held ready card is a demand source and whether the adapter reads the
      free-text blocked_on form; the nemik-queue half is already answered in evidence (4 operator asks citing a card, so
      prose edges would be wrong here).
-742. **W2707** (blocked) Wire the transition row into nemik-check beside add_ready_neither_infos and declare
+739. **W2707** (blocked) Wire the transition row into nemik-check beside add_ready_neither_infos and declare
    window_hours in rank-weights.toml
    - blocked on: W2706
    - next: After W2706: a three-line wiring call in check.py beside add_ready_neither_infos (the file is 2047 lines, so
      the logic stays in transitionrow.py), reading each repo's ledger text and window_hours from rank-weights.toml's
      [transitions] table through check._declared_int (default 24); rank-weights.toml gains the table; a test that
      nemik-check prints the row for a planted ledger.
-743. **W2709** (blocked) serve sums luthen's run rows through activity_by_card beside the ledger's, with the serve tests
+740. **W2709** (blocked) serve sums luthen's run rows through activity_by_card beside the ledger's, with the serve tests
    - blocked on: W2708
    - next: After W2708: serve sums luthen's run rows through activity_by_card beside the ledger's rows (serve.py near
      the _activity reader, around line 982), with a serve test that the totals include the run rows; bazel the run-row
      and serve tests and the ratchets.
-744. **W2711** (blocked) Rebuild and recommit src/nemik/web/core.wasm and core.wasm.sha256 normalised, then drop
+741. **W2711** (blocked) Rebuild and recommit src/nemik/web/core.wasm and core.wasm.sha256 normalised, then drop
    gate_wasm.sh's real-checkout rule and update docs/wasm-pipeline.md
    - blocked on: W2710
    - next: After W2710: rebuild src/nemik/web/core.wasm with the pinned Codon and host llc and wasm-ld, normalised, and
      recommit it with core.wasm.sha256; drop gate_wasm.sh's rule of naming Codon from the real checkout (W2379) and
      update docs/wasm-pipeline.md. A binary change: ask github-82 for review of the module bytes, and it lands with a
      stack after W2685.
-745. **W2713** (blocked) trs.trs takes the events in place of the ledger graph, and serve and catalog read the events
+742. **W2713** (blocked) trs.trs takes the events in place of the ledger graph, and serve and catalog read the events
    from the same pass as the rows
    - blocked on: W2712
    - next: After W2712: trs.trs(repo, queue, events, withheld) takes the events in place of the ledger graph (the TRS
      output stays the same graph), trs.turtle, serve.py (import at line 99) and catalog.py (line 20) read the events
      from the same pass as the rows; bazel the trs, serve and catalog tests and the ratchets.
-746. **W2716** (blocked) The opa pair the same way, then the venv label last once W1141's per-module targets exist
+743. **W2716** (blocked) The opa pair the same way, then the venv label last once W1141's per-module targets exist
    - blocked on: W2715
    - next: After W2715: the opa pair (@opa//file and @use_of_colour_rego//file, the 23 files that mention opa, rego or
      wcag) with its own tuple and freshness test, witnessed the same way; the :.venv label is the LAST drop and waits on
      W1141's per-module targets.
-747. **W2719** (blocked) tests/webpage.py wait_ready polls on an interval and fails at once as PageBrokenError on a
+744. **W2719** (blocked) tests/webpage.py wait_ready polls on an interval and fails at once as PageBrokenError on a
    hidden page, with tests/test_webpage_frameless.py
    - blocked on: W2718
    - next: After W2718: in tests/webpage.py make wait_ready's wait_for_function poll on an interval (polling=`<ms>`, a
@@ -6667,51 +6665,51 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      stopped because it is hidden fails at once as a named PageBrokenError (the page is hidden: its animation frames
      stopped); tests/test_webpage_frameless.py holds the hidden page and a mutant that restores raf polling. Bazel the
      browser tests that share webpage.py (34 files import it) and the ratchets.
-748. **W2722** (blocked) --time-in-state takes --where over a row per (card, status) built from time_in_state, as its
+745. **W2722** (blocked) --time-in-state takes --where over a row per (card, status) built from time_in_state, as its
    own cut
    - blocked on: W2721
    - next: After W2721: --time-in-state fields repo, station, status, days (the time that card spent in that status),
      one row per (card, status) built from time_in_state(snaps, now) and filtered by --where, printed as today; the
      whole-card row count after the filter, not a partial card; a malformed expression returns 2.
-749. **W2725** (blocked) The per-repo SHACL scope: a miss for repo R validates only R's focus nodes over the whole
+746. **W2725** (blocked) The per-repo SHACL scope: a miss for repo R validates only R's focus nodes over the whole
    merged graph, measured by triples validated against the fleet's 247k
    - blocked on: W2724
    - next: After W2724: a miss for repo R reruns SHACL for R's focus nodes alone over the merged graph (kept whole for
      cross-repo edges), using shaclinc.findings(key, data, shapes) per repo key; measure the triples validated for R's
      miss against the fleet's 247k in a test over tests/fixtures/fleet, not wall time.
-750. **W2727** (blocked) witnesses.py: the promql fact carries per-query sample timestamps, with tests on the same fake
+747. **W2727** (blocked) witnesses.py: the promql fact carries per-query sample timestamps, with tests on the same fake
    store
    - blocked on: W2726
    - next: After W2726: the promql fact gains the per-query sample timestamps (the time of each sample the store
      returned), so a stale series reads as stale and not as a value now; test on the same fake store: a sample older
      than the query time reads its own timestamp.
-751. **W2728** (blocked) Map the main checkout's modified and untracked files to their cards as a file (path, card,
+748. **W2728** (blocked) Map the main checkout's modified and untracked files to their cards as a file (path, card,
    slug), read from git, with nothing stashed or reverted
    - blocked on: W2730, W2731, W2732
    - next: Class C (W2730), the producer card (W2731), the 23 others and the letters (W2732).
-752. **W2730** (blocked) Class C: the 828 .claude/stack*.json and 497 .claude/retro-r`<n>`.json files that carry no card
+749. **W2730** (blocked) Class C: the 828 .claude/stack*.json and 497 .claude/retro-r`<n>`.json files that carry no card
    in their name: name each producer, check the content is already in the queue or its landed stack, take two snapshots
    minutes apart for liveness, then the class leaves the tree in one checked step
    - blocked on: W2731
    - next: Check a sample of retro files byte-for-byte against the queue records via --retros, check each unnamed stack
      file against landed stacks and live refs (its paths and freeze-from), then remove the class in one checked step
      (hash-object equals the snapshot blob, then unlink) only after W2731 stops the producer.
-753. **W2732** (blocked) The 23 other unmapped files (11 tests, 4 docs, 3 tools, 7 pace replays, the odd .claude files)
+750. **W2732** (blocked) The 23 other unmapped files (11 tests, 4 docs, 3 tools, 7 pace replays, the odd .claude files)
    and the 69 letters: read each, each is unlanded work for a card, residue on a ref, or a handled letter to commit
    - blocked on: W2729
-754. **W2739** (blocked) N1: a not-a-chain value that is a distinct type mypy makes callers narrow, replacing the
+751. **W2739** (blocked) N1: a not-a-chain value that is a distinct type mypy makes callers narrow, replacing the
    in-band sentinel pair and the -1 index
    - blocked on: W2988
-755. **W2740** (blocked) N9: the finder exports LIMITS as data and the test asserts set equality with the tests' table,
+752. **W2740** (blocked) N9: the finder exports LIMITS as data and the test asserts set equality with the tests' table,
    so dropping an entry fails
    - blocked on: W2988
-756. **W2741** (blocked) N4: the gate runs from a git archive of the sha into a fresh directory the run owns, or the
+753. **W2741** (blocked) N4: the gate runs from a git archive of the sha into a fresh directory the run owns, or the
    worktree lease is held and tree and status read with --ignored before and after, and the record says which
    - blocked on: W2988
-757. **W2742** (blocked) N10 and N11: split checkout-reaching absolute paths from host reads (/dev, /proc other than
+754. **W2742** (blocked) N10 and N11: split checkout-reaching absolute paths from host reads (/dev, /proc other than
    self, /bin, /sys), a test per directory in the list, and the receiver rule applied to expanduser
    - blocked on: W2988
-758. **W2745** (blocked) W2614: decide whether which tests reach the real checkout is answered by observation under
+755. **W2745** (blocked) W2614: decide whether which tests reach the real checkout is answered by observation under
    luthen's hermetic Guard (drained into mtools), with the syntactic finder a labelled pre-sort whose count is never
    read as clean
    - blocked on: mtools:W3260, mtools:W3244
@@ -6721,39 +6719,39 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      by observation, the list of tests that read the real checkout. Then decide from the answers: if yes, the finder is
      a pre-sort and W2622's remaining rows (W2746, W2747) are closed as not worth closing; if no, name why not and cut
      r5 for them.
-759. **W2746** (blocked) N8b: runfiles_survey import scopes right where r4 loses rows r2 found (a class body's import
+756. **W2746** (blocked) N8b: runfiles_survey import scopes right where r4 loses rows r2 found (a class body's import
    leaking into its methods, try/except with a fake fallback, a conditional rebinding, a pathlib or pathlib2 version
    branch, a default argument that runs in the enclosing scope)
    - blocked on: W2745
-760. **W2747** (blocked) N12: checkout reaches through /proc found as proc_checkout (thread-self, a pid, a format, a
+757. **W2747** (blocked) N12: checkout reaches through /proc found as proc_checkout (thread-self, a pid, a format, a
    join, a Path division) with a boundary after cwd and root, so cwdx and rootfs are not reaches
    - blocked on: W2745
-761. **W2750** (blocked) Read mtools' paydown guard at a published sha and ask mtools how a stack lowers a ratchet that
+758. **W2750** (blocked) Read mtools' paydown guard at a published sha and ask mtools how a stack lowers a ratchet that
    is not a file (queue/stale-ready): by closing, blocking, dropping or advancing a stale card
    - blocked on: mtools:W3266
    - next: Send the ask to mtools citing nemik:W2750 and nemik:W2435, and block this card on the mtools card they name.
-762. **W2751** (blocked) The pace row of a card-count ratchet states its kind and lists its members as repo-qualified
+759. **W2751** (blocked) The pace row of a card-count ratchet states its kind and lists its members as repo-qualified
    symbols, in fields an old row reader skips when absent (pacewrite, pacepublish.read_pace)
    - blocked on: W2988
    - next: Read pacewrite.pace_text and pacepublish.read_pace, add the kind and members fields with tests that an old
      row still reads, cut refs/review/w2751, and send mtools the field names and a sample line.
-763. **W2752** (blocked) nemik-check retro shapes judge only live retros: a supersession filter on RetroRootShape,
+760. **W2752** (blocked) nemik-check retro shapes judge only live retros: a supersession filter on RetroRootShape,
    RetroHandoffShape and RetroEnforcementShape, or an identity baseline of old ids that only shrinks, so VIOLATES means
    something new is wrong
    - blocked on: W2988
    - next: Gate refs/wip/w2752-r1-red (expect the silent-superseder tests red for no-instrument, bad-layer, weak-layer)
      then refs/review/w2752-r2 (the 18 targets of the first gate) after the running driver finishes; card N2, N3 and the
      committed mutant runner; then name r2 to github.
-764. **W2753** (blocked) Ask mtools: mikemol.gate.target.cpu.seconds for nemik //:test_salience reads 30.1 for all 196
+761. **W2753** (blocked) Ask mtools: mikemol.gate.target.cpu.seconds for nemik //:test_salience reads 30.1 for all 196
    samples of 30 days while its wall series varies 7.3 to 179.8 over 310 samples, so the per-target CPU series cannot be
    read for a sharded target
    - blocked on: mtools:W3284
-765. **W2765** (blocked) lastgood.restore resolves the last-good link ONCE and copies from that one directory, and a
+762. **W2765** (blocked) lastgood.restore resolves the last-good link ONCE and copies from that one directory, and a
    source pruned mid-copy fails loudly: today a peer replica's save or prune during a restore gives a snapshot mixing
    two builds with no error
    - blocked on: W2988
    - next: Gate 8da7580d on the nine targets with the reads, add a third part to the record, name it to the host.
-766. **W2778** (blocked) A leaf takes its umbrella's critical band when it is the only open leaf under it (the band
+763. **W2778** (blocked) A leaf takes its umbrella's critical band when it is the only open leaf under it (the band
    flows down, as the gate chain's does)
    - blocked on: W2988
    - next: Read rank.placed (band from the vector, tagged_band, then bands.chain: a card on a gate-repair card's
@@ -6761,7 +6759,7 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      an open umbrella in band critical gives each leaf of its frontier at least critical when that leaf is the
      frontier's ONLY open member; pure function over the graph, planted test (umbrella critical, one unscored leaf ->
      critical; two leaves -> unchanged; a leaf already critical or higher unchanged), red control first.
-767. **W2779** (blocked) The ranker refuses an unscored card as the next card, instead of ranking it at the unscored
+764. **W2779** (blocked) The ranker refuses an unscored card as the next card, instead of ranking it at the unscored
    default
    - blocked on: W2988
    - next: rank.py prints 'UNSCORED `<n>`' as a census only (exit unchanged). Decide with a failing test first:
@@ -6769,7 +6767,7 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      than ranking it at bands.toml unscored = normal. State what 'refuse' does to the round: the card stays ready but is
      not the --check's top item. Read rank.unscored and --check's drift test; first ask github-82 if refusing is the
      intended meaning.
-768. **W2787** (blocked) nemik-check's per-queue findings are TIME-FREE facts (stamps, edges, states) with a thin
+765. **W2787** (blocked) nemik-check's per-queue findings are TIME-FREE facts (stamps, edges, states) with a thin
    uncached step that judges staleness and wait-age against now
    - blocked on: W2988
    - next: Find in check.warnings_report which findings read the clock (staleness, wait-age: ageing.stale_count,
@@ -6777,41 +6775,41 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      (last_worked, issued, edges, state) and (b) a pure function of (facts, now) run uncached; test with planted nows
      (the same facts give different findings at different nows without a rebuild). Prefer throughput over time where a
      finding can be stated that way.
-769. **W2790** (blocked) SessionStart shows the last BUILT findings, says how many commits behind it is, and starts a
+766. **W2790** (blocked) SessionStart shows the last BUILT findings, says how many commits behind it is, and starts a
    background build for next time
    - blocked on: W2988
-770. **W2804** (blocked) A Codon program solves the frozen fleet from an input file and its output bytes equal
+767. **W2804** (blocked) A Codon program solves the frozen fleet from an input file and its output bytes equal
    CPython's, pinned by a gate test
    - blocked on: github:W120
-771. **W2808** (blocked) Fleet asks from github: backlog grooming metrics as ratcheted series (W129) and pinned tools
+768. **W2808** (blocked) Fleet asks from github: backlog grooming metrics as ratcheted series (W129) and pinned tools
    enforced everywhere (W148)
    - blocked on: github:W129
-772. **W2815** (blocked) W1007 stage 2a: hostroot_cli fetches the commitments census selector a second time, read by
+769. **W2815** (blocked) W1007 stage 2a: hostroot_cli fetches the commitments census selector a second time, read by
    name with the resample's stale rule
    - blocked on: W2988
    - next: Read hostroot_cli.ratchet_export (line 250, the widened_selector fetch via pacewiden) and pace_fetch (line
      276), find the resample's stale rule by grepping nemik/pace*.py for stale, then write the second fetch of the
      commitments census selector read by name with that rule, with a test in tests/test_hostroot_cli.py
-773. **W2816** (blocked) W1007 stage 2b: pacerun._judged merges commitment_points, UNKNOWN pairs go to ended, WINDOW 10
+770. **W2816** (blocked) W1007 stage 2b: pacerun._judged merges commitment_points, UNKNOWN pairs go to ended, WINDOW 10
    unchanged
    - blocked on: W2988
    - next: Read pacerun._judged and commitment_points, merge them with UNKNOWN pairs going to ended and WINDOW 10
      unchanged, add the test in tests/test_pacerun.py
-774. **W2817** (blocked) W1007 stage 2c: a repo with no commitment rows is ended, not carried or zero, with a planted
+771. **W2817** (blocked) W1007 stage 2c: a repo with no commitment rows is ended, not carried or zero, with a planted
    test
    - blocked on: W2988
-775. **W2818** (landed) W2469a: refresh the eight stale census texts in codon-baseline.json to the census output of
+772. **W2818** (landed) W2469a: refresh the eight stale census texts in codon-baseline.json to the census output of
    2026-12-09, the failing count unchanged
    - next: Rides with W2819 (its refs/wip/w2819-v2 87cd3ff5 already carries these codon-baseline.json texts) as the
      first entry of that stack, or alone from refs/wip/w2818 59f48374 rebased onto 74e0222: presubmit in the md127 slot
      after W2792's gate empties, read the pace first, send github the tree line. Separately run the whole census once to
      count other stale committed texts and card them.
-776. **W2819** (landed) W2469b: the calibration test over the census with kind_of naming syntax error and import-name
+773. **W2819** (landed) W2469b: the calibration test over the census with kind_of naming syntax error and import-name
    from a package init, held green without part 1
    - next: mtools:W2937 landed in nemik as 74e0222 (W2546), so nothing waits on it. Presubmit refs/wip/w2819-v2 87cd3ff5
      (tree 6a231404) from the real checkout after W2792's gate empties, read the pace first, send github the tree line,
      then submit.
-777. **W2820** (blocked) W2469c: tools/codon_walls.py counts a guarded import whose name is used, a rise near 89 pairs
+774. **W2820** (blocked) W2469c: tools/codon_walls.py counts a guarded import whose name is used, a rise near 89 pairs
    that needs the operator's rebaseline record
    - blocked on: operator: decide whether the codon-walls ratchet may rise by about 89 pairs (772 to about 861 over 62
      modules) so guarded imports that Codon still resolves are counted as walls; options: (a) declare the rise in
@@ -6819,45 +6817,47 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      count, W2467's undercount stays
    - next: On the operator's answer: if (a), rebase refs/wip/w2469-main part 1 onto main, regenerate codon-walls.json,
      declare it in rebaselines.json with the operator's words; if (b), drop part 1 and record the undercount as known.
-778. **W2828** (blocked) W2457a: tests/test_queue_a11y.py skeleton on test_page_queue.py's playwright pattern: routed
+775. **W2828** (blocked) W2457a: tests/test_queue_a11y.py skeleton on test_page_queue.py's playwright pattern: routed
    queue.json, pick a chip, the summary's 24 px target
    - blocked on: W2988
-779. **W2829** (blocked) W2457b: the queue list names: each li carries a named link and each ol.queue is named by the
+776. **W2829** (blocked) W2457b: the queue list names: each li carries a named link and each ol.queue is named by the
    paragraph before it
    - blocked on: W2988
-780. **W2830** (blocked) W2457c: .stat contrast on #queue against the page background, then ask the a11y-adversary agent
+777. **W2830** (blocked) W2457c: .stat contrast on #queue against the page background, then ask the a11y-adversary agent
    to attack the claims
    - blocked on: W2988
-781. **W2851** (blocked) W2616a: a pure impasse function over pace rows, paydown cards and waitsFor edges, planted-case
+778. **W2851** (blocked) W2616a: a pure impasse function over pace rows, paydown cards and waitsFor edges, planted-case
    tests red first, Codon-compilable
    - blocked on: github:W120
    - next: Mutate impasse.py (drop the local-card break) and see test_impasse fail, then run test_codon_census,
      test_ruff_ratchet, test_mypy_ratchet, test_nemik_src, test_test_inputs, then stack
-782. **W2852** (blocked) W2616b: wire the CrossRepoImpasse Warning into check._fleet_checks after _sla_findings with a
+779. **W2852** (blocked) W2616b: wire the CrossRepoImpasse Warning into check._fleet_checks after _sla_findings with a
    planted-fleet test
    - blocked on: nemik:W2851
-783. **W2860** (blocked) Move the four awkward importlib.resources importers onto packaged.py, each its own stack
+780. **W2853** (blocked) W2616c: Codon census and baseline rows for the new impasse code, measured by the gate
+   - blocked on: nemik:W2852
+781. **W2860** (blocked) Move the four awkward importlib.resources importers onto packaged.py, each its own stack
    - blocked on: nemik:W2861
-784. **W2861** (landed) Pay down codon-walls.json by the fall W2476's packaged.py stacks yield, and name this card as
+782. **W2861** (landed) Pay down codon-walls.json by the fall W2476's packaged.py stacks yield, and name this card as
    its paydown card
-785. **W2871** (landed) Build the warrants stack in a worktree: packaged conversion, TYPE_CHECKING onto nemik._typing,
+783. **W2871** (landed) Build the warrants stack in a worktree: packaged conversion, TYPE_CHECKING onto nemik._typing,
    future import dropped, so warrants compiles whole
-786. **W2959** (blocked) tools/codon_walls.py: a wall the compiler found that raises codon-walls.json writes its own
+784. **W2959** (blocked) tools/codon_walls.py: a wall the compiler found that raises codon-walls.json writes its own
    rebaselines.json entry carrying first_error_at's file:line and operator line 142675, never by hand
    - blocked on: W2958
    - next: Read operator record 142675 for its uuid (mikemol-transcriptstruct --human), then decide where the stderr for
      first_error_at comes from in write, then build the entry writer with a test and pin it on refs/wip/w2959
-787. **W459** (blocked) OperatorActShape escalates Warning to Violation after N ticks, N learned from ledger history
+785. **W459** (blocked) OperatorActShape escalates Warning to Violation after N ticks, N learned from ledger history
    - blocked on: nemik:W2505
    - next: Add the lift cause to the writer's lift record (answered, audit, reword) is mtools' (the writer is parked):
      write the letter; meanwhile the shape stays a Warning and this card holds the measurement. Decision for github-00:
      close W459 as not learnable now, or keep it behind the lift-cause field.
-788. **W506** (blocked) Federated client assembly: the browser builds the view from the sources its viewer names, no
+786. **W506** (blocked) Federated client assembly: the browser builds the view from the sources its viewer names, no
    central node required
    - blocked on: W508, W511
    - next: umbrella: lands when W507-W511 do. W502-W505 (a static pod that serves one source) stay: they fix the OOM now
      and make nemik one source among many
-789. **W512** (blocked) Profile nemik client behavior and precompute server-side only the measured hot filter shapes to
+787. **W512** (blocked) Profile nemik client behavior and precompute server-side only the measured hot filter shapes to
    cut the data volume sent
    - blocked on: W500
    - next: After W500 lands (server returns source data, client does the work): record per request the view, the
@@ -6866,29 +6866,29 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      source hashes plus withheld-list hash plus code identity plus canonical filter shape, TTL and size cap, the
      withheld policy still applied before storing); everything else stays client-side. Witness: median payload bytes per
      session falls with no rise in server RSS.
-790. **W563** (blocked) Forecast mark: per repo the cards predicted next and the expected frontier width, plus a
+788. **W563** (blocked) Forecast mark: per repo the cards predicted next and the expected frontier width, plus a
    misprediction alert
    - blocked on: W578
    - next: After stack556: netforecast.sweep_alerts(daily_nets, minutes, nets) returns (windows judged, [(window index,
      direction)]), and nemik-history --baseline=-45m --sweep 7 walks the last 7 days of windows once per repo (one queue
      read per instant), prints 'swept n windows of 45 minutes over 7 days: alerted k of n' then each alerted window with
      its time and direction; tests plant the three cases and a count of zero is printed
-791. **W570** (blocked) Decide whether nemik-pins' ship-is-safe check should see the image build's test stage failing
+789. **W570** (blocked) Decide whether nemik-pins' ship-is-safe check should see the image build's test stage failing
    - blocked on: luthen-observability:W1108
    - next: On luthen's answer: add a line to nemik-pins that reports the Forgejo build state of HEAD (failed, building,
      green) beside the lag, and calls the ship stuck at once when the build for HEAD failed, instead of after 5 commits
-792. **W674** (blocked) Source adapter: an OSLC TRS provider (base plus change log) as a page source, its cursor the
+790. **W674** (blocked) Source adapter: an OSLC TRS provider (base plus change log) as a page source, its cursor the
    change-log position
    - blocked on: nemik:W680
    - next: In index.html a source whose kind is trs reads its base (ldp:member IRIs) and the change-log entries after
      its cursor, re-reads the graph piece of each repo that changed (the same hash cursor), and patches; a browser test
      against the served TRS files and pieces
-793. **W675** (blocked) Source adapter: a ForgeFed or ActivityPub outbox as a page source, its cursor an outbox page
+791. **W675** (blocked) Source adapter: a ForgeFed or ActivityPub outbox as a page source, its cursor an outbox page
    - blocked on: nemik:W674
    - next: In index.html a source whose kind is outbox reads the OrderedCollection pages and maps Offer, Accept and
      Resolve of a Ticket to card states (outbox.py's verb inverse), cursor the page; a browser test against the served
      outbox
-794. **W680** (blocked) The page vendors a Turtle parser (N3.js, version and hash pinned) beside cytoscape and dagre,
+792. **W680** (blocked) The page vendors a Turtle parser (N3.js, version and hash pinned) beside cytoscape and dagre,
    loaded only when a source needs it
    - blocked on: operator: decide whether the page may vendor a third-party Turtle parser: (a) N3.js (MIT, rdfjs; npm
      n3@2.13.12 has SLSA provenance), hash-pinned beside cytoscape and dagre, loaded only when a source needs it, or (b)
@@ -6896,24 +6896,24 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
    - next: Pick N3.js at a pinned version, add it to src/nemik/web/vendor with its licence and sha256 as the other
      vendored files have (see VENDOR in serve.py and the vendor test), serve it and write it in the static build; a
      browser test parses a TRS base Turtle from trs.py's output
-795. **W749** (blocked) Improve the forecast: add one feature at a time, keep it only if verified skill over climatology
+793. **W749** (blocked) Improve the forecast: add one feature at a time, keep it only if verified skill over climatology
    rises
    - blocked on: W967
    - next: Trial 3 (gate duration, blocker depth) scored on a measure that sees discrimination (do the cards that
      finished carry higher chances than those that did not), not Brier alone, which a base-rate forecast ties; that
      needs a --score mode or a scratch script first. The doc update for the second attempt is stack403
-796. **W751** (blocked) Observations live feed: switch W744's observations from the git backfill to the
+794. **W751** (blocked) Observations live feed: switch W744's observations from the git backfill to the
    mikemol.waypoint.event stream
    - blocked on: W846
    - next: After the image with the landings board is installed on the pod, fetch the board from the pod and confirm it
      answers host true; record the readback here
-797. **W852** (blocked) Confirm the first image build from a stamped commit ran the gated stage, not the suite: a build
+795. **W852** (blocked) Confirm the first image build from a stamped commit ran the gated stage, not the suite: a build
    log line naming it
    - blocked on: luthen-observability:W1506
    - next: Ask luthen-observability to read the Forgejo build log for the first nemik image built after 9bfec9c and
      report whether it printed 'image test stage: gated'; if it printed test, read the commit's Gated-Tree trailer
      against its tree
-798. **W877** (blocked) Ask gabion: nemik:W516 (withholding at the source): please repin your mikemol-paths-forward to
+796. **W877** (blocked) Ask gabion: nemik:W516 (withholding at the source): please repin your mikemol-paths-forward to
    mtools 5ba261f or
    - blocked on: W1048
    - next: The ask (repin gabion's mikemol-paths-forward to mtools 5ba261f or later for nemik:W516, withholding at the
@@ -6921,96 +6921,96 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      (W1048) or by a message when a gabion session is listed. Before sending, check whether gabion's queue export
      already carries what W516 needs (the repin may be done by now: 5ba261f dates from October). Blocked on a bare repo
      name before; re-filed on the courier card.
-799. **W881** (blocked) Ask substrate: nemik:W516 (withholding at the source): please repin your mikemol-paths-forward
+797. **W881** (blocked) Ask substrate: nemik:W516 (withholding at the source): please repin your mikemol-paths-forward
    to mtools 5ba261f or
    - blocked on: W1048
    - next: The ask (repin substrate's mikemol-paths-forward to mtools 5ba261f or later for nemik:W516, withholding at
      the source) goes by the courier (W1048) or by a message when a substrate session is listed (substrate-a5 was live
      earlier today). Before sending, check whether substrate's queue export already carries what W516 needs (the repin
      may be done: 5ba261f dates from October). Blocked on a bare repo name before; re-filed on the courier card.
-800. **W914** (blocked) An observer reads a published waldo verdict, so a card can close from estate's read-back witness
+798. **W914** (blocked) An observer reads a published waldo verdict, so a card can close from estate's read-back witness
    - blocked on: estate
    - next: After estate states its witness JSON and where a verdict copy is published: add one observer to the closed
      set (nemik:W58) that reads it, and a card whose witness is Rego over input.verdict
-801. **W922** (blocked) test_modes and test_metrics_gating time out at 300 s when three stacks gate at once: shard them
+799. **W922** (blocked) test_modes and test_metrics_gating time out at 300 s when three stacks gate at once: shard them
    finer, never raise the timeout
    - blocked on: W925
    - next: Superseded by the exhaustive plan: W925 gives test_modes and test_metrics_gating their shard_count from
      measured times, so no hand split; close this card when W925 lands and the two stop timing out
-802. **W941** (blocked) Actors and cards have http(s) identifiers a peer can fetch, which needs the public base URL for
+800. **W941** (blocked) Actors and cards have http(s) identifiers a peer can fetch, which needs the public base URL for
    the pod
    - blocked on: nemik:W964
    - next: Wait for the operator's answer (nemik:W964); then, if wanted, tell luthen-observability to card external
      exposure.
-803. **W963** (blocked) A sender posts mirrorreq's requests to a tracker with a scoped token, after a dry run prints
+801. **W963** (blocked) A sender posts mirrorreq's requests to a tracker with a scoped token, after a dry run prints
    them, and reads the result back
    - blocked on: nemik:W964
    - next: After a token: mirrorsend posts each mirrorreq.Request with the token in an Authorization header read from
      the file, prints the dry run first, sends only with --apply, checks the response status, and reads the issue back
      (read your writes); tested against a local fake server, never the real tracker
-804. **W984** (blocked) A retro stub, seeded with the card's mint-time precommit, opens on a gate refusal and on a card
+802. **W984** (blocked) A retro stub, seeded with the card's mint-time precommit, opens on a gate refusal and on a card
    reopened from done, then on an alert clearing and a ruling that corrects a session
    - blocked on: W2429, W2431
    - next: Build the stub from a card's ledger history for a reopened card first, then wire the gate-refusal event, once
      W982 fixes the record form
-805. **W985** (landed) A report measures gate G9 fleet-wide: the recurring failure classes of the retros by the layer
+803. **W985** (landed) A report measures gate G9 fleet-wide: the recurring failure classes of the retros by the layer
    their measure lives at, seeded with the host's four classes of this week
    - next: Wire a --layers mode that reads the queue's retros through the writer and prints
      retroreport.report(rows_of(retros)); Codon probe retroreport.py; then ride a paying stack.
-806. **W1030** (blocked) Wire the pace and round writers: fetch the ratchet series and the rounds, write
+804. **W1030** (blocked) Wire the pace and round writers: fetch the ratchet series and the rounds, write
    ratchet-pace.json and round.json beside each other, append their gauges
    - blocked on: W1032
    - next: In serve.private_files, read the series with ratchetseries from the metric store, write ratchet-pace.json
      with pacewrite and round.json with roundfile, append both gauge sets, then confirm the round file path to mtools-ad
-807. **W1055** (blocked) Rank by value density: a card's salience divided by its projected landing cost, with the cost
+805. **W1055** (blocked) Rank by value density: a card's salience divided by its projected landing cost, with the cost
    fed from mtools' projection
    - blocked on: W1056, W1057, W1058
    - next: After W1056-W1058: define total days-to-zero over the pace (ratchets, cards, the landing rate as three row
      kinds of one shape, each horizon in days at that rate), score a card as the reduction in that total per projected
      cost, and test that a velocity card and a paydown card both rank by it; replace the velocity band and the paydown
      floor only when the score reproduces their order on the live queue
-808. **W1072** (blocked) Derive rebaselines.DECLARED from the fleet's ratchet declaration files (mtools W1957 format
+806. **W1072** (blocked) Derive rebaselines.DECLARED from the fleet's ratchet declaration files (mtools W1957 format
    gains a re-baseline entry: ratchet, old, new, reason, the commit that changes the count), so an undeclared drop reads
    UNKNOWN and never paid
    - blocked on: mtools:W2024
    - next: Waiting on mtools:W2024: nothing to do here until one lands (the nudge backoff and nemik-inbound carry the
      ask); when it lands, re-read this card and take the step its title names.
-809. **W1113** (blocked) A Rego bound on each ratchet's horizon that only tightens, with an alert when a horizon exceeds
+807. **W1113** (blocked) A Rego bound on each ratchet's horizon that only tightens, with an alert when a horizon exceeds
    it; ruff at about 27000 landings is the first fixture
    - blocked on: W1139
    - next: After W1139: seed each ratchet's bound from its measured horizon in days, store it where it only tightens
      (nemik's own state beside the priors), mark a ratchet behind in the pace when its horizon exceeds its bound, test
      that the bound only falls and that a slower landing rate marks it behind
-810. **W1173** (blocked) Courier: whether the letters already sent (linux-sources' 96, others') are backfilled as
+808. **W1173** (blocked) Courier: whether the letters already sent (linux-sources' 96, others') are backfilled as
    issues, or only letters sent after W1048 become issues and each repo's tracked manifest stays the record of the past
    - blocked on: W1048
    - next: Default stands: no backfill (nothing is written without a go). Settle the retirement condition with
      linux-sources:W406 as post-courier comparison plus the sender's tracked manifest as the record of the past; a
      backfill, if the operator ever asks for one, is a new card that writes one issue per manifest row, dry run first
-811. **W1198** (blocked) A gate's ratchet emit sends the STAGED tree's value to the store before the verdict, so a fall
+809. **W1198** (blocked) A gate's ratchet emit sends the STAGED tree's value to the store before the verdict, so a fall
    that never lands (a refused stack) is counted as paid: the pace should count a fall only once it has landed
    - blocked on: mtools:W1980
    - next: Read where the emit runs in the gate sequence (mtools' gate hook; nemik's gate_staged.sh runs the ratchet
      then bazel test) and whether it is sent before the verdict; the fix is the emitter's to send after the verdict, or
      the pace's to count only samples whose landing exists (a landing row); ask mtools-ad; witness: a refused stack that
      lowers a ratchet leaves the series unchanged
-812. **W1219** (blocked) The land step resolves a landed card's working mark: the commit or submit refuses, or the
+810. **W1219** (blocked) The land step resolves a landed card's working mark: the commit or submit refuses, or the
    writer auto-resolves, a done card still marked working, with a test that builds that state
    - blocked on: mtools:W2097
    - next: Write the one pre-submit script: manifest equals git's changed files, card set working in its own call,
      newest pace read and its owed baselines required in the stack's paths, five guards plus touched modules' tests run
      with stamps, then submit by full path
-813. **W1224** (blocked) A stack submit refuses a working card that has no dated G0 evidence line, so work between a
+811. **W1224** (blocked) A stack submit refuses a working card that has no dated G0 evidence line, so work between a
    close and the next tick-open is not unprecommitted
    - blocked on: mtools:W2098
    - next: mtools-ad: a stack submit refuses a working card with no dated G0 evidence line (mikemol-commit is mtools');
      nemik:W1224 holds three instances
-814. **W1438** (blocked) tests split their composite assertions into one assertion each (PT018), so ruff falls by about
+812. **W1438** (blocked) tests split their composite assertions into one assertion each (PT018), so ruff falls by about
    twenty-six
    - blocked on: W1282
    - next: Blocked on cards that must land first (W1282): work one of them that is ready, each carries its own step;
      when the last lands, re-read this card's title against what landed and close it or write what is left.
-815. **W1524** (blocked) Decide what the pace does with a declared exemption: nemik *.py owes 1 is the tests S101 relief
+813. **W1524** (blocked) Decide what the pace does with a declared exemption: nemik *.py owes 1 is the tests S101 relief
    in ruff-house.toml
    - blocked on: mtools:W2255
    - next: Decision to state: the pace counts tests/test_*.py = [S101] in ruff-house.toml as a ratchet entry that owes a
@@ -7018,114 +7018,114 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      exemptions from the pace, since a test's job is to assert and ruff-house.toml says the relief is by responsibility;
      (b) pay it: replace the asserts in tests, hundreds, not a card-sized change. Recommend (a); the peer ask goes to
      mtools (the pace is their ratchet census) with this entry as witness.
-816. **W1652** (blocked) A gate run sends its ratchet values to the store before it lands, so a cancelled run makes the
+814. **W1652** (blocked) A gate run sends its ratchet values to the store before it lands, so a cancelled run makes the
    guard refuse the stack that carries the fall
    - blocked on: W1660
    - next: mtools decides: emit the ratchet gauges after the commit lands, or have the guard compare a stack's baseline
      files with HEAD instead of the store's latest value; nemik resubmits stack 1003 when it can pass
-817. **W1653** (blocked) A nemik gate run was cancelled by the host guard kine-latency mid-build with no failing test
+815. **W1653** (blocked) A nemik gate run was cancelled by the host guard kine-latency mid-build with no failing test
    - blocked on: luthen-observability
    - next: luthen-observability says what kine-latency measures, whether a 468-target nemik gate can trip it, and
      whether it should throttle rather than kill
-818. **W1696** (blocked) Codon row apischema: nemik.apischema compiles under the pinned Codon in both modes
+816. **W1696** (blocked) Codon row apischema: nemik.apischema compiles under the pinned Codon in both modes
    - blocked on: W1771, W1772
    - next: Blocked on cards that must land first (W1771, W1772): work one of them that is ready, each carries its own
      step; when the last lands, re-read this card's title against what landed and close it or write what is left.
-819. **W1701** (blocked) Codon row calendars: nemik.calendars compiles under the pinned Codon in both modes
+817. **W1701** (blocked) Codon row calendars: nemik.calendars compiles under the pinned Codon in both modes
    - blocked on: W1786, W1787, W1788, W1789, W1790, W1694, W1698, W1705, W1746
    - next: Blocked on cards that must land first (W1786, W1787, W1788, W1789, W1790, W1694 and 3 more): work one of them
      that is ready, each carries its own step; when the last lands, re-read this card's title against what landed and
      close it or write what is left.
-820. **W1704** (blocked) Codon row catalog: nemik.catalog compiles under the pinned Codon in both modes
+818. **W1704** (blocked) Codon row catalog: nemik.catalog compiles under the pinned Codon in both modes
    - blocked on: W1799, W1745
    - next: Blocked on cards that must land first (W1799, W1745): work one of them that is ready, each carries its own
      step; when the last lands, re-read this card's title against what landed and close it or write what is left.
-821. **W1710** (blocked) Codon row forecast: nemik.forecast compiles under the pinned Codon in both modes
+819. **W1710** (blocked) Codon row forecast: nemik.forecast compiles under the pinned Codon in both modes
    - blocked on: W1820, W1694, W1698, W1712
    - next: Blocked on cards that must land first (W1820, W1694, W1698, W1712): work one of them that is ready, each
      carries its own step; when the last lands, re-read this card's title against what landed and close it or write what
      is left.
-822. **W1715** (blocked) Codon row idle: nemik.idle compiles under the pinned Codon in both modes
+820. **W1715** (blocked) Codon row idle: nemik.idle compiles under the pinned Codon in both modes
    - blocked on: W1836, W1837, W1838, W1694
    - next: Blocked on cards that must land first (W1836, W1837, W1838, W1694): work one of them that is ready, each
      carries its own step; when the last lands, re-read this card's title against what landed and close it or write what
      is left.
-823. **W1721** (blocked) Codon row mspdi: nemik.mspdi compiles under the pinned Codon in both modes
+821. **W1721** (blocked) Codon row mspdi: nemik.mspdi compiles under the pinned Codon in both modes
    - blocked on: W1857, W1694, W1698, W1718, W1729
    - next: Blocked on cards that must land first (W1856, W1857, W1858, W1694, W1698, W1718 and 1 more): work one of them
      that is ready, each carries its own step; when the last lands, re-read this card's title against what landed and
      close it or write what is left.
-824. **W1722** (blocked) Codon row outbox: nemik.outbox compiles under the pinned Codon in both modes
+822. **W1722** (blocked) Codon row outbox: nemik.outbox compiles under the pinned Codon in both modes
    - blocked on: W1859, W1694
    - next: Blocked on cards that must land first (W1859, W1694): work one of them that is ready, each carries its own
      step; when the last lands, re-read this card's title against what landed and close it or write what is left.
-825. **W1723** (blocked) Codon row overlaps: nemik.overlaps compiles under the pinned Codon in both modes
+823. **W1723** (blocked) Codon row overlaps: nemik.overlaps compiles under the pinned Codon in both modes
    - blocked on: W1860, W1861, W1862, W1863, W1694, W1698, W1705
    - next: Blocked on cards that must land first (W1860, W1861, W1862, W1863, W1694, W1698 and 1 more): work one of them
      that is ready, each carries its own step; when the last lands, re-read this card's title against what landed and
      close it or write what is left.
-826. **W1724** (blocked) Codon row pacing: nemik.pacing compiles under the pinned Codon in both modes
+824. **W1724** (blocked) Codon row pacing: nemik.pacing compiles under the pinned Codon in both modes
    - blocked on: W1864, W1865, W1866, W1867, W1868, W1698, W1705
    - next: Blocked on cards that must land first (W1864, W1865, W1866, W1867, W1868, W1698 and 1 more): work one of them
      that is ready, each carries its own step; when the last lands, re-read this card's title against what landed and
      close it or write what is left.
-827. **W1727** (blocked) Codon row pieces: nemik.pieces compiles under the pinned Codon in both modes
+825. **W1727** (blocked) Codon row pieces: nemik.pieces compiles under the pinned Codon in both modes
    - blocked on: W1694
    - next: Blocked on cards that must land first (W1694): work one of them that is ready, each carries its own step;
      when the last lands, re-read this card's title against what landed and close it or write what is left.
-828. **W1730** (blocked) Codon row queuerows: nemik.queuerows compiles under the pinned Codon in both modes
+826. **W1730** (blocked) Codon row queuerows: nemik.queuerows compiles under the pinned Codon in both modes
    - blocked on: W1880, W1881, W1694, W1731, W1736
    - next: Blocked on cards that must land first (W1880, W1881, W1694, W1731, W1736): work one of them that is ready,
      each carries its own step; when the last lands, re-read this card's title against what landed and close it or write
      what is left.
-829. **W1734** (blocked) Codon row runrows: nemik.runrows compiles under the pinned Codon in both modes
+827. **W1734** (blocked) Codon row runrows: nemik.runrows compiles under the pinned Codon in both modes
    - blocked on: W1894, W1895, W1694
    - next: Blocked on cards that must land first (W1894, W1895, W1694): work one of them that is ready, each carries its
      own step; when the last lands, re-read this card's title against what landed and close it or write what is left.
-830. **W1738** (blocked) Codon row shaclcache: nemik.shaclcache compiles under the pinned Codon in both modes
+828. **W1738** (blocked) Codon row shaclcache: nemik.shaclcache compiles under the pinned Codon in both modes
    - blocked on: W1918, W1920, W1921
    - next: Blocked on cards that must land first (W1918, W1919, W1920, W1921): work one of them that is ready, each
      carries its own step; when the last lands, re-read this card's title against what landed and close it or write what
      is left.
-831. **W1741** (blocked) Codon row stackable_cli: nemik.stackable_cli compiles under the pinned Codon in both modes
+829. **W1741** (blocked) Codon row stackable_cli: nemik.stackable_cli compiles under the pinned Codon in both modes
    - blocked on: W1927, W1928, W1929, W1694, W1705, W1712, W1731, W1736, W1740
    - next: Blocked on cards that must land first (W1927, W1928, W1929, W1694, W1705, W1712 and 3 more): work one of them
      that is ready, each carries its own step; when the last lands, re-read this card's title against what landed and
      close it or write what is left.
-832. **W1742** (blocked) Codon row stalled: nemik.stalled compiles under the pinned Codon in both modes
+830. **W1742** (blocked) Codon row stalled: nemik.stalled compiles under the pinned Codon in both modes
    - blocked on: W1930, W1694, W1698, W1712
    - next: Blocked on cards that must land first (W1930, W1694, W1698, W1712, W1758): work one of them that is ready,
      each carries its own step; when the last lands, re-read this card's title against what landed and close it or write
      what is left.
-833. **W1743** (blocked) Codon row starved: nemik.starved compiles under the pinned Codon in both modes
+831. **W1743** (blocked) Codon row starved: nemik.starved compiles under the pinned Codon in both modes
    - blocked on: W1931, W1932, W1933, W1934, W1935, W1694, W1705, W1731, W1736
    - next: Blocked on cards that must land first (W1931, W1932, W1933, W1934, W1935, W1694 and 3 more): work one of them
      that is ready, each carries its own step; when the last lands, re-read this card's title against what landed and
      close it or write what is left.
-834. **W1748** (blocked) Codon row waitlog: nemik.waitlog compiles under the pinned Codon in both modes
+832. **W1748** (blocked) Codon row waitlog: nemik.waitlog compiles under the pinned Codon in both modes
    - blocked on: W1954, W1749
    - next: Blocked on cards that must land first (W1952, W1953, W1954, W1749): work one of them that is ready, each
      carries its own step; when the last lands, re-read this card's title against what landed and close it or write what
      is left.
-835. **W1751** (blocked) Codon row warrantdebt: nemik.warrantdebt compiles under the pinned Codon in both modes
+833. **W1751** (blocked) Codon row warrantdebt: nemik.warrantdebt compiles under the pinned Codon in both modes
    - blocked on: W1961, W1962, W1963, W1694, W1698
    - next: Blocked on cards that must land first (W1961, W1962, W1963, W1694, W1698): work one of them that is ready,
      each carries its own step; when the last lands, re-read this card's title against what landed and close it or write
      what is left.
-836. **W1752** (blocked) Codon row warrants: nemik.warrants compiles under the pinned Codon in both modes
+834. **W1752** (blocked) Codon row warrants: nemik.warrants compiles under the pinned Codon in both modes
    - blocked on: W1964, W1965, W1966, W1967
    - next: Blocked on cards that must land first (W1964, W1965, W1966, W1967): work one of them that is ready, each
      carries its own step; when the last lands, re-read this card's title against what landed and close it or write what
      is left.
-837. **W1755** (blocked) Codon row withheldage: nemik.withheldage compiles under the pinned Codon in both modes
+835. **W1755** (blocked) Codon row withheldage: nemik.withheldage compiles under the pinned Codon in both modes
    - blocked on: W1754
    - next: Blocked on cards that must land first (W1754): work one of them that is ready, each carries its own step;
      when the last lands, re-read this card's title against what landed and close it or write what is left.
-838. **W1757** (blocked) Codon row witnesses_cli: nemik.witnesses_cli compiles under the pinned Codon in both modes
+836. **W1757** (blocked) Codon row witnesses_cli: nemik.witnesses_cli compiles under the pinned Codon in both modes
    - blocked on: W1707, W1756
    - next: Blocked on cards that must land first (W1707, W1756): work one of them that is ready, each carries its own
      step; when the last lands, re-read this card's title against what landed and close it or write what is left.
-839. **W1992** (blocked) Wheel-source inputs: the pinned mikemol wheel sources are read by the detector as modules, so
+837. **W1992** (blocked) Wheel-source inputs: the pinned mikemol wheel sources are read by the detector as modules, so
    wheel-carried kinds become pairs in the closure and the wheel hold ends
    - blocked on: W2469
    - next: After the birth (W1991): name the pinned mikemol wheel sources (from uv.lock, not the venv) as detector
@@ -7133,37 +7133,37 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      closure of the modules that import them; then the committed WHEEL-CARRIED list is derived and the persistent wheel
      hold ends (a pair leaves P when the closure, now including the wheels, no longer reaches the kind). mtools:W2300
      answers compilation of the libraries only, not this.
-840. **W1998** (blocked) Ask mtools: the writer refuses ready on a card with open blocked_on children, and nemik-check
+838. **W1998** (blocked) Ask mtools: the writer refuses ready on a card with open blocked_on children, and nemik-check
    warns
    - blocked on: mtools:W2307
    - next: Send mtools the request citing nemik:W1685 and W1993, which slipped twice and were caught only by noticing.
      Witness: the writer refuses the update and nemik-check warns on a fixture. Owner mtools, due 2026-11-08
-841. **W2001** (blocked) Split landing_report's dirty-paths count into live-risk, held and other classes
+839. **W2001** (blocked) Split landing_report's dirty-paths count into live-risk, held and other classes
    - blocked on: W2466
    - next: 2026-11-07: in tools/landing_report.py classify git status paths into live-risk (src/, tests/, tools/,
      checks/, .githooks/), held by design (docs/, .claude/held-*) and other, print one line per class, and test it in
      tests/test_landing_report.py; tools edit, rides the next stack. Owner nemik session, due 2026-11-07, witness: the
      test
-842. **W2009** (blocked) Run mikemol-scratch restore on a throwaway stack and record its output on W1229
+840. **W2009** (blocked) Run mikemol-scratch restore on a throwaway stack and record its output on W1229
    - blocked on: W1660
    - next: 2026-11-09: after W1660's stack is queued or landed, run mikemol-scratch restore --as-of-stack KEY --file
      PATH for that stack and a file it carries, into a scratch directory, and put the output on W1229; until a stack of
      this repo exists the trial has no key to use
-843. **W2010** (blocked) Classify the stale ready cards by class with a read-only tool and clear the largest class as a
+841. **W2010** (blocked) Classify the stale ready cards by class with a read-only tool and clear the largest class as a
    batch
    - blocked on: W1660
    - next: 2026-11-07: add two data classes to tools/stale_ready.py (R260 finding 1): lift candidates (every blocked_on
      target is done) and overtaken candidates (a manifest file is gone or changed since the card's last_worked, read
      from git log); run both on the 52 in the rest class, starting with W1007, W1008, W1009 against their mtools
      letters. Owner nemik session, due 2026-11-08, witness: the class counts on W1568
-844. **W2014** (blocked) A one-call mint wrapper that refuses a card with no manifest or size
+842. **W2014** (blocked) A one-call mint wrapper that refuses a card with no manifest or size
    - blocked on: mtools:W2301
    - next: 2026-11-08: write tools/mint.py that takes a title, a dated next step, manifest paths and a size, and calls
      the writer's --add and then --update with --manifest and --size in one go, refusing when no manifest is given; test
      it on a fixture queue in tests/test_mint.py; then name it in standing 11 via the warm reviewer's G7. Owner nemik
      session, due 2026-11-08, witness: nemik-check's unmanifested count stays at its declared bound after a mint. Held
      behind github:W98 and mtools:W2301
-845. **W2015** (blocked) Publish a push-time gauge from waitemit, nemik_wake_pushed_timestamp_seconds per repo, on every
+843. **W2015** (blocked) Publish a push-time gauge from waitemit, nemik_wake_pushed_timestamp_seconds per repo, on every
    push
    - blocked on: mtools:W2301
    - next: 2026-11-08: in src/nemik/waitemit.py add one gauge per repo carrying the time of the push in seconds, sent
@@ -7171,26 +7171,26 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      the cadence statement in the module docstring (the job's period is the host's, read from its unit). Answers
      luthen-observability:W2049 part 2. Owner nemik session, due 2026-11-08, witness: the test and the series in the
      store. Held behind mtools:W2301
-846. **W2019** (blocked) The no-warrant warning matches the phrase 'operator ruling' even when a card says 'not an
+844. **W2019** (blocked) The no-warrant warning matches the phrase 'operator ruling' even when a card says 'not an
    operator ruling'
    - blocked on: W2466
    - next: 2026-11-09: write tests/test_warrant_shape.py with the texts of the five false matches as cases that must NOT
      warn (W1276, W1277, W1280, W47, W2019) and the eight true claims as cases that must (W1660, W979, W1993, W846,
      W1108, W1411, W1984, W1400, before their warrants); then fix the matcher behind the W597 shape so a negated mention
      does not count
-847. **W2022** (blocked) nemik-inbound asks survey for the graphs only, so it never runs the SHACL pass
+845. **W2022** (blocked) nemik-inbound asks survey for the graphs only, so it never runs the SHACL pass
    - blocked on: mtools:W2301
    - next: 2026-11-07: in src/nemik/blocks_cli.py pass check=False to both survey calls (lines 125 and 202, which use
      only the graph); prove the --json output is byte-equal to the current one on the live queues; add a test in
      tests/test_inbound_nocheck.py that a survey call from nemik-inbound computes no findings; time before and after.
      Held behind mtools:W2301. Owner nemik session, due 2026-11-08, witness: equal output and the time
-848. **W2023** (blocked) Every other survey caller that discards the findings passes check=False (R280 finding 2)
+846. **W2023** (blocked) Every other survey caller that discards the findings passes check=False (R280 finding 2)
    - blocked on: mtools:W2301
    - next: Pass check=False at stackable_cli:196, starved:140, calwrite:321, calendars:491, pacing:128, check.py:1482
      and 1522, overlaps:156, waitemit:200, each reading only the graph (third tuple item is _). Compare each command's
      output byte for byte before and after, run tests that patch survey, add a test per module group. Held behind
      mtools:W2301. Owner nemik session, due 2026-11-09
-849. **W2024** (blocked) Codon instance waves built in an isolated worktree and kept as held patches (R287)
+847. **W2024** (blocked) Codon instance waves built in an isolated worktree and kept as held patches (R287)
    - blocked on: mtools:W2301
    - next: Wave 1 is W1847 (nemik.index stops using weakref, src/nemik/index.py), chosen for no change of output; its
      risk is memory lifetime. Step 1, read only: read index.py lines 70 to 125 (the scope table, the forget callback)
@@ -7202,7 +7202,7 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      tests/test_architecture.py and the tests that mention index. Step 4: save .claude/held-codon-wave-1.patch and
      record the effect in docs/codon-walls.md. Held behind mtools:W2301. Owner nemik session, due 2026-11-09, witness:
      the retention tests pass on both versions and the patch applies to HEAD
-850. **W2025** (blocked) A pure-Python TOML reader tomlread.loads for the subset nemik reads, so fourteen modules stop
+848. **W2025** (blocked) A pure-Python TOML reader tomlread.loads for the subset nemik reads, so fourteen modules stop
    importing tomllib (R290)
    - blocked on: W2034, W2035
    - next: Bisect why tomlread.py fails inside Codon when imported and called (error: __init__() missing 1 required
@@ -7213,9 +7213,9 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      bare 'from nemik import tomlread' is rejected: cannot import name from nemik.__init__), re-run pycheck, the module
      tests and the census. Held behind mtools admitting a nemik row. Owner nemik session, due 2026-11-10, witness: an
      import-and-call of nemik.tomlread.loads compiles in the staged tree in both modes and the census still passes
-851. **W2026** (landed) checks/claims.py sees the no-dot nemik import form, and the two claims it then fails are
+849. **W2026** (landed) checks/claims.py sees the no-dot nemik import form, and the two claims it then fails are
    corrected (R292)
-852. **W2027** (blocked) ActiveCardShape: confirm it still fires for a repo with ready cards, recent ledger ticks and
+850. **W2027** (blocked) ActiveCardShape: confirm it still fires for a repo with ready cards, recent ledger ticks and
    zero working, and that it reaches the operator's view (github-14 relay, cites nemik:W540)
    - blocked on: W2028
    - next: Read-only first: run nemik-check --warnings --repo luthen-observability and read whether an ActiveCardShape
@@ -7224,14 +7224,14 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      the peer describes (ready to done with no working step, many ready, ledger ticks recent), write the failing case as
      a test first, then fix. Owner nemik session, due 2026-11-10, witness: a test over a queue with 300 ready, 0 working
      and a ledger tick in the last hour that expects the warning
-853. **W2031** (blocked) Tracker tokens for nemik:W963: check that no existing data serves, and only then ask the
+851. **W2031** (blocked) Tracker tokens for nemik:W963: check that no existing data serves, and only then ask the
    operator for the two token files
    - blocked on: operator: act provide a fine-grained GitHub token limited to issues read and write on one repo you
      name, and a Forgejo token with the issue scope on one repo, each as a file path outside the repo (nemik:W963 sends
      nothing before then)
    - next: The operator provides the two token files (paths outside the repo); then W963 may send. Until then nothing is
      sent.
-854. **W2033** (blocked) The codon edge detector: own kinds and import edges per module from the syntax tree, checked
+852. **W2033** (blocked) The codon edge detector: own kinds and import edges per module from the syntax tree, checked
    against the baseline's first compile errors (W1978 design v8)
    - blocked on: W2466
    - next: Build tools/codon_edges.py: kinds_of(text) reads one module's own kinds (every import's module name with
@@ -7242,38 +7242,38 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      The oracle is the baseline file's own first errors (65 rows, two modes each). Test in tests/test_codon_edges.py
      with small source fixtures and the oracle over the live tree. No src module: tools only, so no live reader breaks.
      Owner nemik session, due 2026-11-09, witness: check_oracle prints no row, or names each row it cannot explain
-855. **W2046** (blocked) Mechanical rule separating spawn-based tests (answers 28 vs 39) and a check that fails when a
+853. **W2046** (blocked) Mechanical rule separating spawn-based tests (answers 28 vs 39) and a check that fails when a
    test spawns the package without a declared dependency
    - blocked on: mtools:W2343
    - next: Waiting on mtools:W2343: nothing to do here until one lands (the nudge backoff and nemik-inbound carry the
      ask); when it lands, re-read this card and take the step its title names.
-856. **W2047** (blocked) Compare W1141's cone findings with mtools W2317 (mutants surviving their import cone) when its
+854. **W2047** (blocked) Compare W1141's cone findings with mtools W2317 (mutants surviving their import cone) when its
    results arrive
    - blocked on: mtools:W2317
    - next: When mtools:W2317 reports mutants surviving their import cone, compare its list with W1141's cone findings
      and record agreement and differences
-857. **W2051** (blocked) schemagen.render refuses duplicate keys in the manifest as json.loads would not
+855. **W2051** (blocked) schemagen.render refuses duplicate keys in the manifest as json.loads would not
    - blocked on: mtools:W3007
    - next: Read the bazel result, cut refs/review/w2051 on green; then block the schemagen half on mtools:W3007 with the
      exact edit written on the card.
-858. **W2054** (blocked) The gate prints DRIFT for a stack whose card has no manifest
+856. **W2054** (blocked) The gate prints DRIFT for a stack whose card has no manifest
    - blocked on: operator: decide whether the stack drift report (mtools hooks stackdrift.py) should refuse a stack or
      only warn; options: (a) stay advisory, (b) refuse a DRIFT line, (c) refuse NO-MANIFEST too; mtools own docstring
      leaves it to the operator once the report has been read for a while
    - next: Give a stack's card a manifest before it is submitted, and decide whether DRIFT should refuse or only warn
-859. **W2056** (blocked) nemik's tests become build actions whose result files the gate consumes
+857. **W2056** (blocked) nemik's tests become build actions whose result files the gate consumes
    - blocked on: mtools:W2347
    - next: When mtools:W2347's shared form is published, list which of gate_staged.sh steps 3, 4, 6, 7, 8 become actions
      first (the ratchet and wasm rebuild by CPU) and build them on that form
-860. **W2061** (blocked) A producer for DORA change failure rate and time to restore, structured records in VictoriaLogs
+858. **W2061** (blocked) A producer for DORA change failure rate and time to restore, structured records in VictoriaLogs
    - blocked on: W1141
    - next: Settle the record shape with github-14 (event, sha, waypoint, kind, detected_at, restored_at, fix_sha,
      source), then write the producer reading reopened cards and review-BLOCK verdicts on landed shas
-861. **W2068** (blocked) Close W2064 on its witness: no nemik pod Evicted for seven days after deploy, per-pod series
+859. **W2068** (blocked) Close W2064 on its witness: no nemik pod Evicted for seven days after deploy, per-pod series
    from W2065 showing removals, gated on W2065
    - blocked on: nemik-witnesses
    - next: None: the witness closes this card on 2026-11-15 if it holds.
-862. **W2075** (blocked) Remove the first removable import from the root module the measure names, one stack, lowering
+860. **W2075** (blocked) Remove the first removable import from the root module the measure names, one stack, lowering
    codon-baseline.json by at least 2
    - blocked on: W2501
    - next: Rank the shared walls by the number of baseline entries each blocks (first error of both modes per entry,
@@ -7282,7 +7282,7 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      is a local edit in 6 modules, though score and issues need the other walls gone too. Ask github-14 to rule: is the
      codon ratchet payable in tick-sized steps, or does it need a design (one Codon-compatible core with the walls
      behind adapters, W1179's thin entry points)?
-863. **W2079** (blocked) Rename the oversized build-caches.json aside on the nemik PVC so the builder starts cold and
+861. **W2079** (blocked) Rename the oversized build-caches.json aside on the nemik PVC so the builder starts cold and
    publishes (cluster action, operator decides)
    - blocked on: operator: decide whether luthen-observability may run the one rename on the nemik cache volume named in
      this card
@@ -7301,17 +7301,17 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      missing file and builds cold). RISK: none to data, since the cache is derived and rebuilt every build. If the three
      pods share the volume the rename helps all of them. Keep the .aside file until the code fix W2080 ships, then
      delete it as a separate decision.
-864. **W2082** (blocked) Cross-process warm-equals-cold test after a filtered cache save, in a fresh interpreter
+862. **W2082** (blocked) Cross-process warm-equals-cold test after a filtered cache save, in a fresh interpreter
    - blocked on: github:W120
    - next: When luthen-observability:W3806 reports landed or refused and github-67 gives the slot after W2976's run, run
      the stack gate with W2082 W2083 on main, as .nemik-stack3-wt did.
-865. **W2085** (blocked) Make tools/codon_closure.py read the compiler-probed wall table of codon_walls.py instead of
+863. **W2085** (blocked) Make tools/codon_closure.py read the compiler-probed wall table of codon_walls.py instead of
    its hand-listed BLOCKED set, and share the closure walk
    - blocked on: W2590, W2591
    - next: Read tools/codon_closure.py's hand-listed BLOCKED set and tools/codon_walls.py's compiler-probed wall table
      (codon-wall-table.json), replace the set with a read of the table and share the closure walk (codon_walls.closure,
      tested by tests/test_codon_wall_closure.py); keep tests/test_codon_closure.py green.
-866. **W2086** (blocked) Ask mtools for an incident-class admission row or pace clause, so an incident landing needs no
+864. **W2086** (blocked) Ask mtools for an incident-class admission row or pace clause, so an incident landing needs no
    blocked-card hold
    - blocked on: mtools:W2301
    - next: Through github-14, one request to mtools citing the operator lines 151414 (W2069 may land ahead of paydown
@@ -7320,20 +7320,20 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      (they have no admission rows today, 636e39b). Until it exists a landing under an incident uses the hold, which
      blocks W1179 and W1400 human; their text should say what is true of the cards: they wait on the W2077 design (the
      new ratchet) and are held for the named landing.
-867. **W2100** (blocked) An atomize that files children with --blocked-on leaves them ready: the writer should set
+865. **W2100** (blocked) An atomize that files children with --blocked-on leaves them ready: the writer should set
    status blocked with the blocker (or atomize should), found on W2097 W2098 W2099 in this stretch, caught only by
    --triage WOULD BLOCK and tick-open lines
    - blocked on: mtools:W2380
    - next: Run --triage after every atomize in the tick hooks set and apply the WOULD BLOCK lines, then ask mtools to
      make --update --blocked-on imply status blocked, citing the three instances
-868. **W2101** (blocked) mtools: bazel-admit runs the heavy verb without admission when mikemol-membudget is not found
+866. **W2101** (blocked) mtools: bazel-admit runs the heavy verb without admission when mikemol-membudget is not found
    (hooks/bazel_admit.py build_command note, 'running without admission or a zram gate'): a missing gate fails open.
    Either refuse naming the cause or record the bypass as a witnessed degraded state
    - blocked on: mtools:W2379
    - next: Send mtools the finding with the code path (tool_path.find(MEMBUDGET, MEMBUDGET_ENV, Path.cwd(), env) returns
      None, the note is printed, the command runs) and the cause in this case (cwd was a scratch worktree with no .venv),
      get their mtools:W`<n>`, and block this card on it
-869. **W2105** (blocked) Warming run on the new md127 output base before the W2077 submit, under iowatch with the kine
+867. **W2105** (blocked) Warming run on the new md127 output base before the W2077 submit, under iowatch with the kine
    limit
    - blocked on: luthen-observability:W2435
    - next: Wait for luthen's word (S3a landed green, S3b gauge on ext4 md127, a quiet window named). Before it have the
@@ -7342,33 +7342,33 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      under tools/iowatch.py with the 1 s kine limit, record wall time and the kine log against the gauge as the first
      evidence for W2091. Expected shape: a COLD full build, heavier than a gate, that may trip the guard (S3b starts
      empty, no migration)
-870. **W2109** (blocked) Luthen says idle and go for the W2077 submit: a message, not a reading, with the minutes of
+868. **W2109** (blocked) Luthen says idle and go for the W2077 submit: a message, not a reading, with the minutes of
    window
    - blocked on: luthen-observability:W2444
    - next: Wait for luthen's explicit idle-N-minutes-go message. On it: re-read the kine expression myself, run the
      widened path check and the byte comparison, one try under tools/iowatch.py, W1179 and W1400 restored in the landing
      tick under warrant ea6cf91a. Close this card by hand on the message, never by a witness, because a quiet reading is
      weather and not luthen's release
-871. **W2111** (blocked) The edit hook passes files the ruff ratchet refuses: it should apply pycheck --ratchet's rules
+869. **W2111** (blocked) The edit hook passes files the ruff ratchet refuses: it should apply pycheck --ratchet's rules
    (owner mtools)
    - blocked on: mtools:W2388
    - next: Read the hook's ruff config once, or run it on a known 102-column line; then file the mtools card and block
      this on it
-872. **W2112** (blocked) The web view re-lays out by itself when cards move in or out, with no click
+870. **W2112** (blocked) The web view re-lays out by itself when cards move in or out, with no click
    - blocked on: W2593, W2594, W2595
    - next: Find where src/nemik/web/index.html raises the out-of-date notice, read how layout is triggered, and design
      the idle-pointer trigger plus anchored animation; manifest the files once read
-873. **W2113** (blocked) The web view has a log view: a newest-first stream of fleet events across every repo,
+871. **W2113** (blocked) The web view has a log view: a newest-first stream of fleet events across every repo,
    filterable by repo and kind
    - blocked on: W2598, W2599, W2600, W2601
    - next: See the children: the merged row type and reader, the published ledger-rows document, the landing subject in
      the landings rows, and the view.
-874. **W2114** (blocked) A Codon-safe quote() is a fleet capability: ask mtools to host it in a shared dist with nemik's
+872. **W2114** (blocked) A Codon-safe quote() is a fleet capability: ask mtools to host it in a shared dist with nemik's
    test as the fixture, then nemik imports it
    - blocked on: mtools:W2392
    - next: Check mtools for an existing Codon-safe quoting function, then send the ask citing nemik:W2114 and the two
      tests, and block this on the mtools card
-875. **W2116** (blocked) Remove the rebaselines_gate stop-gap that reads exactly {} as 0 once mtools reads an empty
+873. **W2116** (blocked) Remove the rebaselines_gate stop-gap that reads exactly {} as 0 once mtools reads an empty
    baseline as 0
    - blocked on: nemik:W2082
    - next: mtools:W2295 landed as mtools commit 7bea598b13da989eb6e5a5f84f54413938037a91 (2026-11-14, on main), dist
@@ -7378,26 +7378,26 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      mikemol-ratchet wheel to it (or a later sha), delete zeroed() and the second refusals call in
      tools/rebaselines_gate.py and the four W2115 tests only the stop-gap needs, keep the empty-baseline test that
      exercises the real reader, and run the rebaselines gate tests (mtools did not).
-876. **W2120** (blocked) Show the two index pinning tests FAIL on a naive id-keyed dict replacement, by a mutant run,
+874. **W2120** (blocked) Show the two index pinning tests FAIL on a naive id-keyed dict replacement, by a mutant run,
    before the weakref token design is built
    - blocked on: nemik:W2082
    - next: Nothing of mine is left on r2 (refs/review/w2120 a4558675, archive rerun 6 of 6, in the host's review queue).
      C11 residue is minted as nemik:W2883. Merge-tree r2 onto the current main and pin a main-based ref; the stack can
      carry it when the host passes it.
-877. **W2121** (blocked) Remove from __future__ import annotations across src as a codemod, which clears the universal
+875. **W2121** (blocked) Remove from __future__ import annotations across src as a codemod, which clears the universal
    first Codon wall, once nemik's Python floor is 3.14
    - blocked on: nemik:W2082
    - next: Find whether a 3.14 floor for nemik is already carded anywhere (nemik-inbound, summit forum, mtools), count
      the modules carrying the import and the get_type_hints and dataclass-string-annotation readers, then block this on
      the floor card
-878. **W2128** (blocked) Ask mtools for a Codon-safe record type and a dry-run codemod, since dataclasses has no Codon
+876. **W2128** (blocked) Ask mtools for a Codon-safe record type and a dry-run codemod, since dataclasses has no Codon
    module and 39 modules reach it
    - blocked on: mtools:W1341
    - next: mtools folded this into mtools:W1341. The record FORM it said waits on nemik:W567 was DECIDED on 2026-11-06
      (option A: a plain annotated class with explicit __init__ and generated __eq__ and __hash__; B only for new pure
      core) and mtools was told on 2026-11-17, so W1341 can proceed. This card waits on mtools:W1341 (the pycodemod verb,
      dry run first) and nothing else.
-879. **W2129** (blocked) Pace admits a stack by touching an owed ratchet's file though it pays none of the fall: ask
+877. **W2129** (blocked) Pace admits a stack by touching an owed ratchet's file though it pays none of the fall: ask
    mtools admit by fall or make the measure finer
    - blocked on: mtools:W2417
    - next: mtools confirmed the guard gap (mtools:W2399): _touches admits a stack that touches the ratchet's file
@@ -7405,7 +7405,7 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      state the admitted-by-touch fact plainly in the commit body (github-14 ruling). Submit the combined stack
      (.claude/stack-W2126-v1.json) after its bytes are verified and a reviewer has passed it, and record here whether
      stack_reason admitted it by touch or refused.
-880. **W2130** (blocked) Ask mtools for a committed runnable target over the pinned ruff and mypy, and a ratchet mode
+878. **W2130** (blocked) Ask mtools for a committed runnable target over the pinned ruff and mypy, and a ratchet mode
    that prints findings above baseline
    - blocked on: mtools:W2299, mtools:W2419
    - next: mtools answered (mtools:W2400): (A) a committed runnable target over the pinned ruff and mypy belongs with
@@ -7414,52 +7414,52 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      ratchet mode printing the findings above baseline is mtools:W2419, a HOOKS-lane change to pyratchet.py:105, also
      held behind mtools:W2356. Nothing to do in nemik until they land; meanwhile the ratchet prints counts only, so
      isolate a finding by bisecting the diff (W2260 did).
-881. **W2131** (blocked) After W2125 lands, file the TYPE_CHECKING seeding codemod at mtools under github:W100 as an
+879. **W2131** (blocked) After W2125 lands, file the TYPE_CHECKING seeding codemod at mtools under github:W100 as an
    ask, with the AST version as its fixture
    - blocked on: mtools:W3065
    - next: When mtools replies with its card, set blocked_on to mtools:W`<n>`; nudge on ticks 1, 2, 4, 8 of
      ticks_blocked
-882. **W2141** (blocked) tracker.parse_tree parses the 6.8 MB queue in about 1.0 s where json.loads takes 0.02 s, a 40x
+880. **W2141** (blocked) tracker.parse_tree parses the 6.8 MB queue in about 1.0 s where json.loads takes 0.02 s, a 40x
    gap
    - blocked on: nemik:W2082
    - next: Send refs/review/w2141 to github-82; then profile jsonparse.parse under Codon on a 1 MB prefix at 100 KB
      steps to see whether the time grows quadratically and find the construct (card the fix), and add a Codon column to
      tools/parse_bench.py or a sibling tool
-883. **W2143** (blocked) Drain nemik.spawn and nemik.shellquote onto mtools:W2127 (mikemol.procrun Codon-safe spawn)
+881. **W2143** (blocked) Drain nemik.spawn and nemik.shellquote onto mtools:W2127 (mikemol.procrun Codon-safe spawn)
    once mtools is back
    - blocked on: W2127
    - next: When W2127 (blocked on mtools:W1344, the stdlib boundary design that will host a Codon-safe spawn) lands one,
      move work.py and its tests onto mikemol.procrun's spawn and delete nemik/spawn.py, or push the module upstream.
      Also one quote(): nemik/shellquote.py replaces importer.py's local copy (W2104) and mtools should take it too.
      Tests that must follow: tests/test_spawn.py, tests/test_shellquote.py (fuzz against sh).
-884. **W2148** (blocked) W423b: the native binary replaces the Python producer of the static pieces (hashes.json,
+882. **W2148** (blocked) W423b: the native binary replaces the Python producer of the static pieces (hashes.json,
    graph/*.json); graphText goes only if nothing still calls it
    - blocked on: W2426, W2427
    - next: After W2404's doc lands: build the native pieces producer in the static build so the page reads its output
      through sourceGraph unchanged; check every caller of graphText (panels.js load, line 151, is the one today) before
      deleting it; witness: tests/test_layout.py and tests/test_pieces.py pass.
-885. **W2150** (blocked) nemik-witnesses --apply --on FACT evaluates only the witnesses that read that fact
+883. **W2150** (blocked) nemik-witnesses --apply --on FACT evaluates only the witnesses that read that fact
    - blocked on: W2285
    - next: Edit src/nemik/witnesses_cli.py (add --on apply_set_run=RUN or git_ref=REPO@SHA, filter the witness set by
      the fact sources each Rego query reads) and tests/test_witnesses_on.py; the wake path (inbox letter, message) is
      unchanged; witness: a land then an apply closes its waiting waypoint with no tick in between. Letter:
      inbox/2026-11-12-github-acute-witness-evaluation.md (operator 2026-11-12).
-886. **W2157** (blocked) mtools: gate_staged declares the scripts it requires and a build check fails when the venv
+884. **W2157** (blocked) mtools: gate_staged declares the scripts it requires and a build check fails when the venv
    lacks them
    - blocked on: mtools:W2713
    - next: mtools claimed it as mtools:W2713 (2026-11-17, carded, not built): REQUIRED_SCRIPTS declared in one place in
      mtools and a verb that reads a BUILD.bazel and names each required script its list lacks; only nemik's root
      BUILD.bazel names mikemol-bazel-admit among ten fleet repos they read. Nothing to do here until it lands; then use
      it in tools/gate_staged.sh in place of the hand list.
-887. **W2166** (blocked) Read card namespaces (W, R, A) from a declared table so `<repo>`:A`<n>` resolves
+885. **W2166** (blocked) Read card namespaces (W, R, A) from a declared table so `<repo>`:A`<n>` resolves
    - blocked on: mtools:W2410
    - next: Declare the table; make check, inbound, rank and the witness tools resolve by it; then split: nemik-witnesses
      closes A-cards like weather cards, nemik-operator lists open A-cards apart from work.
-888. **W2177** (blocked) Mint or propose an A-card when a ratchet impasse is cleared only by another repo's cards
+886. **W2177** (blocked) Mint or propose an A-card when a ratchet impasse is cleared only by another repo's cards
    (weather ruling, 2026-11-13)
    - blocked on: github:W120
    - next: Await github-82's review of the design; the build is W2616
-889. **W2181** (blocked) Fleet gate-parity census: warn on a lint or build gate present in one repo and absent in
+887. **W2181** (blocked) Fleet gate-parity census: warn on a lint or build gate present in one repo and absent in
    another
    - blocked on: mtools:W2454
    - next: Build it on the fleet census that already reads every repo: per repo list codon baseline and walls, strict
@@ -7467,12 +7467,12 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      gate present somewhere and absent here, naming repo and gate; each warning is a rollout card in the missing repo
      with a measured baseline and a ratchet, never a hard break. First known instance: mtools has no codon ratchet while
      nemik does.
-890. **W2191** (blocked) Read each repo's gate presence (strict mypy, ruff, pace guard, Rego bars, precommit build) from
+888. **W2191** (blocked) Read each repo's gate presence (strict mypy, ruff, pace guard, Rego bars, precommit build) from
    the surfaces census, for the gate-parity Warning
    - blocked on: mtools:W2455
    - next: Run mikemol.hooks.surfaces on nemik and mtools (read-only), see which rows name each gate and whether it runs
      in the precommit build, then decide: an ask to mtools for a gate row, or a nemik reader over the rows that exist.
-891. **W2201** (blocked) core.wasm's hash depends on Bazel's output-base path (the real checkout's base changed after
+889. **W2201** (blocked) core.wasm's hash depends on Bazel's output-base path (the real checkout's base changed after
    W982 landed, so every gate refuses core.wasm): make build_wasm.sh path-independent or compare the module modulo the
    embedded path
    - blocked on: W2710, W2711
@@ -7480,22 +7480,22 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      (binary-safe, length-preserving), rebuild and recommit src/nemik/web/core.wasm and core.wasm.sha256, test: two
      builds from two output bases hash equal (test_core_wasm), gate_wasm.sh keeps working; check docs/wasm-pipeline.md
      and tests/test_gate_wasm.py
-892. **W2202** (blocked) trs reads each activity's ledger line number and card from the file's rows, not the Activity
+890. **W2202** (blocked) trs reads each activity's ledger line number and card from the file's rows, not the Activity
    triples
    - blocked on: W2712, W2713
    - next: Worktree at 86eb7e7c: adapter.ledger_events, trs.trs over events, serve and catalog callers, the equivalence
      test with the unparsed-line mutant; bazel the trs, serve and catalog tests; ratchet
-893. **W2205** (blocked) Round check: a child of a round card, or a card minted from a reviewer finding on one, counts
+891. **W2205** (blocked) Round check: a child of a round card, or a card minted from a reviewer finding on one, counts
    as inside the round (asked of mtools)
    - blocked on: mtools:W2544
    - next: Waiting on mtools:W2544: nothing to do here until one lands (the nudge backoff and nemik-inbound carry the
      ask); when it lands, re-read this card and take the step its title names.
-894. **W2206** (blocked) Import mikemol.procrun.quote at the next procrun pin and delete nemik.shellquote
+892. **W2206** (blocked) Import mikemol.procrun.quote at the next procrun pin and delete nemik.shellquote
    - blocked on: mtools:W2545
    - next: When mtools sends the landed sha and the module path (mikemol.procrun.quote.quote), repin procrun, switch
      every nemik.shellquote caller to the import, delete src/nemik/shellquote.py and its test, regenerate
      bazel/nemik_src.bzl, and fix the Codon wall table if the import adds a form
-895. **W2224** (blocked) nemik reads each repo's queue from branches, in three modes by what it wants to know, never the
+893. **W2224** (blocked) nemik reads each repo's queue from branches, in three modes by what it wants to know, never the
    working tree
    - blocked on: mtools:W2591
    - next: RE-SCOPED 2026-11-16 by the operator's refinement, verified by me: host 695f3e0a line 176773, uuid
@@ -7513,15 +7513,15 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      the three modes show in the CLI (a --read asks|landings|progress), and what the pod already does (it reads luthen's
      export copy). Still WAITS on mtools' card for the mergeable queue format (github-cb asked mtools to card it): the
      aggregate over branches needs a format that merges.
-896. **W2226** (blocked) Delete nemik's own two beat-hook entries (PostToolUse, PostToolUseFailure) from
+894. **W2226** (blocked) Delete nemik's own two beat-hook entries (PostToolUse, PostToolUseFailure) from
    .claude/settings.json once luthen-observability says its user-level beat hook is applied and witnessed
    - blocked on: luthen-observability:W2698
    - next: Waiting on luthen-observability:W2698: nothing to do here until one lands (the nudge backoff and
      nemik-inbound carry the ask); when it lands, re-read this card and take the step its title names.
-897. **W2227** (blocked) Writer: --tick-open calls a queue-only commit naming W`<n>` that card's LANDING
+895. **W2227** (blocked) Writer: --tick-open calls a queue-only commit naming W`<n>` that card's LANDING
    - blocked on: mtools:W2606
    - next: Send mtools the defect with substrate's evidence; then block on their card
-898. **W2228** (blocked) A retro handoff Violation cannot be cleared once recorded: no amend or superseding form
+896. **W2228** (blocked) A retro handoff Violation cannot be cleared once recorded: no amend or superseding form
    - blocked on: mtools:W2639
    - next: DECIDED 2026-11-17 for mtools:W2639: shape B, a write-once --amend-retro Rn (add a field that is absent or
      blank, refuse to change a filled one, ledgered like --evidence-redact); shape A (--supersede-retro) is not wanted
@@ -7530,25 +7530,25 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      requires executed-and-failed where a probe was possible, so an honest amendment clears the Violation and a missing
      one does not; (3) R5 to R8 trigger and root may be added by amendment. No nemik change is built before the verb
      exists.
-899. **W2232** (blocked) Writer: --tick-close has no honest form for a read-scoped tick that leaves its card ready
+897. **W2232** (blocked) Writer: --tick-close has no honest form for a read-scoped tick that leaves its card ready
    - blocked on: mtools:W2614
    - next: Send mtools the ask with substrate's evidence; then block on their card
-900. **W2233** (blocked) Writer: --help prints no WV:1 vector grammar or example
+898. **W2233** (blocked) Writer: --help prints no WV:1 vector grammar or example
    - blocked on: mtools:W2615
    - next: Send mtools the ask; then block on their card
-901. **W2234** (blocked) Hook: structural-query advisory did not fire on git grep over .py sources (unverified)
+899. **W2234** (blocked) Hook: structural-query advisory did not fire on git grep over .py sources (unverified)
    - blocked on: mtools:W2616
    - next: Send mtools the report; they reproduce on a git grep over .py files
-902. **W2238** (blocked) Watchdog: no status mode that shows liveness over a window
+900. **W2238** (blocked) Watchdog: no status mode that shows liveness over a window
    - blocked on: mtools:W2618
    - next: Send mtools the ask; then block on their card
-903. **W2246** (blocked) Value stream per repo: transition-time distributions from blocked to ready, ready to working,
+901. **W2246** (blocked) Value stream per repo: transition-time distributions from blocked to ready, ready to working,
    working to submit, submit to landing, landing to deploy, with trend
    - blocked on: mtools:W2354
    - next: Legs available now: blocked, ready and working stints from nemik-history --waits and landing to deploy from
      luthen's ReplicaSet document (W2062's method); the submit and refusal legs need mtools:W2354's events carrying the
      stack key and waypoints; build the table per repo with median, p90 and count per window, then a trend
-904. **W2247** (blocked) After af54763 ships: read the snapshots volume's usedBytes per nemik pod and confirm the
+902. **W2247** (blocked) After af54763 ships: read the snapshots volume's usedBytes per nemik pod and confirm the
    kubelet counts hardlinked files once
    - blocked on: luthen-observability:W2339
    - next: After the nemik image containing af54763 is deployed (the commit-to-deploy lead is about half an hour for a
@@ -7556,7 +7556,7 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      inodes of the snapshots volume on each nemik pod (their spot reading or their W2339 series); the snapshot count at
      the peak is 4 to 5, so with sharing the volume should hold about one view plus what changed; compare with 102 MiB
      per snapshot before
-905. **W2258** (blocked) A landing whose base moved exits with git's rc=128 instead of a RACED verdict, and a 19-day-old
+903. **W2258** (blocked) A landing whose base moved exits with git's rc=128 instead of a RACED verdict, and a 19-day-old
    failed log keeps the katas pulse row alive
    - blocked on: mtools:W2676, mtools:W2677
    - next: mtools answered (2026-11-17): a stale-base landing ends RACED (exit 5) on every path they can reproduce, so
@@ -7566,70 +7566,70 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      then read the pulse for the old log line. Open and unexplained: which process wrote the nemik.log line 42 followed
      by a bare rc=128 (before mtools 44a6fc99 of 2026-10-30 the host flush ran mtools' LIVE launcher in this repo, W2164
      b, so the code that ran is not reconstructable).
-906. **W2287** (blocked) Python 3.14 is the floor on every path nemik ships and runs, and its first deploy is watched
+904. **W2287** (blocked) Python 3.14 is the floor on every path nemik ships and runs, and its first deploy is watched
    - blocked on: W2162, W2196, W2197
    - next: Umbrella (a goal, not work of its own): it waits on the cards below. Work the ready ones in the order their
      own steps say; when the last lands or is dropped, re-read the goal in the title against what landed and close it or
      write what is left.
-907. **W2288** (blocked) The builder's cache and memory are bounded, tested across processes and observed
+905. **W2288** (blocked) The builder's cache and memory are bounded, tested across processes and observed
    - blocked on: W2071, W2072, W2073, W2079, W2081, W2083, W2160, W2038
    - next: Umbrella (a goal, not work of its own): it waits on the cards below. Work the ready ones in the order their
      own steps say; when the last lands or is dropped, re-read the goal in the title against what landed and close it or
      write what is left.
-908. **W2289** (blocked) A gate failure names its cause: no test fails on a wall-clock wait, and no refusal is an
+906. **W2289** (blocked) A gate failure names its cause: no test fails on a wall-clock wait, and no refusal is an
    unexplained flake
    - blocked on: W2236, W2237, W2243, W2245, W2207, W2219
    - next: Umbrella (a goal, not work of its own): it waits on the cards below. Work the ready ones in the order their
      own steps say; when the last lands or is dropped, re-read the goal in the title against what landed and close it or
      write what is left.
-909. **W2290** (blocked) nemik-check's verdicts are specific, equal in the incremental and full runs, and fast enough
+907. **W2290** (blocked) nemik-check's verdicts are specific, equal in the incremental and full runs, and fast enough
    for every hook
    - blocked on: W2244, W2152, W2153
    - next: Umbrella (a goal, not work of its own): it waits on the cards below. Work the ready ones in the order their
      own steps say; when the last lands or is dropped, re-read the goal in the title against what landed and close it or
      write what is left.
-910. **W2291** (blocked) The pace reads landed samples only, states the build that computed it, and admits a stack by
+908. **W2291** (blocked) The pace reads landed samples only, states the build that computed it, and admits a stack by
    the fall it pays
    - blocked on: W1038, W1198, W1277, W1280, W1524, W1652, W1653, W1661, W2021
    - next: Umbrella (a goal, not work of its own): it waits on the cards below. Work the ready ones in the order their
      own steps say; when the last lands or is dropped, re-read the goal in the title against what landed and close it or
      write what is left.
-911. **W2292** (blocked) The tests carry no ruff or mypy debt of their own: composites split, fixtures annotated,
+909. **W2292** (blocked) The tests carry no ruff or mypy debt of their own: composites split, fixtures annotated,
    test_layout typed
    - blocked on: W1178, W1184, W1347, W1438
    - next: Umbrella (a goal, not work of its own): it waits on the cards below. Work the ready ones in the order their
      own steps say; when the last lands or is dropped, re-read the goal in the title against what landed and close it or
      write what is left.
-912. **W2293** (blocked) mtools has answered or built what nemik asked of the writer, hooks, admission and ratchet dists
+910. **W2293** (blocked) mtools has answered or built what nemik asked of the writer, hooks, admission and ratchet dists
    - blocked on: W1998, W2086, W2101, W2111, W2157, W2206, W2129, W2130
    - next: Umbrella (a goal, not work of its own): it waits on the cards below. Work the ready ones in the order their
      own steps say; when the last lands or is dropped, re-read the goal in the title against what landed and close it or
      write what is left.
-913. **W2294** (blocked) The writer, hooks and watchdog have the forms substrate's session found missing
+911. **W2294** (blocked) The writer, hooks and watchdog have the forms substrate's session found missing
    (substrate:W355)
    - blocked on: W2227, W2232, W2233, W2234, W2238
    - next: Umbrella (a goal, not work of its own): it waits on the cards below. Work the ready ones in the order their
      own steps say; when the last lands or is dropped, re-read the goal in the title against what landed and close it or
      write what is left.
-914. **W2295** (blocked) Witnesses can say what a card needs: richer file and PromQL facts, a field check, a deploy
+912. **W2295** (blocked) Witnesses can say what a card needs: richer file and PromQL facts, a field check, a deploy
    witness, an --on filter
    - blocked on: W1518, W2092, W2107, W2151
    - next: Umbrella (a goal, not work of its own): it waits on the cards below. Work the ready ones in the order their
      own steps say; when the last lands or is dropped, re-read the goal in the title against what landed and close it or
      write what is left.
-915. **W2296** (blocked) The queue stays honest: operator asks capped, stale cards classed, mints carry a manifest,
+913. **W2296** (blocked) The queue stays honest: operator asks capped, stale cards classed, mints carry a manifest,
    hygiene counted
    - blocked on: W2010, W2014, W2279, W2286
    - next: Umbrella (a goal, not work of its own): it waits on the cards below. Work the ready ones in the order their
      own steps say; when the last lands or is dropped, re-read the goal in the title against what landed and close it or
      write what is left.
-916. **W2297** (blocked) The gate's own tooling (hooks, target globs, precommit, per-file targets) is sound and judges
+914. **W2297** (blocked) The gate's own tooling (hooks, target globs, precommit, per-file targets) is sound and judges
    what the ratchet judges
    - blocked on: W2089, W2090, W2110, W2204, W2242, W2156
    - next: Umbrella (a goal, not work of its own): it waits on the cards below. Work the ready ones in the order their
      own steps say; when the last lands or is dropped, re-read the goal in the title against what landed and close it or
      write what is left.
-917. **W2302** (blocked) retroingest maps fixpoint_label, passes and pass_kind from a retro record to the vocabulary the
+915. **W2302** (blocked) retroingest maps fixpoint_label, passes and pass_kind from a retro record to the vocabulary the
    G4 and G8 shapes already read
    - blocked on: mtools:W2159
    - next: After mtools:W2159 lands: in src/nemik/retroingest.py map fixpoint_label (text) to fixpointLabel, each passes
@@ -7639,35 +7639,35 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      has findings (RetroFixpointShape fires) and one with an empty last pass (it does not), and one with added_at
      present; the module must keep compiling under the pinned Codon. Read first: today the ingest ignores a key it does
      not know (it reads known keys with .get), so added_at is already tolerated.
-918. **W2303** (blocked) nemik-rank orders by evidence and explains itself: size, demand through blockers, tags and
+916. **W2303** (blocked) nemik-rank orders by evidence and explains itself: size, demand through blockers, tags and
    tiers
    - blocked on: W1042, W1760, W2040, W2041, W2045, W2222, W2205, W2028
    - next: Umbrella (a goal, not work of its own): it waits on the cards below. Work the ready ones in the order their
      own steps say; when the last lands or is dropped, re-read the goal in the title against what landed and close it or
      write what is left.
-919. **W2304** (blocked) Delivery and pod metrics are produced and their freshness is alerted: DORA, value stream,
+917. **W2304** (blocked) Delivery and pod metrics are produced and their freshness is alerted: DORA, value stream,
    branch work, volumes, push time
    - blocked on: W2015, W2061, W2246, W2247
    - next: Umbrella (a goal, not work of its own): it waits on the cards below. Work the ready ones in the order their
      own steps say; when the last lands or is dropped, re-read the goal in the title against what landed and close it or
      write what is left.
-920. **W2308** (blocked) nemik-check warns on an open card with neither its own enables nor its own blocked_on, though
+918. **W2308** (blocked) nemik-check warns on an open card with neither its own enables nor its own blocked_on, though
    another card enables it: today only a card with no edge in or out is flagged (shapes.ttl W487)
    - blocked on: nemik:W2476
    - next: Send refs/review/w2308 to github-82 with the 4-card count; rerun the 16 targets from a git archive of the
      ref.
-921. **W2309** (blocked) nemik-check and nemik-rank's UNSCORED line count a card whose vector_source is default as
+919. **W2309** (blocked) nemik-check and nemik-rank's UNSCORED line count a card whose vector_source is default as
    UNSCORED, so 725 default-stamped cards read UNSCORED 725 and not no-vector 0
    - blocked on: github:W120
    - next: Send github refs/review/w2309-main 8e225353 for a review word; then ride a stack with a codon-lowering rider
      (W2904)
-922. **W2310** (blocked) mikemol-commit refuses a stack whose entry paths differ from the review ref's diff (git diff
+920. **W2310** (blocked) mikemol-commit refuses a stack whose entry paths differ from the review ref's diff (git diff
    --name-only base ref), naming the missing paths before the gate starts, or derives them: a hand-kept path list missed
    files twice (nemik:W2261's first submit, nemik:W2256's first stack file)
    - blocked on: mtools:W2740, mtools:W2741, mtools:W2742
    - next: Wait for mtools:W2740, W2741 and W2742 (behind mtools' W2573 cutover); until then check each stack's paths
      against the ref's diff by hand before submitting
-923. **W2312** (blocked) witnessreads.FIELDS is a hand list mirroring the observers: pin the alert, promql and apply
+921. **W2312** (blocked) witnessreads.FIELDS is a hand list mirroring the observers: pin the alert, promql and apply
    fields (file, git_ref and pid are already pinned against the real observers) from the observer code's own declaration
    or a fixture response, with no live endpoint, so a field added to one of those observers cannot make the
    unknown-field check warn falsely
@@ -7676,26 +7676,26 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      findings in tests/test_witness_fields_pinned.py (PT001 and a mypy misc, never baselined), regenerate
      bazel/nemik_tests.bzl if the file set changes, bazel run, a mutation run that adds a key to FIELDS and goes red,
      then a review ref
-924. **W2322** (blocked) nemik-check warns on an open velocity or gate-repair card that enables nothing: velocity must
+922. **W2322** (blocked) nemik-check warns on an open velocity or gate-repair card that enables nothing: velocity must
    name what it speeds
    - blocked on: W2328
    - next: Blocked on W2328 (the typed speed-up edge): as first carded, this check told a velocity or gate-repair card
      to ENABLE what it speeds, but an enables edge is a dependency in nemik's flow (the card enabled would WAIT on it),
      so the check would push owners to add waits. Once the typed edge exists, the check is: an open velocity or
      gate-repair card that declares no speed-up edge and no measured effect warns
-925. **W2324** (blocked) nemik-check warns on a card whose title or evidence names gate cost or hours but carries no
+923. **W2324** (blocked) nemik-check warns on a card whose title or evidence names gate cost or hours but carries no
    velocity or gate-repair tag
    - blocked on: W2336
    - next: The keyword shape is rejected by measurement (evidence 2026-11-28): do not ship it. Revisit with a measured
      signal instead of words: W2336's replay of each card's measured gate cost; a card is expected to carry velocity or
      gate-repair when that measured cost, not its prose, says so.
-926. **W2325** (blocked) Rank from the vector and the graph's demand, with bands as display labels only: the design
+924. **W2325** (blocked) Rank from the vector and the graph's demand, with bands as display labels only: the design
    (operator ruling, warranted)
    - blocked on: github:W120
    - next: v11 is cut: refs/review/W2325-v11 = d605c791, with github-00 for the warm and cold review of the diff from
      v10. On their verdict: fold findings into v12 or hold; W2360 (stage 1 after W2391) and W2392 and the replay W2393
      follow.
-927. **W2327** (blocked) nemik.flow returns the potential drop across each dependency per source, so the sensitivity of
+925. **W2327** (blocked) nemik.flow returns the potential drop across each dependency per source, so the sensitivity of
    total delay to an edge is computable
    - blocked on: W2639
    - next: Today flow returns the salience, the fibre per source, the potential at each source and the current per
@@ -7703,38 +7703,38 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      sources per dependency (exact Fractions), tested on the three-card chain (current 3 at v = 1, 2, 1/2, delay 18, 9,
      36, edge sensitivity -9) and with every g = 1 reproducing today's salience; src change, so a review ref and the
      round order apply
-928. **W2329** (blocked) A no-ground component (a cycle of cards waiting on each other) is typed as wanted and blocked
+926. **W2329** (blocked) A no-ground component (a cycle of cards waiting on each other) is typed as wanted and blocked
    and routed to breaking the cycle, never ranked
    - blocked on: W2639
    - next: Cold check D case 3 (W2212's cycle) strands all its demand on today's code because mtools' red() blocks the
      chain card (relayed, mtools' code not read by me): either a red() change (an ask to mtools) or the typed
      cycle-break in nemik: find the no-ground components in the dependency graph, report them as one finding naming the
      cycle, and keep the gate-chain pull-in until it exists; a test with a fixture cycle that must not strand demand
-929. **W2330** (blocked) The host metrics job names the queue-dirty families and luthen registers a freshness row for
+927. **W2330** (blocked) The host metrics job names the queue-dirty families and luthen registers a freshness row for
    each, so queue discipline is watched
    - blocked on: luthen-observability:W3218
    - next: After nemik_queue_dirty and nemik_queue_dirty_seconds land: ask luthen-observability to add the two families
      to the host job's --family list and to register freshness rows for them (their rule generation, the window learned
      from the family's own reporting interval, never typed); the first-seen marks live under the user cache directory of
      whichever account runs the job; cite their W`<n>` back
-930. **W2332** (blocked) One test runs the pre-commit hook through git commit with core.hooksPath, not only as sh HOOK
+928. **W2332** (blocked) One test runs the pre-commit hook through git commit with core.hooksPath, not only as sh HOOK
    - blocked on: github:W120
    - next: On github's word, ride a stack with a codon-lowering rider (W2904); the stack's tree needs its own word
-931. **W2334** (blocked) A reader of mikemol.gate.target.cpu.seconds for repo nemik, by endpoint name, tested on a
+929. **W2334** (blocked) A reader of mikemol.gate.target.cpu.seconds for repo nemik, by endpoint name, tested on a
    recorded response with no live endpoint
    - blocked on: github:W120
    - next: Optional: a committed mutant run for the gatecost MUTANT notes; the rider stack (W2904) needs its own word
-932. **W2338** (landed) queuefiles.workstream_files docstring says luthen's export carries two files per repo, and it
+930. **W2338** (landed) queuefiles.workstream_files docstring says luthen's export carries two files per repo, and it
    carries more
    - next: Cherry-pick refs/review/w2338 onto the combined stack after the cheap checks pass, then one presubmit and the
      submit.
-933. **W2339** (blocked) Ask mtools for a standing PreToolUse rule refusing a Bash cp, mv or redirect from a scratchpad
+931. **W2339** (blocked) Ask mtools for a standing PreToolUse rule refusing a Bash cp, mv or redirect from a scratchpad
    path into a repo tree
    - blocked on: mtools:W2757
    - next: Wait for mtools:W2757 (hooks dist, behind the W2573 cutover). Until it lands the memory note is the only
      guard, and the residue mtools states (an intermediate file, a script that writes the file) is mine to avoid by
      never copying scratchpad bytes into a repo tree at all
-934. **W2340** (blocked) side_by_side's cell fields are typed with a recursive Json alias, not dict[str, object],
+932. **W2340** (blocked) side_by_side's cell fields are typed with a recursive Json alias, not dict[str, object],
    derived from the schema
    - blocked on: W2353
    - next: After W2018 lands: replace object in tools/side_by_side.py (the cell's field values, _dict, _list, _loads)
@@ -7744,7 +7744,7 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      the only consumer so far is a table printer and a by-value comparison. Ask mtools what mikemol-surfaces fields hold
      (declared a bool? the other three lists of strings?) so a precise cell type can replace Json; the schema-1 document
      states the names and not the types
-935. **W2341** (blocked) A reader of each repo's published surfaces.export.json feeds tools/side_by_side.py, from the
+933. **W2341** (blocked) A reader of each repo's published surfaces.export.json feeds tools/side_by_side.py, from the
    ~/github layout and then the export layout
    - blocked on: mtools:W2754
    - next: When mtools:W2754 lands (each repo publishes .claude/surfaces.export.json, schema 1, atomic) read one such
@@ -7752,41 +7752,41 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      them to tools/side_by_side.py, refusing a missing or malformed file with the repo named. The export layout follows
      luthen-observability:W2751 (its copy must carry a fourth file after a content read). A recorded fixture, no live
      repo in the test
-936. **W2342** (blocked) docs/gate-cost-velocity.md records mtools' answers: cpu is user plus sys, run.seconds and
+934. **W2342** (blocked) docs/gate-cost-velocity.md records mtools' answers: cpu is user plus sys, run.seconds and
    run_seconds are two quantities, repo=repo is a fixture directory
    - blocked on: github:W120
    - next: On github's word, ride the W2904 rider stack, whose tree needs its own word
-937. **W2347** (blocked) gate_facts.sh writes unusual path names raw and NUL-safe, not quoted by core.quotePath
+935. **W2347** (blocked) gate_facts.sh writes unusual path names raw and NUL-safe, not quoted by core.quotePath
    - blocked on: github:W120
    - next: On github's word, ride the W2904 rider stack (its tree needs its own word); then W2348 stacks on this cut
-938. **W2348** (blocked) gate_facts.sh writes its two files as a pair and leaves no temp file behind on failure
+936. **W2348** (blocked) gate_facts.sh writes its two files as a pair and leaves no temp file behind on failure
    - blocked on: github:W120
    - next: Send github-67 refs/review/w2348-main 27dfef5f (stacked on W2347's d2c958e4) with BES
      c82753a2-6159-446f-9d31-8fd4b288311f
-939. **W2361** (blocked) A rosetta of typed signals: every signal nemik's shapes use mapped to prior art and standards
+937. **W2361** (blocked) A rosetta of typed signals: every signal nemik's shapes use mapped to prior art and standards
    and back, generated from the shapes, held by test
    - blocked on: W2650, W2651, W2652, W2653, W2654
    - next: Do what the title says: A rosetta of typed signals: every signal nemik's shapes use mapped to prior art and
      standards and back, generated from the shapes, held by test
-940. **W2372** (landed) presubmit.sh gates with the gated tree's own gate_staged.sh, not the live checkout's
+938. **W2372** (landed) presubmit.sh gates with the gated tree's own gate_staged.sh, not the live checkout's
    - next: On github-00's PASS-SUBMIT of refs/review/W2372-v1 = fbd16658: submit .claude/stack-W2372-v1.json frozen from
      .nemik-w2372-wt (re-cut if main moved), verify the landing; then stage 2 (run the tree's own script) and W2345's
      re-scope, then W2358 (a)
-941. **W2375** (blocked) A retro with no precommit escapes every retro shape: in_scope and all_triples judge only retros
+939. **W2375** (blocked) A retro with no precommit escapes every retro shape: in_scope and all_triples judge only retros
    that carry one
    - blocked on: github:W121
    - next: Send github-00 the design note with the 432 of 525 figure (judge precommit-less retros against a baseline as
      W2357, or the writer requires a precommit); no code before their answer
-942. **W2386** (landed) The installed nemik skill is a symlink into the live checkout, so every session loads
+940. **W2386** (landed) The installed nemik skill is a symlink into the live checkout, so every session loads
    uncommitted edits: install it from a pinned sha through luthen
    - next: Landed. Tell luthen-observability (W2808) and github-00 the sha (done); nothing further on nemik's side until
      W2389.
-943. **W2387** (blocked) README links docs/adopting.md and lists every nemik-* command the fleet skills name, pinned by
+941. **W2387** (blocked) README links docs/adopting.md and lists every nemik-* command the fleet skills name, pinned by
    test_skill's mechanism
    - blocked on: nemik:W2988
    - next: Check tools/nemik_src.py on a staged copy of refs/review/w2387-main, ask github for a word on tree 86b7ad3e,
      gate test_readme_commands and test_nemik_src after the W2909 witness reading
-944. **W2390** (blocked) Witness observer for a git tree id: input.git_tree answers the tree id of a directory or of a
+942. **W2390** (blocked) Witness observer for a git tree id: input.git_tree answers the tree id of a directory or of a
    path at a sha
    - blocked on: nemik:W2904
    - next: (c) the equality test against git write-tree first, red: build under TEST_TMPDIR a git repository holding a
@@ -7794,21 +7794,21 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      for each (the skills function's rules above are the starting point and the five differences are the cases); then
      the dir_tree and git_tree observers in src/nemik/witnesses.py with hashlib in a shim under src/nemik/shims, bounds
      4096 entries and 64 MiB, git_tree through nemik:W2659's scrubbed git.
-945. **W2394** (landed) Round lines mark a round card that shares a file with a card being worked, so the information
+943. **W2394** (landed) Round lines mark a round card that shares a file with a card being worked, so the information
    busy carried reaches the reader without moving a card out
    - next: After W2831 lands: stage merged tree 4e8eb320 (refs/review/w2394 on 74e0222), add the SKILL.md sentence on
      the shares label, cheap checks via bazel, presubmit, send github the tree line.
-946. **W2406** (blocked) W970b: the page draws marks() as buttons (aria-expanded flips on activation, 24 px, tab order),
+944. **W2406** (blocked) W970b: the page draws marks() as buttons (aria-expanded flips on activation, 24 px, tab order),
    the oracle through the real page with two planted umbrellas
    - blocked on: W2419, W2420, W2421
-947. **W2450** (blocked) A card worked with no G0 is a nemik-check Violation, and the writer is asked to refuse working
+945. **W2450** (blocked) A card worked with no G0 is a nemik-check Violation, and the writer is asked to refuse working
    to done without one (R496 finding 1)
    - blocked on: W2534, W2535, W2536
    - next: Build the pure predicate in a new small module (ledger rows plus the cards' evidence in, the card symbols
      out), tested on a planted ledger and two cards (a G0 before the row passes, no G0 fires, a G0 after the row is LATE
      and fires), with the cut-over read from rank-weights.toml [g0]; wire it beside idle.stale_findings in
      check._fleet_checks; then the mtools letter for the writer-side refusal (working to done with no G0).
-948. **W2465** (blocked) The presubmit's gate-time ratchet emit pays an owed ratchet before the submit, so the submit's
+946. **W2465** (blocked) The presubmit's gate-time ratchet emit pays an owed ratchet before the submit, so the submit's
    paydown guard no longer sees the stack as lowering it (W2464: walls 841 to 840 read ok in the 09:51Z pace, then the
    guard listed only codon-baseline and retro-handoff)
    - blocked on: nemik:W2988
@@ -7816,64 +7816,64 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      tools/gate_staged.sh, tools/presubmit.sh; main had not touched them since the ref's base 24f609cf). Not gated;
      waits on carrier 5's ratchet run, the one bazel run in flight. Then: cheap set on this tree, github word, door (it
      lowers no owed row, so it needs a stack that does or the W2546 repin reading).
-949. **W2477** (blocked) Answer luthen-observability:W2929: unexpected_red check=nemik_check pages: retro handoff shape
+947. **W2477** (blocked) Answer luthen-observability:W2929: unexpected_red check=nemik_check pages: retro handoff shape
    violations in nine repos (is the rule retroactive, or are pre-rule rows declared in the baseline)
    - blocked on: W2478
-950. **W2480** (blocked) nemik's fleet reader takes each repo's queue from a git state (origin/main or HEAD via git
+948. **W2480** (blocked) nemik's fleet reader takes each repo's queue from a git state (origin/main or HEAD via git
    objects), never from the file on disk, and every nemik tool that opens a path under a repo's checkout is listed and
    moved (operator 2026-11-23: nothing should read a working tree)
    - blocked on: W2489
    - next: Send the design to github-00; then build step (1): queuefiles source type with a planted test (dirty file vs
      committed blob), review ref to github-00, before touching any reader.
-951. **W2482** (blocked) The nemik skill names the pinned install for its tools, not a checkout's .venv, with test_skill
+949. **W2482** (blocked) The nemik skill names the pinned install for its tools, not a checkout's .venv, with test_skill
    pinning the line (operator 2026-11-23: everyone up to date on the pinned stuff)
    - blocked on: nemik:W2988
    - next: Subsumed by refs/review/w2486-main 94173be0 (tree 4fd4026c), which carries this card's pin line and test; one
      stack entry for W2482 and W2486; w2482-main 33de2dc6 is superseded.
-952. **W2495** (blocked) Round admission defects (luthen-observability:W3012): incident cards admitted at mint, a card
+950. **W2495** (blocked) Round admission defects (luthen-observability:W3012): incident cards admitted at mint, a card
    being worked stays in the round, an umbrella's band flows to its unscored leaves
    - blocked on: W2496, W2498
    - next: After the lowering stack's presubmit: build W2496 (planted test: an incident-vector ready card behind
      velocity cards is in the round) and W2497's verification first; W2498 after.
-953. **W2506** (blocked) mtools: pycodemod as a pinned mode, judged as a set under the edit hook
+951. **W2506** (blocked) mtools: pycodemod as a pinned mode, judged as a set under the edit hook
    - blocked on: mtools:W3307
    - next: When mtools names a card, set blocked_on to mtools:W`<n>` and cite it on W2505; until then the first customer
      (W2505) uses the multi-file path by hand through --install per file.
-954. **W2512** (blocked) Recurring retro findings with no card group by AMR graph equivalence, not exact text
+952. **W2512** (blocked) Recurring retro findings with no card group by AMR graph equivalence, not exact text
    - blocked on: amr-skills:W425
    - next: Operator 2026-11-26 via github-82: reworded findings of one class must count as one class, and AMR analysis
      (amr-skills parses prose into PENMAN graphs) is the successor to the exact-text fallback. First ask amr-skills by
      letter how its graphs are exposed (CLI, MCP or a pinned wheel) before designing. Then group the card-less rows of
      retrolayers.recurring_classes by graph equivalence or similarity with a declared threshold reviewed against
      hand-labelled pairs, and label each class's basis: card, AMR or exact text.
-955. **W2513** (blocked) nemik-check emits its own CPU seconds per run, labelled hit or survey, as a metric series
+953. **W2513** (blocked) nemik-check emits its own CPU seconds per run, labelled hit or survey, as a metric series
    - blocked on: nemik:W2988
    - next: After the unit-scope run of the checkcpu tests on ef5f3d7e: write the thin sender module and the test with
      the Post seam planted offline, probe-compile the new module under Codon before wiring (a new module imported by
      check breaks live readers until bazel build //:.venv)
-956. **W2516** (blocked) Remove W2511-v1's hand-keyed warnings cache once a repo's findings are a bazel action
+954. **W2516** (blocked) Remove W2511-v1's hand-keyed warnings cache once a repo's findings are a bazel action
    - blocked on: W2788, W2789
    - next: fleet-warnings.json, cached_warning_rows and WARNINGS_FILE in check.py are the transitional floor (a second
      cache bazel cannot see). Delete them, and their tests, in the change that lands the findings action;
      docs/findings-action.md steps 4 and 5.
-957. **W2517** (landed) The builder counts its publish passes by outcome (built or skipped) with the pod, and states
+955. **W2517** (landed) The builder counts its publish passes by outcome (built or skipped) with the pod, and states
    what nemik_build_cpu_seconds means
    - next: find why the deployed pin has not moved since 2026-11-20 (builds failed or none ran), through luthen per the
      push-is-deploy rule
-958. **W2519** (landed) alarm.py: the keyword-only schedule and done parameters become a typed parameter class
+956. **W2519** (landed) alarm.py: the keyword-only schedule and done parameters become a typed parameter class
    - next: Rebased: refs/review/w2519-main cf786398 (tree b97338cc, clean merge-tree onto 4ffe0b22: alarm.py,
      codon-walls.json -1 line, tests/test_alarm_signature.py, one line in nemik_tests.bzl). It lowers codon-walls.json
      (an owed ratchet), so it can be the paydown that admits a stack. Not gated: run test_alarm_signature, test_alarm,
      test_nemik_src, test_codon_census, test_codon_wall_incidence and both ratchets alone, reading HEAD and tree before
      and after, after the carrier gate ends; its codon-walls.json and nemik_tests.bzl lines will need a re-merge onto
      the carrier's (hostapply walls 678 to 677, W2429, W2437).
-959. **W2521** (landed) atomize_walls.waves compares its scores as exact fractions so a near-tie never orders by
+957. **W2521** (landed) atomize_walls.waves compares its scores as exact fractions so a near-tie never orders by
    rounding
    - next: Built refs/review/w2521-main df78bb5b (tree e66bbf27 on 4ffe0b22). Not gated: bazel test
      //:test_atomize_walls //:test_ruff_ratchet //:test_mypy_ratchet alone after the carrier gate ends; plus the red
      control (the test on main's float score must fail: A reads 0.9999999999999999 and B 1.0, so B wins). Then a word
      from github; tools and tests only, so it rides a paying stack.
-960. **W2522** (blocked) idle's graph readers (workable, agent_blockers, findings) move to their own module, so idle
+958. **W2522** (blocked) idle's graph readers (workable, agent_blockers, findings) move to their own module, so idle
    itself holds no rdflib type
    - blocked on: nemik:W2988
    - next: Read 2026-11-26 for W1837: nemik.idle reaches rdflib two ways: its own Graph annotation and merged.subjects
@@ -7882,7 +7882,7 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      src/nemik/idlegraph.py holding workable, agent_blockers and the graph half of findings; idle keeps declared,
      idle_run, prompt_lag, declared_stale_minutes, live_repos, stale_findings. Tests follow the functions. This alone
      does not retire the pair (the adapter import remains); it is the first of two cards.
-961. **W2525** (blocked) mspdi's reader sits apart from its writer and command line, so importer's closure holds no
+959. **W2525** (blocked) mspdi's reader sits apart from its writer and command line, so importer's closure holds no
    adapter or rdflib
    - blocked on: nemik:W2988
    - next: Read 2026-11-26 for W1841 and the other importer pairs: nemik.importer imports nemik.mspdi (for read) and
@@ -7891,24 +7891,24 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      itself is. Split mspdi into a reader module (expat only, plus projection's Task and Link) and keep the writer and
      command line where they are; importer then reads through the reader. Same pattern as idle (W2522, W2523). Without
      it no importer pair can leave codon-walls.json.
-962. **W2532** (blocked) nemik-inbound reads each peer's queue at its committed HEAD, not its live file, and an unread
+960. **W2532** (blocked) nemik-inbound reads each peer's queue at its committed HEAD, not its live file, and an unread
    repo says UNKNOWN
    - blocked on: W2480
    - next: Locate W2480's committed() reader (the pinned mikemol.pathsforward wheel or an open card), then read the
      queues blocks_cli.main walks through it, UNKNOWN for an unreadable repo, with a test; cite mtools:W2930 for the
      KEPT lines when it arrives.
-963. **W2558** (landed) nemik.rmtree: a recursive directory removal without shutil, probed under the pinned Codon,
+961. **W2558** (landed) nemik.rmtree: a recursive directory removal without shutil, probed under the pinned Codon,
    tested on a nested tree
-964. **W2561** (blocked) mtools --migrate-retros turns a recurring or one_off list into true, carrying its items
+962. **W2561** (blocked) mtools --migrate-retros turns a recurring or one_off list into true, carrying its items
    verbatim into contributing (the R65 precedent)
    - blocked on: mtools
-965. **W2564** (landed) A shape that relates nodes by IRI text is invisible to the incremental SHACL cache: gate it, and
+963. **W2564** (landed) A shape that relates nodes by IRI text is invisible to the incremental SHACL cache: gate it, and
    an incremental run must equal a fresh run
-966. **W2565** (landed) Design: vtodo's ICS writer, vtimezone and subprocess capture without the mikemol libraries,
+964. **W2565** (landed) Design: vtodo's ICS writer, vtimezone and subprocess capture without the mikemol libraries,
    which are Codon walls
-967. **W2567** (landed) Design: waitemit's OTLP metric emit without mikemol.otlp and its protobuf message import, which
+965. **W2567** (landed) Design: waitemit's OTLP metric emit without mikemol.otlp and its protobuf message import, which
    are Codon walls
-968. **W2584** (blocked) A Codon-safe TOML reader in nemik, so warrants compiles and pins shortens its chain (the second
+966. **W2584** (blocked) A Codon-safe TOML reader in nemik, so warrants compiles and pins shortens its chain (the second
    candidate codon-baseline fall)
    - blocked on: mtools:W3029
    - next: Design to github-82 first. Read the TOML the repo actually parses (rank-weights.toml and the other packaged
@@ -7923,7 +7923,7 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      is warrants only if its closure is otherwise clean, which the W2036 chart shows must be re-measured after the swap.
      Note the W2025 held scratch tree already carries a tomlread attempt that Codon rejected as 'from nemik import
      tomlread' (a module imported as a name from the package): import it as 'from nemik.tomlread import loads'.
-969. **W2592** (blocked) The round file head carries read_at, when the queues were read, beside as_of, when it is
+967. **W2592** (blocked) The round file head carries read_at, when the queues were read, beside as_of, when it is
    written (mtools:W2709)
    - blocked on: github:W120, luthen-observability:W3125, W2604, W2605, W2606, W2607
    - next: Build v5: (1) 2b honest: drop the immutability claim and the setattr guard (QueueRead is a plain pair the
@@ -7936,7 +7936,7 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      src with the production entry points named, OBSOLETE rows as sha:path:line, a members count that says what it
      counts, no pyc in the data ref; (5) the card's manifest from git diff --name-only; (6) run the reviewer's four
      instruments on the archive before cutting v5
-970. **W2614** (blocked) A tool that surveys a repo's tests at a sha for paths that reach the real checkout, so the
+968. **W2614** (blocked) A tool that surveys a repo's tests at a sha for paths that reach the real checkout, so the
    fleet-wide runfiles survey is a count per repo and not a sentence
    - blocked on: W2622, W2623, W2624
    - next: Write tools/runfiles_survey.py: given a repo directory and a sha it reads the test files through git objects
@@ -7947,7 +7947,7 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      __file__.parents[1] only). Output: one line per repo with the count of tests and the count of flagged expressions,
      then the flagged list; a test on a planted tests tree (a git repo built under TEST_TMPDIR per the hermeticity
      skill). Then run it on the fleet at each repo's published sha and record the counts on nemik:W2156
-971. **W2630** (blocked) An outcome series of the host's review loop (time to land and drafts to land per peer card, and
+969. **W2630** (blocked) An outcome series of the host's review loop (time to land and drafts to land per peer card, and
    whether a first-pass loop retro was superseded), read from git objects and the pinned writer's --retros, emitted as a
    metric with a freshness alert
    - blocked on: W3000, W3001
@@ -7960,12 +7960,12 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      Witness over 2026-11-27: reproduces github-82's hand reading on github:W195 (7 of 7 first-pass loop retros
      superseded: R458 by R461, R460 by R465, R466 by R471, R467 by R470, R478 by R484, R482 by R489, R486 by R495; only
      skills landed since that morning).
-972. **W2632** (blocked) A dependency cycle the operator cannot break is a Violation in nemik-check, not a Warning: a
+970. **W2632** (blocked) A dependency cycle the operator cannot break is a Violation in nemik-check, not a Warning: a
    falling cycle-baseline.json keeps the rings that exist today at Warning, and the message names the edge to cut
    - blocked on: github:W120
    - next: Send refs/wip/w2632-hoist 60f0c4d5 to github with BES 79008792 for review, then stack behind nemik:W2229 on
      the shared bazel lists.
-973. **W2655** (blocked) nemik-witnesses reads a field a fact lacks as false, for every observer but the file one
+971. **W2655** (blocked) nemik-witnesses reads a field a fact lacks as false, for every observer but the file one
    - blocked on: nemik:W2367
    - next: CORRECTED 2026-11-28 (my first reading was wrong): opa answers a false comparison and an undefined query the
      SAME way (witnesses.py's own header says so: 'OPA returns no result for both false and undefined'), so an empty
@@ -7976,159 +7976,159 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      process; git_ref: none, both fields always present; apply: some), each with a test that the witness is undefined
      and not false, and decide per observer whether the change breaks a landed witness (a pid witness on .start of a
      dead pid reads false today). Builds after nemik:W2367 and behind the incident work.
-974. **W2670** (blocked) W2229 review REVISE: darkrepos returns three named states (fewer than two landings is UNKNOWN,
+972. **W2670** (blocked) W2229 review REVISE: darkrepos returns three named states (fewer than two landings is UNKNOWN,
    not not-dark) and two landings learn a bound, tested (github:W248)
    - blocked on: github:W120
    - next: Ask the host: the 1 s iowatch line trips on each presubmit run 4 to 8 minutes in. Either luthen's kine is
      loaded by the bazel run itself (then the line can never hold and needs a ruling) or something timed coincides.
      Measure: the kine series over the same 20:50 to 21:00Z window on a day with no run, read from the store
-975. **W2673** (blocked) When gates resume: gate each of today's refs (w2196-r3, w2204-r2, w2229-r2, w2355-w2356-r6,
+973. **W2673** (blocked) When gates resume: gate each of today's refs (w2196-r3, w2204-r2, w2229-r2, w2355-w2356-r6,
    w2358-r4, w2236-r2, w2660, and the stacked w2367, w2385, w2383, w2394, w2405, w2408 to w2414) before any is called
    landable, and report one's BuildBuddy cache hit rate (github:W309)
    - blocked on: github:W120
    - next: Run: the r5 instrument (started), the six r5 targets, w2236-r3's remaining targets, then w2196-r3, w2204-r2,
      w2229-r2 in turn; one gate at a time
-976. **W2674** (blocked) W2358 r4 review follow-ups: typed locals, malformed plus near key pinned, lone surrogate, retry
+974. **W2674** (blocked) W2358 r4 review follow-ups: typed locals, malformed plus near key pinned, lone surrogate, retry
    on a message-caused exit, docstring words
    - blocked on: W2691, W2692, W2693, W2694, W2695
    - next: After the r4 gate: take the follow-ups in one cut on top of the gated r4; the surrogate and retry questions
      first, since they change behaviour
-977. **W2676** (blocked) W2426a: probe whether pieces.py plus a small main compiles and runs under the pinned Codon, and
+975. **W2676** (blocked) W2426a: probe whether pieces.py plus a small main compiles and runs under the pinned Codon, and
    how it reads and writes JSON
    - blocked on: W2677
    - next: Corrected question: does split() instantiate under the pinned Codon? Answer so far: no, it fails at
      pieces.py:76 (W2677). Close when a cure probe on W2677 prints the split keys, or re-aim to the cure
-978. **W2771** (blocked) A computed identity baseline for RetroHandoffShape: per repository, the retro ids that fail it
+976. **W2771** (blocked) A computed identity baseline for RetroHandoffShape: per repository, the retro ids that fail it
    at one named commit of that repo's queue, written by a tool, shrink-only
    - blocked on: W2988
    - next: Read tools/retro_handoff_baseline.py, tools/retro_sustain_baseline.py and src/nemik/retrobaseline.py whole;
      then build the RetroHandoffShape baseline as the host specified. Do not build on the supersession clause until the
      fresh reviewer on refs/review/w2752 has returned.
-979. **W2776** (blocked) Answer luthen-observability:W3315: an apply mode of letters --fold that archives stale letters
+977. **W2776** (blocked) Answer luthen-observability:W3315: an apply mode of letters --fold that archives stale letters
    and closes done-target edge notices without minting a card each
    - blocked on: W2988
    - next: Build edge_closed in letters.py (pure), thread it into orphans() and fold_commands/report so an edge letter
      yields no --add, with tests/test_letters_edge.py planting a done-target letter whose waiting card still names it,
      one whose edge is lifted, and one whose card is closed; red control first.
-980. **W2784** (blocked) Answer aeternum:W203: how aeternum's cold-read retro R34 leaves RetroEnforcementShape's
+978. **W2784** (blocked) Answer aeternum:W203: how aeternum's cold-read retro R34 leaves RetroEnforcementShape's
    Violation
    - blocked on: W2752
-981. **W2786** (blocked) Answer mtools:W3306: why a ready reviewed cut sits outside the published round and how a cut
+979. **W2786** (blocked) Answer mtools:W3306: why a ready reviewed cut sits outside the published round and how a cut
    that is being landed is meant to be ranked in
    - blocked on: github:W120
    - next: Put the cap question to the host: working share of a round for a repo with stale marks; answer mtools' width
      with the working count for mtools if they give it.
-982. **W2792** (landed) Answer mtools:W3470: the ratchet pace counts a withdrawn gate's unlanded sample as the repo's
+980. **W2792** (landed) Answer mtools:W3470: the ratchet pace counts a withdrawn gate's unlanded sample as the repo's
    value, so the submit guard refuses the stack that pays the debt
    - next: Refused at submit 2026-12-10: it lowers no owed row (codon-baseline.json owes 2, codon-walls.json owes 1). It
      rides as a LATER entry behind a first entry that lowers one: the cone swap under W1975 (refs/wip/w1975b is the
      start), or W2180. Order of the stack: the lowering entry, W2792 (refs/review/w2792-v3 7d8c3f9f, tree 878f1075),
      then W2818 and W2819 (refs/wip/w2819-v3 0afb64d0). Presubmit the whole stack's tree as one before submit: the gate
      judges the combined tree.
-983. **W2793** (blocked) Answer luthen-observability:W3329: Ask nemik: luthen-observability:W3328: nemik reads a LANDED
+981. **W2793** (blocked) Answer luthen-observability:W3329: Ask nemik: luthen-observability:W3328: nemik reads a LANDED
    card as open (vocab.
    - blocked on: github:W120
-984. **W2796** (blocked) Answer luthen-observability:W3686: Ask nemik: nemik_waiting_on is labelled {repo, state} only,
+982. **W2796** (blocked) Answer luthen-observability:W3686: Ask nemik: nemik_waiting_on is labelled {repo, state} only,
    so no witness can co
    - blocked on: luthen-observability:W3686
    - next: Read the ask's full text on the floor, then decide whether nemik_waiting_on (src/nemik/metrics.py
      waiting_lines, labels repo and state) gains a label for the blocked_on name or a sibling series carries it; answer
      luthen-observability:W3686 with the choice
-985. **W2799** (blocked) letters.orphans reads 245 dot-named worktree copies of queues, 2 GB, as live fleet queues: use
+983. **W2799** (blocked) letters.orphans reads 245 dot-named worktree copies of queues, 2 GB, as live fleet queues: use
    queuefiles.workstream_files
    - blocked on: W2988
    - next: After the paydown lands: rebase refs/review/w2799 (7a3565a2, on w1222-v4) onto main, presubmit from the real
      checkout, send github the tree line, submit. Check its stacking base first.
-986. **W2822** (blocked) W2792 N1: say in the ratchet pace docstring that a repo with landed history whose emitter stops
+984. **W2822** (blocked) W2792 N1: say in the ratchet pace docstring that a repo with landed history whose emitter stops
    stays behind until a landed sample arrives
    - blocked on: W2988
-987. **W2823** (blocked) W2792 N2: _confirmed scans all landed marks per held sample, quadratic on the guard path, use
+985. **W2823** (blocked) W2792 N2: _confirmed scans all landed marks per held sample, quadratic on the guard path, use
    bisect over the sorted landed instants
    - blocked on: W2988
-988. **W2824** (blocked) W2792 N3: gate-time rises are still counted in the pace row's fell N, count only landed falls
+986. **W2824** (blocked) W2792 N3: gate-time rises are still counted in the pace row's fell N, count only landed falls
    - blocked on: W2988
-989. **W2825** (blocked) W2792 N4: a gate and a landed sample in the same millisecond can let the gate value win, make
+987. **W2825** (blocked) W2792 N4: a gate and a landed sample in the same millisecond can let the gate value win, make
    the tie rule explicit and test it
    - blocked on: W2988
-990. **W2826** (blocked) W2792 N5: test the malformed sample shapes: non-numeric, negative, duplicate instant, out of
+988. **W2826** (blocked) W2792 N5: test the malformed sample shapes: non-numeric, negative, duplicate instant, out of
    order, other stage
    - blocked on: W2988
-991. **W2827** (blocked) W2792 N6: the ratchetseries module docstring lacks the stage-aware rule, state it
+989. **W2827** (blocked) W2792 N6: the ratchetseries module docstring lacks the stage-aware rule, state it
    - blocked on: W2988
-992. **W2831** (landed) W1975a: swap TYPE_CHECKING to nemik._typing in the modules at the bottom of witnesses' cone and
+990. **W2831** (landed) W1975a: swap TYPE_CHECKING to nemik._typing in the modules at the bottom of witnesses' cone and
    measure codon_walls.py after each, the first fall of 1 in codon-walls
    - next: Second BEP count at least 60 s after 15:58:26Z, then the verdict. The guard-kill plan above stands.
-993. **W2838** (landed) Repin the vendored mikemol wheels to mtools da4c84bd6 (W3488, the edit hook's house ruff and
+991. **W2838** (landed) Repin the vendored mikemol wheels to mtools da4c84bd6 (W3488, the edit hook's house ruff and
    mypy pair): a repin-only stack, admitted under clause R
    - next: at the landing, in ONE --update-many call quote: the landed tree against 5755e78b; the 11 added wheels'
      sha256 against mtools' record at da4c84b read through git show (or mikemol-repin's printed hashes); the gate wall
      from began_ns 1796930651250185628 to the landing commit time; the landed mark with --deploys true and the
      image-epoch witness; then ls-tree vendor/wheels, bazel build //:.venv, grep -n house on the venv's pycheck.py (R577
      finding 1, due 2026-12-11)
-994. **W2844** (blocked) Refresh the stale texts in codon-baseline.json that the print shows, a text edit that lowers no
+992. **W2844** (blocked) Refresh the stale texts in codon-baseline.json that the print shows, a text edit that lowers no
    count
    - blocked on: nemik:W2840
-995. **W2868** (blocked) Plan the tomllib shim: direct importer by git grep, minimal reader or build-time conversion,
+993. **W2868** (blocked) Plan the tomllib shim: direct importer by git grep, minimal reader or build-time conversion,
    walls fall measured on a worktree edit, warrants as first whole module
    - blocked on: W2871, W2872
-996. **W2869** (blocked) Ask whether RetroHandoffProbeShape should read a handoff with residue none as not owed,
+994. **W2869** (blocked) Ask whether RetroHandoffProbeShape should read a handoff with residue none as not owed,
    measured on github's 15 ids, and whether that needs the operator
    - blocked on: operator: decide whether RetroHandoffProbeShape reads a handoff of operator other with residue none as
      not owed (option A: change the rule, the 15 ids leave the 246 by the rule, accepted by the operator as paydown;
      option B: leave them owed and retire by superseding retros)
-997. **W2887** (blocked) Codon instance: nemik.serve stops using argparse and __future__ so its baseline row (argparse,
+995. **W2887** (blocked) Codon instance: nemik.serve stops using argparse and __future__ so its baseline row (argparse,
    __future__) can fall
    - blocked on: W2890
    - next: Swap serve's parser to nemik.flags in a scratch worktree on main, probe import nemik.serve under the pinned
      Codon, record the next wall
-998. **W3013** (blocked) Ask mtools: the writer refuses --witness on a field its observer never sets
+996. **W3013** (blocked) Ask mtools: the writer refuses --witness on a field its observer never sets
    - blocked on: mtools:W3560
-999. **W3049** (blocked) Answer luthen-observability:W3910: Ask nemik: luthen-observability
+997. **W3049** (blocked) Answer luthen-observability:W3910: Ask nemik: luthen-observability
    checks.loop_liveness.ledgers() restates what a w
    - blocked on: W2988
    - next: When W2988 lands a walls paydown, rebase names-1 onto it and add the paired removal; or ask the host whether
      a new command may land without a lowered row
-1000. **W17** (blocked) Follow up nemik:W4: re-run nemik-operator; nudge any repo whose unstated blocks remain when that
+998. **W17** (blocked) Follow up nemik:W4: re-run nemik-operator; nudge any repo whose unstated blocks remain when that
    repo is next awake
    - blocked on: W47
    - next: Umbrella: done when W45-W47 are done
-1001. **W282** (blocked) Letter migration: every repo folds its own inbox into waypoints, with nemik's per-repo tool
+999. **W282** (blocked) Letter migration: every repo folds its own inbox into waypoints, with nemik's per-repo tool
    - blocked on: W283, W286, W287, W289, W292, W294, W295, W297
    - next: Per repo: nemik-check --letters --fold --repo `<repo>` --older-than 14 prints the mv (stale: answered, or
      dated over 14 days with no citing waypoint) and the --add (live) lines; the repo applies the mv, mints or claims a
      card for each live letter, and reports done. One child card per repo, blocked on that repo so nemik-inbound shows
      it there as a claimable row.
-1002. **W346** (blocked) Thoughts-forward second trawl: growth directions as cards (umbrella)
+1000. **W346** (blocked) Thoughts-forward second trawl: growth directions as cards (umbrella)
    - blocked on: W352, W353
    - next: children W347-W356 from a full read of doc 1Ve0IFuaREPlEjzj94KxVdtE5u3sMn78wIZGdy53RimY on 2026-10-12, ranked
      by the reader: fire ripple, operator saturation, plan drift, milestone roll-up, what-if, liveness board, token
      cost, ForgeFed outbox, DORA, inter-workstream SLAs
-1003. **W364** (blocked) Interop with other PM tools: files, a read API, and live app connectors
+1001. **W364** (blocked) Interop with other PM tools: files, a read API, and live app connectors
    - blocked on: W369, W370
    - next: Three layers. Files: exports another tool opens (W365, W366) and imports printed as writer commands (W367). A
      read API: nemik-serve's JSON as a documented, versioned API (W368). Live connectors: sync with Jira,
      GitHub/Forgejo, MS Project Online, Google Tasks (W188 is the first) through their APIs (W369 outbound, W370
      inbound). Invariant: no connector writes a queue; inbound arrives as printed commands or a letter in the repo's
      inbox, outbound is a one-way mirror. Credentials are per tool and the operator's to give.
-1004. **W422** (blocked) Census for github-8f's one-implementation spike: which nemik Python should run browser-side
+1002. **W422** (blocked) Census for github-8f's one-implementation spike: which nemik Python should run browser-side
    unchanged, with types, I/O and conformance corpora
    - blocked on: W423, W424
    - next: Umbrella over W423, W424, W425; cite mtools' cards on W423 once they exist
-1005. **W486** (blocked) Salience from the graph alone: every unrealized node a unit demand source; alerts, asks, goals
+1003. **W486** (blocked) Salience from the graph alone: every unrealized node a unit demand source; alerts, asks, goals
    as nodes with edges, age in edge capacity
    - blocked on: W581
    - next: W581 (wait age and the SLO-derived band, its children W699 done, W700 operator, W712) is step 1 of the chain
      and enables this card; then: (a) every unrealized node a unit source, rank tests re-baselined with the diff
      explained; (b) operator asks as nodes; (c) alert and goal node types published by their owners; (d) age as an edge
      capacity from the W485 report docs/working-time.md
-1006. **W517** (blocked) Promote the paths-forward architecture out of mtools into nemik: design, order and pin
+1004. **W517** (blocked) Promote the paths-forward architecture out of mtools into nemik: design, order and pin
    migration for every consumer
    - blocked on: W534
    - next: After the dependency map (W514) and nemik's standards (W515): decide what moves (writer, ledger, lock,
      shapes, the CLI contract), how nemik becomes the single lineage, and how every repo's sha-pinned
      mikemol-pathsforward reference migrates without breaking a pin (use mtools W1229's pin table: 5 shas across 8
      consumer repos, pathsforward in 8). Chain of bounded cards, nothing moved without the operator.
-1007. **W561** (blocked) All nemik Python is Codon-compatible: a census of what Codon rejects per module, a ratchet that
+1005. **W561** (blocked) All nemik Python is Codon-compatible: a census of what Codon rejects per module, a ratchet that
    only falls, and a typed-record layer for documents
    - blocked on: W568, W569
    - next: mtools:W1323 is not needed (mtools-ad 2026-10-17 asked): nemik's own census already is the per-repo baseline
@@ -8137,29 +8137,29 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      typed-record layer for the JSON documents drawn from the schemas, and paying down the baseline (each entry names
      the first rejection per module: argparse, tomllib, rdflib, __future__, dataclasses, NamedTuple); start with the
      entries that are not a missing library
-1008. **W571** (blocked) One test run for the commit gate and the image: a commit that breaks the image's test stage
+1006. **W571** (blocked) One test run for the commit gate and the image: a commit that breaks the image's test stage
    cannot land or be pushed
    - blocked on: W852
    - next: W703 and W704 are done; what remains is seeing a real gated image build (W852 waits on
      luthen-observability:W1506), then close this umbrella
-1009. **W613** (blocked) nemik-rank stackable mode: the disjoint ready set per repo, as a forecast mark and the
+1007. **W613** (blocked) nemik-rank stackable mode: the disjoint ready set per repo, as a forecast mark and the
    nemik_stackable gauge
    - blocked on: W643
    - next: Parts 1-5 landed (latest 0ebadf6: --propose --json for mtools' --manifests-from). Remaining: the
      nemik_stackable gauge beside stack depth (luthen row); atomize the manifest-less design cards into children that
      name files
-1010. **W691** (blocked) Blocked cards with the same blockers and the same enables collapse into one umbrella node A_C_u
+1008. **W691** (blocked) Blocked cards with the same blockers and the same enables collapse into one umbrella node A_C_u
    in the graph, derived from the queues and never written to them
    - blocked on: W693
    - next: Umbrella (operator 2026-10-18, 695f3e0a line 80452, warranted). Read as a VIEW: derived from the queues,
      never minted as a card. Children W692 (pure classes) and W693 (payload, page, Info). Reading to confirm with the
      operator via github-8f: strict equivalence (same blocker set and same enables set), and a view-level collapse, not
      a queue umbrella
-1011. **W695** (blocked) Each repo clears the enables edges whose target does not wait on them, using the dry run
+1009. **W695** (blocked) Each repo clears the enables edges whose target does not wait on them, using the dry run
    nemik-check --integrity prints (274 across 11 repos at first run)
    - blocked on: luthen-observability, mtools
    - next: Wait for W1396: bump the mtools pin, rebuild, read --help, dry run, then lift this wait.
-1012. **W743** (blocked) Track waypoint event histories as weather and climate: stations, climate, forecast shingle,
+1010. **W743** (blocked) Track waypoint event histories as weather and climate: stations, climate, forecast shingle,
    verification, improvement
    - blocked on: nemik:W749, nemik:W750, nemik:W751
    - next: umbrella. ACCEPTANCE LIST (docs/weather-questions.md): the operator's four (what the forecast reads, how it
@@ -8167,47 +8167,47 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      reopen rate, which intervention moved the climate, which cards stall), each checked against the bits the source
      carries. Gaps owned by nemik (W752) and by mtools (W1731: the starting values of an add, via, actor, a mutation id,
      manifest and size as fields, big fields as length and hash, landing events, intervention markers)
-1013. **W764** (blocked) The published-export loop rebuilds every 30 seconds whether or not any queue changed: skip the
+1011. **W764** (blocked) The published-export loop rebuilds every 30 seconds whether or not any queue changed: skip the
    build when the inputs' hash is unchanged
    - blocked on: W1020, W1021
    - next: Rate before: 0.862 core for the pair. Now (a) hash-skip in the container loop, then (b) one builder for both
      replicas; re-read the same two files over a measured interval after each ships to show the saving
-1014. **W768** (blocked) The Codon census compiles only the modules whose source changed: key each probe's verdict on
+1012. **W768** (blocked) The Codon census compiles only the modules whose source changed: key each probe's verdict on
    the module's content, the modules it imports and the pinned compiler
    - blocked on: W1217, W1218
    - next: Decide between a persistent verdict store and one Bazel census target per module over the import closure; the
      second follows the operator's cache direction and needs the committed import graph
-1015. **W781** (blocked) Goal: read-only feature parity between the nemik CLI tools and the web UI, with no process
+1013. **W781** (blocked) Goal: read-only feature parity between the nemik CLI tools and the web UI, with no process
    spawned through the UI
    - blocked on: W788
    - next: Blocked on cards that must land first (W788): work one of them that is ready, each carries its own step; when
      the last lands, re-read this card's title against what landed and close it or write what is left.
-1016. **W812** (blocked) Goal: the page's pure computation is Python compiled by Codon to wasm, shared with the CLI
+1014. **W812** (blocked) Goal: the page's pure computation is Python compiled by Codon to wasm, shared with the CLI
    tools, not hand-kept JS
    - blocked on: W1028
    - next: After the spike lands: name the core's seam. A package src/nemik/core/ whose functions take and return only
      plain data and compile under the pinned Codon (the census enforces it), with the CLI and the page each a thin
      facade; the first member is whichever pure function W815's inventory ranks first
-1017. **W899** (blocked) The PDF draws the graph as vector, with no raster step between the model and the page
+1015. **W899** (blocked) The PDF draws the graph as vector, with no raster step between the model and the page
    - blocked on: W902
    - next: Blocked on cards that must land first (W902): work one of them that is ready, each carries its own step; when
      the last lands, re-read this card's title against what landed and close it or write what is left.
-1018. **W905** (blocked) Audit PROV and the card model against Toulmin, extracting the full codomain of the language and
+1016. **W905** (blocked) Audit PROV and the card model against Toulmin, extracting the full codomain of the language and
    the relevant standards, under an evidential paradigm
    - blocked on: W908, W909
    - next: Blocked on cards that must land first (W908, W909): work one of them that is ready, each carries its own
      step; when the last lands, re-read this card's title against what landed and close it or write what is left.
-1019. **W923** (blocked) Every nemik test is its own Bazel target in hierarchical BUILD files, so none times out and an
+1017. **W923** (blocked) Every nemik test is its own Bazel target in hierarchical BUILD files, so none times out and an
    unchanged test is a cache hit
    - blocked on: W925, W926, W927
    - next: Blocked on cards that must land first (W925, W926, W927): work one of them that is ready, each carries its
      own step; when the last lands, re-read this card's title against what landed and close it or write what is left.
-1020. **W934** (blocked) The page's navigation follows its structure: views for the questions it answers, and each
+1018. **W934** (blocked) The page's navigation follows its structure: views for the questions it answers, and each
    control next to what it acts on
    - blocked on: W938
    - next: Blocked on cards that must land first (W938): work one of them that is ready, each carries its own step; when
      the last lands, re-read this card's title against what landed and close it or write what is left.
-1021. **W964** (blocked) One sitting for three operator choices this session raised: the page-structure map, the pod's
+1019. **W964** (blocked) One sitting for three operator choices this session raised: the page-structure map, the pod's
    public base URL, and the tracker tokens
    - blocked on: operator: decide three things, each answerable in a line: (1) the page structure in
      docs/page-structure-map.md: is Orders its own view or a section of Health, is the selected card a pane or a drawer,
@@ -8217,208 +8217,208 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      scope on one repo, each as a file path outside the repo (nemik:W963 sends nothing before then), nemik:W2031
    - next: On the answer, split it back: unblock W938 with the decided structure, W941 with the URL or its drop, W963
      with the token paths or its drop
-1022. **W1073** (blocked) Cut the builder's resident set in the survey and SHACL phase below its limit: the peak is
+1020. **W1073** (blocked) Cut the builder's resident set in the survey and SHACL phase below its limit: the peak is
    0.883 GiB against a 0.875 GiB limit, flat before and after the cache mount
    - blocked on: W1095
    - next: Atomized: the first child replaces the Activity triples with a pre-aggregated per-card summary built in a
      streaming pass over the ledger (the consumers above read the summary), the second traces the 370 MiB outside the
      graph
-1023. **W1077** (blocked) Declare a velocity band the rank puts first in every repo: a declared list of the fleet's
+1021. **W1077** (blocked) Declare a velocity band the rank puts first in every repo: a declared list of the fleet's
    velocity cards, the rank reading it, the floor guarantee refusing to skip them
    - blocked on: W1079
    - next: Blocked on cards that must land first (W1079): work one of them that is ready, each carries its own step;
      when the last lands, re-read this card's title against what landed and close it or write what is left.
-1024. **W1092** (blocked) Say ceiling (declared 6), not headroom, until the ceiling is measured, and learn it from the
+1022. **W1092** (blocked) Say ceiling (declared 6), not headroom, until the ceiling is measured, and learn it from the
    gate's history
    - blocked on: W1136
    - next: Read luthen's W1645 series and drum's admission interface; derive CEILING from the gate's measured cost per
      entry against CPU headroom (autocalibrate, no typed threshold); publish nemik_round_binding{repo,term} from a
      source the server can read
-1025. **W1400** (blocked) Codon paydown: pick the failing baseline entries one fix from compiling, using scratchpad
+1023. **W1400** (blocked) Codon paydown: pick the failing baseline entries one fix from compiling, using scratchpad
    codon_one.py, since a bare star and datetime.UTC both fail it
    - blocked on: W2122, W2127
    - next: List W1383's 19 flag sites by module, mark each compiled or failing against codon-baseline.json, and write
      the result on W1383 and here.
-1026. **W1674** (blocked) Codon wall: make the modules that use argparse compile without it
+1024. **W1674** (blocked) Codon wall: make the modules that use argparse compile without it
    - blocked on: W1773, W1780, W1786, W1791, W1800, W1809, W1815, W1825, W1833, W1839, W1851, W1860, W1864, W1872,
      W1882, W1908, W1927, W1931, W1941, W1947, W1956
    - next: Wave 16 of 19: change 27 module(s); 61 rows compile once the walls through this wave are fixed
      (docs/codon-walls.md).
-1027. **W1675** (blocked) Codon wall: make the modules that use collections.abc imports compile without it
+1025. **W1675** (blocked) Codon wall: make the modules that use collections.abc imports compile without it
    - blocked on: W1763, W1792, W1801, W1816, W1896, W1909, W1918, W1922, W1928, W1964
    - next: Wave 6 of 19: change 13 module(s); 0 rows compile once the walls through this wave are fixed
      (docs/codon-walls.md).
-1028. **W1677** (blocked) Codon wall: make the modules that use the dataclass decorator and import compile without it
+1026. **W1677** (blocked) Codon wall: make the modules that use the dataclass decorator and import compile without it
    - blocked on: W1796, W1817, W1826, W1830, W1877, W1883, W1898, W1904
    - next: Wave 7 of 19: change 9 module(s); 0 rows compile once the walls through this wave are fixed
      (docs/codon-walls.md).
-1029. **W1679** (blocked) Codon wall: make the modules that use datetime.UTC compile without it
+1027. **W1679** (blocked) Codon wall: make the modules that use datetime.UTC compile without it
    - blocked on: W1769, W1802, W1827, W1834, W1853, W1865, W1873, W1880, W1910, W1932, W1957, W1972
    - next: Wave 14 of 19: change 13 module(s); 7 rows compile once the walls through this wave are fixed
      (docs/codon-walls.md).
-1030. **W1680** (blocked) Codon wall: make the modules that use fractions compile without it
+1028. **W1680** (blocked) Codon wall: make the modules that use fractions compile without it
    - blocked on: W1774, W1782, W1818, W1884, W1899
    - next: Wave 5 of 19: change 5 module(s); 0 rows compile once the walls through this wave are fixed
      (docs/codon-walls.md).
-1031. **W1681** (blocked) Codon wall: make the modules that use the protobuf message import compile without it
+1029. **W1681** (blocked) Codon wall: make the modules that use the protobuf message import compile without it
    - blocked on: W1948
    - next: Wave 18 of 19: change 2 module(s); 64 rows compile once the walls through this wave are fixed
      (docs/codon-walls.md).
-1032. **W1682** (blocked) Codon wall: make the modules that use hashlib compile without it
+1030. **W1682** (blocked) Codon wall: make the modules that use hashlib compile without it
    - blocked on: W1764, W1783, W1911
    - next: Wave 3 of 19: change 4 module(s); 0 rows compile once the walls through this wave are fixed
      (docs/codon-walls.md).
-1033. **W1683** (blocked) Codon wall: make the modules that use http.client compile without it
+1031. **W1683** (blocked) Codon wall: make the modules that use http.client compile without it
    - blocked on: W1812, W1912, W1937, W1973
    - next: Wave 13 of 19: change 4 module(s); 6 rows compile once the walls through this wave are fixed
      (docs/codon-walls.md).
-1034. **W1684** (blocked) Codon wall: make the modules that use importlib.resources and importlib.metadata compile
+1032. **W1684** (blocked) Codon wall: make the modules that use importlib.resources and importlib.metadata compile
    without it
    - blocked on: W1765, W1771, W1775, W1784, W1803, W1821, W1835, W1836, W1866, W1885, W1894, W1900, W1905, W1913,
      W1933, W1942, W1961, W1965, W1968
    - next: Wave 11 of 19: change 19 module(s); 1 rows compile once the walls through this wave are fixed
      (docs/codon-walls.md).
-1035. **W1685** (blocked) Codon wall: make the modules that use the mikemol libraries compile without it
+1033. **W1685** (blocked) Codon wall: make the modules that use the mikemol libraries compile without it
    - blocked on: W1766, W1770, W1776, W1787, W1793, W1804, W1813, W1828, W1831, W1854, W1861, W1870, W1875, W1886,
      W1891, W1906, W1914, W1974
    - next: Wave 10 of 19: change 24 module(s); 0 rows compile once the walls through this wave are fixed
      (docs/codon-walls.md).
-1036. **W1686** (blocked) Codon wall: make the modules that use pyshacl compile without it
+1034. **W1686** (blocked) Codon wall: make the modules that use pyshacl compile without it
    - blocked on: W1923
    - next: Wave 2 of 19: change 1 module(s); 0 rows compile once the walls through this wave are fixed
      (docs/codon-walls.md).
-1037. **W1687** (blocked) Codon wall: make the modules that use rdflib compile without it
+1035. **W1687** (blocked) Codon wall: make the modules that use rdflib compile without it
    - blocked on: W1767, W1777, W1781, W1785, W1788, W1794, W1797, W1799, W1805, W1810, W1820, W1822, W1829, W1837,
      W1845, W1855, W1857, W1859, W1862, W1867, W1878, W1881, W1887, W1893, W1895, W1901, W1915, W1920, W1924, W1926,
      W1929, W1930, W1934, W1939, W1944, W1950, W1955, W1959, W1962, W1966
    - next: Wave 15 of 19: change 40 module(s); 31 rows compile once the walls through this wave are fixed
      (docs/codon-walls.md).
-1038. **W1689** (blocked) Codon wall: make the modules that use shutil compile without it
+1036. **W1689** (blocked) Codon wall: make the modules that use shutil compile without it
    - blocked on: W1789, W1806
    - next: Wave 9 of 19: change 5 module(s); 0 rows compile once the walls through this wave are fixed
      (docs/codon-walls.md).
-1039. **W1690** (blocked) Codon wall: make the modules that use tomllib compile without it
+1037. **W1690** (blocked) Codon wall: make the modules that use tomllib compile without it
    - blocked on: W1778, W1790, W1807, W1823, W1838, W1868, W1876, W1888, W1902, W1907, W1935, W1945, W1963, W1967
    - next: Wave 8 of 19: change 14 module(s); 0 rows compile once the walls through this wave are fixed
      (docs/codon-walls.md).
-1040. **W1691** (blocked) Codon wall: make the modules that use TYPE_CHECKING blocks compile without it
+1038. **W1691** (blocked) Codon wall: make the modules that use TYPE_CHECKING blocks compile without it
    - blocked on: W1768, W1772, W1779, W1795, W1798, W1808, W1811, W1814, W1819, W1824, W1832, W1841, W1863, W1879,
      W1889, W1892, W1903, W1917, W1921, W1925, W1940, W1946, W1951, W1954, W1960, W1969, W1975
    - next: Wave 12 of 19: change 29 module(s); 5 rows compile once the walls through this wave are fixed
      (docs/codon-walls.md).
-1041. **W1692** (blocked) Codon wall: make the modules that use weakref compile without it
+1039. **W1692** (blocked) Codon wall: make the modules that use weakref compile without it
    - blocked on: W1847
    - next: Wave 1 of 19: change 1 module(s); 0 rows compile once the walls through this wave are fixed
      (docs/codon-walls.md).
-1042. **W1697** (blocked) Codon row ask_cli: nemik.ask_cli compiles under the pinned Codon in both modes
+1040. **W1697** (blocked) Codon row ask_cli: nemik.ask_cli compiles under the pinned Codon in both modes
    - blocked on: W1773
    - next: Blocked on cards that must land first (W1773, W1758): work one of them that is ready, each carries its own
      step; when the last lands, re-read this card's title against what landed and close it or write what is left.
-1043. **W1699** (blocked) Codon row blocks_cli: nemik.blocks_cli compiles under the pinned Codon in both modes
+1041. **W1699** (blocked) Codon row blocks_cli: nemik.blocks_cli compiles under the pinned Codon in both modes
    - blocked on: W1780, W1781, W1694, W1698, W1705, W1731
    - next: Blocked on cards that must land first (W1780, W1781, W1694, W1698, W1705, W1731): work one of them that is
      ready, each carries its own step; when the last lands, re-read this card's title against what landed and close it
      or write what is left.
-1044. **W1702** (blocked) Codon row calwrite: nemik.calwrite compiles under the pinned Codon in both modes
+1042. **W1702** (blocked) Codon row calwrite: nemik.calwrite compiles under the pinned Codon in both modes
    - blocked on: W1791, W1792, W1793, W1794, W1795, W1694, W1695, W1701, W1705, W1746
    - next: Blocked on cards that must land first (W1791, W1792, W1793, W1794, W1795, W1694 and 4 more): work one of them
      that is ready, each carries its own step; when the last lands, re-read this card's title against what landed and
      close it or write what is left.
-1045. **W1708** (blocked) Codon row exportcli: nemik.exportcli compiles under the pinned Codon in both modes
+1043. **W1708** (blocked) Codon row exportcli: nemik.exportcli compiles under the pinned Codon in both modes
    - blocked on: W1815, W1754
    - next: Blocked on cards that must land first (W1815, W1754): work one of them that is ready, each carries its own
      step; when the last lands, re-read this card's title against what landed and close it or write what is left.
-1046. **W1714** (blocked) Codon row hostroot_cli: nemik.hostroot_cli compiles under the pinned Codon in both modes
+1044. **W1714** (blocked) Codon row hostroot_cli: nemik.hostroot_cli compiles under the pinned Codon in both modes
    - blocked on: W1833, W1834, W1835, W1707
    - next: Blocked on cards that must land first (W1833, W1834, W1835, W1707): work one of them that is ready, each
      carries its own step; when the last lands, re-read this card's title against what landed and close it or write what
      is left.
-1047. **W1716** (blocked) Codon row importer: nemik.importer compiles under the pinned Codon in both modes
+1045. **W1716** (blocked) Codon row importer: nemik.importer compiles under the pinned Codon in both modes
    - blocked on: W1839, W1841, W1718, W1721, W1729
    - next: Blocked on cards that must land first (W1839, W1840, W1841, W1718, W1721, W1729): work one of them that is
      ready, each carries its own step; when the last lands, re-read this card's title against what landed and close it
      or write what is left.
-1048. **W1719** (landed) Codon row marks: nemik.marks compiles under the pinned Codon in both modes
-1049. **W1720** (blocked) Codon row metrics: nemik.metrics compiles under the pinned Codon in both modes
+1046. **W1719** (landed) Codon row marks: nemik.marks compiles under the pinned Codon in both modes
+1047. **W1720** (blocked) Codon row metrics: nemik.metrics compiles under the pinned Codon in both modes
    - blocked on: W1851, W1853, W1854, W1855, W1694, W1698, W1700, W1705, W1710, W1711, W1712, W1731, W1732, W1733,
      W1736, W1740, W1741, W1750
    - next: Blocked on cards that must land first (W1851, W1852, W1853, W1854, W1855, W1694 and 13 more): work one of
      them that is ready, each carries its own step; when the last lands, re-read this card's title against what landed
      and close it or write what is left.
-1050. **W1725** (blocked) Codon row pdf: nemik.pdf compiles under the pinned Codon in both modes
+1048. **W1725** (blocked) Codon row pdf: nemik.pdf compiles under the pinned Codon in both modes
    - blocked on: W1870
    - next: Blocked on cards that must land first (W1869, W1870, W1871): work one of them that is ready, each carries its
      own step; when the last lands, re-read this card's title against what landed and close it or write what is left.
-1051. **W1726** (blocked) Codon row pendingdeliver: nemik.pendingdeliver compiles under the pinned Codon in both modes
+1049. **W1726** (blocked) Codon row pendingdeliver: nemik.pendingdeliver compiles under the pinned Codon in both modes
    - blocked on: W1872, W1873, W1756
    - next: Blocked on cards that must land first (W1872, W1873, W1756): work one of them that is ready, each carries its
      own step; when the last lands, re-read this card's title against what landed and close it or write what is left.
-1052. **W1728** (blocked) Codon row pins: nemik.pins compiles under the pinned Codon in both modes
+1050. **W1728** (blocked) Codon row pins: nemik.pins compiles under the pinned Codon in both modes
    - blocked on: W1875, W1876
    - next: Blocked on cards that must land first (W1874, W1875, W1876): work one of them that is ready, each carries its
      own step; when the last lands, re-read this card's title against what landed and close it or write what is left.
-1053. **W1737** (blocked) Codon row serve: nemik.serve compiles under the pinned Codon in both modes
+1051. **W1737** (blocked) Codon row serve: nemik.serve compiles under the pinned Codon in both modes
    - blocked on: W1908, W1909, W1910, W1911, W1912, W1913, W1914, W1915, W1917, W1694, W1696, W1698, W1700, W1704,
      W1705, W1706, W1711, W1712, W1717, W1722, W1723, W1724, W1727, W1730, W1731, W1733, W1735, W1736, W1740, W1743,
      W1745, W1750, W1754, W1755
    - next: Blocked on cards that must land first (W1908, W1909, W1910, W1911, W1912, W1913 and 29 more): work one of
      them that is ready, each carries its own step; when the last lands, re-read this card's title against what landed
      and close it or write what is left.
-1054. **W1744** (blocked) Codon row staticserve: nemik.staticserve compiles under the pinned Codon in both modes
+1052. **W1744** (blocked) Codon row staticserve: nemik.staticserve compiles under the pinned Codon in both modes
    - blocked on: W1937
    - next: Blocked on cards that must land first (W1936, W1937, W1938): work one of them that is ready, each carries its
      own step; when the last lands, re-read this card's title against what landed and close it or write what is left.
-1055. **W1747** (blocked) Codon row waitemit: nemik.waitemit compiles under the pinned Codon in both modes
+1053. **W1747** (blocked) Codon row waitemit: nemik.waitemit compiles under the pinned Codon in both modes
    - blocked on: W1947, W1948, W1950, W1951, W1705, W1736, W1748, W1749, W1750
    - next: Blocked on cards that must land first (W1947, W1948, W1949, W1950, W1951, W1705 and 4 more): work one of them
      that is ready, each carries its own step; when the last lands, re-read this card's title against what landed and
      close it or write what is left.
-1056. **W1753** (blocked) Codon row wcagjudge: nemik.wcagjudge compiles under the pinned Codon in both modes
+1054. **W1753** (blocked) Codon row wcagjudge: nemik.wcagjudge compiles under the pinned Codon in both modes
    - blocked on: W1968, W1756
    - next: Blocked on cards that must land first (W1968, W1756): work one of them that is ready, each carries its own
      step; when the last lands, re-read this card's title against what landed and close it or write what is left.
-1057. **W1984** (blocked) Read-only replay of the operator's learned-pace hypothesis: an umbrella is a ratchet and
+1055. **W1984** (blocked) Read-only replay of the operator's learned-pace hypothesis: an umbrella is a ratchet and
    overdue means behind the learned pace, replayed over history with no gate time and no live rank change
    - blocked on: W1986, W1987, W1988
    - next: Blocked on cards that must land first (W1985, W1986, W1987, W1988): work one of them that is ready, each
      carries its own step; when the last lands, re-read this card's title against what landed and close it or write what
      is left.
-1058. **W1993** (blocked) Fleet ratchet atomizer: every debt row of every declared ratchet gets its own leaf card under
+1056. **W1993** (blocked) Fleet ratchet atomizer: every debt row of every declared ratchet gets its own leaf card under
    one umbrella per ratchet row, generated from the census and closed by the census
    - blocked on: W1994, W1995, W1996
    - next: Blocked on cards that must land first (W1994, W1995, W1996): work one of them that is ready, each carries its
      own step; when the last lands, re-read this card's title against what landed and close it or write what is left.
-1059. **W2053** (blocked) Pre-commit script prints printf Broken pipe at lines 48 and 49 during a gate
+1057. **W2053** (blocked) Pre-commit script prints printf Broken pipe at lines 48 and 49 during a gate
    - blocked on: W2058
    - next: Read the repo pre-commit script lines 48 and 49 (the gate runs a temp copy), find which pipe closes early,
      and show whether a status is hidden by it
-1060. **W2064** (blocked) Evictions of the nemik builder pod: volume overflow from orphan snapshot dirs (fixed in
+1058. **W2064** (blocked) Evictions of the nemik builder pod: volume overflow from orphan snapshot dirs (fixed in
    0c983127, witness pending) and the builder memory limit (W2069)
    - blocked on: nemik:W2068
    - next: When the kine-latency guard clears, resubmit .claude/stack-W2064.json once and read git log -1. Meanwhile
      work W2065 or the memory root cause in a scratch worktree.
-1061. **W2091** (blocked) weather: kine trips nemik's gate, the bazel sandbox writes to the NVMe
+1059. **W2091** (blocked) weather: kine trips nemik's gate, the bazel sandbox writes to the NVMe
    - blocked on: luthen-observability:W2435
    - next: The W2077 stack gate was killed by the kine-latency guard three times with 0 failing tests (mtools probe 2:
      3.3-3.9 GB of NVMe writes per heavy test). Wait for luthen's W2402 (bazel sandbox onto a zram quota dir: S1a, S1b,
      the apply loop and rehearsal, the converge, the bazelrc sandbox_base row), or a gate whose fresh set is small, then
      resubmit the W2077 stack (v6 4f9fed28, .claude/stack-W2077-v4.json, hold warrant ea6cf91a unused). No nemik-local
      flag (github-14).
-1062. **W2106** (blocked) The ratchet pace follows a renamed-to link: a ratchet retired with reason renamed-to and a to
+1060. **W2106** (blocked) The ratchet pace follows a renamed-to link: a ratchet retired with reason renamed-to and a to
    path hands its value series, required fall and days-to-zero to the new path
    - blocked on: W2248, W2249, W2250
    - next: Read how src/nemik/ratchetseries.py keys a series (by ratchet path) and how ratchetpace.required and the
      days-to-zero read it, define the link (the retired metric's to label, once mtools adds it), write the join (old
      series then new series as one, the new path's first value continuing the old last) with a test over a fixture
      rename, and a case where the link is absent or loops; non-queue code, so it rides a pace-admitted stack after W2077
-1063. **W2192** (blocked) Decide the back-fill rule for the 449 older retros and triage the 54 Violations the ingest now
+1061. **W2192** (blocked) Decide the back-fill rule for the 449 older retros and triage the 54 Violations the ingest now
    shows on the scaffold ones
    - blocked on: W2193, W2194, W2195
    - next: Ask the warm reviewer: (1) judge the older free-form retros, from a cut-over id or date, or never; (2) of the
      44 handoff Violations (another operator, no self probe recorded) and 10 recurring-below-hook Violations on retros
      that carry a precommit, which are real misses and which are retros that never recorded the probe; then fix or
      excuse each by writing the missing field through the writer.
-1064. **W2213** (blocked) Tag fixes to the rank or round check gate-repair, and warn when one is not tagged
+1062. **W2213** (blocked) Tag fixes to the rank or round check gate-repair, and warn when one is not tagged
    - blocked on: W2215
    - next: github-cb ruling 2026-11-16 (relayed, unchecked by me): choose (a), tag such fixes gate-repair; (b) an
      exemption is a waiver, banned. Three parts: (1) document in bands.toml's gate-repair comment and in the nemik skill
@@ -8428,20 +8428,20 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      the loop prompt alone (a line costs change review plus operator sign-off). Likely home for (2): stalled.py beside
      unvectored (check.py cannot be edited, its ruff-format wants PEP 758 except) or a new check module (new module:
      probe codon compile first, nemik_src --write). Atomize into (1) and (2) before working.
-1065. **W2298** (blocked) The fleet machinery nemik owns runs smoothly: the loop, gate, pace, check, view and queue
+1063. **W2298** (blocked) The fleet machinery nemik owns runs smoothly: the loop, gate, pace, check, view and queue
    (operator priority)
    - blocked on: W2287, W2288, W2289, W2290, W2291, W2292, W2293, W2294, W2295, W2296, W2297
    - next: Umbrella (a goal, not work of its own): it waits on the cards below. Work the ready ones in the order their
      own steps say; when the last lands or is dropped, re-read the goal in the title against what landed and close it or
      write what is left.
-1066. **W2349** (blocked) Residue: stamp-free fact bodies plus a separate freshness guard would let the gate's judgment
+1064. **W2349** (blocked) Residue: stamp-free fact bodies plus a separate freshness guard would let the gate's judgment
    tests hit the cache across trees
    - blocked on: W2345
    - next: Only if the per-tree cache misses of the three W2345 targets are ever measured to cost: split each facts file
      into an unstamped body (the judgment test's declared input) and a stamp (read by a separate freshness guard), which
      changes the W2343 stamp contract (Facts, Diff, parse, require_tree, require_diff) and leaves staleness to the
      gate's clean-and-rewrite alone. Measure first from the gate-cost reader (W2334); do not build on a guess
-1067. **W2363** (blocked) Baseline the handoff-slots and trigger-and-root retro shapes too, each cut by the retro's own
+1065. **W2363** (blocked) Baseline the handoff-slots and trigger-and-root retro shapes too, each cut by the retro's own
    timestamp against its rule's knowable date
    - blocked on: nemik:W2505
    - next: After W2357 lands: extend the identity-keyed baseline to RetroHandoffShape (slots: 246 today) and the retro
@@ -8451,35 +8451,35 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      written after that and missing them stays live and keeps paging, today's ten certainly; find the slots rule's
      knowable date the same way (W755, f1b458a6 defined 2026-10-19, judged from 171704e7). Needs each retro's own
      timestamp: read whether retro records carry one before designing; design notes to github-00 first
-1068. **W2365** (landed) Gate parity: the pre-submit target set runs tools/rebaselines_gate.py, so a ratchet birth or
+1066. **W2365** (landed) Gate parity: the pre-submit target set runs tools/rebaselines_gate.py, so a ratchet birth or
    rise without a warranted rebaselines.json entry shows before submit, not first at the commit gate
    - next: On github-00's PASS-SUBMIT of refs/review/W2365-v1 = 8eb17c75: submit .claude/stack-W2365-v1.json frozen from
      .nemik-w2365-wt (re-cut if main moved), verify the landing; then re-scope W2345 and start W2358 (a)
-1069. **W2373** (blocked) Docs: docs/retro-audit.md and the retroingest.py docstring list the handoff's fields with
+1067. **W2373** (blocked) Docs: docs/retro-audit.md and the retroingest.py docstring list the handoff's fields with
    handoff.self_probe
    - blocked on: nemik:W2505
    - next: Add handoff.self_probe (executed-and-failed when operator is other) to docs/retro-audit.md and retroingest.py
      line 8's docstring, from HANDOFF_FIELDS; a test that every HANDOFF_FIELDS name appears in the doc
-1070. **W2374** (blocked) What could witness that a recorded self probe ran: RetroHandoffProbeShape checks only the
+1068. **W2374** (blocked) What could witness that a recorded self probe ran: RetroHandoffProbeShape checks only the
    literal value
    - blocked on: nemik:W2505
    - next: Read what a handoff carries (instrument, channel) and design notes to github-00: could the instrument or
      channel name a command and its result so the shape can require it, or state the limit (the shape sees the claim,
      not the run) in the skill and the SHACL message; shapes.ttl line 604 judges the literal only
-1071. **W2376** (blocked) A dump selection for github:W121's witness: retros after a recorded per-repo counter, with a
+1069. **W2376** (blocked) A dump selection for github:W121's witness: retros after a recorded per-repo counter, with a
    precommit and an other handoff
    - blocked on: github:W121
    - next: Design notes to github-00: a --dump mode (or a nemik-retros query) selecting retros by id above a recorded
      per-repo counter, carrying a precommit and handoff.operator other, printing id and self_probe; cite it on
      github:W121 when it exists
-1072. **W2377** (blocked) nemik-check outlasts the SessionStart hook's 60 s budget, so every session's start reading is
+1070. **W2377** (blocked) nemik-check outlasts the SessionStart hook's 60 s budget, so every session's start reading is
    UNKNOWN
    - blocked on: nemik:W2505
    - next: Measure where the time goes (per repo, per shape, the SHACL pass vs the queue read); estimate and design
      notes to github-00: shard the check along its cone (per repo or per shape) or cache by queue hash (the cachestore
      keys it already for SHACL); do NOT raise the timeout (memory no-wall-clock-timeouts). Reading 2026-11-20 from
      github-00: a hand run finished, exit 1, 7350 lines.
-1073. **W2378** (blocked) test_containerfile decides from BUILD.bazel's text, so it can pass while a test input is
+1071. **W2378** (blocked) test_containerfile decides from BUILD.bazel's text, so it can pass while a test input is
    missing from the image: read the inputs from bazel's own graph
    - blocked on: W2673
    - next: Estimate (github-00's finding from W2345's probe a): replace the regex over the slice from sh_test( to 'for
@@ -8488,13 +8488,13 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      class as waldo W2765, mutation runner W2769, ruff census W2788. Not W2345's blocker. Design notes to github-00
      first: the query's cost under the gate (it can run only where bazel runs, so a bazel test target vs a gate step)
      and whether external-repo labels count
-1074. **W2379** (landed) The wasm step hard-codes the positional repo name +_repo_rules3+codon and skips itself (fails
+1072. **W2379** (landed) The wasm step hard-codes the positional repo name +_repo_rules3+codon and skips itself (fails
    open) when the name moves
    - next: On github-00's PASS-SUBMIT of refs/review/W2379-v1 = e20ccec6: submit .claude/stack-W2379-v1.json frozen from
      .nemik-w2379-wt (the live gate_staged.sh already carries the same bytes, blob d77723f1), verify the landing,
      confirm the live gate script equals HEAD, then close the card; note on the card whether build_wasm.sh's logic
      should move into a typed tool (gcalculus W407), not done here
-1075. **W2380** (blocked) The live checkout carries unlanded work from earlier sessions: map each uncommitted file to
+1073. **W2380** (blocked) The live checkout carries unlanded work from earlier sessions: map each uncommitted file to
    its card and land or stash it
    - blocked on: W2728, W2729
    - next: STEP 1 (mine, first, no tool needed): make the FILE-TO-CARD MAPPING of the unlanded work in the main
@@ -8508,7 +8508,7 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      temporary index, with a batch mode over the mapping file; github-00 ruled the branch the ONLY namespace). STEP 3:
      land (presubmit on its branch, then the gate), hold (stays a branch cited on its card) or drop (a residue branch or
      tag cited on the card) each piece; the main checkout returns to trunk, clean. Warrant attached (host L176585).
-1076. **W2381** (blocked) Pin llc and wasm-ld as declared bazel inputs (a toolchain repository, like codon), so the
+1074. **W2381** (blocked) Pin llc and wasm-ld as declared bazel inputs (a toolchain repository, like codon), so the
    core.wasm step is hermetic and no host can lack them
    - blocked on: operator: decide whether a session may RUN llc and lld downloaded from the llvm-project release page (a
      public asset, sha256 6382de1c1a21...2534 matched the card's value, but that value was read from the same release
@@ -8518,23 +8518,23 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      CODON the pinned codon, also once with the host's LLVM, compare both core.wasm sha256 with the committed module's,
      record both on this card (a mismatch is a finding about reproducibility across LLVM builds, not a rebaseline), then
      remove the directory. On a no: remove the directory and drop the pin.
-1077. **W2382** (landed) The Containerfile solve step also skips with exit 3 and the gate goes on (a skipped check
+1075. **W2382** (landed) The Containerfile solve step also skips with exit 3 and the gate goes on (a skipped check
    reporting nothing wrong)
    - next: On github-00's PASS-SUBMIT of refs/review/W2382-v1 = 32bdcb23: submit .claude/stack-W2382-v1.json frozen from
      .nemik-w2382-wt (the live gate_staged.sh already carries the same bytes, blob 133a925f), verify the landing,
      confirm the live gate script equals HEAD
-1078. **W2388** (landed) image_solve.sh claims a pinned BuildKit frontend but uses the daemon's built-in dockerfile.v0:
+1076. **W2388** (landed) image_solve.sh claims a pinned BuildKit frontend but uses the daemon's built-in dockerfile.v0:
    pin it or drop the word
    - next: W2546's sensor now holds (foreign_owners in the venv): the comment-only fix at refs/review/w2388 65e2d33c
      rides the successor of the W2831 stack (it lowers no owed row); stage the merged tree 9299580e, cheap checks via
      bazel, presubmit, send github the tree line.
-1079. **W2389** (blocked) The nemik skill names no repo-relative path: an installed skill cannot read the repo, so each
+1077. **W2389** (blocked) The nemik skill names no repo-relative path: an installed skill cannot read the repo, so each
    pointer becomes inlined fact, a URL at a sha, or nothing
    - blocked on: W2387
    - next: Design note to the host (github-82 reachable; github-00 is not) with the ten pointers and the proposal (code
      pointers stay if the skill says they are repo paths; docs pointers inline or a URL at a sha); then build after
      W2387 releases tests/test_skill.py
-1080. **W2392** (blocked) A nemik-check shape warns on a ready card with no cost estimate, so the grooming route is
+1078. **W2392** (blocked) A nemik-check shape warns on a ready card with no cost estimate, so the grooming route is
    enforced, not assumed
    - blocked on: W2360
    - next: FROM github:W146 Q3 (the cost-less card is EXCLUDED from the value ranking and routed to grooming, L189510
@@ -8543,88 +8543,88 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      estimate lives). Reuse the existing no-manifest Warning's mechanism (the ready cards with no manifest row in
      nemik-check, ratchet in the declared count) rather than a second one; a SKILL.md row and the registry rows
      test_skill requires; a planted ready card without an estimate refused and one with it clear.
-1081. **W2403** (blocked) mikemol-commit's no-progress witness ended a doc-stack gate at rc 124 under load: find which
+1079. **W2403** (blocked) mikemol-commit's no-progress witness ended a doc-stack gate at rc 124 under load: find which
    wait it was, with mtools
    - blocked on: mtools
    - next: mtools (parked) answers the letter inbox/2026-11-22-nemik-commit-stall-witness-clock-spaced.md: which wait
      the doc gate was in, and the holder-attribution ask. Nemik side meanwhile: when a nemik submit stalls, check for a
      concurrent presubmit or bazel command on the same checkout before resubmitting, and do not run tools/presubmit.sh
      while a stack is gating.
-1082. **W2436** (blocked) Design: gate slots as a declared capacity the round schedules against, not false blocked_on
+1080. **W2436** (blocked) Design: gate slots as a declared capacity the round schedules against, not false blocked_on
    edges (operator, via github-00)
    - blocked on: W2437, W2438, W2439
    - next: Submit v3 as a docs stack (after W2407 and W2029); mint cards for the three builds: (1) witness observer
      input.commit_queue over every repo's --in-gate --json, test with a planted entry and an unreadable repo = UNKNOWN;
      (2) the derived column in nemik-rank --round; (3) tools/presubmit.sh takes claim:path:`<git` dir>/mtools/commit
      with a planted HELD_ENV nesting case.
-1083. **W2471** (blocked) The gate and the presubmit run the live checkout's tools/gate_staged.sh, so a change to the
+1081. **W2471** (blocked) The gate and the presubmit run the live checkout's tools/gate_staged.sh, so a change to the
    gate script needs an uncommitted live edit to be judged: run the committed script of the gated tree instead
    - blocked on: W2465
    - next: After W2465 lands: presubmit.sh takes the gated tree's own committed tools/gate_staged.sh (git show tree:path
      into a scratch file) and runs it with MIKEMOL_REAL_ROOT set; drop the W2372 refusal; a planted test in which the
      tree's script differs and is judged by its own bytes.
-1084. **W2472** (blocked) The commit gate (mikemol-commit, pre-commit hook) runs the frozen stack tree's own
+1082. **W2472** (blocked) The commit gate (mikemol-commit, pre-commit hook) runs the frozen stack tree's own
    tools/gate_staged.sh, so the presubmit and the commit gate cannot judge with different scripts
    - blocked on: mtools:W2883
    - next: Wait for mtools:W2883; until then the commit side keeps W2372's live-versus-tree refusal.
-1085. **W2473** (blocked) Mechanize debt reduction: for each owed ratchet find its mechanical classes and pay them in
+1083. **W2473** (blocked) Mechanize debt reduction: for each owed ratchet find its mechanical classes and pay them in
    bulk with a codemod, ordered by entries paid per codemod built (operator 2026-11-23)
    - blocked on: W2475, W2476
-1086. **W2481** (blocked) The committed .claude/settings.json hooks run the pinned install
+1084. **W2481** (blocked) The committed .claude/settings.json hooks run the pinned install
    (~/.local/share/luthen-tools/live/nemik/bin), not the checkout's .venv (operator 2026-11-23: nothing runs from a
    working tree)
    - blocked on: luthen-observability:W2936
    - next: Waits on luthen-observability:W2936 (the settings unit: a design step first, then a build card;
      refs/review/W2481-reference = 56124301 is recorded there as the content the rendered nemik settings must match).
-1087. **W2483** (blocked) ratchetseries judges a series ended against the repo's newest LANDED sample, so mtools can
+1085. **W2483** (blocked) ratchetseries judges a series ended against the repo's newest LANDED sample, so mtools can
    delete the unlabelled gate-time emit (mtools:W2884) without every series reading NO_END
    - blocked on: nemik:W2443
    - next: Waits on nemik:W2443 (series freshness): github-82's PASS condition is that NO_END series read unknown, and
      the cure is W2443, which must land BEFORE mtools:W2884 deletes the unlabelled rows. Rebased ref:
      refs/review/w2483-v2 20c7f28a (parent 86eb7e7c, old base); it needs a merge-tree onto main and a fresh gate then.
-1088. **W2484** (blocked) docs/gate-slots.md: the gate slots a host admits are DERIVED from per-resource pressure (PSI
+1086. **W2484** (blocked) docs/gate-slots.md: the gate slots a host admits are DERIVED from per-resource pressure (PSI
    some and full against a learned threshold), with the declared fixed capacity only as the fallback when pressure is
    unreadable
    - blocked on: github:W120
    - next: Wait for github's review of refs/review/w2484 58096d4d, then gate the doc and land after the paydown
-1089. **W2485** (blocked) nemik-akonadi-tasks gets a home outside a checkout (pinned via luthen's W2937, or a host-only
+1087. **W2485** (blocked) nemik-akonadi-tasks gets a home outside a checkout (pinned via luthen's W2937, or a host-only
    install path the skill names), since it exists only in a checkout's build/
    - blocked on: luthen-observability:W2937
    - next: Waits on luthen's pinned-gaps card W2937 (pin nemik-akonadi-tasks) or a decision to name a host-only install
      path in the skill; it is a C++ binary built by setup.sh, not part of the pinned Python install.
-1090. **W2486** (landed) test_skill refuses every checkout-path form (the absolute /home/mikemol/github/nemik/ form, the
+1088. **W2486** (landed) test_skill refuses every checkout-path form (the absolute /home/mikemol/github/nemik/ form, the
    HOME form, build/ paths) and catches bare unbackticked tool names
    - next: Built refs/review/w2486-main 94173be0 (tree 4fd4026c, on main 4ffe0b22; carries W2482 too). Not gated: bazel
      test //:test_skill //:test_nemik_src //:test_ruff_ratchet //:test_mypy_ratchet after the carrier gate ends; host
      change-review applies (the skill is linked into the user skills dir); ask github for a word on the tree; rides a
      stack that lowers an owed row.
-1091. **W2487** (blocked) A check compares tests/pinned-nemik-bin.txt with the pin when the pin moves (the repin path),
+1089. **W2487** (blocked) A check compares tests/pinned-nemik-bin.txt with the pin when the pin moves (the repin path),
    so the fixture of the pinned bin's listing cannot go stale
    - blocked on: W2482
    - next: When W2482 lands (or its fixture is cut onto main) and luthen has said what a repin emits: write the check
      where the repin runs, or against the record it leaves, with a planted stale listing as its red control.
-1092. **W2491** (blocked) Stored retros R1 to R21 hold their content under a nested retros key (fixpoint, subtracted_set
+1090. **W2491** (blocked) Stored retros R1 to R21 hold their content under a nested retros key (fixpoint, subtracted_set
    wrappers) that no retro view renders: --retros prints their ids only
    - blocked on: nemik:W2384
    - next: in a worktree off main: write the R2 fixture and a failing test for --retros rendering rows tagged legacy,
      then the read-only renderer; it rides the W2384 paydown stack
-1093. **W2503** (blocked) mtools hooks/ratchet_pace.py stack_reason admits only a stack whose diff LOWERS an owed key's
+1091. **W2503** (blocked) mtools hooks/ratchet_pace.py stack_reason admits only a stack whose diff LOWERS an owed key's
    value, not any stack that touches an owed ratchet file (github-82, 2026-11-25)
    - blocked on: mtools:W3482
    - next: Wait for mtools:W3482, then plant a non-lowering stack and see it refused
-1094. **W2504** (blocked) mtools hooks/admission.py: repin_admission (clause R, a repin-only stack admitted past the
+1092. **W2504** (blocked) mtools hooks/admission.py: repin_admission (clause R, a repin-only stack admitted past the
    pace with an Admission mark) is promised by the module docstring and not built at HEAD
    - blocked on: mtools
    - next: Send mtools a letter: admission.py's docstring promises clause R (repin_admission) and the function is not in
      the file at HEAD; build it or amend the docstring. Cite nemik:W2504.
-1095. **W2508** (blocked) A card that takes three or more attempts to advance is flagged loudly in nemik-check,
+1093. **W2508** (blocked) A card that takes three or more attempts to advance is flagged loudly in nemik-check,
    nemik-operator and nemik-metrics
    - blocked on: mtools
    - next: Operator ask 2026-11-26 (via github-82): more than two attempts to advance means a process problem. Wait for
      mtools' typed attempt-row format (cite its card when sent). Then: nemik-check Warning for any card with 3+ attempt
      rows naming the reasons; nemik-operator surfaces them; nemik-metrics exports attempts-per-advance fleet-wide. Build
      on a ref while the paydown waits.
-1096. **W2511** (blocked) nemik-check --repo X costs a full fleet run, so the SessionStart hook times out at 60 s
+1094. **W2511** (blocked) nemik-check --repo X costs a full fleet run, so the SessionStart hook times out at 60 s
    - blocked on: W2787, W2788, W2789, W2790
    - next: Per github-82: do not raise the 60 s hook budget; make the check's work follow what changed: cache each
      queue's check result by that queue file's blob id, so an unchanged queue costs nothing and --repo X reads only X's
@@ -8632,7 +8632,7 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      wall 345.9 s, CPU 328.2 s, 5 Warning rows; bare nemik-check exit 1, 6903 lines, 6 repos violate; --help 0.48 s.
      First find where the per-repo read builds the whole fleet (survey, cones, shapes), then add the per-queue blob-id
      cache, then re-measure against the 60 s budget.
-1097. **W2520** (blocked) Operator warrants on a card count as demand the ranker reads, each restatement adding, shown
+1095. **W2520** (blocked) Operator warrants on a card count as demand the ranker reads, each restatement adding, shown
    in nemik-rank's explanation
    - blocked on: mtools:W2912
    - next: Gap (luthen-observability via github-82, 2026-11-26): the WV:1 vector has no field for the operator asking
@@ -8643,19 +8643,19 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      rank-weights.toml (not a hand weight), add it where weights.operator already adds, show 'operator warrants: N
      (uuids)' in nemik-rank's explanation; decide whether the ranker re-verifies with mikemol-transcriptstruct --verify
      or trusts the stamp made at --warrant time. Waits behind the paydown stack.
-1098. **W2524** (blocked) One ruff and mypy config read by both the edit hook and the gate, with a test that fails if
+1096. **W2524** (blocked) One ruff and mypy config read by both the edit hook and the gate, with a test that fails if
    they diverge
    - blocked on: nemik:W2384
    - next: Wait for mtools' card number for a pycheck option that reads the house ruff and mypy config, then make the
      house files the single source and add the divergence test
-1099. **W2528** (blocked) Unify the two hand-written Codon CLI parsers (ask_cli, work) with nemik.flags: one reader with
+1097. **W2528** (blocked) Unify the two hand-written Codon CLI parsers (ask_cli, work) with nemik.flags: one reader with
    the unique-prefix long options and -h they have, then delete the duplicates
    - blocked on: nemik:W2384
    - next: Wait for the md127 slot (paydown stack verdict). Then in a worktree from main add flags.read with the four
      closures above, tests replaying every case of test_ask_cli and test_work parse against it, port ask_cli and work,
      probe-compile both under the pinned Codon, delete the duplicates; census must not gain a row. Submit only after the
      paydown lands.
-1100. **W2530** (blocked) CheckableNextStepShape's remedy stops telling a ready card to add --witness, which the
+1098. **W2530** (blocked) CheckableNextStepShape's remedy stops telling a ready card to add --witness, which the
    writer's check refuses
    - blocked on: nemik:W2384
    - next: Reword the sh:message of CheckableNextStepShape (shapes.ttl 128-145) and its row in the nemik skill (line
@@ -8663,18 +8663,18 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      EditDeclaredShape); a measurement goes on a separate witness card blocked on nemik-witnesses, never --witness on
      the worked card (the pinned writer's --check, check.py witnessed_live, refuses it). Test: no remedy text of either
      shape suggests --witness for a ready card; tests/test_skill.py keeps the skill row current.
-1101. **W2533** (blocked) nemik-pins' --max-behind is a Limit (given, value), not an int or None
+1099. **W2533** (blocked) nemik-pins' --max-behind is a Limit (given, value), not an int or None
    - blocked on: nemik:W2384
    - next: Replace pins.Command.max_behind's int | None (a maybe-result inherited from argparse's default=None, which
      meant no limit) with a two-part Limit (given: bool, value: int) or a separate switch, update main's 'if
      args.max_behind is not None' and the tests; same review as W1874 (github-82 accepted the field as it stands there
      and asked for this card).
-1102. **W2538** (blocked) Drain nemik.marks.epoch_seconds and the writer's UTC stamp format into a Codon-safe mikemol.*
+1100. **W2538** (blocked) Drain nemik.marks.epoch_seconds and the writer's UTC stamp format into a Codon-safe mikemol.*
    module (mtools:W1344's boundary), then import it
    - blocked on: mtools:W1344
    - next: When mtools:W1344 names the module: send the function, its differential tests and the stamp format; then
      replace nemik.marks.epoch_seconds and realize._STAMP by imports and delete the local copy.
-1103. **W2543** (blocked) One source for the ruff scope that test_ruff_ratchet and gate_staged both read, and a test
+1101. **W2543** (blocked) One source for the ruff scope that test_ruff_ratchet and gate_staged both read, and a test
    that they agree: gate_staged's ratchet reads checks/ and the test does not, so a test-green tree failed at the gate
    on a 101-character comment (github-82, the W2524/W2920 class)
    - blocked on: nemik:W2384
@@ -8683,36 +8683,36 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      check) so the test root holds what the gate's root holds, then an agreement test comparing the two file sets. Check
      first what pycheck lists as its scope (read pycheck_cli at a published mtools sha). The stack lowers no owed row,
      so it waits for nemik:W2546's sensor.
-1104. **W2544** (blocked) index.Scope.__exit__ takes (kind, error, trace: object), which the pinned Codon cannot call
+1102. **W2544** (blocked) index.Scope.__exit__ takes (kind, error, trace: object), which the pinned Codon cannot call
    (it calls __exit__ with no arguments): give it *args: object with the same docstring note as salience.MemoAudits, and
    probe it under the pinned Codon (github-82, 2026-11-26)
    - blocked on: nemik:W2384
    - next: Edit src/nemik/index.py: Scope.__exit__(self, *args: object) -> None with the docstring note; tests unchanged
      (they call it through with); probe a with Scope() block under the pinned Codon; ride the next src stack.
-1105. **W2545** (landed) Pay down src/nemik/data/retro-handoff-baseline.json: supersede one baselined nemik retro
+1103. **W2545** (landed) Pay down src/nemik/data/retro-handoff-baseline.json: supersede one baselined nemik retro
    (R23-R65) through a reviewer-authored handoff, then drop its id with the baseline tool
    - next: After unpark: read the stack-6 submit's output (task b0si6vgc1); if it landed, record the sha on W1897,
      W1919, W1843, W2545, W2026; if refused, resubmit from the freeze worktree .nemik-wn1s-wt (tree 47f2ddde).
-1106. **W2546** (landed) Attribute a baseline's required fall to the repos its ids name: the paydown guard counted the
+1104. **W2546** (landed) Attribute a baseline's required fall to the repos its ids name: the paydown guard counted the
    sustain baseline's nine ids (github's and luthen-observability's retros) as nemik's required fall, so nemik's src
    stacks were refused for debt nemik cannot pay (github-82, 2026-11-26)
-1107. **W2552** (landed) Judge only live retros in the sustain and handoff-probe shapes: a retro any retro supersedes by
+1105. **W2552** (landed) Judge only live retros in the sustain and handoff-probe shapes: a retro any retro supersedes by
    its full id is history, not judged (github-82)
    - next: Edge-form design sent to github-82 for OK (retroingest supersedes as a node edge, both clauses read ?other
      supersedes ?r / ?r handoff $this, restated tests plus an incremental-equals-fresh witness per clause run red
      against the string form first). On OK: build in the live tree, review ref from a fresh worktree, bazel test the two
      targets. The submit stays blocked on W2559 and mtools:W2937 (guard).
-1108. **W2553** (blocked) wake, nemik-operator and stale readers show a parked session as PARKED, not stale or a wake
+1106. **W2553** (blocked) wake, nemik-operator and stale readers show a parked session as PARKED, not stale or a wake
    candidate (github:W163 item 3)
    - blocked on: nemik:W2384
    - next: Do what the title says: wake, nemik-operator and stale readers show a parked session as PARKED, not stale or
      a wake candidate (github:W163 item 3)
-1109. **W2554** (blocked) claim observer for nemik-witnesses: a card can wait on the fact a peer's card claims mine,
+1107. **W2554** (blocked) claim observer for nemik-witnesses: a card can wait on the fact a peer's card claims mine,
    read from committed objects or refs/paths-forward/live
    - blocked on: nemik:W2384
    - next: Do what the title says: claim observer for nemik-witnesses: a card can wait on the fact a peer's card claims
      mine, read from committed objects or refs/paths-forward/live
-1110. **W2559** (blocked) Baseline tools and the guard read each queue as a committed object at a named sha and the
+1108. **W2559** (blocked) Baseline tools and the guard read each queue as a committed object at a named sha and the
    shapes from the pinned install, never a working tree or a symlink into src
    - blocked on: nemik:W2384
    - next: Design first: where nemik.check._read_queues, probe_violators and the two baseline tools take their queue
@@ -8720,7 +8720,7 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      where shapes() reads shapes.ttl (the installed file, not a symlink). Witness: two runs at the same shas print
      byte-identical drop sets, and a third run after a planted queue write in a working tree prints the same set. Send
      the design to github-82 before building.
-1111. **W2562** (blocked) pre-commit runs the INDEX's tools/gate_staged.sh and tools/nemik_src.py, not the working
+1109. **W2562** (blocked) pre-commit runs the INDEX's tools/gate_staged.sh and tools/nemik_src.py, not the working
    copy's (skills:W131)
    - blocked on: nemik:W2384
    - next: At source: .githooks/pre-commit line 97 execs $real_root/tools/gate_staged.sh (real_root is the working
@@ -8730,41 +8730,41 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      same for nemik_src.py. Witness: a temp repo whose index and working copy hold different gate scripts, showing the
      staged one runs on every route (isolated or plain git commit). Take mtools' shared helper if it lands first. Design
      to github-82 before building.
-1112. **W2563** (landed) Every write-once retro shape judges only live retros, so any failing retro is paid by
+1110. **W2563** (landed) Every write-once retro shape judges only live retros, so any failing retro is paid by
    supersession, or record per shape why not
-1113. **W2566** (blocked) nemik-rank puts a ready umbrella whose evidence names a review ref or PASS-SUBMIT in its own
+1111. **W2566** (blocked) nemik-rank puts a ready umbrella whose evidence names a review ref or PASS-SUBMIT in its own
    lane ahead of its children, and --check names it
    - blocked on: nemik:W2384
    - next: Build per the step text once nemik:W2384's paydown lets a src stack past ratchet_pace.stack_reason (same
      block as W2543, W2544, W2553).
-1114. **W2569** (blocked) paperkit's .claude/paths-forward.json is untracked in git, so no reader can read it as a
+1112. **W2569** (blocked) paperkit's .claude/paths-forward.json is untracked in git, so no reader can read it as a
    committed object (a baseline measure falls back to its live file)
    - blocked on: paperkit
-1115. **W2570** (blocked) gabion's .claude/paths-forward.json is untracked in git, so no reader can read it as a
+1113. **W2570** (blocked) gabion's .claude/paths-forward.json is untracked in git, so no reader can read it as a
    committed object (a baseline measure falls back to its live file)
    - blocked on: gabion
-1116. **W2571** (blocked) mikemol-wheel and mikemol-repin spell the local version differently (+g`<sha>` against
+1114. **W2571** (blocked) mikemol-wheel and mikemol-repin spell the local version differently (+g`<sha>` against
    +`<sha>`), so their wheels cannot digest-match
    - blocked on: mtools:W2986
-1117. **W2572** (blocked) mikemol-transcriptstruct needs a mode pairing each tool_use with its tool_result, so a
+1115. **W2572** (blocked) mikemol-transcriptstruct needs a mode pairing each tool_use with its tool_result, so a
    reviewer can tell an executed change from a refused attempt
    - blocked on: mtools:W2994
-1118. **W2573** (blocked) nemik-static prints USAGE and exits 0 for -h and --help as argparse did, and a test pins
+1116. **W2573** (blocked) nemik-static prints USAGE and exits 0 for -h and --help as argparse did, and a test pins
    repeated flags as last-wins
    - blocked on: nemik:W2384
    - next: Submit once nemik:W2384's paydown lets a stack that touches no owed ratchet file past
      ratchet_pace.stack_reason; the build is in its worktree ref.
-1119. **W2576** (blocked) exportv2 judges an export fresh by its content, not its mtime, so a queue save that changes no
+1117. **W2576** (blocked) exportv2 judges an export fresh by its content, not its mtime, so a queue save that changes no
    projection leaves it trusted
    - blocked on: nemik:W2384
    - next: Build per the step text once nemik:W2384's paydown lets a stack past ratchet_pace.stack_reason; its manifest
      src/nemik/exportv2.py is not an owed ratchet file (W2384 evidence, door lines 299-304).
-1120. **W2577** (blocked) nemik-pins gains a bazel census mode: per repo USES bazel, PINNED by .bazelversion and its
+1118. **W2577** (blocked) nemik-pins gains a bazel census mode: per repo USES bazel, PINNED by .bazelversion and its
    value, non-zero for an unpinned user, UNREAD for no default ref
    - blocked on: nemik-witnesses
    - next: Send github-67 refs/review/w2577-main4 25c6f44b for a carrier word; then, when the slot is free, one bazel
      run of test_pins_bazel test_nemik_src test_codon_census both ratchets test_architecture on that ref
-1121. **W2582** (blocked) mtools pycheck lints at the 3.14 floor and formats at 3.13, so a Codon-compatible class can
+1119. **W2582** (blocked) mtools pycheck lints at the 3.14 floor and formats at 3.13, so a Codon-compatible class can
    name its own type unquoted
    - blocked on: mtools:W3007
    - next: After github-82 rules on W2581: send mtools the measured case. pycheck passes one --config to ruff check
@@ -8774,7 +8774,7 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      floor makes valid (ruff 0.16.10: 2 errors at py313, none at py314, probed on a scratch file). Ask: lint at the
      floor and format at 3.13 (two flags or two configs). Witness: a scratch class with an unquoted self-referencing
      operator method passes the edit hook with no ignore, and a tuple except is not rewritten.
-1122. **W2589** (blocked) Raise cachestore MAX_BYTES from 48 MiB toward BOUND_BYTES only when the series
+1120. **W2589** (blocked) Raise cachestore MAX_BYTES from 48 MiB toward BOUND_BYTES only when the series
    nemik_cache_save_bytes and nemik_cache_parse_peak_bytes show the parse expansion across real files (github:W188)
    - blocked on: W2081
    - next: After W2081 lands and the first real builds have published both gauges: read nemik_cache_parse_peak_bytes
@@ -8784,70 +8784,70 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      (the drift test tests/test_cache_cap.py already guards the limit and requires MAX_BYTES to stay at or under
      BOUND_BYTES); if a ratio exceeds EXPANSION, raise EXPANSION and recompute. Witness: the ratio series across at
      least a dozen real builds, in the evidence.
-1123. **W2597** (blocked) Publish the head landing sha and the window's landing count with each pace reading, so two
+1121. **W2597** (blocked) Publish the head landing sha and the window's landing count with each pace reading, so two
    readings that straddle a landing are knowable (nemik:W2596)
    - blocked on: github:W120
    - next: stack W2597 (manifest pacerun.py, pacewrite.py, pacepublish.py plus one bzl line): shared-file check, then
      github's carrier word on refs/wip/w2597 b5c66c62; the host caller then calls pace_judged and pace_document_landed
-1124. **W2602** (landed) Replace the 13 dataclass classes in projection, history, score, rank, cards and salience with
+1122. **W2602** (landed) Replace the 13 dataclass classes in projection, history, score, rank, cards and salience with
    plain classes, the form flow took in W2187
    - next: After nemik:W2843 prints the census's current texts, pick the modules among cards, rank, projection, history,
      salience, score whose only wall is the dataclass one, and convert those first per the step text (their baseline
      entries then fall, which is a real codon-baseline.json paydown). score and history still wait on mtools:W3007 for
      the forward-reference part.
-1125. **W2603** (blocked) A wall moved into a CPython-only shim is counted: a declared shim list with the reason each is
+1123. **W2603** (blocked) A wall moved into a CPython-only shim is counted: a declared shim list with the reason each is
    not compiled, which the census probes and the incidence tool counts (R489)
    - blocked on: nemik:W2840
    - next: Release condition: the operator answers the lower-ranked item on nemik:W2840 (birth of a shim-wall ratchet,
      options A, B, C). On A, read ratchets.json and rebaselines.json for the birth record, then build per the host's
      five conditions on this card. Nothing to build before that.
-1126. **W2608** (blocked) Drain tracker.parse_tree into jsonparse behind a compatibility view, if the Codon timing of
+1124. **W2608** (blocked) Drain tracker.parse_tree into jsonparse behind a compatibility view, if the Codon timing of
    W2141 shows the gap gone
    - blocked on: nemik:W2839
    - next: Blocked on W2141 no longer: the Codon timing is in. Profile jsonparse.parse under the pinned Codon on
      prefixes of the live queue at 100 KB steps, find the quadratic construct, fix it, re-measure with the W2141 probe;
      then drain tracker.parse_tree onto jsonarena one reader at a time (12 modules) only if jsonparse is within about 2x
      of parse_tree natively
-1127. **W2610** (blocked) nemik-work and nemik-ask fail in the deployed pod: tempfile.gettempdir finds no writable
+1125. **W2610** (blocked) nemik-work and nemik-ask fail in the deployed pod: tempfile.gettempdir finds no writable
    temporary directory in work_cli env()
    - blocked on: nemik:W2839
    - next: After W2839 lands and the pace owes nothing: cut the rebase (merge-tree tree 567923308130 onto main), run its
      six targets in a worktree, send github the tree line, submit
-1128. **W2611** (landed) The deployed pod runs nemik from an editable install, not the built venv (nemik-collapse prints
+1126. **W2611** (landed) The deployed pod runs nemik from an editable install, not the built venv (nemik-collapse prints
    the warning)
    - next: Run the targets (test_interpreter_floor, test_ruff_ratchet, test_nemik_src, test_test_inputs) on the worktree
      after W2090's gate returns, quote the Executed line, write .nemik-stacks/w2611.json, submit; then read the pod's
      nemik-collapse once the image rolls
-1129. **W2612** (blocked) The gauge nemik_round_refused_queues: the count of queue files the survey enumerated and
+1127. **W2612** (blocked) The gauge nemik_round_refused_queues: the count of queue files the survey enumerated and
    refused, with a freshness alert (host ruling on W2592 v4)
    - blocked on: luthen-observability:W3142, W2592
    - next: After W2592 lands: build as decided above; tell luthen-observability the landing sha and the first run
      carrying the line
-1130. **W2615** (blocked) A stated wait that is not an edge: flag a card whose next step or evidence says it waits on a
+1128. **W2615** (blocked) A stated wait that is not an edge: flag a card whose next step or evidence says it waits on a
    ref that its blocked_on does not carry (github:R485, luthen-observability:W3088)
    - blocked on: github:W120
    - next: stack refs/wip/w2598-w2599-w2615 8d6788be (the matcher src/nemik/unedgedwait.py is in it, green in
      b6rpfkoo5), then half 1's check rule and the census count; the census needs every open card's next step and
      evidence text, which no writer mode prints in bulk (--queue prints titles only), so it wants a mode or a read
      through --show per card
-1131. **W2616** (blocked) nemik-check proposes an A-card for a cross-repo ratchet impasse: a CrossRepoImpasse Warning
+1129. **W2616** (blocked) nemik-check proposes an A-card for a cross-repo ratchet impasse: a CrossRepoImpasse Warning
    per repo and behind ratchet, from the pace row, the paydown cards and their blocked_on closure (W2177 design)
    - blocked on: W2851, W2852, W2853
    - next: Worktree off main, write tests/test_impasse.py with a planted fleet (repo A behind a ratchet, its one paydown
      card blocked_on B:W`<n>`), red, then the finding in check.py after _sla_findings
-1132. **W2621** (blocked) Triage the 124 worktrees whose work now sits on refs/wip/*: per worktree, find its card, say
+1130. **W2621** (blocked) Triage the 124 worktrees whose work now sits on refs/wip/*: per worktree, find its card, say
    landed, live or dead from the refs, and remove a worktree only when its ref is checked
    - blocked on: github:W242
    - next: When github:W242 ships: wire this repo's .githooks to it, confirm refs/wip/* and refs/review/* appear on
      nemik-private (read back with gh api or git ls-remote private), and report the counts
-1133. **W2631** (blocked) nemik-inbound crashes with ValueError: zip() argument 2 is longer than argument 1 at
+1131. **W2631** (blocked) nemik-inbound crashes with ValueError: zip() argument 2 is longer than argument 1 at
    blocks_cli.py:158 (zip(live, claims, strict=True)) after printing 67 rows, so its UNCLAIMED letters are never all
    listed
    - blocked on: nemik:W2476
    - next: After W2476's gate verdict: re-read the pace, run the 8 targets in .nemik-w2631b-wt, write
      .nemik-stacks/w2631.json (paths: src/nemik/blocks_cli.py, src/nemik/letters.py, tests/test_blocks_cli_claims.py,
      bazel/nemik_tests.bzl) and submit
-1134. **W2635** (blocked) Run the layer instrument on luthen at a published sha and store each displaced card with the
+1132. **W2635** (blocked) Run the layer instrument on luthen at a published sha and store each displaced card with the
    layer that placed it
    - blocked on: W2639
    - next: After W2639 (nemik-rank --layers/--fibre): run it on luthen-observability at a published sha, store on this
@@ -8855,13 +8855,13 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      layer is salience. Witness: the shared count of composed and salience top 20 rises above the measured 0 of 20 after
      the named tag and edge fixes. NOT the old-versus-flow pair count, which measures split against retired unsplit
      demand plus wait age (github:W276, row D1).
-1135. **W2636** (blocked) nemik-check names a repo whose working set meets or exceeds its round width, so the round has
+1133. **W2636** (blocked) nemik-check names a repo whose working set meets or exceeds its round width, so the round has
    no ready fill
    - blocked on: W2857, W2858
    - next: Add check._no_fill_findings(round_text, merged, by_repo) (sizes from roundfile.round_sizes, working per repo
      from merged.subjects(OSLC_CM.state, NEMIK.Working), stats rows to roundfile.no_fill_findings, Warning rows), the
      --round-file option, planted-fleet test, wire after _sla_findings
-1136. **W2637** (blocked) nemik-check names a card that edits rank-weights, bands or the compose path with no warrant
+1134. **W2637** (blocked) nemik-check names a card that edits rank-weights, bands or the compose path with no warrant
    and no layer reading
    - blocked on: nemik:W2476
    - next: A manifest-keyed finding (not an instruction row): a nemik-check Warning on an open card whose manifest holds
@@ -8869,53 +8869,53 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      (the UnwarrantedRulingShape pattern) and no layer-instrument reading (W2639) showing which edge or state cannot
      express the need. A choice between designs is not an operator ask (docs/rank-from-the-vector.md:82-84); 'their
      recorded words found first' stays as the half that holds.
-1137. **W2638** (blocked) nemik-check warns on a card with three judged review rounds and no loop retro since (host law
+1135. **W2638** (blocked) nemik-check warns on a card with three judged review rounds and no loop retro since (host law
    \2)
    - blocked on: nemik:W2861
    - next: Design first, to github-82: count a card's judged review rounds from the host queue's R rows that name the
      card (nemik reads that queue already), not from verdict files (four files for six drafts, github:W276 D4), and warn
      when three are judged with no loop retro after the third; then the nemik-check Warning with a planted test.
-1138. **W2640** (blocked) nemik-check names a hold written as edges: many cards older than their one young blocker, set
+1136. **W2640** (blocked) nemik-check names a hold written as edges: many cards older than their one young blocker, set
    blocked on it in one act
    - blocked on: nemik:W2861
    - next: Add a shape or a check that names a hold written as edges: cards each older than their one blocker, set
      blocked on it in one ledger act (the host's note defect 1: 44 mtools cards on W2944). Planted test: 5 old cards
      blocked on one young card, a Warning names them; a card blocked on an old card does not.
-1139. **W2641** (blocked) nemik-check names an owner tag band with nothing behind it: an open velocity or gate-repair
+1137. **W2641** (blocked) nemik-check names an owner tag band with nothing behind it: an open velocity or gate-repair
    card no open card waits on
    - blocked on: nemik:W2861
    - next: Add a check that names an open card tagged velocity or gate-repair that no open card waits on and none
      enables (luthen-observability has 16, holding composed places 1 to 16 at salience 0). Reads the edges, not the band
      name. Planted test; run on luthen at a published sha.
-1140. **W2642** (blocked) nemik-check names a card whose evidence says it landed while it is still open and still a
+1138. **W2642** (blocked) nemik-check names a card whose evidence says it landed while it is still open and still a
    prerequisite
    - blocked on: nemik:W2861
    - next: Add a check that names a card whose evidence says it landed or is done while its state is still open and
      another open card still waits on it (luthen-observability:W2544, the host's note defect 5). Planted test.
-1141. **W2643** (blocked) nemik-rank ranks a past git state: --root takes a commit, so a before-and-after of an edge
+1139. **W2643** (blocked) nemik-rank ranks a past git state: --root takes a commit, so a before-and-after of an edge
    edit can be measured
    - blocked on: nemik:W2861
    - next: Let nemik-rank read a past git state: --root names a commit (or an export of one) so the same fibre can be
      read before and after an edge edit, as the host's open question 3 needs (W2551's 4.7 to 2.31). Design to github-82
      first: reuse nemik-export/replica output or read queues through git objects.
-1142. **W2644** (blocked) Land the salience model note in nemik as a doc with its code citations pinned by a test, so a
+1140. **W2644** (blocked) Land the salience model note in nemik as a doc with its code citations pinned by a test, so a
    session reads it before designing a ranking change
    - blocked on: nemik:W2476
    - next: Land the host's model note (note-salience-model-2026-11-28.md) in nemik as docs/salience-model.md, with every
      code citation file:line pinned by a test (like test_skill pins rows), and a pointer from skills/nemik/SKILL.md and
      docs/rank-from-the-vector.md. Correct its dated figures against the live graph first.
-1143. **W2645** (blocked) The round as an unpinned forecast: publish the NEXT set (best width ready cards) beside the
+1141. **W2645** (blocked) The round as an unpinned forecast: publish the NEXT set (best width ready cards) beside the
    working cards, so the forecast can miss
    - blocked on: github:W120
    - next: Publish the round as an unpinned forecast: per repo the NEXT set (the best width ready cards by rank,
      whatever the inventory) beside the working cards with their own rank places, so the forecast can miss. Design first
      to github-82 (E1); the committer half (a tombstone line when working exceeds width) goes to mtools (E2).
-1144. **W2646** (blocked) Design: an out-of-spec deviation as a demand source (the operator's L274602), read from
+1142. **W2646** (blocked) Design: an out-of-spec deviation as a demand source (the operator's L274602), read from
    gcalculus's bridge and balance solve, no tier and no weight
    - blocked on: nemik-witnesses
    - next: The doc is not on main: carry docs/deviation-demand.md from refs/wip/w2646 in the next stack that has a free
      slot. W3015 to W3017 hold the build.
-1145. **W2649** (blocked) A check names an open gate-repair card for which no open gate card exists in the repo, or the
+1143. **W2649** (blocked) A check names an open gate-repair card for which no open gate card exists in the repo, or the
    peer repo it names, to witness it (the gate-red check)
    - blocked on: W2326
    - next: From github-82's review of w2355 and w2356 (row 3-CHECKABLE): the rule 'a card earns gate-repair when landing
@@ -8926,7 +8926,7 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      nemik:W2641 is a DIFFERENT test (a tag no card waits on and none enables) and a false tag with a chain behind it
      passes it. Needs the typed fact first: W2326 blocked on mtools:W3144; write the check shape once that fact exists,
      with a planted red.
-1146. **W2656** (blocked) Gate-repair text residue from github-82's r3 review: the event is best effort, four survivors
+1144. **W2656** (blocked) Gate-repair text residue from github-82's r3 review: the event is best effort, four survivors
    outside the held span, the test docstring claims more than it holds
    - blocked on: W2355
    - next: From github-82's SUBMIT of refs/review/w2355-w2356-r3 064d61cc (change-nemik-W2355-W2356-r3-warm.json),
@@ -8940,7 +8940,7 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      span covers: say what is held. The ported driver is
      /var/tmp/claude-1000/-home-mikemol-github/695f3e0a-d36f-4080-9c67-7548978cd99e/scratchpad/w2355r2/tools/mutate3.py.
      Waits for the r3 landing so it edits the landed text, then its own ref.
-1147. **W2657** (blocked) Each tool-behaviour sentence of the gate-repair paragraph is bound to a probe of the tool, so
+1145. **W2657** (blocked) Each tool-behaviour sentence of the gate-repair paragraph is bound to a probe of the tool, so
    two equal copies are also true
    - blocked on: W2356
    - next: From github-82's cold review of refs/review/w2355-w2356-r3 (change-nemik-W2355-W2356-r3-cold.json, row root):
@@ -8952,7 +8952,7 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      then holds the copies, the probes hold the claims. A sentence that names a peer card (mtools:W3147, W3150) cites a
      quote of its evidence in the test, not a number from memory. Builds after the r4 of nemik:W2355 and W2356 lands,
      behind the incident W2647.
-1148. **W2658** (landed) nemik-rank --item loads the bands without the behind-ratchet set, so a paydown card ranked in
+1146. **W2658** (landed) nemik-rank --item loads the bands without the behind-ratchet set, so a paydown card ranked in
    velocity prints its vector band
    - next: From github-82's cold review of nemik:W2355 r3 (adjacent defect): rank.py's _report_item loads the bands with
      load_bands() alone (rank.py:889 at r3's base) where _rows builds them with
@@ -8961,187 +8961,187 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      layers.py docstring states). Fix: --item takes the same bands as the rank, with a planted test of a paydown card
      that prints 'pays down `<file>`, which is behind'. The gate-repair skill paragraph sends readers to --item, so this
      is what makes that sentence true for a paydown card.
-1149. **W2659** (blocked) Pin the git that nemik's trailer parser runs (a named bazel input) and drain the scrubbed-git
+1147. **W2659** (blocked) Pin the git that nemik's trailer parser runs (a named bazel input) and drain the scrubbed-git
    helper into a shared dist: github-82 host reading on W2358
    - blocked on: skills:W87
    - next: Read mtools' and skills' published shas through git objects for skills:W87's scrubbed-git helper (git ls-tree
      and git show at the published ref, never their working tree); if it has shipped in a dist, record which, else block
      this card on skills:W87 by citation. Then declare git as a named bazel input for //:test_closes.
-1150. **W2668** (blocked) W2204 follow-up: run each of the five standing-rule hook programs with a payload it allows so
+1148. **W2668** (blocked) W2204 follow-up: run each of the five standing-rule hook programs with a payload it allows so
    a launcher that cannot import is caught, and refuse '|| true' on a wired command (github:W238 rows 8 and survivors)
    - blocked on: nemik:W2204
-1151. **W2669** (blocked) W2196 follow-up before W2162: main() is run(*readings()) with readings() tested equal to the
+1149. **W2669** (blocked) W2196 follow-up before W2162: main() is run(*readings()) with readings() tested equal to the
    live three, and the source-reading test's docstring says what it checks (github:W227)
    - blocked on: nemik:W2196
-1152. **W2675** (blocked) W2660 tests: tools/wip_snapshot.py held by planted git repositories (mid-revert, HEAD moving,
+1150. **W2675** (blocked) W2660 tests: tools/wip_snapshot.py held by planted git repositories (mid-revert, HEAD moving,
    untracked and ignored, submodule, newline path, rerun) and a bazel target, gated green (github:W309)
    - blocked on: github:W120
    - next: after luthen's end: the sandbox-git probe (hermeticity-in-bazel form 1: a throwaway py_test printing
      shutil.which git and a git init under TEST_TMPDIR), then bazel test //:test_wip_snapshot on a worktree of
      refs/wip/w2675 52a552ff, a mutant run on a committed ref, and a stack behind the W2670 chain with the same
      codon-walls.json touch (the chain's rider admits it)
-1153. **W2680** (blocked) W2610 review follow-ups: a tombstone not the empty set from in_gate under no temp, a dry-run
+1151. **W2680** (blocked) W2610 review follow-ups: a tombstone not the empty set from in_gate under no temp, a dry-run
    test, the cause named, other tempfile uses judged (github:W212)
    - blocked on: github:W120
    - next: needs a bazel run (test_work_cli and the ratchets), which waits for github-67 to name nemik in the one-gate
      order; then build the tombstone in work_cli.in_gate, the dry-run assertion, and the other tempfile judgments from
      the card's follow-ups
-1154. **W2682** (blocked) mtools:W2799 occurrence: the round check's printed remedy asks a session to take 117 cards
+1152. **W2682** (blocked) mtools:W2799 occurrence: the round check's printed remedy asks a session to take 117 cards
    working, which cannot be followed at that scale
    - blocked on: mtools:W2799
    - next: mtools owns the round check's printed remedy (hooks round_check): an occurrence report only, so nothing to
      build in nemik. Lift when mtools:W2799 lands and this tick-open shows the remedy no longer asks for 117 working
      cards, or drop with that reading.
-1155. **W2687** (blocked) Design: ratchet set members addressable as cards with derived blockers, so cross-repo ratchet
+1153. **W2687** (blocked) Design: ratchet set members addressable as cards with derived blockers, so cross-repo ratchet
    demand reaches the rank
    - blocked on: W3018, W3019, W3020, W3021
    - next: Work W3018: a reader that lists codon-baseline.json's members with their stripped first error, one file and
      one test, then read codon-walls.json and the mypy debt file for W3021.
-1156. **W2688** (blocked) score: remove its own two Codon walls (four frozen dataclasses, tomllib) so the entry can fall
+1154. **W2688** (blocked) score: remove its own two Codon walls (four frozen dataclasses, tomllib) so the entry can fall
    once mtools' vector lands
    - blocked on: mtools:W3226, mtools:W3203
    - next: When mtools:W2902 lands: build score's whole change in one edit on a ref (plain classes, no dataclasses
      import, bands read without tomllib and importlib.resources via a JSON twin with a freshness test, frozenset to a
      Codon type across rank, blocks and the other callers), probing each wall; then probe score after the mtools:W3203
      repin.
-1157. **W2748** (blocked) A probe step before each cut: run every probe the reviewer has handed over at the cut's own
+1155. **W2748** (blocked) A probe step before each cut: run every probe the reviewer has handed over at the cut's own
    sha, and write each result into the record against that sha
    - blocked on: github:W120
    - next: the R560 correction (1): put the rule 'a mikemol-commit body carries no Waypoint or Co-Authored-By line'
      through --standing-set, on the warm reviewer's G7 with the fixpoint's cold review. (2) a script that checks each
      stack entry's body, next to tools/nemik_src.py, run before presubmit. The probe-step part of the title (run each
      handed-over probe at the cut's sha and write the result against it) is the larger half and is unbuilt.
-1158. **W2749** (blocked) Ask mtools: the committer's refusal prints or writes the retro scaffold of the writer's
+1156. **W2749** (blocked) Ask mtools: the committer's refusal prints or writes the retro scaffold of the writer's
    --retro-scaffold for its own verdict row, and the scaffold's precommit reads the card as minted when the card is
    reopened or edited since
    - blocked on: mtools:W3537, mtools:W3538
    - next: mtools answers with the card that carries both changes (the committer's refusal prints the --retro-scaffold
      record for its verdict row, and the scaffold's precommit reads the card as minted); then re-point blocked_on to
      mtools:W`<n>`
-1159. **W2755** (blocked) nemik-check sweeps every queue for a blocked_on entry that is not a card: a bare repo name, a
+1157. **W2755** (blocked) nemik-check sweeps every queue for a blocked_on entry that is not a card: a bare repo name, a
    session name, prose, or an operator ask that is really a block on a peer
    - blocked on: W2988
-1160. **W2757** (blocked) Every block has a machine-checkable release and is released by tool across repos, step by step
+1158. **W2757** (blocked) Every block has a machine-checkable release and is released by tool across repos, step by step
    down a chain: a blocker card done or dropped, a declared witness, or the answering record of an operator ask, lifted
    in the nemik-witnesses pass with no session noticing
    - blocked on: W2952
    - next: decide with mtools whether a landed foreign blocker releases, then cut W2951 to what the writer lacks
-1161. **W2759** (blocked) docs/codon-walls.md says what an author does when a feature needs a walled module, under the
+1159. **W2759** (blocked) docs/codon-walls.md says what an author does when a feature needs a walled module, under the
    closure object: a new module importing a walled module gains every wall in its closure, which is a rise
    - blocked on: github:W120
    - next: ask github for a word on refs/wip/w2759-walls-doc, then stack it with a rider-bearing stack
-1162. **W2760** (blocked) A compiler-found wall raises codon-walls.json by a tool-written rebaselines entry carrying the
+1160. **W2760** (blocked) A compiler-found wall raises codon-walls.json by a tool-written rebaselines entry carrying the
    compiler's file and line: codon_census.first_error keeps file:line, and the entry cites operator line 142675
    - blocked on: W2958, W2959, W2960
-1163. **W2761** (blocked) Decide what a codon-wall-table re-probe or a Codon pin change does to codon-walls.json:
+1161. **W2761** (blocked) Decide what a codon-wall-table re-probe or a Codon pin change does to codon-walls.json:
    paydown, or a declared change of representation needing a compile witness per module
    - blocked on: W2961, W2962
    - next: split the implementation: (1) codon_walls evaluates the table at one pin on two trees, (2) the remainder is
      written as a per-module rebaselines entry with its witness. Then search the host transcript for the fall ruling.
-1164. **W2762** (blocked) A second publisher cannot remove a running build's snapshot directory: an enforced ordering
+1162. **W2762** (blocked) A second publisher cannot remove a running build's snapshot directory: an enforced ordering
    between publishes on one base, with a forced-interleaving test in which B publishes while A is mid-write and A's
    snapshot is whole or refused, never served partial
    - blocked on: W2765
-1165. **W2763** (blocked) remove_partial_snaps removes only a directory of the snapshot name shape that current does not
+1163. **W2763** (blocked) remove_partial_snaps removes only a directory of the snapshot name shape that current does not
    point at, counts only what it removed, and its docstring stops saying source-key is written last
    - blocked on: W2765
-1166. **W2764** (blocked) A test that a warm child is WARM, not only correct: after cachestore.load in a fresh
+1164. **W2764** (blocked) A test that a warm child is WARM, not only correct: after cachestore.load in a fresh
    interpreter the restored caches are used, so a load that restores nothing and returns True fails (W2082's mutant 3
    survives today)
    - blocked on: github:W120
    - next: run tests/test_warm_equals_cold.py under bazel when github-67 names nemik, then run W2082's mutant 3
      (refs/wip/w2082-mutant3 53f1c0d5) against it from a committed ref and show the new test fails
-1167. **W2766** (blocked) nemik's fleet readers (check, operator, inbound, rank, wake, witnesses) read each repository's
+1165. **W2766** (blocked) nemik's fleet readers (check, operator, inbound, rank, wake, witnesses) read each repository's
    queue from a committed git state, not the live working-tree file: design which state, what a reader says about an
    uncommitted queue, and the order the readers move
    - blocked on: W2965, W2966
-1168. **W2767** (blocked) Sweep everything that reads through the last-good link or writes the shared cache claim
+1166. **W2767** (blocked) Sweep everything that reads through the last-good link or writes the shared cache claim
    (lastgood.save and prune, cachestore.save and load, serve.publish) for the same once-resolved discipline as restore:
    two replicas write one volume as a standing fact
    - blocked on: github:W120
    - next: When github names nemik for bazel: write the whole-copy record in lastgood.save before the link flips,
      compare in restore, force the half-pruned-before-first-listing row with tools/races.py, fix the mtime prune order
      or the lastgood.py:22 comment
-1169. **W2768** (blocked) lastgood restore warning names its cause: print the errno of the OSError under RestoreError (a
+1167. **W2768** (blocked) lastgood restore warning names its cause: print the errno of the OSError under RestoreError (a
    kept copy that is simply unreadable now blames a peer), and count failed restores on the build's gauges. Source: the
    host's cold review of refs/review/w2765 at 84f3a5bf, not_required[0]
    - blocked on: nemik:W2765
    - next: after W2765 lands: print the OSError errno in the RestoreError warning in serve.publish, add a failed-restore
      gauge, test both
-1170. **W2769** (blocked) lastgood.save names its kept copy by NEMIK_POD as well as pid and snapshot name: two pods with
+1168. **W2769** (blocked) lastgood.save names its kept copy by NEMIK_POD as well as pid and snapshot name: two pods with
    one pid and one start second write one directory, and a restore reading it mid-rewrite returns two builds with no
    error. Source: the host's cold review of refs/review/w2765 at 84f3a5bf, claim C2 probe and not_required[1]
    - blocked on: nemik:W2765
    - next: after W2765 lands: add NEMIK_POD to the kept-copy name in lastgood.save, test two pods with one pid and one
      start write two directories
-1171. **W2770** (blocked) lastgood tests pin the four behaviours the host's surviving mutants showed unpinned
+1169. **W2770** (blocked) lastgood tests pin the four behaviours the host's surviving mutants showed unpinned
    - blocked on: nemik:W2765
    - next: One test each, or delete the half that carries nothing. (1) the width of publish's catch: widened to OSError
      or Exception all four tests pass, so pin that a raw OSError from restore still stops a publish (M7a, M7b). (2) the
      link's last-name-only rule (M10). (3) the pre-clean of the destination (M11). (4) each half of the names comparison
      alone (M3a, M3b, M3c). Source: the host's cold review of refs/review/w2765 at 84f3a5bf, github .claude
      host-durable/change-nemik-w2765-cold.json.
-1172. **W2773** (blocked) A shape judges the supersedes edge itself: a two-cycle of supersessions retires both retros
+1170. **W2773** (blocked) A shape judges the supersedes edge itself: a two-cycle of supersessions retires both retros
    - blocked on: nemik:W2670
    - next: From the W2752 review N2: no shape refuses a retro that supersedes one that supersedes it, so both leave the
      judged set. Add a shape row for a supersedes cycle (and for a supersedes naming a retro of another repo or a
      dangling id), red control first.
-1173. **W2774** (blocked) A per-edge report of each supersession: both rows' judged fields, so a retired row leaves a
+1171. **W2774** (blocked) A per-edge report of each supersession: both rows' judged fields, so a retired row leaves a
    line a queue reviewer can read
    - blocked on: nemik:W2773
    - next: From the W2752 review N3: a retired row leaves no line, the tombstone is invisible. A report (nemik-check
      mode or an Info row) listing each supersedes edge with the superseded and superseding retro's judged fields.
-1174. **W2775** (blocked) Commit the mutant runners (make_mutants.py, run_mutants.py, run_ref.py) so a mutant record can
+1172. **W2775** (blocked) Commit the mutant runners (make_mutants.py, run_mutants.py, run_ref.py) so a mutant record can
    be rerun, and keep the file's final newline in each mutant
    - blocked on: nemik:W2670
    - next: From the W2752 review N4 and N5: the runners live in the scratchpad (reaped); commit them under tools/ with a
      test, and make the mutant text differ by the one replacement only (the W2752 runner dropped the final newline, so
      'one change' was two).
-1175. **W2777** (blocked) nemik's own 102 retros (R527 to R716, 10 of the first 21) draw RetroEnforcementShape
+1173. **W2777** (blocked) nemik's own 102 retros (R527 to R716, 10 of the first 21) draw RetroEnforcementShape
    Violations: fix at the filing, or supersede each with a real enforcement layer, or declare the failure one-off
    - blocked on: github:W120
    - next: Name the filing-side cause (which retro field values draw the Violation: read the shape in data/shapes.ttl
      and one drawn retro with --retros R716), then decide: change what the reviewer files (a retro with recurring false
      when the finding is one-off) or supersede in bulk; do not baseline
-1176. **W2780** (blocked) A supersession chain with a silent middle row has no exit: R1 fails, R2 supersedes with no
+1174. **W2780** (blocked) A supersession chain with a silent middle row has no exit: R1 fails, R2 supersedes with no
    layer, R3 supersedes R2 clean, R1 stays refused
    - blocked on: W2988
    - next: From the W2752 second review M1 (github:R687): the writer refuses a second superseder of R1, and the clause
      counts only a superseder that carries the field, so R3 cannot clear R1. Decide with the host: let the clause follow
      the chain to the first row that carries the field, or let the writer accept a re-supersession. Red control first;
      it fails toward keeping debt counted and is so on main.
-1177. **W2781** (blocked) The handoff-probe clause requires the superseder to carry a handoff as the handoff-shape
+1175. **W2781** (blocked) The handoff-probe clause requires the superseder to carry a handoff as the handoff-shape
    clause now does
    - blocked on: W2988
    - next: From the W2752 second review M2: RetroHandoffProbeShape (untouched by the cut) retires on any superseder of
      the owning retro, while the new RetroHandoffShape clause also requires the superseder to carry a handoff. Align
      them (the same silent-superseder hole), with the silent plant red on main first.
-1178. **W2782** (blocked) A superseder that leaves the recurring flag out still retires a weak-layer row: absent reads
+1176. **W2782** (blocked) A superseder that leaves the recurring flag out still retires a weak-layer row: absent reads
    as false
    - blocked on: W2988
    - next: From the W2752 second review M3: the weak-layer clause fires only when recurring is true; a superseder with
      layer memory and recurring omitted retires the row because absent reads as false in the ingest. Decide: require
      recurring on the superseder in the clause, or have the ingest refuse an absent recurring. Planted case red first.
-1179. **W2783** (blocked) A test asserts each supersession clause's depth against the shape radius (now 2, 2, 3; radius
+1177. **W2783** (blocked) A test asserts each supersession clause's depth against the shape radius (now 2, 2, 3; radius
    \3)
    - blocked on: W2988
    - next: From the W2752 second review M4: the clause depths are not asserted and the incremental radius was not
      re-forced on the second cut. Extend test_supersedes_incremental to the three new clauses (select each by its
      predicate, assert radius), and force the incremental-equals-fresh case for each at the cut.
-1180. **W2797** (blocked) Land the W1222 parse-once fix: nemik-inbound re-parses the owner's queue once per inbox letter
+1178. **W2797** (blocked) Land the W1222 parse-once fix: nemik-inbound re-parses the owner's queue once per inbox letter
    (36 CPU-minutes and counting on 2026-12-08), and W1222 was closed done with the fix never landed
    - blocked on: W2988
    - next: Rides the first stack that touches an owed row, which mtools:W2937 makes possible; nemik:W2785 has landed, so
      rebase refs/review onto main db22dc86 then presubmit.
-1181. **W2798** (blocked) Refuse the class: a card closed done while its fix was only held in a working tree
+1179. **W2798** (blocked) Refuse the class: a card closed done while its fix was only held in a working tree
    - blocked on: W2988
    - next: Build tools/held_done.py as the witness: for each done card, compare the held ref or untracked file its
      evidence names with main by blob, not by commit subject, then verify the 8 unverified candidates.
-1182. **W2800** (blocked) A Codon build of nemik.flow solves the real fleet: 1493 results need over 63 bits (widest
+1180. **W2800** (blocked) A Codon build of nemik.flow solves the real fleet: 1493 results need over 63 bits (widest
    13797), so it needs a bigint or a bounded method
    - blocked on: W2804
    - next: Wait for github's review word on refs/review/w2800-v2, then land with --stack, W2792 in or behind
-1183. **W2801** (blocked) Reap nemik's per-card worktrees under the fleet root: about 270 dot-named directories that are
+1181. **W2801** (blocked) Reap nemik's per-card worktrees under the fleet root: about 270 dot-named directories that are
    never removed, after saving any unreferenced work
    - blocked on: operator: decide on mikemol-worktree-reap --save over 373 worktrees. Measured 2026-12-16 read-only (git
      status --porcelain with all untracked paths, then the size of each listed file): 324 worktrees dirty, 3544 changed
@@ -9154,41 +9154,41 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      then the rest.
    - next: Read what makes one old worktree dirty (git status --short of it), decide whether untracked build output is
      the cause, then --save and --remove per the plan
-1184. **W2806** (blocked) Compiled flow is 9x slower than CPython (209.9 vs 22.8 CPU s), cause not profiled: do not run
+1182. **W2806** (blocked) Compiled flow is 9x slower than CPython (209.9 vs 22.8 CPU s), cause not profiled: do not run
    production flow under Codon
    - blocked on: github:W120
    - next: Profile the compiled replay of the real problems to find where the time goes (gcd and division are the first
      suspects) before changing num.codon
-1185. **W2811** (blocked) Review residue on w2800: keep the 16 fleet problems reproducible, Rat vs int and float edges,
+1183. **W2811** (blocked) Review residue on w2800: keep the 16 fleet problems reproducible, Rat vs int and float edges,
    Codon cases for INT64_MIN, zero divisor, hash
    - blocked on: W3044, W3045, W3046, W3047, W3048
-1186. **W2814** (landed) mtools: --tick-open refuses to open without a G0 note newer than the last tick close (G0 missed
+1184. **W2814** (landed) mtools: --tick-open refuses to open without a G0 note newer than the last tick close (G0 missed
    again at 2026-12-08)
    - next: Wait the heavy slot, run test_ruff_ratchet test_mypy_ratchet test_codon_census test_nemik_src
      test_test_inputs in .nemik-w2814-wt, mark W2814 working, submit .nemik-stacks/w2814.json as a clause-R repin
-1187. **W2835** (blocked) mikemol-paths-forward --drop leaves the dropped card's enables edges, only the tick-close
+1185. **W2835** (blocked) mikemol-paths-forward --drop leaves the dropped card's enables edges, only the tick-close
    check names them (W2499, W2581)
    - blocked on: mtools:W3581
    - next: Ask mtools (the writer's owner) with the W2499 then W2581 witness: --drop should clear or refuse and name the
      enables edges that point at the dropped card; split the 152 edges --clear-dead-enables lists by target dropped,
      done or missing and quote the split before any apply.
-1188. **W2836** (blocked) Pay codon-baseline's owed 2 by finding a baseline module that nothing imports, or whose whole
+1186. **W2836** (blocked) Pay codon-baseline's owed 2 by finding a baseline module that nothing imports, or whose whole
    import chain compiles under codon
    - blocked on: github:W420
    - next: price each baseline module's import closure under nemik (git grep of its nemik imports, recursively) and list
      the smallest closures whose blockers are all in files nemik owns
-1189. **W2837** (blocked) Decide the codon-baseline paydown: delete one of six test-and-entry-point-only commands, or
+1187. **W2837** (blocked) Decide the codon-baseline paydown: delete one of six test-and-entry-point-only commands, or
    compile a whole chain; owner nemik, due 2026-12-11
    - blocked on: luthen-observability:W3699
    - next: when github:W420's ask reaches luthen-observability and its unit is removed, build the pendingdeliver
      deletion as the W2384 stack's first commit; if luthen-observability stays unlisted past 2026-12-12, put B to the
      operator as operator: decide
-1190. **W2839** (landed) Drop the 4 retro handoff baseline ids that no longer violate (luthen-observability R5 to R8): a
+1188. **W2839** (landed) Drop the 4 retro handoff baseline ids that no longer violate (luthen-observability R5 to R8): a
    real paydown of retro-handoff-baseline.json
    - next: Submit .nemik-stacks/w2839.json (tree 30128b22 rc 0, base main 85cf5096) once the pace lists
      retro-handoff-baseline.json as owed again (W2840 stops presubmit emission, or a main-tree gate re-emits 250).
      Re-read the pace and --in-gate first.
-1191. **W2840** (blocked) A presubmit emits its tree's ratchet values as the repo's series, so an unlanded drop reads as
+1189. **W2840** (blocked) A presubmit emits its tree's ratchet values as the repo's series, so an unlanded drop reads as
    paid and the door refuses the stack that would land it
    - blocked on: operator: decide the shim-ratchet birth (low rank, unblocks no card): a new ratchet for the count of
      name walls in CPython-only shims, first sys.executable in work_cli.py, born at what the tool measures with your
@@ -9200,19 +9200,25 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
      to the repo's series, or label them by the worktree, and make the pace unit count only gates of the landing stack.
      Red-first: a presubmit of a tree that lowers retro-handoff-baseline.json leaves the repo's row unchanged. Probe
      first: the pace file at luthen's nemik-export tree.
-1192. **W2841** (blocked) Release the four file claims a dropped card W924 still holds as claude-nemik (BUILD.bazel,
+1190. **W2841** (blocked) Release the four file claims a dropped card W924 still holds as claude-nemik (BUILD.bazel,
    shardselect, conftest, test_shard_select) or name the mode
    - blocked on: mtools:W3582
    - next: Read W924's claims through the writer first (--show W924, --scan-literal on each of the four paths), record
      in evidence that they are the four MOVED lines of tick-open, then release or renew each claim; witness is the next
      tick-close printing no LAPSED W924 row. Do not run nemik-inbound for this
-1193. **W2842** (blocked) The codon census prints its current per-module texts against codon-baseline.json without
+1191. **W2842** (blocked) The codon census prints its current per-module texts against codon-baseline.json without
    writing, so a text refresh stack has a measured K
    - blocked on: nemik:W2476
    - next: In tests/test_codon_census.py add a case that prints, on failure or with an env var, the per-module current
      text against codon-baseline.json (nothing written), red-first: a module whose text differs shows in the output. Its
      stack must touch codon-baseline.json to pass the door (W2384), so it rides the text refresh stack it measures.
      Probe a refresh with the printed texts, then the nine decorator-text entries are measured.
+1192. **W2854** (blocked) nemik-calendar-write is killed at its LimitCPU=600 in 9 of 12 runs in 3 h and never finishes
+   those applies, so find why one apply costs 10 CPU minutes
+   - blocked on: github:W120
+1193. **W2855** (blocked) nemik.waitemit stops running the SHACL and fleet check it discards, with CPU seconds measured
+   for both arms
+   - blocked on: github:W120
 1194. **W2864** (blocked) Answer github:W418: propose a larger paydown bundle with its cells, the size ceiling and the
    first cell, and say whether the shim walls open a ratchet file
    - blocked on: W2865, W2866, W2867
@@ -10900,1557 +10906,1562 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
    against CPython int in both runtimes
 2146. **W2805** (done) Measure the Codon solve time at 14000-bit rationals, which decides whether schoolbook arithmetic
    is enough (not yet sizeable)
-2147. **W2843** (done) Measure the census's current per-module texts through a read-only form (W2842 print mode run by
+2147. **W2833** (done) web labelInk reads luminance 0 until core.wasm loads, so a dark-theme card read before the load
+   fails the 4.5:1 test (a race)
+2148. **W2843** (done) Measure the census's current per-module texts through a read-only form (W2842 print mode run by
    bazel run)
-2148. **W2847** (done) mtools writer: --drop of a card holding file leases must release them, so a dropped W924 stops
+2149. **W2847** (done) mtools writer: --drop of a card holding file leases must release them, so a dropped W924 stops
    printing LAPSED and MOVED each tick
-2149. **W2859** (done) Move the plain importlib.resources importers onto packaged.py in one stack, touching
+2150. **W2859** (done) Move the plain importlib.resources importers onto packaged.py in one stack, touching
    codon-walls.json
-2150. **W2870** (done) Convert packaged rank-weights.toml and bands.toml to build-time data Codon reads, with a test
+2151. **W2870** (done) Convert packaged rank-weights.toml and bands.toml to build-time data Codon reads, with a test
    that it equals the TOML
-2151. **W2873** (done) Measure the guarded-import gap: codon-walls.json passes TYPE_CHECKING-guarded imports that Codon
+2152. **W2873** (done) Measure the guarded-import gap: codon-walls.json passes TYPE_CHECKING-guarded imports that Codon
    still resolves, hiding walls in baseline modules
-2152. **W2874** (done) Land the retro-handoff baseline drop of six ids (github R102 R104 R106 R111 R112 R113) with
+2153. **W2874** (done) Land the retro-handoff baseline drop of six ids (github R102 R104 R106 R111 R112 R113) with
    tools/retro_handoff_baseline.py --write
-2153. **W2936** (done) W2646a: name the balance ratio r for an out-of-spec deviation, cite gcalc laws.py no-wall, state
+2154. **W2936** (done) W2646a: name the balance ratio r for an out-of-spec deviation, cite gcalc laws.py no-wall, state
    orientation as the side of 1
-2154. **W2937** (done) W2646b: rank demand by r + 1/r, subtraction-free, with a test that orders equal to |log r| on
+2155. **W2937** (done) W2646b: rank demand by r + 1/r, subtraction-free, with a test that orders equal to |log r| on
    rationals
-2155. **W2938** (done) W2646c: carry both rails (V_diff, V_cm) so unknown and contradicted deviations stay distinct,
+2156. **W2938** (done) W2646c: carry both rails (V_diff, V_cm) so unknown and contradicted deviations stay distinct,
    with a test of each
-2156. **W2939** (done) Adapter reads direct_url.json with isinstance narrowing, not typing.cast, and codon-walls.json
+2157. **W2939** (done) Adapter reads direct_url.json with isinstance narrowing, not typing.cast, and codon-walls.json
    drops 19 pairs, as the pace rider for W2870
-2157. **W2963** (done) search the host transcript for the operator's ruling on a fall caused by a probe or pin change,
+2158. **W2963** (done) search the host transcript for the operator's ruling on a fall caused by a probe or pin change,
    cite it on W2761, and bring github any line that contradicts
-2158. **W2964** (done) Read what nemik-check already says per queue (its provenance lines name each queue committed or
+2159. **W2964** (done) Read what nemik-check already says per queue (its provenance lines name each queue committed or
    uncommitted) and how queuefiles.workstream_files resolves a queue, and write the findings on this card: which readers
    use the working tree today
-2159. **W2989** (done) W2988a: run tests/test_index_lifetime.py with test_index and test_build_scope at refs/wip/w2988
+2160. **W2989** (done) W2988a: run tests/test_index_lifetime.py with test_index and test_build_scope at refs/wip/w2988
    2138c4c8 under bazel, green expected on today's weakref code
-2160. **W2999** (done) Design note for the review outcome series to github-82: the per-card fields (cut time, drafts to
+2161. **W2999** (done) Design note for the review outcome series to github-82: the per-card fields (cut time, drafts to
    land, land time, superseded first-pass retro) and where each is read from git objects
-2161. **W3039** (done) history: the two getattr casts become one _asked helper over an annotated object read
-2162. **W3040** (done) history: the QueueDoc cast in _queue_doc becomes a checked parse of the queue
-2163. **W3041** (done) serve: the GraphDoc cast at line 1685 becomes a checked read
-2164. **W1** (done) S6: check that every OPEN summit ask's waypoint appears in nemik-inbound for its owner
-2165. **W2** (done) U2: say 'waiting on you, claim with --enables `<ref>`' in nemik-inbound and the Wake panel instead
+2162. **W3039** (done) history: the two getattr casts become one _asked helper over an annotated object read
+2163. **W3040** (done) history: the QueueDoc cast in _queue_doc becomes a checked parse of the queue
+2164. **W3041** (done) serve: the GraphDoc cast at line 1685 becomes a checked read
+2165. **W1** (done) S6: check that every OPEN summit ask's waypoint appears in nemik-inbound for its owner
+2166. **W2** (done) U2: say 'waiting on you, claim with --enables `<ref>`' in nemik-inbound and the Wake panel instead
    of bare 'unclaimed' (substrate-d9 read it as other repos' business)
-2166. **W3** (done) U1: make unclaimed '?' placeholders visible: larger, labelled with the blocked card, counted on the
+2167. **W3** (done) U1: make unclaimed '?' placeholders visible: larger, labelled with the blocked card, counted on the
    blocker's box
-2167. **W5** (done) N3: tell rosettapkg (W13, W14) and substrate (W37) their blocked cards name no resolvable party
-2168. **W6** (done) H1: vendor the mikemol-pathsforward wheel so the image build is hermetic (luthen: a network fetch is
+2168. **W5** (done) N3: tell rosettapkg (W13, W14) and substrate (W37) their blocked cards name no resolvable party
+2169. **W6** (done) H1: vendor the mikemol-pathsforward wheel so the image build is hermetic (luthen: a network fetch is
    where a cache miss hides)
-2169. **W7** (done) E2: ask luthen to carry each repo's commit state in the export, so the pod can report provenance,
+2170. **W7** (done) E2: ask luthen to carry each repo's commit state in the export, so the pod can report provenance,
    not untracked-source
-2170. **W8** (done) W2: alert when something waits on an asleep repo for more than N hours
+2171. **W8** (done) W2: alert when something waits on an asleep repo for more than N hours
    (nemik_waiting_on{state=asleep}); rule and panel through luthen's panels/rego
-2171. **W9** (done) Move this session to ~/github/nemik: it runs from ~/github/taskboard, so liveness and the hook spool
+2172. **W9** (done) Move this session to ~/github/nemik: it runs from ~/github/taskboard, so liveness and the hook spool
    record it as 'taskboard' and nemik reads as asleep
-2172. **W10** (done) M2: mtools gaps found bootstrapping this queue: no create mode, no way to clear enables (W4->W2 is
+2173. **W10** (done) M2: mtools gaps found bootstrapping this queue: no create mode, no way to clear enables (W4->W2 is
    backwards), '--' unpassable as ledger symbol
-2173. **W12** (done) Copy taskboard's tools-installed-per-repo memory into nemik's project memory dir
-2174. **W13** (done) Loop durability: the 15m cron is session-only and expires 2026-10-03; re-arm on session restart or
+2174. **W12** (done) Copy taskboard's tools-installed-per-repo memory into nemik's project memory dir
+2175. **W13** (done) Loop durability: the 15m cron is session-only and expires 2026-10-03; re-arm on session restart or
    expiry
-2175. **W14** (done) Adopter guide: one page (docs/adopting.md, cited from paths-forward-loop skill) on writing a queue
+2176. **W14** (done) Adopter guide: one page (docs/adopting.md, cited from paths-forward-loop skill) on writing a queue
    nemik reads: writer install, --ledger grammar, kind classes, minted_during, cross-repo refs
-2176. **W16** (done) Containerfile test stage: run the gate tests in a stage the final stage depends on, so the image
+2177. **W16** (done) Containerfile test stage: run the gate tests in a stage the final stage depends on, so the image
    build is nemik's gate (luthen ships on push)
-2177. **W18** (done) should_nudge() library function (+ maybe --nudge on nemik-wake): owns the staleness threshold +
+2178. **W18** (done) should_nudge() library function (+ maybe --nudge on nemik-wake): owns the staleness threshold +
    backoff/dedup decision that luthen's checks/waker.py currently reinvents per-repo (loop_liveness verdict + last_tick
    -> nudge now yes/no); luthen keeps the SendMessage act, nemik owns the decision. luthen W117
-2178. **W19** (done) nemik-serve wedge: pod stayed k8s state=running but stopped accepting connections for 10+min
+2179. **W19** (done) nemik-serve wedge: pod stayed k8s state=running but stopped accepting connections for 10+min
    (readiness timeout -> flat connection refused, 40 failed probes); one BrokenPipeError at serve.py:215
    (self.wfile.write) in a request thread, ThreadingHTTPServer so shouldn't take down the accept loop on its own. luthen
    deleted the pod rather than diagnose further; root cause open. Add a k8s liveness probe (luthen's manifest) so this
    self-heals regardless of cause; separately look at whether serve.py leaks fds/sockets on a broken pipe
-2179. **W20** (done) mikemol-pathsforward's rank_reason is read (render.py) but never written; ordered() only sorts by
+2180. **W20** (done) mikemol-pathsforward's rank_reason is read (render.py) but never written; ordered() only sorts by
    status bucket at file order, no leverage computation over enables/blocked_on (substrate-c6 found this; confirmed
    against our vendored copy). Relayed to mtools (mtools/inbox/2026-09-26-substrate-rank-reason-unwritten.md), not
    nemik's to fix. Every tick's §3 judgment is currently done by hand in the turn because of this -- exactly the failure
    mode the operator called out on this queue
-2180. **W22** (done) Trial: SHACL Warning when a waypoint title exceeds 150 chars (decomposition signal, operator
+2181. **W22** (done) Trial: SHACL Warning when a waypoint title exceeds 150 chars (decomposition signal, operator
    request re el-openglo:W45). Fires 256 times across ~/github today (commit f235c4f). Watch whether repos act on it or
    just accumulate the warning; 150 is a first guess, not measured
-2181. **W23** (done) W22 trial has ~50% false-positive rate on sampled titles: raw length flags verbose-but-atomic
+2182. **W23** (done) W22 trial has ~50% false-positive rate on sampled titles: raw length flags verbose-but-atomic
    sentences same as genuinely bundled steps
-2182. **W24** (done) Dash UI: load() had no error handling (unlike wake()) -- a transient server miss silently blanked
+2183. **W24** (done) Dash UI: load() had no error handling (unlike wake()) -- a transient server miss silently blanked
    the page
    - next: n/a
-2183. **W25** (done) CLI ergonomics: --root and --json had no help text on 3 of 5 CLIs while newer flags (--liveness,
+2184. **W25** (done) CLI ergonomics: --root and --json had no help text on 3 of 5 CLIs while newer flags (--liveness,
    --all, --nudge) did -- inconsistent --help output
    - next: n/a
-2184. **W26** (done) Dash UI: the 60s poll redraw destroyed and rebuilt the cytoscape graph without re-selecting the
+2185. **W26** (done) Dash UI: the 60s poll redraw destroyed and rebuilt the cytoscape graph without re-selecting the
    user's previously-focused node
    - next: n/a
-2185. **W27** (done) operator_category's free-text fallback contradicted docs/adopting.md: docs said any
+2186. **W27** (done) operator_category's free-text fallback contradicted docs/adopting.md: docs said any
    decide/act-verb-less text lands unstated; code actually reads >=3-word free text as needs-you regardless
    - next: n/a
-2186. **W28** (done) metrics.py review: nemik_prompts_total's docstring didn't document the 'unknown' class fallback (a
+2187. **W28** (done) metrics.py review: nemik_prompts_total's docstring didn't document the 'unknown' class fallback (a
    source string not in CLASS), even though the code can emit it
    - next: n/a
-2187. **W29** (done) Dash UI FR (operator, direct): repo boxes should be color-coded by liveliness state
+2188. **W29** (done) Dash UI FR (operator, direct): repo boxes should be color-coded by liveliness state
    - next: n/a
-2188. **W30** (done) adapter.py review: queue_graph()'s residue-translation loop was duplicated verbatim (dead code,
+2189. **W30** (done) adapter.py review: queue_graph()'s residue-translation loop was duplicated verbatim (dead code,
    harmless since RDF triples dedupe, but confusing on read)
-2189. **W31** (done) check.py deep read: verified survey()'s focus-node-to-repo attribution (by_repo.setdefault) can
+2190. **W31** (done) check.py deep read: verified survey()'s focus-node-to-repo attribution (by_repo.setdefault) can
    never actually see an unknown repo given current shapes.ttl targets and adapter.py's URI minting -- defensive but
    dead code, not a live bug
-2190. **W32** (done) Operator direct ask: build a paperkit project documenting nemik's guarantees, modularity (and its
+2191. **W32** (done) Operator direct ask: build a paperkit project documenting nemik's guarantees, modularity (and its
    gaps), and the standards it's derived from
-2191. **W33** (done) ARCHITECTURE.md gate went red on its first maintenance run: paper.toml's claim witness ran bare
+2192. **W33** (done) ARCHITECTURE.md gate went red on its first maintenance run: paper.toml's claim witness ran bare
    python3 (/usr/bin, no rdflib), so the 3 witnesses importing nemik failed -- verdict depended on the ambient
    interpreter
-2192. **W40** (done) Ask mtools: pathsforward flags a ready item that stays top of queue across ticks (from ledger) as
+2193. **W40** (done) Ask mtools: pathsforward flags a ready item that stays top of queue across ticks (from ledger) as
    ATOMIZE
-2193. **W42** (done) Witness: every summit ask carrying a waypoint field names a waypoint that exists in its owner's
+2194. **W42** (done) Witness: every summit ask carrying a waypoint field names a waypoint that exists in its owner's
    queue and is not dropped (first real case is the first post-W105 ask)
-2194. **W44** (done) Repin mikemol-pathsforward once mtools fixes --weight's last_worked side effect (W115 defect found
+2195. **W44** (done) Repin mikemol-pathsforward once mtools fixes --weight's last_worked side effect (W115 defect found
    by luthen)
-2195. **W48** (done) nemik's own loop stores nemik-rank weights each tick via $PF --update --weight (or --weights-from,
+2196. **W48** (done) nemik's own loop stores nemik-rank weights each tick via $PF --update --weight (or --weights-from,
    mtools:W116), so its own ordered() cannot drift
-2196. **W49** (done) Render cross-repo touches[] overlap (grouped by tag) once mtools emits OVERLAP
-2197. **W50** (done) Split comma-joined touches tags on W30-W33 (adapter,cleanup etc.)
-2198. **W51** (done) Make nemik installable as a declared dependency in repos that pin pathsforward at another sha (uv
+2197. **W49** (done) Render cross-repo touches[] overlap (grouped by tag) once mtools emits OVERLAP
+2198. **W50** (done) Split comma-joined touches tags on W30-W33 (adapter,cleanup etc.)
+2199. **W51** (done) Make nemik installable as a declared dependency in repos that pin pathsforward at another sha (uv
    refuses two sources; summit 572b2f7 fell back to uv pip install)
-2199. **W54** (done) nemik views: render satisfied (done) blockers as faded edges; count only open blockers
-2200. **W55** (done) Ask mtools: --bump-blocked drops done local symbols from blocked_on; empty list returns item to
+2200. **W54** (done) nemik views: render satisfied (done) blockers as faded edges; count only open blockers
+2201. **W55** (done) Ask mtools: --bump-blocked drops done local symbols from blocked_on; empty list returns item to
    ready
-2201. **W58** (done) FFI waypoints: witness is a declared Rego rule over facts from nemik's closed observer set (pid,
+2202. **W58** (done) FFI waypoints: witness is a declared Rego rule over facts from nemik's closed observer set (pid,
    k8s job, alert, promql, git, file, time); no executed code; design .claude/design/W58-mechanical-blockers.md rev 3
-2202. **W67** (done) Repin pathsforward for mtools:W133 (ordered/workable skip witnessed waypoints)
-2203. **W69** (done) nemik-serve: rebuild off the request path (background, stale-while-rebuilding); /metrics and probes
+2203. **W67** (done) Repin pathsforward for mtools:W133 (ordered/workable skip witnessed waypoints)
+2204. **W69** (done) nemik-serve: rebuild off the request path (background, stale-while-rebuilding); /metrics and probes
    never block on the rebuild lock
-2204. **W70** (done) nemik-serve memory: no leak (flat gc objects, RSS plateau ~200MB); per-request payload parsing
+2205. **W70** (done) nemik-serve memory: no leak (flat gc objects, RSS plateau ~200MB); per-request payload parsing
    removed
-2205. **W71** (done) Per-repo priority view: top goal G (no in-repo downstream, ranked by cross-repo weight), its
+2206. **W71** (done) Per-repo priority view: top goal G (no in-repo downstream, ranked by cross-repo weight), its
    frontier dG (open leaves; on-deck = top workable leaf), and dDG (what frontier leaves wait on outside the repo); path
    clear iff dDG is empty
-2206. **W72** (done) Dashboard Tools panel: /cmd/`<name>`?repo= returns each read-only CLI's exact output (check,
+2207. **W72** (done) Dashboard Tools panel: /cmd/`<name>`?repo= returns each read-only CLI's exact output (check,
    metrics, inbound, operator, wake, rank, overlaps, witnesses dry-run on click, floor-asks where summit present, mtools
    --queue/--check/--overlaps per repo), in-process on the cached graph
-2207. **W77** (done) Graph labels occluded by neighbouring shapes (operator ask)
-2208. **W78** (done) Playwright dev dep + screenshot regression test for the web view (labels clear of nodes)
-2209. **W85** (done) Bazel build graph for nemik (MODULE.bazel, py_test per tests/*.py, cached) as the commit gate:
+2208. **W77** (done) Graph labels occluded by neighbouring shapes (operator ask)
+2209. **W78** (done) Playwright dev dep + screenshot regression test for the web view (labels clear of nodes)
+2210. **W85** (done) Bazel build graph for nemik (MODULE.bazel, py_test per tests/*.py, cached) as the commit gate:
    which tests run is the graph's call, not a tick's judgment ('no code changed, so no pytest'). Precedent: mtools,
    paperkit, luthen-observability MODULE.bazel
-2210. **W86** (done) Graph layout: waits edges non-constraining (operator: enables ranks, blocked_by draws)
-2211. **W87** (done) Graph: tame cross-repo edges in the all view (the operator-actor fan, long waits across boxes):
+2211. **W86** (done) Graph layout: waits edges non-constraining (operator: enables ranks, blocked_by draws)
+2212. **W87** (done) Graph: tame cross-repo edges in the all view (the operator-actor fan, long waits across boxes):
    e.g. order repo boxes by cross-repo dependency, bundle or hide cross-repo edges until hover
-2212. **W93** (done) Bazel builds nemik's .venv as an artifact (mtools venv.bzl pattern): nemik + vendored pathsforward
+2213. **W93** (done) Bazel builds nemik's .venv as an artifact (mtools venv.bzl pattern): nemik + vendored pathsforward
    installed as packages with console scripts; tests and nemik-witnesses --apply call mikemol-paths-forward/nemik-serve
    from that venv; revert the in-process pf and sys.executable -c workarounds from W90
-2213. **W101** (done) The Bazel-built //:.venv is the build input everything consumes (operator: 'build their .venv as a
+2214. **W101** (done) The Bazel-built //:.venv is the build input everything consumes (operator: 'build their .venv as a
    build input that the rest of the build uses'): py_tests run in it rather than per-target deps; the host .venv is that
    artifact, not a uv-synced sibling; deps (paperkit, pathsforward) come from the lock into it, not from hand-vendored
    wheels. First step: read how mtools wires tests and hooks to its built venv; revert the W100 paperkit wheel vendoring
-2214. **W110** (done) nemik-check: flag blocked_on entries naming a same-repo waypoint that is done (all done: should be
+2215. **W110** (done) nemik-check: flag blocked_on entries naming a same-repo waypoint that is done (all done: should be
    ready; some: stale subset), and entries not a clean symbol/`<repo>`:W`<n>`/operator ask (paperkit letter 2026-09-28)
-2215. **W111** (done) nemik-rank: caused_by=operator waypoints rank at the top (standing rule: operator ask beats
+2216. **W111** (done) nemik-rank: caused_by=operator waypoints rank at the top (standing rule: operator ask beats
    backlog); --check refuses one ranked below ordinary work (luthen-observability letter 2026-09-27, its W157)
-2216. **W112** (done) nemik-rank --check UMBRELLA names direct children (what DECOMPOSE puts in blocked_on) as well as
+2217. **W112** (done) nemik-rank --check UMBRELLA names direct children (what DECOMPOSE puts in blocked_on) as well as
    transitive leaves (paperkit letter: 2 of 5 leaf sets read as wrong)
-2217. **W114** (done) nemik skill: how workstreams use nemik and the queue together (operator ask 2026-09-28), kept
+2218. **W114** (done) nemik skill: how workstreams use nemik and the queue together (operator ask 2026-09-28), kept
    current by tests/test_skill.py
-2218. **W115** (done) nemik-operator and the web lane show, for each operator ask, the open work waiting behind it
+2219. **W115** (done) nemik-operator and the web lane show, for each operator ask, the open work waiting behind it
    across repos (operator: sessions must make the relay visible on the dashboard)
-2219. **W117** (done) Web view: prioritize shortening cross-box edges (operator 2026-09-28, screenshot)
-2220. **W119** (done) Web view is deterministic: same data, same picture (operator 2026-09-28: 'things jumping around
+2220. **W117** (done) Web view: prioritize shortening cross-box edges (operator 2026-09-28, screenshot)
+2221. **W119** (done) Web view is deterministic: same data, same picture (operator 2026-09-28: 'things jumping around
    all the time')
-2221. **W120** (done) Web view: minimize p95 edge length, intra- and cross-box (operator 2026-09-28)
-2222. **W125** (done) Web view: labels inside their shapes (operator 2026-09-28), readable in light and dark; layout
+2222. **W120** (done) Web view: minimize p95 edge length, intra- and cross-box (operator 2026-09-28)
+2223. **W125** (done) Web view: labels inside their shapes (operator 2026-09-28), readable in light and dark; layout
    metrics as a build test, not a scratch harness
-2223. **W126** (done) Web view: minimize the drawing's area too (operator 2026-09-28: 'we don't seem to be optimizing
+2224. **W126** (done) Web view: minimize the drawing's area too (operator 2026-09-28: 'we don't seem to be optimizing
    the rectangles for minimum area')
-2224. **W135** (done) Web view: multi-headed overlapping DAG/forest ordered by nemik-rank (operator 2026-09-28)
-2225. **W137** (done) Calibrate the bands.toml floor and trust-boundary policy (W133) against luthen's first vectored
+2225. **W135** (done) Web view: multi-headed overlapping DAG/forest ordered by nemik-rank (operator 2026-09-28)
+2226. **W137** (done) Calibrate the bands.toml floor and trust-boundary policy (W133) against luthen's first vectored
    waypoints
-2226. **W139** (done) Layout metrics: count edge crossings inside boxes and cross-box edges pointing upward, and budget
+2227. **W139** (done) Layout metrics: count edge crossings inside boxes and cross-box edges pointing upward, and budget
    both in test_layout
-2227. **W140** (done) Re-measure test_layout under bazel with the pinned Chromium 1243: the W118 and W127 budgets were
+2228. **W140** (done) Re-measure test_layout under bazel with the pinned Chromium 1243: the W118 and W127 budgets were
    set on Playwright's Chromium 1194
-2228. **W142** (done) nemik-check --root . names the workstream '' (Path('.').name), so a one-repo run prints no repo
+2229. **W142** (done) nemik-check --root . names the workstream '' (Path('.').name), so a one-repo run prints no repo
    name and cannot resolve its own `<repo>`:W`<n>` causes
-2229. **W144** (done) nemik-check UmbrellaBlockShape: a target whose only open child is the step before it in a chain
+2230. **W144** (done) nemik-check UmbrellaBlockShape: a target whose only open child is the step before it in a chain
    (mtools:W300 <- W299) is a sequence, not an umbrella; flag only targets with 2+ open children or ones that are
    themselves blocked on their children
-2230. **W146** (done) Move nemik.alarm's trigger arithmetic onto mtools' timevalue resolver (mtools:W308) when it lands;
+2231. **W146** (done) Move nemik.alarm's trigger arithmetic onto mtools' timevalue resolver (mtools:W308) when it lands;
    keep nemik's tests as the witness that the instants do not change
-2231. **W152** (done) nemik-rank --band VECTOR / --item `<repo>`:W`<n>`: the band (and the rule that placed it) for any
+2232. **W152** (done) nemik-rank --band VECTOR / --item `<repo>`:W`<n>`: the band (and the rule that placed it) for any
    vector or any waypoint, not only ready ones
-2232. **W181** (done) Withheld leak fix: a goals entry whose frontier holds a withheld leaf is dropped whole (its
+2233. **W181** (done) Withheld leak fix: a goals entry whose frontier holds a withheld leaf is dropped whole (its
    outside = the leaf's blocked_on text)
-2233. **W182** (done) Operator picks which Akonadi calendars nemik may read (calendars.toml)
-2234. **W184** (done) Side panel cut text off on the right (operator screenshot)
-2235. **W185** (done) Viewport: a changed layout mode or repo filter refits instead of keeping the old zoom/pan (treemap
+2234. **W182** (done) Operator picks which Akonadi calendars nemik may read (calendars.toml)
+2235. **W184** (done) Side panel cut text off on the right (operator screenshot)
+2236. **W185** (done) Viewport: a changed layout mode or repo filter refits instead of keeping the old zoom/pan (treemap
    scaled off the page)
-2236. **W186** (done) Cites: one format (repo:W`<n>`) and every cite a link, in detail, lanes, findings, wake, goals
-2237. **W187** (done) Treemap leaves: repo on its own line, labels fitted to the tile
-2238. **W189** (done) nemik-days finds mikemol-ics in its own venv, refuses clearly when absent (life-82)
-2239. **W194** (done) Move the mtools pin to 03749d5 (pathsforward, icsstruct, hooks wheels at one sha) and wire the new
+2237. **W186** (done) Cites: one format (repo:W`<n>`) and every cite a link, in detail, lanes, findings, wake, goals
+2238. **W187** (done) Treemap leaves: repo on its own line, labels fitted to the tile
+2239. **W189** (done) nemik-days finds mikemol-ics in its own venv, refuses clearly when absent (life-82)
+2240. **W194** (done) Move the mtools pin to 03749d5 (pathsforward, icsstruct, hooks wheels at one sha) and wire the new
    hooks (inbound-asks, nemik-check) in .claude/settings.json
-2240. **W195** (done) Calendar write access (life's ask): read what the account allows per calendar (helper --rights),
+2241. **W195** (done) Calendar write access (life's ask): read what the account allows per calendar (helper --rights),
    answer life's authorization question from the reading
-2241. **W196** (done) calendars.toml opt-in for writing: per-calendar write = true plus mirror = [repos], read-only by
+2242. **W196** (done) calendars.toml opt-in for writing: per-calendar write = true plus mirror = [repos], read-only by
    default, bad combinations refused
-2242. **W197** (done) Event feed: open dated waypoints (dtstart/due, alarms, rrule) of mirrored repos as VEVENTs with a
+2243. **W197** (done) Event feed: open dated waypoints (dtstart/due, alarms, rrule) of mirrored repos as VEVENTs with a
    stable UID nemik:`<repo>`:W`<n>`
-2243. **W198** (done) Akonadi helper --write-calendar NAME: upsert nemik-owned events by UID, delete nemik-owned events
+2244. **W198** (done) Akonadi helper --write-calendar NAME: upsert nemik-owned events by UID, delete nemik-owned events
    no longer fed, plan unless --apply, refuse without create/change/delete rights
-2244. **W199** (done) nemik-calendar-write [--apply]: calendars.toml + queues -> feed -> helper, one command; plan by
+2245. **W199** (done) nemik-calendar-write [--apply]: calendars.toml + queues -> feed -> helper, one command; plan by
    default
-2245. **W200** (done) Operator decision: which calendar the dated waypoints are written to (Mol Family Calendar grants
+2246. **W200** (done) Operator decision: which calendar the dated waypoints are written to (Mol Family Calendar grants
    the account no write rights), and enabling the mirror for life
-2246. **W201** (done) Keep the calendar mirror in step: a luthen unit runs nemik-calendar-write --apply
-2247. **W202** (done) nemik-rank fleet mode: rank every workstream's ready items in one run (no repo argument), with a
+2247. **W201** (done) Keep the calendar mirror in step: a luthen unit runs nemik-calendar-write --apply
+2248. **W202** (done) nemik-rank fleet mode: rank every workstream's ready items in one run (no repo argument), with a
    cross-repo-comparable order
-2248. **W214** (done) nemik typing: src/nemik/serve.py (186 findings)
-2249. **W222** (done) nemik typing: src/nemik/calwrite.py (10 findings)
-2250. **W225** (done) U: update the nemik skill for nemik-rank --all
-2251. **W227** (done) nemik-witnesses reads every promql witness as undefined unless NEMIK_VM_URL is set, and nothing
+2249. **W214** (done) nemik typing: src/nemik/serve.py (186 findings)
+2250. **W222** (done) nemik typing: src/nemik/calwrite.py (10 findings)
+2251. **W225** (done) U: update the nemik skill for nemik-rank --all
+2252. **W227** (done) nemik-witnesses reads every promql witness as undefined unless NEMIK_VM_URL is set, and nothing
    sets it
-2252. **W228** (done) nemik-check evaluates the realizability policy over every queue and prints each waypoint's
+2253. **W228** (done) nemik-check evaluates the realizability policy over every queue and prints each waypoint's
    coordinate and its residue ledger
-2253. **W252** (done) Ground of the flow model: workable cards (state ready or working) absorb demand; a card blocked
+2254. **W252** (done) Ground of the flow model: workable cards (state ready or working) absorb demand; a card blocked
    outside the graph is a dead end
-2254. **W255** (done) nemik tests: clear the 8 mypy errors in test_active_card, test_wake_nudge, test_vtodo,
+2255. **W255** (done) nemik tests: clear the 8 mypy errors in test_active_card, test_wake_nudge, test_vtodo,
    test_guarantees and test_fruit
-2255. **W258** (done) nemik-witnesses --wait: block on a PromQL expression or a Rego witness, exit 0 when it holds, 1 on
+2256. **W258** (done) nemik-witnesses --wait: block on a PromQL expression or a Rego witness, exit 0 when it holds, 1 on
    timeout, 2 when it cannot be evaluated
-2256. **W259** (done) Read the per-row unobservable flag of luthen host-apply export: a null applied from a root-only
+2257. **W259** (done) Read the per-row unobservable flag of luthen host-apply export: a null applied from a root-only
    path is unknown, not pending
-2257. **W264** (done) UI: draw each edge's width by the flow current, so the picture shows where demand travels
-2258. **W265** (done) UI: the repo filter is a row of toggles (none lit = all), not a select-one-or-all dropdown
-2259. **W266** (done) Graph history for a project-manager view: diff the workstream graph between two revisions or dates
+2258. **W264** (done) UI: draw each edge's width by the flow current, so the picture shows where demand travels
+2259. **W265** (done) UI: the repo filter is a row of toggles (none lit = all), not a select-one-or-all dropdown
+2260. **W266** (done) Graph history for a project-manager view: diff the workstream graph between two revisions or dates
    from each repo's committed paths-forward.json and ledger (minted, closed, dropped, status flips, edge changes, newly
    UNCLAIMED), per-card time-in-state, weekly roll-up (opened vs closed, blocked share, oldest blocked by repo),
    optional nemik_waypoint_age_seconds series
-2260. **W298** (done) Operator asks carry the flow salience: the demand behind each ask, heaviest first (nemik-operator,
+2261. **W298** (done) Operator asks carry the flow salience: the demand behind each ask, heaviest first (nemik-operator,
    /operator, the lane panel)
-2261. **W299** (done) Operator-ask VTODOs carry PRIORITY from the flow salience (declared steps in rank-weights.toml)
-2262. **W300** (done) nemik-metrics: nemik_operator_salience{repo} and nemik_operator_asks{repo}, what the operator owes
+2262. **W299** (done) Operator-ask VTODOs carry PRIORITY from the flow salience (declared steps in rank-weights.toml)
+2263. **W300** (done) nemik-metrics: nemik_operator_salience{repo} and nemik_operator_asks{repo}, what the operator owes
    each repo's work
-2263. **W302** (done) tools/pyfmt.sh: format, lint and type-check a .py draft in one command, so multi-region changes
+2264. **W302** (done) tools/pyfmt.sh: format, lint and type-check a .py draft in one command, so multi-region changes
    skip the edit gate's one-region refusals
-2264. **W303** (done) nemik-pins reads vendored mtools wheel pins (the commit in the wheel's file name), so nemik's own
+2265. **W303** (done) nemik-pins reads vendored mtools wheel pins (the commit in the wheel's file name), so nemik's own
    pin staleness is reported
-2265. **W304** (done) Re-vendor mtools at its HEAD when nemik-pins nemik reports it more than 30 commits behind
-2266. **W306** (done) Render nemik's web view in headless Chrome: find the host's binary and make the layout and
+2266. **W304** (done) Re-vendor mtools at its HEAD when nemik-pins nemik reports it more than 30 commits behind
+2267. **W306** (done) Render nemik's web view in headless Chrome: find the host's binary and make the layout and
    interaction tests run against it
-2267. **W307** (done) A history panel in the web view: per-repo weekly opened vs closed and blocked share from
+2268. **W307** (done) A history panel in the web view: per-repo weekly opened vs closed and blocked share from
    history.json
-2268. **W309** (done) Public view: salience, edge current and history counts must not be shaped by withheld waypoints
-2269. **W310** (done) --letters --fold delivers a misdelivered letter by copying it into its recipient's inbox
+2269. **W309** (done) Public view: salience, edge current and history counts must not be shaped by withheld waypoints
+2270. **W310** (done) --letters --fold delivers a misdelivered letter by copying it into its recipient's inbox
    (linux-sources, paperkit)
-2270. **W311** (done) --fold --apply reports the after-delivery verdict, and a letter archived by its recipient still
+2271. **W311** (done) --fold --apply reports the after-delivery verdict, and a letter archived by its recipient still
    counts as delivered
-2271. **W312** (done) Thoughts-forward (operator's notes doc 2026-10-11): the project-management practices nemik should
+2272. **W312** (done) Thoughts-forward (operator's notes doc 2026-10-11): the project-management practices nemik should
    express, as cards
-2272. **W319** (done) Enforce the working state: a code or test commit is refused while ready cards exist and none is
+2273. **W319** (done) Enforce the working state: a code or test commit is refused while ready cards exist and none is
    marked working
-2273. **W320** (done) Model nemik's workflows rigorously and check SKILL.md against the model (structural
+2274. **W320** (done) Model nemik's workflows rigorously and check SKILL.md against the model (structural
    correspondence)
-2274. **W321** (done) Extend the workflow model to the tick, the letter and the weather workflows and to the warnings
+2275. **W321** (done) Extend the workflow model to the tick, the letter and the weather workflows and to the warnings
    table
-2275. **W323** (done) Thoughts-forward 2 (operator's notes doc, new sections 2026-10-12): block schedulers, queueing
+2276. **W323** (done) Thoughts-forward 2 (operator's notes doc, new sections 2026-10-12): block schedulers, queueing
    theory, traffic shaping, as cards
-2276. **W329** (done) test_tools metrics flaked once in the gate: the assertion now names the differing lines
-2277. **W330** (done) nemik-work W`<n>`: one command makes W`<n>` the single working card
-2278. **W331** (done) nemik-check warns on each card in a true dependency deadlock, so the cause is fixed where it is
+2277. **W329** (done) test_tools metrics flaked once in the gate: the assertion now names the differing lines
+2278. **W330** (done) nemik-work W`<n>`: one command makes W`<n>` the single working card
+2279. **W331** (done) nemik-check warns on each card in a true dependency deadlock, so the cause is fixed where it is
    written
-2279. **W332** (done) Scoped critical paths: per-repo, per-view and selected-card longest chain (umbrella)
-2280. **W337** (done) Accessibility gates for the view, reusing el-openglo and paperkit's a11y machinery (umbrella)
-2281. **W358** (done) Positioning document: how to understand nemik if you come from X
-2282. **W377** (done) Re-vendor mtools past 7d4a458 so mikemol-commit prints its path and takes the commit lock here
-2283. **W378** (done) Vendor mikemol-fence beside hooks so mikemol-commit's lock reads held
-2284. **W379** (done) nemik-pins reports the host-installed nemik tool's sha against HEAD, with the reinstall command
-2285. **W387** (done) Side panel sections collapse (native details/summary), remembered per viewer
-2286. **W389** (done) Switch the ruler-sequence port to mtools' packaged generator (mikemol-rulerseq) when it lands
-2287. **W391** (done) Static-first nemik view: snapshots built on change, served as files, computed in the client
-2288. **W426** (done) Ask mtools for a tick-open mode: lock, pull, bump-blocked, check, nemik-inbound, rank and
+2280. **W332** (done) Scoped critical paths: per-repo, per-view and selected-card longest chain (umbrella)
+2281. **W337** (done) Accessibility gates for the view, reusing el-openglo and paperkit's a11y machinery (umbrella)
+2282. **W358** (done) Positioning document: how to understand nemik if you come from X
+2283. **W377** (done) Re-vendor mtools past 7d4a458 so mikemol-commit prints its path and takes the commit lock here
+2284. **W378** (done) Vendor mikemol-fence beside hooks so mikemol-commit's lock reads held
+2285. **W379** (done) nemik-pins reports the host-installed nemik tool's sha against HEAD, with the reinstall command
+2286. **W387** (done) Side panel sections collapse (native details/summary), remembered per viewer
+2287. **W389** (done) Switch the ruler-sequence port to mtools' packaged generator (mikemol-rulerseq) when it lands
+2288. **W391** (done) Static-first nemik view: snapshots built on change, served as files, computed in the client
+2289. **W426** (done) Ask mtools for a tick-open mode: lock, pull, bump-blocked, check, nemik-inbound, rank and
    weights-from as ONE command (and tick-close: ledger and unlock)
-2289. **W428** (done) Answered el-openglo: the Queue state sync commit racing its gate is the katas sweep, not nemik
+2290. **W428** (done) Answered el-openglo: the Queue state sync commit racing its gate is the katas sweep, not nemik
    (inbox/2026-10-13-el-openglo-queue-sync-collides-with-the-gate.md)
-2290. **W436** (done) Shape: a ready card that open cards enable is waiting on them; flag it (W337 sat ready as an
+2291. **W436** (done) Shape: a ready card that open cards enable is waiting on them; flag it (W337 sat ready as an
    umbrella while W338 and W390 enabled it)
-2291. **W450** (done) Adopt tick-open's per-repo hook list (mtools:W1111): git pull, nemik-inbound nemik, nemik-rank
+2292. **W450** (done) Adopt tick-open's per-repo hook list (mtools:W1111): git pull, nemik-inbound nemik, nemik-rank
    nemik --apply, so a tick opens in one call
    - next: landed ec6b15e: tick hooks stored (nemik-inbound nemik); the first --tick-open with it printed the HOOK line.
      That run took over two minutes, unmeasured how much is the hook (nemik-inbound reads the whole fleet): time it, and
      clear the list with an empty --tick-hooks-set file if it costs too much
-2292. **W458** (done) OperatorActShape: an operator-act block with no runnable command and no done-when is an unwritten
+2293. **W458** (done) OperatorActShape: an operator-act block with no runnable command and no done-when is an unwritten
    tool
-2293. **W467** (done) Show the no-command and errand asks in the web view: their own lanes in the operator panel, with
+2294. **W467** (done) Show the no-command and errand asks in the web view: their own lanes in the operator panel, with
    how many ticks each has stood
-2294. **W474** (done) Treemap labels drop the roll-up mark: a rolled-up umbrella's hidden work (luthen-observability:W43
+2295. **W474** (done) Treemap labels drop the roll-up mark: a rolled-up umbrella's hidden work (luthen-observability:W43
    hiding W111) is invisible
-2295. **W476** (done) Ask mtools: --bump-blocked (or a --block-behind-open mode) sets a ready card blocked on its one
+2296. **W476** (done) Ask mtools: --bump-blocked (or a --block-behind-open mode) sets a ready card blocked on its one
    open enabler, so ReadyBehindOpen fixes itself
    - next: re-count the fleet with nemik-check once paperkit and the others have run the mode, then raise
      ReadyBehindOpenShape to Warning (card it then)
-2296. **W477** (done) Draw a card stored ready but behind an open enabler as waiting: a mark and a legend entry, from
+2297. **W477** (done) Draw a card stored ready but behind an open enabler as waiting: a mark and a legend entry, from
    the readyBehindOpen finding
-2297. **W482** (done) Chain legend states each chain's length; the edges of the view's longest chains are drawn, so a
+2298. **W482** (done) Chain legend states each chain's length; the edges of the view's longest chains are drawn, so a
    chain is visible across repo boxes
-2298. **W484** (done) nemik-check names each enabling cycle ('W1 -> W2 -> W3 -> W1') instead of showing its members as
+2299. **W484** (done) nemik-check names each enabling cycle ('W1 -> W2 -> W3 -> W1') instead of showing its members as
    ready or blocked
-2299. **W489** (done) ReadyNeitherShape: a ready non-umbrella left untouched past the learned time-to-do of small cards
+2300. **W489** (done) ReadyNeitherShape: a ready non-umbrella left untouched past the learned time-to-do of small cards
    must be atomized or done
-2300. **W494** (done) Incremental redraw: the poll patches the graph in place instead of destroying it and laying it out
+2301. **W494** (done) Incremental redraw: the poll patches the graph in place instead of destroying it and laying it out
    again
-2301. **W520** (done) nemik-check accepts nemik-witnesses as a resolvable party for a card that carries a witness
-2302. **W539** (done) Read a waypoint's declared witness language instead of sniffing it
+2302. **W520** (done) nemik-check accepts nemik-witnesses as a resolvable party for a card that carries a witness
+2303. **W539** (done) Read a waypoint's declared witness language instead of sniffing it
    - next: 7f8600c: witness_lang read first, sniff only as fallback and reported; a Prometheus gauge for the sniffed
      count remains optional
-2303. **W541** (done) Make the image build's test stage failing visible at the push, not hours later: a test that runs a
+2304. **W541** (done) Make the image build's test stage failing visible at the push, not hours later: a test that runs a
    fixture-order-sensitive pick under reversed and shuffled directory order
-2304. **W544** (done) EditDeclaredShape: a card naming a repo file declares file:`<path>`!w, as a shapes.ttl warning
+2305. **W544** (done) EditDeclaredShape: a card naming a repo file declares file:`<path>`!w, as a shapes.ttl warning
    (W529)
-2305. **W545** (done) CheckableNextStepShape: a card with a checkable next step declares a witness, as a shapes.ttl
+2306. **W545** (done) CheckableNextStepShape: a card with a checkable next step declares a witness, as a shapes.ttl
    warning (W529)
-2306. **W546** (done) Done or dropped card pushes one notice to every cross-repo edge on it: inbox letter, plus a
+2307. **W546** (done) Done or dropped card pushes one notice to every cross-repo edge on it: inbox letter, plus a
    message to a live session
-2307. **W550** (done) Change-lifecycle concept scheme beside WaypointStates, and a vocabulary-divergence check for its
+2308. **W550** (done) Change-lifecycle concept scheme beside WaypointStates, and a vocabulary-divergence check for its
    words used off-scheme
-2308. **W572** (done) Image build red since 2026-10-16 03:16Z: no nemik image pushed for about five hours
-2309. **W573** (done) Make the browser layout tests independent of machine speed: replace fixed waits with the page's
+2309. **W572** (done) Image build red since 2026-10-16 03:16Z: no nemik image pushed for about five hours
+2310. **W573** (done) Make the browser layout tests independent of machine speed: replace fixed waits with the page's
    own clock or an awaited state
-2310. **W574** (done) Why does the pod's builder publish a snapshot every ~70 s when the fleet is mostly quiet?
-2311. **W576** (done) Shape: a cross-repo wait cycle is a Warning naming every card on it
-2312. **W577** (done) Shape: an idle loop is a Warning telling the repo to disarm or name what it waits for
-2313. **W597** (done) Shape: a card that claims an operator ruling in prose with no warrant is a Warning
-2314. **W600** (done) Declare repo burn-down tiers as data and order cross-repo work by them (a mark, not a gate)
-2315. **W601** (done) Replace vtodo._fold and _escape with mikemol.pathsforward.ics content_line and serialize
-2316. **W602** (done) Round-trip nemik-ics and calwrite output through icalendar in tests and fail on parse error
-2317. **W603** (done) Make the opa-dependent witness tests a hard failure under bazel where the pinned opa is staged
-2318. **W604** (done) A replay whose lines did not reach the log service is visible to the tick
-2319. **W606** (done) Answer el-openglo: why nemik:W438 waited on el-openglo:W544 (49 ticks)
-2320. **W607** (done) Warrant debt series: open cards claiming an operator ruling with no warrant, per repo, as a metric
+2311. **W574** (done) Why does the pod's builder publish a snapshot every ~70 s when the fleet is mostly quiet?
+2312. **W576** (done) Shape: a cross-repo wait cycle is a Warning naming every card on it
+2313. **W577** (done) Shape: an idle loop is a Warning telling the repo to disarm or name what it waits for
+2314. **W597** (done) Shape: a card that claims an operator ruling in prose with no warrant is a Warning
+2315. **W600** (done) Declare repo burn-down tiers as data and order cross-repo work by them (a mark, not a gate)
+2316. **W601** (done) Replace vtodo._fold and _escape with mikemol.pathsforward.ics content_line and serialize
+2317. **W602** (done) Round-trip nemik-ics and calwrite output through icalendar in tests and fail on parse error
+2318. **W603** (done) Make the opa-dependent witness tests a hard failure under bazel where the pinned opa is staged
+2319. **W604** (done) A replay whose lines did not reach the log service is visible to the tick
+2320. **W606** (done) Answer el-openglo: why nemik:W438 waited on el-openglo:W544 (49 ticks)
+2321. **W607** (done) Warrant debt series: open cards claiming an operator ruling with no warrant, per repo, as a metric
    to ratchet down
-2321. **W610** (done) Remedy text names --prune-landed, not --bump-blocked (github-8f: three sessions inflated
+2322. **W610** (done) Remedy text names --prune-landed, not --bump-blocked (github-8f: three sessions inflated
    ticks_blocked on hundreds of cards following the advice)
    - next: landed 1e42471
-2322. **W611** (done) Manifest drift: compare each landed commit's actual diff paths to its card's manifest and alert on
+2323. **W611** (done) Manifest drift: compare each landed commit's actual diff paths to its card's manifest and alert on
    the difference (misprediction feedback)
-2323. **W614** (done) Pin the writer wheel at mtools 410167c so nemik's own queue can use --manifest and --size
+2324. **W614** (done) Pin the writer wheel at mtools 410167c so nemik's own queue can use --manifest and --size
    - next: landed c757af5: six wheels at 52de4de; nemik's queue can declare --manifest/--size. mikemol-repin covering
      this layout is mtools:W1449 (then tools/revendor-mtools.sh retires)
-2324. **W617** (done) ProgressInvisibleShape: a stale working card whose citing commits keep landing warns atomize,
+2325. **W617** (done) ProgressInvisibleShape: a stale working card whose citing commits keep landing warns atomize,
    progress invisible
    - next: landed with W616 in f0c3c1e: the progress-invisible verdict (stale, commits citing it keep landing) is the
      second verdict of nemik.stalled
-2325. **W618** (done) Umbrella forecast: remaining children over recent close rate, a childless card reported
+2326. **W618** (done) Umbrella forecast: remaining children over recent close rate, a childless card reported
    unforecastable
    - next: landed ffcecdd: nemik_umbrella_forecast_days and nemik_unforecastable_cards (history-computed, named with
      --family); luthen's hourly relay row can add both names (luthen W1229)
-2326. **W619** (done) Pin the witnessed-blocker resolution with a test (promql and rego witnesses)
+2327. **W619** (done) Pin the witnessed-blocker resolution with a test (promql and rego witnesses)
    - next: landed 838b935
-2327. **W620** (done) nemik-metrics --family computes only the named families, not the whole run filtered after
-2328. **W625** (done) Cache the merged fleet graph by the queues' content hashes so every reader stops paying a 90
+2328. **W620** (done) nemik-metrics --family computes only the named families, not the whole run filtered after
+2329. **W625** (done) Cache the merged fleet graph by the queues' content hashes so every reader stops paying a 90
    second build
    - next: landed 881e62c: user-dir cache (142 s -> 11 s survey), shaclinc 2-hop; follow-ups W626 (derived radius) and
      the relay's measured ceiling
-2329. **W626** (done) Derive the SHACL re-judge radius from the shapes, or fall back to a full run when a query's depth
+2330. **W626** (done) Derive the SHACL re-judge radius from the shapes, or fall back to a full run when a query's depth
    cannot be bounded
-2330. **W627** (done) --propose marks every draft unverified and separates files a step edits from files it only
+2331. **W627** (done) --propose marks every draft unverified and separates files a step edits from files it only
    mentions
    - next: landed 902eb3e
-2331. **W628** (done) Repin the six mtools wheels to the fleet par 910002e
+2332. **W628** (done) Repin the six mtools wheels to the fleet par 910002e
    - next: landed 1e8fb2e at 910002e; next: retire tools/revendor-mtools.sh and point the README at mikemol-repin
-2332. **W629** (done) Retire tools/revendor-mtools.sh: mikemol-repin --revendor replaces it
-2333. **W630** (done) The user-dir cache file is keyed by stamp so a pushed relay build and a dev tree stop evicting
+2333. **W629** (done) Retire tools/revendor-mtools.sh: mikemol-repin --revendor replaces it
+2334. **W630** (done) The user-dir cache file is keyed by stamp so a pushed relay build and a dev tree stop evicting
    each other's cache; old builds are pruned past four
-2334. **W631** (done) Record the Codon idioms that cost W626 two gates (no X | None returns) in the census guidance
-2335. **W632** (done) nemik-metrics surveys the fleet once, not twice: a plain run paid SHACL twice (two findings calls,
+2335. **W631** (done) Record the Codon idioms that cost W626 two gates (no X | None returns) in the census guidance
+2336. **W632** (done) nemik-metrics surveys the fleet once, not twice: a plain run paid SHACL twice (two findings calls,
    ~275 s each cold under cProfile)
-2336. **W633** (done) A card in a commit stack (building, queued, gating) counts as working: derive displayed state and
+2337. **W633** (done) A card in a commit stack (building, queued, gating) counts as working: derive displayed state and
    stage from live commit spans
-2337. **W637** (done) A warm real-fleet run re-validates the whole graph: 1509 of 130895 triples changed yet findings()
+2338. **W637** (done) A warm real-fleet run re-validates the whole graph: 1509 of 130895 triples changed yet findings()
    validated all 130895 (139 s CPU)
-2338. **W638** (done) Repin the vendored mtools wheels once mtools:W1463 lands (queued commits wait with no 3600 s
+2339. **W638** (done) Repin the vendored mtools wheels once mtools:W1463 lands (queued commits wait with no 3600 s
    give-up)
-2339. **W639** (done) One local pre-check before a submit runs the ruff and mypy ratchets on the changed files, not only
+2340. **W639** (done) One local pre-check before a submit runs the ruff and mypy ratchets on the changed files, not only
    mikemol-pycheck
-2340. **W640** (done) Persist the flow solves after the metric families run, so a warm nemik-metrics does not re-solve
+2341. **W640** (done) Persist the flow solves after the metric families run, so a warm nemik-metrics does not re-solve
    15 times (27 s of 133 s profiled)
-2341. **W641** (done) nemik-check --digest collapses each repeated Info row to one counted line, so the per-prompt hook
+2342. **W641** (done) nemik-check --digest collapses each repeated Info row to one counted line, so the per-prompt hook
    digest stops costing ~44 KB a turn
-2342. **W644** (done) Repin the vendored mtools wheels to 3a11168 for the session watchdog and heartbeats (W1474)
-2343. **W647** (done) withheld.load rejects a list whose as_of is older than a bound, so a stale withheld list fails
+2343. **W644** (done) Repin the vendored mtools wheels to 3a11168 for the session watchdog and heartbeats (W1474)
+2344. **W647** (done) withheld.load rejects a list whose as_of is older than a bound, so a stale withheld list fails
    closed
-2344. **W653** (done) Atomize the coarse ready cards: give each a manifest and size, or split it, then return it to
+2345. **W653** (done) Atomize the coarse ready cards: give each a manifest and size, or split it, then return it to
    ready
-2345. **W668** (done) WCAG 2.4.3 focus order: the order Tab visits the page's controls matches their reading order,
+2346. **W668** (done) WCAG 2.4.3 focus order: the order Tab visits the page's controls matches their reading order,
    judged by Rego from the browser
-2346. **W672** (done) Repin the mtools wheels past 1a8fbb4 (--tick-open prints the watchdog line even when locked;
+2347. **W672** (done) Repin the mtools wheels past 1a8fbb4 (--tick-open prints the watchdog line even when locked;
    --watchdog-line) as its own land
-2347. **W676** (done) nemik-check warns on any repo whose .git/mtools/loop-prompt.seen differs from the current
+2348. **W676** (done) nemik-check warns on any repo whose .git/mtools/loop-prompt.seen differs from the current
    loop-prompt.md, naming the repo and the prompt's age
    - next: fc8ab9d: idle.prompt_lag joined into the idle-loop finding; names a repo whose .git/mtools/loop-prompt.seen
      differs from the canonical prompt, with its age
-2348. **W677** (done) Repin the mtools wheels past 5c3623e and 9a42724 (mikemol-hook-beat, the watchdog pidfile) so
+2349. **W677** (done) Repin the mtools wheels past 5c3623e and 9a42724 (mikemol-hook-beat, the watchdog pidfile) so
    luthen's beat-hook settings row for nemik can land (luthen-observability:W1288)
    - next: 364535b: wheels at mtools 0913e30; beat.py present in .venv
-2349. **W682** (done) A card in the commit gate is never called stalled: the stall check reads the commit queue
+2350. **W682** (done) A card in the commit gate is never called stalled: the stall check reads the commit queue
    (mikemol-commit's stack and gate state) and skips a working card whose waypoint a queued or gating stack names
-2350. **W683** (done) Warn when a repo's ledger shows consecutive tick rolls at advanced 0 while it has ready cards: the
+2351. **W683** (done) Warn when a repo's ledger shows consecutive tick rolls at advanced 0 while it has ready cards: the
    stalled-session signal the roll keeps visible
-2351. **W685** (done) ManifestShape warns on unmanifested ready leaves once a repo's count passes a declared ratchet
+2352. **W685** (done) ManifestShape warns on unmanifested ready leaves once a repo's count passes a declared ratchet
    from today's measured count
-2352. **W686** (done) A card that throws warnings on the CLI carries a warning badge in the UI, read from one per-card
+2353. **W686** (done) A card that throws warnings on the CLI carries a warning badge in the UI, read from one per-card
    findings source shared with nemik-check
-2353. **W689** (done) Atomize the ready cards that have no manifest: give each a manifest and size, or block it on the
+2354. **W689** (done) Atomize the ready cards that have no manifest: give each a manifest and size, or block it on the
    card it waits for
    - next: W515 realized and done; W519 blocked on its manifested slice W690; W633 blocked on mtools:W1587
-2354. **W697** (done) Remove the duplicate waits_on and disagreements from blocks.py once the live .venv links
+2355. **W697** (done) Remove the duplicate waits_on and disagreements from blocks.py once the live .venv links
    nemik.collapse: check.py then imports the one copy
-2355. **W702** (done) A card whose commit has landed but whose deploy is not witnessed reads as landed (oslc_cm:Fixed,
+2356. **W702** (done) A card whose commit has landed but whose deploy is not witnessed reads as landed (oslc_cm:Fixed,
    not closed), and done only when the deploy witness holds: vocabulary, shape and rendering
-2356. **W705** (done) Browser tests wait on the event the page raises, never on a 60000 ms wall-clock bound, so a loaded
+2357. **W705** (done) Browser tests wait on the event the page raises, never on a 60000 ms wall-clock bound, so a loaded
    host cannot fail them: one webpage helper owns the wait
-2357. **W716** (done) The skill gives the one-line command that parks every unmanifested ready card behind its atomizing
+2358. **W716** (done) The skill gives the one-line command that parks every unmanifested ready card behind its atomizing
    card
-2358. **W717** (done) Offer the browser-test helpers (webpage.watch, until, until_expecting) and the webpage_waits
+2359. **W717** (done) Offer the browser-test helpers (webpage.watch, until, until_expecting) and the webpage_waits
    codemod, both modes, to mtools as a liftable tool for other repos
-2359. **W718** (done) Every nemik.X a module imports resolves to a file the built wheel carries, checked by a test over
+2360. **W718** (done) Every nemik.X a module imports resolves to a file the built wheel carries, checked by a test over
    the wheel listing (the W1527 and W1584 class)
-2360. **W720** (done) Answer nemik: luthen-observability:W1315 is done (its witness held)
-2361. **W724** (done) Profile the whole 496 s cold document build and rank its costs by share; order any work by the
+2361. **W720** (done) Answer nemik: luthen-observability:W1315 is done (its witness held)
+2362. **W724** (done) Profile the whole 496 s cold document build and rank its costs by share; order any work by the
    biggest
-2362. **W725** (done) Cut the cold document build's subprocess fan-out and JSON decode (34% of 184.8 s, 3,929 forks):
+2363. **W725** (done) Cut the cold document build's subprocess fan-out and JSON decode (34% of 184.8 s, 3,929 forks):
    batch or cache the per-repo readers
-2363. **W729** (done) Cut history.snapshots' share of the cold build (34 percent of 81 s sampled): cache parsed queues
+2364. **W729** (done) Cut history.snapshots' share of the cold build (34 percent of 81 s sampled): cache parsed queues
    by repo and sha
-2364. **W730** (done) A check that the venv's installed nemik matches the source tree, so a profile or tool cannot
+2365. **W730** (done) A check that the venv's installed nemik matches the source tree, so a profile or tool cannot
    silently run old code
-2365. **W733** (done) Run the gate's bazel through the admission wrapper mikemol-bazel-admit
-2366. **W737** (done) Umbrella complete: a card with its own manifest is told to check the manifest, not to close
+2366. **W733** (done) Run the gate's bazel through the admission wrapper mikemol-bazel-admit
+2367. **W737** (done) Umbrella complete: a card with its own manifest is told to check the manifest, not to close
    (mtools:W1717)
-2367. **W740** (done) Per-card time field in the page data (last worked) so the card list can order by recency
-2368. **W741** (done) Count each repo's ledger lines per day against its queue-file commit gaps, to see which quiet
+2368. **W740** (done) Per-card time field in the page data (last worked) so the card list can order by recency
+2369. **W741** (done) Count each repo's ledger lines per day against its queue-file commit gaps, to see which quiet
    repos have a status history hole
-2369. **W742** (done) nemik-check --integrity prints the host repo's state file at the root, not under a directory named
+2370. **W742** (done) nemik-check --integrity prints the host repo's state file at the root, not under a directory named
    for it
-2370. **W757** (done) Retro frozen timeline: decide whether the retro node needs one, and if so what shape judges it
-2371. **W758** (done) Codon's datetime.fromisoformat rejects a +00:00 offset at run time: make climate and verify parse
+2371. **W757** (done) Retro frozen timeline: decide whether the retro node needs one, and if so what shape judges it
+2372. **W758** (done) Codon's datetime.fromisoformat rejects a +00:00 offset at run time: make climate and verify parse
    the event stamps in a form Codon accepts
-2372. **W762** (done) The Codon census may not dump core: its compiler probes abort on five baseline modules and each
+2373. **W762** (done) The Codon census may not dump core: its compiler probes abort on five baseline modules and each
    abort wrote a 116 MB core through coredump and drkonqi
-2373. **W763** (done) nemik-check --digest takes about 14 CPU seconds on the whole fleet and runs from every session's
+2374. **W763** (done) nemik-check --digest takes about 14 CPU seconds on the whole fleet and runs from every session's
    prompt hook: cache it per queue state
-2374. **W765** (done) Name every outside read of the fleet survey in its cache key, so freshness comes from content and
+2375. **W765** (done) Name every outside read of the fleet survey in its cache key, so freshness comes from content and
    the ten-minute age bound goes: the host-apply export file and any other file or process it reads
-2375. **W766** (done) nemik-check --digest --since FILE prints only the lines that changed since that digest, with a
+2376. **W766** (done) nemik-check --digest --since FILE prints only the lines that changed since that digest, with a
    one-line count of the unchanged ones, so a session's hook stops repeating them
-2376. **W769** (done) nemik-history --oldest N: the N oldest open cards fleet-wide with age, status, blockers and the
+2377. **W769** (done) nemik-history --oldest N: the N oldest open cards fleet-wide with age, status, blockers and the
    kind of old, then each one's critical path and whether it crosses an offline repo
-2377. **W770** (done) A ledger line names who acted, so the operator can be a prov:Agent beside the sessions: ask mtools
+2378. **W770** (done) A ledger line names who acted, so the operator can be a prov:Agent beside the sessions: ask mtools
    for the field
-2378. **W772** (done) Repin the seven mtools wheels to 4720efa for the ledger actor field (mtools:W1790)
-2379. **W778** (done) The stalled-working shape skips a repo whose learned land interval is under a minute
-2380. **W794** (done) Repin to mtools 8c8abe7 so the ratchet test runs in the Bazel sandbox, and drop its skip
-2381. **W798** (done) Choosing a card-list order by radio or key opens the Cards section, so the choice shows (operator
+2379. **W772** (done) Repin the seven mtools wheels to 4720efa for the ledger actor field (mtools:W1790)
+2380. **W778** (done) The stalled-working shape skips a repo whose learned land interval is under a minute
+2381. **W794** (done) Repin to mtools 8c8abe7 so the ratchet test runs in the Bazel sandbox, and drop its skip
+2382. **W798** (done) Choosing a card-list order by radio or key opens the Cards section, so the choice shows (operator
    report 2026-10-20)
-2382. **W799** (done) Decompose web/index.html (1879 lines: one 1710-line script) into files by concern, with a size
+2383. **W799** (done) Decompose web/index.html (1879 lines: one 1710-line script) into files by concern, with a size
    budget that only falls
-2383. **W819** (done) A landing that adds a module rebuilds the live .venv, so luthen's nemik-check gate never runs a
+2384. **W819** (done) A landing that adds a module rebuilds the live .venv, so luthen's nemik-check gate never runs a
    stale copy
-2384. **W825** (done) Repin the seven mtools wheels to f2f18a1 for --intervention (mtools:W1739)
-2385. **W830** (done) Repin the seven vendored mtools wheels past 2c1b79d (manifest-aware --close-umbrellas, Gated-*
+2385. **W825** (done) Repin the seven mtools wheels to f2f18a1 for --intervention (mtools:W1739)
+2386. **W830** (done) Repin the seven vendored mtools wheels past 2c1b79d (manifest-aware --close-umbrellas, Gated-*
    fixes)
-2386. **W835** (done) digest --since delta keys on the whole line, so a count or age that moves reprints the line every
+2387. **W835** (done) digest --since delta keys on the whole line, so a count or age that moves reprints the line every
    turn: key on the message shape (digits normalized) and print a moved number once and compactly
-2387. **W843** (done) Repin the seven vendored mtools wheels to d5d8110, whose writer takes the status landed
-2388. **W844** (done) Repin the seven vendored mtools wheels past d1d4ec7, whose writer has --deploys and whose check
+2388. **W843** (done) Repin the seven vendored mtools wheels to d5d8110, whose writer takes the status landed
+2389. **W844** (done) Repin the seven vendored mtools wheels past d1d4ec7, whose writer has --deploys and whose check
    says landed without deploys true
-2389. **W845** (done) Draw the landed status in the view with a mark and a colour of its own: a state mark, a legend
+2390. **W845** (done) Draw the landed status in the view with a mark and a colour of its own: a state mark, a legend
    entry and a theme token that clears the contrast and second-channel checks
-2390. **W866** (done) The commit gate solves the Containerfile in both TESTS modes when it or build.yml changes, so an
+2391. **W866** (done) The commit gate solves the Containerfile in both TESTS modes when it or build.yml changes, so an
    unparsable image build fails the commit, not CI
-2391. **W867** (done) The nemik image builds again: a server pod serves a tag newer than the last one built before
+2392. **W867** (done) The nemik image builds again: a server pod serves a tag newer than the last one built before
    9bfec9c (2553320)
-2392. **W873** (done) nemik-exports uses each repo's own export when present and derives from luthen's list only for a
+2393. **W873** (done) nemik-exports uses each repo's own export when present and derives from luthen's list only for a
    repo that has none
-2393. **W874** (done) Repin the vendored mtools wheels to a sha with the writer's --export mode, so nemik's own writer
+2394. **W874** (done) Repin the vendored mtools wheels to a sha with the writer's --export mode, so nemik's own writer
    can emit its export
-2394. **W878** (done) Ask estate: nemik:W516 (withholding at the source): please repin your mikemol-paths-forward to
+2395. **W878** (done) Ask estate: nemik:W516 (withholding at the source): please repin your mikemol-paths-forward to
    mtools 5ba261f or
-2395. **W880** (done) Ask linux-sources: nemik:W516 (withholding at the source): please repin your mikemol-paths-forward
+2396. **W880** (done) Ask linux-sources: nemik:W516 (withholding at the source): please repin your mikemol-paths-forward
    to mtools 5ba261f or
-2396. **W882** (done) nemik-inbound and its hook cut an ask's title at a fixed width, so a peer sees 'please r' and not
+2397. **W882** (done) nemik-inbound and its hook cut an ask's title at a fixed width, so a peer sees 'please r' and not
    the ask: show it whole or point to the entry
-2397. **W890** (done) Render nemik's standard views to PDF on request, so an agent can produce and send one to the
+2398. **W890** (done) Render nemik's standard views to PDF on request, so an agent can produce and send one to the
    operator's phone
-2398. **W896** (done) UnwarrantedRulingShape also flags evidence that cites a transcript line or uuid for an operator
+2399. **W896** (done) UnwarrantedRulingShape also flags evidence that cites a transcript line or uuid for an operator
    ruling with no warrant record, as estate's cards phrase it
-2399. **W897** (done) Repin the writer to mtools c9c0070f or later and add --claim to the --warrant hints in shapes.ttl
+2400. **W897** (done) Repin the writer to mtools c9c0070f or later and add --claim to the --warrant hints in shapes.ttl
    and warrantdebt.py, since the writer now refuses a warrant without one
-2400. **W898** (done) nemik-check --repo R --warnings prints only that repo's Warning and Violates rows, so a repo's
+2401. **W898** (done) nemik-check --repo R --warnings prints only that repo's Warning and Violates rows, so a repo's
    tick-open can read its own shapes without the fleet's 127 KB
-2401. **W903** (done) An unclaimed card's label is under WCAG 1.4.3 on the page: its red ink over its 15% red tint is
+2402. **W903** (done) An unclaimed card's label is under WCAG 1.4.3 on the page: its red ink over its 15% red tint is
    3.48:1 against the page background, below 4.5:1
-2402. **W904** (done) The fleet-view PDF is the graph SVG rendered by rsvg-convert: no panels, no Chromium print
-2403. **W915** (done) Keep nemik's communications aligned with the federated, ActivityPub-aligned model: audit each
+2403. **W904** (done) The fleet-view PDF is the graph SVG rendered by rsvg-convert: no panels, no Chromium print
+2404. **W915** (done) Keep nemik's communications aligned with the federated, ActivityPub-aligned model: audit each
    channel against it and card the gaps
-2404. **W920** (done) One wheel notch zooms the graph by about 1.2x, not the 2.5x of cytoscape's default
-2405. **W928** (done) Each nemik test run prints the CPU line the gate reads, so a test's cost is measured in CPU, which
+2405. **W920** (done) One wheel notch zooms the graph by about 1.2x, not the 2.5x of cytoscape's default
+2406. **W928** (done) Each nemik test run prints the CPU line the gate reads, so a test's cost is measured in CPU, which
    host load cannot inflate
-2406. **W929** (done) A repo's queue reads as a queue on the page: each ready card's place, why it is there, how long it
+2407. **W929** (done) A repo's queue reads as a queue on the page: each ready card's place, why it is there, how long it
    has waited, and what order it will be worked in
-2407. **W939** (done) The outbox's Ticket carries isResolved, resolved and context, and the verbs mean only real events
-2408. **W940** (done) The outbox's Ticket carries dependsOn for blocked_on and dependedBy for enables, so the edges
+2408. **W939** (done) The outbox's Ticket carries isResolved, resolved and context, and the verbs mean only real events
+2409. **W940** (done) The outbox's Ticket carries dependsOn for blocked_on and dependedBy for enables, so the edges
    travel with the card
-2409. **W942** (done) An edge letter carries one typed activity in a machine-readable block, with an id, an actor, an
+2410. **W942** (done) An edge letter carries one typed activity in a machine-readable block, with an id, an actor, an
    object and a target
-2410. **W943** (done) A floor ask can travel as an Offer addressed to its owner, beside summit's entry
-2411. **W944** (done) The wait log record's body is an ActivityStreams Update with an id, the actor repo and the blocker
+2411. **W943** (done) A floor ask can travel as an Offer addressed to its owner, beside summit's entry
+2412. **W944** (done) The wait log record's body is an ActivityStreams Update with an id, the actor repo and the blocker
    as target, beside its sentence
-2412. **W945** (done) The outbox appends the log's activities for a repo in published order, and says when the log store
+2413. **W945** (done) The outbox appends the log's activities for a repo in published order, and says when the log store
    could not be reached
-2413. **W950** (done) log-activities.json is one flat JSON object per line, a header line then one activity per line, so
+2414. **W950** (done) log-activities.json is one flat JSON object per line, a header line then one activity per line, so
    the server reads it with hostroot's flat reader
-2414. **W951** (done) Something runs nemik-hostroot --log-activities on the host on a timer and places
+2415. **W951** (done) Something runs nemik-hostroot --log-activities on the host on a timer and places
    log-activities.json beside the queues, as it does for landings.json
-2415. **W960** (done) outbox builds its collection without a dict spread, so the pinned Codon stops aborting on every
+2416. **W960** (done) outbox builds its collection without a dict spread, so the pinned Codon stops aborting on every
    gate census (coredump_loop paged)
-2416. **W961** (done) A test fails when a module in src/nemik builds a dict with a spread, except the one already in the
+2417. **W961** (done) A test fails when a module in src/nemik builds a dict with a spread, except the one already in the
    Codon baseline, so a new module cannot reintroduce the abort
-2417. **W962** (done) The Codon census runs each codon child with core dumps off so systemd-coredump is not invoked at
+2418. **W962** (done) The Codon census runs each codon child with core dumps off so systemd-coredump is not invoked at
    all, not just a zero limit
-2418. **W980** (done) Pay down the ruff baseline (2934): retire the most numerous rule family with a codemod that passes
+2419. **W980** (done) Pay down the ruff baseline (2934): retire the most numerous rule family with a codemod that passes
    the gate, and lower the recorded count
-2419. **W983** (done) A shape judges a retro's pass chain: each pass's findings disjoint from the frozen union of
+2420. **W983** (done) A shape judges a retro's pass chain: each pass's findings disjoint from the frozen union of
    earlier ones, the last pass empty, the handoff labelled exhausted and not verified (gates G4 and G8)
-2420. **W1013** (done) Move nemik's commit path from the sibling mtools checkout to a sha-pinned mikemol-hooks install
+2421. **W1013** (done) Move nemik's commit path from the sibling mtools checkout to a sha-pinned mikemol-hooks install
    at 57b9f2ac or later, repinned with a dry run first
-2421. **W1019** (done) Answer nemik: mtools:W1909 is done
-2422. **W1029** (done) Repin the mtools wheels to 29883314 or later with mikemol-repin --revendor, dry run first
-2423. **W1031** (done) nemik-check prints one parseable summary line on every exit, NEMIK-CHECK exit=N violating=V
+2422. **W1019** (done) Answer nemik: mtools:W1909 is done
+2423. **W1029** (done) Repin the mtools wheels to 29883314 or later with mikemol-repin --revendor, dry run first
+2424. **W1031** (done) nemik-check prints one parseable summary line on every exit, NEMIK-CHECK exit=N violating=V
    unreadable=U, and an uncaught error prints NEMIK-CHECK error: and exits 3, so luthen's parser never sees a nonzero
    exit without a cause
-2424. **W1033** (done) A shared contract test for round.json: one schema, checked by nemik's writer, luthen's egress
+2425. **W1033** (done) A shared contract test for round.json: one schema, checked by nemik's writer, luthen's egress
    gate and mtools' round_check, so a producer format change fails a test instead of an egress rule
-2425. **W1034** (done) Pay down codon-baseline.json: the ratchet pace says it is behind (entries rose 226 to 230 in a
+2426. **W1034** (done) Pay down codon-baseline.json: the ratchet pace says it is behind (entries rose 226 to 230 in a
    day). Each new module that imports a sibling adds an entry reading no module named nemik.X, so find whether the
    census can compile a module with src on Codon's path and drop those entries
-2426. **W1039** (done) A ratchet whose series ended reads unknown, never ok or behind; only a tombstone retires it
-2427. **W1040** (done) Read the store's retired-ratchet tombstones into the pace verdict
-2428. **W1043** (done) nemik-rank skips the SHACL pass: it ranks from the graphs and ignores the findings
-2429. **W1044** (done) Bazel shards a test target across the tests pytest collects; test_pdf runs in three shards
-2430. **W1045** (done) The Codon baseline lists only failing entries, so its ratchet counts failures, not modules
-2431. **W1046** (done) A declared re-baseline restarts a ratchet's pace history, so a change of representation earns no
+2427. **W1039** (done) A ratchet whose series ended reads unknown, never ok or behind; only a tombstone retires it
+2428. **W1040** (done) Read the store's retired-ratchet tombstones into the pace verdict
+2429. **W1043** (done) nemik-rank skips the SHACL pass: it ranks from the graphs and ignores the findings
+2430. **W1044** (done) Bazel shards a test target across the tests pytest collects; test_pdf runs in three shards
+2431. **W1045** (done) The Codon baseline lists only failing entries, so its ratchet counts failures, not modules
+2432. **W1046** (done) A declared re-baseline restarts a ratchet's pace history, so a change of representation earns no
    paydown credit
-2432. **W1051** (done) The pace board always exports whether its file was readable, so a failed read is a signal and
+2433. **W1051** (done) The pace board always exports whether its file was readable, so a failed read is a signal and
    never an absence
-2433. **W1054** (done) The builder keeps its build cache across rollouts, so a new pod rebuilds only what its inputs
+2434. **W1054** (done) The builder keeps its build cache across rollouts, so a new pod rebuilds only what its inputs
    changed
-2434. **W1060** (done) Find why the page sometimes lacks cards.js under load, and make a broken page fail a browser test
+2435. **W1060** (done) Find why the page sometimes lacks cards.js under load, and make a broken page fail a browser test
    instead of hanging it
-2435. **W1061** (done) Shard the slow browser tests test_modes and test_layout into three each, as test_pdf is
-2436. **W1062** (done) The working set that drift is measured against includes the cards a queued commit stack names
-2437. **W1064** (done) The builder publishes its own peak memory and CPU per build as gauges, so the cost is a series
-2438. **W1065** (done) Answer nemik: linux-sources:W385 is done
-2439. **W1066** (done) Answer nemik: mtools:W1503 is done
-2440. **W1068** (done) Answer nemik: luthen-observability:W1643 is done; W1054 mounts its claim in stack503
-2441. **W1069** (done) Make W1060's weakest link a test: parse index.html's inline script and the late scripts' names,
+2436. **W1061** (done) Shard the slow browser tests test_modes and test_layout into three each, as test_pdf is
+2437. **W1062** (done) The working set that drift is measured against includes the cards a queued commit stack names
+2438. **W1064** (done) The builder publishes its own peak memory and CPU per build as gauges, so the cost is a series
+2439. **W1065** (done) Answer nemik: linux-sources:W385 is done
+2440. **W1066** (done) Answer nemik: mtools:W1503 is done
+2441. **W1068** (done) Answer nemik: luthen-observability:W1643 is done; W1054 mounts its claim in stack503
+2442. **W1069** (done) Make W1060's weakest link a test: parse index.html's inline script and the late scripts' names,
    and assert the first load-time use is popLater at cards.js
-2442. **W1071** (done) Declare linux-sources' findings/letter-quotes-baseline.tsv re-baseline 71 to 18 (row count to sum
+2443. **W1071** (done) Declare linux-sources' findings/letter-quotes-baseline.tsv re-baseline 71 to 18 (row count to sum
    of mismatch, joined and unjudged), so the pace gives no paydown credit
-2443. **W1074** (done) Label the build gauges with pod and cache_hit and publish peak swap beside RSS (VmSwap), so
+2444. **W1074** (done) Label the build gauges with pod and cache_hit and publish peak swap beside RSS (VmSwap), so
    demand is RSS plus swap and a warm build is read alone
-2444. **W1082** (done) Publish round size against ready count per repo as a gauge, and derive the round's width from
+2445. **W1082** (done) Publish round size against ready count per repo as a gauge, and derive the round's width from
    what the gate and the scratch builds can carry, not from a floor of three
-2445. **W1084** (done) Remove the one-working-card wording the tree still carries: nemik-work's help, the workflow
+2446. **W1084** (done) Remove the one-working-card wording the tree still carries: nemik-work's help, the workflow
    transition text and the shape's comment
-2446. **W1085** (done) Replace test_layout's clock-bound page waits with event waits: a 30 s wait_for_selector timed out
+2447. **W1085** (done) Replace test_layout's clock-bound page waits with event waits: a 30 s wait_for_selector timed out
    in a loaded gate with no page error named
-2447. **W1087** (done) Size the snapshots volume from a measured snapshot: 77 MiB each, five at the build's peak, so
+2448. **W1087** (done) Size the snapshots volume from a measured snapshot: 77 MiB each, five at the build's peak, so
    512Mi, not 256Mi
-2448. **W1089** (done) Repin the mtools dists to 94149f78 or later (W2031 fixes the gate-index race between concurrent
+2449. **W1089** (done) Repin the mtools dists to 94149f78 or later (W2031 fixes the gate-index race between concurrent
    gates in one repo)
-2449. **W1090** (done) Repin the mtools dists to 0814f162 or later (watchdog exit explanation, the round check no longer
+2450. **W1090** (done) Repin the mtools dists to 0814f162 or later (watchdog exit explanation, the round check no longer
    demands a ready card a live stack names) and restart the watchdog
-2450. **W1091** (done) Answer nemik: luthen-observability:W1644 is done; W1073 stays open for the memory cut
-2451. **W1105** (done) Clamp the pace so a ratchet never requires more than its current value, with a fixture (panflute
+2451. **W1091** (done) Answer nemik: luthen-observability:W1644 is done; W1073 stays open for the memory cut
+2452. **W1105** (done) Clamp the pace so a ratchet never requires more than its current value, with a fixture (panflute
    requires 6 against a value of 1)
-2452. **W1107** (done) nemik-rank --pace prints one line per behind ratchet and exits nonzero when any repo is behind,
+2453. **W1107** (done) nemik-rank --pace prints one line per behind ratchet and exits nonzero when any repo is behind,
    for the host's tick hook
-2453. **W1109** (done) Repin mtools to 760ce3a5 or later for W2039 stack deletions under a directory, W2041 blank
+2454. **W1109** (done) Repin mtools to 760ce3a5 or later for W2039 stack deletions under a directory, W2041 blank
    blockers refused, W2038 tick-open ready cards
-2454. **W1110** (done) nemik-rank --pace without --root reads luthen's export tree, where ratchet-pace.json is
+2455. **W1110** (done) nemik-rank --pace without --root reads luthen's export tree, where ratchet-pace.json is
    published, not the repos root
-2455. **W1111** (done) Define the ratchet tombstone: where a repo writes one, where pacewrite reads it, and a retired
+2456. **W1111** (done) Define the ratchet tombstone: where a repo writes one, where pacewrite reads it, and a retired
    ratchet leaves the pace verdict only by one
-2456. **W1112** (done) The pace and nemik-rank --pace carry a horizon per ratchet: value over observed fall per landing,
+2457. **W1112** (done) The pace and nemik-rank --pace carry a horizon per ratchet: value over observed fall per landing,
    landings-to-zero and days-to-zero at the repo's landing rate
-2457. **W1116** (done) Pay the codon ratchet's owed 1 by making one failing module compile whole, the smallest
+2458. **W1116** (done) Pay the codon ratchet's owed 1 by making one failing module compile whole, the smallest
    argparse-only CLI first
-2458. **W1119** (done) Restore ratchet-pace.json: luthen's egress gate removes a row of another shape, and W1114's value
+2459. **W1119** (done) Restore ratchet-pace.json: luthen's egress gate removes a row of another shape, and W1114's value
    and horizon keys are not in its list
-2459. **W1120** (done) A shared fixture for ratchet-pace.json rows that nemik's pace writer tests and luthen's egress
+2460. **W1120** (done) A shared fixture for ratchet-pace.json rows that nemik's pace writer tests and luthen's egress
    gate both read, so a new field fails before it lands
-2460. **W1125** (done) Repin mtools to 65b7491b for W2046 empty next step refused, W2043 watchdog evidence, W2048
+2461. **W1125** (done) Repin mtools to 65b7491b for W2046 empty next step refused, W2043 watchdog evidence, W2048
    commitments-tree
-2461. **W1126** (done) A ratchet's required fall only rises across a missing pace file: the prior lives in nemik's own
+2462. **W1126** (done) A ratchet's required fall only rises across a missing pace file: the prior lives in nemik's own
    state, not in the export luthen's gate can delete
-2462. **W1127** (done) nemik-history --baseline refuses a time with no zone and accepts a relative window such as -1h or
+2463. **W1127** (done) nemik-history --baseline refuses a time with no zone and accepts a relative window such as -1h or
    the last ledger tick
-2463. **W1129** (done) The required-fall alert is clamp-aware: resets_of reads the value, and fixtures cover a restored
+2464. **W1129** (done) The required-fall alert is clamp-aware: resets_of reads the value, and fixtures cover a restored
    and a clamped series
-2464. **W1131** (done) The Forgejo image build fails test_layout's popover test, tests/test_layout.py:958 box is None,
+2465. **W1131** (done) The Forgejo image build fails test_layout's popover test, tests/test_layout.py:958 box is None,
    though the gate passes it
-2465. **W1132** (done) nemik-witnesses --apply reports the writer's own refusal line when an apply fails, since exit 2
+2466. **W1132** (done) nemik-witnesses --apply reports the writer's own refusal line when an apply fails, since exit 2
    every five minutes said nothing
-2466. **W1133** (done) Declare nemik's ratchets so mypy and ruff count findings, not the entries of their baseline files
-2467. **W1134** (done) Pay six D103 docstrings and one Any-typed check in four small test files, ruff and mypy
-2468. **W1137** (done) Pay mypy 3 and ruff 5 in five small files, the paydown nemik owes after the ratchets were counted
+2467. **W1133** (done) Declare nemik's ratchets so mypy and ruff count findings, not the entries of their baseline files
+2468. **W1134** (done) Pay six D103 docstrings and one Any-typed check in four small test files, ruff and mypy
+2469. **W1137** (done) Pay mypy 3 and ruff 5 in five small files, the paydown nemik owes after the ratchets were counted
    in findings
-2469. **W1138** (done) Publish one series per open card (issued and last-worked seconds, labelled repo, card, status) so
+2470. **W1138** (done) Publish one series per open card (issued and last-worked seconds, labelled repo, card, status) so
    card age is a query and not a new producer per question
-2470. **W1142** (done) marks.py imports Path and Json for typing only, so ruff falls 2616 to 2614 (paydown after
+2471. **W1142** (done) marks.py imports Path and Json for typing only, so ruff falls 2616 to 2614 (paydown after
    adoption.py)
-2471. **W1143** (done) realize.py documents its indirect OpaUnavailableError in prose, so ruff falls 2614 to 2613
+2472. **W1143** (done) realize.py documents its indirect OpaUnavailableError in prose, so ruff falls 2614 to 2613
    (paydown)
-2472. **W1148** (done) catalog.py states its summary as a command, documents its return and wraps its docstring, so ruff
+2473. **W1148** (done) catalog.py states its summary as a command, documents its return and wraps its docstring, so ruff
    falls 2613 to 2608 (paydown)
-2473. **W1151** (done) alert_for fires on a miss in either direction, worse than predicted (fleet wandering) or better
+2474. **W1151** (done) alert_for fires on a miss in either direction, worse than predicted (fleet wandering) or better
    (model wrong), as the ruling says
-2474. **W1153** (done) Trailing predictor for the net forecast, so each window is predicted from the days just before it
-2475. **W1154** (done) endpoint.py narrows the store's state and address to strings and test_check_committed types its
+2475. **W1153** (done) Trailing predictor for the net forecast, so each window is predicted from the days just before it
+2476. **W1154** (done) endpoint.py narrows the store's state and address to strings and test_check_committed types its
    changed queue, so mypy falls 5638 to 5636 (paydown)
-2476. **W1155** (done) The pace reads linux-sources' letter-quotes ratchet behind with observed fall 0 while its value
+2477. **W1155** (done) The pace reads linux-sources' letter-quotes ratchet behind with observed fall 0 while its value
    fell 13 to 2 over the same landings
-2477. **W1156** (done) test_critical_cards types the tuples its card helper takes, so mypy falls 5636 to 5634 (paydown)
-2478. **W1157** (done) installed.popen takes the two options its caller passes and returns Popen[bytes], so ruff falls
+2478. **W1156** (done) test_critical_cards types the tuples its card helper takes, so mypy falls 5636 to 5634 (paydown)
+2479. **W1157** (done) installed.popen takes the two options its caller passes and returns Popen[bytes], so ruff falls
    2608 to 2607 and mypy 5634 to 5631 (paydown)
-2479. **W1158** (done) The required fall is seeded from one earlier window's burst and then only rises, so nemik's mypy
+2480. **W1158** (done) The required fall is seeded from one earlier window's burst and then only rises, so nemik's mypy
    owes 109 and ruff 73
-2480. **W1159** (done) test_mypy_ratchet and test_ruff_ratchet read their baseline's file names through the typed tree,
+2481. **W1159** (done) test_mypy_ratchet and test_ruff_ratchet read their baseline's file names through the typed tree,
    so mypy falls 5631 to 5625 (paydown)
-2481. **W1160** (done) Repin the vendored mtools wheels past 266e51fd (mtools 504b80ec), dry run first, so the host's
+2482. **W1160** (done) Repin the vendored mtools wheels past 266e51fd (mtools 504b80ec), dry run first, so the host's
    live writer drops no tick hooks
-2482. **W1161** (done) test_saturation builds its queue as a typed dict, so mypy falls 5625 to 5622 (paydown)
-2483. **W1162** (done) hostapply reads its export through one typed loader, so mypy falls 5622 to 5620 (paydown)
-2484. **W1164** (done) pace self-check names a requirement above the best window its series ever made (learned bound,
+2483. **W1161** (done) test_saturation builds its queue as a typed dict, so mypy falls 5625 to 5622 (paydown)
+2484. **W1162** (done) hostapply reads its export through one typed loader, so mypy falls 5622 to 5620 (paydown)
+2485. **W1164** (done) pace self-check names a requirement above the best window its series ever made (learned bound,
    alert only)
-2485. **W1165** (done) Reset nemik's declared mypy and ruff requirements from 109 and 73 to 2 and 4, a declared
+2486. **W1165** (done) Reset nemik's declared mypy and ruff requirements from 109 and 73 to 2 and 4, a declared
    re-baseline with its reason kept
-2486. **W1166** (done) test_pins types its capsys fixture, so ruff falls 2607 to 2606 and mypy 5620 to 5618 (paydown)
-2487. **W1168** (done) test_publish reads hashes.json through the typed tree, so mypy falls 5618 to 5616 (paydown)
-2488. **W1170** (done) test_umbrella_descent and test_deadlock_check build their queue as typed dicts, so mypy falls
+2487. **W1166** (done) test_pins types its capsys fixture, so ruff falls 2607 to 2606 and mypy 5620 to 5618 (paydown)
+2488. **W1168** (done) test_publish reads hashes.json through the typed tree, so mypy falls 5618 to 5616 (paydown)
+2489. **W1170** (done) test_umbrella_descent and test_deadlock_check build their queue as typed dicts, so mypy falls
    5616 to 5610 (paydown)
-2489. **W1171** (done) test_inbound_orphans builds its queue as typed dicts, so mypy falls 5610 to 5604 (paydown)
-2490. **W1172** (done) blocks_cli reads its arguments through a typed namespace, so mypy falls 5602 to 5596 (paydown)
-2491. **W1174** (done) test_hashes reads hashes.json through the typed tree, so mypy falls 5596 to 5588 (paydown)
-2492. **W1177** (done) Playwright adapter: a real import and one typed evaluate_json helper in tests/webpage.py
-2493. **W1180** (done) Vendor mtools' transcriptstruct dist so luthen's live tools carry mikemol-transcriptstruct
-2494. **W1181** (done) The idle-loop warning names the agent blockers to nudge and does not suggest disarming when every
+2490. **W1171** (done) test_inbound_orphans builds its queue as typed dicts, so mypy falls 5610 to 5604 (paydown)
+2491. **W1172** (done) blocks_cli reads its arguments through a typed namespace, so mypy falls 5602 to 5596 (paydown)
+2492. **W1174** (done) test_hashes reads hashes.json through the typed tree, so mypy falls 5596 to 5588 (paydown)
+2493. **W1177** (done) Playwright adapter: a real import and one typed evaluate_json helper in tests/webpage.py
+2494. **W1180** (done) Vendor mtools' transcriptstruct dist so luthen's live tools carry mikemol-transcriptstruct
+2495. **W1181** (done) The idle-loop warning names the agent blockers to nudge and does not suggest disarming when every
    open card waits on an agent
-2495. **W1182** (done) test_letters builds its fold queue as a typed dict, so mypy falls 5588 to 5583 (paydown)
-2496. **W1183** (done) roundgauges takes its two maps as required arguments, so it compiles under Codon and leaves the
+2496. **W1182** (done) test_letters builds its fold queue as a typed dict, so mypy falls 5588 to 5583 (paydown)
+2497. **W1183** (done) roundgauges takes its two maps as required arguments, so it compiles under Codon and leaves the
    codon baseline (paydown)
-2497. **W1185** (done) The hourly gauges build zoned windows, so luthen's nemik-history relay stops failing with 'names
+2498. **W1185** (done) The hourly gauges build zoned windows, so luthen's nemik-history relay stops failing with 'names
    a time with no zone'
-2498. **W1188** (done) nemik_ready_stale{repo}: the per-repo count of stale ready cards as a gauge luthen can alert on
+2499. **W1188** (done) nemik_ready_stale{repo}: the per-repo count of stale ready cards as a gauge luthen can alert on
    (github:R28)
-2499. **W1190** (done) pacerun compiles under the pinned Codon: its retired list is a list, not a frozenset, so it
+2500. **W1190** (done) pacerun compiles under the pinned Codon: its retired list is a list, not a frozenset, so it
    leaves the codon baseline (paydown)
-2500. **W1191** (done) roundcli compiles under the pinned Codon: its landing file is always a Path, NO_LANDINGS when
+2501. **W1191** (done) roundcli compiles under the pinned Codon: its landing file is always a Path, NO_LANDINGS when
    there is none, so it leaves the codon baseline (paydown)
-2501. **W1194** (done) nemik/__init__.py loses six ruff findings: its long lines wrapped, its predicate docstring made
+2502. **W1194** (done) nemik/__init__.py loses six ruff findings: its long lines wrapped, its predicate docstring made
    imperative with a Returns section, and its warning written with sys.stderr.write, so ruff falls 2542 to 2536
    (paydown)
-2502. **W1195** (done) marks.py and realize.py lose four mypy findings: json.loads is read as an opaque object and
+2503. **W1195** (done) marks.py and realize.py lose four mypy findings: json.loads is read as an opaque object and
    narrowed, and the empty list is annotated, so mypy falls 4448 to 4444 (paydown)
-2503. **W1196** (done) The pace states mypy required 109 and ruff 49 again at 00:34:23Z, after W1165's operator-approved
+2504. **W1196** (done) The pace states mypy required 109 and ruff 49 again at 00:34:23Z, after W1165's operator-approved
    reset to 2 and 4: find what put 109 back and why the reset did not hold, before any paydown is judged against it
-2504. **W1199** (done) importer.py, issues.py and health.py lose 18 ruff findings: their module docstrings rewrapped to
+2505. **W1199** (done) importer.py, issues.py and health.py lose 18 ruff findings: their module docstrings rewrapped to
    the line limit and two predicate docstrings made imperative, so ruff falls 2536 to 2518 (paydown)
-2505. **W1200** (done) cachestore.py loses five ruff findings: its module docstring rewrapped, two docstring first lines
+2506. **W1200** (done) cachestore.py loses five ruff findings: its module docstring rewrapped, two docstring first lines
    shortened or made imperative, so ruff falls 2518 to 2513 (paydown)
-2506. **W1201** (done) test_layout.py loses three mypy findings: the dict literal handed to json.dumps is a typed
+2507. **W1201** (done) test_layout.py loses three mypy findings: the dict literal handed to json.dumps is a typed
    variable, so mypy falls 4444 to 4441 (paydown)
-2507. **W1202** (done) pacing.py, pieces.py and starved.py lose five ruff findings: three module docstrings rewrapped
+2508. **W1202** (done) pacing.py, pieces.py and starved.py lose five ruff findings: three module docstrings rewrapped
    and three docstring first lines made imperative, so ruff falls 2513 to 2508 (paydown)
-2508. **W1203** (done) pins.py, calendars.py and calwrite.py lose ten ruff findings: long comment, docstring and
+2509. **W1203** (done) pins.py, calendars.py and calwrite.py lose ten ruff findings: long comment, docstring and
    f-string lines rewrapped and docstring first lines made imperative, so ruff falls 2508 to 2498 (paydown)
-2509. **W1204** (done) blocks.py, index.py and overlaps.py lose eleven ruff findings: long comment and docstring lines
+2510. **W1204** (done) blocks.py, index.py and overlaps.py lose eleven ruff findings: long comment and docstring lines
    wrapped and four docstring first lines made imperative or shortened, so ruff falls 2498 to 2487 (paydown)
-2510. **W1205** (done) check.py loses nine ruff findings: its module docstring, comment blocks and two long f-strings
+2511. **W1205** (done) check.py loses nine ruff findings: its module docstring, comment blocks and two long f-strings
    wrapped, and one docstring first line made imperative, so ruff falls 2487 to 2478 (paydown)
-2511. **W1206** (done) checks/claims.py annotates its claim functions: 18 parameterless ones return None and the nested
+2512. **W1206** (done) checks/claims.py annotates its claim functions: 18 parameterless ones return None and the nested
    reaches is typed, so mypy falls 4441 to 4375 and ruff 22 more (paydown)
-2512. **W1207** (done) Eight test files annotate their pytest fixtures and procedures: tmp_path as Path, monkeypatch as
+2513. **W1207** (done) Eight test files annotate their pytest fixtures and procedures: tmp_path as Path, monkeypatch as
    MonkeyPatch, capsys as CaptureFixture, and -> None, so mypy falls 4375 to 4325 and ruff 2456 to 2433 (paydown)
-2513. **W1208** (done) Eleven more test files annotate their pytest fixtures and procedures, adding the import the
+2514. **W1208** (done) Eleven more test files annotate their pytest fixtures and procedures, adding the import the
    annotation needs and moving a type-only pytest import under TYPE_CHECKING, so mypy falls 4325 to 4227 and ruff 2433
    to 2416 (paydown)
-2514. **W1209** (done) mirrorreq compiles under the pinned Codon: its Request is a plain class with __init__, __eq__,
+2515. **W1209** (done) mirrorreq compiles under the pinned Codon: its Request is a plain class with __init__, __eq__,
    __hash__ and __repr__, not a NamedTuple, so it leaves the codon baseline, the paydown the pace owes (codon owes 1,
    fell 0 over ten landings)
-2515. **W1210** (done) nemik exports nemik_ratchet_reset{repo,ratchet}, the required value a declared reset set
+2516. **W1210** (done) nemik exports nemik_ratchet_reset{repo,ratchet}, the required value a declared reset set
    (rebaselines.RESETS), while the reset is on record, so luthen's ratchet_required_fell alert can tell a declared reset
    from an undeclared fall
-2516. **W1211** (done) Health, Pace, Pin, Letter and Starved gain class docstrings, so ruff falls 2416 to 2411 (paydown)
-2517. **W1212** (done) Critical, Fire, Bands, Guarantees, Weights, Composition and Holder gain class docstrings, so ruff
+2517. **W1211** (done) Health, Pace, Pin, Letter and Starved gain class docstrings, so ruff falls 2416 to 2411 (paydown)
+2518. **W1212** (done) Critical, Fire, Bands, Guarantees, Weights, Composition and Holder gain class docstrings, so ruff
    falls 2411 to 2404 (paydown)
-2518. **W1213** (done) ref_of, umbrellas, overlaps, spool_path and label gain docstrings with Returns sections, so ruff
+2519. **W1213** (done) ref_of, umbrellas, overlaps, spool_path and label gain docstrings with Returns sections, so ruff
    falls 2404 to 2399 (paydown)
-2519. **W1221** (done) calwrite.uid, churn.share and churn.render, floorasks.main, issues.write, withheld.load and
+2520. **W1221** (done) calwrite.uid, churn.share and churn.render, floorasks.main, issues.write, withheld.load and
    workflows.transitions gain docstrings (Returns and Raises where they apply), so ruff falls 2399 to 2392 (paydown)
-2520. **W1223** (done) adapter.bind, workstream_uri and waypoint_uri, Card.repo and done, Index.successors, open and
+2521. **W1223** (done) adapter.bind, workstream_uri and waypoint_uri, Card.repo and done, Index.successors, open and
    has_state, Task.repo and blocks.operator_category gain docstrings, so ruff falls 2392 to 2382 (paydown)
-2521. **W1227** (done) Ruff's own safe fixes are applied to twenty-two files, so ruff falls 2382 to 2342 and mypy 4227
+2522. **W1227** (done) Ruff's own safe fixes are applied to twenty-two files, so ruff falls 2382 to 2342 and mypy 4227
    to 4221 (paydown)
-2522. **W1228** (done) Nine test files type their bare dict and list helpers as dict[str, object] and list[object], so
+2523. **W1228** (done) Nine test files type their bare dict and list helpers as dict[str, object] and list[object], so
    mypy falls 4221 to 4126 (paydown)
-2523. **W1230** (done) test_editable's _Dist and test_withheld's docs fixture are annotated, so ruff falls 2342 to 2336
+2524. **W1230** (done) test_editable's _Dist and test_withheld's docs fixture are annotated, so ruff falls 2342 to 2336
    and mypy 4126 to 4115 (paydown)
-2524. **W1233** (done) Four untyped test definitions are annotated (capsys twice, a parametrized pair, a module loader),
+2525. **W1233** (done) Four untyped test definitions are annotated (capsys twice, a parametrized pair, a module loader),
    so mypy and ruff fall (paydown)
-2525. **W1234** (done) Twelve read_text and write_text calls name their encoding, so ruff's PLW1514 falls by twelve
+2526. **W1234** (done) Twelve read_text and write_text calls name their encoding, so ruff's PLW1514 falls by twelve
    (paydown)
-2526. **W1235** (done) Ruff's own low-risk fixes for thirteen rule codes are applied across the tree, so ruff falls 2125
+2527. **W1235** (done) Ruff's own low-risk fixes for thirteen rule codes are applied across the tree, so ruff falls 2125
    to 2058 and mypy 4105 to 4065 (paydown)
-2527. **W1236** (done) Typing-only imports in twenty-four test files move under TYPE_CHECKING, so ruff's TC001 to TC003
+2528. **W1236** (done) Typing-only imports in twenty-four test files move under TYPE_CHECKING, so ruff's TC001 to TC003
    fall by thirty-one (paydown)
-2528. **W1237** (done) Typing-only imports in twenty src modules and one test move under TYPE_CHECKING, so ruff's TC001
+2529. **W1237** (done) Typing-only imports in twenty src modules and one test move under TYPE_CHECKING, so ruff's TC001
    to TC003 fall to zero (paydown)
-2529. **W1245** (done) Class: gate tests time out under load and pass alone (test_salience, test_layout shard 4) with no
+2530. **W1245** (done) Class: gate tests time out under load and pass alone (test_salience, test_layout shard 4) with no
    failing assertion
-2530. **W1252** (done) Install librsvg2-bin in the Containerfile test stage so the PDF tests run there
-2531. **W1256** (done) The Containerfile test stage's librsvg2-bin install ends with rsvg-convert --version, so a wrong
+2531. **W1252** (done) Install librsvg2-bin in the Containerfile test stage so the PDF tests run there
+2532. **W1256** (done) The Containerfile test stage's librsvg2-bin install ends with rsvg-convert --version, so a wrong
    package name fails the build in seconds
-2532. **W1259** (done) The fleet reader excludes the root workstream (/home/mikemol/github/.claude/paths-forward.json,
+2533. **W1259** (done) The fleet reader excludes the root workstream (/home/mikemol/github/.claude/paths-forward.json,
    77 symbols), so every host edge such as github:W48 is invisible to nemik-check, the cycle check and the rank
-2533. **W1260** (done) One test per named behaviour change of rank.py's typed [order] read (a non-table order, a
+2534. **W1260** (done) One test per named behaviour change of rank.py's typed [order] read (a non-table order, a
    non-table scalarize, numbers as floats, a boolean refused)
-2534. **W1262** (done) A nemik-check rule: a human-blocked 'operator: act' ask naming sudo, root, chown, install -d,
+2535. **W1262** (done) A nemik-check rule: a human-blocked 'operator: act' ask naming sudo, root, chown, install -d,
    mkfs, mount or systemctl --system is flagged unless its evidence carries an 'apply loop cannot: `<reason,` card>'
    line, and the check exits nonzero
-2535. **W1281** (done) nemik-wake mode prints one liveness line per repo from luthen-series.json: repo verdict as_of, no
+2536. **W1281** (done) nemik-wake mode prints one liveness line per repo from luthen-series.json: repo verdict as_of, no
    sample, max-age refusal
-2536. **W1283** (done) Answer luthen-observability:W1805: are nemik images rebuildable and which old tags may a
+2537. **W1283** (done) Answer luthen-observability:W1805: are nemik images rebuildable and which old tags may a
    retention rule drop (unread: gated build time, tags still pulled)
-2537. **W1284** (done) nemik-rank --pace prints the pace as_of beside the repo's newest landing time and labels a
+2538. **W1284** (done) nemik-rank --pace prints the pace as_of beside the repo's newest landing time and labels a
    ratchet PENDING when the pace is older than that landing
-2538. **W1285** (done) Read back luthen's W1804 witness: the pinned nemik-wake --series-lines prints linux-sources
+2539. **W1285** (done) Read back luthen's W1804 witness: the pinned nemik-wake --series-lines prints linux-sources
    dormant and nemik ok with as_of times
-2539. **W1286** (done) nemik-wake --series-only: print the series lines without loading the whole queue graph, so the
+2540. **W1286** (done) nemik-wake --series-only: print the series lines without loading the whole queue graph, so the
    tick-open hook can afford it
-2540. **W1287** (done) nemik-wake --only prints just the named repos, and --series defaults to luthen's export tree when
+2541. **W1287** (done) nemik-wake --only prints just the named repos, and --series defaults to luthen's export tree when
    the root has none
-2541. **W1288** (done) Tests without a docstring (D103, 398): one sentence per test function, taken from its name, a
+2542. **W1288** (done) Tests without a docstring (D103, 398): one sentence per test function, taken from its name, a
    file at a time
-2542. **W1289** (done) Codon fall: workflows.py loses its tomllib/importlib reads to tests/test_workflows.py and
+2543. **W1289** (done) Codon fall: workflows.py loses its tomllib/importlib reads to tests/test_workflows.py and
    compiles under Codon; mypy falls 3529 to 3508
-2543. **W1290** (done) nemik-check reads a typed Namespace, so mypy falls by its untyped args reads
-2544. **W1291** (done) score.py reads bands.toml through typed accessors, so tomllib's Any stops at one call and mypy
+2544. **W1290** (done) nemik-check reads a typed Namespace, so mypy falls by its untyped args reads
+2545. **W1291** (done) score.py reads bands.toml through typed accessors, so tomllib's Any stops at one call and mypy
    falls
-2545. **W1292** (done) blocks.inbound returns a typed InboundRow, so its five consumers read keys, not Any, and mypy
+2546. **W1292** (done) blocks.inbound returns a typed InboundRow, so its five consumers read keys, not Any, and mypy
    falls
-2546. **W1294** (done) apischema.py builds its JSON Schemas as dict[str, object] with a typed manifest, so the Any rows
+2547. **W1294** (done) apischema.py builds its JSON Schemas as dict[str, object] with a typed manifest, so the Any rows
    of the schema generator go and mypy falls
-2547. **W1295** (done) calendars.py reads and writes its rows as a typed Occurrence, so days_main and dedupe stop
+2548. **W1295** (done) calendars.py reads and writes its rows as a typed Occurrence, so days_main and dedupe stop
    handling Any and mypy falls
-2548. **W1296** (done) nemik.tomlview reads a parsed TOML through builtin types and test_workflows uses it, so tomllib's
+2549. **W1296** (done) nemik.tomlview reads a parsed TOML through builtin types and test_workflows uses it, so tomllib's
    Any stops at one call and mypy falls
-2549. **W1297** (done) 171 more tests in 69 files get a docstring taken from their sentence names, so ruff falls 1458 to
+2550. **W1297** (done) 171 more tests in 69 files get a docstring taken from their sentence names, so ruff falls 1458 to
    1287 and the owed fall of 49 is paid
-2550. **W1298** (done) 12 functions in pacing, overlaps, importer and staticserve get a Returns section written from
+2551. **W1298** (done) 12 functions in pacing, overlaps, importer and staticserve get a Returns section written from
    their bodies, so ruff falls 1287 to 1275
-2551. **W1299** (done) 12 functions in metrics, index, cards, flow, pins, salience and manifest get a Returns section
+2552. **W1299** (done) 12 functions in metrics, index, cards, flow, pins, salience and manifest get a Returns section
    written from their bodies, so ruff falls 1275 to 1263
-2552. **W1300** (done) letters.py compiles under Codon: its NamedTuple rows become plain classes, shlex and UTC go, and
+2553. **W1300** (done) letters.py compiles under Codon: its NamedTuple rows become plain classes, shlex and UTC go, and
    its subprocess, shutil and sys.executable code moves to a module of its own, so codon falls 2
-2553. **W1301** (done) manifest.py takes the manifest as an argument and imports nothing, with the file read in
+2554. **W1301** (done) manifest.py takes the manifest as an argument and imports nothing, with the file read in
    apischema, so it compiles under Codon and codon falls 144 to 142
-2554. **W1302** (done) 10 functions in rank get a Returns section written from their bodies, so ruff falls 1263 to 1252
-2555. **W1303** (done) pieces.py cuts and joins graph.json as a typed GraphDoc, so the piece code and its test and
+2555. **W1302** (done) 10 functions in rank get a Returns section written from their bodies, so ruff falls 1263 to 1252
+2556. **W1303** (done) pieces.py cuts and joins graph.json as a typed GraphDoc, so the piece code and its test and
    corpus tool stop handling Any and mypy falls
-2556. **W1304** (done) 11 more functions in rank get a Returns section written from their bodies, so ruff falls 1252 to
+2557. **W1304** (done) 11 more functions in rank get a Returns section written from their bodies, so ruff falls 1252 to
    1241
-2557. **W1305** (done) 12 functions in score, blocks and check get a Returns section written from their bodies, so ruff
+2558. **W1305** (done) 12 functions in score, blocks and check get a Returns section written from their bodies, so ruff
    falls 1241 to 1228
-2558. **W1306** (done) pins.py and floorasks.py read a typed Namespace and their JSON and TOML through nemik.tomlview,
+2559. **W1306** (done) pins.py and floorasks.py read a typed Namespace and their JSON and TOML through nemik.tomlview,
    so mypy falls
-2559. **W1307** (done) 13 functions in serve and staticserve get a Returns section written from their bodies, so ruff
+2560. **W1307** (done) 13 functions in serve and staticserve get a Returns section written from their bodies, so ruff
    falls 1228 to 1215
-2560. **W1308** (done) 15 functions in history get a Returns section written from their bodies, so ruff falls 1215 to
+2561. **W1308** (done) 15 functions in history get a Returns section written from their bodies, so ruff falls 1215 to
    1200
-2561. **W1309** (done) starved.py and work.py read a typed Namespace and their TOML and JSON through nemik.tomlview, so
+2562. **W1309** (done) starved.py and work.py read a typed Namespace and their TOML and JSON through nemik.tomlview, so
    mypy falls 2812 to 2755
-2562. **W1310** (done) the last three functions without a Returns section, in check, get one written from their bodies,
+2563. **W1310** (done) the last three functions without a Returns section, in check, get one written from their bodies,
    so ruff falls 1200 to 1197 and DOC201 reaches zero in src
-2563. **W1311** (done) calwrite, staticserve and pacing read a typed Namespace and pacing reads its TOML through
+2564. **W1311** (done) calwrite, staticserve and pacing read a typed Namespace and pacing reads its TOML through
    nemik.tomlview, so mypy falls 2755 to 2746
-2564. **W1312** (done) operator_asks answers a typed AskRow, so its nine consumers and their tests read keys, not Any,
+2565. **W1312** (done) operator_asks answers a typed AskRow, so its nine consumers and their tests read keys, not Any,
    and mypy falls 2746 to 2449
-2565. **W1313** (done) history.weekly answers a typed WeeklyRow and its consumers read keys, not Any, so mypy falls
-2566. **W1314** (done) history.variance, shape_drift and the baseline report answer typed rows over the QueueDoc the
+2566. **W1313** (done) history.weekly answers a typed WeeklyRow and its consumers read keys, not Any, so mypy falls
+2567. **W1314** (done) history.variance, shape_drift and the baseline report answer typed rows over the QueueDoc the
    module already declares, so mypy falls
-2567. **W1315** (done) history.toil answers a typed ToilRow and its printer reads keys, not Any, so mypy falls
-2568. **W1316** (done) 8 test helpers in five test files get a Returns section written from their bodies, so ruff falls
+2568. **W1315** (done) history.toil answers a typed ToilRow and its printer reads keys, not Any, so mypy falls
+2569. **W1316** (done) 8 test helpers in five test files get a Returns section written from their bodies, so ruff falls
    1197 to 1189
-2569. **W1317** (done) 34 helpers and tests without a docstring (tests, test fixtures and two tools) get one, so ruff
+2570. **W1317** (done) 34 helpers and tests without a docstring (tests, test fixtures and two tools) get one, so ruff
    falls 1189 to 1155
-2570. **W1318** (done) exportwire.py takes the queue files as an argument and imports nothing from check, so it compiles
+2571. **W1318** (done) exportwire.py takes the queue files as an argument and imports nothing from check, so it compiles
    under Codon and codon falls 142 to 140
-2571. **W1319** (done) 17 more test helpers, fixtures and tools get a Returns section or a docstring written from their
+2572. **W1319** (done) 17 more test helpers, fixtures and tools get a Returns section or a docstring written from their
    bodies, so ruff falls 1155 to 1138
-2572. **W1320** (done) 15 over-long docstring lines (E501) are shortened and wake.py and workflows.py are formatted, so
+2573. **W1320** (done) 15 over-long docstring lines (E501) are shortened and wake.py and workflows.py are formatted, so
    ruff falls 1138 to 1123
-2573. **W1321** (done) 54 PT018 composite assertions in tests are split by ruff's fix, so ruff falls toward 1069
-2574. **W1322** (done) 20 over-long code lines (E501) outside test_layout are split, so ruff falls toward 1095
-2575. **W1324** (done) witnesses.py's observer facts, vmalert and VictoriaMetrics answers and queue reads get
+2574. **W1321** (done) 54 PT018 composite assertions in tests are split by ruff's fix, so ruff falls toward 1069
+2575. **W1322** (done) 20 over-long code lines (E501) outside test_layout are split, so ruff falls toward 1095
+2576. **W1324** (done) witnesses.py's observer facts, vmalert and VictoriaMetrics answers and queue reads get
    TypedDicts, so mypy falls by about 80
-2576. **W1326** (done) Standing rule 14: the guard tests run directly before a submit, from the reviewer's R66 finding
+2577. **W1326** (done) Standing rule 14: the guard tests run directly before a submit, from the reviewer's R66 finding
    on refused stacks 735 and 736
-2577. **W1327** (done) Six test modules and eight test helpers outside test_layout get a docstring written from reading
+2578. **W1327** (done) Six test modules and eight test helpers outside test_layout get a docstring written from reading
    them, so ruff falls toward 1091
-2578. **W1328** (done) tests/test_layout.py's 26 public functions without a docstring get one written from reading each,
+2579. **W1328** (done) tests/test_layout.py's 26 public functions without a docstring get one written from reading each,
    so ruff falls toward 1065
-2579. **W1329** (done) test_rank_flow.py reads rank rows and to_json documents through test-side TypedDicts and one
+2580. **W1329** (done) test_rank_flow.py reads rank rows and to_json documents through test-side TypedDicts and one
    top-level to_json import, so mypy falls by the bare-dict cascade and ruff by its local imports
-2580. **W1330** (done) Standing rule 14's citation is corrected and the 14-rule list is diffed against git HEAD's, from
+2581. **W1330** (done) Standing rule 14's citation is corrected and the 14-rule list is diffed against git HEAD's, from
    reviewer findings R69-F1 and R69-F2
-2581. **W1331** (done) Standing rule 14 cites nemik:R66 finding 5 (file retro-r68.json), restoring the writer's id that
+2582. **W1331** (done) Standing rule 14 cites nemik:R66 finding 5 (file retro-r68.json), restoring the writer's id that
    W1330 replaced
-2582. **W1332** (done) Eleven D401 docstrings, ten E741 loop names and fourteen N806 test names are rewritten, so ruff
+2583. **W1332** (done) Eleven D401 docstrings, ten E741 loop names and fourteen N806 test names are rewritten, so ruff
    falls toward 1023
-2583. **W1333** (done) Nineteen boolean positional arguments in tests and mspdi.py are passed by keyword, so ruff falls
+2584. **W1333** (done) Nineteen boolean positional arguments in tests and mspdi.py are passed by keyword, so ruff falls
    toward 1005
-2584. **W1334** (done) checks/claims.py's 20 public functions without a docstring get one written from their bodies, so
+2585. **W1334** (done) checks/claims.py's 20 public functions without a docstring get one written from their bodies, so
    ruff falls toward 985
-2585. **W1335** (done) residue.py becomes pure (judged verdicts passed in, gathered in metrics.py) so it compiles under
+2586. **W1335** (done) residue.py becomes pure (judged verdicts passed in, gathered in metrics.py) so it compiles under
    Codon and codon falls 140 to 138
-2586. **W1336** (done) test_deploy_manifest.py reads the deployment YAML through TypedDicts, so mypy falls by the Any
+2587. **W1336** (done) test_deploy_manifest.py reads the deployment YAML through TypedDicts, so mypy falls by the Any
    cascade
-2587. **W1337** (done) test_withheld.py reads the static documents through test-side TypedDicts and casts, so mypy falls
+2588. **W1337** (done) test_withheld.py reads the static documents through test-side TypedDicts and casts, so mypy falls
    by the Any cascade
-2588. **W1338** (done) Twenty-five landed cards still at ready are closed done from the git subjects that name them, so
+2589. **W1338** (done) Twenty-five landed cards still at ready are closed done from the git subjects that name them, so
    the stackable list and the ready count stop counting landed work
-2589. **W1339** (done) The twenty cards below W1200 named by a landed subject are classified: two closed done, eighteen
+2590. **W1339** (done) The twenty cards below W1200 named by a landed subject are classified: two closed done, eighteen
    annotated as partial, umbrella or stale-next with the reason
-2590. **W1340** (done) checks/claims.py states its 25 claims through one _require helper instead of assert, so ruff S101
+2591. **W1340** (done) checks/claims.py states its 25 claims through one _require helper instead of assert, so ruff S101
    falls by 25
-2591. **W1341** (done) checks/claims.py: the vestigial-import check in oslc_cm_state_vocabulary says what its failure
+2592. **W1341** (done) checks/claims.py: the vestigial-import check in oslc_cm_state_vocabulary says what its failure
    means, from reviewer R87
-2592. **W1342** (done) test_history.py types its queue helpers with history.Waypoint and reads history_doc through
+2593. **W1342** (done) test_history.py types its queue helpers with history.Waypoint and reads history_doc through
    WeeklyRow, so mypy falls by the bare-dict cascade
-2593. **W1343** (done) test_rank.py reads rank, drift and compose answers through a test-side _Row and casts, so mypy
+2594. **W1343** (done) test_rank.py reads rank, drift and compose answers through a test-side _Row and casts, so mypy
    falls by the bare-dict cascade
-2594. **W1344** (done) The pieces corpus pair (tests/test_pieces_corpus.py and tools/gen_pieces_corpus.py) reads its
+2595. **W1344** (done) The pieces corpus pair (tests/test_pieces_corpus.py and tools/gen_pieces_corpus.py) reads its
    documents through GraphDoc and small TypedDicts, so mypy falls by their Any cascade
-2595. **W1346** (done) tests/test_layout.py wraps its 43 over-long lines (comments, docstring, JS in Python strings)
+2596. **W1346** (done) tests/test_layout.py wraps its 43 over-long lines (comments, docstring, JS in Python strings)
    without changing a token, so ruff E501 falls by 43
-2596. **W1348** (done) Four test files split their one composite assertion each (test_calendars, test_calwrite,
+2597. **W1348** (done) Four test files split their one composite assertion each (test_calendars, test_calwrite,
    test_critical_cards, test_serve_model), so ruff PT018 falls by 4 with mypy flat
-2597. **W1349** (done) Six over-long string and JS lines in serve.py and three test files wrap without changing a token,
+2598. **W1349** (done) Six over-long string and JS lines in serve.py and three test files wrap without changing a token,
    so ruff falls 904 to 898
-2598. **W1350** (done) Five single-site test findings clear by direct rewrites (Path.readlink twice, not note, a raw
+2599. **W1350** (done) Five single-site test findings clear by direct rewrites (Path.readlink twice, not note, a raw
    match pattern, a comment ERA001 read as code), so ruff falls 898 to 893
-2599. **W1351** (done) Four single-site findings clear: three Yields sections for generator docstrings (DOC402) and one
+2600. **W1351** (done) Four single-site findings clear: three Yields sections for generator docstrings (DOC402) and one
    empty-string comparison (PLC1901), so ruff falls 893 to 889
-2600. **W1352** (done) Unused fixture parameters leave ten test signatures (ARG001), so ruff falls by ten
-2601. **W1353** (done) Four single-site test files move their function-local import to the top of the file (PLC0415), so
+2601. **W1352** (done) Unused fixture parameters leave ten test signatures (ARG001), so ruff falls by ten
+2602. **W1353** (done) Four single-site test files move their function-local import to the top of the file (PLC0415), so
    ruff falls by four
-2602. **W1354** (done) tests/test_churn.py types its two queue helpers as dict[str, object], so mypy falls by up to 32
+2603. **W1354** (done) tests/test_churn.py types its two queue helpers as dict[str, object], so mypy falls by up to 32
    and the owed mypy ratchet is paid
-2603. **W1355** (done) tests/test_witnesses.py annotates the Any its json.loads and re.findall calls return and types
+2604. **W1355** (done) tests/test_witnesses.py annotates the Any its json.loads and re.findall calls return and types
    its route table, so mypy falls by 31
-2604. **W1356** (done) tests/test_positioning.py annotates the Any its tomllib and re calls return and reads its
+2605. **W1356** (done) tests/test_positioning.py annotates the Any its tomllib and re calls return and reads its
    parsers' files through inspect, so mypy falls by 22
-2605. **W1357** (done) tests/test_test_inputs.py reads its regex matches through a typed helper and an annotated pair
+2606. **W1357** (done) tests/test_test_inputs.py reads its regex matches through a typed helper and an annotated pair
    list, so mypy falls by 19
-2606. **W1358** (done) tests/test_skill.py and tests/test_pieces.py annotate the Any their tomllib, re and json calls
+2607. **W1358** (done) tests/test_skill.py and tests/test_pieces.py annotate the Any their tomllib, re and json calls
    return, so mypy falls by 22
-2607. **W1359** (done) Thirteen function-local imports in six test files move to module scope by an AST codemod
+2608. **W1359** (done) Thirteen function-local imports in six test files move to module scope by an AST codemod
    (PLC0415), so ruff falls by thirteen
-2608. **W1360** (done) Two OpaUnavailableError imports in test_residue.py and test_realize.py move to module scope
+2609. **W1360** (done) Two OpaUnavailableError imports in test_residue.py and test_realize.py move to module scope
    (PLC0415), so ruff falls by two
-2609. **W1361** (done) Twenty-one function-local imports in four more test files move to module scope (PLC0415), so ruff
+2610. **W1361** (done) Twenty-one function-local imports in four more test files move to module scope (PLC0415), so ruff
    falls by twenty-one
-2610. **W1362** (done) Forty-five function-local imports in five more test files move to module scope, redundant ones
+2611. **W1362** (done) Forty-five function-local imports in five more test files move to module scope, redundant ones
    dropped (PLC0415), so ruff falls by forty-five
-2611. **W1363** (done) Twelve function-local imports in tests/test_witnesses.py move to module scope once Path is a
+2612. **W1363** (done) Twelve function-local imports in tests/test_witnesses.py move to module scope once Path is a
    runtime import (PLC0415), so ruff falls by twelve
-2612. **W1364** (done) Three test files annotate the Any their tomllib, json and re calls return, so mypy falls by
+2613. **W1364** (done) Three test files annotate the Any their tomllib, json and re calls return, so mypy falls by
    twenty-nine
-2613. **W1365** (done) tests/test_certify.py reads its certify verdict lines through a typed helper and a Verdict
+2614. **W1365** (done) tests/test_certify.py reads its certify verdict lines through a typed helper and a Verdict
    TypedDict, so mypy falls by seventeen
-2614. **W1366** (done) Eighteen function-local imports in src/nemik/rank.py move to module scope, cycle sites left alone
+2615. **W1366** (done) Eighteen function-local imports in src/nemik/rank.py move to module scope, cycle sites left alone
    (PLC0415), so ruff falls by eighteen
-2615. **W1367** (done) tests/test_gate.py reads its operator asks and queue JSON through an annotated helper and
+2616. **W1367** (done) tests/test_gate.py reads its operator asks and queue JSON through an annotated helper and
    variable, so mypy falls by sixteen
-2616. **W1368** (done) tests/test_apischema.py walks schema records through a property-name helper and annotated
+2617. **W1368** (done) tests/test_apischema.py walks schema records through a property-name helper and annotated
    variables, so mypy falls by eighteen
-2617. **W1369** (done) tests/test_satisfied_edges.py and tests/test_importer.py read their parsed JSON through
+2618. **W1369** (done) tests/test_satisfied_edges.py and tests/test_importer.py read their parsed JSON through
    TypedDicts, so mypy falls by thirty-one
-2618. **W1370** (done) tests/test_read_api.py types the OpenAPI document and the example client it loads, so mypy falls
+2619. **W1370** (done) tests/test_read_api.py types the OpenAPI document and the example client it loads, so mypy falls
    by seventeen
-2619. **W1371** (done) tests/test_shaclcache.py reads and replaces rdflib's processor slots through typed helpers, so
+2620. **W1371** (done) tests/test_shaclcache.py reads and replaces rdflib's processor slots through typed helpers, so
    mypy falls by seventeen
-2620. **W1372** (done) tests/test_ruler_table.py reads the served graph through a local TypedDict and a cast, so mypy
+2621. **W1372** (done) tests/test_ruler_table.py reads the served graph through a local TypedDict and a cast, so mypy
    falls by thirteen
-2621. **W1373** (done) tests/test_workflows.py annotates the Any its tomllib and re calls return, so mypy falls by seven
-2622. **W1374** (done) tests/test_operator_rate.py and tests/test_memo_audits.py type their fixture documents, so mypy
+2622. **W1373** (done) tests/test_workflows.py annotates the Any its tomllib and re calls return, so mypy falls by seven
+2623. **W1374** (done) tests/test_operator_rate.py and tests/test_memo_audits.py type their fixture documents, so mypy
    falls by thirteen
-2623. **W1375** (done) tests/test_check_run_rows.py reads the loaded tool's main and exit code as typed names, so mypy
+2624. **W1375** (done) tests/test_check_run_rows.py reads the loaded tool's main and exit code as typed names, so mypy
    falls by four
-2624. **W1376** (done) Twenty-four float-equality asserts in ten test files become pytest.approx comparisons (RUF069),
+2625. **W1376** (done) Twenty-four float-equality asserts in ten test files become pytest.approx comparisons (RUF069),
    so ruff falls by forty with sixteen magic-value findings
-2625. **W1377** (done) Three test helpers take their boolean parameter keyword-only (FBT001), so ruff falls by three
-2626. **W1378** (done) tests/test_history.py compares its three floats through pytest.approx once pytest is a runtime
+2626. **W1377** (done) Three test helpers take their boolean parameter keyword-only (FBT001), so ruff falls by three
+2627. **W1378** (done) tests/test_history.py compares its three floats through pytest.approx once pytest is a runtime
    import (RUF069), so ruff falls by four
-2627. **W1379** (done) The float asserts that were exact on purpose keep exact equality: pytest.approx with zero
+2628. **W1379** (done) The float asserts that were exact on purpose keep exact equality: pytest.approx with zero
    tolerance in eleven test files (R106)
-2628. **W1380** (done) Five composite assertions in two test files split into one assertion each where it costs no mypy
+2629. **W1380** (done) Five composite assertions in two test files split into one assertion each where it costs no mypy
    finding (PT018), so ruff falls by five
-2629. **W1381** (done) Three src functions take their boolean parameter keyword-only and their callers say so (FBT001),
+2630. **W1381** (done) Three src functions take their boolean parameter keyword-only and their callers say so (FBT001),
    so ruff falls by three
-2630. **W1386** (done) src/nemik/floorasks.py annotates the Any its regex and json calls return, so mypy falls by eight
-2631. **W1387** (done) Hoist the nine function-local imports of src/nemik/mspdi.py to module scope, probe clean
-2632. **W1388** (done) Hoist the seven function-local imports of src/nemik/wake.py to module scope, probe clean
-2633. **W1389** (done) Hoist the six function-local imports of src/nemik/blocks.py to module scope, probe clean
-2634. **W1390** (done) Hoist the function-local imports of calendars, witnesses, salience and the small src modules past
+2631. **W1386** (done) src/nemik/floorasks.py annotates the Any its regex and json calls return, so mypy falls by eight
+2632. **W1387** (done) Hoist the nine function-local imports of src/nemik/mspdi.py to module scope, probe clean
+2633. **W1388** (done) Hoist the seven function-local imports of src/nemik/wake.py to module scope, probe clean
+2634. **W1389** (done) Hoist the six function-local imports of src/nemik/blocks.py to module scope, probe clean
+2635. **W1390** (done) Hoist the function-local imports of calendars, witnesses, salience and the small src modules past
    the name clashes the probe refused
-2635. **W1391** (done) src/nemik/issues.py reads its issues document through a TypedDict row, so mypy falls by ten
-2636. **W1392** (done) src/nemik/manifest.py reads the parsed document through two narrowing helpers, so mypy falls by
+2636. **W1391** (done) src/nemik/issues.py reads its issues document through a TypedDict row, so mypy falls by ten
+2637. **W1392** (done) src/nemik/manifest.py reads the parsed document through two narrowing helpers, so mypy falls by
    twenty-nine
-2637. **W1393** (done) manifest.py keeps raising on a wrong-typed document and a test pins it (R111), a follow-up to
+2638. **W1393** (done) manifest.py keeps raising on a wrong-typed document and a test pins it (R111), a follow-up to
    W1392
-2638. **W1394** (done) src/nemik/work.py and score.py annotate the Any their json and tomllib calls return, so mypy
+2639. **W1394** (done) src/nemik/work.py and score.py annotate the Any their json and tomllib calls return, so mypy
    falls by four
-2639. **W1397** (done) src/nemik/staticserve.py reads hashes.json through the table helper instead of an Any dict, so
+2640. **W1397** (done) src/nemik/staticserve.py reads hashes.json through the table helper instead of an Any dict, so
    mypy falls by two
-2640. **W1398** (done) src/nemik/pins.py and calwrite.py bind the parsed TOML as object and sort with a lambda, so mypy
+2641. **W1398** (done) src/nemik/pins.py and calwrite.py bind the parsed TOML as object and sort with a lambda, so mypy
    falls by three
-2641. **W1401** (done) Eight function-local imports in src/nemik/witnesses.py move to module scope, so ruff falls by
+2642. **W1401** (done) Eight function-local imports in src/nemik/witnesses.py move to module scope, so ruff falls by
    eight, with the witwait import left local
-2642. **W1402** (done) Twelve function-local imports in src/nemik/calendars.py and salience.py move to module scope,
+2643. **W1402** (done) Twelve function-local imports in src/nemik/calendars.py and salience.py move to module scope,
    with the clashing rdflib and nemik.rank imports left local
-2643. **W1403** (done) Three flags become keyword-only in overlaps.overlaps, vtodo.feed and blocks.inbound with their
+2644. **W1403** (done) Three flags become keyword-only in overlaps.overlaps, vtodo.feed and blocks.inbound with their
    one positional caller fixed, so ruff falls by six
-2644. **W1404** (done) letters.report takes fold, repo, older_than and apply keyword-only with its two positional
+2645. **W1404** (done) letters.report takes fold, repo, older_than and apply keyword-only with its two positional
    callers fixed, so ruff falls by four
-2645. **W1405** (done) salience.audit and edge_currents take workable keyword-only, with every caller already naming it,
+2646. **W1405** (done) salience.audit and edge_currents take workable keyword-only, with every caller already naming it,
    so ruff falls by four or more
-2646. **W1406** (done) letters.py reads queue documents as dict[str, object] through the tomlview helpers instead of a
+2647. **W1406** (done) letters.py reads queue documents as dict[str, object] through the tomlview helpers instead of a
    bare dict, so mypy falls
-2647. **W1407** (done) importer.py reads the receiving queue through the tomlview helpers instead of an Any dict, so
+2648. **W1407** (done) importer.py reads the receiving queue through the tomlview helpers instead of an Any dict, so
    mypy falls
-2648. **W1408** (done) Policy for malformed queue and manifest documents: readers that decide ownership, publication or
+2649. **W1408** (done) Policy for malformed queue and manifest documents: readers that decide ownership, publication or
    a write raise TypeError, display readers may read empty, each pinned by a test
-2649. **W1409** (done) vtodo.py reads the opt-in and ask-priority TOML through the tomlview helpers and types its set
+2650. **W1409** (done) vtodo.py reads the opt-in and ask-priority TOML through the tomlview helpers and types its set
    subclass, so mypy falls by six
-2650. **W1413** (done) starved.py and pacing.py bind the parsed rank-weights TOML as object before the table helper, so
+2651. **W1413** (done) starved.py and pacing.py bind the parsed rank-weights TOML as object before the table helper, so
    mypy falls by two
-2651. **W1415** (done) withheld.py reads the gate's list and applies it through strict object helpers instead of
+2652. **W1415** (done) withheld.py reads the gate's list and applies it through strict object helpers instead of
    dict[str, Any], so mypy falls by about sixty
-2652. **W1416** (done) salience.py types its memo key as a tuple of objects instead of a bare tuple, so mypy falls by
+2653. **W1416** (done) salience.py types its memo key as a tuple of objects instead of a bare tuple, so mypy falls by
    eleven
-2653. **W1417** (done) Answer nemik: luthen-observability:W1890 is done - the pace unit runs again, recorded on W1288,
+2654. **W1417** (done) Answer nemik: luthen-observability:W1890 is done - the pace unit runs again, recorded on W1288,
    lift any wait that named it
-2654. **W1419** (done) calendars.py imports rdflib's Graph, Literal and URIRef at module scope instead of under
+2655. **W1419** (done) calendars.py imports rdflib's Graph, Literal and URIRef at module scope instead of under
    TYPE_CHECKING and inside two functions, so ruff falls by two
-2655. **W1420** (done) serve.build_static and _build_static take private and exports keyword-only with their one
+2656. **W1420** (done) serve.build_static and _build_static take private and exports keyword-only with their one
    positional call fixed, so ruff falls by four
-2656. **W1421** (done) blocks_cli writes its output through the new nemik.say module instead of bare print calls, so
+2657. **W1421** (done) blocks_cli writes its output through the new nemik.say module instead of bare print calls, so
    ruff falls by six and the output contract has one home
-2657. **W1422** (done) Seven small commands write through nemik.say instead of bare print calls, so ruff falls by
+2658. **W1422** (done) Seven small commands write through nemik.say instead of bare print calls, so ruff falls by
    fifteen
-2658. **W1423** (done) Ten larger commands write through nemik.say instead of bare print calls (the plan converts 97),
+2659. **W1423** (done) Ten larger commands write through nemik.say instead of bare print calls (the plan converts 97),
    so ruff falls by about ninety-seven
-2659. **W1424** (done) serve.py and metrics.py write through nemik.say, with the hub-module claim's declared sets
+2660. **W1424** (done) serve.py and metrics.py write through nemik.say, with the hub-module claim's declared sets
    gaining say, so ruff falls by five
-2660. **W1425** (done) tests/test_layout.py moves its nine function-local imports to module scope, so ruff falls by nine
-2661. **W1426** (done) blocks.py reads the errand repos through the tomlview helpers instead of chained Any gets, so
+2661. **W1425** (done) tests/test_layout.py moves its nine function-local imports to module scope, so ruff falls by nine
+2662. **W1426** (done) blocks.py reads the errand repos through the tomlview helpers instead of chained Any gets, so
    mypy falls by four and the stack lowers an owed ratchet
-2662. **W1427** (done) calendars.py reads its TOML and entries through the tomlview helpers instead of chained Any gets,
+2663. **W1427** (done) calendars.py reads its TOML and entries through the tomlview helpers instead of chained Any gets,
    so mypy falls by four and the stack lowers an owed ratchet
-2663. **W1428** (done) salience.table_weights reads rank-weights.toml through the tomlview table helper instead of a
+2664. **W1428** (done) salience.table_weights reads rank-weights.toml through the tomlview table helper instead of a
    chained Any get, so mypy falls by one
-2664. **W1429** (done) history.Opts declares the repos, all, start, to, toil and churn options main reads, so reading
+2665. **W1429** (done) history.Opts declares the repos, all, start, to, toil and churn options main reads, so reading
    them adds no Any and mypy falls by about thirty
-2665. **W1430** (done) check.py types its prerequisite map and reads the declared integers and commit.json through
+2666. **W1430** (done) check.py types its prerequisite map and reads the declared integers and commit.json through
    tomlview, so mypy falls by about twenty-four
-2666. **W1431** (done) blocks.py types the ask sort keys as nested functions and the solved salience map as Fractions,
+2667. **W1431** (done) blocks.py types the ask sort keys as nested functions and the solved salience map as Fractions,
    so mypy falls by about fifteen
-2667. **W1432** (done) calendars.py and critical.py type their sort keys as functions and calendars reads
+2668. **W1432** (done) calendars.py and critical.py type their sort keys as functions and calendars reads
    CalledProcessError output through one helper, so mypy falls by about fifteen
-2668. **W1433** (done) salience.py and history.py type their sort keys as functions, so mypy falls by about thirteen
-2669. **W1434** (done) history.Opts declares weekly, score and append_to and the baseline and toil modes take Opts, so
+2669. **W1433** (done) salience.py and history.py type their sort keys as functions, so mypy falls by about thirteen
+2670. **W1434** (done) history.Opts declares weekly, score and append_to and the baseline and toil modes take Opts, so
    mypy falls by about eight
-2670. **W1435** (done) tests/fixtures/make_fleet.py reads each queue through nemik.tomlview, so mypy falls by about
+2671. **W1435** (done) tests/fixtures/make_fleet.py reads each queue through nemik.tomlview, so mypy falls by about
    twenty-eight
-2671. **W1436** (done) tools/gen_pieces_corpus.py builds its GraphDoc literals directly instead of through cast, so mypy
+2672. **W1436** (done) tools/gen_pieces_corpus.py builds its GraphDoc literals directly instead of through cast, so mypy
    falls by about twenty-three
-2672. **W1437** (done) critical.py, cards.py and witnesses.py move their function-local imports to module scope, so ruff
+2673. **W1437** (done) critical.py, cards.py and witnesses.py move their function-local imports to module scope, so ruff
    falls by five
-2673. **W1439** (done) tools/check_run_rows.py declares its parsed options and reads the schema and each row as object,
+2674. **W1439** (done) tools/check_run_rows.py declares its parsed options and reads the schema and each row as object,
    so mypy falls by about eight
-2674. **W1440** (done) salience.py imports Weights and load_weights from nemik.rank once at module scope, so ruff falls
+2675. **W1440** (done) salience.py imports Weights and load_weights from nemik.rank once at module scope, so ruff falls
    by three
-2675. **W1441** (done) history.toil imports rdflib and nemik.adapter at module scope, so ruff falls by three
-2676. **W1442** (done) tests/test_staticserve.py compares HTTP statuses with http.HTTPStatus members, so ruff falls by
+2676. **W1441** (done) history.toil imports rdflib and nemik.adapter at module scope, so ruff falls by three
+2677. **W1442** (done) tests/test_staticserve.py compares HTTP statuses with http.HTTPStatus members, so ruff falls by
    five
-2677. **W1443** (done) tests/test_witwait.py names its unknown exit code and its sleep count instead of comparing with
+2678. **W1443** (done) tests/test_witwait.py names its unknown exit code and its sleep count instead of comparing with
    2, so ruff falls by five
-2678. **W1444** (done) tests/test_rank.py names the downstream weights it compares with, so ruff falls by five
-2679. **W1445** (done) tests/test_critical.py names the chain lengths and counts it compares with, so ruff falls by four
-2680. **W1446** (done) tests/test_vtodo.py names the fold limit, the ask count and the missing-helper exit code, so ruff
+2679. **W1444** (done) tests/test_rank.py names the downstream weights it compares with, so ruff falls by five
+2680. **W1445** (done) tests/test_critical.py names the chain lengths and counts it compares with, so ruff falls by four
+2681. **W1446** (done) tests/test_vtodo.py names the fold limit, the ask count and the missing-helper exit code, so ruff
    falls by four
-2681. **W1447** (done) tests/test_starved.py names the declared and the default starvation days, so ruff falls by three
-2682. **W1448** (done) tests/test_serve_model.py names its poke budget and its rebuild count, so ruff falls by three
-2683. **W1449** (done) tests/test_check_committed.py names nemik-check's exit code for an uncommitted queue, so ruff
+2682. **W1447** (done) tests/test_starved.py names the declared and the default starvation days, so ruff falls by three
+2683. **W1448** (done) tests/test_serve_model.py names its poke budget and its rebuild count, so ruff falls by three
+2684. **W1449** (done) tests/test_check_committed.py names nemik-check's exit code for an uncommitted queue, so ruff
    falls by three
-2684. **W1450** (done) tests/test_alarm.py names the durations and the alarm count it compares with, so ruff falls by
+2685. **W1450** (done) tests/test_alarm.py names the durations and the alarm count it compares with, so ruff falls by
    four
-2685. **W1451** (done) tests/webpage.py imports sync_playwright directly and types open_page like opened_page, so the 29
+2686. **W1451** (done) tests/webpage.py imports sync_playwright directly and types open_page like opened_page, so the 29
    test files that import it each lose three mypy findings
-2686. **W1452** (done) tools/nemik_client.py types its documents as object, its options as a Namespace class and reads
+2687. **W1452** (done) tools/nemik_client.py types its documents as object, its options as a Namespace class and reads
    the hash index without Any, so mypy falls by about seven
-2687. **W1453** (done) nemik.pdf opens its page again when every failed request died of a network change, and names the
+2688. **W1453** (done) nemik.pdf opens its page again when every failed request died of a network change, and names the
    failure text, with witness tests (the W846 cure on the one src path that lacked it)
-2688. **W1454** (done) tests/test_critical_cards.py names the chain length, the path count and the two scope sizes it
+2689. **W1454** (done) tests/test_critical_cards.py names the chain length, the path count and the two scope sizes it
    compares with, so ruff falls by four
-2689. **W1455** (done) tests/test_health.py and tests/test_health_cards.py name the oldest block and the reason count
+2690. **W1455** (done) tests/test_health.py and tests/test_health_cards.py name the oldest block and the reason count
    they compare with, so ruff falls by four
-2690. **W1456** (done) tests/test_letters.py names the addressed count, the fold and move counts and nemik-check's exit
+2691. **W1456** (done) tests/test_letters.py names the addressed count, the fold and move counts and nemik-check's exit
    code for letters pending, so ruff falls by five
-2691. **W1457** (done) tests/test_fruit.py and tests/test_pacing.py name the class weights, the burst and the overdraft
+2692. **W1457** (done) tests/test_fruit.py and tests/test_pacing.py name the class weights, the burst and the overdraft
    floor they compare with, so ruff falls by five
-2692. **W1458** (done) tests/test_ruler_table.py, test_shaclcache_threads.py and test_parse_cache.py name the table
+2693. **W1458** (done) tests/test_ruler_table.py, test_shaclcache_threads.py and test_parse_cache.py name the table
    size, the row count and the parse counts they compare with, so ruff falls by seven
-2693. **W1459** (done) tests/test_calendars.py, test_calendar_write.py and test_calwrite.py name the event count, the
+2694. **W1459** (done) tests/test_calendars.py, test_calendar_write.py and test_calwrite.py name the event count, the
    exit code and the line limit they compare with, so ruff falls by six
-2694. **W1460** (done) tests/test_pins.py, test_marks.py and test_akonadi_guard.py name the commits behind, the
+2695. **W1460** (done) tests/test_pins.py, test_marks.py and test_akonadi_guard.py name the commits behind, the
    unreadable count, the digest length and the exit codes they compare with, so ruff falls by five
-2695. **W1461** (done) tests/test_alarm_delivery.py, test_ask_priority.py, test_baseline.py, test_churn.py and
+2696. **W1461** (done) tests/test_alarm_delivery.py, test_ask_priority.py, test_baseline.py, test_churn.py and
    test_floorasks.py name the undelivered count, the top priority, the planned count, the polls and the floor asks they
    compare with, so ruff falls by five
-2696. **W1462** (done) tests/test_build_scope.py, test_cachestore.py, test_check_realizability.py, test_flow_cache.py
+2697. **W1462** (done) tests/test_build_scope.py, test_cachestore.py, test_check_realizability.py, test_flow_cache.py
    and test_frontier_walker.py name the published floor, the stamp length, the exit code, the recompute count and the
    goal floor they compare with, so ruff falls by five
-2697. **W1463** (done) tests/test_flow_reference.py, test_guarantees.py, test_no_waivers.py, test_operator_rate.py and
+2698. **W1463** (done) tests/test_flow_reference.py, test_guarantees.py, test_no_waivers.py, test_operator_rate.py and
    test_overlap_claims.py name the front share, the unscored count, the source floor, the open asks and the held count
    they compare with, so ruff falls by five
-2698. **W1464** (done) tests/test_published_valid.py, test_pieces_corpus.py, test_rank_apply.py, test_static.py and
+2699. **W1464** (done) tests/test_published_valid.py, test_pieces_corpus.py, test_rank_apply.py, test_static.py and
    test_work.py name the checked floor, the case floor and the exit codes they compare with, so ruff falls by five
-2699. **W1465** (done) src/nemik/health.py, overlaps.py, vtodo.py and critical.py name the red level, the sharing floor,
+2700. **W1465** (done) src/nemik/health.py, overlaps.py, vtodo.py and critical.py name the red level, the sharing floor,
    the stamp digits and the planned-list cap they compare with, so ruff falls by five
-2700. **W1466** (done) src/nemik/blocks.py and check.py name the own-enabler floor, the needs-you word floor and the
+2701. **W1466** (done) src/nemik/blocks.py and check.py name the own-enabler floor, the needs-you word floor and the
    umbrella prerequisite count they compare with, so ruff falls by three
-2701. **W1467** (done) src/nemik/churn.py types its queue documents as QueueDoc, so mypy falls by nine
-2702. **W1468** (done) src/nemik/pacing.py and starved.py sort with typed key functions instead of lambdas over Any, so
+2702. **W1467** (done) src/nemik/churn.py types its queue documents as QueueDoc, so mypy falls by nine
+2703. **W1468** (done) src/nemik/pacing.py and starved.py sort with typed key functions instead of lambdas over Any, so
    mypy falls by five
-2703. **W1469** (done) src/nemik/wake.py orders its roster with a typed key function instead of a lambda over Any, so
+2704. **W1469** (done) src/nemik/wake.py orders its roster with a typed key function instead of a lambda over Any, so
    mypy falls by three
-2704. **W1470** (done) src/nemik/pieces.py and vtodo.py sort and take minima with typed key functions instead of lambdas
+2705. **W1470** (done) src/nemik/pieces.py and vtodo.py sort and take minima with typed key functions instead of lambdas
    over Any, so mypy falls by four
-2705. **W1471** (done) tests/test_rank_flow.py names the on-path card count, the paths through W4 and the operator
+2706. **W1471** (done) tests/test_rank_flow.py names the on-path card count, the paths through W4 and the operator
    weight it compares with, so ruff falls by three
-2706. **W1472** (done) tests/test_layout.py names the thirteen thresholds and counts it compares with, so ruff falls by
+2707. **W1472** (done) tests/test_layout.py names the thirteen thresholds and counts it compares with, so ruff falls by
    thirteen
-2707. **W1473** (done) src/nemik/calendars.py and score.py document the exceptions their loaders raise, so ruff falls by
+2708. **W1473** (done) src/nemik/calendars.py and score.py document the exceptions their loaders raise, so ruff falls by
    four
-2708. **W1474** (done) src/nemik/rank.py and serve.py document the ValueError their loaders raise, so ruff falls by two
-2709. **W1475** (done) src/nemik/wake.py dumps its two JSON payloads through one typed helper, so mypy falls by two
-2710. **W1476** (done) Declare HELP and TYPE rows at the source for seven relayed families (nemik_cards_completed_24h,
+2709. **W1474** (done) src/nemik/rank.py and serve.py document the ValueError their loaders raise, so ruff falls by two
+2710. **W1475** (done) src/nemik/wake.py dumps its two JSON payloads through one typed helper, so mypy falls by two
+2711. **W1476** (done) Declare HELP and TYPE rows at the source for seven relayed families (nemik_cards_completed_24h,
    nemik_cards_reopened_24h, nemik_commits_24h, nemik_net_inflow_per_day, nemik_arrival_pressure,
    nemik_umbrella_forecast_days, nemik_unforecastable_cards, and the OTLP twin nemik.cards.completed.24h), so luthen's
    census stops listing them undeclared
-2711. **W1477** (done) src/nemik/calendars.py and vtodo.py document the SystemExit their main functions raise, so ruff
+2712. **W1477** (done) src/nemik/calendars.py and vtodo.py document the SystemExit their main functions raise, so ruff
    falls by two
-2712. **W1478** (done) src/nemik/rank.py documents the SystemExit its main and its apply helper raise, so ruff falls by
+2713. **W1478** (done) src/nemik/rank.py documents the SystemExit its main and its apply helper raise, so ruff falls by
    two
-2713. **W1479** (done) src/nemik/shaclcache.py holds its deferred query as a NamedTuple, so ruff falls by one
-2714. **W1480** (done) src/nemik/rank.py types the rows of rank() as a RankRow TypedDict on the producer side, so mypy
+2714. **W1479** (done) src/nemik/shaclcache.py holds its deferred query as a NamedTuple, so ruff falls by one
+2715. **W1480** (done) src/nemik/rank.py types the rows of rank() as a RankRow TypedDict on the producer side, so mypy
    falls by about 150 in rank.py (the W1282 first step)
-2715. **W1481** (done) src/nemik/serve.py types its graph nodes and edges as NodeRow and EdgeRow TypedDicts, so mypy
+2716. **W1481** (done) src/nemik/serve.py types its graph nodes and edges as NodeRow and EdgeRow TypedDicts, so mypy
    falls by about 140 in serve.py (W1282 step 2, first slice)
-2716. **W1482** (done) tools/nemik_client.py writes the paths it fetches to stdout instead of printing them, so ruff
+2717. **W1482** (done) tools/nemik_client.py writes the paths it fetches to stdout instead of printing them, so ruff
    falls by one
-2717. **W1483** (done) tests (mpxj, rank_apply, parse_cache, witness_promql, witnesses, score) clear their unused
+2718. **W1483** (done) tests (mpxj, rank_apply, parse_cache, witness_promql, witnesses, score) clear their unused
    arguments, absolute paths and uppercase parameter names, so ruff falls by about fifteen
-2718. **W1484** (done) nemik-rank prints sets in iteration order, so two unseeded runs differ; sort the sets where they
+2719. **W1484** (done) nemik-rank prints sets in iteration order, so two unseeded runs differ; sort the sets where they
    are printed
-2719. **W1485** (done) calendars.py, metrics.py, wake.py and test_manifest.py clear a loop-variable overwrite, two
+2720. **W1485** (done) calendars.py, metrics.py, wake.py and test_manifest.py clear a loop-variable overwrite, two
    os.path.expanduser calls and a secret-named key, so ruff falls by five
-2720. **W1486** (done) src/nemik/blocks.py builds its all-blockers-landed literal with an explicit datatype, so ruff
+2721. **W1486** (done) src/nemik/blocks.py builds its all-blockers-landed literal with an explicit datatype, so ruff
    falls by one
-2721. **W1494** (done) Pay down the complexity rules in src (C901, PLR0911, PLR0912, PLR0913, PLR0914, PLR0915,
+2722. **W1494** (done) Pay down the complexity rules in src (C901, PLR0911, PLR0912, PLR0913, PLR0914, PLR0915,
    PLR0917), one function at a time
-2722. **W1512** (done) calendars.days_main takes its export and its waiter join from two helpers, so C901 clears
-2723. **W1513** (done) Answer luthen-observability:W1927: when nemik-witnesses --apply runs (timer or by hand) and the
+2723. **W1512** (done) calendars.days_main takes its export and its waiter join from two helpers, so C901 clears
+2724. **W1513** (done) Answer luthen-observability:W1927: when nemik-witnesses --apply runs (timer or by hand) and the
    exact fact schema of input.file, input.promql, input.alert and input.git_ref, with one-line example witnesses for a
    user unit result, a textfile appearing, a stamp mtime moving and a metric name appearing
-2724. **W1516** (done) flow.solve's docstring names the ValueError its callee raises in prose instead of a Raises
+2725. **W1516** (done) flow.solve's docstring names the ValueError its callee raises in prose instead of a Raises
    section, so DOC502 clears
-2725. **W1517** (done) letters.apply_fold takes today, writer and env as keyword-only, so PLR0917 clears
-2726. **W1519** (done) alarm.recurrence_id narrows its occurrence with a helper that raises TypeError instead of two
+2726. **W1517** (done) letters.apply_fold takes today, writer and env as keyword-only, so PLR0917 clears
+2727. **W1519** (done) alarm.recurrence_id narrows its occurrence with a helper that raises TypeError instead of two
    asserts, so S101 clears twice
-2727. **W1520** (done) Repin with no hand edit once mtools fixes the repin tool's procrun path and refusal text
-2728. **W1521** (done) rank.goals returns typed GoalRow rows, so its consumers' Any reads clear in rank.py and
+2728. **W1520** (done) Repin with no hand edit once mtools fixes the repin tool's procrun path and refusal text
+2729. **W1521** (done) rank.goals returns typed GoalRow rows, so its consumers' Any reads clear in rank.py and
    test_frontier.py
-2729. **W1523** (done) rank.fruit returns a typed FruitRow, so test_fruit's nine Any reads clear
-2730. **W1529** (done) metrics.spool_lines types its spool events so ten Any reads clear
-2731. **W1530** (done) Pin spool_lines skipping a JSON non-object line with a test
-2732. **W1531** (done) history.py reads queue JSON through a typed helper so five Any reads clear
-2733. **W1532** (done) List working cards that no live stack names, before each submit
-2734. **W1533** (done) history.py reads queue cards through one typed helper so three Any reads clear
-2735. **W1534** (done) Tick-close ATOMIZE print skips a card a live gating stack names
-2736. **W1535** (done) tests/test_layout.py types its page.evaluate results so its Any reads clear
-2737. **W1536** (done) nemik-witnesses --apply fails to close a card whose file witness is under the home directory
-2738. **W1537** (done) Split the compound asserts in eight test files so PT018 clears
-2739. **W1538** (done) Three test files run their probe command through procrun.capture so S404 and S603 clear
-2740. **W1539** (done) Residue of W1536: the witnesses timer closing a card unaided, and a non-home witness path, both
+2730. **W1523** (done) rank.fruit returns a typed FruitRow, so test_fruit's nine Any reads clear
+2731. **W1529** (done) metrics.spool_lines types its spool events so ten Any reads clear
+2732. **W1530** (done) Pin spool_lines skipping a JSON non-object line with a test
+2733. **W1531** (done) history.py reads queue JSON through a typed helper so five Any reads clear
+2734. **W1532** (done) List working cards that no live stack names, before each submit
+2735. **W1533** (done) history.py reads queue cards through one typed helper so three Any reads clear
+2736. **W1534** (done) Tick-close ATOMIZE print skips a card a live gating stack names
+2737. **W1535** (done) tests/test_layout.py types its page.evaluate results so its Any reads clear
+2738. **W1536** (done) nemik-witnesses --apply fails to close a card whose file witness is under the home directory
+2739. **W1537** (done) Split the compound asserts in eight test files so PT018 clears
+2740. **W1538** (done) Three test files run their probe command through procrun.capture so S404 and S603 clear
+2741. **W1539** (done) Residue of W1536: the witnesses timer closing a card unaided, and a non-home witness path, both
    unobserved
-2741. **W1540** (done) Three more test files run the writer through procrun.capture so S404 and S603 clear
-2742. **W1541** (done) test_history runs its git calls through one checked helper over procrun.capture so S404, S603 and
+2742. **W1540** (done) Three more test files run the writer through procrun.capture so S404 and S603 clear
+2743. **W1541** (done) test_history runs its git calls through one checked helper over procrun.capture so S404, S603 and
    S607 clear
-2743. **W1542** (done) test_editable types its distribution stub and payloads so five Any reads clear
-2744. **W1543** (done) test_churn types the empty residue of its queue fixture so two Any reads clear
-2745. **W1544** (done) Three more test files run their checked git and writer calls through procrun.capture so S404,
+2744. **W1542** (done) test_editable types its distribution stub and payloads so five Any reads clear
+2745. **W1543** (done) test_churn types the empty residue of its queue fixture so two Any reads clear
+2746. **W1544** (done) Three more test files run their checked git and writer calls through procrun.capture so S404,
    S603 and S607 clear
-2746. **W1545** (done) test_rank_apply types its fake writer and the rows it reads so three Any reads clear
-2747. **W1546** (done) test_guarantees reads bands.toml through importlib.resources instead of a module global so its
+2747. **W1545** (done) test_rank_apply types its fake writer and the rows it reads so three Any reads clear
+2748. **W1546** (done) test_guarantees reads bands.toml through importlib.resources instead of a module global so its
    Any reads clear
-2748. **W1547** (done) Three more test files run their command through procrun.capture so S404 and S603 clear
-2749. **W1548** (done) Three more test files run their command through procrun.capture so S404 and S603 clear
+2749. **W1547** (done) Three more test files run their command through procrun.capture so S404 and S603 clear
+2750. **W1548** (done) Three more test files run their command through procrun.capture so S404 and S603 clear
    (architecture, check and metrics realizability)
-2750. **W1550** (done) test_layout reads its metric dicts (m = page.evaluate) through evaluate_dict and typed num and
+2751. **W1550** (done) test_layout reads its metric dicts (m = page.evaluate) through evaluate_dict and typed num and
    items readers so their Any reads clear
-2751. **W1551** (done) Four more test files run their commands through procrun.capture so S404 and S603 clear (mpxj,
+2752. **W1551** (done) Four more test files run their commands through procrun.capture so S404 and S603 clear (mpxj,
    akonadi guard, publish, deterministic)
-2752. **W1552** (done) test_layout converts its fans, pairs, seen and prefixes row evaluates through typed converters so
+2753. **W1552** (done) test_layout converts its fans, pairs, seen and prefixes row evaluates through typed converters so
    their 41 Any reads clear
-2753. **W1553** (done) Two more test files run their commands through procrun.capture so S404 and S603 clear (hooks
+2754. **W1553** (done) Two more test files run their commands through procrun.capture so S404 and S603 clear (hooks
    wired, static view)
-2754. **W1554** (done) test_layout reads its tile, contrast, colour, roll-up and legend evaluates through typed readers
+2755. **W1554** (done) test_layout reads its tile, contrast, colour, roll-up and legend evaluates through typed readers
    so their 44 Any reads clear (slice 5)
-2755. **W1555** (done) vtodo, calwrite and history run their subprocesses through procrun.capture_bytes so S404, S603
+2756. **W1555** (done) vtodo, calwrite and history run their subprocesses through procrun.capture_bytes so S404, S603
    and S607 clear
-2756. **W1556** (done) test_layout reads its repo chips, glyph, piece-fetch and aria-expanded evaluates through typed
+2757. **W1556** (done) test_layout reads its repo chips, glyph, piece-fetch and aria-expanded evaluates through typed
    readers (slice 6)
-2757. **W1557** (done) shaclcache types its SPARQL patch with object parameters and casts at the one boundary so its 25
+2758. **W1557** (done) shaclcache types its SPARQL patch with object parameters and casts at the one boundary so its 25
    Any reads clear
-2758. **W1558** (done) test_layout reads its focused-card, chain-summary, tile and glyph-role evaluates through typed
+2759. **W1558** (done) test_layout reads its focused-card, chain-summary, tile and glyph-role evaluates through typed
    readers (slice 7)
-2759. **W1559** (done) Two function-local imports (adapter attach, shaclinc cached_sparql_parse) move to module level so
+2760. **W1559** (done) Two function-local imports (adapter attach, shaclinc cached_sparql_parse) move to module level so
    PLC0415 clears
-2760. **W1560** (done) test_layout slice 8a: lit-chip, ringed card and roll-up umbrella evaluates typed (8 of the 57 Any
+2761. **W1560** (done) test_layout slice 8a: lit-chip, ringed card and roll-up umbrella evaluates typed (8 of the 57 Any
    reads); 49 remain
-2761. **W1561** (done) PLC0415 name clashes: rename the local or import that a hoist would collide with (check.py rows
+2762. **W1561** (done) PLC0415 name clashes: rename the local or import that a hoist would collide with (check.py rows
    and provenance, critical.py cards, metrics.py ref, serve.py Counter and load) so the five hoists become SAFE
-2762. **W1562** (done) PLC0415 import cycles: record the 11 cycle sites (check 831, critical 493, history 1296, rank
+2763. **W1562** (done) PLC0415 import cycles: record the 11 cycle sites (check 831, critical 493, history 1296, rank
    551/882/905/906/1149/1170, witnesses 608) as a residue ledger with the import each one needs and the module that
    closes the cycle, no waiver, they stay in the baseline
    - next: Not worked; a design card is needed before any extraction
-2763. **W1563** (done) rank.py two long say lines and one manual comprehension, test_witnesses two composite asserts:
+2764. **W1563** (done) rank.py two long say lines and one manual comprehension, test_witnesses two composite asserts:
    five ruff findings clear (E501 x2, PERF401, PT018 x2)
-2764. **W1564** (done) Three tests run their child process through procrun.capture (test_ics_reader, test_witnesses git,
+2765. **W1564** (done) Three tests run their child process through procrun.capture (test_ics_reader, test_witnesses git,
    test_layout opa): nine S404, S603 and S607 findings clear
-2765. **W1565** (done) adapter's possessive-apostrophe regex spells the typographic quote as an escape and
+2766. **W1565** (done) adapter's possessive-apostrophe regex spells the typographic quote as an escape and
    installed.script raises instead of asserting: RUF001 and S101 clear, the lowering first entry of the repin stack
-2766. **W1566** (done) installed.script's FileNotFoundError has a pinning test that fails on the parent source (an
+2767. **W1566** (done) installed.script's FileNotFoundError has a pinning test that fails on the parent source (an
    AssertionError) and passes on the new
-2767. **W1567** (done) tests/installed.py names its private _bin as a public bin_env: thirteen SLF001 clear across eight
+2768. **W1567** (done) tests/installed.py names its private _bin as a public bin_env: thirteen SLF001 clear across eight
    test files
-2768. **W1569** (done) tests/test_manifest.py reads the served document as JSON objects through typed readers: eighteen
+2769. **W1569** (done) tests/test_manifest.py reads the served document as JSON objects through typed readers: eighteen
    mypy findings clear (the successor table's first mypy row)
-2769. **W1570** (done) tests/test_witness_promql.py types its fake probe with object, not Any: thirteen mypy findings
+2770. **W1570** (done) tests/test_witness_promql.py types its fake probe with object, not Any: thirteen mypy findings
    clear (the successor table's next mypy row)
-2770. **W1571** (done) Five functions take their tail parameters keyword-only (salience_of, edge_currents, event_lines,
+2771. **W1571** (done) Five functions take their tail parameters keyword-only (salience_of, edge_currents, event_lines,
    test_guarantees._wp, test_score.vec): five PLR0917 clear, the ruff lane's first probed row
-2771. **W1572** (done) tests/test_lifecycle_scheme.py reads the scheme through typed rdflib calls (URIRef,
+2772. **W1572** (done) tests/test_lifecycle_scheme.py reads the scheme through typed rdflib calls (URIRef,
    Graph.subjects, a typed _first over Graph.objects): ten mypy findings clear (the successor table's next mypy row)
-2772. **W1573** (done) tests/test_flow_reference._dense is split into a Laplacian builder and an eliminator: one C901
+2773. **W1573** (done) tests/test_flow_reference._dense is split into a Laplacian builder and an eliminator: one C901
    clears (the ruff lane's next row)
-2773. **W1574** (done) tests/test_shaclcache_threads.py reads the patched sparql processor names through one typed
+2774. **W1574** (done) tests/test_shaclcache_threads.py reads the patched sparql processor names through one typed
    helper and types its excepthook: nine mypy findings clear (the successor table's next mypy row), with
    docs/plc0415-cycles.md as the second entry
-2774. **W1575** (done) rank.policy_blocks builds its pairs with out.extend over a typed list and no walrus: the PERF401
+2775. **W1575** (done) rank.policy_blocks builds its pairs with out.extend over a typed list and no walrus: the PERF401
    leftover of W1563 clears, mypy flat
-2775. **W1576** (done) serve.py types the published document as ViewDoc (NodeRow, EdgeRow, InboundRow, AskRow rows), so
+2776. **W1576** (done) serve.py types the published document as ViewDoc (NodeRow, EdgeRow, InboundRow, AskRow rows), so
    the document readers stop being Any: fifty-six mypy findings clear
-2776. **W1577** (done) rankcore leaf: Weights, load_weights, _open, _repo, downstream_weight, ref_of and successors move
+2777. **W1577** (done) rankcore leaf: Weights, load_weights, _open, _repo, downstream_weight, ref_of and successors move
    from rank.py to a new leaf module that rank, salience and waitrows import, so rank.py can import salience at module
    level and three PLC0415 clear (rank 551, 883, 907)
-2777. **W1578** (done) paths leaf: QUEUE, LEDGER, default_root and workstream_files move from check.py to a new leaf
+2778. **W1578** (done) paths leaf: QUEUE, LEDGER, default_root and workstream_files move from check.py to a new leaf
    module that check, history, vtodo and blocks_cli import, so check.py can import stalled at module level and one
    PLC0415 clears (check 835)
-2778. **W1579** (done) index.py and salience.py hold their scope tables in a one-item list instead of rebinding a module
+2779. **W1579** (done) index.py and salience.py hold their scope tables in a one-item list instead of rebinding a module
    global: two PLW0603 clear (the ruff lane's next row, the successor behind stack 950)
-2779. **W1580** (done) docs/plc0415-cycles.md counts four retired cycle sites for the two leaf modules, not five
-2780. **W1581** (done) adapter.py reads its two regex path lists through one typed _findall: eight mypy findings clear
+2780. **W1580** (done) docs/plc0415-cycles.md counts four retired cycle sites for the two leaf modules, not five
+2781. **W1581** (done) adapter.py reads its two regex path lists through one typed _findall: eight mypy findings clear
    (the mypy successor behind stack 951)
-2781. **W1582** (done) rank.py types its TOML weight reads and names its six sort keys as functions: twenty-five mypy
+2782. **W1582** (done) rank.py types its TOML weight reads and names its six sort keys as functions: twenty-five mypy
    findings clear (the first src batch under the gate cost model)
-2782. **W1583** (done) salience.audit split: cut audit into helpers each under C901 10, 12 branches, 15 locals, 5 args,
+2783. **W1583** (done) salience.audit split: cut audit into helpers each under C901 10, 12 branches, 15 locals, 5 args,
    so six ruff findings clear and ruff falls 85 to 79
-2783. **W1584** (done) check.survey split: cut survey into three helpers under the ruff thresholds, so four ruff
+2784. **W1584** (done) check.survey split: cut survey into three helpers under the ruff thresholds, so four ruff
    findings clear
-2784. **W1585** (done) Public names for five privately imported helpers: letters._today, calendars._venv_ics,
+2785. **W1585** (done) Public names for five privately imported helpers: letters._today, calendars._venv_ics,
    shaclinc._results, serve._build_static and serve._to_json, so six ruff findings (five PLC2701, one SLF001) clear
-2785. **W1586** (done) Subprocess calls in rank, hostapply and work go through procrun capture, so six S404/S603 clear
+2786. **W1586** (done) Subprocess calls in rank, hostapply and work go through procrun capture, so six S404/S603 clear
    in src and test_rank_apply patches nemik.rank.capture, a seventh
-2786. **W1587** (done) A typed jsonschema stub and typed JSON reads in two tests, so seventeen mypy findings clear and
+2787. **W1587** (done) A typed jsonschema stub and typed JSON reads in two tests, so seventeen mypy findings clear and
    mypy falls 116 to 99
-2787. **W1588** (done) Public names for the flow and shaclinc cache resets and for rank and critical's open-card
+2788. **W1588** (done) Public names for the flow and shaclinc cache resets and for rank and critical's open-card
    helpers, so seven ruff findings (SLF001 and PLC2701) clear
-2788. **W1590** (done) test_calendars and test_static read their imports and regex matches in typed form, so thirteen
+2789. **W1590** (done) test_calendars and test_static read their imports and regex matches in typed form, so thirteen
    mypy findings clear and mypy falls 99 to 86
-2789. **W1591** (done) test_score.vec takes its metrics as keywords and test_witwait's log_message is a static method,
+2790. **W1591** (done) test_score.vec takes its metrics as keywords and test_witwait's log_message is a static method,
    so PLR0913 and PLR6301 clear and ruff falls 57 to 55
-2790. **W1593** (done) witwait.wait takes its timeout and interval as one window pair, so PLR0913 clears and ruff falls
+2791. **W1593** (done) witwait.wait takes its timeout and interval as one window pair, so PLR0913 clears and ruff falls
    55 to 54
-2791. **W1594** (done) letters.report and letters.apply_fold take their repo and age cutoff as one scope pair, so two
+2792. **W1594** (done) letters.report and letters.apply_fold take their repo and age cutoff as one scope pair, so two
    PLR0913 clear and ruff falls 54 to 52
-2792. **W1595** (done) test_serve_model and test_cachestore name their imports and types instead of __import__ and a
+2793. **W1595** (done) test_serve_model and test_cachestore name their imports and types instead of __import__ and a
    bare dict, so six mypy findings clear and mypy falls 86 to 80
-2793. **W1596** (done) salience_of and edge_currents take the Weights object instead of its four fields, so two PLR0913
+2794. **W1596** (done) salience_of and edge_currents take the Weights object instead of its four fields, so two PLR0913
    clear and ruff falls 52 to 50
-2794. **W1597** (done) shaclinc and cachestore read their untyped library results through typed casts, so seven mypy
+2795. **W1597** (done) shaclinc and cachestore read their untyped library results through typed casts, so seven mypy
    findings clear and mypy falls 80 to 73
-2795. **W1598** (done) rank._apply becomes the public apply_weights, so two SLF001 in test_rank_apply clear and ruff
+2796. **W1598** (done) rank._apply becomes the public apply_weights, so two SLF001 in test_rank_apply clear and ruff
    falls 50 to 48
-2796. **W1599** (done) serve.py's static build and history_doc type their documents as objects, and withheld.apply
+2797. **W1599** (done) serve.py's static build and history_doc type their documents as objects, and withheld.apply
    answers dict[str, object], so twenty-three mypy findings clear and mypy falls 73 to 50
-2797. **W1600** (done) test_cachestore marks its cache-clearing fixture by usefixtures instead of autouse, so one ruff
+2798. **W1600** (done) test_cachestore marks its cache-clearing fixture by usefixtures instead of autouse, so one ruff
    finding clears and ruff falls 48 to 47
-2798. **W1601** (done) tests/installed.run starts its child through procrun capture, so one S603 clears and ruff falls
+2799. **W1601** (done) tests/installed.run starts its child through procrun capture, so one S603 clears and ruff falls
    47 to 46
-2799. **W1602** (done) wake.read_liveness reads its source text in a helper, so its eleven-statement try clause is cut
+2800. **W1602** (done) wake.read_liveness reads its source text in a helper, so its eleven-statement try clause is cut
    and PLW0717 clears, ruff falls 46 to 45
-2800. **W1606** (done) salience.audit takes everything after weights by keyword, so PLR0917 clears and ruff falls 45 to
+2801. **W1606** (done) salience.audit takes everything after weights by keyword, so PLR0917 clears and ruff falls 45 to
    44
-2801. **W1607** (done) rank._rows takes its fruit_row, toward and with_working options as one tuple, so a seven-argument
+2802. **W1607** (done) rank._rows takes its fruit_row, toward and with_working options as one tuple, so a seven-argument
    PLR0913 clears and ruff falls 44 to 43
-2802. **W1608** (done) critical and vtodo give argparse typed list defaults and cast their tuple dicts, so five mypy
+2803. **W1608** (done) critical and vtodo give argparse typed list defaults and cast their tuple dicts, so five mypy
    findings clear and mypy falls 49 to 44
-2803. **W1612** (done) Five small mypy rows in tests: flow_cache's OrderedDict import, str() on three match groups, one
+2804. **W1612** (done) Five small mypy rows in tests: flow_cache's OrderedDict import, str() on three match groups, one
    cast of a json.loads, so five findings clear and mypy falls 43 to 38
-2804. **W1613** (done) Three mypy rows: letters' match group, starved's json.dumps of tuple dicts,
+2805. **W1613** (done) Three mypy rows: letters' match group, starved's json.dumps of tuple dicts,
    test_shaclcache_threads' vars() read, so three findings clear and mypy falls 38 to 35
-2805. **W1614** (done) blocks.py wraps a match group in str(), so three mypy findings on one line clear and mypy falls
+2806. **W1614** (done) blocks.py wraps a match group in str(), so three mypy findings on one line clear and mypy falls
    35 to 32
-2806. **W1615** (done) staticserve's stream sends its headers in a helper, so its nine-statement try clause is cut and
+2807. **W1615** (done) staticserve's stream sends its headers in a helper, so its nine-statement try clause is cut and
    PLW0717 clears, ruff falls 43 to 42
-2807. **W1616** (done) A bundle of small test and tool mypy rows with no shared file, so about a dozen findings clear in
+2808. **W1616** (done) A bundle of small test and tool mypy rows with no shared file, so about a dozen findings clear in
    one stack
-2808. **W1617** (done) Ten mypy findings in rank, check, history and witnesses: typed locals before json.dumps, a lookup
+2809. **W1617** (done) Ten mypy findings in rank, check, history and witnesses: typed locals before json.dumps, a lookup
    instead of a lambda sort key, cast-typed getattr and urlopen, list defaults
-2809. **W1618** (done) alarm.fires_between takes its schedule fields as one Schedule tuple, so an eight-argument PLR0913
+2810. **W1618** (done) alarm.fires_between takes its schedule fields as one Schedule tuple, so an eight-argument PLR0913
    clears and ruff falls 42 to 41
-2810. **W1619** (done) calwrite.event_lines takes dtstart, due, rrule and exdates as alarm.Schedule, so its
+2811. **W1619** (done) calwrite.event_lines takes dtstart, due, rrule and exdates as alarm.Schedule, so its
    eight-argument PLR0913 clears and ruff falls 41 to 40
-2811. **W1620** (done) test_cardtree opens its page through webpage.launched_page, so its load records failed requests
+2812. **W1620** (done) test_cardtree opens its page through webpage.launched_page, so its load records failed requests
    and retries a network change (the W846 recurrence at stack 983 came from a page the harness never watched)
-2812. **W1621** (done) calendars.occurrences takes helper, ics, includes and stats as one Reading tuple, so its
+2813. **W1621** (done) calendars.occurrences takes helper, ics, includes and stats as one Reading tuple, so its
    seven-argument PLR0913 clears and ruff falls 40 to 39
-2813. **W1622** (done) rank.rank takes fruit_row, toward and with_working as one RankOptions tuple, so its
+2814. **W1622** (done) rank.rank takes fruit_row, toward and with_working as one RankOptions tuple, so its
    seven-argument PLR0913 clears and ruff falls 39 to 38
-2814. **W1623** (done) tools/nemik_client reads through http.client, so its S310 urlopen of a variable URL clears and
+2815. **W1623** (done) tools/nemik_client reads through http.client, so its S310 urlopen of a variable URL clears and
    ruff falls 38 to 37
-2815. **W1624** (done) test_modes opens its page through webpage.launched_page, as test_cardtree now does (W846: the
+2816. **W1624** (done) test_modes opens its page through webpage.launched_page, as test_cardtree now does (W846: the
    second file that called the library load on a page the harness never watched)
-2816. **W1625** (done) witnesses._get reads through http.client, so its S310 urlopen of a variable URL clears and ruff
+2817. **W1625** (done) witnesses._get reads through http.client, so its S310 urlopen of a variable URL clears and ruff
    falls 37 to 36
-2817. **W1626** (done) salience.audit takes its eight keyword options as one AuditOptions tuple, so its eleven-argument
+2818. **W1626** (done) salience.audit takes its eight keyword options as one AuditOptions tuple, so its eleven-argument
    PLR0913 clears and ruff falls 36 to 35
-2818. **W1627** (done) tests/test_layout reads its /cmd status through http.client, so its S310 urlopen clears and ruff
+2819. **W1627** (done) tests/test_layout reads its /cmd status through http.client, so its S310 urlopen clears and ruff
    falls 35 to 34
-2819. **W1628** (done) Three untyped Any reads typed in make_fleet, shaclcache and adapter, so mypy falls
-2820. **W1629** (done) tests/test_flow_reference draws its random graphs from a seeded subclass of random.Random, so its
+2820. **W1628** (done) Three untyped Any reads typed in make_fleet, shaclcache and adapter, so mypy falls
+2821. **W1629** (done) tests/test_flow_reference draws its random graphs from a seeded subclass of random.Random, so its
    S311 clears and ruff falls 34 to 33
-2821. **W1630** (done) serve.handler's do_GET splits into page, live and stored replies, so its C901 x2 and PLR0912
+2822. **W1630** (done) serve.handler's do_GET splits into page, live and stored replies, so its C901 x2 and PLR0912
    clear and ruff falls 33 to 30
-2822. **W1631** (done) staticserve.handler's response writers move to a module-level _Writer base class, so its C901
+2823. **W1631** (done) staticserve.handler's response writers move to a module-level _Writer base class, so its C901
    clears and ruff falls 30 to 29
-2823. **W1632** (done) health.thresholds and importer.main read through typed values, so two mypy Any reads clear
-2824. **W1633** (done) Parse and write MSPDI with an element tree built on xml.parsers.expat that refuses a DOCTYPE,
+2824. **W1632** (done) health.thresholds and importer.main read through typed values, so two mypy Any reads clear
+2825. **W1633** (done) Parse and write MSPDI with an element tree built on xml.parsers.expat that refuses a DOCTYPE,
    clearing five ruff S314 and S405 findings
-2825. **W1634** (done) tests/test_guarantees._wp sheds touches to a second helper _tag, so its six-argument PLR0913
+2826. **W1634** (done) tests/test_guarantees._wp sheds touches to a second helper _tag, so its six-argument PLR0913
    clears and ruff falls 29 to 28
-2826. **W1635** (done) history.weekly hands its per-week scan to _scan over a _Track record, so its 21-local PLR0914
+2827. **W1635** (done) history.weekly hands its per-week scan to _scan over a _Track record, so its 21-local PLR0914
    clears and ruff falls 28 to 27
-2827. **W1636** (done) tests/test_history reads its backfill events by index, so two mypy Any reads clear
-2828. **W1637** (done) churn.render iterates a named CHANGED tuple, not a slice of CLASSES, so one mypy Any read clears
-2829. **W1638** (done) history._asdicts and churn._polls bind asdict to object-typed locals, so four mypy Any reads
+2828. **W1636** (done) tests/test_history reads its backfill events by index, so two mypy Any reads clear
+2829. **W1637** (done) churn.render iterates a named CHANGED tuple, not a slice of CLASSES, so one mypy Any read clears
+2830. **W1638** (done) history._asdicts and churn._polls bind asdict to object-typed locals, so four mypy Any reads
    clear
-2830. **W1639** (done) docs/plc0415-cycles.md lists all 14 cycle rows, the cycle graph as found, both failed leaf
+2831. **W1639** (done) docs/plc0415-cycles.md lists all 14 cycle rows, the cycle graph as found, both failed leaf
    attempts and the retirement condition
-2831. **W1640** (done) checks/claims imports nemik.adapter once at module level, so two of its three PLC0415 become one
+2832. **W1640** (done) checks/claims imports nemik.adapter once at module level, so two of its three PLC0415 become one
    E402 and ruff falls 27 to 26
-2832. **W1642** (done) cachestore keeps its two caches as JSON with a term table, not a pickle, so S301 and S403 clear
+2833. **W1642** (done) cachestore keeps its two caches as JSON with a term table, not a pickle, so S301 and S403 clear
    and ruff falls 27 to 25
-2833. **W1643** (done) nemik-tasks prints the per-field diff for each task it plans to update, so the life parent's
+2834. **W1643** (done) nemik-tasks prints the per-field diff for each task it plans to update, so the life parent's
    repeated UPDATE names the field that differs
-2834. **W1644** (done) vtodo.grouped emits a repo parent's DUE as a date, so Google's all-day normalization of the
+2835. **W1644** (done) vtodo.grouped emits a repo parent's DUE as a date, so Google's all-day normalization of the
    parent stops differing from the feed on every read
-2835. **W1645** (done) The editable-install check moves from nemik/__init__ into nemik.adapter, so RUF067 clears (ruff
+2836. **W1645** (done) The editable-install check moves from nemik/__init__ into nemik.adapter, so RUF067 clears (ruff
    25 to 23) and the package init compiles
-2836. **W1646** (done) nemik-tasks persists the flow solves its feed computed, so the next run restores them instead of
+2837. **W1646** (done) nemik-tasks persists the flow solves its feed computed, so the next run restores them instead of
    solving 16 graphs again
-2837. **W1647** (done) The feed reads the queue graphs without the SHACL run, the fleet checks or the in-gate calls it
+2838. **W1647** (done) The feed reads the queue graphs without the SHACL run, the fleet checks or the in-gate calls it
    never uses, cutting its CPU and wall
-2838. **W1649** (done) Clear the last noqa in hooks/record_event.py so the suppression ratchet reads 0
-2839. **W1650** (done) Repin the vendored mtools wheels to 636e39b so procrun.spawn_piped exists for the four Popen ruff
+2839. **W1649** (done) Clear the last noqa in hooks/record_event.py so the suppression ratchet reads 0
+2840. **W1650** (done) Repin the vendored mtools wheels to 636e39b so procrun.spawn_piped exists for the four Popen ruff
    rows
-2840. **W1651** (done) installed.announced and webpage.served start nemik-serve through procrun.spawn_piped, so the four
+2841. **W1651** (done) installed.announced and webpage.served start nemik-serve through procrun.spawn_piped, so the four
    Popen ruff rows (S404, S603 in tests/installed.py and tests/webpage.py) clear
-2841. **W1654** (done) The pace reads only ratchet samples labelled stage landed once mtools emits them after the
+2842. **W1654** (done) The pace reads only ratchet samples labelled stage landed once mtools emits them after the
    landing, so a cancelled gate cannot move the verdict
-2842. **W1655** (done) nemik's post-commit hook sends the landed ratchet sample after each push, so the pace can ignore
+2843. **W1655** (done) nemik's post-commit hook sends the landed ratchet sample after each push, so the pace can ignore
    a gate that did not land
-2843. **W1656** (done) The graph helpers and rank weights move out of rank into index and score, so rank hoists its
+2844. **W1656** (done) The graph helpers and rank weights move out of rank into index and score, so rank hoists its
    salience, check and critical imports and up to five PLC0415 findings clear
-2844. **W1657** (done) The last two mypy findings (rank.py load_composition tiers, witwait.py rego_poll seen) clear so
+2845. **W1657** (done) The last two mypy findings (rank.py load_composition tiers, witwait.py rego_poll seen) clear so
    mypy reaches zero
-2845. **W1658** (done) adapter.py imports hashlib at module level, so its function-local import (PLC0415) clears and
+2846. **W1658** (done) adapter.py imports hashlib at module level, so its function-local import (PLC0415) clears and
    ruff falls 9 to 8
-2846. **W1659** (done) residue_gaps moves below rank and metrics (judging in realize), so rank hoists its metrics import
+2847. **W1659** (done) residue_gaps moves below rank and metrics (judging in realize), so rank hoists its metrics import
    and ruff falls 8 to 7
-2847. **W1662** (done) witwait folds into witnesses, so the witnesses cycle (PLC0415) clears and witwait leaves the
+2848. **W1662** (done) witwait folds into witnesses, so the witnesses cycle (PLC0415) clears and witwait leaves the
    codon baseline
-2848. **W1663** (done) checks/claims.py hoists its three local nemik imports and drops sys.path.insert, clearing three
+2849. **W1663** (done) checks/claims.py hoists its three local nemik imports and drops sys.path.insert, clearing three
    PLC0415 rows (ruff 6 to 3)
-2849. **W1664** (done) churn folds into history, so history's function-local churn import (PLC0415) clears and churn
+2850. **W1664** (done) churn folds into history, so history's function-local churn import (PLC0415) clears and churn
    leaves the codon baseline
-2850. **W1667** (done) tools/landing_report.py prints the landing stamps in UTC with gaps, the gate's stacks with begin
+2851. **W1667** (done) tools/landing_report.py prints the landing stamps in UTC with gaps, the gate's stacks with begin
    stamps, the working_unnamed lines and the dirty count, so a G1 carries numbers
-2851. **W1668** (done) nemik-critical's entry moves to check, so critical's function-local import of check (PLC0415)
+2852. **W1668** (done) nemik-critical's entry moves to check, so critical's function-local import of check (PLC0415)
    clears and ruff falls 2 to 1
-2852. **W1669** (done) queue-file helpers move to a leaf queuefiles module, so check hoists its stalled import (PLC0415)
+2853. **W1669** (done) queue-file helpers move to a leaf queuefiles module, so check hoists its stalled import (PLC0415)
    and ruff falls 1 to 0
-2853. **W1670** (done) A guard that the installed nemik in the venv lists the same modules as the tree, failing with
+2854. **W1670** (done) A guard that the installed nemik in the venv lists the same modules as the tree, failing with
    'run ./setup.sh' before checks/claims.py runs, since claims.py imports the installed copy at module top
-2854. **W1671** (done) Codon batch: the CLI shells of the cheap argparse rows (floorasks ask_cli work pins pdf
+2855. **W1671** (done) Codon batch: the CLI shells of the cheap argparse rows (floorasks ask_cli work pins pdf
    staticserve) move into one new hub module, so each pure core compiles and the baseline falls by more than the hub
    adds
-2855. **W1672** (done) floorasks loses its CLI to check, so its pure core compiles under Codon and floorasks leaves the
+2856. **W1672** (done) floorasks loses its CLI to check, so its pure core compiles under Codon and floorasks leaves the
    baseline
-2856. **W1673** (done) Measure the adapter wall: compile the baseline rows against a stub adapter without rdflib in a
+2857. **W1673** (done) Measure the adapter wall: compile the baseline rows against a stub adapter without rdflib in a
    scratch copy of the tree, in both modes, and mint the split card with the measured count of rows that compile
-2857. **W1676** (done) Codon wall: make the modules that use contextlib compile without it
-2858. **W1678** (done) A committed tool atomizes a blocker closure into wall cards and row cards through the writer,
+2858. **W1676** (done) Codon wall: make the modules that use contextlib compile without it
+2859. **W1678** (done) A committed tool atomizes a blocker closure into wall cards and row cards through the writer,
    idempotent by title, so atomizing is a mechanical step
-2859. **W1688** (done) Codon wall: make the modules that use shlex compile without it
-2860. **W1693** (done) Codon wall: make the modules that use xml.etree compile without it
-2861. **W1758** (done) Codon row work: nemik.work compiles under the pinned Codon in both modes
-2862. **W2002** (done) Answer nemik: mtools:W2099 is done, which W1229 waited on
-2863. **W2003** (done) Answer nemik: luthen-observability:W1927 is done, which caused W1518
-2864. **W2004** (done) Answer nemik: mtools:W2078 is done, which enables W1220
-2865. **W2005** (done) Answer nemik: luthen-observability:W1550 is done, which enables W914
-2866. **W2006** (done) Answer nemik: luthen-observability:W1928 is done, which caused W1514
-2867. **W2007** (done) Answer nemik: luthen-observability:W2034 is done, which enables W1514
-2868. **W2008** (done) Answer nemik: luthen-observability:W2044 is done, which enables W1661
-2869. **W2016** (done) Record every tick-open reading and trace any open over 150 s
-2870. **W2032** (done) Learned required fall for the ratchet pace: nemik's half is the weight of a fall, the fit and the
+2860. **W1688** (done) Codon wall: make the modules that use shlex compile without it
+2861. **W1693** (done) Codon wall: make the modules that use xml.etree compile without it
+2862. **W1758** (done) Codon row work: nemik.work compiles under the pinned Codon in both modes
+2863. **W2002** (done) Answer nemik: mtools:W2099 is done, which W1229 waited on
+2864. **W2003** (done) Answer nemik: luthen-observability:W1927 is done, which caused W1518
+2865. **W2004** (done) Answer nemik: mtools:W2078 is done, which enables W1220
+2866. **W2005** (done) Answer nemik: luthen-observability:W1550 is done, which enables W914
+2867. **W2006** (done) Answer nemik: luthen-observability:W1928 is done, which caused W1514
+2868. **W2007** (done) Answer nemik: luthen-observability:W2034 is done, which enables W1514
+2869. **W2008** (done) Answer nemik: luthen-observability:W2044 is done, which enables W1661
+2870. **W2016** (done) Record every tick-open reading and trace any open over 150 s
+2871. **W2032** (done) Learned required fall for the ratchet pace: nemik's half is the weight of a fall, the fit and the
    replay (mtools:W2200)
-2871. **W2037** (done) The nemik builder container is OOMKilled about hourly at its 1536Mi limit
+2872. **W2037** (done) The nemik builder container is OOMKilled about hourly at its 1536Mi limit
    (luthen-observability:W2210): measure its real peak and fix or size it
-2872. **W2039** (done) A declared gate-repair band above velocity, set by the card's vector or tag, auditable in the
+2873. **W2039** (done) A declared gate-repair band above velocity, set by the card's vector or tag, auditable in the
    ledger (github-14 for mtools:W2322)
-2873. **W2043** (done) Codon needs a tagged JSON value type in place of dict[str, object], so apischema and the schema
+2874. **W2043** (done) Codon needs a tagged JSON value type in place of dict[str, object], so apischema and the schema
    builders compile
-2874. **W2048** (done) Answer github-14: is the katas status FAILED rc=128 on nemik's last commit live? Needs the exact
+2875. **W2048** (done) Answer github-14: is the katas status FAILED rc=128 on nemik's last commit live? Needs the exact
    katas line
-2875. **W2055** (done) No bazel target runs ruff or mypy on one changed file
-2876. **W2062** (done) DORA lead time for changes: landed commit time against its deploy time for the last 20 commits,
+2876. **W2055** (done) No bazel target runs ruff or mypy on one changed file
+2877. **W2062** (done) DORA lead time for changes: landed commit time against its deploy time for the last 20 commits,
    with median, spread and the same-day mint-and-close share
-2877. **W2063** (done) nemik pods are evicted for exceeding an emptyDir limit: find what grows in snapshots or tmp and
+2878. **W2063** (done) nemik pods are evicted for exceeding an emptyDir limit: find what grows in snapshots or tmp and
    fix the growth
-2878. **W2065** (done) Per-pod publish telemetry: export publish time and partial-snap removals as a count with the pod
+2879. **W2065** (done) Per-pod publish telemetry: export publish time and partial-snap removals as a count with the pod
    name from the downward API, scraped per pod not through the service, so the next eviction is explainable from series
-2879. **W2080** (done) Bound the build cache: peek the stamp before parsing, refuse a cache file over a byte cap, and
+2880. **W2080** (done) Bound the build cache: peek the stamp before parsing, refuse a cache file over a byte cap, and
    save only the flow solves this build used
-2880. **W2084** (done) Report to mtools: a ruff rule with no code number (pytest-fixture-autouse) is counted by the
+2881. **W2084** (done) Report to mtools: a ruff rule with no code number (pytest-fixture-autouse) is counted by the
    ratchet as syntax and the per-file gate does not show it
-2881. **W2094** (done) A guard or probe stop must reach the bazel client and server: the iowatch SIGINT reached only the
+2882. **W2094** (done) A guard or probe stop must reach the bazel client and server: the iowatch SIGINT reached only the
    admission wrapper (bazel ran 2 more minutes), and the gate's kine guard signalled only one pid
-2882. **W2103** (done) The cycle test for tools/codon_walls.py closure bounds itself deterministically: today its mutant
+2883. **W2103** (done) The cycle test for tools/codon_walls.py closure bounds itself deterministically: today its mutant
    (the seen guard removed) is killed only by bazel's 30 s wall-clock timeout, which this fleet does not rely on. Run
    the closure in a child process under RLIMIT_CPU, or count iterations through an injected counter and assert the count
    stays within the module count, so a hang is a named failure (github-14)
-2883. **W2104** (done) Candidate wall-removal stacks for after W2077: rank the walls of codon-walls.json by the (module,
+2884. **W2104** (done) Candidate wall-removal stacks for after W2077: rank the walls of codon-walls.json by the (module,
    wall) pairs one removal lowers, pick one whose removal lowers the count by at least the pace's required fall, build
    it in a scratch worktree at the W2077 review ref and measure incidence before and after with tools/codon_walls.py, so
    a stack the pace admits (it lowers the incidence ratchet) is ready the minute W2077 lands, with W564's doc and W2070
    to W2073 as later entries
-2884. **W2115** (done) The rebaselines gate step refuses every tree because an empty baseline reads UNREAD, so no src
+2885. **W2115** (done) The rebaselines gate step refuses every tree because an empty baseline reads UNREAD, so no src
    commit can land
-2885. **W2125** (done) Raise nemik's Python floor to 3.14: seven pins, then the toolchain, base image and wheels
-2886. **W2136** (done) Answer nemik: mtools:W2300 is done
-2887. **W2144** (done) test_architecture is red on main: its target lacks checks/claims.py
-2888. **W2149** (done) A cold full-suite gate trips the kine-latency guard and is refused unattributed
-2889. **W2155** (done) The rebuilt .venv lacks mikemol-bazel-admit
-2890. **W2161** (done) Pin the 3.14 interpreter to 3.14.7 or newer: the image base and .python-version
-2891. **W2163** (done) Flake: test_page_landings first page load throws TypeError reading map in the cold gate
-2892. **W2164** (done) Codon walls: check.py copies a letter without shutil
-2893. **W2165** (done) Codon leaves: nemik.ask_cli compiles, reading its own command line
-2894. **W2169** (done) docs/retro-audit.md says G4 has no shape but shapes.ttl has one (W983): correct the doc
-2895. **W2171** (done) File the weather-incident design docs under docs/design/weather-incidents and reply with their
+2886. **W2125** (done) Raise nemik's Python floor to 3.14: seven pins, then the toolchain, base image and wheels
+2887. **W2136** (done) Answer nemik: mtools:W2300 is done
+2888. **W2144** (done) test_architecture is red on main: its target lacks checks/claims.py
+2889. **W2149** (done) A cold full-suite gate trips the kine-latency guard and is refused unattributed
+2890. **W2155** (done) The rebuilt .venv lacks mikemol-bazel-admit
+2891. **W2161** (done) Pin the 3.14 interpreter to 3.14.7 or newer: the image base and .python-version
+2892. **W2163** (done) Flake: test_page_landings first page load throws TypeError reading map in the cold gate
+2893. **W2164** (done) Codon walls: check.py copies a letter without shutil
+2894. **W2165** (done) Codon leaves: nemik.ask_cli compiles, reading its own command line
+2895. **W2169** (done) docs/retro-audit.md says G4 has no shape but shapes.ttl has one (W983): correct the doc
+2896. **W2171** (done) File the weather-incident design docs under docs/design/weather-incidents and reply with their
    committed paths
-2896. **W2172** (done) Record the operator's A-is-the-occurrence ruling in the weather-incident design README
-2897. **W2173** (done) File the second external review of the incident card model beside the other design docs
-2898. **W2174** (done) Record the operator's declare-on-mint ruling in the weather-incident design README
-2899. **W2175** (done) nemik-inbound crashed on in_gate's missing Env because the main tree's check.py was a stale
+2897. **W2172** (done) Record the operator's A-is-the-occurrence ruling in the weather-incident design README
+2898. **W2173** (done) File the second external review of the incident card model beside the other design docs
+2899. **W2174** (done) Record the operator's declare-on-mint ruling in the weather-incident design README
+2900. **W2175** (done) nemik-inbound crashed on in_gate's missing Env because the main tree's check.py was a stale
    uncommitted copy; HEAD was fine
-2900. **W2176** (done) Flag an operator: act ask that has the operator hand-supply a credential, extending the
+2901. **W2176** (done) Flag an operator: act ask that has the operator hand-supply a credential, extending the
    sudo_shaped rule (W1264, W1265)
-2901. **W2178** (done) Record the ratchet-impasse weather ruling in the weather-incident design README
-2902. **W2179** (done) Codon walls paydown: calendars.py reads PATH and removes its scratch directory without shutil
-2903. **W2182** (done) Codon walls paydown: shaclcache's SPARQL cache block is a class, not a contextlib generator
-2904. **W2185** (done) Codon walls paydown: hostapply's three frozen dataclasses are plain classes with explicit
+2902. **W2178** (done) Record the ratchet-impasse weather ruling in the weather-incident design README
+2903. **W2179** (done) Codon walls paydown: calendars.py reads PATH and removes its scratch directory without shutil
+2904. **W2182** (done) Codon walls paydown: shaclcache's SPARQL cache block is a class, not a contextlib generator
+2905. **W2185** (done) Codon walls paydown: hostapply's three frozen dataclasses are plain classes with explicit
    __init__, __eq__ and __hash__
-2905. **W2186** (done) Codon walls paydown: history turns Diff and Churn into JSON rows without dataclasses.asdict
-2906. **W2187** (done) Codon walls paydown: flow's frozen Flow dataclass is a plain class with explicit __init__, __eq__
+2906. **W2186** (done) Codon walls paydown: history turns Diff and Churn into JSON rows without dataclasses.asdict
+2907. **W2187** (done) Codon walls paydown: flow's frozen Flow dataclass is a plain class with explicit __init__, __eq__
    and __hash__
-2907. **W2188** (done) Codon walls paydown: marks reads its JSON lines without typing.cast
-2908. **W2189** (done) Hold nemik:W2176's test to W703's verbatim original ask, not wording inferred from a description
-2909. **W2190** (done) Excuse lines in evidence are read after the writer's timestamp and entry separator, not only at a
+2908. **W2188** (done) Codon walls paydown: marks reads its JSON lines without typing.cast
+2909. **W2189** (done) Hold nemik:W2176's test to W703's verbatim original ask, not wording inferred from a description
+2910. **W2190** (done) Excuse lines in evidence are read after the writer's timestamp and entry separator, not only at a
    line start
-2910. **W2203** (done) test_codon_census times out in the gate (915 s limit, about 400 s alone): shard it so its wall
+2911. **W2203** (done) test_codon_census times out in the gate (915 s limit, about 400 s alone): shard it so its wall
    time stops growing with each compiled module
-2911. **W2214** (done) Replace test_shaclinc's one 900 s wall target with five named targets, each bounded by CPU
-2912. **W2217** (done) Re-export round.json on a queue write that changes status, tags or vector
-2913. **W2218** (done) Split the three SHACL passes inside each shaclinc edit item into separate targets
-2914. **W2221** (done) Make every bazel run in this repo stream to BuildBuddy, not only the gate's
-2915. **W2223** (done) May nemik read peers' live queue files, or must it read a published ref
-2916. **W2225** (done) nemik-check --warnings --repo substrate runs past 300 s, over every hook's call timeout
-2917. **W2235** (done) Browser tests: a no-progress check in webpage.until, so a page that idles ends as a named failure
-2918. **W2251** (done) Branch work gauge: per repo and branch, commits ahead of main and the newest commit time, read
+2912. **W2214** (done) Replace test_shaclinc's one 900 s wall target with five named targets, each bounded by CPU
+2913. **W2217** (done) Re-export round.json on a queue write that changes status, tags or vector
+2914. **W2218** (done) Split the three SHACL passes inside each shaclinc edit item into separate targets
+2915. **W2221** (done) Make every bazel run in this repo stream to BuildBuddy, not only the gate's
+2916. **W2223** (done) May nemik read peers' live queue files, or must it read a published ref
+2917. **W2225** (done) nemik-check --warnings --repo substrate runs past 300 s, over every hook's call timeout
+2918. **W2235** (done) Browser tests: a no-progress check in webpage.until, so a page that idles ends as a named failure
+2919. **W2251** (done) Branch work gauge: per repo and branch, commits ahead of main and the newest commit time, read
    from git alone
-2919. **W2253** (done) Freshness alert rows for nemik_branch_commits_ahead and nemik_branch_newest_commit_seconds (and
+2920. **W2253** (done) Freshness alert rows for nemik_branch_commits_ahead and nemik_branch_newest_commit_seconds (and
    later nemik_queue_dirty*) in luthen's metric registry
-2920. **W2254** (done) W2225 regression: nemik-check reports a false 'enables names a symbol that is neither a waypoint
+2921. **W2254** (done) W2225 regression: nemik-check reports a false 'enables names a symbol that is neither a waypoint
    nor residue' on a card with many children
-2921. **W2255** (done) shaclinc._judged matches a Workstream by the last segment of its type IRI: compare the exact
+2922. **W2255** (done) shaclinc._judged matches a Workstream by the last segment of its type IRI: compare the exact
    nemik Workstream URIRef
-2922. **W2256** (done) The enables, blocked_on and workstream shape messages do not name the unresolved symbol, so a
+2923. **W2256** (done) The enables, blocked_on and workstream shape messages do not name the unresolved symbol, so a
    Violation cannot be acted on
-2923. **W2257** (done) Prove or fix the W2225 hub restriction for a WORKSTREAM hub: an equivalence test over a fixture
+2924. **W2257** (done) Prove or fix the W2225 hub restriction for a WORKSTREAM hub: an equivalence test over a fixture
    workstream with more than HUB cards and a change to one
-2924. **W2259** (done) test_layout::test_a_static_build_refetches_only_the_pieces_whose_hash_moved failed once in a
+2925. **W2259** (done) test_layout::test_a_static_build_refetches_only_the_pieces_whose_hash_moved failed once in a
    gate: the page fetched pieces for 10 repos outside the fixture fleet
-2925. **W2262** (done) A landed src card's deploy witness is generated from its landed_at (pods' image build epoch
+2926. **W2262** (done) A landed src card's deploy witness is generated from its landed_at (pods' image build epoch
    against the landing), not hand-written
-2926. **W2263** (done) nemik-check warns on a witness that reads a fact field no observer produces (git_ref has exists
+2927. **W2263** (done) nemik-check warns on a witness that reads a fact field no observer produces (git_ref has exists
    and sha, not resolves)
-2927. **W2267** (done) Answer nemik: mtools is done
-2928. **W2268** (done) Answer nemik: mtools is done
-2929. **W2269** (done) Answer nemik: mtools is done
-2930. **W2270** (done) Answer nemik: mtools is done
-2931. **W2271** (done) Answer nemik: mtools is done
-2932. **W2272** (done) Answer nemik: mtools is done
-2933. **W2273** (done) Answer nemik: mtools is done
-2934. **W2274** (done) Answer nemik: mtools is done
-2935. **W2275** (done) Answer nemik: mtools is done
-2936. **W2276** (done) Answer github-cb: home for the weather/incident (A/W/R) design is nemik's docs tree
-2937. **W2277** (done) Weather, incidents and follow-up: the card model (outline) is filed in
+2928. **W2267** (done) Answer nemik: mtools is done
+2929. **W2268** (done) Answer nemik: mtools is done
+2930. **W2269** (done) Answer nemik: mtools is done
+2931. **W2270** (done) Answer nemik: mtools is done
+2932. **W2271** (done) Answer nemik: mtools is done
+2933. **W2272** (done) Answer nemik: mtools is done
+2934. **W2273** (done) Answer nemik: mtools is done
+2935. **W2274** (done) Answer nemik: mtools is done
+2936. **W2275** (done) Answer nemik: mtools is done
+2937. **W2276** (done) Answer github-cb: home for the weather/incident (A/W/R) design is nemik's docs tree
+2938. **W2277** (done) Weather, incidents and follow-up: the card model (outline) is filed in
    docs/design/weather-incidents
-2938. **W2278** (done) Weather, Incidents, and Follow-up in Nemik (architecture review) is filed in
+2939. **W2278** (done) Weather, Incidents, and Follow-up in Nemik (architecture review) is filed in
    docs/design/weather-incidents
-2939. **W2283** (done) Reviewer github-cb is not reachable: refs/review/W2260-v2 and W969-v1 wait for a PASS
-2940. **W2305** (done) Answer mtools: nemik:W2164 claimed as mtools:W2711, W2127 and W2128 already answered (letter
+2940. **W2283** (done) Reviewer github-cb is not reachable: refs/review/W2260-v2 and W969-v1 wait for a PASS
+2941. **W2305** (done) Answer mtools: nemik:W2164 claimed as mtools:W2711, W2127 and W2128 already answered (letter
    2026-11-17)
-2941. **W2306** (done) Answer mtools: nemik:W2155 claimed as mtools:W2713, W2154 answered by mtools:W2395 (letter
+2942. **W2306** (done) Answer mtools: nemik:W2155 claimed as mtools:W2713, W2154 answered by mtools:W2395 (letter
    2026-11-17)
-2942. **W2307** (done) The pre-commit hook fires the named-inputs check when tests or bazel/nemik_tests.bzl change (a
+2943. **W2307** (done) The pre-commit hook fires the named-inputs check when tests or bazel/nemik_tests.bzl change (a
    gate-hook change, split from W2261, for a cold review)
-2943. **W2364** (done) Ask mtools: the edit hook's formatter forces PEP 758 except syntax into any touched file, which
+2944. **W2364** (done) Ask mtools: the edit hook's formatter forces PEP 758 except syntax into any touched file, which
    Codon cannot parse
-2944. **W2383** (done) nemik skill: the tool path is the pinned install, not a sibling .venv (skills/nemik/SKILL.md line
+2945. **W2383** (done) nemik skill: the tool path is the pinned install, not a sibling .venv (skills/nemik/SKILL.md line
    \18)
-2945. **W2385** (done) nemik skill: the weather and witness section lists the observers but not their fields; inline the
+2946. **W2385** (done) nemik skill: the weather and witness section lists the observers but not their fields; inline the
    field table from nemik.witnessreads.FIELDS
-2946. **W2407** (done) Round membership follows the working set: pin the working cards into the round (W1059's claim),
+2947. **W2407** (done) Round membership follows the working set: pin the working cards into the round (W1059's claim),
    fill the rest from the ready cards by rank
-2947. **W2463** (done) The pace reads mypy-baseline.json and ruff-baseline.json as unknown (no verdict) while codon,
+2948. **W2463** (done) The pace reads mypy-baseline.json and ruff-baseline.json as unknown (no verdict) while codon,
    mtools and aeternum rows read: an unjudged ratchet can drift with nobody owing a fall (github-00 2026-11-23)
-2948. **W2490** (done) Repin nemik's 11 vendored mtools wheels (now +636e39b) to mtools origin/main aeb2a6d3 as a PURE
+2949. **W2490** (done) Repin nemik's 11 vendored mtools wheels (now +636e39b) to mtools origin/main aeb2a6d3 as a PURE
    single-sha repin, so the pinned writer carries supersedes
-2949. **W2537** (done) Retrospective of the W2526 landing: three submits refused before it landed, each on a check I had
+2950. **W2537** (done) Retrospective of the W2526 landing: three submits refused before it landed, each on a check I had
    not run
-2950. **W2542** (done) Ask luthen-observability for the nemik-witnesses --apply job's own log: when it last ran, what it
+2951. **W2542** (done) Ask luthen-observability for the nemik-witnesses --apply job's own log: when it last ran, what it
    closed, and the gap from issued_at to its closing of each witnessed card, so W913's vacuous-mint question has data
-2951. **W2547** (done) Card the upstream repos' unfinished paydown: nine thin sustain retros of github and
+2952. **W2547** (done) Card the upstream repos' unfinished paydown: nine thin sustain retros of github and
    luthen-observability sit in nemik's baseline
-2952. **W2560** (done) Pay nemik's 42 handoff-probe retros R23 to R64 by real superseding retros, under the operator's
+2953. **W2560** (done) Pay nemik's 42 handoff-probe retros R23 to R64 by real superseding retros, under the operator's
    swarm exception for retro paydown
-2953. **W2581** (done) Ruling: how a Codon-compatible class names its own type, given the edit hook's py313 F821 and
+2954. **W2581** (done) Ruling: how a Codon-compatible class names its own type, given the edit hook's py313 F821 and
    Codon's unquoted-only form
-2954. **W2609** (done) Codon 0.20.3 refuses a bare star keyword-only marker, so boolean-positional ruff findings are
+2955. **W2609** (done) Codon 0.20.3 refuses a bare star keyword-only marker, so boolean-positional ruff findings are
    fixed by an options object, not by a star (mtools:W2752)
-2955. **W2617** (done) First read of nemik's user services' CPU: per-run CPU and run count of nemik-export, round-event,
+2956. **W2617** (done) First read of nemik's user services' CPU: per-run CPU and run count of nemik-export, round-event,
    calendar-write, wait and pace over a window, from the store (github-82, luthen-observability cgroup series)
-2956. **W2633** (done) Park: nemik cards held under the chain-only ruling until luthen's world-update cuts are out
-2957. **W2660** (done) W2380 first: snapshot each dirty worktree as one commit on refs/wip/unmapped/`<name>` (plan
+2957. **W2633** (done) Park: nemik cards held under the chain-only ruling until luthen's world-update cuts are out
+2958. **W2660** (done) W2380 first: snapshot each dirty worktree as one commit on refs/wip/unmapped/`<name>` (plan
    first, refuses merge or rebase in progress), so unprotected work is on a ref before any mapping
-2958. **W2666** (done) W2196 review REVISE: floor test pins the minor as >= 3.14 not 3.14.x, main() failing branch
+2959. **W2666** (done) W2196 review REVISE: floor test pins the minor as >= 3.14 not 3.14.x, main() failing branch
    tested, RUN line pinned whole, probe builds named (github:W227)
-2959. **W2667** (done) W2204 review REVISE: test_hooks_wired docstring says what settings.json has, words narrowed to
+2960. **W2667** (done) W2204 review REVISE: test_hooks_wired docstring says what settings.json has, words narrowed to
    the venv-bin programs, two follow-ups carded (github:W238)
-2960. **W2671** (done) W2236 review REVISE: the watch guard is a function over {name: text} held by planted texts, its
+2961. **W2671** (done) W2236 review REVISE: the watch guard is a function over {name: text} held by planted texts, its
    words say the per-file grain, and the test's data is TESTS_PY not a glob (github:W249)
-2961. **W2681** (done) Release the stale working marks by criterion: keep a card working only while a ref with commits
+2962. **W2681** (done) Release the stale working marks by criterion: keep a card working only while a ref with commits
    off main or a running process backs it (github:W309)
-2962. **W2684** (done) Probe flow, staticserve and witnesses_cli for a nemik-only Codon fall, per entry with the
+2963. **W2684** (done) Probe flow, staticserve and witnesses_cli for a nemik-only Codon fall, per entry with the
    compiler's output (github:W309, nemik:W2647)
-2963. **W2685** (done) nemik is held for its codon-baseline paydown of 2: flow drops off the baseline when the W2785
+2964. **W2685** (done) nemik is held for its codon-baseline paydown of 2: flow drops off the baseline when the W2785
    stack lands
-2964. **W2717** (done) ratchetseries.py reads mikemol.ratchet.value from luthen's store, and that store holds no series
+2965. **W2717** (done) ratchetseries.py reads mikemol.ratchet.value from luthen's store, and that store holds no series
    by that name (only nemik_ratchet_*)
-2965. **W2744** (done) W2622 r4: run the reviewer's probes (forms, forms3, scope3, delta3, mutants, mutants_r3,
+2966. **W2744** (done) W2622 r4: run the reviewer's probes (forms, forms3, scope3, delta3, mutants, mutants_r3,
    population, runner) unchanged with their hashes and the baseline guard on, plus my prior-cut check over the new
    tests' planted sources, and record the results with the sha of what ran
-2966. **W2758** (done) The gates I ran in the fixed worktree on 2026-11-29 after 11:12 ran beside an untracked temp file
+2967. **W2758** (done) The gates I ran in the fixed worktree on 2026-11-29 after 11:12 ran beside an untracked temp file
    and with no status read before or after: say for each ref whether its verdict stands, and make the before-and-after
    read a step of the gate command, not a habit
-2967. **W2785** (done) Design a Codon-compilable exact rational to replace fractions.Fraction in flow: who holds a
+2968. **W2785** (done) Design a Codon-compilable exact rational to replace fractions.Fraction in flow: who holds a
    Fraction, the solve cache, the sort and hash contracts
-2968. **W2791** (done) PARK nemik: idle, not closed, by the operator's order (host transcript line 304697,
+2969. **W2791** (done) PARK nemik: idle, not closed, by the operator's order (host transcript line 304697,
    2026-11-30T01:47:45Z, 'Park nemik')
-2969. **W2809** (done) Run the warm reviewer over this session's loop since the 2026-12-08 unpark: no G0 was written and
+2970. **W2809** (done) Run the warm reviewer over this session's loop since the 2026-12-08 unpark: no G0 was written and
    no tick has been reviewed
-2970. **W2810** (done) Flow terms near CPython's 4300-digit limit: past it cachestore.save raises and the web builder
+2971. **W2810** (done) Flow terms near CPython's 4300-digit limit: past it cachestore.save raises and the web builder
    cannot publish a snapshot (main too)
-2971. **W2812** (done) Apply nemik:R548 next tick: standing 14 to presubmit, figures carry both arms, stale standing 11,
+2972. **W2812** (done) Apply nemik:R548 next tick: standing 14 to presubmit, figures carry both arms, stale standing 11,
    restate the paydown hold once, two mtools asks
-2972. **W2813** (done) mtools: --freeze-from drops a deletion silently when the source worktree's HEAD already lacks the
+2973. **W2813** (done) mtools: --freeze-from drops a deletion silently when the source worktree's HEAD already lacks the
    file (stacksnap._freeze_one)
-2973. **W2821** (done) Clear the tick-open check refusal: 44 landed cards (27 with no witness, 17 without deploys true),
+2974. **W2821** (done) Clear the tick-open check refusal: 44 landed cards (27 with no witness, 17 without deploys true),
    W1719 to W2552, each to done or a declared witness
-2974. **W2832** (done) The edit hook's ruff config (py313, no typing-modules) refuses a TYPE_CHECKING swap in a module
+2975. **W2832** (done) The edit hook's ruff config (py313, no typing-modules) refuses a TYPE_CHECKING swap in a module
    with no future-annotations import: align it or state the rule
-2975. **W2834** (done) Retro: off-round stack W2792, W2831 left the published round
-2976. **W2848** (done) Retro: off-round stack W2839 left the published round
-2977. **W2849** (done) Retro: off-round stack W2602 left the published round
-2978. **W2850** (done) Retro: off-round stack W2090 left the published round
-2979. **W2907** (done) weather: kine p99 under 0.1 s for 10 minutes, luthen's bar for resubmitting nemik's landing gate
-2980. **W2908** (done) Resubmit the W2904 carrier stack to the landing gate once the kine-latency witness holds, then
+2976. **W2834** (done) Retro: off-round stack W2792, W2831 left the published round
+2977. **W2848** (done) Retro: off-round stack W2839 left the published round
+2978. **W2849** (done) Retro: off-round stack W2602 left the published round
+2979. **W2850** (done) Retro: off-round stack W2090 left the published round
+2980. **W2856** (done) Retro: off-round stack W2814 left the published round
+2981. **W2897** (done) nemik-inbound spends 1378 s wall in its orphan-letters phase, split_orphans plus fold_commands in
+   nemik.letters: find what is quadratic and cut it
+2982. **W2907** (done) weather: kine p99 under 0.1 s for 10 minutes, luthen's bar for resubmitting nemik's landing gate
+2983. **W2908** (done) Resubmit the W2904 carrier stack to the landing gate once the kine-latency witness holds, then
    read the verdict
-2981. **W2909** (done) weather 2: kine p99 10-minute max under 0.1 at the moment of a resubmit, a fresh witness after
+2984. **W2909** (done) weather 2: kine p99 10-minute max under 0.1 at the moment of a resubmit, a fresh witness after
    W2907 held once and then went false
-2982. **W2926** (done) Heavy slot: hold W1949 W1952 W1958 W1943 reruns until luthen-observability sends its end line for
+2985. **W2926** (done) Heavy slot: hold W1949 W1952 W1958 W1943 reruns until luthen-observability sends its end line for
    its gate-and-cut, yielded 2026-12-13 17:0xZ msg 4bb933c8
-2983. **W2932** (done) Rider for the W1943 vtodo stack: lower codon-walls.json by the walls one module sheds, so the
+2986. **W2932** (done) Rider for the W1943 vtodo stack: lower codon-walls.json by the walls one module sheds, so the
    pace guard admits the stack
-2984. **W2974** (done) Witness: kine 10-minute max p99 under 0.1 s, then W2670 chain7 presubmit reruns once to the tree
+2987. **W2974** (done) Witness: kine 10-minute max p99 under 0.1 s, then W2670 chain7 presubmit reruns once to the tree
    line
-2985. **W2975** (done) Presubmit of chain7 is stopped by iowatch at 1 s by its own bazel analysis rise
-2986. **W2982** (done) iowatch: the group-not-empty-after-SIGKILL text is unwitnessed (plant S23 survives)
-2987. **W2983** (done) iowatch: the UNREAPED value (137) reaches only the stdout line and the log summary, no test reads
+2988. **W2975** (done) Presubmit of chain7 is stopped by iowatch at 1 s by its own bazel analysis rise
+2989. **W2982** (done) iowatch: the group-not-empty-after-SIGKILL text is unwitnessed (plant S23 survives)
+2990. **W2983** (done) iowatch: the UNREAPED value (137) reaches only the stdout line and the log summary, no test reads
    it (plant S21 survives)
-2988. **W2986** (done) iowatch: the GROUP_POLL pace is unwitnessed (plants M07 M08 S29 survive) and its CPU cost is
+2991. **W2986** (done) iowatch: the GROUP_POLL pace is unwitnessed (plants M07 M08 S29 survive) and its CPU cost is
    unattributed
-2989. **W3011** (done) Ten nemik witnesses read git_ref .resolves, a field the observer never sets
+2992. **W3011** (done) Ten nemik witnesses read git_ref .resolves, a field the observer never sets
    - next: W3012 and W3013 carry the standing check.
-2990. **W3014** (done) One card holds the kine reading that stops bazel gates, as a witness under 1 s
-2991. **W3026** (done) Retro: off-round stack W2557, W2988 left the published round
-2992. **W3059** (done) Retro: off-round stack W1975, W2833, W2897 left the published round
+2993. **W3014** (done) One card holds the kine reading that stops bazel gates, as a witness under 1 s
+2994. **W3026** (done) Retro: off-round stack W2557, W2988 left the published round
+2995. **W3059** (done) Retro: off-round stack W1975, W2833, W2897 left the published round
 
 ## residue
 
@@ -24955,3 +24966,29 @@ counter 3061 · heartbeat 2026-12-08T15:22:37Z · job `43433c0e` · hash `v2:f65
   more touched.: root The stop hook hands the session a named card at the moment no tick is open, and nothing at that
   moment asks for a G0 and a tick-open. A written correction read at the previous review did not change what happens
   when the nudge arrives, so the instruction layer is not enough.; 2 finding(s)
+- **nemik:R771** (instructions) G1: carrier-2 resubmit refused, 'Executed 170 out of 630 tests: 629 tests pass and 1
+  fails locally', test_web_size {'graph.js': (614, 607)}, invocation 48f02b9a; no targeted list included
+  //:test_web_size; a 14/14 green and a host diff-read PASS both missed it; fixed (wc -l 607), refs/review/carrier-3
+  36152944, host review word PASS by diff read, no check run.: root The target list before a submit is chosen by memory
+  of which tests concern a change. A test that reads the changed file as data (the page ceilings) is not remembered,
+  though the build graph names it.; 1 finding(s)
+- **nemik:R772** (hook) G1: host GATE SLOT WORD for carrier-3 36152944 over 0c547723 arrived while tick-open ran; the
+  session waited for tick-open to end, rewrote the stale W1975 entry body, checked luthen in-gate [] and origin/main,
+  submitted through iowatch (bv8fym0h1), verdict pending; hooks twice fed back that the tick lock was held and said to
+  --unlock, and the session did not; close 2026-12-17T03:02:29Z.: root The hook's advice does not read whether the lock
+  holder is alive. To a session whose tick-open is still running it recommends removing the lock that protects that
+  run.; 1 finding(s)
+- **nemik:R773** (instructions) G1: W2855's premise (export skips its fleet parse on an unmoved digest) wrong; luthen
+  answered export 9 to 15 CPU s, nemik.waitemit unit 4 min 26 s, calendar-write 10 min 3 s; built survey(check=False) in
+  waitemit with a test, refs/review/w2851-w2855 6d5ccacd, no check run; W2855 status blocked, title still says digest
+  skip; ledger 2026-12-17T03:40:39Z.: root A unit's total time names the program, not the call inside it. The
+  check=False change was chosen by analogy with W3056's discarded check, and W3056's own two-arm reading (b213) was
+  never taken, so the analogy rests on an unmeasured case.; 1 finding(s)
+- **nemik:R774** (hook) G1: submit 1 (6d5ccacd) refused at the paydown door (codon-baseline required 2 observed 0,
+  codon-walls required 34 observed 22) after the host was told there was no door problem, read from the absence of a
+  'behind nemik' line at tick-open; submit 2 (8178db2e) refused at pre-commit, bazel/nemik_src.bzl missing
+  src/nemik/impasse.py; submit 3 (5211cda4) refused by the ruff ratchet, E501, ARG001 x5, D403, invocation 6f5b576f;
+  rule 20 names exactly E501, ARG001 and D403; nothing landed; W3064 minted, due 2026-12-23; no tick open.: root Nothing
+  stands between the stack file and the request for a slot word. The door rule, the generated lists and the ruff ratchet
+  each run only after the word, so each refusal costs one word and reveals one class. A standing rule that names the
+  classes did not run them.; 1 finding(s)

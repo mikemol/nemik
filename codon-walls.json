@@ -145,7 +145,6 @@
   "weakref": "reached"
  },
  "endpoint": {
-  "TYPE_CHECKING": "reached",
   "http.client": "reached",
   "mikemol.* (third-party)": "reached",
   "urllib.parse": "reached"
@@ -229,7 +228,6 @@
   "urllib.parse": "reached"
  },
  "idle": {
-  "TYPE_CHECKING": "reached",
   "hashlib": "reached",
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
@@ -445,7 +443,6 @@
   "urllib.parse": "reached"
  },
  "runrows": {
-  "TYPE_CHECKING": "reached",
   "hashlib": "reached",
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
@@ -729,7 +726,6 @@
   "urllib.parse": "reached"
  },
  "witnesses_cli": {
-  "TYPE_CHECKING": "reached",
   "bare '*,' keyword-only marker": "reached",
   "datetime": "reached",
   "http.client": "reached",
