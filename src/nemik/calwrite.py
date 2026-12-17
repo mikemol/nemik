@@ -318,7 +318,8 @@ def main(argv: list[str] | None = None, g: Graph | None = None) -> int:
         return 2
     if g is None:
         g = Graph()
-        for _, qg, _ in survey(args.root):
+        # nemik:W2854: only the graphs are used: no SHACL, fleet checks or committer spawn.
+        for _, qg, _ in survey(args.root, check=False, gate=""):
             if qg is not None:
                 g += qg
     worst = 0

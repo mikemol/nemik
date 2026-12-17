@@ -2,21 +2,62 @@
 # Copyright (c) 2026 Mike Mol
 """nemik:W197 (life's ask): dated waypoints as VEVENTs with a stable UID, ready to write."""
 
+from __future__ import annotations
+
 import json
+import sys
+from pathlib import Path
 from typing import TYPE_CHECKING
 
 import pytest
 
 from nemik.adapter import queue_graph
-from nemik.calwrite import event_times, events, feed, uid
+from nemik.calwrite import event_times, events, feed, main, uid
 
 if TYPE_CHECKING:
-    from pathlib import Path
+    from collections.abc import Iterator
 
     from rdflib import Graph
 
+    from nemik.check import Finding
+
 TWO_EVENTS = 2
 FOLD_LIMIT = 75
+
+
+def test_the_calendar_write_survey_computes_no_findings(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The survey is asked for graphs alone: no findings, and no committer to run (nemik:W2854)."""
+    asked: list[tuple[bool, str]] = []
+
+    def fake(
+        _root: Path,
+        _phases: dict[str, float] | None = None,
+        *,
+        check: bool = True,
+        gate: str = "mark",
+    ) -> Iterator[tuple[str, Graph | None, list[Finding]]]:
+        asked.append((check, gate))
+        return iter(())
+
+    monkeypatch.setattr("nemik.calwrite.survey", fake)
+    calendars = tmp_path / "calendars.toml"
+    calendars.write_text(
+        '[calendars]\nhome = { name = "Home", write = true, mirror = ["life"] }\n',
+        encoding="utf-8",
+    )
+    main(
+        [
+            "--root",
+            str(tmp_path),
+            "--calendars",
+            str(calendars),
+            "--helper",
+            str(Path(sys.executable)),
+        ]
+    )
+    assert asked == [(False, "")]
 
 
 def _queue(tmp_path: Path, repo: str, waypoints: list[dict[str, object]]) -> Graph:
