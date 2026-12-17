@@ -2,9 +2,11 @@
 # Copyright (c) 2026 Mike Mol
 """Tests for waitemit: the wait series as gauges (nemik:W885) and the wake gauges (nemik:W1604)."""
 
+from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+import pytest
 from mikemol.otlp.sender import Post, SendError
 from rdflib import Graph
 
@@ -17,15 +19,45 @@ from nemik.waitemit import (
     WAKE_WAITERS,
     emit,
     gauge_samples,
+    main,
     wake_readings,
     wake_samples,
 )
 from nemik.waitrows import UNRANKED, Edge
 
 if TYPE_CHECKING:
+    from collections.abc import Iterator
     from pathlib import Path
 
+    from nemik.check import Finding
     from nemik.wake import Waiter, WakeRow
+
+
+class _SurveyedError(Exception):
+    """Stop main once the survey has been asked, before anything is read or sent."""
+
+
+def test_the_wait_emitter_survey_computes_no_findings(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The emitter asks for graphs alone, since no finding is sent (nemik:W2855)."""
+    asked: list[bool] = []
+
+    def fake(
+        _root: Path,
+        _phases: dict[str, float] | None = None,
+        *,
+        check: bool = True,
+        _gate: str = "mark",
+    ) -> Iterator[tuple[str, Graph | None, list[Finding]]]:
+        asked.append(check)
+        raise _SurveyedError
+
+    monkeypatch.setattr("nemik.waitemit.survey", fake)
+    with pytest.raises(_SurveyedError):
+        main(["--root", str(tmp_path)])
+    assert asked == [False]
+
 
 NOW = 1_700_000_000_000_000_000
 OK = 200

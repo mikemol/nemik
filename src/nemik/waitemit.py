@@ -282,7 +282,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--root", type=Path, default=Path.home() / "github")
     options = parser.parse_args(argv, namespace=_Options())
     g = Graph()
-    for _, queue_graph, _ in survey(options.root):
+    # nemik:W2855: only the graphs are sent from, so no SHACL and no fleet checks.
+    for _, queue_graph, _ in survey(options.root, check=False):
         if queue_graph is not None:
             g += queue_graph
     now = time.time_ns()
