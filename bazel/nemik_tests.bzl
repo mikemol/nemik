@@ -274,6 +274,7 @@ TESTS_PY = [
     "tests/test_letter_resolves.py",
     "tests/test_letters.py",
     "tests/test_letters_parse_once.py",
+    "tests/test_letters_skip_worktrees.py",
     "tests/test_lifecycle_scheme.py",
     "tests/test_liftdoc.py",
     "tests/test_list_order_opens_cards.py",
