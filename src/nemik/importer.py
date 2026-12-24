@@ -20,8 +20,8 @@ from __future__ import annotations
 import json
 import sys
 from pathlib import Path
-from typing import TYPE_CHECKING
 
+from nemik._typing import TYPE_CHECKING
 from nemik.flags import command_line, parse_flags
 from nemik.issues import read as read_issues
 from nemik.mspdi import read

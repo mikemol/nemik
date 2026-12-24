@@ -12,9 +12,10 @@ crossed a threshold.
 from __future__ import annotations
 
 import tomllib
-from typing import TYPE_CHECKING, NamedTuple
+from typing import NamedTuple
 
 from nemik import tomlview
+from nemik._typing import TYPE_CHECKING
 from nemik.blocks import operator_asks
 from nemik.index import cards
 from nemik.packaged import files

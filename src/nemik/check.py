@@ -22,7 +22,6 @@ import time
 import tomllib
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import TYPE_CHECKING
 
 from mikemol.pathsforward.lock import stamp
 from mikemol.pathsforward.opa_eval import OpaUnavailableError
@@ -33,6 +32,7 @@ from rdflib.namespace import DCTERMS
 
 from nemik import adoption, cachestore, warrantdebt
 from nemik import stalled as stalled_rows
+from nemik._typing import TYPE_CHECKING
 from nemik.adapter import (
     BASE,
     NEMIK,

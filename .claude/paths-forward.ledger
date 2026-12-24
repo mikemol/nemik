@@ -11650,3 +11650,18 @@
 2026-12-24T00:15:13Z  status W2862 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
 2026-12-24T00:15:23Z  status W2801 blocked>done writer    "blocked -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
 2026-12-24T00:18:07Z  status W2862 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T00:48:45Z  status W2879 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T00:53:25Z  status W3090 working>landed writer    "working -> landed"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T00:55:30Z  status W3091 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T00:55:33Z  interrupt W3094 minted    -         "Fleet sweep notice for the W3090 rule: one letter per repo listing its operator asks that will warn, with the five reasons and what to do when none fits, sent when luthen applies nemik's pin past a47b4787"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3090
+2026-12-24T01:41:58Z  interrupt W3095 minted    -         "Narrow the targets of the card rules that only judge open or linked cards: 40 rules still visit all 17000 cards at 5 to 15 CPU-s each, 194 of the 196 CPU-s left in a cold validation"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3091
+2026-12-24T01:41:58Z  interrupt W3096 minted    -         "The pinned nemik install and the bazel venv never share a validation cache: the key covers pyshacl's version and luthen's install resolves 0.40.2 where nemik's lock has 0.40.1"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3091
+2026-12-24T01:41:58Z  interrupt W3097 minted    -         "nemik-metrics judges realizability for 120 CPU-s a run (luthen-observability:W4167): cache the verdicts by queue sha, or judge only the cards that changed"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3091
+2026-12-24T01:42:17Z  status W3091 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T02:04:35Z  status W3089 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T02:09:48Z  status W3089 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T02:12:00Z  status W1994 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T02:12:49Z  status W1994 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T02:31:48Z  status W3073 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T02:32:02Z  interrupt W3098 minted    -         "Retro: off-round stack W3073 left the published round"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3073
+2026-12-24T02:34:48Z  status W2880 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465

@@ -33,13 +33,14 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from importlib.metadata import PackageNotFoundError, version
 from importlib.resources import files
 from pathlib import Path
-from typing import TYPE_CHECKING, TypedDict
+from typing import TypedDict
 
 from mikemol.rulerseq import emit_f, morse_motif
 from rdflib import RDF, Graph, URIRef
 from rdflib.namespace import DCTERMS, PROV
 
 from nemik import adapter, cachestore, lastgood, snaplink
+from nemik._typing import TYPE_CHECKING
 from nemik.adapter import BASE, NEMIK, OPERATOR, OSLC_CM, bind, ledger_graph
 from nemik.apischema import openapi_text, schema_path, schemas_text, unmanifested
 from nemik.blocks import inbound, node_flags, operator_asks, ref, with_salience

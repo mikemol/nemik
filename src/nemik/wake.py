@@ -25,12 +25,13 @@ import os
 import sys
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
-from typing import TYPE_CHECKING, TypedDict
+from typing import TypedDict
 
 from mikemol.hooks import rewake
 from mikemol.procrun.proc import capture
 from rdflib.namespace import DCTERMS
 
+from nemik._typing import TYPE_CHECKING
 from nemik.adapter import BASE, NEMIK, OSLC_CM
 from nemik.alarm import Schedule, fires_between
 from nemik.blocks import inbound, operator_asks, with_salience

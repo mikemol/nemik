@@ -14,9 +14,9 @@ from __future__ import annotations
 
 import tomllib
 from collections import Counter
-from typing import TYPE_CHECKING
 
 from nemik import packaged
+from nemik._typing import TYPE_CHECKING
 from nemik.adapter import NEMIK
 from nemik.blocks import ref
 

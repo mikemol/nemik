@@ -17,11 +17,12 @@ from __future__ import annotations
 import argparse
 import os
 from pathlib import Path
-from typing import TYPE_CHECKING, NamedTuple
+from typing import NamedTuple
 
 from mikemol.procrun.proc import capture
 from rdflib import Graph
 
+from nemik._typing import TYPE_CHECKING
 from nemik.adapter import NEMIK, OSLC_CM, STATE
 from nemik.blocks import _repo, ref
 from nemik.check import survey

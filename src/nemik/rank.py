@@ -18,7 +18,7 @@ import tomllib
 from dataclasses import dataclass
 from fractions import Fraction
 from pathlib import Path
-from typing import TYPE_CHECKING, NamedTuple, TypedDict
+from typing import NamedTuple, TypedDict
 
 from mikemol.frontier.walk import frontier as walk
 from mikemol.procrun.proc import capture
@@ -26,6 +26,7 @@ from rdflib import Graph, Literal, URIRef
 from rdflib.namespace import DCTERMS, PROV
 
 from nemik import tiers
+from nemik._typing import TYPE_CHECKING
 from nemik.adapter import BASE, NEMIK, OSLC_CM, workstream_uri
 from nemik.check import survey
 from nemik.critical import assume_done

@@ -13,11 +13,11 @@ measured nothing, so it never reads as clean.
 from __future__ import annotations
 
 import time
-from typing import TYPE_CHECKING
 
 from mikemol.pathsforward import certify, marks, opa_eval
 from mikemol.pathsforward.model import text
 
+from nemik._typing import TYPE_CHECKING
 from nemik.adapter import load_state
 from nemik.residue import by_card
 

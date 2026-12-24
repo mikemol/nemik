@@ -358,6 +358,7 @@ def hub_modules_depend_on_everything_below() -> None:
     # cachestore, lastgood (the last good snapshot) and snaplink.
     # nemik:W2558: serve removes a snapshot tree through rmtree, a leaf over pathlib with no
     # nemik import, so shutil's wall leaves it.
+    # nemik:W3073: serve takes TYPE_CHECKING from _typing too, as metrics does (nemik:W1852).
     expected = {
         "metrics": lower
         | {
@@ -381,6 +382,7 @@ def hub_modules_depend_on_everything_below() -> None:
         },
         "serve": lower
         | {
+            "_typing",
             "outbox",
             "passcount",
             "cachestore",

@@ -73,7 +73,7 @@
  },
  "importer": {
   "as_written": "no module named '__future__'",
-  "stripped": "cannot import name 'TYPE_CHECKING' from 'typing'"
+  "stripped": "cannot import name 'TypedDict' from 'typing'"
  },
  "index": {
   "as_written": "no module named '__future__'",
@@ -129,7 +129,7 @@
  },
  "realize": {
   "as_written": "no module named '__future__'",
-  "stripped": "cannot import name 'TYPE_CHECKING' from 'typing'"
+  "stripped": "no module named 'mikemol.pathsforward'"
  },
  "runlogs": {
   "as_written": "no module named 'rdflib'",

@@ -19,13 +19,13 @@ import argparse
 import re
 from datetime import date, timedelta
 from pathlib import Path
-from typing import TYPE_CHECKING
 
 from mikemol.pathsforward.ics import escape, serialize
 from mikemol.procrun.proc import capture_bytes
 from rdflib import Graph
 from rdflib.namespace import DCTERMS, RDF
 
+from nemik._typing import TYPE_CHECKING
 from nemik.adapter import BASE, NEMIK, OSLC_CM
 from nemik.alarm import Schedule
 from nemik.calendars import DEFAULT_CONFIG, load_calendars

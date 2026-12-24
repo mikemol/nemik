@@ -26,13 +26,13 @@ import sys
 import time
 import tomllib
 from pathlib import Path
-from typing import TYPE_CHECKING
 
 from mikemol.pathsforward.vtimezone import vtimezone
 from mikemol.procrun.proc import capture_bytes
 from rdflib import Graph
 
 from nemik import cachestore
+from nemik._typing import TYPE_CHECKING
 from nemik.adapter import ledger_graph
 from nemik.blocks import EXPLICIT, operator_asks, with_salience
 from nemik.check import survey

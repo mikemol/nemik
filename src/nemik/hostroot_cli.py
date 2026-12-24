@@ -24,8 +24,8 @@ import sys
 from datetime import UTC, datetime
 from importlib.metadata import PackageNotFoundError, distribution
 from pathlib import Path
-from typing import TYPE_CHECKING
 
+from nemik._typing import TYPE_CHECKING
 from nemik.endpoint import EXPORT_SINCE, vlogs_lines, vm_export, vm_series
 from nemik.hostroot import HostRow, latest, records
 from nemik.landings import document as landings_document
