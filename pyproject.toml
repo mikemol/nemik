@@ -114,6 +114,12 @@ dev = [
 # targets 3.13. The interpreter is still 3.14, and the house ratchet keeps its own target.
 target-version = "py313"
 
+[tool.mikemol-hooks.pycheck]
+# nemik:W2524 (mtools:W3488): the edit hook judges with the house rules the gate's ratchets use, not with
+# [tool.ruff] above. ruff-edit.toml extends ruff-house.toml and says what differs and why.
+ruff_config = "ruff-edit.toml"
+mypy_config = "mypy-house.ini"
+
 [tool.pytest.ini_options]
 # bazel-* are output symlinks into the Bazel cache; collecting them would run every test twice.
 testpaths = ["tests"]

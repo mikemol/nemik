@@ -54,7 +54,7 @@ COPY deploy ./deploy
 # nemik:W521: test_precommit_gate reads the pre-commit hook (the script it names is under tools/).
 COPY .githooks ./.githooks
 # nemik:W522: test_ruff_ratchet reads the house ruff config and the baseline it holds the tree to.
-COPY ruff-house.toml ruff-baseline.json ./
+COPY ruff-house.toml ruff-edit.toml ruff-baseline.json ./
 COPY mypy-house.ini mypy-baseline.json codon-baseline.json ./
 COPY codon-walls.json codon-wall-table.json ratchets.json rebaselines.json ./
 COPY stubs ./stubs

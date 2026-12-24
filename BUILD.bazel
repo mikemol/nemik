@@ -142,6 +142,8 @@ TARGETS = [(src, "") for src in glob(["tests/test_*.py"]) if src != "tests/test_
             + (["tools/codon_walls.py", "codon-walls.json", "codon-wall-table.json", "ratchets.json"] + NEMIK_PY if src == "tests/test_codon_wall_incidence.py" else [])
             # nemik:W2125: the per-file ignore pin reads the house lint config
             + (["ruff-house.toml"] if src == "tests/test_ruff_house_ignores.py" else [])
+            # nemik:W2524: the edit hook's rules are held to the house rules
+            + (["ruff-edit.toml", "ruff-house.toml"] if src == "tests/test_lint_config_agree.py" else [])
             # nemik:W2137: the console-script launcher test renders the template out of the venv rule
             + (["//bazel:venv.bzl"] if src == "tests/test_console_script_launcher.py" else [])
             # nemik:W2088: the two empty baselines are read by name
@@ -201,7 +203,8 @@ TARGETS = [(src, "") for src in glob(["tests/test_*.py"]) if src != "tests/test_
             + (["//tests/fixtures/apischema:apischema-golden.json", "//tests/fixtures/apischema:apischema-manifest.json", "//tests/fixtures/apischema:apischema-cases.json"] if src == "tests/test_schemagen.py" else [])
             + (["//tests/fixtures/apischema:apischema-errors.json", "//tests/fixtures/apischema:apischema-manifest.json"] if src == "tests/test_schemagen_errors.py" else [])
             # nemik:W2052: the registry's modules are read from the declared source, not through a resolved path
-            + (["//tests/fixtures/apischema:codon-calls.txt"] + glob(["src/nemik/*.py", "src/nemik/*.codon"]) if src == "tests/test_codon_calls.py" else [])
+            # nemik:W2880: with the manifest apischema reads, or CPython cannot answer the calls Codon is known to fail
+            + (["//tests/fixtures/apischema:codon-calls.txt", "src/nemik/data/field-manifest.json"] + glob(["src/nemik/*.py", "src/nemik/*.codon"]) if src == "tests/test_codon_calls.py" else [])
             + (["tools/codon_call.py", "tools/codon_census.py"] if src in ("tests/test_codon_call.py", "tests/test_codon_calls.py") else [])
             + (["tools/hookcheck.py"] if src == "tests/test_hookcheck.py" else [])
             + (["@codon//:files", "@codon//:bin/codon"] if src == "tests/test_codon_calls.py" else [])
@@ -383,5 +386,5 @@ venv_from_hub(
 sh_binary(
     name = "pycheck_file",
     srcs = ["tools/pycheck_file.sh"],
-    data = [":.venv", "pyproject.toml", "ruff-house.toml", "mypy-house.ini"],
+    data = [":.venv", "pyproject.toml", "ruff-edit.toml", "ruff-house.toml", "mypy-house.ini"],
 )

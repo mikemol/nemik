@@ -280,6 +280,7 @@ TESTS_PY = [
     "tests/test_letters_skip_worktrees.py",
     "tests/test_lifecycle_scheme.py",
     "tests/test_liftdoc.py",
+    "tests/test_lint_config_agree.py",
     "tests/test_list_order_opens_cards.py",
     "tests/test_load_overlap.py",
     "tests/test_logactivities.py",

@@ -1,0 +1,24 @@
+# nemik:W2524: what the edit hook judges a file under (pyproject [tool.mikemol-hooks.pycheck]): every
+# house rule, so an edit the hook admits is one the ratchet admits. What differs:
+# - the target is 3.13, since at 3.14 the formatter rewrites `except (A, B):` as `except A, B:`, which the
+#   pinned Codon cannot parse (nemik:W2362)
+# - at 3.13 an annotation is evaluated, so ruff takes an import used only in annotations for a run-time use.
+#   quote-annotations makes it ask for the TYPE_CHECKING block all the same, as the ratchet does at 3.14.
+#   runtime-import-in-type-checking-block is left to the ratchet: at 3.13 it refuses that very block, which
+#   src/nemik/runlogs.py has and the ratchet admits. A name used at run time from inside the block is the
+#   one thing the hook admits and the ratchet refuses, until mtools:W4401 (nemik:W3105)
+# - the formatter keeps the width this repo's code is written at, 88, and a line is too long past the
+#   house's 100, as the ratchet judges it.
+extend = "ruff-house.toml"
+target-version = "py313"
+line-length = 88
+
+[lint]
+extend-ignore = ["runtime-import-in-type-checking-block"]
+
+[lint.flake8-type-checking]
+exempt-modules = ["typing", "typing_extensions", "pytest", "playwright"]
+quote-annotations = true
+
+[lint.pycodestyle]
+max-line-length = 100
