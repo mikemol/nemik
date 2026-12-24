@@ -181,51 +181,75 @@ nemik:LifecycleRunWordShape a sh:NodeShape ;
 # Blocked on another workstream's umbrella rather than on the child step doing the work (W41).
 # nemik:W529: a SPARQL constraint over the enables and waitsFor edges; an umbrella is a card two or more of
 # whose own repo's open cards enable it (a target with exactly one is a chain step, nemik:W144).
+# nemik:W3091: this rule and the four below ask yes or no, so each condition is an EXISTS that stops at
+# its first match, nested so that a card's own edges are read before any other card's state. rdflib
+# orders the triples of one pattern without knowing that $this is bound and breaks ties by the
+# predicate's spelling, so a flat pattern listed every card's state in the fleet once per umbrella.
+# The targets are the ends of the edge the rule needs, not every card.
 nemik:UmbrellaBlockShape a sh:NodeShape ;
-    sh:targetClass oslc_cm:ChangeRequest ;
+    sh:targetSubjectsOf nemik:waitsFor ;
     sh:severity sh:Warning ;
     sh:sparql [
         sh:message "blocked on another workstream's umbrella waypoint {?umbrella} (two or more of its own open children enable it): cite the child step that actually unblocks you, <repo>:W<n>" ;
         sh:select """
             SELECT DISTINCT $this ?umbrella WHERE {
-                $this <https://github.com/mikemol/nemik/ns#waitsFor> ?umbrella ;
-                      <https://github.com/mikemol/nemik/ns#workstream> ?mine ;
-                      <http://open-services.net/ns/cm#state> ?state .
-                FILTER(?state != <https://github.com/mikemol/nemik/ns#Done>)
-                ?umbrella <https://github.com/mikemol/nemik/ns#workstream> ?theirs .
-                FILTER(?theirs != ?mine)
-                ?one <https://github.com/mikemol/nemik/ns#enables> ?umbrella ;
-                     <https://github.com/mikemol/nemik/ns#workstream> ?theirs ;
-                     <http://open-services.net/ns/cm#state> ?oneState .
-                ?two <https://github.com/mikemol/nemik/ns#enables> ?umbrella ;
-                     <https://github.com/mikemol/nemik/ns#workstream> ?theirs ;
-                     <http://open-services.net/ns/cm#state> ?twoState .
-                FILTER(?one != ?two
-                       && ?oneState != <https://github.com/mikemol/nemik/ns#Done>
-                       && ?twoState != <https://github.com/mikemol/nemik/ns#Done>)
+                {
+                    $this <https://github.com/mikemol/nemik/ns#waitsFor> ?umbrella ;
+                          <https://github.com/mikemol/nemik/ns#workstream> ?mine ;
+                          <http://open-services.net/ns/cm#state> ?state .
+                    ?umbrella <https://github.com/mikemol/nemik/ns#workstream> ?theirs .
+                    FILTER(?state != <https://github.com/mikemol/nemik/ns#Done> && ?theirs != ?mine)
+                }
+                FILTER EXISTS {
+                    ?one <https://github.com/mikemol/nemik/ns#enables> ?umbrella .
+                    FILTER EXISTS {
+                        ?one <https://github.com/mikemol/nemik/ns#workstream> ?theirs ;
+                             <http://open-services.net/ns/cm#state> ?oneState .
+                        FILTER(?oneState != <https://github.com/mikemol/nemik/ns#Done>)
+                    }
+                    FILTER EXISTS {
+                        ?two <https://github.com/mikemol/nemik/ns#enables> ?umbrella .
+                        FILTER(?two != ?one)
+                        FILTER EXISTS {
+                            ?two <https://github.com/mikemol/nemik/ns#workstream> ?theirs ;
+                                 <http://open-services.net/ns/cm#state> ?twoState .
+                            FILTER(?twoState != <https://github.com/mikemol/nemik/ns#Done>)
+                        }
+                    }
+                }
             }""" ] .
 
 # Ready or working, but an umbrella over two or more open children of its own (nemik:W436; SPARQL, W529).
 nemik:ReadyUmbrellaShape a sh:NodeShape ;
-    sh:targetClass oslc_cm:ChangeRequest ;
+    sh:targetObjectsOf nemik:enables ;
     sh:severity sh:Warning ;
     sh:sparql [
         sh:message "ready, but an umbrella: two or more of its own open cards enable it; set it blocked on them (it lands when they do), or drop the enables edges that are not prerequisites" ;
         sh:select """
             SELECT DISTINCT $this WHERE {
-                $this <http://open-services.net/ns/cm#state> ?state ;
-                      <https://github.com/mikemol/nemik/ns#workstream> ?ws .
-                FILTER(?state = <https://github.com/mikemol/nemik/ns#Ready>
-                       || ?state = <https://github.com/mikemol/nemik/ns#Working>)
-                ?one <https://github.com/mikemol/nemik/ns#enables> $this ;
-                     <https://github.com/mikemol/nemik/ns#workstream> ?ws ;
-                     <http://open-services.net/ns/cm#state> ?oneState .
-                ?two <https://github.com/mikemol/nemik/ns#enables> $this ;
-                     <https://github.com/mikemol/nemik/ns#workstream> ?ws ;
-                     <http://open-services.net/ns/cm#state> ?twoState .
-                FILTER(?one != ?two
-                       && ?oneState != <https://github.com/mikemol/nemik/ns#Done>
-                       && ?twoState != <https://github.com/mikemol/nemik/ns#Done>)
+                {
+                    $this <http://open-services.net/ns/cm#state> ?state ;
+                          <https://github.com/mikemol/nemik/ns#workstream> ?ws .
+                    FILTER(?state = <https://github.com/mikemol/nemik/ns#Ready>
+                           || ?state = <https://github.com/mikemol/nemik/ns#Working>)
+                }
+                FILTER EXISTS {
+                    ?one <https://github.com/mikemol/nemik/ns#enables> $this .
+                    FILTER EXISTS {
+                        ?one <https://github.com/mikemol/nemik/ns#workstream> ?ws ;
+                             <http://open-services.net/ns/cm#state> ?oneState .
+                        FILTER(?oneState != <https://github.com/mikemol/nemik/ns#Done>)
+                    }
+                    FILTER EXISTS {
+                        ?two <https://github.com/mikemol/nemik/ns#enables> $this .
+                        FILTER(?two != ?one)
+                        FILTER EXISTS {
+                            ?two <https://github.com/mikemol/nemik/ns#workstream> ?ws ;
+                                 <http://open-services.net/ns/cm#state> ?twoState .
+                            FILTER(?twoState != <https://github.com/mikemol/nemik/ns#Done>)
+                        }
+                    }
+                }
             }""" ] .
 
 # An umbrella whose children are all done is realized by construction (nemik:W488; mtools:W1139's
@@ -239,26 +263,33 @@ nemik:UmbrellaCompleteShape a sh:NodeShape ;
         sh:message "every child of this umbrella is done and it states no next step: it is realized by construction, so close it (mikemol-paths-forward --close-umbrellas --write)" ;
         sh:select """
             SELECT DISTINCT $this WHERE {
-                $this <https://github.com/mikemol/nemik/ns#workstream> ?ws ;
-                      <http://open-services.net/ns/cm#state> ?state .
-                FILTER(?state != <https://github.com/mikemol/nemik/ns#Done>
-                       && ?state != <https://github.com/mikemol/nemik/ns#Working>)
-                ?kid <https://github.com/mikemol/nemik/ns#enables> $this ;
-                     <https://github.com/mikemol/nemik/ns#workstream> ?ws .
-                OPTIONAL { $this <https://github.com/mikemol/nemik/ns#hasNextStep> ?said }
-                OPTIONAL {
+                {
+                    $this <https://github.com/mikemol/nemik/ns#workstream> ?ws ;
+                          <http://open-services.net/ns/cm#state> ?state .
+                    FILTER(?state != <https://github.com/mikemol/nemik/ns#Done>
+                           && ?state != <https://github.com/mikemol/nemik/ns#Working>)
+                }
+                FILTER NOT EXISTS { $this <https://github.com/mikemol/nemik/ns#hasNextStep> ?said }
+                FILTER NOT EXISTS { $this <https://github.com/mikemol/nemik/ns#plannedPath> ?mine }
+                FILTER EXISTS {
+                    ?kid <https://github.com/mikemol/nemik/ns#enables> $this .
+                    FILTER EXISTS { ?kid <https://github.com/mikemol/nemik/ns#workstream> ?ws }
+                }
+                FILTER NOT EXISTS {
                     $this <https://github.com/mikemol/nemik/ns#waitsFor> ?far .
-                    ?far <https://github.com/mikemol/nemik/ns#workstream> ?other .
-                    FILTER(?other != ?ws)
+                    FILTER EXISTS {
+                        ?far <https://github.com/mikemol/nemik/ns#workstream> ?other .
+                        FILTER(?other != ?ws)
+                    }
                 }
-                OPTIONAL {
-                    ?unfinished <https://github.com/mikemol/nemik/ns#enables> $this ;
-                                <https://github.com/mikemol/nemik/ns#workstream> ?ws ;
-                                <http://open-services.net/ns/cm#state> ?unfinishedState .
-                    FILTER(?unfinishedState != <https://github.com/mikemol/nemik/ns#Done>)
+                FILTER NOT EXISTS {
+                    ?unfinished <https://github.com/mikemol/nemik/ns#enables> $this .
+                    FILTER EXISTS {
+                        ?unfinished <https://github.com/mikemol/nemik/ns#workstream> ?ws ;
+                                    <http://open-services.net/ns/cm#state> ?unfinishedState .
+                        FILTER(?unfinishedState != <https://github.com/mikemol/nemik/ns#Done>)
+                    }
                 }
-                OPTIONAL { $this <https://github.com/mikemol/nemik/ns#plannedPath> ?mine }
-                FILTER(!BOUND(?said) && !BOUND(?far) && !BOUND(?unfinished) && !BOUND(?mine))
             }""" ] .
 
 # A card with a manifest of its own and every child done (nemik:W737, mtools:W1717). The children
@@ -271,26 +302,33 @@ nemik:UmbrellaOwnWorkShape a sh:NodeShape ;
         sh:message "every child of this card is done, but it has a manifest of its own: its own work is done only when those files exist at HEAD and a landed commit names it, so check the manifest before closing it" ;
         sh:select """
             SELECT DISTINCT $this WHERE {
-                $this <https://github.com/mikemol/nemik/ns#workstream> ?ws ;
-                      <https://github.com/mikemol/nemik/ns#plannedPath> ?mine ;
-                      <http://open-services.net/ns/cm#state> ?state .
-                FILTER(?state != <https://github.com/mikemol/nemik/ns#Done>
-                       && ?state != <https://github.com/mikemol/nemik/ns#Working>)
-                ?kid <https://github.com/mikemol/nemik/ns#enables> $this ;
-                     <https://github.com/mikemol/nemik/ns#workstream> ?ws .
-                OPTIONAL { $this <https://github.com/mikemol/nemik/ns#hasNextStep> ?said }
-                OPTIONAL {
+                {
+                    $this <https://github.com/mikemol/nemik/ns#workstream> ?ws ;
+                          <https://github.com/mikemol/nemik/ns#plannedPath> ?mine ;
+                          <http://open-services.net/ns/cm#state> ?state .
+                    FILTER(?state != <https://github.com/mikemol/nemik/ns#Done>
+                           && ?state != <https://github.com/mikemol/nemik/ns#Working>)
+                }
+                FILTER NOT EXISTS { $this <https://github.com/mikemol/nemik/ns#hasNextStep> ?said }
+                FILTER EXISTS {
+                    ?kid <https://github.com/mikemol/nemik/ns#enables> $this .
+                    FILTER EXISTS { ?kid <https://github.com/mikemol/nemik/ns#workstream> ?ws }
+                }
+                FILTER NOT EXISTS {
                     $this <https://github.com/mikemol/nemik/ns#waitsFor> ?far .
-                    ?far <https://github.com/mikemol/nemik/ns#workstream> ?other .
-                    FILTER(?other != ?ws)
+                    FILTER EXISTS {
+                        ?far <https://github.com/mikemol/nemik/ns#workstream> ?other .
+                        FILTER(?other != ?ws)
+                    }
                 }
-                OPTIONAL {
-                    ?unfinished <https://github.com/mikemol/nemik/ns#enables> $this ;
-                                <https://github.com/mikemol/nemik/ns#workstream> ?ws ;
-                                <http://open-services.net/ns/cm#state> ?unfinishedState .
-                    FILTER(?unfinishedState != <https://github.com/mikemol/nemik/ns#Done>)
+                FILTER NOT EXISTS {
+                    ?unfinished <https://github.com/mikemol/nemik/ns#enables> $this .
+                    FILTER EXISTS {
+                        ?unfinished <https://github.com/mikemol/nemik/ns#workstream> ?ws ;
+                                    <http://open-services.net/ns/cm#state> ?unfinishedState .
+                        FILTER(?unfinishedState != <https://github.com/mikemol/nemik/ns#Done>)
+                    }
                 }
-                FILTER(!BOUND(?said) && !BOUND(?far) && !BOUND(?unfinished))
             }""" ] .
 
 # An open card with no edge at all (nemik:W487): nothing enables it, it enables nothing, it waits on
@@ -441,16 +479,19 @@ nemik:ActiveCardShape a sh:NodeShape ;
         sh:severity sh:Warning ;
         sh:message "no working card while items are ready: mark the one you are doing with --update <W> --status working" ;
         sh:select """
-            SELECT DISTINCT $this WHERE {
-                ?ready <https://github.com/mikemol/nemik/ns#workstream> $this ;
-                       <http://open-services.net/ns/cm#state> <https://github.com/mikemol/nemik/ns#Ready> .
-                OPTIONAL {
-                    ?working <https://github.com/mikemol/nemik/ns#workstream> $this .
-                    { ?working <http://open-services.net/ns/cm#state> <https://github.com/mikemol/nemik/ns#Working> }
-                    UNION
-                    { ?working <https://github.com/mikemol/nemik/ns#inGate> ?gate }
+            SELECT $this WHERE {
+                FILTER EXISTS {
+                    ?ready <https://github.com/mikemol/nemik/ns#workstream> $this ;
+                           <http://open-services.net/ns/cm#state> <https://github.com/mikemol/nemik/ns#Ready> .
                 }
-                FILTER(!BOUND(?working))
+                FILTER NOT EXISTS {
+                    ?working <https://github.com/mikemol/nemik/ns#workstream> $this ;
+                             <http://open-services.net/ns/cm#state> <https://github.com/mikemol/nemik/ns#Working> .
+                }
+                FILTER NOT EXISTS {
+                    ?gating <https://github.com/mikemol/nemik/ns#inGate> ?gate .
+                    FILTER EXISTS { ?gating <https://github.com/mikemol/nemik/ns#workstream> $this }
+                }
             }""" ] .
 
 # nemik:W540 (operator 2026-10-15, session 695f3e0a line 68086: "requiring the working card count to be ==1

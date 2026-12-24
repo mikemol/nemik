@@ -643,6 +643,7 @@ TESTS_PY = [
     "tests/test_working_time.py",
     "tests/test_working_unnamed.py",
     "tests/test_workmarks.py",
+    "tests/test_yes_no_rules.py",
     "tests/test_zoom_step.py",
     "tests/umbrella_cases.py",
     "tests/webpage.py",
