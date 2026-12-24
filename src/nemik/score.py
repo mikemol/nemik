@@ -9,7 +9,6 @@ guarantees `nemik-rank --check` enforces (W133). The vector is parsed only by mt
 
 from __future__ import annotations
 
-import tomllib
 from dataclasses import dataclass
 
 from mikemol.pathsforward.model import RefusedError
@@ -17,6 +16,7 @@ from mikemol.pathsforward.vector import parse
 
 from nemik.bandsdata import GATE, ORDER, RULES, TAG, UNMATCHED, UNSCORED
 from nemik.packaged import files
+from nemik.tomlreader import loads as loads_toml
 
 
 def packaged_bands() -> Bands:
@@ -169,7 +169,7 @@ def load_bands(text: str | None = None) -> Bands:
     """
     if text is None:
         return packaged_bands()
-    parsed: object = tomllib.loads(text)
+    parsed: object = loads_toml(text)
     d = _table(parsed)
     order = tuple(_strings(d["order"]))
     listed = _table(d.get("band"))
@@ -345,7 +345,7 @@ def load_guarantees(text: str | None = None, bands: Bands | None = None) -> Guar
     if text is None:
         text = files("nemik.data").joinpath("bands.toml").read_text()
     bands = bands or load_bands(text)
-    parsed: object = tomllib.loads(text)
+    parsed: object = loads_toml(text)
     d = _table(parsed)
     floor = _text(_table(d.get("guarantee")).get("floor"))
     if floor is not None and floor not in bands.order:
@@ -386,7 +386,7 @@ def load_weights(text: str | None = None) -> Weights:
     """
     if text is None:
         text = files("nemik.data").joinpath("rank-weights.toml").read_text()
-    data: dict[str, object] = tomllib.loads(text)
+    data: dict[str, object] = loads_toml(text)
     return Weights(
         local=int(str(data["local"])),
         peer=int(str(data["peer"])),

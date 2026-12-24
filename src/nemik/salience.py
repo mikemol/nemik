@@ -13,7 +13,6 @@ only after this audit (W241).
 
 from __future__ import annotations
 
-import tomllib
 from dataclasses import dataclass
 from fractions import Fraction
 from typing import NamedTuple
@@ -27,6 +26,7 @@ from nemik.flow import Flow, solve
 from nemik.index import downstream_weight, open_card, ref_of, repo_of, successors
 from nemik.packaged import files
 from nemik.score import Weights, load_weights
+from nemik.tomlreader import loads as loads_toml
 from nemik.tomlview import table
 
 if TYPE_CHECKING:
@@ -528,7 +528,7 @@ def table_weights(name: str, text: str | None = None) -> dict[str, Rat]:
     """
     if text is None:
         text = files("nemik.data").joinpath("rank-weights.toml").read_text()
-    parsed: object = tomllib.loads(text)
+    parsed: object = loads_toml(text)
     entries = table(table(parsed).get(name))
     return {str(gate): _parsed(str(w)) for gate, w in entries.items()}
 

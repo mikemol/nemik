@@ -11665,3 +11665,29 @@
 2026-12-24T02:31:48Z  status W3073 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
 2026-12-24T02:32:02Z  interrupt W3098 minted    -         "Retro: off-round stack W3073 left the published round"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3073
 2026-12-24T02:34:48Z  status W2880 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T02:38:54Z  status W2880 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T03:09:52Z  status W3089 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T03:09:52Z  status W3091 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T03:09:54Z  status W1975 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T03:09:54Z  status W3027 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T03:09:54Z  status W3031 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T03:09:54Z  status W3073 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T03:10:14Z  status W3089 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T03:22:08Z  interrupt W3099 minted    -         "blocks, salience, score and warrantdebt read nemik's packaged TOML with nemik.tomlreader, codon-walls.json 602 to 591"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3089
+2026-12-24T03:22:10Z  interrupt W3100 minted    -         "codon-baseline.json records stale first errors for blocks, wake, salience, forecast and stalled, and the walls model has no label for a class keyword argument"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3089
+2026-12-24T03:22:42Z  status W3099 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T03:22:58Z  status W3099 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T03:23:00Z  status W3089 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T03:23:56Z  status W3083 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T03:23:59Z  status W3084 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T03:24:01Z  status W3085 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T03:24:06Z  status W3031 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T03:25:55Z  interrupt W3101 minted    -         "Ask mtools that mikemol-ratchet rebaselines report a crash by its own exit status, so tools/rebaselines_gate.py stops matching the Traceback text (host review of W3089, N1)"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3089
+2026-12-24T03:25:58Z  status W3089 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T03:26:12Z  status W3027 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T03:29:47Z  status W3027 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T03:30:05Z  status W3098 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T03:36:38Z  status W3089 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T04:07:17Z  status W3089 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T04:07:19Z  status W3099 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T04:07:23Z  interrupt W3102 minted    -         "Retro: off-round stack W3089, W3099 left the published round"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3089

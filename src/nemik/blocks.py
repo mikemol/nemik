@@ -17,7 +17,6 @@ from __future__ import annotations
 
 import operator
 import re
-import tomllib
 from typing import TypedDict
 
 from mikemol.frontier.walk import frontier as walk
@@ -29,6 +28,7 @@ from nemik.adapter import BASE, NEMIK, OPERATOR, OSLC_CM
 from nemik.index import index
 from nemik.packaged import files
 from nemik.salience import audit
+from nemik.tomlreader import loads as loads_toml
 from nemik.tomlview import strings, table
 
 if TYPE_CHECKING:
@@ -552,7 +552,7 @@ def errand_repos(text: str | None = None) -> frozenset[str]:
     """
     if text is None:
         text = files("nemik.data").joinpath("rank-weights.toml").read_text()
-    parsed: object = tomllib.loads(text)
+    parsed: object = loads_toml(text)
     errand = table(table(parsed).get("errand"))
     return frozenset(strings(errand.get("repos")))
 

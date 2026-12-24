@@ -200,8 +200,8 @@
   "stripped": "syntax error, unexpected ','"
  },
  "warrantdebt": {
-  "as_written": "no module named 'tomllib'",
-  "stripped": "no module named 'tomllib'"
+  "as_written": "no module named '__future__'",
+  "stripped": "no module named 'hashlib'"
  },
  "wcagjudge": {
   "as_written": "no module named 'importlib.resources'",

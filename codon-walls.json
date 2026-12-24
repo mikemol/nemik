@@ -20,7 +20,6 @@
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
   "rdflib": "reached",
-  "tomllib": "reached",
   "typing.TypedDict": "reached",
   "urllib.parse": "reached",
   "weakref": "reached"
@@ -136,7 +135,6 @@
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
   "rdflib": "reached",
-  "tomllib": "reached",
   "typing.TypedDict": "reached",
   "urllib.parse": "reached",
   "weakref": "reached"
@@ -169,7 +167,6 @@
   "mikemol.* (third-party)": "reached",
   "pyshacl": "reached",
   "rdflib": "reached",
-  "tomllib": "reached",
   "typing.TypedDict": "reached",
   "urllib.parse": "reached",
   "weakref": "reached",
@@ -203,7 +200,6 @@
   "mikemol.* (third-party)": "reached",
   "pyshacl": "reached",
   "rdflib": "reached",
-  "tomllib": "reached",
   "typing.TypedDict": "reached",
   "urllib.parse": "reached",
   "weakref": "reached",
@@ -237,7 +233,6 @@
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
   "rdflib": "reached",
-  "tomllib": "reached",
   "typing.TypedDict": "reached",
   "urllib.parse": "reached",
   "weakref": "reached",
@@ -287,7 +282,6 @@
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
   "rdflib": "reached",
-  "tomllib": "reached",
   "typing.TypedDict": "reached",
   "urllib.parse": "reached",
   "weakref": "reached",
@@ -446,15 +440,13 @@
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
   "rdflib": "reached",
-  "tomllib": "reached",
   "urllib.parse": "reached",
   "weakref": "reached"
  },
  "score": {
   "class decorator with arguments": "reached",
   "dataclasses.dataclass": "reached",
-  "mikemol.* (third-party)": "reached",
-  "tomllib": "reached"
+  "mikemol.* (third-party)": "reached"
  },
  "serve": {
   "TYPE_CHECKING": "reached",
@@ -539,7 +531,6 @@
   "pyshacl": "reached",
   "rdflib": "reached",
   "tempfile": "reached",
-  "tomllib": "reached",
   "typing.TypedDict": "reached",
   "urllib.parse": "reached",
   "weakref": "reached",
@@ -655,7 +646,6 @@
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
   "rdflib": "reached",
-  "tomllib": "reached",
   "typing.TypedDict": "reached",
   "urllib.parse": "reached",
   "weakref": "reached"
@@ -669,7 +659,6 @@
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
   "rdflib": "reached",
-  "tomllib": "reached",
   "typing.TypedDict": "reached",
   "urllib.parse": "reached",
   "weakref": "reached"

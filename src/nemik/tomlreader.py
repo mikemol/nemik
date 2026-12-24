@@ -1,12 +1,11 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2026 Mike Mol
-"""nemik:W2872: a pure-Python TOML reader, not yet probe-compiled under Codon.
+"""nemik:W2872: a pure-Python TOML reader, for the modules that must compile under Codon.
 
-Its aim is to let the readers of TOML files compile under Codon; that is an intent, not a result.
-
-`tomllib` is a Codon wall (codon-baseline.json): twelve modules in src import it (blocks,
-calendars, check, health, pacing, pins, rank, salience, score, starved, vtodo, warrantdebt) and
-28 modules in codon-walls.json have a `tomllib` wall. No module calls this reader yet. `loads` here
+`tomllib` is a Codon wall (codon-baseline.json). Four modules read nemik's own packaged TOML with
+this reader (blocks, salience, score, warrantdebt; nemik:W3089). Eight still import tomllib
+(calendars, check, health, pacing, pins, rank, starved, vtodo). Import `loads` by name: the pinned
+Codon does not resolve `from nemik import tomlreader`. `loads` here
 reads the same TOML 1.0 text into strings, integers, floats, booleans, lists and dicts. It uses no
 class decorator, union or standard library parser. A date or time value is refused with
 `TomlError`, since no file nemik reads holds one.

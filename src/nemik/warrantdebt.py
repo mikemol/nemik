@@ -12,13 +12,13 @@ cards; a repo absent from the table has a baseline of zero.
 
 from __future__ import annotations
 
-import tomllib
 from collections import Counter
 
-from nemik import packaged
 from nemik._typing import TYPE_CHECKING
 from nemik.adapter import NEMIK
 from nemik.blocks import ref
+from nemik.packaged import text as packaged_text
+from nemik.tomlreader import loads as loads_toml
 
 if TYPE_CHECKING:
     from rdflib import Graph
@@ -35,8 +35,8 @@ def baseline(text: str | None = None) -> dict[str, int]:
 
     """
     if text is None:
-        text = packaged.text("rank-weights.toml")
-    document: dict[str, object] = tomllib.loads(text)
+        text = packaged_text("rank-weights.toml")
+    document: dict[str, object] = loads_toml(text)
     table = document.get("warrant_debt")
     found: dict[str, int] = {}
     if isinstance(table, dict):
