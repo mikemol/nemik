@@ -8,10 +8,15 @@ the key owes are listed in the leaf, not made leaves of their own, because one f
 cone (a dry run of the codon baseline gave 122 rows for 61 modules, two leaves sharing each manifest
 file). An umbrella waits on its leaves. A title is a function of the key and its rules alone, so a
 second run finds each card again. This module only plans: it reads no file, writes no queue, and
-imports only the standard library.
+imports only the standard library. Its input is what `mikemol-ratchet census --entries` prints, read
+by rows_from_entries.
 """
 
-from typing import NamedTuple
+import json
+from typing import TYPE_CHECKING, NamedTuple, cast
+
+if TYPE_CHECKING:
+    from collections.abc import Collection, Iterable, Mapping
 
 UNKNOWN = "unknown"
 TITLE_LIMIT = 150
@@ -24,6 +29,39 @@ class Row(NamedTuple):
     key: str
     file: str
     rule: str
+
+
+def rows_from_entries(
+    lines: Iterable[str], modules: Mapping[str, str], left_out: Collection[str]
+) -> list[Row]:
+    """Read the lines `mikemol-ratchet census --entries` prints, one JSON object each.
+
+    The census keys an entry by its file AND rule, so a row takes the file as its key where there is
+    one: a leaf is then one file, however many rules it owes.
+
+    Args:
+        lines: The printed lines; a blank one is skipped.
+        modules: For a ratchet whose `file` is a module name, the directory that holds its modules.
+        left_out: Ratchets that get no card at all. One whose entries can never be paid down (a list
+            of write-once records) belongs here, and so does one whose entries are cards already.
+
+    Returns:
+        The rows, in the order printed.
+
+    """
+    rows: list[Row] = []
+    for line in lines:
+        if not line.strip():
+            continue
+        entry = cast("dict[str, str | None]", json.loads(line))
+        ratchet, file = entry["ratchet"] or "", entry["file"] or ""
+        if ratchet in left_out:
+            continue
+        key = file or entry["key"] or ""
+        if file and ratchet in modules:
+            file = f"{modules[ratchet]}/{file.replace('.', '/')}.py"
+        rows.append(Row(ratchet, key, file, entry["rule"] or ""))
+    return rows
 
 
 class Spec(NamedTuple):

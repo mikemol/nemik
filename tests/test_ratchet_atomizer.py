@@ -2,7 +2,67 @@
 # Copyright (c) 2026 Mike Mol
 """nemik:W1994: tools/ratchet_atomizer.py plans a leaf per key and an umbrella per ratchet."""
 
-from ratchet_atomizer import TITLE_LIMIT, Row, leaf_title, plan, umbrella_title
+import json
+
+from ratchet_atomizer import (
+    TITLE_LIMIT,
+    Row,
+    leaf_title,
+    plan,
+    rows_from_entries,
+    umbrella_title,
+)
+
+CODON = "codon-baseline.json"
+RETROS = "retro-baseline.json"
+
+
+def _printed(ratchet: str, key: str, file: str | None, rule: str | None) -> str:
+    """Spell one entry as the census prints it.
+
+    Returns:
+        The JSON line.
+
+    """
+    entry: dict[str, str | None] = {
+        "file": file,
+        "key": key,
+        "kind": "baseline",
+        "ratchet": ratchet,
+        "rule": rule,
+    }
+    return json.dumps(entry)
+
+
+PRINTED = [
+    _printed(CODON, "ask_cli/as_written", "ask_cli", "as_written"),
+    _printed(CODON, "ask_cli/stripped", "ask_cli", "stripped"),
+    _printed("pyproject.toml", "tests/a.py/S101", "tests/a.py", "S101"),
+    _printed("list.txt", "a line", None, None),
+    _printed(RETROS, "0", None, None),
+    "",
+]
+
+
+def test_printed_entries_are_keyed_by_file_and_a_module_gets_its_path() -> None:
+    """MUTANT: the census key holds the rule, so keeping it would plan two cards for ask_cli."""
+    assert rows_from_entries(PRINTED, {CODON: "src/nemik"}, {RETROS}) == [
+        Row(CODON, "ask_cli", "src/nemik/ask_cli.py", "as_written"),
+        Row(CODON, "ask_cli", "src/nemik/ask_cli.py", "stripped"),
+        Row("pyproject.toml", "tests/a.py", "tests/a.py", "S101"),
+        Row("list.txt", "a line", "", ""),
+    ]
+
+
+def test_a_ratchet_left_out_gets_neither_leaf_nor_umbrella() -> None:
+    """The control names it: not left out, the write-once list does get its two cards."""
+    kept = [s.title for s in plan(rows_from_entries(PRINTED, {}, ()))]
+    left = [s.title for s in plan(rows_from_entries(PRINTED, {}, {RETROS}))]
+    assert [t for t in kept if t not in left] == [
+        leaf_title(RETROS, "0", ()),
+        umbrella_title(RETROS),
+    ]
+
 
 ROWS = [
     Row("hooks/pyproject.toml", "src/a.py", "src/a.py", "E501"),

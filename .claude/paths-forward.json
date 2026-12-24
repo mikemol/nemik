@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project_root": "/home/mikemol/github/nemik",
-  "counter": 3102,
+  "counter": 3111,
   "waypoints": [
     {
       "symbol": "W1",
@@ -50597,15 +50597,15 @@
         "velocity"
       ],
       "blocked_on": [
-        "W3089"
+        "github:W120"
       ],
       "blocked_kind": "agent",
       "next_bounded_step": "Land refs/wip/w1994 after W3089, with a paydown entry and the host's slot word. Then build the apply step, which prints the plan by default",
-      "evidence": "2026-11-06T00:54:46Z: 2026-11-06T01:5xZ: the host ruled (nemik:W1993 exchange) that nemik sends mtools the rows-mode ask itself, citing W1994, ranking it after mtools' W2301 v4 and rule (c) so it does not displace them, that unmanifested-baseline.txt's existing cards are its LEAVES (not duplicates), and that the rest is dry-run on nemik's own rows until the mode exists. SENT to the mtools session: a read-only census mode listing each row's entries with file and rule (a JSON-lines shape with ratchet, key, file and rule), reading only. Dry run on nemik's own rows (codon-baseline.json, mypy and ruff at zero or unknown, the edge ratchet once born) is this card's first step. | 2026-11-06T00:57:21Z: 2026-11-06T02:0xZ: mtools carded the rows-mode ask as mtools:W2306, ranked after W2301 v4 and rule (c), to co-land with a W2219 batch. Intended shape: mikemol-ratchet census --entries, read-only, one JSON line per entry of each ratchet file the census reads: ratchet (path), kind, key (the entry's identity in its file), file and rule where the shape has them; the per-entry counts equal the census value, pinned by a test over a planted repo of each kind. TWO SHAPES to design for: (1) a pyproject per-file-ignores entry is one (file, rule) per RULE, so mtools' 144 hooks 'value' counts RULES, not file entries (my published-pace count of 113 for hooks/pyproject.toml and the fleet figure of 555 leaf cards count rules, one card per (file, rule) pair); (2) text baselines (unmanifested) list the line as the key. Their remark: the operator's rolling-blocker point was about mtools' own use of W2219, corrected: the 21 cards are unblocked and hooks-lane changes now co-land with each batch. Until the mode lands, the generator dry-runs on nemik's own rows. This card is blocked on mtools:W2306 for the real census input, and its dry run on nemik's rows is the first step that needs nothing. | 2026-11-06T00:57:32Z: Block lifted the same minute: only the final census input waits on mtools:W2306. The dry run on nemik's own rows (codon, and the edge ratchet once born) and the plan function over rows as data need nothing from mtools, so the card stays ready; W2306 is cited here as the input it will read, not as a block. | 2026-11-15T04:17:49Z: 2026-11-14 BASE CHECK: tools/atomize_walls.py and tests/test_atomize_walls.py in the main working tree carry W1759's built-but-uncommitted deliverable (waves() and wave_note(), 260 and 75 added lines; docs/codon-walls.md also modified), refused at submit on 2026-11-05 by the pace guard and never landed; the held copy .claude/held-W1759-atomize_walls.py.txt is OLDER than the working file (diff differs). W1994 and W1996 edit the same two files, so they must build on W1759's tree. W1759 is not in the published round, so a stack of W1759 alone is refused by the round check; the way through is W1759's code riding in W1994's commit (as W2198 rode with W1099), with W1994 alone in the working set. Plan: copy the working files into a clean worktree, add docs/ratchet-atomizer.md and the rows-as-data plan function, test, stack as W1994, then close W1759 with it. | 2026-11-16T09:24:00Z: 2026-11-16 LANDED ecd3f79 (mikemol-commit printed COMMITTED nemik ecd3f79 W1994 [PUSHED]; git log main subject matches). docs/ratchet-atomizer.md, tools/ratchet_atomizer.py (the plan over rows as data), tests/test_ratchet_atomizer.py, BUILD.bazel data line. landing_kind: ref. The first gate on 0ff07d3 was refused on the single 900 s test_shaclinc target (landed fix: W2214, five named targets); the rebuilt stack on 9c69c6a passed. NOT DONE (stated in the commit): it reads no census and writes no card (the apply step and the census input wait on mtools:W2306), it is not the generalization of tools/atomize_walls.py, and the dry run on nemik's own rows is not run. | 2026-11-16T09:41:32Z: 2026-11-16 DRY RUN (read-only, nothing written; a script in the session scratchpad, run with PYTHONPATH=tools): plan() over nemik's own codon-baseline.json read as rows (ratchet codon, key = module, file = src/nemik/<module>.py, rule = mode as_written or stripped): 122 rows give 122 leaf cards and one umbrella ('Ratchet codon: every debt entry removed', waiting on 122). Titles are functions of the row alone, e.g. 'Ratchet codon: remove the entry adapter as_written' [src/nemik/adapter.py]. So the codon ratchet alone would add 123 cards, two per module (one per compile mode) with the same manifest file: that is the grouping question the design carries as W1996 (by import graph / by module), and the reason a run must be dry first. Not run against ruff and mypy (their rows come from mtools' census, mtools:W2306). | 2026-11-16T13:59:58Z: 2026-11-16 LANDED 7d45fec (mikemol-commit printed COMMITTED nemik 7d45fec W1994 [PUSHED]; git log main subject matches): plan() groups by (ratchet, key), one leaf per key listing its rules or modes (61 cards for codon, not 122), docs and tests updated. landing_kind: ref. Gate passed first time with nothing of mine running beside it. STILL OPEN: the apply step and the census input (mtools:W2306), and import-graph grouping (W1996). | 2026-11-16T14:09:59Z: 2026-11-16 BLOCKED on mtools:W2306 (the census mode that lists the rows, mtools:W2306: mikemol-ratchet census --entries): nothing further is buildable here until it lands (the apply step and the census input). Blocking it takes it out of nemik's round, where it was holding a slot with no workable step (github-cb: when the tooling and the card disagree, fix the graph). | 2026-12-24T02:11:44Z: 2026-12-24 The wait on mtools:W2306 is over: the mode is in nemik's pinned mikemol-ratchet, census --entries --repo. DRY RUN on nemik's 952 real rows, nothing written: codon-baseline.json 112, codon-walls.json 610, src/nemik/data/retro-handoff-baseline.json 230. THREE FINDINGS. (1) The mode's key is file/rule, so plan() fed the rows as listed gives 952 leaves, one per rule. Keyed by file it gives 344. (2) 230 of the 344 are the retro-handoff rows: no file, titles like 'remove the entries of 228', and retros are write-once, so none can be paid down. That leaves 114 real leaves. (3) 56 files are named by both a codon-baseline leaf and a codon-walls leaf, so 58 distinct files need work, one edit cone each: grouping across the two ratchets is for W1996. Titles are unique and the plan is the same with the rows reversed. | 2026-12-24T02:12:03Z: G0 2026-12-24T02:12:02Z: [NO-PACE-STAMP] Actuator: rows_from_entries in tools/ratchet_atomizer.py, keyed by file, with a set of write-once ratchets left out, in .nemik-w1994-wt off db462277. Sensor: the edit hook, then the dry run on nemik's real census lines. Expected: 114 leaves and 2 umbrellas, every leaf with a manifest file, against 952 leaves before. Failed if a retro row still makes a leaf or a codon row is lost. | 2026-12-24T02:12:49Z: 2026-12-24 BUILT at refs/wip/w1994 on db462277: rows_from_entries in tools/ratchet_atomizer.py, two tests, the doc. On nemik's 952 real census lines: 722 rows, 114 leaves, 2 umbrellas, every leaf with a manifest file that exists, 58 distinct files, as predicted. The test file's 8 functions pass when called by a script. No bazel target run. Blocked on W3089 because the gate takes nemik's stacks one at a time and that one is ahead.",
+      "evidence": "2026-11-06T00:54:46Z: 2026-11-06T01:5xZ: the host ruled (nemik:W1993 exchange) that nemik sends mtools the rows-mode ask itself, citing W1994, ranking it after mtools' W2301 v4 and rule (c) so it does not displace them, that unmanifested-baseline.txt's existing cards are its LEAVES (not duplicates), and that the rest is dry-run on nemik's own rows until the mode exists. SENT to the mtools session: a read-only census mode listing each row's entries with file and rule (a JSON-lines shape with ratchet, key, file and rule), reading only. Dry run on nemik's own rows (codon-baseline.json, mypy and ruff at zero or unknown, the edge ratchet once born) is this card's first step. | 2026-11-06T00:57:21Z: 2026-11-06T02:0xZ: mtools carded the rows-mode ask as mtools:W2306, ranked after W2301 v4 and rule (c), to co-land with a W2219 batch. Intended shape: mikemol-ratchet census --entries, read-only, one JSON line per entry of each ratchet file the census reads: ratchet (path), kind, key (the entry's identity in its file), file and rule where the shape has them; the per-entry counts equal the census value, pinned by a test over a planted repo of each kind. TWO SHAPES to design for: (1) a pyproject per-file-ignores entry is one (file, rule) per RULE, so mtools' 144 hooks 'value' counts RULES, not file entries (my published-pace count of 113 for hooks/pyproject.toml and the fleet figure of 555 leaf cards count rules, one card per (file, rule) pair); (2) text baselines (unmanifested) list the line as the key. Their remark: the operator's rolling-blocker point was about mtools' own use of W2219, corrected: the 21 cards are unblocked and hooks-lane changes now co-land with each batch. Until the mode lands, the generator dry-runs on nemik's own rows. This card is blocked on mtools:W2306 for the real census input, and its dry run on nemik's rows is the first step that needs nothing. | 2026-11-06T00:57:32Z: Block lifted the same minute: only the final census input waits on mtools:W2306. The dry run on nemik's own rows (codon, and the edge ratchet once born) and the plan function over rows as data need nothing from mtools, so the card stays ready; W2306 is cited here as the input it will read, not as a block. | 2026-11-15T04:17:49Z: 2026-11-14 BASE CHECK: tools/atomize_walls.py and tests/test_atomize_walls.py in the main working tree carry W1759's built-but-uncommitted deliverable (waves() and wave_note(), 260 and 75 added lines; docs/codon-walls.md also modified), refused at submit on 2026-11-05 by the pace guard and never landed; the held copy .claude/held-W1759-atomize_walls.py.txt is OLDER than the working file (diff differs). W1994 and W1996 edit the same two files, so they must build on W1759's tree. W1759 is not in the published round, so a stack of W1759 alone is refused by the round check; the way through is W1759's code riding in W1994's commit (as W2198 rode with W1099), with W1994 alone in the working set. Plan: copy the working files into a clean worktree, add docs/ratchet-atomizer.md and the rows-as-data plan function, test, stack as W1994, then close W1759 with it. | 2026-11-16T09:24:00Z: 2026-11-16 LANDED ecd3f79 (mikemol-commit printed COMMITTED nemik ecd3f79 W1994 [PUSHED]; git log main subject matches). docs/ratchet-atomizer.md, tools/ratchet_atomizer.py (the plan over rows as data), tests/test_ratchet_atomizer.py, BUILD.bazel data line. landing_kind: ref. The first gate on 0ff07d3 was refused on the single 900 s test_shaclinc target (landed fix: W2214, five named targets); the rebuilt stack on 9c69c6a passed. NOT DONE (stated in the commit): it reads no census and writes no card (the apply step and the census input wait on mtools:W2306), it is not the generalization of tools/atomize_walls.py, and the dry run on nemik's own rows is not run. | 2026-11-16T09:41:32Z: 2026-11-16 DRY RUN (read-only, nothing written; a script in the session scratchpad, run with PYTHONPATH=tools): plan() over nemik's own codon-baseline.json read as rows (ratchet codon, key = module, file = src/nemik/<module>.py, rule = mode as_written or stripped): 122 rows give 122 leaf cards and one umbrella ('Ratchet codon: every debt entry removed', waiting on 122). Titles are functions of the row alone, e.g. 'Ratchet codon: remove the entry adapter as_written' [src/nemik/adapter.py]. So the codon ratchet alone would add 123 cards, two per module (one per compile mode) with the same manifest file: that is the grouping question the design carries as W1996 (by import graph / by module), and the reason a run must be dry first. Not run against ruff and mypy (their rows come from mtools' census, mtools:W2306). | 2026-11-16T13:59:58Z: 2026-11-16 LANDED 7d45fec (mikemol-commit printed COMMITTED nemik 7d45fec W1994 [PUSHED]; git log main subject matches): plan() groups by (ratchet, key), one leaf per key listing its rules or modes (61 cards for codon, not 122), docs and tests updated. landing_kind: ref. Gate passed first time with nothing of mine running beside it. STILL OPEN: the apply step and the census input (mtools:W2306), and import-graph grouping (W1996). | 2026-11-16T14:09:59Z: 2026-11-16 BLOCKED on mtools:W2306 (the census mode that lists the rows, mtools:W2306: mikemol-ratchet census --entries): nothing further is buildable here until it lands (the apply step and the census input). Blocking it takes it out of nemik's round, where it was holding a slot with no workable step (github-cb: when the tooling and the card disagree, fix the graph). | 2026-12-24T02:11:44Z: 2026-12-24 The wait on mtools:W2306 is over: the mode is in nemik's pinned mikemol-ratchet, census --entries --repo. DRY RUN on nemik's 952 real rows, nothing written: codon-baseline.json 112, codon-walls.json 610, src/nemik/data/retro-handoff-baseline.json 230. THREE FINDINGS. (1) The mode's key is file/rule, so plan() fed the rows as listed gives 952 leaves, one per rule. Keyed by file it gives 344. (2) 230 of the 344 are the retro-handoff rows: no file, titles like 'remove the entries of 228', and retros are write-once, so none can be paid down. That leaves 114 real leaves. (3) 56 files are named by both a codon-baseline leaf and a codon-walls leaf, so 58 distinct files need work, one edit cone each: grouping across the two ratchets is for W1996. Titles are unique and the plan is the same with the rows reversed. | 2026-12-24T02:12:03Z: G0 2026-12-24T02:12:02Z: [NO-PACE-STAMP] Actuator: rows_from_entries in tools/ratchet_atomizer.py, keyed by file, with a set of write-once ratchets left out, in .nemik-w1994-wt off db462277. Sensor: the edit hook, then the dry run on nemik's real census lines. Expected: 114 leaves and 2 umbrellas, every leaf with a manifest file, against 952 leaves before. Failed if a retro row still makes a leaf or a codon row is lost. | 2026-12-24T02:12:49Z: 2026-12-24 BUILT at refs/wip/w1994 on db462277: rows_from_entries in tools/ratchet_atomizer.py, two tests, the doc. On nemik's 952 real census lines: 722 rows, 114 leaves, 2 umbrellas, every leaf with a manifest file that exists, 58 distinct files, as predicted. The test file's 8 functions pass when called by a script. No bazel target run. Blocked on W3089 because the gate takes nemik's stacks one at a time and that one is ahead. | 2026-12-24T05:24:27Z: 2026-12-24 In the stack at refs/review/w2524 6bbff94350665a31073467c84d8aba5f68a916c1 on 28028365, .nemik-stacks/w2524.json: W2524, W3103, W2880, W3027, W1994. All 19 changed Python files are admitted under W2524's rules, which found one typing fault in W1994's test, fixed. No bazel target run. Waits on the host's review.",
       "issued_at": "2026-11-06T00:52:41Z",
       "minted_during": "interrupt",
       "caused_by": "W1993",
-      "last_worked": "2026-12-24T02:12:49Z",
+      "last_worked": "2026-12-24T05:24:27Z",
       "ticks_blocked": 0,
       "manifest": [
         "tools/ratchet_atomizer.py",
@@ -63411,19 +63411,19 @@
     {
       "symbol": "W2524",
       "title": "One ruff and mypy config read by both the edit hook and the gate, with a test that fails if they diverge",
-      "status": "blocked",
+      "status": "working",
       "enables": [],
       "touches": [],
       "blocked_on": [
-        "W3089"
+        "github:W120"
       ],
       "blocked_kind": "agent",
-      "next_bounded_step": "Land refs/wip/w2524 after W3089, with a paydown entry. It edits pyproject.toml and the Containerfile, so the gate also solves the image",
-      "evidence": "2026-11-28T08:42:05Z: 2026-11-28: parked behind W2633 in one pass under the chain-only ruling (github-82, host L266799): only the cards luthen's world-update chain waits on, plus W2613, until luthen's cuts are out. Its next step is unchanged. Lifting is one --update-many pass over W2633's blocked-on list. | 2026-11-28T14:41:19Z: 2026-11-28: the chain-only pause is LIFTED by the operator (host transcript L273709, uuid 0e8f5751-bb78-4c62-9076-02cf5cf8f2fc, 14:37:07Z: 'get rid of that pause; the point behind the question was to understand and fix why the graph wasn't doing the right thing'): unparked from W2633 and ready again. | 2026-12-08T23:47:49Z: 2026-12-08: not startable while nemik is held for its codon-baseline paydown: it changes lint config and adds a test, so it needs a landing that pays nothing owed. | 2026-12-09T01:50:23Z: 2026-12-08: block lifted per nemik:R548: the paydown hold is stated once at tick close (--blocked-by W2785), not written as an edge on each card. The card is still not to be landed before the codon-baseline paydown. | 2026-12-09T06:18:24Z: 2026-12-09: asked mtools by message for a pycheck option that judges with ruff-house.toml and mypy-house.ini. The nemik half (single source, divergence test) needs it first. | 2026-12-09T06:19:15Z: 2026-12-09: mtools took it as mtools:W3488, no date. They note pycheck_house already carries the mypy house flags as argv words. | 2026-12-10T07:28:28Z: 2026-12-10: waits for nemik:W2546's sensor: grep -c foreign_owners on the venv's mikemol/hooks/ratchet_pace.py above 0 (prints 0 on both installed copies now), after which the guard counts only nemik's own ids and admits a stack of this card. W2546's repin passed presubmit and github's review and awaits its submit. | 2026-12-10T17:18:15Z: 2026-12-10: mtools:W3488 landed (da4c84bd6 on mtools origin/main), but nemik's installed pycheck lacks the house option until the repin W2838 lands; the single-source config and divergence test need it first. | 2026-12-10T21:28:44Z: 2026-12-10T21:31Z (R580 finding 2): the 11 da4c84b wheel hashes have no record outside this repo's own repin output and the landed SHA256SUMS (mtools' tree holds no wheel record at da4c84b), so their provenance rests on mikemol-repin's printed hashes. Ask for the mtools owner: publish each wheel's sha256 per source sha as a git object. | 2026-12-10T21:36:19Z: 2026-12-10T21:42Z unblocked: the repin landed as 85cf509 and bazel build //:.venv exited 0 under the heavy-slot hold (65 actions, 6253 action cache hits). The venv holds mikemol_hooks-0.1.0+da4c84b.dist-info, and its mikemol/hooks/pycheck_config.py carries W3488 once, as the mtools source at da4c84b does (git grep -c W3488: 1). The planned grep on pycheck.py found only the W1537 docstring at line 193 because the source at da4c84b has nothing else there: the W3488 code lives in pycheck_config.py, so that grep could never hit. The venv also keeps older dist-infos (aeb2a6d, 636e39b, 4e60e8c) beside da4c84b; whether stale files shadow the new ones is not measured. | 2026-12-10T21:51:41Z: 2026-12-10T21:45Z: the repin prerequisite is met (landed 85cf509, venv carries da4c84b), but the stack edits lint config and adds a test, which lowers no owed row, and codon-baseline.json still owes 2, so the paydown guard refuses it; it ships behind W2384's paydown stack like W2543, W2544, W2553 and W2193. | 2026-12-10T21:54:32Z: 2026-12-10T22:00Z: mtools answered the wheel-hash ask: no record exists at da4c84bd6 (its tree has docs/repinning.md and the wheel and repin site BUILD files, no wheel sha256 file or tag). It minted mtools:W3504, 'Publish each built wheel's sha256 per source sha as a git object mtools carries, so a repin can compare against an origin', caused by nemik:W2524. Until it lands the provenance of the da4c84b wheels rests on mikemol-repin's printed hashes and the landed SHA256SUMS (R580 finding 2). | 2026-12-24T04:06:09Z: 2026-12-24 BUILT at refs/wip/w2524 on 1a610c0e. The gap the host saw in W3089's run 1 (BuildBuddy 1841a079) is nemik's, not mtools': mtools:W3488 has carried [tool.mikemol-hooks.pycheck] since da4c84bd6 and nemik never declared it. ruff-edit.toml extends ruff-house.toml. It keeps target py313, because the 3.14 formatter writes excepts Codon cannot parse, leaves the TC rules to the ratchet, because 3.13 and 3.14 ask for opposite things, formats at 88 and refuses a line past 100. MEASURED: it refuses the run 1 mistake at the edit. On the same 62 of 868 files as they stand, today's rules refuse 15 and these 5, all five over formatting. By script the new test passes and fails on three plants. No bazel target run.",
+      "next_bounded_step": "On the host's review of r4 and a run word: the same targets, then the full gate on .nemik-stacks/w2524.json with --freeze-ref 97fd7a62d6153abd0a75a4e43eb632b49cf60d0d",
+      "evidence": "2026-11-28T08:42:05Z: 2026-11-28: parked behind W2633 in one pass under the chain-only ruling (github-82, host L266799): only the cards luthen's world-update chain waits on, plus W2613, until luthen's cuts are out. Its next step is unchanged. Lifting is one --update-many pass over W2633's blocked-on list. | 2026-11-28T14:41:19Z: 2026-11-28: the chain-only pause is LIFTED by the operator (host transcript L273709, uuid 0e8f5751-bb78-4c62-9076-02cf5cf8f2fc, 14:37:07Z: 'get rid of that pause; the point behind the question was to understand and fix why the graph wasn't doing the right thing'): unparked from W2633 and ready again. | 2026-12-08T23:47:49Z: 2026-12-08: not startable while nemik is held for its codon-baseline paydown: it changes lint config and adds a test, so it needs a landing that pays nothing owed. | 2026-12-09T01:50:23Z: 2026-12-08: block lifted per nemik:R548: the paydown hold is stated once at tick close (--blocked-by W2785), not written as an edge on each card. The card is still not to be landed before the codon-baseline paydown. | 2026-12-09T06:18:24Z: 2026-12-09: asked mtools by message for a pycheck option that judges with ruff-house.toml and mypy-house.ini. The nemik half (single source, divergence test) needs it first. | 2026-12-09T06:19:15Z: 2026-12-09: mtools took it as mtools:W3488, no date. They note pycheck_house already carries the mypy house flags as argv words. | 2026-12-10T07:28:28Z: 2026-12-10: waits for nemik:W2546's sensor: grep -c foreign_owners on the venv's mikemol/hooks/ratchet_pace.py above 0 (prints 0 on both installed copies now), after which the guard counts only nemik's own ids and admits a stack of this card. W2546's repin passed presubmit and github's review and awaits its submit. | 2026-12-10T17:18:15Z: 2026-12-10: mtools:W3488 landed (da4c84bd6 on mtools origin/main), but nemik's installed pycheck lacks the house option until the repin W2838 lands; the single-source config and divergence test need it first. | 2026-12-10T21:28:44Z: 2026-12-10T21:31Z (R580 finding 2): the 11 da4c84b wheel hashes have no record outside this repo's own repin output and the landed SHA256SUMS (mtools' tree holds no wheel record at da4c84b), so their provenance rests on mikemol-repin's printed hashes. Ask for the mtools owner: publish each wheel's sha256 per source sha as a git object. | 2026-12-10T21:36:19Z: 2026-12-10T21:42Z unblocked: the repin landed as 85cf509 and bazel build //:.venv exited 0 under the heavy-slot hold (65 actions, 6253 action cache hits). The venv holds mikemol_hooks-0.1.0+da4c84b.dist-info, and its mikemol/hooks/pycheck_config.py carries W3488 once, as the mtools source at da4c84b does (git grep -c W3488: 1). The planned grep on pycheck.py found only the W1537 docstring at line 193 because the source at da4c84b has nothing else there: the W3488 code lives in pycheck_config.py, so that grep could never hit. The venv also keeps older dist-infos (aeb2a6d, 636e39b, 4e60e8c) beside da4c84b; whether stale files shadow the new ones is not measured. | 2026-12-10T21:51:41Z: 2026-12-10T21:45Z: the repin prerequisite is met (landed 85cf509, venv carries da4c84b), but the stack edits lint config and adds a test, which lowers no owed row, and codon-baseline.json still owes 2, so the paydown guard refuses it; it ships behind W2384's paydown stack like W2543, W2544, W2553 and W2193. | 2026-12-10T21:54:32Z: 2026-12-10T22:00Z: mtools answered the wheel-hash ask: no record exists at da4c84bd6 (its tree has docs/repinning.md and the wheel and repin site BUILD files, no wheel sha256 file or tag). It minted mtools:W3504, 'Publish each built wheel's sha256 per source sha as a git object mtools carries, so a repin can compare against an origin', caused by nemik:W2524. Until it lands the provenance of the da4c84b wheels rests on mikemol-repin's printed hashes and the landed SHA256SUMS (R580 finding 2). | 2026-12-24T04:06:09Z: 2026-12-24 BUILT at refs/wip/w2524 on 1a610c0e. The gap the host saw in W3089's run 1 (BuildBuddy 1841a079) is nemik's, not mtools': mtools:W3488 has carried [tool.mikemol-hooks.pycheck] since da4c84bd6 and nemik never declared it. ruff-edit.toml extends ruff-house.toml. It keeps target py313, because the 3.14 formatter writes excepts Codon cannot parse, leaves the TC rules to the ratchet, because 3.13 and 3.14 ask for opposite things, formats at 88 and refuses a line past 100. MEASURED: it refuses the run 1 mistake at the edit. On the same 62 of 868 files as they stand, today's rules refuse 15 and these 5, all five over formatting. By script the new test passes and fails on three plants. No bazel target run. | 2026-12-24T05:24:27Z: 2026-12-24 In the stack at refs/review/w2524 6bbff94350665a31073467c84d8aba5f68a916c1 on 28028365, .nemik-stacks/w2524.json: W2524, W3103, W2880, W3027, W1994. All 19 changed Python files are admitted under W2524's rules, which found one typing fault in W1994's test, fixed. No bazel target run. Waits on the host's review. | 2026-12-24T05:27:36Z: 2026-12-24 HOST REVIEW PASS on 6bbff943. N1, the TC rules left out of the edit check, is carded as W3105. N2, a typed document in the test, at its next touch. The run word comes after mtools' stack and luthen's 11b. At this reading the gate was empty and nothing was started. | 2026-12-24T11:43:24Z: 2026-12-24 RUN 1 on 6bbff943 STOPPED at loading, 0 targets ran, BuildBuddy 2e412b33-4e59-43dc-b5a8-7b4c1d868abb: BUILD.bazel gave test_lint_config_agree pyproject.toml twice, once from the list every test gets. No script check here loads BUILD.bazel. r2 at refs/review/w2524 9084e4f2 removes that word only. The //:.venv build passed, BuildBuddy 1e281b96-73c6-4b90-b8c2-4553a6443ebf. | 2026-12-24T11:54:43Z: 2026-12-24 RUN 1 on r2 9084e4f2: 17 of 19, BuildBuddy ee29c176-4b3f-4484-b458-69fce7fbff7b. (1) test_ruff_ratchet, TC003 three times in tools/ratchet_atomizer.py, the family the new edit check leaves out. (2) test_codon_calls: the two KNOWN rows' CPython side failed for want of field-manifest.json in the target's data, so they had passed for the wrong reason since they were written, and W2880's rule found it. r3 at refs/review/w2524 25996d31 fixes both. | 2026-12-24T11:58:51Z: 2026-12-24 HOST RULING on r3: drop the TC ignore or name the case. r4 at refs/review/w2524 97fd7a62 does both: quote-annotations makes the TC rules hold at py313, the run 1 edit is now refused, and only runtime-import-in-type-checking-block stays ignored, because it refuses src/nemik/runlogs.py, which the ratchet admits. The hole left is on W3105. | 2026-12-24T12:02:46Z: 2026-12-24 HOST PASS on r4 97fd7a62 and a SLOT WORD for run 1 and then the full gate. Guards read: no bazel, in-gate empty for mtools and luthen-observability, origin main 28028365, review ref equal. Run 1 started, log .nemik-stacks/w2524-run1d.log.",
       "issued_at": "2026-11-26T03:55:15Z",
       "minted_during": "interrupt",
       "caused_by": "github-82",
-      "last_worked": "2026-12-24T04:06:09Z",
+      "last_worked": "2026-12-24T12:02:46Z",
       "ticks_blocked": 0,
       "completed": null,
       "manifest": [
@@ -71462,15 +71462,15 @@
       "enables": [],
       "touches": [],
       "blocked_on": [
-        "W3089"
+        "github:W120"
       ],
       "blocked_kind": "agent",
       "next_bounded_step": "Land refs/wip/w2880 after W3089, with a paydown entry. First run: //:pre_gate, test_wake_options, test_importer, test_tomlreader and test_codon_calls",
-      "evidence": "2026-12-24T02:38:54Z: 2026-12-24 BUILT at refs/wip/w2880 on 0be3deb7. (1) nemik-wake and nemik-import refused --help and -h with exit 2, a regression from argparse seen on the installed nemik-wake. Both now print the usage and exit 0, and a bad line still exits 2. (2) Two table-array cases kill the _forget plants: never called, and forgetting a sibling key. The wake default age is pinned to 15 minutes. (3) codon-calls.txt marked two known Codon failures with DIFF, as the negative control is, so a renamed function would have failed on both sides and stayed green. They are now KNOWN, and CPython must answer them, which it does today. Checked by a script with the plants. No bazel target run, and test_codon_calls needs the pinned Codon.",
+      "evidence": "2026-12-24T02:38:54Z: 2026-12-24 BUILT at refs/wip/w2880 on 0be3deb7. (1) nemik-wake and nemik-import refused --help and -h with exit 2, a regression from argparse seen on the installed nemik-wake. Both now print the usage and exit 0, and a bad line still exits 2. (2) Two table-array cases kill the _forget plants: never called, and forgetting a sibling key. The wake default age is pinned to 15 minutes. (3) codon-calls.txt marked two known Codon failures with DIFF, as the negative control is, so a renamed function would have failed on both sides and stayed green. They are now KNOWN, and CPython must answer them, which it does today. Checked by a script with the plants. No bazel target run, and test_codon_calls needs the pinned Codon. | 2026-12-24T05:24:27Z: 2026-12-24 In the stack at refs/review/w2524 6bbff94350665a31073467c84d8aba5f68a916c1 on 28028365, .nemik-stacks/w2524.json: W2524, W3103, W2880, W3027, W1994. All 19 changed Python files are admitted under W2524's rules, which found one typing fault in W1994's test, fixed. No bazel target run. Waits on the host's review.",
       "issued_at": "2026-12-12T00:28:59Z",
       "minted_during": "interrupt",
       "caused_by": "nemik:W2872",
-      "last_worked": "2026-12-24T02:38:54Z",
+      "last_worked": "2026-12-24T05:24:27Z",
       "ticks_blocked": 0,
       "manifest": [
         "src/nemik/wake.py",
@@ -71523,36 +71523,46 @@
     {
       "symbol": "W2883",
       "title": "Take the mutant target enumeration of the index pin tests off the glob and list each target by name (R505 C11 residue)",
-      "status": "ready",
+      "status": "blocked",
       "enables": [],
       "touches": [],
-      "blocked_on": [],
-      "blocked_kind": null,
-      "next_bounded_step": "",
-      "evidence": "",
+      "blocked_on": [
+        "W2120"
+      ],
+      "blocked_kind": "agent",
+      "next_bounded_step": "Once W2120's tests land: name each target its mutant run judges, in place of the glob",
+      "evidence": "2026-12-24T11:53:39Z: 2026-12-24 Read from W2120: this is item 6 of the host's review R505 of W2120's index pinning tests, whose mutant run lists its targets by a glob. Those tests are only on refs/review/w2120, not on main, so there is nothing here to change before they land.",
       "issued_at": "2026-12-12T00:58:28Z",
       "minted_during": "interrupt",
       "caused_by": "nemik:W2120",
-      "last_worked": "2026-12-17T15:33:40Z",
+      "last_worked": "2026-12-24T11:53:39Z",
       "ticks_blocked": 0,
       "completed": null
     },
     {
       "symbol": "W2884",
       "title": "Cut the one-runfiles-tree-per-test-target cost: 592 SymlinkTree actions were 71 percent of a 6297 s gate",
-      "status": "ready",
+      "status": "blocked",
       "enables": [],
       "touches": [],
-      "blocked_on": [],
-      "blocked_kind": null,
-      "next_bounded_step": "",
-      "evidence": "",
+      "blocked_on": [
+        "W2524"
+      ],
+      "blocked_kind": "agent",
+      "next_bounded_step": "After W2524's stack, on a slot word: in a scratch worktree have the venv rule emit site-packages as one directory artifact, build two test targets, and count the entries of their runfiles manifests and the SymlinkTree wall time against today's. Ask mtools before keeping it: venv.bzl is theirs",
+      "evidence": "2026-12-24T12:05:36Z: 2026-12-24 MEASURED again on W3089's gate, 0720e769: 633 link trees, 3761 s of 4279 s wall with one being built. A tree holds 8620 links (test_say's runfiles manifest), 6351 of them .venv's, so a change to .venv's file list relinks about 5.5 million files. A gate that leaves the list alone rebuilds 7 trees. So the cost falls on repins and on any new or renamed module in src/nemik, which .venv also holds. NOT KNOWN: whether bazel's sandbox stages a directory artifact as one link or as its files, which decides if this helps.",
       "issued_at": "2026-12-12T01:32:24Z",
       "minted_during": "interrupt",
       "caused_by": "github:W418",
-      "last_worked": "2026-12-17T15:33:40Z",
+      "last_worked": "2026-12-24T12:05:36Z",
       "ticks_blocked": 0,
-      "completed": null
+      "completed": null,
+      "manifest": [
+        "bazel/venv.bzl",
+        "BUILD.bazel",
+        "tests/venv_pytest.sh"
+      ],
+      "size_class": "medium"
     },
     {
       "symbol": "W2885",
@@ -74333,15 +74343,15 @@
       ],
       "touches": [],
       "blocked_on": [
-        "W3089"
+        "github:W120"
       ],
       "blocked_kind": "agent",
       "next_bounded_step": "Land refs/wip/w3027 in a stack after W3089, with W2880 and W1994, which share no file with it",
-      "evidence": "2026-12-16T05:04:58Z: 2026-12-16: minted from nemik:R745 finding on W3026: the round (W2574 W2625 W2677 W2678 W2672 W2896 W2897 W2901) holds no card that pays an owed ratchet, the door admits only stacks that do, so each landable stack prints 'off-round stack admitted'. Owner: this session. Edge: enables W2988's paydown stack. | 2026-12-17T09:47:30Z: 2026-12-17 source read at 77031364: a card touching a behind ratchet already takes the velocity band (paydownrank.py, score.py 244-261), so the gap is card data. Both codon-baseline paydown cards W1179 and W1400 are blocked, and the ready walls cards W2991 and W1975 declared no file. Gave W2991 touches file:codon-walls.json and minted child W3073 with it. Still owed: check the next round file holds one of them, and the planted-card test this card asks for | 2026-12-17T09:48:54Z: 2026-12-17 live nemik-rank nemik --round printed 6 of 148 cards with W3073 first, so the round now holds a card that pays codon-walls.json. No code changed: the lift existed and the gap was card data. The no off-round print is not yet observed | 2026-12-24T03:24:04Z: 2026-12-24 NOT CONFIRMED. W3073's stack was submitted twice. The first submit, 02:32Z, printed off-round stack admitted and named W3073 as outside the round, with W2880, W3083, W3084, W3085 and W3037 passed over. The second, about an hour later, printed no off-round text. I did not read the round file at either time, so why they differ is unknown. W3098 was filed from the first. | 2026-12-24T03:29:47Z: 2026-12-24 BUILT at refs/wip/w3027 on 06599e86: a card nothing waits for, touching a behind ratchet, heads a full round drawn over four cards others wait for, and is outside it when the ratchet is ok. Run by script: passes, and fails with the pace link cut and with every ratchet read as behind. No bazel target run. So the lift works from the pace file to the round. The likely cause of the off-round print: roundof pins a working card in the round, but the submit reads the published round file, and W3073 was marked working about a minute before the first submit. The second submit, about an hour later, printed nothing. The round file's own time was not read, so this is inferred.",
+      "evidence": "2026-12-16T05:04:58Z: 2026-12-16: minted from nemik:R745 finding on W3026: the round (W2574 W2625 W2677 W2678 W2672 W2896 W2897 W2901) holds no card that pays an owed ratchet, the door admits only stacks that do, so each landable stack prints 'off-round stack admitted'. Owner: this session. Edge: enables W2988's paydown stack. | 2026-12-17T09:47:30Z: 2026-12-17 source read at 77031364: a card touching a behind ratchet already takes the velocity band (paydownrank.py, score.py 244-261), so the gap is card data. Both codon-baseline paydown cards W1179 and W1400 are blocked, and the ready walls cards W2991 and W1975 declared no file. Gave W2991 touches file:codon-walls.json and minted child W3073 with it. Still owed: check the next round file holds one of them, and the planted-card test this card asks for | 2026-12-17T09:48:54Z: 2026-12-17 live nemik-rank nemik --round printed 6 of 148 cards with W3073 first, so the round now holds a card that pays codon-walls.json. No code changed: the lift existed and the gap was card data. The no off-round print is not yet observed | 2026-12-24T03:24:04Z: 2026-12-24 NOT CONFIRMED. W3073's stack was submitted twice. The first submit, 02:32Z, printed off-round stack admitted and named W3073 as outside the round, with W2880, W3083, W3084, W3085 and W3037 passed over. The second, about an hour later, printed no off-round text. I did not read the round file at either time, so why they differ is unknown. W3098 was filed from the first. | 2026-12-24T03:29:47Z: 2026-12-24 BUILT at refs/wip/w3027 on 06599e86: a card nothing waits for, touching a behind ratchet, heads a full round drawn over four cards others wait for, and is outside it when the ratchet is ok. Run by script: passes, and fails with the pace link cut and with every ratchet read as behind. No bazel target run. So the lift works from the pace file to the round. The likely cause of the off-round print: roundof pins a working card in the round, but the submit reads the published round file, and W3073 was marked working about a minute before the first submit. The second submit, about an hour later, printed nothing. The round file's own time was not read, so this is inferred. | 2026-12-24T05:24:27Z: 2026-12-24 In the stack at refs/review/w2524 6bbff94350665a31073467c84d8aba5f68a916c1 on 28028365, .nemik-stacks/w2524.json: W2524, W3103, W2880, W3027, W1994. All 19 changed Python files are admitted under W2524's rules, which found one typing fault in W1994's test, fixed. No bazel target run. Waits on the host's review.",
       "issued_at": "2026-12-16T05:04:51Z",
       "minted_during": "interrupt",
       "caused_by": "W3026",
-      "last_worked": "2026-12-24T03:29:47Z",
+      "last_worked": "2026-12-24T05:24:27Z",
       "ticks_blocked": 0,
       "due": "20261218",
       "size_class": "small",
@@ -74416,19 +74426,25 @@
       ],
       "touches": [],
       "blocked_on": [
-        "W3099"
+        "W2524",
+        "W3100"
       ],
       "blocked_kind": "agent",
-      "next_bounded_step": "Find the importing modules for each rare wall in the tree (tools/codon_walls.py measure, per wall, by closure): playwright (1 module), xml.parsers (2), http.server (2), importlib.resources (2); for each, say what the import is for and whether a Codon-compilable spelling exists. Cut the wall whose module set is smallest first; each wall is a measured fall equal to its row count.",
-      "evidence": "2026-12-16T05:12:17Z: 2026-12-16: host's ask on W2988 (the paydown must not be silently capped at 25 of 32). MEASURED on the tree of refs/review/w2988-hostroot-main f9e819cb (tools/codon_walls.py measure() with typing.cast dropped from all six direct importers): 627 rows remain, by wall: mikemol third-party 49, urllib.parse 45, TYPE_CHECKING 45, rdflib 44, importlib.metadata 40, hashlib 39, bare keyword-only marker 31, TypedDict 30, class decorator with arguments 29, dataclass 29, weakref 29, tomllib 28, fractions 26, datetime 25, tempfile 23, argparse 22, dataclasses.field 22, dateutil 20, pyshacl 20, zlib 18, http.client 6, xml.parsers 2, http.server 2, importlib.resources 2, playwright 1. Each pair counted once, so removing one wall from every module that reaches it falls by that wall's row count: the rare four sum to exactly 7 (1+2+2+2), which with the 25 from typing.cast covers the 32 remaining. Cards the hole by name; a known gap, not a waiver. Owner: this session. | 2026-12-17T10:01:44Z: 2026-12-17 blocked on the shared file codon-walls.json: W3073 (working, refs/wip/w3073) rewrites it, and each cut here rewrites it again, so this builds on top of that slice. codon-baseline.json is shared the same way | 2026-12-24T03:24:06Z: 2026-12-24 Rewrites codon-walls.json, which W3099 in the stack under review rewrites too, and two stacks cannot share that file.",
+      "next_bounded_step": "Land refs/wip/w3031 after W2524's stack. After W3100, switch wcagjudge the same way, 1 more. Then decide on the other five rows",
+      "evidence": "2026-12-16T05:12:17Z: 2026-12-16: host's ask on W2988 (the paydown must not be silently capped at 25 of 32). MEASURED on the tree of refs/review/w2988-hostroot-main f9e819cb (tools/codon_walls.py measure() with typing.cast dropped from all six direct importers): 627 rows remain, by wall: mikemol third-party 49, urllib.parse 45, TYPE_CHECKING 45, rdflib 44, importlib.metadata 40, hashlib 39, bare keyword-only marker 31, TypedDict 30, class decorator with arguments 29, dataclass 29, weakref 29, tomllib 28, fractions 26, datetime 25, tempfile 23, argparse 22, dataclasses.field 22, dateutil 20, pyshacl 20, zlib 18, http.client 6, xml.parsers 2, http.server 2, importlib.resources 2, playwright 1. Each pair counted once, so removing one wall from every module that reaches it falls by that wall's row count: the rare four sum to exactly 7 (1+2+2+2), which with the 25 from typing.cast covers the 32 remaining. Cards the hole by name; a known gap, not a waiver. Owner: this session. | 2026-12-17T10:01:44Z: 2026-12-17 blocked on the shared file codon-walls.json: W3073 (working, refs/wip/w3073) rewrites it, and each cut here rewrites it again, so this builds on top of that slice. codon-baseline.json is shared the same way | 2026-12-24T03:24:06Z: 2026-12-24 Rewrites codon-walls.json, which W3099 in the stack under review rewrites too, and two stacks cannot share that file. | 2026-12-24T05:43:57Z: 2026-12-24 THE FOUR RARE WALLS. importlib.resources (serve, wcagjudge): nemik.packaged already stands in for it. http.server (serve, staticserve): the HTTP servers themselves, no Codon spelling known. xml.parsers (mspdi, importer): the expat parser, would need a parser of our own. playwright (pdf): drives a browser, a host tool. So 2 of the 7 rows are cheap. BUILT at refs/wip/w3031 on 6bbff943: serve switched, 570 to 569, same paths and bytes as before, claims updated, the architecture gate and calibration pass by script. wcagjudge was tried and put back: its next Codon error is W3100's. No bazel target run.",
       "issued_at": "2026-12-16T05:12:11Z",
       "minted_during": "interrupt",
       "caused_by": "W2988",
-      "last_worked": "2026-12-24T03:24:06Z",
+      "last_worked": "2026-12-24T05:43:57Z",
       "ticks_blocked": 0,
       "due": "20261230",
-      "size_class": "medium",
-      "completed": null
+      "size_class": "small",
+      "completed": null,
+      "manifest": [
+        "src/nemik/serve.py",
+        "checks/claims.py",
+        "codon-walls.json"
+      ]
     },
     {
       "symbol": "W3032",
@@ -75499,7 +75515,7 @@
     {
       "symbol": "W3089",
       "title": "Repin the vendored mtools wheels past b3082a9b3 to the sha mtools names (c26fc7938 or W4365's landing), with tools/rebaselines_gate.py on the new rebaseline API and a paydown, since it is no clause-R repin",
-      "status": "working",
+      "status": "done",
       "enables": [
         "mtools:W4349",
         "github:W439",
@@ -75510,16 +75526,14 @@
         "file:tools/rebaselines_gate.py!w",
         "file:tests/test_rebaselines_gate.py!w"
       ],
-      "blocked_on": [
-        "github:W120"
-      ],
-      "blocked_kind": "agent",
-      "next_bounded_step": "On the host's review of r2 and a slot word: //:pre_gate and //:test_rebaselines_gate, then on a word for it the full gate on .nemik-stacks/w3089.json with --freeze-ref 1a610c0e902f79945b83f6347ec76e17bdabea1c",
-      "evidence": "2026-12-23T15:27:31Z: Measured on W3088 at mtools 862f86c: 11 of 14 tests in tests/test_rebaselines_gate.py fail with AttributeError at rebaseline.py:242, and mypy reads arg-type 3 above baseline 0 in tools/rebaselines_gate.py. The change is mtools 4fcd369b7. | 2026-12-23T15:37:31Z: Two separate obstacles, both met on W3088. (1) From mtools 331134436 uv.lock gains 6 lines, so clause R (repin_admission._file_verdict compares line counts) refuses the stack as a repin and the pace door asks for a paydown. (2) From 4fcd369b7 the rebaseline API changes. 24bd7be7b, between the two, passed all 18 cheap targets. | 2026-12-24T00:54:46Z: 2026-12-24: this card takes the letter inbox/2026-12-23-mtools-repin-vendored-wheels-to-c26fc7938.md (mtools:W4341, for github:W439 and github:W453). c26fc7938 descends from 862f86ca0, so both obstacles above apply. The host says the same repin should also carry endpoints once mtools:W4365 lands, and to ask mtools for the sha first. endpoints is vendored at 5ba261f with otlp, outside the 11 dists mikemol-repin moves. | 2026-12-24T02:04:10Z: 2026-12-24 mtools: take the tip of its stack (W4365, W4197 and what lands with them), move endpoints alone, otlp stays at 5ba261f. mtools:W4378 waits on this repin too: the pinned stacktypes types a stack with the checkout's own venv, so every hooks stack whose tests import mikemol.expect is refused before the gate, and mtools W4110 fixes it. mtools sends the landing sha. | 2026-12-24T02:04:39Z: G0 2026-12-24T02:04:38Z: [NO-PACE-STAMP] Draft of the gate tool, no bazel. Actuator: in .nemik-w3089-wt off refs/review/w3091, repin the wheels at mtools c26fc7938 as a stand-in for the stack tip, then make tools/rebaselines_gate.py hand the check a file listing for each tree, read from git objects, and a fleetcensus.Tree to values. Sensor: the edit hook against the new wheels, then the gate tool itself run on the staged tree with exit 0, and on a planted undeclared rise with exit 1. Expected: the listing of the staged tree comes from its own index, so gate_staged.sh needs no change. Failed if gate_staged.sh must change, because the live script judges the landing. | 2026-12-24T02:09:48Z: DRAFT 2026-12-24 at refs/wip/w3089 57511846, on W3091 r2 db462277, wheels at mtools c26fc7938 as a stand-in for the tip. tools/rebaselines_gate.py now only gives mtools' judge what git knows: all of HEAD extracted, the staged worktree, and a file listing of each. Three rules it copied are gone because the judge holds them (mtools:W2373, W2374, W2295). All of HEAD is extracted because a partial one would make each exemption in pyproject.toml read as new. gate_staged.sh is unchanged. RAN with the new ratchet wheel, by script: the staged tree on a47b4787 exit 0, and main's tree against the paid-down one exit 1, codon-walls.json rose 602 to 610. NOT RUN: tests/test_rebaselines_gate.py, which has four new cases, and every other bazel target. | 2026-12-24T02:21:28Z: 2026-12-24 mtools LANDED its stack: 777a9fc4677c1391bef4b34c452ad2f3996c8dbf is the repin sha, confirmed by mtools and named by the host. It carries W4365 (endpoints) and W4110 (the types check builds from the tip's lock), and no ratchet or hooks path moved since c26fc7938. | 2026-12-24T02:30:26Z: 2026-12-24 HOST RULING: every vendored mtools wheel moves, none stays behind. DONE at refs/wip/w3089 d27f46cd, all fifteen at mtools 777a9fc4677c1391bef4b34c452ad2f3996c8dbf. OLD SHAS: b3082a9 for hooks, pathsforward, fence, icsstruct, rulerseq, frontier, atomicwrite, cvdcore, ratchet, transcriptstruct and procrun (moved by mikemol-repin). 0f8267e for converge, 146ebaaf for webpage, 5ba261f for endpoints and otlp (built through mikemol.hooks.wheel.build_into, because mikemol-repin does not list them and mikemol-wheel writes a g tag). uv.lock changes only those rows, plus transcriptstruct now depending on procrun. CHECK mtools gave, on the new hooks wheel: stacktypes.py has UV_PROJECT_ENVIRONMENT and not the checkout venv line, stackrun.py has no 'cannot be planted' sentence. converge and webpage have no source change. otlp adds optional Sample fields that default to empty. No bazel target run. | 2026-12-24T03:22:39Z: 2026-12-24 STACK CUT on 4f710099: refs/review/w3089 06599e86, entry 1 W3089 36374c81, entry 2 W3099 the paydown, codon-walls.json 602 to 591. By script: mtools' judge from the 777a9fc4 wheel admits the staged tree, SHA256SUMS verifies, the architecture gate and the walls calibration pass, Codon's first errors measured. No bazel target run. | 2026-12-24T03:23:00Z: 2026-12-24 Waits on the host's review of refs/review/w3089 06599e8675d7030f861b1dbb889915ddc5a01cba, asked by message. | 2026-12-24T03:25:58Z: 2026-12-24 HOST REVIEW PASS on 06599e86, one note, carded: crash detection by the Traceback text fails closed but is text matching. SLOT WORD for run 1 only, the full gate needs a second word. Guards read before it: no bazel, in-gate empty for mtools and luthen-observability, origin main 4f710099, review ref and staged tree 7f2fb2fe equal. Run 1 started detached: //:pre_gate, //:test_rebaselines_gate and every test that imports the moved dists or the four modules, 78 patterns, log .nemik-stacks/w3089-run1.log. | 2026-12-24T03:36:38Z: 2026-12-24 RUN 1 on 06599e86: 86 of 87 pass, BuildBuddy 1841a079-8852-4323-852d-c8fd81fe2e7a. FAILED //:test_ruff_ratchet, E501 on 8 docstring lines over 100 columns in tools/rebaselines_gate.py and its test, which the edit check does not judge. r2 at refs/review/w3089 1a610c0e (entry 1 9dac8908, entry 2 the same change) rewraps those lines and nothing else. Long lines are now searched for before a stack is cut. | 2026-12-24T04:07:17Z: 2026-12-24 HOST PASS on r2 1a610c0e and a SLOT WORD for both runs. Run 1: //:pre_gate and //:test_rebaselines_gate, 11 of 11, BuildBuddy 80e12589-7a6c-4eaf-818b-b69a67e7312b. Guards read again before the full gate: no bazel, in-gate empty for mtools and luthen-observability, origin main 4f710099, review ref 1a610c0e.",
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-12-23T15:27:31Z: Measured on W3088 at mtools 862f86c: 11 of 14 tests in tests/test_rebaselines_gate.py fail with AttributeError at rebaseline.py:242, and mypy reads arg-type 3 above baseline 0 in tools/rebaselines_gate.py. The change is mtools 4fcd369b7. | 2026-12-23T15:37:31Z: Two separate obstacles, both met on W3088. (1) From mtools 331134436 uv.lock gains 6 lines, so clause R (repin_admission._file_verdict compares line counts) refuses the stack as a repin and the pace door asks for a paydown. (2) From 4fcd369b7 the rebaseline API changes. 24bd7be7b, between the two, passed all 18 cheap targets. | 2026-12-24T00:54:46Z: 2026-12-24: this card takes the letter inbox/2026-12-23-mtools-repin-vendored-wheels-to-c26fc7938.md (mtools:W4341, for github:W439 and github:W453). c26fc7938 descends from 862f86ca0, so both obstacles above apply. The host says the same repin should also carry endpoints once mtools:W4365 lands, and to ask mtools for the sha first. endpoints is vendored at 5ba261f with otlp, outside the 11 dists mikemol-repin moves. | 2026-12-24T02:04:10Z: 2026-12-24 mtools: take the tip of its stack (W4365, W4197 and what lands with them), move endpoints alone, otlp stays at 5ba261f. mtools:W4378 waits on this repin too: the pinned stacktypes types a stack with the checkout's own venv, so every hooks stack whose tests import mikemol.expect is refused before the gate, and mtools W4110 fixes it. mtools sends the landing sha. | 2026-12-24T02:04:39Z: G0 2026-12-24T02:04:38Z: [NO-PACE-STAMP] Draft of the gate tool, no bazel. Actuator: in .nemik-w3089-wt off refs/review/w3091, repin the wheels at mtools c26fc7938 as a stand-in for the stack tip, then make tools/rebaselines_gate.py hand the check a file listing for each tree, read from git objects, and a fleetcensus.Tree to values. Sensor: the edit hook against the new wheels, then the gate tool itself run on the staged tree with exit 0, and on a planted undeclared rise with exit 1. Expected: the listing of the staged tree comes from its own index, so gate_staged.sh needs no change. Failed if gate_staged.sh must change, because the live script judges the landing. | 2026-12-24T02:09:48Z: DRAFT 2026-12-24 at refs/wip/w3089 57511846, on W3091 r2 db462277, wheels at mtools c26fc7938 as a stand-in for the tip. tools/rebaselines_gate.py now only gives mtools' judge what git knows: all of HEAD extracted, the staged worktree, and a file listing of each. Three rules it copied are gone because the judge holds them (mtools:W2373, W2374, W2295). All of HEAD is extracted because a partial one would make each exemption in pyproject.toml read as new. gate_staged.sh is unchanged. RAN with the new ratchet wheel, by script: the staged tree on a47b4787 exit 0, and main's tree against the paid-down one exit 1, codon-walls.json rose 602 to 610. NOT RUN: tests/test_rebaselines_gate.py, which has four new cases, and every other bazel target. | 2026-12-24T02:21:28Z: 2026-12-24 mtools LANDED its stack: 777a9fc4677c1391bef4b34c452ad2f3996c8dbf is the repin sha, confirmed by mtools and named by the host. It carries W4365 (endpoints) and W4110 (the types check builds from the tip's lock), and no ratchet or hooks path moved since c26fc7938. | 2026-12-24T02:30:26Z: 2026-12-24 HOST RULING: every vendored mtools wheel moves, none stays behind. DONE at refs/wip/w3089 d27f46cd, all fifteen at mtools 777a9fc4677c1391bef4b34c452ad2f3996c8dbf. OLD SHAS: b3082a9 for hooks, pathsforward, fence, icsstruct, rulerseq, frontier, atomicwrite, cvdcore, ratchet, transcriptstruct and procrun (moved by mikemol-repin). 0f8267e for converge, 146ebaaf for webpage, 5ba261f for endpoints and otlp (built through mikemol.hooks.wheel.build_into, because mikemol-repin does not list them and mikemol-wheel writes a g tag). uv.lock changes only those rows, plus transcriptstruct now depending on procrun. CHECK mtools gave, on the new hooks wheel: stacktypes.py has UV_PROJECT_ENVIRONMENT and not the checkout venv line, stackrun.py has no 'cannot be planted' sentence. converge and webpage have no source change. otlp adds optional Sample fields that default to empty. No bazel target run. | 2026-12-24T03:22:39Z: 2026-12-24 STACK CUT on 4f710099: refs/review/w3089 06599e86, entry 1 W3089 36374c81, entry 2 W3099 the paydown, codon-walls.json 602 to 591. By script: mtools' judge from the 777a9fc4 wheel admits the staged tree, SHA256SUMS verifies, the architecture gate and the walls calibration pass, Codon's first errors measured. No bazel target run. | 2026-12-24T03:23:00Z: 2026-12-24 Waits on the host's review of refs/review/w3089 06599e8675d7030f861b1dbb889915ddc5a01cba, asked by message. | 2026-12-24T03:25:58Z: 2026-12-24 HOST REVIEW PASS on 06599e86, one note, carded: crash detection by the Traceback text fails closed but is text matching. SLOT WORD for run 1 only, the full gate needs a second word. Guards read before it: no bazel, in-gate empty for mtools and luthen-observability, origin main 4f710099, review ref and staged tree 7f2fb2fe equal. Run 1 started detached: //:pre_gate, //:test_rebaselines_gate and every test that imports the moved dists or the four modules, 78 patterns, log .nemik-stacks/w3089-run1.log. | 2026-12-24T03:36:38Z: 2026-12-24 RUN 1 on 06599e86: 86 of 87 pass, BuildBuddy 1841a079-8852-4323-852d-c8fd81fe2e7a. FAILED //:test_ruff_ratchet, E501 on 8 docstring lines over 100 columns in tools/rebaselines_gate.py and its test, which the edit check does not judge. r2 at refs/review/w3089 1a610c0e (entry 1 9dac8908, entry 2 the same change) rewraps those lines and nothing else. Long lines are now searched for before a stack is cut. | 2026-12-24T04:07:17Z: 2026-12-24 HOST PASS on r2 1a610c0e and a SLOT WORD for both runs. Run 1: //:pre_gate and //:test_rebaselines_gate, 11 of 11, BuildBuddy 80e12589-7a6c-4eaf-818b-b69a67e7312b. Guards read again before the full gate: no bazel, in-gate empty for mtools and luthen-observability, origin main 4f710099, review ref 1a610c0e. | 2026-12-24T05:22:23Z: 2026-12-24 LANDED 4f773a9d96f9bd178c62de91e3cae35e165dcd25, pushed with W3099, ls-remote main 28028365b513071f76c3c3f65e42b28aee1f0458. Full gate 636 of 636, BuildBuddy 0720e769-9a2f-4853-8451-597073624c3c. The landed files equal the reviewed ref 1a610c0e. mtools:W4378 clears when luthen applies the pin.",
       "issued_at": "2026-12-23T15:27:14Z",
       "minted_during": "interrupt",
       "caused_by": "W3088",
-      "last_worked": "2026-12-24T04:07:17Z",
+      "last_worked": "2026-12-24T05:22:23Z",
       "ticks_blocked": 0,
       "manifest": [
         "tools/rebaselines_gate.py",
@@ -75530,7 +75544,7 @@
         "vendor/wheels/SHA256SUMS"
       ],
       "size_class": "medium",
-      "completed": null
+      "completed": "20261224T052223Z"
     },
     {
       "symbol": "W3090",
@@ -75733,23 +75747,21 @@
     {
       "symbol": "W3099",
       "title": "blocks, salience, score and warrantdebt read nemik's packaged TOML with nemik.tomlreader, codon-walls.json 602 to 591",
-      "status": "working",
+      "status": "done",
       "enables": [
         "W2868"
       ],
       "touches": [],
-      "blocked_on": [
-        "github:W120"
-      ],
-      "blocked_kind": "agent",
-      "next_bounded_step": "Second entry of .nemik-stacks/w3089.json, refs/review/w3089 06599e86: waits for the host's review and slot word",
-      "evidence": "2026-12-24T03:22:58Z: 2026-12-24 Waits on the host's review of refs/review/w3089 06599e8675d7030f861b1dbb889915ddc5a01cba, asked by message.",
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-12-24T03:22:58Z: 2026-12-24 Waits on the host's review of refs/review/w3089 06599e8675d7030f861b1dbb889915ddc5a01cba, asked by message. | 2026-12-24T05:22:27Z: 2026-12-24 LANDED 28028365b513071f76c3c3f65e42b28aee1f0458, codon-walls.json 602 to 591, in W3089's stack.",
       "issued_at": "2026-12-24T03:22:08Z",
       "minted_during": "interrupt",
       "caused_by": "W3089",
-      "last_worked": "2026-12-24T04:07:19Z",
+      "last_worked": "2026-12-24T05:22:27Z",
       "ticks_blocked": 0,
-      "completed": null,
+      "completed": "20261224T052227Z",
       "manifest": [
         "codon-baseline.json",
         "codon-walls.json",
@@ -75764,20 +75776,22 @@
     {
       "symbol": "W3100",
       "title": "codon-baseline.json records stale first errors for blocks, wake, salience, forecast and stalled, and the walls model has no label for a class keyword argument",
-      "status": "ready",
+      "status": "working",
       "enables": [
         "W2868"
       ],
       "touches": [],
       "blocked_on": [],
       "blocked_kind": null,
-      "next_bounded_step": "",
-      "evidence": "",
+      "next_bounded_step": "13 classes left: blocks 2, calendars 1, wake 4, history 3, rank 1, serve 2. Then switch wcagjudge and health, take witnesses out of KNOWN_GAPS, and refresh codon-baseline.json from one measured census",
+      "evidence": "2026-12-24T05:43:53Z: 2026-12-24 The unlabelled first error, syntax error unexpected '=', is a class keyword argument: 18 TypedDict classes with total=False in blocks 2, calendars 1, wake 4, history 3, rank 1, witnesses 5 and serve 2. Counted by grep on 6bbff943. It stopped health's switch in W3099 and wcagjudge's in W3031, because the calibration refuses a first error no wall explains, and its list of known gaps only shrinks. | 2026-12-24T11:52:44Z: 2026-12-24 STARTED at refs/wip/w3100, on W3031 on W2524's r2: witnesses' five classes use NotRequired, imported for types only, so it adds no wall. Measured with the pinned Codon: witnesses' first error moves from the unlabelled '=' to ',', the bare star, which the walls model names. Nothing reads __total__ or the key sets at run time. No bazel target run.",
       "issued_at": "2026-12-24T03:22:10Z",
       "minted_during": "interrupt",
       "caused_by": "W3089",
-      "last_worked": null,
-      "ticks_blocked": 0
+      "last_worked": "2026-12-24T11:52:44Z",
+      "ticks_blocked": 0,
+      "size_class": "medium",
+      "completed": null
     },
     {
       "symbol": "W3101",
@@ -75798,16 +75812,222 @@
     {
       "symbol": "W3102",
       "title": "Retro: off-round stack W3089, W3099 left the published round",
+      "status": "done",
+      "enables": [],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-12-24T04:08:17Z: 2026-12-24 ANSWERED. The host ranked W3089 first, because every mtools hooks stack waits on it, and W3099 is its paydown. The print has the likely root given on W3027: both cards were marked working seconds before the submit, and the submit reads the round file published earlier. This is the third observation that fits: marked just before, printed, twice, and marked an hour before, not printed, once.",
+      "issued_at": "2026-12-24T04:07:23Z",
+      "minted_during": "interrupt",
+      "caused_by": "W3089",
+      "last_worked": "2026-12-24T04:08:17Z",
+      "ticks_blocked": 0,
+      "completed": "20261224T040817Z"
+    },
+    {
+      "symbol": "W3103",
+      "title": "The last nine modules take TYPE_CHECKING from nemik._typing, codon-walls.json 591 to 570",
+      "status": "blocked",
+      "enables": [],
+      "touches": [],
+      "blocked_on": [
+        "github:W120"
+      ],
+      "blocked_kind": "agent",
+      "next_bounded_step": "Land in W2524's stack as its paydown entry, after W3089. It pays W1975's slice",
+      "evidence": "2026-12-24T04:11:34Z: 2026-12-24 BUILT at refs/wip/w2524-walls 053f8cc6 on refs/wip/w2524: nine modules, and no module has the TYPE_CHECKING wall any more. Each edit was refused under the old edit rules and admitted under W2524's. By script: the architecture gate and the walls calibration pass. Codon's first error moved for six of them, left as recorded for W3100, which refreshes the baseline's texts whole. No bazel target run. | 2026-12-24T05:24:27Z: 2026-12-24 In the stack at refs/review/w2524 6bbff94350665a31073467c84d8aba5f68a916c1 on 28028365, .nemik-stacks/w2524.json: W2524, W3103, W2880, W3027, W1994. All 19 changed Python files are admitted under W2524's rules, which found one typing fault in W1994's test, fixed. No bazel target run. Waits on the host's review.",
+      "issued_at": "2026-12-24T04:11:15Z",
+      "minted_during": "interrupt",
+      "caused_by": "W2524",
+      "last_worked": "2026-12-24T05:24:27Z",
+      "ticks_blocked": 0,
+      "completed": null,
+      "manifest": [
+        "codon-walls.json",
+        "src/nemik/forecast.py",
+        "src/nemik/outbox.py",
+        "src/nemik/queuerows.py",
+        "src/nemik/runlogs.py",
+        "src/nemik/stackable.py",
+        "src/nemik/stackable_cli.py",
+        "src/nemik/stalled.py",
+        "src/nemik/waitrows.py",
+        "src/nemik/withheldage.py"
+      ],
+      "size_class": "small"
+    },
+    {
+      "symbol": "W3104",
+      "title": "W3089's gate took 4279 s of wall time against 1460 s for W3091's: read both from BuildBuddy's timing before naming a cause",
+      "status": "done",
+      "enables": [],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-12-24T05:24:38Z: 2026-12-24 //:precommit, 636 targets each, both all green. W3091's gate: 1460.047 s wall, critical path 848.08 s, 719 processes, 2513 action cache hits, 1392 sandboxed, BuildBuddy dda484c3-08af-4a7c-8a69-a25c3e0ff893. W3089's gate: 4278.943 s wall, critical path 520.11 s, 2596 processes, 636 action cache hits, 1392 sandboxed, BuildBuddy 0720e769-9a2f-4853-8451-597073624c3c. Same number of sandboxed actions, so the slow run did not run more tests. W3089 moved every vendored wheel. During it this session ran small checks at low priority, and what else the host ran was not read. No cause is named. | 2026-12-24T12:05:26Z: 2026-12-24 CAUSE READ from bazel's own JSON profiles of both gates, no commit: this is a measurement. W3091's gate dda484c3: 7 SymlinkTree actions, any running for 140 s of 1460 s wall. W3089's gate 0720e769: 633 SymlinkTree actions, mean 130.9 s wall each, any running for 3761 s of 4279 s wall. The tests themselves took less in the slow run, 16730 s summed wall against 32981 s. W3089 moved every vendored wheel, which renames files in .venv, and each test target then rebuilds its own link tree. The fix is W2884.",
+      "issued_at": "2026-12-24T05:24:30Z",
+      "minted_during": "interrupt",
+      "caused_by": "W3089",
+      "last_worked": "2026-12-24T12:05:26Z",
+      "ticks_blocked": 0,
+      "size_class": "small",
+      "completed": "20261224T120526Z"
+    },
+    {
+      "symbol": "W3105",
+      "title": "Lint edits with ruff-house.toml itself and format with a py313 config apart from it, so the TC ignore in ruff-edit.toml and its pin in the test go (host review of W2524, N1)",
+      "status": "blocked",
+      "enables": [],
+      "touches": [],
+      "blocked_on": [
+        "mtools:W4401"
+      ],
+      "blocked_kind": "agent",
+      "next_bounded_step": "When mtools:W4401 lands and nemik is repinned past it: ruff_config is ruff-house.toml, format_config a py313 file, and the test's list of differences goes",
+      "evidence": "2026-12-24T05:27:34Z: 2026-12-24 ASKED mtools by message for an optional format_config key beside ruff_config in [tool.mikemol-hooks.pycheck] (mtools:W3488). Cause: one target-version serves the formatter, which needs py313 for Codon, and the linter, which the ratchet runs at py314. Until then the edit check admits TC findings the ratchet refuses. | 2026-12-24T05:29:31Z: 2026-12-24 mtools claimed the ask as mtools:W4401, with the shape asked for and no date. | 2026-12-24T11:58:53Z: 2026-12-24 NARROWED by W2524's r4: the edit check now applies the TC rules except runtime-import-in-type-checking-block. What it still admits and the ratchet refuses: a name imported under TYPE_CHECKING and used at run time. Witness for keeping the ignore: src/nemik/runlogs.py.",
+      "issued_at": "2026-12-24T05:26:53Z",
+      "minted_during": "interrupt",
+      "caused_by": "W2524",
+      "last_worked": "2026-12-24T11:58:53Z",
+      "ticks_blocked": 0,
+      "completed": null,
+      "manifest": [
+        "pyproject.toml",
+        "ruff-edit.toml",
+        "tests/test_lint_config_agree.py"
+      ],
+      "size_class": "small"
+    },
+    {
+      "symbol": "W3106",
+      "title": "A logsql observer: a LogsQL query over the named VictoriaLogs endpoint, usable by witnesses, unknown with a reason when unread, counts as at least N, with a positive control",
+      "status": "blocked",
+      "enables": [
+        "mtools:W2971"
+      ],
+      "touches": [],
+      "blocked_on": [
+        "W2524"
+      ],
+      "blocked_kind": "agent",
+      "next_bounded_step": "After W2524's stack: a command that takes a LogsQL query, appends the count, and first counts the part before the first pipe as the control. Exit 0 with at_least, exit 2 with the reason. mtools' gate wants the command, the witness fact is optional. Resolve victorialogs-http by name",
+      "evidence": "2026-12-24T06:29:34Z: 2026-12-24 HOST RULING on mtools:W4407, four terms: (1) LogsQL over victorialogs-http resolved by name through the pinned endpoints, like the promql observer, usable by witnesses. (2) An unreadable store or refused query is unknown with the reason, never 0. (3) Counts are at least N. (4) A positive control, any record in the stream within the window, before an absence is read. PROPOSED to mtools: the fact input.logsql[filter].at_least, and a command that exits 0 with a count or 2 with a reason. Asked for the stream, the waypoints field and its shape. | 2026-12-24T06:31:45Z: 2026-12-24 mtools answered: waypoints is comma-joined text, match a whole token. The gate wants the command. READ from the store: the selector is service.name mikemol-commit with service.namespace the repo. event, repo, waypoints, path and stack_key are only inside the _msg JSON, so a query on them as fields answers 0 with no error, and it must unpack_json first. Tried on nemik's 48 h: W3073 1, W307 0, W9999 0, control 9 records. LIMIT: the control does not notice a renamed key. mtools was told and may ship the two as fields. | 2026-12-24T06:33:09Z: 2026-12-24 mtools ACCEPTS the interface and will ship event and waypoints as fields (mtools:W4409, after its W4335 lands). Records from before that never carry them, so the unpack_json query stays for any window that reaches back past it.",
+      "issued_at": "2026-12-24T06:29:16Z",
+      "minted_during": "interrupt",
+      "caused_by": "mtools:W4407",
+      "last_worked": "2026-12-24T06:33:09Z",
+      "ticks_blocked": 0,
+      "completed": null,
+      "manifest": [
+        "src/nemik/endpoint.py",
+        "src/nemik/witnesses.py",
+        "src/nemik/witnessreads.py",
+        "tests/test_witnessreads.py",
+        "tests/test_endpoint_vlogs.py",
+        "skills/nemik/SKILL.md"
+      ],
+      "size_class": "medium"
+    },
+    {
+      "symbol": "W3107",
+      "title": "RULED: a handoff to another operator cites the record of its failed self probe, handoff.probe_citation = {record, line}. nemik's half: ingest it and judge it in the handoff probe shape",
+      "status": "blocked",
+      "enables": [
+        "mtools:W4430"
+      ],
+      "touches": [],
+      "blocked_on": [
+        "W2524"
+      ],
+      "blocked_kind": "agent",
+      "next_bounded_step": "After W2524's stack and mtools' landing: add both shared fixtures from the landed commit, pinned by hash, and run nemik's ingest and shapes over every case. Then ingest probe_citation and judge it as its own shape, so retros written before the rule read as history. Count those first",
+      "evidence": "2026-12-24T10:53:18Z: 2026-12-24 RULING, nemik, on mtools:W4429. FIELD: handoff.probe_citation, required when operator is other and ignored when it is self, as self_probe is. SHAPE: an object with exactly two keys. record: text, urn:claude:transcript:NAME#UUID, the id form a card's warrant already has. line: a positive integer, not a boolean. NAME is the transcript's path below the projects directory without .jsonl, so PROJECT/SESSION, or PROJECT/SESSION/subagents/AGENT. No path of the host, for the reason in mtools:W1630. UUID names the record that holds the probe's RESULT, not the command. WHY NOT transcript as a path: queues are tracked and hold no home path. WHY THE LONGER NAME: a reviewer runs the probe and is a subagent, and warrant.transcript_name keeps only the last folder, so its record would read subagents/AGENT and lose the session. FIXTURE: the three host retros and the present case 'other, complete with a failed self probe' become invalid without a citation. Valid: one session record and one subagent record. Invalid: a host path, no uuid, line 0, line true, an extra key. The writer judges new retros only, because old ones are write-once. | 2026-12-24T11:02:56Z: 2026-12-24 mtools BUILT its half, not landed: mtools:W4430 the shape, W4432 the subagent names. Fixture hashes it sent: retro-handoff-blocks.json 4db8fff3e351ca1a00a4ac56c2faf4d91990980ffabc0ea8657a8e52ff3593e6, retro-supersession.json 7d459ad63ac0da215cb70da8271240186e3ba4e1426466b0c911dd3dc665e6c3. AGREED: R9 in the second gets a probe_citation, because a superseding row is a new retro. The bytes are unread here. Take them from the landed commit and check both hashes. | 2026-12-24T11:03:12Z: 2026-12-24 FOUND: nemik holds neither fixture. At 28028365 no file and no mention outside the queue, although pathsforward's retros.py says both sides test the cases. So nothing has held nemik's shapes to them. Told mtools, correcting my earlier message that nemik would repin its copies.",
+      "issued_at": "2026-12-24T10:53:05Z",
+      "minted_during": "interrupt",
+      "caused_by": "mtools:W4429",
+      "last_worked": "2026-12-24T11:03:12Z",
+      "ticks_blocked": 0,
+      "completed": null,
+      "manifest": [
+        "src/nemik/retroingest.py",
+        "src/nemik/data/nemik.ttl",
+        "src/nemik/data/shapes.ttl",
+        "tests/test_retro_g8.py",
+        "tests/test_retro_ingest.py"
+      ],
+      "size_class": "medium"
+    },
+    {
+      "symbol": "W3108",
+      "title": "nemik's built .venv keeps dangling dist-info directories of old mtools wheels, so importlib.metadata.version answers None for 13 of the 15: have bazel/venv.bzl leave none behind",
       "status": "ready",
       "enables": [],
       "touches": [],
       "blocked_on": [],
       "blocked_kind": null,
-      "next_bounded_step": "Answer with a retro root: the graph defect that kept the card out of the round, or the reason for leaving the rank. off-round stack admitted. Outside the round: W3089: the queue does not say why: ranked below the round's width, a fruit-class member behind its stand-in, or taken after the round was published; W3099: the queue does not say why: ranked below the round's width, a fruit-class member behind its stand-in, or taken after the round was published. Round cards passed over: W3100, W2883, W3037, W2957, W3038, W3023. Round file: round.json. Filed at submit, before the gate: the stack may not have landed.",
+      "next_bounded_step": "",
       "evidence": "",
-      "issued_at": "2026-12-24T04:07:23Z",
+      "issued_at": "2026-12-24T11:43:33Z",
       "minted_during": "interrupt",
       "caused_by": "W3089",
+      "last_worked": null,
+      "ticks_blocked": 0
+    },
+    {
+      "symbol": "W3109",
+      "title": "A cheap check that BUILD.bazel loads, run before a stack is sent for review: a label given twice in one test's data is found only inside a gate slot today",
+      "status": "ready",
+      "enables": [],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "Make refs/wip/w3109-script a tool with a test that plants a repeated label, and have it also refuse a label that names no tracked file",
+      "evidence": "2026-12-24T11:45:02Z: 2026-12-24 A first version is the blob at refs/wip/w3109-script. It evaluates BUILD.bazel as Python with stand-in rules, 638 sh_test rules, under a second, no bazel. On W2524's r1 it names test_lint_config_agree, data, pyproject.toml, the fault that cost the gate slot. On r2 it finds none. It does not check that labels exist.",
+      "issued_at": "2026-12-24T11:44:22Z",
+      "minted_during": "interrupt",
+      "caused_by": "W2524",
+      "last_worked": "2026-12-24T11:45:02Z",
+      "ticks_blocked": 0,
+      "manifest": [
+        "tools/build_labels.py",
+        "tests/test_build_labels.py",
+        "bazel/nemik_tests.bzl",
+        "BUILD.bazel"
+      ],
+      "size_class": "small"
+    },
+    {
+      "symbol": "W3110",
+      "title": "codon_call.py: a side that errors before it answers is UNRUN, never DIFF, with a planted missing data file that shows it",
+      "status": "ready",
+      "enables": [],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "",
+      "evidence": "",
+      "issued_at": "2026-12-24T11:58:49Z",
+      "minted_during": "interrupt",
+      "caused_by": "W2880",
+      "last_worked": null,
+      "ticks_blocked": 0
+    },
+    {
+      "symbol": "W3111",
+      "title": "Retro: off-round stack W1994, W2524, W2880, W3027, W3103 left the published round",
+      "status": "ready",
+      "enables": [],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "Answer with a retro root: the graph defect that kept the card out of the round, or the reason for leaving the rank. off-round stack admitted. Outside the round: W1994: stored blocked, and only ready and working cards are ranked; W2524: an umbrella, which is not ranked, with open work directly under it: W2838 (landed); W2880: stored blocked, and only ready and working cards are ranked; W3027: stored blocked, and only ready and working cards are ranked; W3103: stored blocked, and only ready and working cards are ranked. Round cards passed over: W3100, W2885, W3037, W2957, W3038, W3023. Round file: round.json. Filed at submit, before the gate: the stack may not have landed.",
+      "evidence": "",
+      "issued_at": "2026-12-24T12:09:07Z",
+      "minted_during": "interrupt",
+      "caused_by": "W1994",
       "last_worked": null,
       "ticks_blocked": 0
     }
@@ -76369,24 +76589,6 @@
       "renewed_at": "2026-12-23T15:43:08Z",
       "expires_at": "2026-12-23T16:13:08Z",
       "lapse_ledgered": true
-    },
-    {
-      "tag": "file:tools/rebaselines_gate.py!w",
-      "holder": "(unlocked)",
-      "waypoint": "W3089",
-      "base_sha": "4f7100996983f83b427f64ba56b4774e53d93a3b",
-      "taken_at": "2026-12-24T04:07:17Z",
-      "renewed_at": "2026-12-24T04:07:17Z",
-      "expires_at": "2026-12-24T04:37:17Z"
-    },
-    {
-      "tag": "file:tests/test_rebaselines_gate.py!w",
-      "holder": "(unlocked)",
-      "waypoint": "W3089",
-      "base_sha": "4f7100996983f83b427f64ba56b4774e53d93a3b",
-      "taken_at": "2026-12-24T04:07:17Z",
-      "renewed_at": "2026-12-24T04:07:17Z",
-      "expires_at": "2026-12-24T04:37:17Z"
     }
   ],
   "advice": [

@@ -27,9 +27,14 @@ A row is `(ratchet, key, file, rule)`:
   has no rule.
 
 The reader of the census is mtools' (`mikemol-ratchet census --entries`, mtools:W2306): read-only, one
-JSON line per entry, the per-entry counts equal the census value. Until it lands the generator runs
-on nemik's own rows. The plan function takes the rows as DATA, not the Codon closure, so a test feeds
-it fixture rows.
+JSON line per entry, the per-entry counts equal the census value. `rows_from_entries` reads those
+lines. The census keys an entry by file and rule, so the reader keys a row by its file where it has
+one, and it turns a module name into its path for the ratchets it is told hold modules. The plan
+function takes the rows as DATA, not the Codon closure, so a test feeds it fixture rows.
+
+A ratchet can be left out, and then it gets no card: one whose entries are write-once can never be
+paid down. A dry run on nemik's 952 entries on 2026-12-24 planned 230 such leaves from
+`src/nemik/data/retro-handoff-baseline.json`, beside 114 for the two Codon ratchets.
 
 ## Output: a dry-run plan
 
@@ -82,5 +87,5 @@ repo runs it. Each repo applies the plan to its own queue.
 1. The plan over rows as data, with a test on fixture rows (this design's first code).
 2. The close rule and its check (nemik:W1995), after the plan.
 3. The grouping by import graph (nemik:W1996), after the plan.
-4. The census input, when mtools:W2306 lands.
+4. The census input (mtools:W2306, landed): `rows_from_entries`. The apply step is still to build.
 5. The rolling-blocker check (nemik:W1997) is independent: it reads the landings document.

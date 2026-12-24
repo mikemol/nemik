@@ -11691,3 +11691,37 @@
 2026-12-24T04:07:17Z  status W3089 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
 2026-12-24T04:07:19Z  status W3099 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
 2026-12-24T04:07:23Z  interrupt W3102 minted    -         "Retro: off-round stack W3089, W3099 left the published round"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3089
+2026-12-24T04:08:17Z  status W3102 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T04:11:15Z  interrupt W3103 minted    -         "The last nine modules take TYPE_CHECKING from nemik._typing, codon-walls.json 591 to 570"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W2524
+2026-12-24T04:11:34Z  status W3103 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T05:22:23Z  status W1994 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T05:22:23Z  status W2524 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T05:22:23Z  status W2880 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T05:22:23Z  status W3027 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T05:22:23Z  status W3089 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T05:22:23Z  status W3103 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T05:22:27Z  status W3031 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T05:22:27Z  status W3099 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T05:24:27Z  status W1994 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T05:24:27Z  status W2524 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T05:24:27Z  status W2880 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T05:24:27Z  status W3027 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T05:24:27Z  status W3103 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T05:24:30Z  interrupt W3104 minted    -         "W3089's gate took 4279 s of wall time against 1460 s for W3091's: read both from BuildBuddy's timing before naming a cause"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3089
+2026-12-24T05:26:53Z  interrupt W3105 minted    -         "Lint edits with ruff-house.toml itself and format with a py313 config apart from it, so the TC ignore in ruff-edit.toml and its pin in the test go (host review of W2524, N1)"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W2524
+2026-12-24T05:27:34Z  status W3105 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T05:41:56Z  status W3031 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T05:43:57Z  status W3031 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T06:29:16Z  interrupt W3106 minted    -         "A logsql observer: a LogsQL query over the named VictoriaLogs endpoint, usable by witnesses, unknown with a reason when unread, counts as at least N, with a positive control"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=mtools:W4407
+2026-12-24T06:29:34Z  status W3106 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T10:53:05Z  interrupt W3107 minted    -         "RULED: a handoff to another operator cites the record of its failed self probe, handoff.probe_citation = {record, line}. nemik's half: ingest it and judge it in the handoff probe shape"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=mtools:W4429
+2026-12-24T10:53:18Z  status W3107 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T11:43:33Z  interrupt W3108 minted    -         "nemik's built .venv keeps dangling dist-info directories of old mtools wheels, so importlib.metadata.version answers None for 13 of the 15: have bazel/venv.bzl leave none behind"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3089
+2026-12-24T11:44:22Z  interrupt W3109 minted    -         "A cheap check that BUILD.bazel loads, run before a stack is sent for review: a label given twice in one test's data is found only inside a gate slot today"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W2524
+2026-12-24T11:47:40Z  status W3100 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T11:53:39Z  status W2883 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T11:58:49Z  interrupt W3110 minted    -         "codon_call.py: a side that errors before it answers is UNRUN, never DIFF, with a planted missing data file that shows it"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W2880
+2026-12-24T12:02:46Z  status W2524 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T12:05:26Z  status W3104 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T12:05:36Z  status W2884 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T12:09:07Z  interrupt W3111 minted    -         "Retro: off-round stack W1994, W2524, W2880, W3027, W3103 left the published round"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W1994
