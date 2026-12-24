@@ -12,7 +12,6 @@
   "mikemol.* (third-party)": "reached"
  },
  "blocks": {
-  "TYPE_CHECKING": "reached",
   "bare '*,' keyword-only marker": "reached",
   "class decorator with arguments": "reached",
   "dataclasses.dataclass": "reached",
@@ -284,7 +283,6 @@
   "zlib": "reached"
  },
  "mspdi": {
-  "TYPE_CHECKING": "reached",
   "bare '*,' keyword-only marker": "reached",
   "class decorator with arguments": "reached",
   "dataclasses.dataclass": "reached",
@@ -446,7 +444,6 @@
   "urllib.parse": "reached"
  },
  "salience": {
-  "TYPE_CHECKING": "reached",
   "bare '*,' keyword-only marker": "reached",
   "class decorator with arguments": "reached",
   "dataclasses.dataclass": "reached",

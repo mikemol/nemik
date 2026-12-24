@@ -37,7 +37,14 @@ Tools (host): the live pin, `/home/mikemol/.local/share/luthen-tools/live/nemik/
    `agent`.
 
 4. **Asks to the operator state the ask.** `blocked_on` for an operator block is
-   `operator: decide <the question and its options>` or `operator: act <what only they can do>`.
+   `operator: decide [<reason>] <the question and its options>` or
+   `operator: act [<reason>] <what only they can do>`. The reason says why only the operator can
+   move it, from a closed set (W3090, github:W452): `[credential]` (a secret, a token or new access
+   for a principal), `[sudo]` (a root act this session cannot take), `[physical]` (hardware, power,
+   something off the machine), `[ruling-conflict] <transcript uuid or memory file.md>` (it would
+   contradict that operator ruling), or `[sign-off] ... outside <the grant>` (a sign-off that grant
+   does not cover). If none fits, it is not the operator's: a design choice between options is
+   yours, so rule on the card and cite the standing ruling that covers it.
    Bare `operator` asks for nothing and `nemik-operator` files it under *unstated*. If the
    operator already answered, it is not blocked on them: record the ruling in evidence and lift
    or re-file the block. If the same decision is asked elsewhere, cite that `<repo>:W<n>` so it
@@ -49,7 +56,7 @@ The operator reads `nemik-operator` (and its lane on the web view), not your que
 them only as a chain the graph can walk:
 
 - **The session that holds the ask** keeps one waypoint blocked on
-  `operator: decide|act <the ask>` (blocked_kind `human`). That waypoint is the operator's to-do.
+  `operator: decide|act [<reason>] <the ask>` (blocked_kind `human`). That waypoint is the operator's to-do.
 - **Everyone whose work waits on that answer** blocks on that waypoint by citation
   (`<repo>:W<n>`, blocked_kind `agent`), never on "operator" and never on a bare repo name. The
   ask then lists them (`<- resumes:W1`, "waiting behind this"), so the operator sees what an
@@ -143,7 +150,7 @@ A waypoint is `ready`, `working`, `blocked`, `done` or `dropped`, and every chan
 | `BlockedShape` | `blocked` without blocked_on or blocked_kind | give both |
 | `ListFieldShape` | enables/touches/blocked_on stored as one string | store a list |
 | `UnclaimedBlockShape` | blocked on a workstream and nothing there claims it | cite `<repo>:W<n>`, or ask them to mint a claiming waypoint (rule 2) |
-| `OperatorAskShape` | operator block with no stated ask, or one already answered | rule 4 |
+| `OperatorAskShape` | operator block with no stated ask, one already answered, an act with no command, or a stated ask that names no reason only the operator can move it (`[credential]`, `[sudo]`, `[physical]`, `[ruling-conflict]` or `[sign-off]`; W3090; an `act` in a repo declared under `[errand]` owes none) | rule 4; with no reason that fits, rule on the card yourself instead of asking |
 | `UmbrellaBlockShape` | blocked on another repo's umbrella (2+ open children enable it), not the child step doing the work; a single-child chain step is fine to cite | cite the child `<repo>:W<n>` |
 | `ReadyUmbrellaShape` | ready or working, yet 2+ of your own open cards enable it: an umbrella that cannot land before its children (W436) | `--update W<n> --status blocked --blocked-on <the children>`, or drop the `enables` edges that are not prerequisites |
 | `UmbrellaCompleteShape` | an open umbrella whose local children are all done, with no next step, no working state and no foreign blocker: it is realized by construction (W488; Info) | `$PF --close-umbrellas --write` closes exactly this set |

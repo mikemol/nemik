@@ -118,6 +118,7 @@ nemik:waitsFor a rdf:Property ; rdfs:comment "An edge nemik resolved from free-t
 nemik:stringNotList a rdf:Property ; rdfs:comment "Names a list field (enables, touches, blocked_on) the queue stores as a bare string." .
 nemik:unclaimedBlockOn a rdf:Property ; rdfs:comment "This open waypoint waits on the object workstream, and no waypoint of that workstream enables it or was caused by it." .
 nemik:operatorAsk a rdf:Property ; rdfs:comment "needs-you | answered | condition | unstated: nemik's reading of a block on the operator (nemik.blocks.operator_category)." .
+nemik:askNoReason a rdf:Property ; rdfs:comment "True when a stated ask of the operator names no reason only the operator can move it, as a token after decide or act: [credential], [sudo], [physical], [ruling-conflict] with a transcript uuid or a memory file, [sign-off] naming the grant it falls outside (nemik.blocks.lacks_reason, nemik:W3090, github:W452)." .
 nemik:ticksBlocked a rdf:Property ; rdfs:comment "mtools' ticks_blocked counter." .
 nemik:unresolvedBlocker a rdf:Property ; rdfs:comment "A blocked_on value on a blocked waypoint that resolves to no workstream, waypoint or operator." .
 nemik:pathsforwardAdoption a rdf:Property ; rdfs:comment "declared | owner | missing | no-pyproject | unobservable: whether the workstream runs mikemol-paths-forward from its own environment (nemik.adoption)." .

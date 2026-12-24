@@ -1551,17 +1551,22 @@ def test_the_card_popover_follows_the_hovercard_rules(server: str) -> None:
         # runs past the window's bottom edge and the card nearest it sat 96 px inside it, so a
         # header that wraps one line more in the image build put it outside the window and the
         # popover never opened. Take the first card whose point is in the window and on the graph.
+        # nemik:W3090: the point is beside the card's centre, never on it. cytoscape's polygon hit
+        # test counts both edges that meet at a vertex, so a pointer exactly on a diamond's centre
+        # column reads as outside it (188 of the fixture's 188 diamonds), and the test passed or
+        # failed on the last bit of a rounded coordinate.
         card = webpage.evaluate_dict(
             page,
             "() => { const r = document.getElementById('cy').getBoundingClientRect();"
-            " const reach = n => { const p = n.renderedPosition(),"
-            " x = r.left + p.x, y = r.top + p.y, e = document.elementFromPoint(x, y);"
+            " const aim = n => { const p = n.renderedPosition();"
+            " return { x: r.left + p.x + 3, y: r.top + p.y + 2 }; };"
+            " const reach = n => { const { x, y } = aim(n),"
+            " e = document.elementFromPoint(x, y);"
             " return x >= 0 && y >= 0 && x < innerWidth && y < innerHeight"
             " && !!e && e.closest('#cy') !== null; };"
             " const n = cy.nodes('[symbol]').filter(n => n.visible()"
-            " && n.data('state') !== 'unclaimed' && reach(n)).first(),"
-            " p = n.renderedPosition();"
-            " return { x: r.left + p.x, y: r.top + p.y, cite: n.data('cite') }; }",
+            " && n.data('state') !== 'unclaimed' && reach(n)).first();"
+            " return { ...aim(n), cite: n.data('cite') }; }",
         )
         hidden = "() => document.getElementById('pop').hidden"
         page.mouse.move(webpage.num(card, "x"), webpage.num(card, "y"))

@@ -18,12 +18,13 @@ from __future__ import annotations
 import operator
 import re
 import tomllib
-from typing import TYPE_CHECKING, TypedDict
+from typing import TypedDict
 
 from mikemol.frontier.walk import frontier as walk
 from rdflib import RDF, Graph, Literal, URIRef
 from rdflib.namespace import DCTERMS, PROV, XSD
 
+from nemik._typing import TYPE_CHECKING
 from nemik.adapter import BASE, NEMIK, OPERATOR, OSLC_CM
 from nemik.index import index
 from nemik.packaged import files
@@ -431,11 +432,19 @@ def annotate(g: Graph) -> None:
 
     # nemik:W529: a blocked_on entry that is a symbol with prose run on (nemik:W110) is the
     # MalformedBlockerShape SPARQL constraint, not a marker.
+    errands = errand_repos()
     for a in operator_asks(g):
         repo, _, sym = a["ref"].partition(":")
-        g.add(
-            (URIRef(f"{BASE}{repo}/{sym}"), NEMIK.operatorAsk, Literal(a["category"]))
-        )
+        asked = URIRef(f"{BASE}{repo}/{sym}")
+        g.add((asked, NEMIK.operatorAsk, Literal(a["category"])))
+        # nemik:W3090: an act in an errand repo (nemik:W460) is the operator's own, so it owes none
+        owing = [
+            t
+            for t in _ask_text(g, asked)[1]
+            if not (repo in errands and _ACT_ASK.match(t.strip()))
+        ]
+        if a["category"] in STATED_ASKS and owing and lacks_reason(owing):
+            g.add((asked, NEMIK.askNoReason, Literal("true", datatype=XSD.boolean)))
     for b in inbound(g):
         if not b["claimed_by"]:
             repo, _, sym = b["blocked"].partition(":")
@@ -495,6 +504,37 @@ MACHINE_ACT = re.compile(
 
 CATEGORIES = ("needs-you", "no-command", "errand", "answered", "condition", "unstated")
 NEEDS_YOU_WORDS = 3
+
+# nemik:W3090 (github:W452, operator 2026-12-23): a stated ask says why only the operator can move
+# it, as a token after decide or act. github:W440 asked the operator to choose between two built
+# mechanisms, well phrased and never the operator's to answer. [ruling-conflict] cites the ruling
+# by transcript uuid or memory file, and [sign-off] names the grant the step falls outside of.
+REASON = re.compile(
+    r"^\s*operator\s*:\s*(?:decide|act)\s+\[(?:"
+    r"(?:credential|sudo|physical)\]\s+\S"
+    r"|ruling-conflict\]\s.*?"
+    r"(?:\b[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\b|[\w-]+\.md\b)"
+    r"|sign-off\]\s.*?\boutside\s+\S)",
+    re.IGNORECASE | re.DOTALL,
+)
+# The categories that ask the operator for something; the others have a finding of their own or are
+# not asks (a condition, an errand declared for its repo).
+STATED_ASKS = ("needs-you", "no-command")
+
+
+def lacks_reason(texts: list[str]) -> bool:
+    """Say whether a stated ask names no reason only the operator can supply (nemik:W3090).
+
+    Args:
+        texts: The card's blocked_on texts.
+
+    Returns:
+        True when no text carries a reason token, or an `operator: decide|act` text lacks its own.
+
+    """
+    return not any(REASON.match(t) for t in texts) or any(
+        EXPLICIT.match(t) and not REASON.match(t) for t in texts
+    )
 
 
 def errand_repos(text: str | None = None) -> frozenset[str]:
@@ -558,10 +598,11 @@ def _ask_key(text: str) -> str:
     """Normalise an ask so the same decision asked from several repos groups together.
 
     Returns:
-        The lower-cased ask without its leading operator word, filler words and punctuation,
-        cut to 40 characters.
+        The lower-cased ask without its leading operator word, reason token (nemik:W3090), filler
+        words and punctuation, cut to 40 characters.
 
     """
+    text = re.sub(r"^([^\[]*\b(?:decide|act)\s+)\[[A-Za-z-]+\]\s*", r"\1", text)
     t = re.sub(
         r"^\s*(operator|user|mikemol|mike)\s*[:(]?\s*", "", text, flags=re.IGNORECASE
     ).lower()

@@ -57,7 +57,7 @@ def test_a_missing_credential_asks_the_operator_from_the_declaration() -> None:
     """The ask names the connector, store, scope and access, all from its declaration."""
     ask = connectors.credential_ask(_parse(TWO)[0])
     assert ask == (
-        "operator: act put the google-tasks credential in pass:nemik/google-tasks "
+        "operator: act [credential] put the google-tasks credential in pass:nemik/google-tasks "
         "(scope tasks.readonly, read-only)"
     )
 

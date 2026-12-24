@@ -95,12 +95,16 @@ nemik:UnclaimedBlockShape a sh:NodeShape ;
 nemik:OperatorAskShape a sh:NodeShape ;
     sh:targetSubjectsOf nemik:operatorAsk ;
     sh:property [ sh:path nemik:operatorAsk ; sh:not [ sh:in ( "unstated" ) ] ; sh:severity sh:Warning ;
-                  sh:message "blocked on the operator with no stated ask: write blocked_on as 'operator: decide <question>' or 'operator: act <what only the operator can do>'" ] ;
+                  sh:message "blocked on the operator with no stated ask: write blocked_on as 'operator: decide [<reason>] <question>' or 'operator: act [<reason>] <what only the operator can do>'" ] ;
     sh:property [ sh:path nemik:operatorAsk ; sh:not [ sh:in ( "answered" ) ] ; sh:severity sh:Warning ;
                   sh:message "blocked on the operator, but blocked_on records the operator's answer already: lift the block, or re-file it against the condition it waits on" ] ;
     # nemik:W458 (OperatorActShape): an act ask with no command in the standard shape is an unwritten tool.
     sh:property [ sh:path nemik:operatorAsk ; sh:not [ sh:in ( "no-command" ) ] ; sh:severity sh:Warning ;
-                  sh:message "blocked on 'operator: act' with nothing to run: put the verbatim command (env -C <repo> <abs interpreter> -m <module> ..., or sudo <abs path>|env -C ...), its expected output and when it is done into blocked_on; until then the owner owes a tool" ] .
+                  sh:message "blocked on 'operator: act' with nothing to run: put the verbatim command (env -C <repo> <abs interpreter> -m <module> ..., or sudo <abs path>|env -C ...), its expected output and when it is done into blocked_on; until then the owner owes a tool" ] ;
+    # nemik:W3090 (github:W452, operator 2026-12-23): a well-phrased ask can still be nobody's but the
+    # asker's to answer. nemik.blocks.lacks_reason marks it, so this costs the check no SPARQL.
+    sh:property [ sh:path nemik:askNoReason ; sh:maxCount 0 ; sh:severity sh:Warning ;
+                  sh:message "blocked on the operator with no reason only the operator can move it: rule on the card yourself, citing the standing ruling that covers it, or take the question to the card's design step; if it really is the operator's, put the reason after decide or act: [credential], [sudo], [physical], [ruling-conflict] <transcript uuid or memory file.md>, or [sign-off] ... outside <the grant>" ] .
 
 # nemik:W544 (mtools:W1276): open work whose next step names a repo file should declare file:<path>!w
 # for what it edits; pathsforward --overlaps flags a real edit collision only on declared writes. A

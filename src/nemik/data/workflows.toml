@@ -79,9 +79,10 @@ enforced_by = [{ shape = "blocked_kind outside agent|human" }]
 [[rule]]
 id = "operator-ask"
 skill_anchor = "Asks to the operator state the ask."
-statement = "an operator block is `operator: decide ...` or `operator: act ...`, never bare"
+statement = "an operator block is `operator: decide [<reason>] ...` or `operator: act [<reason>] ...`, never bare, and the reason is one only the operator can supply"
 enforced_by = [
   { shape = "blocked on the operator with no stated ask" },
+  { shape = "blocked on the operator with no reason only the operator can move it" },
   { shape = "blocked_on records the operator's answer already" },
 ]
 

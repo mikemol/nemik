@@ -323,6 +323,7 @@ TESTS_PY = [
     "tests/test_operator_act_shape.py",
     "tests/test_operator_probe.py",
     "tests/test_operator_rate.py",
+    "tests/test_operator_reason.py",
     "tests/test_operator_salience.py",
     "tests/test_operator_tiers.py",
     "tests/test_order_sensitive_picks.py",

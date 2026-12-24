@@ -197,6 +197,6 @@ def credential_ask(connector: Connector) -> str:
     """
     credential = connector.credential
     return (
-        f"operator: act put the {connector.name} credential in {credential.store} "
+        f"operator: act [credential] put the {connector.name} credential in {credential.store} "
         f"(scope {credential.scope}, {credential.access})"
     )

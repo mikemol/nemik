@@ -11629,3 +11629,24 @@
 2026-12-23T15:22:32Z  status W2862 working>ready writer    "working -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
 2026-12-23T15:23:03Z  status W3088 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
 2026-12-23T15:27:14Z  interrupt W3089 minted    -         "Follow mtools:W4216's rebaseline API: tools/rebaselines_gate.py passes --repo-files and --before-files from git ls-tree and a fleetcensus Tree to values, in the same change as a repin to 4fcd369b7 or later"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3088
+2026-12-23T15:43:08Z  prune W1994 edge-pruned writer    "mtools:W2306"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-23T15:43:08Z  prune W2157 edge-pruned writer    "mtools:W2713"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-23T15:43:08Z  prune W2700 edge-pruned writer    "mtools:W3222"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-23T15:43:08Z  prune W3074 edge-pruned writer    "mtools:W3604"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-23T15:43:08Z  prune W3081 edge-pruned writer    "mtools:W3612"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-23T15:43:08Z  status W1994 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-23T15:43:08Z  status W2157 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-23T15:43:08Z  status W2700 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-23T15:43:08Z  status W3074 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-23T15:43:08Z  status W3081 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-23T15:51:37Z  tick  W3088 advanced  unblock   "W3088 repin to mtools b3082a9 is in the gate after misses at 862f86c (rebaseline API) and 24bd7be (uv.lock grew, clause R refused). W3089 minted for both obstacles. Brief: no other card [reason: warm reviewer in flight: one token spender (reviewed-loop, github:W71; operator L107593 uuid d3b98176-043d-4c73-8689-048c2b566b87) (cites github:W71)]"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-23T16:59:10Z  status W3088 working>landed writer    "working -> landed"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-23T18:54:37Z  interrupt W3090 minted    -         "nemik-check warns on an operator block that names no reason only the operator can supply: credential, sudo, physical, ruling-conflict with a uuid, or sign-off naming the grant"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=github:W452
+2026-12-23T18:54:56Z  interrupt W3091 minted    -         "Answer mtools:W4351: nemik-check validates SHACL per repo and caches each repo's findings by queue sha and shapes sha, since one run costs over 465 CPU-s and --repo narrows only the printing"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=inbox/2026-12-23-mtools-nemik-check-shacl-cost.md
+2026-12-23T18:59:20Z  status W3090 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-23T19:55:13Z  interrupt W3092 minted    -         "A pointer on the exact centre column of a diamond card hits the repo box behind it, so hover, click and double-click miss the card: the vendored cytoscape counts both edges at a polygon's shared vertex"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3090
+2026-12-23T20:15:35Z  status W2862 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-23T20:25:15Z  interrupt W3093 minted    -         "Ask mtools: mikemol-worktree-reap needs a mode that removes a worktree once its save reads back. Today --remove takes only clean-equivalent trees, so nothing --save kept is ever removed"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W2801
+2026-12-24T00:15:13Z  status W2862 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T00:15:23Z  status W2801 blocked>done writer    "blocked -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-24T00:18:07Z  status W2862 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
