@@ -2,17 +2,73 @@
 # Copyright (c) 2026 Mike Mol
 """nemik:W993: a repo behind a ratchet's required fall ranks that ratchet's paydown cards first."""
 
+from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-import pytest
+from rdflib import Graph, Literal
 
 from nemik import pacecli
+from nemik.adapter import NEMIK, OSLC_CM, STATE, waypoint_uri, workstream_uri
 from nemik.pacecli import behind_files
-from nemik.score import load_bands, tagged_band
+from nemik.rank import rank
+from nemik.roundcli import NO_LANDINGS, round_document
+from nemik.roundof import FLOOR
+from nemik.score import Weights, load_bands, tagged_band
 
 if TYPE_CHECKING:
     from pathlib import Path
+
+    import pytest
+
+
+def _round(paydown: str) -> list[str]:
+    """Draw nemik's round over FLOOR + 1 cards that others wait for and one that none does.
+
+    Args:
+        paydown: The symbol of the card none waits for, which touches the codon baseline.
+
+    Returns:
+        The symbols the round document holds, in its order.
+
+    """
+    g = Graph()
+    heavy = [f"W{n}" for n in range(1, FLOOR + 2)]
+    known = [*heavy, paydown]
+    for symbol in known:
+        node = waypoint_uri("nemik", symbol)
+        g.add((node, OSLC_CM.state, STATE["ready"]))
+        g.add((node, NEMIK.workstream, workstream_uri("nemik")))
+        g.add((node, NEMIK.symbol, Literal(symbol)))
+        if symbol == paydown:
+            g.add((node, NEMIK.touches, Literal(CODON + "!w")))
+        else:
+            peer = waypoint_uri("b", symbol)
+            g.add((peer, OSLC_CM.state, STATE["blocked"]))
+            g.add((peer, NEMIK.waitsFor, node))
+    rows: list[dict[str, object]] = [
+        {"symbol": row["symbol"], "salience": row["salience"], "title": ""}
+        for row in rank(g, "nemik", Weights(local=1, peer=2, peer_blocked=8))
+    ]
+    lines = round_document({"nemik": rows}, NO_LANDINGS, "S").splitlines()
+    return [s for line in lines for s in known if f'"symbol": "{s}"' in line]
+
+
+def test_a_paydown_card_is_in_the_round_only_while_its_ratchet_is_behind(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """nemik:W3027: from the pace file to the round, a card nothing waits for heads a full round."""
+    monkeypatch.setattr(pacecli, "EXPORT_TREE", tmp_path)
+    pace = tmp_path / "ratchet-pace.json"
+    pace.write_text(HEAD + BEHIND_ROW, encoding="utf-8")
+    held = _round("W9")
+    assert len(held) == FLOOR
+    assert held[0] == "W9"
+    pace.write_text(HEAD + BEHIND_ROW.replace("behind", "ok"), encoding="utf-8")
+    held = _round("W9")
+    assert len(held) == FLOOR
+    assert "W9" not in held
+
 
 HEAD = '{"as_of": "2026-10-26T09:34:35Z", "window": "10"}\n'
 BEHIND_ROW = (
