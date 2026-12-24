@@ -605,6 +605,7 @@ class Options:
     repo: list[str] | None
     series: Path | None
     series_max_age: int
+    help: bool
     errors: list[str]
 
     def __init__(self, words: list[str]) -> None:
@@ -614,7 +615,8 @@ class Options:
             words: the command line.
 
         """
-        flags = parse_flags(words, VALUED, SWITCHES)
+        flags = parse_flags(words, VALUED, [*SWITCHES, "--help"])
+        self.help = flags.has("--help") or "-h" in flags.rest
         self.errors = list(flags.errors)
         self.errors.extend(f"unrecognized arguments: {word}" for word in flags.rest)
         self.root = Path(flags.first("--root", str(default_root())))
@@ -653,10 +655,14 @@ def parse_args(argv: list[str] | None) -> Options:
         The parsed options.
 
     Raises:
-        SystemExit: 2, after naming each error, when the command line could not be read.
+        SystemExit: 0, after printing the usage, for --help or -h; 2, after naming each error, when
+            the command line could not be read.
 
     """
     options = Options(command_line() if argv is None else argv)
+    if options.help:
+        say(USAGE)
+        raise SystemExit(0)
     if options.errors:
         warn(USAGE)
         warn("nemik-wake: error: " + "; ".join(options.errors))

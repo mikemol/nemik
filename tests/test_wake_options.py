@@ -39,6 +39,7 @@ EVERY_VALUE = [
     "--repo=b",
 ]
 SIXTY = 60
+FIFTEEN_MINUTES = 15 * SIXTY
 
 
 def test_the_defaults_are_the_argparse_ones() -> None:
@@ -49,7 +50,18 @@ def test_the_defaults_are_the_argparse_ones() -> None:
     assert options.nudges_state == nudges_path()
     assert (options.liveness, options.since, options.until) == (None, None, None)
     assert (options.repo, options.series) == (None, None)
-    assert options.series_max_age == DEFAULT_SERIES_MAX_AGE
+    assert options.series_max_age == DEFAULT_SERIES_MAX_AGE == FIFTEEN_MINUTES
+
+
+def test_help_prints_the_usage_and_exits_zero(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """--help and -h print usage on stdout and exit 0, whatever else the line holds."""
+    for words in (["--help"], ["-h"], ["--nope", "--help"]):
+        with pytest.raises(SystemExit) as raised:
+            parse_args(words)
+        assert raised.value.code == 0
+        assert "usage: nemik-wake" in capsys.readouterr().out
 
 
 def test_every_switch_reads_and_none_takes_a_value() -> None:

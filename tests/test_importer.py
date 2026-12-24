@@ -11,9 +11,21 @@ from typing import TypedDict
 import pytest
 from mikemol.procrun.proc import capture
 
-from nemik.importer import commands
+from nemik.importer import commands, main
 from nemik.projection import Link, Task
 from nemik.shellquote import quote
+
+
+def test_help_prints_the_usage_and_exits_zero(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """--help and -h print usage on stdout and exit 0, with no --from and no file given."""
+    for word in ("--help", "-h"):
+        with pytest.raises(SystemExit) as raised:
+            main([word])
+        assert raised.value.code == 0
+        assert "usage: nemik-import" in capsys.readouterr().out
+
 
 WRITER = str(Path(sys.executable).parent / "mikemol-paths-forward")
 WORDS = [

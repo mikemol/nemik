@@ -33,8 +33,12 @@ VALID = [
     "a = '''\nraw \\n text'''\nb = '''x''''\n",
     "a = 1\r\nb = 2\r\n",
     "[a.b]\nx = 1\n[a]\ny = 2\n",
+    # each element of a table array opens its own [p.q], so the second is not a duplicate
+    "[[p]]\n[p.q]\na = 1\n[[p]]\n[p.q]\na = 2\n",
 ]
 INVALID = [
+    # a new element of p says nothing about pq, whose second header is still a duplicate
+    "[[p]]\n[pq]\n[[p]]\n[pq]\n",
     "a = \n",
     "a = 1\na = 2\n",
     "a = 1 b = 2\n",

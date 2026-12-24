@@ -32,12 +32,20 @@ LINES = [
 
 @pytest.mark.parametrize("line", LINES)
 def test_a_registered_call_prints_the_same_in_both_modes(line: str) -> None:
-    """OK in both modes for a call, DIFF in both for the negative control."""
+    """OK in both modes for a call, DIFF in both for a negative control or a known failure.
+
+    A known failure is Codon's alone (nemik:W2880): CPython still answers the call. Without that, a
+    renamed function would fail on both sides and its line would stay green.
+    """
     module, expr, expected = line.split("|", 2)
-    want = None if expected in {"-", "DIFF"} else expected
+    differs = expected in {"DIFF", "KNOWN"}
+    want = None if differs or expected == "-" else expected
     results = verdicts(CODON, ROOT / "src", module, expr, want)
-    marker = "DIFF" if expected == "DIFF" else "OK"
+    marker = "DIFF" if differs else "OK"
     assert [r.split()[0] for r in results] == [marker, marker], results
+    if differs:
+        answered = ["| cpython rc 0: " in r for r in results]
+        assert answered == [expected == "KNOWN"] * len(results), results
 
 
 def test_the_registry_holds_a_negative_control() -> None:

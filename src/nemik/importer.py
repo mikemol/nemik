@@ -142,9 +142,15 @@ def read_options(argv: list[str] | None = None) -> Options:
     Returns:
         The options: --from, the file, --state (default .claude/paths-forward.json), the errors.
 
+    Raises:
+        SystemExit: 0, after printing the usage, for --help or -h.
+
     """
     words = command_line() if argv is None else argv
-    flags = parse_flags(words, ["--from", "--state"], [])
+    flags = parse_flags(words, ["--from", "--state"], ["--help"])
+    if flags.has("--help") or "-h" in flags.rest:
+        say(USAGE)
+        raise SystemExit(0)
     errors = list(flags.errors)
     fmt = flags.first("--from", "")
     if not fmt:
