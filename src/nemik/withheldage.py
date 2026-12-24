@@ -10,8 +10,8 @@ reads only `as_of`, so nemik.withheld's parsing is untouched and the check is op
 
 import json
 from datetime import datetime
-from typing import TYPE_CHECKING
 
+from nemik._typing import TYPE_CHECKING
 from nemik.withheld import WithheldError
 
 if TYPE_CHECKING:

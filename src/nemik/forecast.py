@@ -9,9 +9,9 @@ no children at all has nothing to count, so it is reported as unforecastable, ne
 """
 
 from datetime import datetime, timedelta
-from typing import TYPE_CHECKING
 
 from nemik import history
+from nemik._typing import TYPE_CHECKING
 from nemik.adapter import NEMIK, OSLC_CM
 from nemik.blocks import ref
 from nemik.queuefiles import QUEUE, workstream_files

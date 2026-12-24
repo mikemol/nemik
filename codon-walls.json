@@ -25,7 +25,6 @@
   "weakref": "reached"
  },
  "blocks_cli": {
-  "TYPE_CHECKING": "reached",
   "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
   "class decorator with arguments": "reached",
@@ -53,7 +52,6 @@
   "rdflib": "reached"
  },
  "calendars": {
-  "TYPE_CHECKING": "reached",
   "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
   "class decorator with arguments": "reached",
@@ -75,7 +73,6 @@
   "zlib": "reached"
  },
  "calwrite": {
-  "TYPE_CHECKING": "reached",
   "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
   "class decorator with arguments": "reached",
@@ -104,7 +101,6 @@
   "urllib.parse": "reached"
  },
  "check": {
-  "TYPE_CHECKING": "reached",
   "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
   "class decorator with arguments": "reached",
@@ -153,7 +149,6 @@
   "urllib.parse": "reached"
  },
  "forecast": {
-  "TYPE_CHECKING": "reached",
   "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
   "class decorator with arguments": "reached",
@@ -251,7 +246,6 @@
   "weakref": "reached"
  },
  "metrics": {
-  "TYPE_CHECKING": "reached",
   "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
   "class decorator with arguments": "reached",
@@ -288,7 +282,6 @@
   "xml.parsers": "reached"
  },
  "outbox": {
-  "TYPE_CHECKING": "reached",
   "hashlib": "reached",
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
@@ -296,7 +289,6 @@
   "urllib.parse": "reached"
  },
  "overlaps": {
-  "TYPE_CHECKING": "reached",
   "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
   "class decorator with arguments": "reached",
@@ -318,7 +310,6 @@
   "zlib": "reached"
  },
  "pacing": {
-  "TYPE_CHECKING": "reached",
   "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
   "class decorator with arguments": "reached",
@@ -366,7 +357,6 @@
   "weakref": "reached"
  },
  "queuerows": {
-  "TYPE_CHECKING": "reached",
   "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
   "class decorator with arguments": "reached",
@@ -388,7 +378,6 @@
   "zlib": "reached"
  },
  "rank": {
-  "TYPE_CHECKING": "reached",
   "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
   "class decorator with arguments": "reached",
@@ -417,7 +406,6 @@
   "urllib.parse": "reached"
  },
  "runlogs": {
-  "TYPE_CHECKING": "reached",
   "hashlib": "reached",
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
@@ -449,7 +437,6 @@
   "mikemol.* (third-party)": "reached"
  },
  "serve": {
-  "TYPE_CHECKING": "reached",
   "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
   "class decorator with arguments": "reached",
@@ -486,7 +473,6 @@
   "tempfile": "reached"
  },
  "stackable": {
-  "TYPE_CHECKING": "reached",
   "hashlib": "reached",
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
@@ -494,7 +480,6 @@
   "urllib.parse": "reached"
  },
  "stackable_cli": {
-  "TYPE_CHECKING": "reached",
   "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
   "class decorator with arguments": "reached",
@@ -516,7 +501,6 @@
   "zlib": "reached"
  },
  "stalled": {
-  "TYPE_CHECKING": "reached",
   "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
   "class decorator with arguments": "reached",
@@ -537,7 +521,6 @@
   "zlib": "reached"
  },
  "starved": {
-  "TYPE_CHECKING": "reached",
   "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
   "class decorator with arguments": "reached",
@@ -570,7 +553,6 @@
   "urllib.parse": "reached"
  },
  "vtodo": {
-  "TYPE_CHECKING": "reached",
   "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
   "class decorator with arguments": "reached",
@@ -592,7 +574,6 @@
   "zlib": "reached"
  },
  "waitemit": {
-  "TYPE_CHECKING": "reached",
   "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
   "class decorator with arguments": "reached",
@@ -614,7 +595,6 @@
   "zlib": "reached"
  },
  "waitrows": {
-  "TYPE_CHECKING": "reached",
   "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
   "class decorator with arguments": "reached",
@@ -681,7 +661,6 @@
   "urllib.parse": "reached"
  },
  "withheldage": {
-  "TYPE_CHECKING": "reached",
   "hashlib": "reached",
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",

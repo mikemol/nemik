@@ -9,9 +9,7 @@ uses only rdflib's typed calls (Graph.triples and Graph.value) and rank.rank_fle
 typed, so it adds no untyped expression to the baselines.
 """
 
-
-from typing import TYPE_CHECKING
-
+from nemik._typing import TYPE_CHECKING
 from nemik.adapter import NEMIK, OSLC_CM
 from nemik.index import ref_of
 from nemik.rank import rank_fleet

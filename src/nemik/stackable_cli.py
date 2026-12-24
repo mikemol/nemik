@@ -13,11 +13,11 @@ import argparse
 import json
 import sys
 from pathlib import Path
-from typing import TYPE_CHECKING
 
 from rdflib import Graph
 
 from nemik import history
+from nemik._typing import TYPE_CHECKING
 from nemik.adapter import OSLC_CM, STATE
 from nemik.check import survey
 from nemik.drift import drift, ride_along

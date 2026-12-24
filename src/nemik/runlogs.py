@@ -10,10 +10,10 @@ health can be reported without publishing the old rows.
 """
 
 import json
-from typing import TYPE_CHECKING
 
 from rdflib import Graph
 
+from nemik._typing import TYPE_CHECKING
 from nemik.runrows import run_graph
 
 if TYPE_CHECKING:

@@ -12,10 +12,11 @@ wait and a long list of newer cards ahead is what the operator described.
 """
 
 from datetime import UTC, datetime
-from typing import TYPE_CHECKING, NamedTuple
+from typing import NamedTuple
 
 from rdflib.namespace import DCTERMS
 
+from nemik._typing import TYPE_CHECKING
 from nemik.adapter import waypoint_uri
 from nemik.rank import fleet_repos, load_composition, rank
 from nemik.score import load_weights

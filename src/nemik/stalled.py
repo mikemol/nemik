@@ -15,9 +15,9 @@ in the gate, whatever the gate's length.
 """
 
 from datetime import datetime
-from typing import TYPE_CHECKING
 
 from nemik import history
+from nemik._typing import TYPE_CHECKING
 from nemik.adapter import NEMIK, OSLC_CM
 from nemik.blocks import ref
 from nemik.shims.work_cli import in_gate

@@ -21,10 +21,10 @@ stops at the outbox document.
 """
 
 import json
-from typing import TYPE_CHECKING
 
 from rdflib.namespace import DCTERMS
 
+from nemik._typing import TYPE_CHECKING
 from nemik.adapter import NEMIK, OSLC_CM, workstream_uri
 from nemik.logactivities import read_log
 
