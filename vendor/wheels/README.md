@@ -41,18 +41,13 @@ the image's runtime does not import. `mikemol-repin --revendor` lists it once th
 `mikemol_converge-0.1.0+<sha>-py3-none-any.whl` (nemik:W652, W776) is mtools' converge dist
 (`git archive <sha> -- converge`, `uv build --wheel`, the local version segment set to `+<sha>` in the
 archive's pyproject): `mikemol.converge`, the shared converge loop (mtools:W1522), stdlib only. A runtime
-dependency: `nemik.converge` imports it (W777), and luthen's root-run code vendors the same wheel. It is at
-0f8267e while the other seven are at c9c0070 (the repin of nemik:W897), because `mikemol-repin --revendor`
-does not list this dist yet; the next repin that does moves all eight together.
+dependency: `nemik.converge` imports it (W777), and luthen's root-run code vendors the same wheel.
 
 `mikemol_webpage-0.1.0+<sha>-py3-none-any.whl` (nemik:W717, W847) is mtools' webpage dist
 (`git archive <sha> -- webpage`, `uv build --wheel`, the local version segment set to `+<sha>` in the
 archive's pyproject): `mikemol.webpage`, the browser-test waits that end on the page's own event
 (watch, until, until_expecting, load) and the `mikemol-webpage-waits` codemod (mtools:W1684/W1685,
-probes mtools:W1820, core limit mtools:W1821). Stdlib only; a dev dependency. It is at 146ebaaf
-while the seven the tool lists are at c9c0070 and converge at 0f8267e, because it was the first webpage
-pin and was taken by hand (`mikemol-repin --revendor` does not add a dist); the next repin that lists it
-moves all together.
+probes mtools:W1820, core limit mtools:W1821). Stdlib only; a dev dependency.
 
 `mikemol_otlp-0.1.0+<sha>-py3-none-any.whl` and `mikemol_endpoints-0.1.0+<sha>-py3-none-any.whl`
 (nemik:W836, W884) are mtools' otlp and endpoints dists (`git archive <sha> -- otlp endpoints`,
@@ -60,10 +55,14 @@ moves all together.
 `mikemol.otlp` builds OTLP metric and log payloads from the published opentelemetry-proto wheel and
 sends them to a named endpoint; `mikemol.endpoints` is the named-endpoint resolver it depends on
 (mtools:W1419), the one dist-to-dist edge, so both are pinned together. Both are dev dependencies: the
-host-side emit of the wait series (W885) uses them, the pod's image does not. They are at 5ba261f, the
-sha the seven the repin tool lists had when they were taken (the seven have since moved to c9c0070,
-nemik:W897), and were taken by hand (the tool does not add a dist); the lock gains
+host-side emit of the wait series (W885) uses them, the pod's image does not. The lock gains
 opentelemetry-proto and protobuf from PyPI with them.
+
+ALL FIFTEEN WHEELS ARE AT ONE SHA (nemik:W3089). `mikemol-repin --revendor` moves eleven of them. It does
+not list converge, webpage, otlp and endpoints, so after it runs, build those four at the same sha with
+`mikemol.hooks.wheel.build_into(run, Source(sha, mtools, None, ""), dists, work, out)`: the last field is
+nemik's empty version tag, which the `mikemol-wheel` command cannot give (it writes `+g<sha>`). Then
+`git rm` the old four, move their paths in pyproject.toml and MODULE.bazel, and run `uv lock`.
 
 ## Hashes
 

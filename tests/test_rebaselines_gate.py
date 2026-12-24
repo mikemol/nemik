@@ -2,10 +2,11 @@
 # Copyright (c) 2026 Mike Mol
 """nemik:W2088: the gate refuses a ratchet rise with no declared rebaseline, in a throwaway repo.
 
-HEAD holds foo-baseline.json with one entry. The staged tree is a directory with two. The gate
-builds the BEFORE tree from HEAD with git and runs `mikemol-ratchet rebaselines` on the staged tree
-against it. An undeclared rise (and a birth at a nonzero value) is refused with status 1, a declared
-one is admitted with status 0, and a git failure refuses rather than passes.
+HEAD holds foo-baseline.json with one entry. The staged tree is a worktree whose index holds two.
+The gate extracts HEAD with git, lists the files of both trees and runs `mikemol-ratchet
+rebaselines` on the staged tree against HEAD. An undeclared rise (and a birth at a nonzero value) is
+refused with status 1, a declared one is admitted with status 0, and a git failure refuses rather
+than passes.
 """
 
 from pathlib import Path
@@ -39,6 +40,14 @@ def _git(repo: Path, *args: str) -> str:
     return done.stdout.strip()
 
 
+def _fill(repo: Path, files: dict[str, str]) -> None:
+    """Write files into a repository and stage them."""
+    for name, text in files.items():
+        (repo / name).parent.mkdir(parents=True, exist_ok=True)
+        (repo / name).write_text(text, encoding="utf-8")
+    _git(repo, "add", "-A")
+
+
 def _repo(tmp: Path, committed: dict[str, str]) -> str:
     """Make a repository whose HEAD holds `committed`.
 
@@ -49,9 +58,7 @@ def _repo(tmp: Path, committed: dict[str, str]) -> str:
     repo = tmp / "repo"
     repo.mkdir()
     _git(repo, "init", "-q")
-    for name, text in committed.items():
-        (repo / name).write_text(text, encoding="utf-8")
-    _git(repo, "add", "-A")
+    _fill(repo, committed)
     _git(repo, "commit", "-q", "-m", "head")
     return _git(repo, "rev-parse", "HEAD")
 
@@ -59,8 +66,8 @@ def _repo(tmp: Path, committed: dict[str, str]) -> str:
 def _run(tmp: Path, head: str, staged: dict[str, str]) -> int:
     tree = tmp / "tree"
     tree.mkdir()
-    for name, text in staged.items():
-        (tree / name).write_text(text, encoding="utf-8")
+    _git(tree, "init", "-q")
+    _fill(tree, staged)
     return main(["--root", str(tmp / "repo"), "--head", head, "--tree", str(tree)])
 
 
@@ -110,7 +117,7 @@ def test_retiring_a_declaration_does_not_hide_a_rise(
     head = _repo(tmp_path, {"foo-baseline.json": BEFORE, "ratchets.json": DECLARES})
     staged = {"foo-baseline.json": AFTER, "ratchets.json": DECLARES_NOTHING}
     assert _run(tmp_path, head, staged) == REFUSED
-    assert "no longer declared" in capsys.readouterr().out
+    assert "gone after it" in capsys.readouterr().out
 
 
 def test_an_unreadable_staged_value_is_not_judged_as_a_pass(
@@ -120,7 +127,7 @@ def test_an_unreadable_staged_value_is_not_judged_as_a_pass(
     head = _repo(tmp_path, {"foo-baseline.json": BEFORE, "ratchets.json": DECLARES})
     staged = {"foo-baseline.json": "{not json", "ratchets.json": DECLARES}
     assert _run(tmp_path, head, staged) == UNJUDGED
-    assert "unreadable value" in capsys.readouterr().out
+    assert "could not be read" in capsys.readouterr().out
 
 
 def test_the_gate_script_runs_this_check_after_the_pycheck_step() -> None:
@@ -188,4 +195,49 @@ def test_a_malformed_baseline_is_still_unread_where_an_empty_one_is_zero(
     head = _repo(tmp_path, {"foo-baseline.json": EMPTY, "ratchets.json": COUNTS})
     staged = {"foo-baseline.json": broken, "ratchets.json": COUNTS}
     assert _run(tmp_path, head, staged) == UNJUDGED
-    assert "unreadable value" in capsys.readouterr().out
+    assert "could not be read" in capsys.readouterr().out
+
+
+GLOB = '[tool.ruff.lint.per-file-ignores]\n"tests/*.py" = ["S101"]\n'
+SPELLED = (
+    "[tool.ruff.lint.per-file-ignores]\n"
+    '"tests/a.py" = ["S101"]\n"tests/b.py" = ["S101"]\n'
+)
+NO_EXEMPTION = "[tool.ruff.lint.per-file-ignores]\n"
+FILES = {"tests/a.py": "A = 1\n", "tests/b.py": "B = 1\n"}
+
+
+def test_a_glob_head_already_had_is_not_a_new_one(tmp_path: Path) -> None:
+    """HEAD's pyproject.toml is extracted too, so its exemptions are not read as born here."""
+    head = _repo(tmp_path, {"pyproject.toml": GLOB, **FILES})
+    assert _run(tmp_path, head, {"pyproject.toml": GLOB, **FILES}) == ADMITTED
+
+
+def test_a_new_glob_is_refused(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """The control of the test above: the same glob, absent at HEAD."""
+    head = _repo(tmp_path, {"pyproject.toml": NO_EXEMPTION, **FILES})
+    assert _run(tmp_path, head, {"pyproject.toml": GLOB, **FILES}) == REFUSED
+    assert "a new glob key tests/*.py" in capsys.readouterr().out
+
+
+def test_a_glob_spelled_as_the_files_it_matched_is_admitted(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Two keys for one is a rise, admitted only when both listings show the glob's files."""
+    head = _repo(tmp_path, {"pyproject.toml": GLOB, **FILES})
+    assert _run(tmp_path, head, {"pyproject.toml": SPELLED, **FILES}) == ADMITTED
+    assert "exemption swap admitted" in capsys.readouterr().out
+
+
+def test_a_staged_tree_git_cannot_list_is_not_judged(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """A plain directory has no index, so its files are unknown and nothing passes."""
+    head = _repo(tmp_path, {"foo-baseline.json": BEFORE})
+    plain = tmp_path / "plain"
+    plain.mkdir()
+    args = ["--root", str(tmp_path / "repo"), "--head", head, "--tree", str(plain)]
+    assert main(args) == UNJUDGED
+    assert "git ls-files failed" in capsys.readouterr().out
