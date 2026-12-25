@@ -11928,3 +11928,15 @@
 2026-12-25T20:59:08Z  status W3157 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
 2026-12-25T21:11:16Z  status W3141 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
 2026-12-25T21:11:28Z  interrupt W3158 minted    -         "Retro: off-round stack W2927, W3135, W3141, W3144 left the published round"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W2927
+2026-12-25T21:12:02Z  status W3144 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T21:12:04Z  status W2927 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T21:12:07Z  status W3135 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T21:46:23Z  status W2957 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T21:46:23Z  status W3141 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T21:46:26Z  status W3144 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T21:46:29Z  status W2927 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T21:46:32Z  status W2787 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T21:46:32Z  status W3135 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T21:46:32Z  status W3139 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T21:46:32Z  status W3140 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T21:46:34Z  status W3145 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465

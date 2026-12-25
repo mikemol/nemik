@@ -345,6 +345,9 @@ venv_from_hub(
         "mikemol-scratch": "mikemol.hooks.scratch_cli:main",
         # nemik:W378: beside the interpreter, where mikemol-commit looks for its commit lock.
         "mikemol-membudget": "mikemol.fence.membudget_cli:main",
+        # nemik:W3145: the nemik-check prompt hook's detached refresh never runs the check without a fence
+        # (mtools:W4342); MIKEMOL_FENCE names this one.
+        "mikemol-fence": "mikemol.fence.cli:main",
         # nemik:W2155: the gate runs bazel only through admission (gate_staged refuses without it), and it
         # looks for this script in this repo's own install, not another repo's venv by path.
         "mikemol-bazel-admit": "mikemol.hooks.bazel_admit:main",

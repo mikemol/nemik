@@ -16,6 +16,20 @@ from mikemol.procrun.proc import capture
 ROOT = Path(__file__).parents[1]
 HOOKS = ["mikemol-hook-inbound-asks", "mikemol-hook-nemik-check"]
 EVENTS = ["SessionStart", "UserPromptSubmit"]
+BIN = '"$CLAUDE_PROJECT_DIR/.venv/bin/'
+# nemik:W3148: what the nemik-check hook's detached refresh runs, each named before the command
+NAMED = f'NEMIK_CHECK={BIN}nemik-check" MIKEMOL_FENCE={BIN}mikemol-fence" '
+
+
+def spellings(hook: str) -> list[str]:
+    """Give the exact commands that wire a hook.
+
+    Returns:
+        The hook's quoted path, and for nemik-check also the one that names its reader and fence.
+
+    """
+    bare = f'{BIN}{hook}"'
+    return [bare, NAMED + bare] if hook == "mikemol-hook-nemik-check" else [bare]
 
 
 def test_settings_wire_both_hooks_on_both_events() -> None:
@@ -32,13 +46,14 @@ def test_settings_wire_both_hooks_on_both_events() -> None:
             if h["type"] == "command"
         ]
         for hook in HOOKS:
-            assert f'"$CLAUDE_PROJECT_DIR/.venv/bin/{hook}"' in cmds, (event, hook)
+            wired = [cmd for cmd in cmds if cmd in spellings(hook)]
+            assert len(wired) == 1, (event, hook, cmds)
 
 
-def test_each_wired_hook_is_installed_in_the_built_venv() -> None:
-    """Each wired hook is installed in the built venv."""
-    for hook in HOOKS:
-        assert (installed.bin_env()[0] / hook).exists(), hook
+def test_each_wired_hook_and_what_it_runs_is_installed_in_the_built_venv() -> None:
+    """Each wired hook, and the check and the fence the refresh runs, is in the built venv."""
+    for name in [*HOOKS, "nemik-check", "mikemol-fence"]:
+        assert (installed.bin_env()[0] / name).exists(), name
 
 
 def test_a_hook_run_with_a_session_start_payload_exits_zero(tmp_path: Path) -> None:
@@ -47,6 +62,8 @@ def test_a_hook_run_with_a_session_start_payload_exits_zero(tmp_path: Path) -> N
         **installed.bin_env()[1],
         "CLAUDE_PROJECT_DIR": str(tmp_path),
         "TMPDIR": str(tmp_path),
+        # the nemik-check hook's stored result: never the one the host's sessions read
+        "XDG_STATE_HOME": str(tmp_path),
     }
     payload2: dict[str, object] = {
         "hook_event_name": "SessionStart",

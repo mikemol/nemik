@@ -302,30 +302,30 @@ wheels = [
 
 [[package]]
 name = "mikemol-atomicwrite"
-version = "0.1.0+777a9fc"
-source = { path = "vendor/wheels/mikemol_atomicwrite-0.1.0+777a9fc-py3-none-any.whl" }
+version = "0.1.0+2fd3e2d"
+source = { path = "vendor/wheels/mikemol_atomicwrite-0.1.0+2fd3e2d-py3-none-any.whl" }
 wheels = [
-    { filename = "mikemol_atomicwrite-0.1.0+777a9fc-py3-none-any.whl", hash = "sha256:412cb4a3fefc5a069248b5811532cc200b6da2e441f89846259a9c5383bffacb" },
+    { filename = "mikemol_atomicwrite-0.1.0+2fd3e2d-py3-none-any.whl", hash = "sha256:58a5fbbbad804eb256f32c3e16530e662fd0d23595fc4dd7e2e6c38019026312" },
 ]
 
 [[package]]
 name = "mikemol-converge"
-version = "0.1.0+777a9fc"
-source = { path = "vendor/wheels/mikemol_converge-0.1.0+777a9fc-py3-none-any.whl" }
+version = "0.1.0+2fd3e2d"
+source = { path = "vendor/wheels/mikemol_converge-0.1.0+2fd3e2d-py3-none-any.whl" }
 wheels = [
-    { filename = "mikemol_converge-0.1.0+777a9fc-py3-none-any.whl", hash = "sha256:cc6faf9813f0bd7af5ca410a268e7e26264a5e521ab3e986f3e770c19ad4cab4" },
+    { filename = "mikemol_converge-0.1.0+2fd3e2d-py3-none-any.whl", hash = "sha256:9bc87a561977249e3557cc1b9b96ad2692d176eab383e26f6f02eb54ae6ae2c9" },
 ]
 
 [[package]]
 name = "mikemol-cvdcore"
-version = "0.1.0+777a9fc"
-source = { path = "vendor/wheels/mikemol_cvdcore-0.1.0+777a9fc-py3-none-any.whl" }
+version = "0.1.0+2fd3e2d"
+source = { path = "vendor/wheels/mikemol_cvdcore-0.1.0+2fd3e2d-py3-none-any.whl" }
 dependencies = [
     { name = "colorspacious" },
     { name = "numpy" },
 ]
 wheels = [
-    { filename = "mikemol_cvdcore-0.1.0+777a9fc-py3-none-any.whl", hash = "sha256:df3d38b970c028ab7c97b9fae0736556a25042fe3c6e46359aa085d10ce2b34d" },
+    { filename = "mikemol_cvdcore-0.1.0+2fd3e2d-py3-none-any.whl", hash = "sha256:387d7effdbfca466cee6cd3991035a6c45cf41c080e6978eacf4b6afa9e0a1e7" },
 ]
 
 [package.metadata]
@@ -336,38 +336,38 @@ requires-dist = [
 
 [[package]]
 name = "mikemol-endpoints"
-version = "0.1.0+777a9fc"
-source = { path = "vendor/wheels/mikemol_endpoints-0.1.0+777a9fc-py3-none-any.whl" }
+version = "0.1.0+2fd3e2d"
+source = { path = "vendor/wheels/mikemol_endpoints-0.1.0+2fd3e2d-py3-none-any.whl" }
 wheels = [
-    { filename = "mikemol_endpoints-0.1.0+777a9fc-py3-none-any.whl", hash = "sha256:7ad808d6d716aefb69e49e727b625af63c75a7be60ba57fd4eb7c9a404a315b9" },
+    { filename = "mikemol_endpoints-0.1.0+2fd3e2d-py3-none-any.whl", hash = "sha256:d7621308536e60ebb491736ba8d6009b0e0255c8bc8ef2668672d4255858fc50" },
 ]
 
 [[package]]
 name = "mikemol-fence"
-version = "0.1.0+777a9fc"
-source = { path = "vendor/wheels/mikemol_fence-0.1.0+777a9fc-py3-none-any.whl" }
+version = "0.1.0+2fd3e2d"
+source = { path = "vendor/wheels/mikemol_fence-0.1.0+2fd3e2d-py3-none-any.whl" }
 wheels = [
-    { filename = "mikemol_fence-0.1.0+777a9fc-py3-none-any.whl", hash = "sha256:c1d639168e47959bed78c2eecafa2893fa95a21d83c29e152d947862e955444c" },
+    { filename = "mikemol_fence-0.1.0+2fd3e2d-py3-none-any.whl", hash = "sha256:ea7377c0ceee0646a1b39b37a759601ad272e9599d03d36c17b51fa4d85e510f" },
 ]
 
 [[package]]
 name = "mikemol-frontier"
-version = "0.1.0+777a9fc"
-source = { path = "vendor/wheels/mikemol_frontier-0.1.0+777a9fc-py3-none-any.whl" }
+version = "0.1.0+2fd3e2d"
+source = { path = "vendor/wheels/mikemol_frontier-0.1.0+2fd3e2d-py3-none-any.whl" }
 wheels = [
-    { filename = "mikemol_frontier-0.1.0+777a9fc-py3-none-any.whl", hash = "sha256:056581ab016fd3107400cb49f55675197bbd4fca181cab5a8868dea562498fb1" },
+    { filename = "mikemol_frontier-0.1.0+2fd3e2d-py3-none-any.whl", hash = "sha256:9c23b108fc66894364c38cf8dac65c31bc5c79a9cb031a7d4cfacd70eb4459c5" },
 ]
 
 [[package]]
 name = "mikemol-hooks"
-version = "0.1.0+777a9fc"
-source = { path = "vendor/wheels/mikemol_hooks-0.1.0+777a9fc-py3-none-any.whl" }
+version = "0.1.0+2fd3e2d"
+source = { path = "vendor/wheels/mikemol_hooks-0.1.0+2fd3e2d-py3-none-any.whl" }
 dependencies = [
     { name = "mypy" },
     { name = "ruff" },
 ]
 wheels = [
-    { filename = "mikemol_hooks-0.1.0+777a9fc-py3-none-any.whl", hash = "sha256:e2dc25e9180d866a4251c7fa40466bc027ca051eaec9295c45647d5cbb52a322" },
+    { filename = "mikemol_hooks-0.1.0+2fd3e2d-py3-none-any.whl", hash = "sha256:4b232840a187782c48acca2b436aa947b7b04314471a65645475c2eca73168dc" },
 ]
 
 [package.metadata]
@@ -378,14 +378,14 @@ requires-dist = [
 
 [[package]]
 name = "mikemol-icsstruct"
-version = "0.1.0+777a9fc"
-source = { path = "vendor/wheels/mikemol_icsstruct-0.1.0+777a9fc-py3-none-any.whl" }
+version = "0.1.0+2fd3e2d"
+source = { path = "vendor/wheels/mikemol_icsstruct-0.1.0+2fd3e2d-py3-none-any.whl" }
 dependencies = [
     { name = "icalendar" },
     { name = "recurring-ical-events" },
 ]
 wheels = [
-    { filename = "mikemol_icsstruct-0.1.0+777a9fc-py3-none-any.whl", hash = "sha256:5b8c62d69c715d1f5570f90b92f15de8958b1601d5abb83677bb12eacbc101db" },
+    { filename = "mikemol_icsstruct-0.1.0+2fd3e2d-py3-none-any.whl", hash = "sha256:692beec13496c5f7f76521d1a7cc28de966b75f236a908be02554f85352dfd1a" },
 ]
 
 [package.metadata]
@@ -396,14 +396,14 @@ requires-dist = [
 
 [[package]]
 name = "mikemol-otlp"
-version = "0.1.0+777a9fc"
-source = { path = "vendor/wheels/mikemol_otlp-0.1.0+777a9fc-py3-none-any.whl" }
+version = "0.1.0+2fd3e2d"
+source = { path = "vendor/wheels/mikemol_otlp-0.1.0+2fd3e2d-py3-none-any.whl" }
 dependencies = [
     { name = "mikemol-endpoints" },
     { name = "opentelemetry-proto" },
 ]
 wheels = [
-    { filename = "mikemol_otlp-0.1.0+777a9fc-py3-none-any.whl", hash = "sha256:30709827cc936474da09bd6bc5147f2b00cb03243b0c3ddbb186e143b168c7b7" },
+    { filename = "mikemol_otlp-0.1.0+2fd3e2d-py3-none-any.whl", hash = "sha256:2283cd410796c0e91766c243c1803a84459a1105291b4ff34a188904b68b7296" },
 ]
 
 [package.metadata]
@@ -414,30 +414,30 @@ requires-dist = [
 
 [[package]]
 name = "mikemol-pathsforward"
-version = "0.1.0+777a9fc"
-source = { path = "vendor/wheels/mikemol_pathsforward-0.1.0+777a9fc-py3-none-any.whl" }
+version = "0.1.0+2fd3e2d"
+source = { path = "vendor/wheels/mikemol_pathsforward-0.1.0+2fd3e2d-py3-none-any.whl" }
 wheels = [
-    { filename = "mikemol_pathsforward-0.1.0+777a9fc-py3-none-any.whl", hash = "sha256:3a10779fb7469d04bb2d29245e6cc3463a0fafc29a62e2675e888e0a102fdc25" },
+    { filename = "mikemol_pathsforward-0.1.0+2fd3e2d-py3-none-any.whl", hash = "sha256:8ead4d09e4335f0a97c7c804a03dbda1de679ff87163c2d4cd84670ba9a1936c" },
 ]
 
 [[package]]
 name = "mikemol-procrun"
-version = "0.1.0+777a9fc"
-source = { path = "vendor/wheels/mikemol_procrun-0.1.0+777a9fc-py3-none-any.whl" }
+version = "0.1.0+2fd3e2d"
+source = { path = "vendor/wheels/mikemol_procrun-0.1.0+2fd3e2d-py3-none-any.whl" }
 wheels = [
-    { filename = "mikemol_procrun-0.1.0+777a9fc-py3-none-any.whl", hash = "sha256:d8fda6c4243a0c1bfcd78f9aeb848d69cb060619de0693de82b64f577b2ee43a" },
+    { filename = "mikemol_procrun-0.1.0+2fd3e2d-py3-none-any.whl", hash = "sha256:62bfed741b5d43173c33e1c345ae9bffbda1783fe48ba70477050ebcde7908c1" },
 ]
 
 [[package]]
 name = "mikemol-ratchet"
-version = "0.1.0+777a9fc"
-source = { path = "vendor/wheels/mikemol_ratchet-0.1.0+777a9fc-py3-none-any.whl" }
+version = "0.1.0+2fd3e2d"
+source = { path = "vendor/wheels/mikemol_ratchet-0.1.0+2fd3e2d-py3-none-any.whl" }
 dependencies = [
     { name = "mikemol-atomicwrite" },
     { name = "mikemol-procrun" },
 ]
 wheels = [
-    { filename = "mikemol_ratchet-0.1.0+777a9fc-py3-none-any.whl", hash = "sha256:d737f1bb19bf59fb061d84a36c8c5edf79cfb579f6f02ec793227f103186ac92" },
+    { filename = "mikemol_ratchet-0.1.0+2fd3e2d-py3-none-any.whl", hash = "sha256:3fad55bac831525ec51528056c69b3c80645cbd63571f297d5516986590936eb" },
 ]
 
 [package.metadata]
@@ -448,21 +448,21 @@ requires-dist = [
 
 [[package]]
 name = "mikemol-rulerseq"
-version = "0.1.0+777a9fc"
-source = { path = "vendor/wheels/mikemol_rulerseq-0.1.0+777a9fc-py3-none-any.whl" }
+version = "0.1.0+2fd3e2d"
+source = { path = "vendor/wheels/mikemol_rulerseq-0.1.0+2fd3e2d-py3-none-any.whl" }
 wheels = [
-    { filename = "mikemol_rulerseq-0.1.0+777a9fc-py3-none-any.whl", hash = "sha256:9d227f0608d87d9d7ae9e704a6c82239d2cd81f9e08c84e0b200866260733aae" },
+    { filename = "mikemol_rulerseq-0.1.0+2fd3e2d-py3-none-any.whl", hash = "sha256:6d8db0a4e7a282f98c5affe2ae59d5480940e1a91614fbf0534b754510d9f3c1" },
 ]
 
 [[package]]
 name = "mikemol-transcriptstruct"
-version = "0.1.0+777a9fc"
-source = { path = "vendor/wheels/mikemol_transcriptstruct-0.1.0+777a9fc-py3-none-any.whl" }
+version = "0.1.0+2fd3e2d"
+source = { path = "vendor/wheels/mikemol_transcriptstruct-0.1.0+2fd3e2d-py3-none-any.whl" }
 dependencies = [
     { name = "mikemol-procrun" },
 ]
 wheels = [
-    { filename = "mikemol_transcriptstruct-0.1.0+777a9fc-py3-none-any.whl", hash = "sha256:5aca8c59d6a840f5c9cc1e7fbb226572abf02329d70650f980499d38dd51e8e6" },
+    { filename = "mikemol_transcriptstruct-0.1.0+2fd3e2d-py3-none-any.whl", hash = "sha256:7444b21cef48d8c9bae89ca800052db07050c75468adf26f2b6b578dfd5e248b" },
 ]
 
 [package.metadata]
@@ -470,10 +470,10 @@ requires-dist = [{ name = "mikemol-procrun" }]
 
 [[package]]
 name = "mikemol-webpage"
-version = "0.1.0+777a9fc"
-source = { path = "vendor/wheels/mikemol_webpage-0.1.0+777a9fc-py3-none-any.whl" }
+version = "0.1.0+2fd3e2d"
+source = { path = "vendor/wheels/mikemol_webpage-0.1.0+2fd3e2d-py3-none-any.whl" }
 wheels = [
-    { filename = "mikemol_webpage-0.1.0+777a9fc-py3-none-any.whl", hash = "sha256:0ede80795a55d1ae1d8c791b5d754b08249ee0898e5502310bbcadabaa1b6865" },
+    { filename = "mikemol_webpage-0.1.0+2fd3e2d-py3-none-any.whl", hash = "sha256:cd63979b1d539e0a356927c4f7f8e7fb393468737bf973f2511de3bcf293987c" },
 ]
 
 [[package]]
@@ -570,17 +570,17 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "mikemol-atomicwrite", path = "vendor/wheels/mikemol_atomicwrite-0.1.0+777a9fc-py3-none-any.whl" },
-    { name = "mikemol-converge", path = "vendor/wheels/mikemol_converge-0.1.0+777a9fc-py3-none-any.whl" },
-    { name = "mikemol-fence", path = "vendor/wheels/mikemol_fence-0.1.0+777a9fc-py3-none-any.whl" },
-    { name = "mikemol-frontier", path = "vendor/wheels/mikemol_frontier-0.1.0+777a9fc-py3-none-any.whl" },
-    { name = "mikemol-hooks", path = "vendor/wheels/mikemol_hooks-0.1.0+777a9fc-py3-none-any.whl" },
-    { name = "mikemol-icsstruct", path = "vendor/wheels/mikemol_icsstruct-0.1.0+777a9fc-py3-none-any.whl" },
-    { name = "mikemol-pathsforward", path = "vendor/wheels/mikemol_pathsforward-0.1.0+777a9fc-py3-none-any.whl" },
-    { name = "mikemol-procrun", path = "vendor/wheels/mikemol_procrun-0.1.0+777a9fc-py3-none-any.whl" },
-    { name = "mikemol-ratchet", path = "vendor/wheels/mikemol_ratchet-0.1.0+777a9fc-py3-none-any.whl" },
-    { name = "mikemol-rulerseq", path = "vendor/wheels/mikemol_rulerseq-0.1.0+777a9fc-py3-none-any.whl" },
-    { name = "mikemol-transcriptstruct", path = "vendor/wheels/mikemol_transcriptstruct-0.1.0+777a9fc-py3-none-any.whl" },
+    { name = "mikemol-atomicwrite", path = "vendor/wheels/mikemol_atomicwrite-0.1.0+2fd3e2d-py3-none-any.whl" },
+    { name = "mikemol-converge", path = "vendor/wheels/mikemol_converge-0.1.0+2fd3e2d-py3-none-any.whl" },
+    { name = "mikemol-fence", path = "vendor/wheels/mikemol_fence-0.1.0+2fd3e2d-py3-none-any.whl" },
+    { name = "mikemol-frontier", path = "vendor/wheels/mikemol_frontier-0.1.0+2fd3e2d-py3-none-any.whl" },
+    { name = "mikemol-hooks", path = "vendor/wheels/mikemol_hooks-0.1.0+2fd3e2d-py3-none-any.whl" },
+    { name = "mikemol-icsstruct", path = "vendor/wheels/mikemol_icsstruct-0.1.0+2fd3e2d-py3-none-any.whl" },
+    { name = "mikemol-pathsforward", path = "vendor/wheels/mikemol_pathsforward-0.1.0+2fd3e2d-py3-none-any.whl" },
+    { name = "mikemol-procrun", path = "vendor/wheels/mikemol_procrun-0.1.0+2fd3e2d-py3-none-any.whl" },
+    { name = "mikemol-ratchet", path = "vendor/wheels/mikemol_ratchet-0.1.0+2fd3e2d-py3-none-any.whl" },
+    { name = "mikemol-rulerseq", path = "vendor/wheels/mikemol_rulerseq-0.1.0+2fd3e2d-py3-none-any.whl" },
+    { name = "mikemol-transcriptstruct", path = "vendor/wheels/mikemol_transcriptstruct-0.1.0+2fd3e2d-py3-none-any.whl" },
     { name = "paperkit", marker = "extra == 'docs'", git = "https://github.com/mikemol/paperkit.git?rev=b5877102af3b48005fde814416bff5b8f06ba5cd" },
     { name = "pyshacl", specifier = ">=0.26" },
     { name = "python-dateutil", specifier = ">=2.9" },
@@ -592,10 +592,10 @@ provides-extras = ["docs"]
 dev = [
     { name = "hatchling", specifier = ">=1.33" },
     { name = "jsonschema", specifier = ">=4.23" },
-    { name = "mikemol-cvdcore", path = "vendor/wheels/mikemol_cvdcore-0.1.0+777a9fc-py3-none-any.whl" },
-    { name = "mikemol-endpoints", path = "vendor/wheels/mikemol_endpoints-0.1.0+777a9fc-py3-none-any.whl" },
-    { name = "mikemol-otlp", path = "vendor/wheels/mikemol_otlp-0.1.0+777a9fc-py3-none-any.whl" },
-    { name = "mikemol-webpage", path = "vendor/wheels/mikemol_webpage-0.1.0+777a9fc-py3-none-any.whl" },
+    { name = "mikemol-cvdcore", path = "vendor/wheels/mikemol_cvdcore-0.1.0+2fd3e2d-py3-none-any.whl" },
+    { name = "mikemol-endpoints", path = "vendor/wheels/mikemol_endpoints-0.1.0+2fd3e2d-py3-none-any.whl" },
+    { name = "mikemol-otlp", path = "vendor/wheels/mikemol_otlp-0.1.0+2fd3e2d-py3-none-any.whl" },
+    { name = "mikemol-webpage", path = "vendor/wheels/mikemol_webpage-0.1.0+2fd3e2d-py3-none-any.whl" },
     { name = "playwright", specifier = ">=1.63.0" },
     { name = "pytest", specifier = ">=9.1.1" },
     { name = "pyyaml", specifier = ">=6.0" },
