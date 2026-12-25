@@ -89,14 +89,36 @@ found two more, one at a time:
 2. A `json.loads` result bound to `object`: "'object' does not match expected type 'JSON'" (four
    sites).
 
-**Rule: no optional parameter or return types on the Codon path.** No single spelling passes all
-three tools: Codon rejects `X | None` and cannot import `TypeVar` (so no generic `Opt[X]` alias, even
+**Rule: an answer that may be missing is a union of two classes, `A | B`, told apart by
+`isinstance`** (nemik:W3127, measured 2026-12-25; the host's review of nemik:W3123). Codon rejects
+`X | None`, and so does every alias of it: it cannot import `TypeVar` (so no generic `Opt[X]`, even
 behind `if TYPE_CHECKING:`, which Codon does not skip), mypy rejects a bare alias `Opt = Optional`
-("not valid as a type"), and ruff's UP045 refuses `Optional[X]`. So "absent" is a value of the plain
-type. The compile-ready modules already do this, by a named integer sentinel: `NO_TICK = -1`
-(`luthenseries`), `NO_CUTOFF = -1` (`letters`), and now `NO_LIMIT = -1` (`work`: no limit, not a new
-wall-clock limit, and not 0 because `subprocess` reads a timeout of 0 as "expire at once"). `None` appears in them only as an expression, as a `dict.get`
-result (`floorasks`, `luthenseries`), never in a signature.
+("not valid as a type"), and ruff's UP045 refuses `Optional[X]`. But it compiles and runs a union of
+two classes, and mypy and ruff take it as it is. `nemik.pins` is the example: `Counted(commits)` or
+`Uncounted(why)`. The class for the missing answer says why it is missing.
+
+This page used to say that "absent" is a value of the plain type, a named sentinel. It is not: a
+sentinel is the same maybe with nothing to check it, and a reader can take `-1` for a number. On
+2026-12-25 `src/nemik` had 16 named constants equal to -1, in 14 modules (`git grep -E
+"^[A-Z_]+ = -1"`), such as `NO_TICK` (`luthenseries`), `NO_CUTOFF` (`letters`) and `NO_LIMIT`
+(`spawn`).
+
+**What else it refuses that no count here shows.** Each was found behind a module's recorded error, so
+a module that the model puts one wall from compiling can be several away (`hostapply` is):
+
+| construct | the pinned Codon says | what compiles |
+|---|---|---|
+| `X \| None` in a signature or a class's field | unsupported operand type(s) for \|: 'type[int]' and 'Optional[T.8]' | a union of two classes |
+| `frozenset` | name 'frozenset' is not defined | a `set` |
+| `tuple[X, ...]` in a signature | cannot use calls in type signatures | `list[X]` |
+| `class P(NamedTuple)` | reference classes cannot inherit tuple classes | a plain class |
+| a base class narrowed by `isinstance` to a subclass's field | 'Distance' object has no attribute 'n' | the union, or a method that each subclass overrides |
+| `==` on a class whose `__eq__` takes `object` | unsupported operand type(s) for ==: 'Pin' and 'Pin' | `def __eq__[T](self, other: T) -> bool`, as `cards.Card` and `exact` have; `!=` is still refused, so `not a == b` |
+| `A(x) if c else B(y)`, one expression of two classes | 'Measured' does not match expected type 'Unmeasured' | an `if` with two `return`s |
+
+The first four stop an import, so the census sees them once the errors before them are gone. The last
+three stop only a program that calls the code: `letters` has an `__eq__` that takes `object`, and its
+import compiles. An `if __name__ == "__main__":` block makes the census compile the calls too.
 
 **Limit of the `nemik/_typing.py` shim.** Codon compiles a dead `if TYPE_CHECKING:` branch, so the
 shim only works where the guarded imports themselves resolve in Codon (stdlib names, as in `cones`). A
@@ -133,7 +155,9 @@ another repo, the card is named. The chains end at the first wall that no nemik-
 - **staticserve** `http.server`, **witnesses_cli** the `endpoint` import, **index** `weakref`
   (nemik:W1847 carries the release design).
 
-Two negative findings. No entry falls by nemik-only work today (nemik:W2685 holds that reading). And
+Two negative findings. No entry falls by nemik-only work today (nemik:W2685 holds that reading; it no
+longer holds, since `pins` fell on 2026-12-25 by nemik:W3123 with `nemik.spawn` and `nemik.tomlreader`
+in place of the libraries). And
 Codon compiles `json.loads`, so a JSON reading of bands.toml is available where `tomllib` is not.
 
 The waves (W2024) rank by these chains, not by first error: flow behind W2902, score behind W3203
