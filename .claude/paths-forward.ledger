@@ -11824,3 +11824,41 @@
 2026-12-25T07:25:18Z  status W3117 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
 2026-12-25T07:25:20Z  status W2901 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
 2026-12-25T07:28:50Z  status W3031 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T07:31:06Z  status W3031 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T08:01:03Z  status W3117 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T08:01:05Z  status W2901 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T08:01:07Z  status W3123 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T08:01:07Z  status W3125 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T08:01:07Z  status W3126 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T08:01:07Z  status W3127 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T08:01:56Z  interrupt W3129 minted    -         "post-commit rebuilds the checkout's .venv when a commit changes a console script's entry point, not only when a src/nemik file is added, removed or renamed"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3123
+2026-12-25T08:02:04Z  status W3127 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T08:04:38Z  interrupt W3130 minted    -         "commitmentpace drops its exception to the no-maybe-results rule: its four sentinels become unions of two classes"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3128
+2026-12-25T08:04:38Z  interrupt W3131 minted    -         "Nine module-local answers of -1 become unions: ageing, workrows, letters, marks, ratchetseries, rolls, shapedepth, spawn, verify"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3128
+2026-12-25T08:04:38Z  interrupt W3132 minted    -         "Three -1 that leave nemik in a file or a document, NO_HORIZON, NO_TICK and waited_days: ask each reader before changing the form"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3128
+2026-12-25T08:41:54Z  status W2696 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T08:41:58Z  status W2696 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T11:53:26Z  status W3130 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T11:57:14Z  status W3130 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T12:45:53Z  interrupt W3133 minted    -         "nemik-check after one card write takes under 2 s on the host's real queues: shacl and parse are bounded by the queue that changed"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=mtools:W4342
+2026-12-25T12:54:37Z  interrupt W3134 minted    -         "BlockedShape picks a card by its type, so an incremental check stops judging every card of a workstream when one changed"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3133
+2026-12-25T13:06:06Z  interrupt W3135 minted    -         "nemik-check asks mikemol-commit what is in the gate once per repo and run: today 18 asks while it reads the queues and 8 more for the stalled rule, 0.27 s each"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3133
+2026-12-25T13:06:08Z  interrupt W3136 minted    -         "The stalled rule has never judged the host's cards: it looks for the repo github at root/github, and the host's queue is at the root itself"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3133
+2026-12-25T13:06:10Z  interrupt W3137 minted    -         "A cold nemik-check that is killed saves nothing, so under the hook's 60 s limit it stays cold: warm the saved run once, off the prompt path, whenever the rules or the engines change"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3133
+2026-12-25T13:06:34Z  status W2949 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T13:06:38Z  status W3134 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T13:06:41Z  status W3133 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T13:13:02Z  status W3135 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T13:15:07Z  status W3136 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T13:18:59Z  interrupt W3138 minted    -         "Ask the gate of the whole fleet in one process: the survey starts mikemol-commit --in-gate 18 times, about 10 s, until mtools has a mode that answers for every repo"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3135
+2026-12-25T13:19:22Z  status W3135 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T13:19:25Z  status W3138 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T13:19:37Z  status W2787 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T13:26:44Z  interrupt W3139 minted    -         "The survey's gate option is two modes spelled as a string, where only 'mark' means anything: give it a type that can hold only the two"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3135
+2026-12-25T13:26:46Z  interrupt W3140 minted    -         "The web page shows the stalled-card warnings again, read from a file that nemik-check writes, since the server may start no process to work them out"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3135
+2026-12-25T13:27:23Z  status W3139 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T13:27:26Z  status W3140 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T13:39:44Z  status W2787 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T14:31:42Z  status W3130 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T14:31:45Z  status W3127 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T14:32:07Z  status W2902 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
