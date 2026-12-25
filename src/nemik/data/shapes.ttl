@@ -70,9 +70,11 @@ nemik:EdgeIntoDroppedShape a sh:NodeShape ;
     sh:severity sh:Warning ;
     sh:message "edge into a dropped item (stale enables)" .
 
-# A blocked waypoint must say what it is blocked on and whose kind of block it is.
+# A blocked waypoint must say what it is blocked on and whose kind of block it is. It targets the
+# type and not oslc_cm:state (nemik:W3134): an incremental run keeps the state of a workstream's other
+# cards, without their type, for the rules about the workstream, and no card rule may pick those.
 nemik:BlockedShape a sh:NodeShape ;
-    sh:targetSubjectsOf oslc_cm:state ;
+    sh:targetClass oslc_cm:ChangeRequest ;
     sh:or ( [ sh:not [ sh:path oslc_cm:state ; sh:hasValue nemik:Blocked ] ]
             [ sh:and ( [ sh:path nemik:blockedOn ; sh:minCount 1 ]
                        [ sh:path nemik:blockedKind ; sh:minCount 1 ] ) ] ) ;
