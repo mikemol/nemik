@@ -39,7 +39,7 @@ from nemik.check import survey
 from nemik.icswrite import escape, serialize
 from nemik.packaged import files
 from nemik.queuefiles import LEDGER, default_root, workstream_files
-from nemik.say import say, say_raw
+from nemik.say import say, say_raw, write_whole
 from nemik.tomlview import strings, table
 
 if TYPE_CHECKING:
@@ -518,6 +518,4 @@ def main(argv: list[str] | None = None) -> None:
     if args.out is None:
         say_raw(text)
         return
-    tmp = args.out.with_suffix(args.out.suffix + ".tmp")
-    tmp.write_text(text, newline="")
-    tmp.replace(args.out)  # a subscriber never reads a half-written file
+    write_whole(str(args.out), text)  # a subscriber never reads a half-written file

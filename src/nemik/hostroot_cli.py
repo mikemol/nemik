@@ -39,6 +39,7 @@ from nemik.pacerun import (
 )
 from nemik.pacewiden import known_from, short_by_repo, widened_selector
 from nemik.ratchetpace import WINDOW
+from nemik.say import write_whole
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -119,7 +120,9 @@ def with_build(text: str, build: str) -> str:
 
     """
     head, newline, rest = text.partition("\n")
-    return f'{head.removesuffix("}")}, "build": "{build}"}}{newline}{rest}'
+    # nemik:W3100: the brace is taken off outside the f-string, whose braces the pinned Codon counts
+    shorter = head.removesuffix("}")
+    return f'{shorter}, "build": "{build}"}}{newline}{rest}'
 
 
 class _Options(argparse.Namespace):
@@ -195,9 +198,7 @@ def log_document(lines: list[str], as_of: str) -> str:
 def _write(path: Path, text: str) -> None:
     """Write a file whole or not at all, so the server never reads half of it."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_suffix(".tmp")
-    temporary.write_text(text, encoding="utf-8")
-    temporary.replace(path)
+    write_whole(str(path), text)
 
 
 def landings(options: _Options, stamp: str) -> int:

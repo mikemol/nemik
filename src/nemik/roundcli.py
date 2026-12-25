@@ -25,6 +25,7 @@ from nemik.roundof import (
     unranked,
     width,
 )
+from nemik.say import write_whole
 
 RECENT = 10  # landed stacks the capacity looks back over
 # nemik:W1191: no landing file. The landing file is always a Path, never None, because the pinned
@@ -244,9 +245,7 @@ def write_round_file(
         f"T{now.tm_hour:02}:{now.tm_min:02}:{now.tm_sec:02}Z"
     )
     path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_suffix(".tmp")
-    temporary.write_text(round_document(by_repo, landings, stamp), encoding="utf-8")
-    temporary.replace(path)
+    write_whole(str(path), round_document(by_repo, landings, stamp))
 
 
 # nemik:W2407: no working cards. A shared empty list, never changed, because the pinned Codon cannot

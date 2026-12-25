@@ -18,6 +18,7 @@ import json
 from pathlib import Path
 
 from nemik.queuefiles import QUEUE, workstream_files
+from nemik.say import write_whole
 
 FNV_OFFSET = 0xCBF29CE484222325
 FNV_PRIME = 0x100000001B3
@@ -125,9 +126,7 @@ def remember(fresh: str, digest_file: str) -> None:
     """Keep `fresh` in the file `digest_file`, whole or not at all, so a reader never sees half."""
     kept = Path(digest_file)
     kept.parent.mkdir(parents=True, exist_ok=True)
-    temporary = kept.with_suffix(".tmp")
-    temporary.write_text(fresh + "\n", encoding="utf-8")
-    temporary.replace(kept)
+    write_whole(digest_file, fresh + "\n")
 
 
 def inside(round_file: str, digest_file: str) -> bool:
