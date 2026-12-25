@@ -19,7 +19,7 @@ from datetime import datetime
 from nemik._typing import TYPE_CHECKING
 from nemik.adapter import NEMIK, OSLC_CM
 from nemik.blocks import ref
-from nemik.history import citing_epochs, land_interval
+from nemik.history import Cited, HistoryUnread, cited_epochs, land_interval
 from nemik.shims.work_cli import in_gate
 
 if TYPE_CHECKING:
@@ -96,6 +96,7 @@ def findings(root: Path, merged: Graph, now: int) -> dict[str, list[tuple[str, s
     found: dict[str, list[tuple[str, str]]] = {}
     intervals: dict[str, int | None] = {}
     gated: dict[str, set[str]] = {}
+    logs: dict[str, Cited | HistoryUnread] = {}
     for node in merged.subjects(OSLC_CM.state, NEMIK.Working):
         stamp = merged.value(node, NEMIK.lastWorked)
         repo, _, symbol = ref(node).partition(":")
@@ -104,14 +105,15 @@ def findings(root: Path, merged: Graph, now: int) -> dict[str, list[tuple[str, s
         if repo not in intervals:
             intervals[repo] = land_interval(root / repo)
             gated[repo] = in_gate(root / repo)
-        if symbol in gated[repo]:
+            logs[repo] = cited_epochs(root / repo)
+        log = logs[repo]
+        if symbol in gated[repo] or isinstance(log, HistoryUnread):
             continue
         interval = intervals[repo]
-        cites = citing_epochs(root / repo, symbol)
-        if interval is None or interval < MIN_INTERVAL or cites is None:
+        if interval is None or interval < MIN_INTERVAL:
             continue
         worked = int(datetime.fromisoformat(str(stamp)).timestamp())
-        said = verdict(now, worked, cites, interval)
+        said = verdict(now, worked, log.epochs.get(symbol, []), interval)
         if said != "ok":
             found.setdefault(repo, []).append(
                 (symbol, text(said, now - worked, interval))

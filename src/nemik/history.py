@@ -703,23 +703,54 @@ def close_rate(repo: Path, since: str, days: int) -> float | None:
     return len(diff(start, head).closed) / days
 
 
-def citing_epochs(repo: Path, symbol: str) -> list[int] | None:
-    """List when commits cited a card, newest first (nemik:W616).
+CITES = "Waypoint: "  # how a message's line that names a card starts
+
+
+class Cited:
+    """The commits that cite each card of a repo whose log was read."""
+
+    epochs: dict[str, list[int]]
+
+    def __init__(self, epochs: dict[str, list[int]]) -> None:
+        """Hold each cited symbol's commit times, newest first."""
+        self.epochs = epochs
+
+
+class HistoryUnread:
+    """A repo whose log git could not give, which is not a repo where no commit cites a card."""
+
+    why: str
+
+    def __init__(self, why: str) -> None:
+        """Hold what stopped the read."""
+        self.why = why
+
+
+def cited_epochs(repo: Path) -> Cited | HistoryUnread:
+    """List when commits cited each card of a repo, from one read of its log (nemik:W616, W2949).
+
+    One `git log` a card cost nemik-check 321 processes and 19 s of wall time on 2026-12-25, which
+    its own CPU time did not show; one a repo costs 8 and 1.4 s.
 
     Args:
         repo: The repo's working directory.
-        symbol: The card's symbol, as a `Waypoint: W<n>` trailer names it.
 
     Returns:
-        The commit times in epoch seconds (the newest 200), or None without readable git history.
+        Cited, with the times in epoch seconds, newest first, of the commits whose message names a
+        symbol in a whole `Waypoint: <symbol>` line; HistoryUnread when git gave no log.
 
     """
-    out = _git(
-        repo, "log", "-E", f"--grep=^Waypoint: {symbol}$", "--format=%ct", "-n", "200"
-    )
+    out = _git(repo, "log", "-E", f"--grep=^{CITES}", "--format=%x1e%ct%n%B")
     if out is None:
-        return None
-    return [int(word) for word in out.split() if word.isdigit()]
+        return HistoryUnread(f"git gave no log for {repo}")
+    found: dict[str, list[int]] = {}
+    for entry in out.split("\x1e")[1:]:
+        epoch, *message = entry.split("\n")
+        for symbol in {
+            line.removeprefix(CITES) for line in message if line.startswith(CITES)
+        }:
+            found.setdefault(symbol, []).append(int(epoch))
+    return Cited(found)
 
 
 def land_interval(repo: Path) -> int | None:

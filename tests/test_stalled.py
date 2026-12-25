@@ -7,6 +7,7 @@ from datetime import UTC, datetime
 from typing import TYPE_CHECKING
 
 import pytest
+from mikemol.procrun.proc import capture
 
 from nemik import history, stalled
 from nemik.adapter import queue_graph
@@ -33,7 +34,7 @@ def _held(module: ModuleType, name: str) -> object:
 def test_the_two_names_the_tests_replace_are_historys_own() -> None:
     """The tests below replace them on nemik.stalled, so this ties that name to the real reader."""
     assert _held(stalled, "land_interval") is history.land_interval
-    assert _held(stalled, "citing_epochs") is history.citing_epochs
+    assert _held(stalled, "cited_epochs") is history.cited_epochs
 
 
 HOUR = 3600
@@ -58,33 +59,40 @@ def test_stale_with_commits_landing_is_invisible() -> None:
     assert verdict(NOW, worked, [worked + 60], INTERVAL) == "invisible"
 
 
-def _queue(tmp_path: Path, stamp: str, vector: str = "WV:1/R:H") -> Graph:
-    """Read a queue whose W1 is working since a stamp.
+def _queue(
+    tmp_path: Path, stamp: str, vector: str = "WV:1/R:H", count: int = 1
+) -> Graph:
+    """Read a queue whose W1, and as many more as asked, are working since a stamp.
 
     Args:
         tmp_path: A scratch directory.
-        stamp: The card's last_worked time.
-        vector: The card's vector; empty for a card that carries none.
+        stamp: Each card's last_worked time.
+        vector: Each card's vector; empty for cards that carry none.
+        count: How many cards there are, W1 first.
 
     Returns:
         The queue's graph.
 
     """
     residue: list[str] = []
-    card: dict[str, object] = {
-        "symbol": "W1",
-        "title": "t",
-        "status": "working",
-        "last_worked": stamp,
-    }
+    cards: list[dict[str, object]] = [
+        {
+            "symbol": f"W{at + 1}",
+            "title": "t",
+            "status": "working",
+            "last_worked": stamp,
+        }
+        for at in range(count)
+    ]
     if vector:
-        card["vector"] = vector
+        for card in cards:
+            card["vector"] = vector
     state: dict[str, object] = {
         "version": 1,
         "project_root": "/a",
-        "counter": 1,
+        "counter": count,
         "residue": residue,
-        "waypoints": [card],
+        "waypoints": cards,
     }
     path = tmp_path / "a.json"
     path.write_text(json.dumps(state), encoding="utf-8")
@@ -105,19 +113,18 @@ def _interval(repo: Path) -> int | None:
     return INTERVAL
 
 
-def _uncited(repo: Path, symbol: str) -> list[int] | None:
-    """Answer that no commit cites the card.
+def _uncited(repo: Path) -> history.Cited:
+    """Answer a log that was read and cites no card.
 
     Args:
         repo: The repo's directory, unused.
-        symbol: The card's symbol, unused.
 
     Returns:
-        An empty list.
+        No commit of any card.
 
     """
-    del repo, symbol
-    return []
+    del repo
+    return history.Cited({})
 
 
 def _no_gate(repo: Path) -> set[str]:
@@ -153,7 +160,7 @@ def test_the_finding_names_the_card_and_its_remedy(
 ) -> None:
     """A card last worked ten hours before now, uncited, draws the stalled warning for repo a."""
     monkeypatch.setattr(stalled, "land_interval", _interval)
-    monkeypatch.setattr(stalled, "citing_epochs", _uncited)
+    monkeypatch.setattr(stalled, "cited_epochs", _uncited)
     monkeypatch.setattr(stalled, "in_gate", _no_gate)
     merged = _queue(tmp_path, "2026-10-17T00:00:00Z")
     now = int(datetime(2026, 10, 17, 10, tzinfo=UTC).timestamp())
@@ -181,7 +188,7 @@ def test_a_land_interval_under_the_floor_judges_nothing(
 ) -> None:
     """A zero interval would make every working card stale, so the shape skips the repo."""
     monkeypatch.setattr(stalled, "land_interval", _zero_interval)
-    monkeypatch.setattr(stalled, "citing_epochs", _uncited)
+    monkeypatch.setattr(stalled, "cited_epochs", _uncited)
     monkeypatch.setattr(stalled, "in_gate", _no_gate)
     merged = _queue(tmp_path, "2026-10-17T09:59:00Z")
     now = int(datetime(2026, 10, 17, 10, tzinfo=UTC).timestamp())
@@ -193,11 +200,89 @@ def test_a_card_in_the_commit_gate_is_never_called_stalled(
 ) -> None:
     """The same stale card, with a gating stack that names it, draws nothing."""
     monkeypatch.setattr(stalled, "land_interval", _interval)
-    monkeypatch.setattr(stalled, "citing_epochs", _uncited)
+    monkeypatch.setattr(stalled, "cited_epochs", _uncited)
     monkeypatch.setattr(stalled, "in_gate", _gating_w1)
     merged = _queue(tmp_path, "2026-10-17T00:00:00Z")
     now = int(datetime(2026, 10, 17, 10, tzinfo=UTC).timestamp())
     assert findings(tmp_path, merged, now) == {}
+
+
+def test_a_log_that_could_not_be_read_calls_no_card_stalled(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """The interval is known and the real git log fails, there being no repo; the card is stale."""
+    monkeypatch.setattr(stalled, "land_interval", _interval)
+    monkeypatch.setattr(stalled, "in_gate", _no_gate)
+    merged = _queue(tmp_path, "2026-10-17T00:00:00Z")
+    now = int(datetime(2026, 10, 17, 10, tzinfo=UTC).timestamp())
+    assert findings(tmp_path, merged, now) == {}
+
+
+def test_a_repos_log_is_read_once_however_many_cards_are_working(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """nemik:W2949: a read a card was 321 processes a check, and 19 s of waiting."""
+    reads: list[Path] = []
+
+    def counted(repo: Path) -> history.Cited:
+        reads.append(repo)
+        return history.Cited({})
+
+    monkeypatch.setattr(stalled, "land_interval", _interval)
+    monkeypatch.setattr(stalled, "cited_epochs", counted)
+    monkeypatch.setattr(stalled, "in_gate", _no_gate)
+    merged = _queue(tmp_path, "2026-10-17T00:00:00Z", count=3)
+    now = int(datetime(2026, 10, 17, 10, tzinfo=UTC).timestamp())
+    rows = findings(tmp_path, merged, now)
+    assert sorted(symbol for symbol, _ in rows["a"]) == ["W1", "W2", "W3"]
+    assert reads == [tmp_path / "a"]
+
+
+def _commit(repo: Path, epoch: int, message: str) -> None:
+    """Commit an empty change at a given time.
+
+    Args:
+        repo: The repository.
+        epoch: The commit's time, in epoch seconds.
+        message: The commit's message.
+
+    """
+    env = {
+        "PATH": "/usr/bin:/bin",
+        "GIT_COMMITTER_DATE": f"{epoch} +0000",
+        "GIT_AUTHOR_DATE": f"{epoch} +0000",
+    }
+    who = ["-c", "user.name=t", "-c", "user.email=t@example.com"]
+    what = ["commit", "-q", "--allow-empty", "-m", message]
+    assert capture(["git", "-C", str(repo), *who, *what], env=env).returncode == 0
+
+
+def test_a_log_is_indexed_by_the_whole_lines_that_name_a_card(tmp_path: Path) -> None:
+    """A commit counts once for each card it names; a mention inside a line names none."""
+    assert capture(["git", "init", "-q", str(tmp_path)]).returncode == 0
+    _commit(tmp_path, NOW, "one\n\nWaypoint: W1")
+    _commit(tmp_path, NOW + 1, "both\n\nWaypoint: W1\nWaypoint: W2\nWaypoint: W1")
+    _commit(tmp_path, NOW + 2, "a longer symbol\n\nWaypoint: W11\n\nand more text")
+    _commit(tmp_path, NOW + 3, "a mention\n\nsee Waypoint: W1 above")
+    log = history.cited_epochs(tmp_path)
+    assert isinstance(log, history.Cited)
+    assert log.epochs == {"W1": [NOW + 1, NOW], "W2": [NOW + 1], "W11": [NOW + 2]}
+
+
+def test_a_log_that_cites_no_card_was_still_read(tmp_path: Path) -> None:
+    """MUTANT: read as unread, a repo whose cards nobody cites would never be warned."""
+    assert capture(["git", "init", "-q", str(tmp_path)]).returncode == 0
+    _commit(tmp_path, NOW, "no card")
+    log = history.cited_epochs(tmp_path)
+    assert isinstance(log, history.Cited)
+    assert log.epochs == {}
+
+
+def test_a_directory_without_history_is_unread_and_says_so(tmp_path: Path) -> None:
+    """No repository is no log: never an error, and never a log that cites no card."""
+    log = history.cited_epochs(tmp_path / "absent")
+    assert isinstance(log, history.HistoryUnread)
+    assert str(tmp_path / "absent") in log.why
 
 
 def test_a_working_card_with_no_vector_is_named(tmp_path: Path) -> None:
@@ -217,7 +302,7 @@ def test_the_survey_findings_carry_the_unvectored_card(
 ) -> None:
     """findings() is what nemik-check files, so the unvectored card must be in it, once."""
     monkeypatch.setattr(stalled, "land_interval", _interval)
-    monkeypatch.setattr(stalled, "citing_epochs", _uncited)
+    monkeypatch.setattr(stalled, "cited_epochs", _uncited)
     monkeypatch.setattr(stalled, "in_gate", _no_gate)
     merged = _queue(tmp_path, "2026-10-17T09:59:00Z", vector="")
     now = int(datetime(2026, 10, 17, 10, tzinfo=UTC).timestamp())
