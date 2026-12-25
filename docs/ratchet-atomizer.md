@@ -45,18 +45,26 @@ paid down. A dry run on nemik's 952 entries on 2026-12-24 planned 230 such leave
   writes it, through the repo's own paths-forward writer and never the file, and never through a
   sibling's queue.
 
-Idempotent by title. A title is a function of the key and its rules alone (ratchet, key, the sorted
-rules), so a second run
-finds each card again, writes its manifest and blockers again, and creates none. A partial run is
-finished by running it again.
+Idempotent by ratchet and key, which the apply step records on each card. A second run finds each card
+again, writes its title, manifest and blockers again, and creates none. A partial run is finished by
+running it again.
 
 ## Close: derived, never by hand
 
 A leaf closes when its key has left the census, that is when every rule or mode it listed is gone.
-The open set is derived from the ratchet file; the cards of keys that are gone are closed through
-the writer. A check warns on a leaf closed by hand
-while its row is still in the census (nemik:W1995). This is the half that stops a card claiming a
-fall the ratchet does not show.
+`settle` derives this (nemik:W1995): given the rows, the ratchets the census read and the leaf cards
+held, it names the open cards to close and the cards that were closed while their key is still owed.
+This is the half that stops a card claiming a fall the ratchet does not show.
+
+- A leaf is matched by its ratchet and key, never by its title. The title lists the rules owed, so it
+  changes when one of two is paid, and it is cut at the writer's limit, so two long keys can share
+  one. A spec carries the ratchet and the key. The apply step must record both on the card, find the
+  card again by them and rewrite its title, or it would mint a second card for the key. The plan
+  refuses two keys of a ratchet that would share a title.
+- A ratchet the census could not read has no rows either. Its silence closes nothing.
+
+Not built: closing the cards through the writer, and the nemik-check warning, which wait for the
+apply step, since no leaf card exists before it.
 
 ## Grouping
 
@@ -64,6 +72,10 @@ Where the ratchet's rows are Python modules and an import graph exists, the leav
 the leaves of the modules it imports, as the hierarchy mode already does for Codon
 (`tools/codon_closure.py` own_row deps), so the flow's downstream weight finds the levers (nemik:W1996).
 A ratchet with no graph gets its leaves under its umbrella only.
+
+`grouped` does this over a plan, given each file's direct imports as data. A leaf waits on the nearest
+files with a card, going past a file that has none. Files that import each other in a loop do not wait
+on each other, or neither card could ever start.
 
 ## Counts and caveats (read-only, from the published pace of 2026-11-06T00:47:24Z, 106 rows)
 
