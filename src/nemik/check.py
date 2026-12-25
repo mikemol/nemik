@@ -1971,7 +1971,7 @@ def wake_main(argv: list[str] | None = None, g: Graph | None = None) -> None:
     if g is None:
         g = Graph()
         if not args.series_only:
-            for _, qg, _ in survey(args.root):
+            for _, qg, _ in survey(args.root, check=False):
                 if qg is not None:
                     g += qg
     wake_report(args, g)
@@ -2011,7 +2011,7 @@ def critical_main(argv: list[str] | None = None, g: Graph | None = None) -> None
     args = critical_args(argv, default_root())
     if g is None:
         g = Graph()
-        for _, qg, _ in survey(args.root):
+        for _, qg, _ in survey(args.root, check=False):
             if qg is not None:
                 g += qg
     critical_report(g, args)

@@ -533,7 +533,7 @@ def days_main(argv: list[str] | None = None, g: Graph | None = None) -> None:
         return
     if g is None:
         g = Graph()
-        for _, qg, _ in survey(args.root):
+        for _, qg, _ in survey(args.root, check=False):
             if qg is not None:
                 g += qg
     occs, stats = _export(args.days, args.helper, cols, cals)

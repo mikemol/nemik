@@ -196,7 +196,7 @@ def main(argv: list[str] | None = None, g: Graph | None = None) -> None:
     drifting: bool = args.drift
     if g is None:
         g = Graph()
-        for _, queue, _ in survey(root):
+        for _, queue, _ in survey(root, check=False):
             if queue is not None:
                 g += queue
     if drifting:

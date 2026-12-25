@@ -154,7 +154,7 @@ def main(argv: list[str] | None = None, g: Graph | None = None) -> None:
     args = ap.parse_args(argv, namespace=Opts())
     if g is None:
         g = Graph()
-        for _, qg, _ in survey(args.root):
+        for _, qg, _ in survey(args.root, check=False):
             if qg is not None:
                 g += qg
     found = overlaps(g, cross=args.cross)

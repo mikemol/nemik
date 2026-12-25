@@ -124,7 +124,7 @@ def main(argv: list[str] | None = None, g: Graph | None = None) -> None:
         return
     if g is None:
         g = Graph()
-        for _, qg, _ in survey(args.root):
+        for _, qg, _ in survey(args.root, check=False):
             if qg is not None:
                 g += qg
     blocks = [
@@ -225,7 +225,7 @@ def operator_main(argv: list[str] | None = None, g: Graph | None = None) -> None
     root = Path(args.root)
     if g is None:
         g = Graph()
-        for _, qg, _ in survey(root):
+        for _, qg, _ in survey(root, check=False):
             if qg is not None:
                 g += qg
         for repo, path in workstream_files(root, LEDGER):

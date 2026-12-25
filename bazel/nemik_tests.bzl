@@ -554,6 +554,7 @@ TESTS_PY = [
     "tests/test_sudo_shaped_cli.py",
     "tests/test_sudo_shaped_witness.py",
     "tests/test_supersedes_incremental.py",
+    "tests/test_survey_unchecked.py",
     "tests/test_svgexport.py",
     "tests/test_sweep.py",
     "tests/test_terraform_iri.py",
