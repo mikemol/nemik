@@ -77,6 +77,48 @@ def test_the_gate_checks_shell_files_and_stray_code() -> None:
     assert "git ls-files" in code
 
 
+# stands in for tools/gate_facts.sh, called with the gate's worktree: it says how it finds the
+# lock and whether it sees the gate's marker, starts a process that only the test ends, and stops
+FACTS = """#!/bin/sh
+flock -n "$1.lock" true && echo free > "$1.during" || echo held > "$1.during"
+echo "${GATE_LOCKED-unset}" > "$1.marker"
+setsid --fork sh -c 'echo $$ > "$0.child"; exec sleep infinity' "$1" > /dev/null 2>&1
+until [ -s "$1.child" ]; do sleep 0.05; done
+exit 1
+"""
+
+
+def test_the_gates_lock_ends_with_the_gate_whatever_it_started(tmp_path: Path) -> None:
+    """nemik:W3144: bazel's server outlives the gate, and one that held the lock stalled the next.
+
+    The real script runs over a small repo whose tools/gate_facts.sh is FACTS. The process it starts
+    lives until the check of the lock is done, so no load on the host changes the answer.
+    MUTANTS: a lock on a descriptor of the script's own is still held after it; and a marker that a
+    gate's children see would let a gate started by one of them skip the lock.
+    """
+    repo, wt = tmp_path / "repo", tmp_path / "wt"
+    (repo / "tools").mkdir(parents=True)
+    (repo / "tools" / "gate_facts.sh").write_text(FACTS, encoding="utf-8")
+    who = ["-c", "user.name=t", "-c", "user.email=t@example.com"]
+    for args in (["init", "-q"], ["add", "-A"], [*who, "commit", "-q", "-m", "x"]):
+        assert capture(["git", "-C", str(repo), *args]).returncode == 0
+    env = {"PATH": "/usr/bin:/bin", "MIKEMOL_REAL_ROOT": str(repo), "GATE_WT": str(wt)}
+    run = capture(["bash", str(SCRIPT)], env=env, cwd=repo)
+    child = tmp_path / "wt.child"
+    assert child.is_file(), run.stderr
+    pid = child.read_text(encoding="utf-8").strip()
+    try:
+        alive = capture(["kill", "-0", pid])
+        after = capture(["flock", "-n", str(tmp_path / "wt.lock"), "true"])
+    finally:
+        ended = capture(["kill", pid])
+    assert run.returncode == 1, run.stderr
+    assert (alive.returncode, ended.returncode) == (0, 0), "nothing outlived the gate"
+    assert after.returncode == 0, "a process the gate started still holds its lock"
+    assert (tmp_path / "wt.during").read_text(encoding="utf-8") == "held\n"
+    assert (tmp_path / "wt.marker").read_text(encoding="utf-8") == "unset\n"
+
+
 def test_the_suite_covers_every_test_target() -> None:
     """The suite covers every test target."""
     build = (ROOT / "BUILD.bazel").read_text()

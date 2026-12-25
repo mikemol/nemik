@@ -15,6 +15,14 @@ set -o pipefail
 real_root="${MIKEMOL_REAL_ROOT:-$(git rev-parse --show-toplevel)}" || exit 1
 wt="${GATE_WT:-$(dirname "$real_root")/.nemik-gate-wt}"
 
+# One gate at a time in the shared worktree. nemik:W3144: flock holds the lock around the whole script and
+# --close keeps it from every child: bazel starts a server that outlives the gate, and a server that
+# inherited the lock kept the next gate waiting until it quit (mtools:W2367 met the same on 2026-11-08).
+if [ "${GATE_LOCKED:-}" != "$wt.lock" ]; then
+    GATE_LOCKED="$wt.lock" exec flock --close "$wt.lock" bash "$0" "$@"
+fi
+unset GATE_LOCKED # it says that this process has the lock, so nothing this gate starts may see it
+
 # Under a hook git exports its repo env, GIT_INDEX_FILE relative to the checkout. That index is the
 # one to gate (under `git commit <paths>` it is a temporary index), so capture it, then clear git's
 # env so the worktree's calls see their own repository.
@@ -26,10 +34,6 @@ else
     case "$idx" in /*) ;; *) idx="$real_root/$idx" ;; esac
 fi
 unset GIT_INDEX_FILE GIT_DIR GIT_WORK_TREE GIT_PREFIX GIT_OBJECT_DIRECTORY
-
-# One gate at a time in the shared worktree.
-exec 9>"$wt.lock" || exit 1
-flock 9 || exit 1
 
 if [ ! -e "$wt/.git" ]; then
     git -C "$real_root" worktree add --detach "$wt" HEAD >/dev/null || exit 1
