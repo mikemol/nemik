@@ -8,6 +8,7 @@ from rdflib import Graph, Literal, URIRef
 from nemik import rank
 from nemik.adapter import NEMIK, OSLC_CM, STATE, waypoint_uri, workstream_uri
 from nemik.rank import NotRankedError, require_ranked
+from nemik.roundof import round_of, unranked
 from nemik.score import load_weights
 
 REPO = "a"
@@ -145,7 +146,23 @@ def test_the_verdict_agrees_with_rank_for_every_card(
     """A card is in `rank`'s list exactly when `require_ranked` returns."""
     g = _fixture()
     _card(g, "W8", "working")
+    _card(g, "W10", "working", ("W2",))
     listed = {r["symbol"] for r in rank.rank(g, REPO, load_weights(), options=options)}
-    for sym in ("W1", "W2", "W3", "W4", "W8"):
+    for sym in ("W1", "W2", "W3", "W4", "W8", "W10"):
         said = _listed(g, sym, with_working=options.with_working)
         assert said == (sym in listed), sym
+
+
+def test_a_card_being_worked_is_in_the_round_whatever_is_open_under_it() -> None:
+    """nemik:W3142 (luthen-observability:W4419): left out, its landing reads as off-round.
+
+    The control is W1, a ready umbrella over the same open card, which stays out.
+    """
+    g = _fixture()
+    _card(g, "W10", "working", ("W2",))
+    options = rank.RankOptions(with_working=True)
+    rows = rank.rank(g, REPO, load_weights(), options=options)
+    ranked = [(str(r["symbol"]), "0") for r in rows]
+    assert unranked(["W10"], ranked) == []
+    assert [symbol for symbol, _, _ in round_of(ranked, 1, ["W10"])] == ["W10"]
+    assert "W1" not in {symbol for symbol, _ in ranked}

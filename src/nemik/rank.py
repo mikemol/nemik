@@ -612,8 +612,8 @@ class NotRankedError(Exception):
 def require_ranked(g: Graph, n: Node, *, with_working: bool = False) -> None:
     """Return when `rank` lists the waypoint, and raise when it does not (nemik:W2321).
 
-    It applies the two tests `_rows` applies, so a reader of `--item` need not chase the weights:
-    a card is listed when it is ready (or working, when asked) and is not an umbrella.
+    It applies the tests `_rows` applies, so a reader of `--item` need not chase the weights: a card
+    is listed when it is ready and is not an umbrella, or when it is being worked and that is asked.
     tests/test_rank_item.py checks this against `rank` for every card of a fixture.
 
     Raises:
@@ -621,10 +621,9 @@ def require_ranked(g: Graph, n: Node, *, with_working: bool = False) -> None:
             umbrella the open cards that feed it and the leaves ranked in its place.
 
     """
-    listed = (n, OSLC_CM.state, NEMIK.Ready) in g or (
-        with_working and (n, OSLC_CM.state, NEMIK.Working) in g
-    )
-    if not listed:
+    if with_working and (n, OSLC_CM.state, NEMIK.Working) in g:
+        return
+    if (n, OSLC_CM.state, NEMIK.Ready) not in g:
         state = _state_name(g, n).lower() or "stateless"
         msg = f"it is {state}, and only ready cards are ranked"
         raise NotRankedError(msg)
@@ -652,7 +651,9 @@ def _rows(
     `with_working` (nemik:W1059) adds the cards in state working, each by its own salience: a
     round holds the work in progress, so a card being worked is never outside it for that.
 
-    Umbrellas are left out: their open children are what can be worked (nemik:W74). When the
+    Umbrellas are left out: their open children are what can be worked (nemik:W74). One in state
+    working is not, when the working are asked for: someone is on it, whatever is open under it, and
+    leaving it out makes its landing read as off-round (nemik:W3142). When the
     composition declares `weight = "flow"` (nemik:W241), the `weight` objective is the flow model's
     exact salience for this repo, solved once for all its ready cards.
 
@@ -668,11 +669,8 @@ def _rows(
         (
             n
             for n in g.subjects(NEMIK.workstream, ws)
-            if (
-                (n, OSLC_CM.state, NEMIK.Ready) in g
-                or (with_working and (n, OSLC_CM.state, NEMIK.Working) in g)
-            )
-            and not is_umbrella(g, n)
+            if (with_working and (n, OSLC_CM.state, NEMIK.Working) in g)
+            or ((n, OSLC_CM.state, NEMIK.Ready) in g and not is_umbrella(g, n))
         ),
         key=str,
     )

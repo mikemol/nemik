@@ -11862,3 +11862,28 @@
 2026-12-25T14:31:42Z  status W3130 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
 2026-12-25T14:31:45Z  status W3127 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
 2026-12-25T14:32:07Z  status W2902 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T14:40:40Z  status W2957 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T14:56:02Z  interrupt W3141 minted    -         "Reading the fleet's committed queue history holds 4.8 GB, and 9.9 GB at its peak when the slim cache is cold: history keeps every version of every queue for the life of the process"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W2957
+2026-12-25T14:59:11Z  status W2915 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T14:59:30Z  status W2928 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T14:59:41Z  status W2933 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T14:59:53Z  status W2943 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T15:00:05Z  status W3050 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T15:00:15Z  status W3061 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T15:00:25Z  status W3063 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T15:01:07Z  status W3087 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T15:15:07Z  status W3130 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T15:15:09Z  status W3127 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T15:17:09Z  interrupt W3142 minted    -         "A card being worked is in its repo's round even when an open card enables it: rank._rows and require_ranked leave a working umbrella out, against roundof's own rule (luthen-observability:W4419)"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=luthen-observability:W4419
+2026-12-25T15:21:42Z  status W3142 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T15:28:04Z  status W2957 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T15:32:46Z  interrupt W3143 minted    -         "A queue nemik cannot read, or of another major version, is unreadable to every reader and never an empty queue: nine raw readers answer empty today, and none reads the version"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=mtools:W3107
+2026-12-25T15:33:00Z  status W3143 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T15:46:22Z  status W3141 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T15:54:32Z  status W3141 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T18:59:39Z  status W2949 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T18:59:41Z  status W3134 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T18:59:43Z  status W3142 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T19:00:37Z  status W2923 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T19:16:29Z  status W2927 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T19:18:26Z  interrupt W3144 minted    -         "tools/gate_staged.sh hands its lock to the bazel server it starts, so the lock outlives the gate and the next gate waits on an idle server: take it with flock --close, so no child ever holds it"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W2949

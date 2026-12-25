@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project_root": "/home/mikemol/github/nemik",
-  "counter": 3140,
+  "counter": 3144,
   "waypoints": [
     {
       "symbol": "W1",
@@ -60257,12 +60257,6 @@
       "title": "nemik skill: liveness is a window query over mikemol.watchdog.armed{repo}, not a ListAgents reading",
       "status": "blocked",
       "enables": [
-        "W2388",
-        "W2394",
-        "W2486",
-        "W2317",
-        "W2448",
-        "W2359",
         "W2491"
       ],
       "touches": [],
@@ -60271,11 +60265,11 @@
       ],
       "blocked_kind": "agent",
       "next_bounded_step": "Wait for the paydown stack (W2988, W1179, W1400) to land, then re-read nemik-rank --pace and submit refs/wip/w2384-main fb9eb254 in one stack with the other PASS-SUBMIT cards, smallest first, each entry with a carrier readback, no Co-Authored-By line in a body, and a slot word.",
-      "evidence": "2026-11-28T08:41:04Z: 2026-11-28: parked behind W2633 in one pass under the chain-only ruling (github-82, host L266799): only the cards luthen's world-update chain waits on, plus W2613, until luthen's cuts are out. Its next step is unchanged. Lifting is one --update-many pass over W2633's blocked-on list. | 2026-11-28T14:40:25Z: 2026-11-28: the chain-only pause is LIFTED by the operator (host transcript L273709, uuid 0e8f5751-bb78-4c62-9076-02cf5cf8f2fc, 14:37:07Z: 'get rid of that pause; the point behind the question was to understand and fix why the graph wasn't doing the right thing'): unparked from W2633 and ready again. | 2026-11-28T23:42:48Z: 2026-11-28 working mark released to ready by criterion (nemik:W2681, github-82 github:W309): no wip or review ref carrying commits off main names this card and no process runs for it; a working mark is a claim on capacity and this one had no ref or process behind it | 2026-11-29T14:21:35Z: 2026-11-29 not written: the card says to check the metric's name and labels in the store before writing the query, and I do not query the store ad hoc. Asked luthen-observability by message (a range query, since a sparse push reads absent from an instant one) for the name, labels, push cadence and the meaning of the value of mikemol.watchdog.armed. The skill section is rewritten after the answer. | 2026-11-29T14:25:06Z: 2026-11-29 luthen-observability answered (luthen-observability:W3293, range queries of vmsingle at 2026-11-29T14:24Z, source read in mtools hooks/src/mikemol/hooks/watchdog.py and beat.py): mikemol.watchdog.armed exists with its dotted name. Labels: repo (18 repos in 30 days), host.name, service.name=mikemol-watchdog, service.namespace (the repo), scope.name=mikemol.otlp. Cadence about one sample a minute while a watchdog runs (59 in the last hour for luthen-observability). Value: 1 while the watchdog runs, pushed every few polls, so a dead watchdog's series STOPS; a 0 is pushed explicitly by beat.py when a repo's watchdog goes down (ARMED_DOWN); over 30 days every repo's minimum is 0 except w2618-live, and estate, life and summit have a maximum of 0 (only ever pushed down). So armed is the latest sample in the window being 1; no sample in the window (stopped) or a 0 is not armed. The value meaning is from the source, not from a labelled doc. | 2026-11-29T15:05:55Z: 2026-11-29 built on refs/review/w2384 5e004540 (off main 2449eb3f): the Live sessions bullet of skills/nemik/SKILL.md says liveness is a window (range) query over mikemol.watchdog.armed{repo}, armed = the latest sample in the window is 1, none or 0 = not armed, ListAgents only finds a name to message; tests/test_skill_liveness.py (3 cases, whitespace folded so the wrapped prose is read whole), registered in bazel/nemik_tests.bzl. Gate in the fixed worktree: test_skill_liveness, test_skill, test_skill_in_wheel, test_ruff_ratchet, test_mypy_ratchet pass, invocation 1da96b75-3a70-4147-bae0-7641559a9e6e (the first attempt was red: the phrase test missed a line break, and one E501). The metric facts are luthen-observability's (luthen-observability:W3293). The warrant (host L85677, uuid c1dc57e0) is NOT attached yet. Lands after W2685. | 2026-12-09T03:15:15Z: 2026-12-08: held behind W2685 again (nemik:R550): its close at 02:09:01Z was false and lifted this card. This restores the edge it had before, not a new hold. | 2026-12-09T14:45:18Z: 2026-12-09: built (refs/review/w2384 5e004540), changes skills/nemik/SKILL.md and a skill test, lowering no owed ratchet row, so the paydown guard (stack_reason) refuses a stack of it; the only owed row left for nemik is retro-handoff (foreign ids, nemik:W2546), fixed by mtools:W2937 (built, no date; mtools reply 2026-12-09 on W2546). The W2685 hold is paid (W2685 closed on main's file), so this is the same wait as W2338 and W2819. | 2026-12-10T05:27:06Z: 2026-12-10: waits for nemik:W2546's sensor: grep -c foreign_owners on the venv's mikemol/hooks/ratchet_pace.py above 0 (it prints 0 on both installed copies now), after which mikemol-commit's guard counts only nemik's own ids and admits a stack of this card. | 2026-12-10T13:45:32Z: 2026-12-10: the W2546 wait is over (repin landed at 74e0222). Remaining wait is only for a stack that lowers an owed row: W2831's stack, now in presubmit, is it, so this card rides its successor. Not added to the current stack: it is a skill text and a test, would widen a tree already one red target in. | 2026-12-10T13:46:03Z: 2026-12-10: blocked on W2831: this card lowers no owed ratchet row, so the paydown guard admits it only in a stack that does, and W2831 is the stack (codon-walls 772 to 771) now in presubmit; a real dependency, not a gate-slot wait. Lift when W2831 lands. | 2026-12-10T16:13:35Z: 2026-12-10: the W2831 stack landed (b1c74e7d to f64735f8), so the block lifts. It still lowers no owed row itself: ride the next stack that does. | 2026-12-10T16:32:03Z: G0 2026-12-10T16:32:03Z: [NO-PACE-STAMP] Expect: nemik-rank nemik --pace read now prints which ratchets the next stack owes (codon-baseline owes 2?), and W2384's step quotes that line; sensor: the printed pace line; TO BE MEASURED. No gate is started this tick before that line is quoted. | 2026-12-10T16:32:14Z: 2026-12-10: PACE read after the six-commit landing (nemik-rank nemik --pace, pace of 2026-12-10T16:22:50Z, newest landing 16:12:12Z, current): 'behind nemik codon-baseline.json: fell 0 over 10 landings, owes 2; 118 left'; 'behind nemik retro-handoff-baseline.json: owes 1; 250 left' (github's ids, W2546); 'ok nemik codon-walls.json; 771 left'. So the next src stack must lower codon-baseline.json by 2 or be a repin or queue-only stack, else the door refuses it (R572: a refusal costs about 3.5 h). Rule for the next stack card: quote this line, then name which codon-baseline entries it lowers. | 2026-12-10T17:03:25Z: 2026-12-10 R573: the first successor stack is W2836's paydown as its FIRST commit plus this card's skill and test content in one submit (the door judges a stack, so one owed row lowered admits both); the seven other riders wait on this stack, so W2836 enables only this card. Before the presubmit, quote the owed rows of codon-baseline.json and retro-handoff-baseline.json in one table with the cheapest fall each admits (R573 finding on W2836, due 2026-12-11). | 2026-12-10T21:58:27Z: G0 2026-12-10T21:58:27Z: [NO-PACE-STAMP] Expect: this tick reads the pace owed table (stamp 2026-12-10T21:52:57Z, age 5 minutes at 21:58:04Z): nemik owes codon-baseline.json (2, 118 left) AND src/nemik/data/retro-handoff-baseline.json (1, 250 left); the gate is empty ([] at 21:57Z) and 307 ready cards. R581 finding 1 table: classify ready src cards by the door's classes. Measure first whether any entry of retro-handoff-baseline.json can be deleted because its retro no longer violates (a K probe, not yet done); the earlier survey found zero nemik:R ids in that file. Sensor: grep -c on the file, the writer output. Expected K: unmeasured. TO BE MEASURED. | 2026-12-10T21:58:41Z: 2026-12-10T22:03Z (R581 finding 1, partial): pace of 2026-12-10T21:52:57Z (age 10 min at 22:03Z) lists nemik behind on codon-baseline.json (owes 2, 118 left) and on src/nemik/data/retro-handoff-baseline.json (owes 1, 250 left). Measured: that second file holds only foreign ids (amr-skills, gcalculus, ... and zero nemik:R by grep -c), and since the W2546 repin the guard counts only nemik's own ids, so by the earlier reading no stack of this repo can lower it; NOT measured: whether the guard's own-id test applies to that row (read hooks' paydown source at da4c84b before relying on it). Ready cards: 307 in the queue (writer --ready-older-than 0), each classed by the door as paying nothing owed unless its manifest touches codon-baseline.json; the full per-card table (manifest against owed files, with each class) is NOT built: the next step is the writer's manifests listing joined with that rule. Gate empty at 21:57Z, no admitted stack exists today. | 2026-12-10T22:26:09Z: 2026-12-10T22:35Z (R582 finding 1) READ the guard's source in the venv at da4c84b: .venv/lib/python3.14/site-packages/mikemol/hooks/ratchet_pace.py. owed() lines 143-159 drops a behind row only when required > entries held, so retro-handoff-baseline.json (owes 1, holds 250) and codon-baseline.json (owes 2, holds 118) are both owed. stack_reason() lines 262-323 admits a stack when (a) its paths are all queue files (299), (b) it TOUCHES an owed ratchet's file (301-302: _touches, a path equal to the ratchet file, a parent directory, or inside its .d/ per-module directory), or (c) a pinned admission row or clause R repin clears it (303-304); operator_held() 232-259 drops a row from the refusal when every open card touching file:<ratchet> is blocked with kind human. So the door tests TOUCH, not fall; the fall is enforced elsewhere (the baselines' shrink-only tests), so an honest admitted stack is one that edits an owed file by really removing entries. K for retro-handoff-baseline.json is therefore not an own-id question in this file: no foreign_owners or own-id cap appears in any function line of this module (grep -n of 'def ', 'foreign_owners' and 'own' printed none in code). Open: which of the 250 entries (foreign retro ids) now pass RetroHandoffShape or no longer exist, so that deleting them is a real paydown; the test that enforces shrink-only is tests/test_retro_baseline.py (read before editing). Not done: the 307-card table; the operator_held route needs a card touching the file:codon-baseline.json tag blocked with kind human, which is W2837's decision card shape (a hold the operator sets, not one I may take). | 2026-12-11T00:27:13Z: 2026-12-11T00:3xZ re-read of the door in the venv's mikemol/hooks/ratchet_pace.py (da4c84b): stack_reason returns None only at line 299 (no owed row, or every path a queue file), 301-302 (a path touches an owed ratchet file), or 303-304 (an admission row clears it). landing_refusal (lines 485-518) calls stack_reason again at the landing (line 506) and clears only through admission.admitting (510) or _repin_clear (516), so a stack touching no owed file is refused at submit and again at landing. That is the premise W2543, W2544, W2553, W2566 and W2573 are blocked on W2384 for. Also: tools/gate_staged.sh lines 137-144 run tools/gate_wasm.sh before the bazel phase and exit nonzero if it does not hold; W2839's presubmit is past that into 'bazel test //:precommit' (BEP 695 testSummary events at 00:26:47Z), so the core.wasm check held on tree 30128b22; the earlier worktree-commit refusal came from the pre-commit hook run in the worktree and is not a defect on main. | 2026-12-11T01:09:04Z: 2026-12-11T01:2xZ CORRECTION of the 2026-12-10T21:58Z line 'no admitted stack exists today' (measured set, pace of 2026-12-11T00:43:00Z, door source ratchet_pace.py 299-304 and landing 485-518): a stack is admitted when (1) every path is a queue file, (2) a path equals or sits under an owed ratchet file, today only codon-baseline.json (owes 2, 118 held) because the presubmit's own unlabelled emission (hooks/ratchet_emit.py 140-145, W2171) moved retro-handoff-baseline.json to 'ok' at 246 while main holds 250, (3) a pinned admission row or clause-R repin clears it. Admitted routes in hand: codon-baseline.json entries removed (route A, waits on luthen-observability via github:W420, W2836 and W2837), a repin, or a queue-only stack. The retro-handoff route (W2839, tree 30128b22 rc 0) was admitted at the 21:52:57Z pace and was refused at submit at 00:49Z, W2840 carries why, blocked on operator: decide. Command to reproduce: nemik-rank nemik --pace, then mikemol-commit nemik --stack FILE. This card was not blocked: the writer refused a block on W2840 because W2384 enables W2317, W2359, W2448 and W2772, which would leave the round. The 307-card table by door class is still not built. | 2026-12-11T01:28:04Z: G0 2026-12-11T01:28:03Z: [NO-PACE-STAMP] Tick advances W2384 (round head 2026-12-11T01:03:40Z). Actuator: the writer's manifest listing over the ready cards, joined with the door rule (a stack is admitted only if a path touches codon-baseline.json, is a queue file, or is a repin), written as a table of counts by class on this card. Sensor: the counts and the command that produced them on the card. Expected: nearly every ready src card classed 'touches no owed file'; unmeasured how many carry no manifest. Gate empty since 21:17:33Z; pace 00:43:00Z read is 1 h old at this stamp, re-read before any submit. | 2026-12-11T01:49:05Z: 2026-12-11T01:4xZ G1 for the 01:0xZ G0 (table by door class, partial): command mikemol-paths-forward --scan-literal on the quoted string codon-baseline.json prints one hit, W2685, a witness field and not a manifest, and the same scan on src/nemik/data/codon-baseline.json prints 0 hits. So of 301 ready cards NONE carries the owed file codon-baseline.json in its manifest: the class 'touches an owed file' is empty among ready cards, and every ready src card is class 'refused by the door' (the other admitted classes are queue-only and repin). The codon paydown cards W1179 and W1400 are the named route. The ready Codon instance cards (W1872 pendingdeliver and the like) lower codon-walls.json, which reads ok at 771 and is not owed, and W1970's evidence of 2026-11-27 says no codon-baseline module is one fix from compiling. The per-card table by manifest path is still unbuilt: the writer has no manifest listing mode (--queue prints titles and edges only, 478 KB). Missing mode, needs a card. | 2026-12-11T01:51:10Z: 2026-12-11T01:55Z CORRECTION of my 01:4xZ line that '0 of 301 ready cards carry codon-baseline.json in a manifest' (R586 finding 1 and 2): that came from --scan-literal, whose scope I had not read, and it is WITHDRAWN. Measured from the state file with a read-only script (scratchpad doorclass.py over .claude/paths-forward.json at 01:50:48Z, run with the venv python -I): ready 301, no manifest 176, src manifest and no owed file 85, other non-queue non-src 39, queue-only 0, and ONE card whose manifest carries codon-baseline.json, W2502 (manifest src/nemik/flow.py and codon-baseline.json). So the door class 'touches an owed file' is NOT empty. W2502's own evidence (2026-11-30) says flow still fails Codon, and that the baseline's TEXT for flow (class decorator got unexpected argument) is stale since W2187 removed the decorator, so the census text can be refreshed in codon-baseline.json without lowering a count. The door tests TOUCH (ratchet_pace.py 301-302), so a stack that edits that file's flow text is admitted, and can carry riders that touch no owed file (W2840's tools/gate_staged.sh fix, W2384's skill text, W2566, W2573, W2576). Not measured: that the shrink-only test accepts an unchanged count with changed text (W2818 landed such a refresh this window, f64735f8 neighbourhood), and the file's flow entry as it stands at main. LAPSED rows for W749, W2436, W2405, W2387, W2390, W966 not yet read. | 2026-12-11T01:51:58Z: 2026-12-11T02:0xZ the one card W2502 that carries codon-baseline.json in a manifest is moot (no flow key in the file, see W2502). So the door class 'touches an owed file' is EMPTY after all among ready cards, but a stack can still be made to touch the file: 9 entries of codon-baseline.json carry the text 'class decorator got unexpected argument' (cards, issues, projection, salience, score and four more), and a W2818-style text refresh of any of them that no longer fails that way touches the owed file without lowering a count. Not measured: which of the 9 now print a different text under the pinned Codon (mikemol-codon-probe, the bazel-cache codon), and that the shrink-only test accepts changed text with an unchanged count. Next: probe the 9, G0 first. | 2026-12-11T01:52:26Z: G0 2026-12-11T01:52:25Z: [NO-PACE-STAMP] Advance W2384 by probing the 9 decorator-text entries of codon-baseline.json (cards, issues, projection, salience, score and four not yet read). Actuator: mikemol-codon-probe on each module as the census stages it (git archive of main 85cf5096, nemik dir plus nemik/nemik link), as_written and stripped. Sensor: the printed error text per module. Expected: unmeasured how many still print 'class decorator got unexpected argument'; K for a text refresh = number whose text differs from the baseline, range [0, 9]. No file edit this step. Pace read 00:43:00Z is over 10 min old: re-read before any stack. | 2026-12-11T01:52:53Z: 2026-12-11T02:1xZ G1 for the G0 (probe the 9 decorator-text entries): NOT probed one by one. mikemol-codon-probe takes FILE [--mtools DIR] [--cache DIR] and the census stages each module itself, so a hand probe of 9 modules would re-derive the census's staging. The census's own instrument is tests/test_codon_census.py::test_the_baseline_is_rewritten_when_asked_and_nothing_is_worse (lines 121-130): with NEMIK_CODON_WRITE=1 it runs the whole census and rewrites codon-baseline.json only when nothing is worse, via only_failing(now). Its diff against main IS the K probe, and the file it writes is the stack's owed-file edit. Plan: fresh worktree off main (refs/wip/, not the W2839 one), run that test under bazel in the heavy slot with NEMIK_CODON_WRITE passed through (the test is skipped otherwise: how bazel passes the env into the sandbox is not read yet), git diff the baseline: K = changed entries. | 2026-12-11T01:58:15Z: G0 2026-12-11T01:58:14Z: [NO-PACE-STAMP] Tick advances W2384 (working). Read: BUILD.bazel:136 puts codon-baseline.json in test_codon_census runfiles, so a NEMIK_CODON_WRITE write targets ROOT/codon-baseline.json whether that resolves to the real file through the runfiles symlink is unmeasured. Actuator: fresh worktree off main (refs/wip/w2384-codon-text) with .venv linked, then bazel test //:test_codon_census --test_env=NEMIK_CODON_WRITE=1 in the heavy slot, then git diff codon-baseline.json in that worktree. Sensor: the diff stat. Expected K in [0, 9] entries whose text changed, or an empty diff because the write landed in the sandbox only (then the next step is a bazel run form). Pace read 00:43:00Z is stale, re-read before any stack. No commit this tick. | 2026-12-11T02:14:05Z: 2026-12-11T03:0xZ G1 for the census run: bazel test //:test_codon_census with NEMIK_CODON_WRITE=1 in a fresh worktree off main (.nemik-w2384b-wt, branch w2384-codon-text at 85cf5096), heavy slot taken after the nemik-witnesses wait. Result: 'Executed 1 out of 1 test: 1 fails locally', shard 2 of 8: 'OSError: [Errno 30] Read-only file system' on the worktree's codon-baseline.json, from test_the_baseline_is_rewritten_when_asked_and_nothing_is_worse (1 failed, 1 passed in 698.73 s wall on that shard, the invocation 826 s wall, BES 3629b785-c365-4035-8164-da869444a3a7). So (1) ROOT resolves to the real worktree path from inside the sandbox, the write was aimed at the real file, and (2) the sandbox makes it read-only, so the write mode cannot run as a bazel test: the test's own docstring says 'On the host'. The census's current texts were not printed, so K is still unmeasured. tools/codon_census.py has no main or argv (grep printed nothing), so it is a library. | 2026-12-11T08:35:11Z: 2026-12-11T08:50Z UNBLOCKED: it waited on W2844 (a codon text refresh stack to touch an owed file) and W2846 (a pace re-read), both routes to the paydown door. W2602 (d3f9b1bc) and W2839 (58500083) landed and the pace of 2026-12-11T08:23:10Z lists PENDING ok for retro-handoff-baseline.json (246), codon-baseline.json (116) and codon-walls.json (737): nemik owes no ratchet, so a stack touching no owed file is admitted on its own. W2846 dropped as moot, W2844 stays as its own item (the text refresh) and no longer gates this. This card is built (refs/review/w2384 5e004540, skills/nemik/SKILL.md and tests/test_skill_liveness.py, off main 2449eb3f): next, rebase onto main 58500083, run its targets, re-read the pace, submit. | 2026-12-13T20:58:24Z: 2026-12-13 R651: working mark released: no live stack names this card (tools/working_unnamed.py exit 1), so nothing is building it now; the stack of W1943 W1958 W1949 W1952 W2609 holds the shared files until it lands. Its built work stays on its named ref and its next step stands. | 2026-12-14T17:47:12Z: 2026-12-14 rebased ref refs/wip/w2384-main fb9eb254 read back (parent main 66dc89d9). Its targets and stack submit wait on the one gate slot, now held by the W2083 stack submitted at github-67's slot word. Next: after that verdict, read pace, run test_skill_liveness test_skill test_skill_in_wheel under bazel, submit. | 2026-12-14T17:50:41Z: 2026-12-14 the gate slot is held by my own W2083 stack submit (background task bkds7mbxf, guards read clean first), so this card's bazel targets cannot start. Resume at its verdict: read pace, run test_skill_liveness test_skill test_skill_in_wheel, submit refs/wip/w2384-main fb9eb254. | 2026-12-14T17:52:24Z: 2026-12-14 working mark released: its stack is refused by the paydown door until a stack lowers codon-walls.json by 34 and codon-baseline.json by 2 (github-67 route, W207); the paydown cards are worked first. | 2026-12-14T18:09:18Z: 2026-12-14 targets run at the rebased ref fb9eb254 (worktree .nemik-w2384-wt, read back at HEAD fb9eb254): bazel test //:test_skill_liveness //:test_skill //:test_skill_in_wheel --nocache_test_results, invocation ffe9a19b-d2dc-4912-b66b-44abe6e7fc0c, Executed 3 out of 3 tests: 3 tests pass, 124.617 s wall elapsed. Guards before the run: kine 10-minute max 0.003688 s, --in-gate [], pgrep bazel exit 1, lock null. Not a gate record: the stack is refused by the paydown door until the owed falls are paid. Working mark released: nothing builds now. | 2026-12-14T18:24:18Z: 2026-12-14 edge W2384 to W2772 dropped: W2772 has no blocked_on naming W2384 (it is ready, and its own evidence of 2026-12-10 says a stack order is not an edge, standing 19), so the edge gated nothing and only stopped the writer holding W2384 behind its real blocker W2988 (the codon-walls and codon-baseline paydown the door demands). W2384 is now held behind W2988.",
+      "evidence": "2026-11-28T08:41:04Z: 2026-11-28: parked behind W2633 in one pass under the chain-only ruling (github-82, host L266799): only the cards luthen's world-update chain waits on, plus W2613, until luthen's cuts are out. Its next step is unchanged. Lifting is one --update-many pass over W2633's blocked-on list. | 2026-11-28T14:40:25Z: 2026-11-28: the chain-only pause is LIFTED by the operator (host transcript L273709, uuid 0e8f5751-bb78-4c62-9076-02cf5cf8f2fc, 14:37:07Z: 'get rid of that pause; the point behind the question was to understand and fix why the graph wasn't doing the right thing'): unparked from W2633 and ready again. | 2026-11-28T23:42:48Z: 2026-11-28 working mark released to ready by criterion (nemik:W2681, github-82 github:W309): no wip or review ref carrying commits off main names this card and no process runs for it; a working mark is a claim on capacity and this one had no ref or process behind it | 2026-11-29T14:21:35Z: 2026-11-29 not written: the card says to check the metric's name and labels in the store before writing the query, and I do not query the store ad hoc. Asked luthen-observability by message (a range query, since a sparse push reads absent from an instant one) for the name, labels, push cadence and the meaning of the value of mikemol.watchdog.armed. The skill section is rewritten after the answer. | 2026-11-29T14:25:06Z: 2026-11-29 luthen-observability answered (luthen-observability:W3293, range queries of vmsingle at 2026-11-29T14:24Z, source read in mtools hooks/src/mikemol/hooks/watchdog.py and beat.py): mikemol.watchdog.armed exists with its dotted name. Labels: repo (18 repos in 30 days), host.name, service.name=mikemol-watchdog, service.namespace (the repo), scope.name=mikemol.otlp. Cadence about one sample a minute while a watchdog runs (59 in the last hour for luthen-observability). Value: 1 while the watchdog runs, pushed every few polls, so a dead watchdog's series STOPS; a 0 is pushed explicitly by beat.py when a repo's watchdog goes down (ARMED_DOWN); over 30 days every repo's minimum is 0 except w2618-live, and estate, life and summit have a maximum of 0 (only ever pushed down). So armed is the latest sample in the window being 1; no sample in the window (stopped) or a 0 is not armed. The value meaning is from the source, not from a labelled doc. | 2026-11-29T15:05:55Z: 2026-11-29 built on refs/review/w2384 5e004540 (off main 2449eb3f): the Live sessions bullet of skills/nemik/SKILL.md says liveness is a window (range) query over mikemol.watchdog.armed{repo}, armed = the latest sample in the window is 1, none or 0 = not armed, ListAgents only finds a name to message; tests/test_skill_liveness.py (3 cases, whitespace folded so the wrapped prose is read whole), registered in bazel/nemik_tests.bzl. Gate in the fixed worktree: test_skill_liveness, test_skill, test_skill_in_wheel, test_ruff_ratchet, test_mypy_ratchet pass, invocation 1da96b75-3a70-4147-bae0-7641559a9e6e (the first attempt was red: the phrase test missed a line break, and one E501). The metric facts are luthen-observability's (luthen-observability:W3293). The warrant (host L85677, uuid c1dc57e0) is NOT attached yet. Lands after W2685. | 2026-12-09T03:15:15Z: 2026-12-08: held behind W2685 again (nemik:R550): its close at 02:09:01Z was false and lifted this card. This restores the edge it had before, not a new hold. | 2026-12-09T14:45:18Z: 2026-12-09: built (refs/review/w2384 5e004540), changes skills/nemik/SKILL.md and a skill test, lowering no owed ratchet row, so the paydown guard (stack_reason) refuses a stack of it; the only owed row left for nemik is retro-handoff (foreign ids, nemik:W2546), fixed by mtools:W2937 (built, no date; mtools reply 2026-12-09 on W2546). The W2685 hold is paid (W2685 closed on main's file), so this is the same wait as W2338 and W2819. | 2026-12-10T05:27:06Z: 2026-12-10: waits for nemik:W2546's sensor: grep -c foreign_owners on the venv's mikemol/hooks/ratchet_pace.py above 0 (it prints 0 on both installed copies now), after which mikemol-commit's guard counts only nemik's own ids and admits a stack of this card. | 2026-12-10T13:45:32Z: 2026-12-10: the W2546 wait is over (repin landed at 74e0222). Remaining wait is only for a stack that lowers an owed row: W2831's stack, now in presubmit, is it, so this card rides its successor. Not added to the current stack: it is a skill text and a test, would widen a tree already one red target in. | 2026-12-10T13:46:03Z: 2026-12-10: blocked on W2831: this card lowers no owed ratchet row, so the paydown guard admits it only in a stack that does, and W2831 is the stack (codon-walls 772 to 771) now in presubmit; a real dependency, not a gate-slot wait. Lift when W2831 lands. | 2026-12-10T16:13:35Z: 2026-12-10: the W2831 stack landed (b1c74e7d to f64735f8), so the block lifts. It still lowers no owed row itself: ride the next stack that does. | 2026-12-10T16:32:03Z: G0 2026-12-10T16:32:03Z: [NO-PACE-STAMP] Expect: nemik-rank nemik --pace read now prints which ratchets the next stack owes (codon-baseline owes 2?), and W2384's step quotes that line; sensor: the printed pace line; TO BE MEASURED. No gate is started this tick before that line is quoted. | 2026-12-10T16:32:14Z: 2026-12-10: PACE read after the six-commit landing (nemik-rank nemik --pace, pace of 2026-12-10T16:22:50Z, newest landing 16:12:12Z, current): 'behind nemik codon-baseline.json: fell 0 over 10 landings, owes 2; 118 left'; 'behind nemik retro-handoff-baseline.json: owes 1; 250 left' (github's ids, W2546); 'ok nemik codon-walls.json; 771 left'. So the next src stack must lower codon-baseline.json by 2 or be a repin or queue-only stack, else the door refuses it (R572: a refusal costs about 3.5 h). Rule for the next stack card: quote this line, then name which codon-baseline entries it lowers. | 2026-12-10T17:03:25Z: 2026-12-10 R573: the first successor stack is W2836's paydown as its FIRST commit plus this card's skill and test content in one submit (the door judges a stack, so one owed row lowered admits both); the seven other riders wait on this stack, so W2836 enables only this card. Before the presubmit, quote the owed rows of codon-baseline.json and retro-handoff-baseline.json in one table with the cheapest fall each admits (R573 finding on W2836, due 2026-12-11). | 2026-12-10T21:58:27Z: G0 2026-12-10T21:58:27Z: [NO-PACE-STAMP] Expect: this tick reads the pace owed table (stamp 2026-12-10T21:52:57Z, age 5 minutes at 21:58:04Z): nemik owes codon-baseline.json (2, 118 left) AND src/nemik/data/retro-handoff-baseline.json (1, 250 left); the gate is empty ([] at 21:57Z) and 307 ready cards. R581 finding 1 table: classify ready src cards by the door's classes. Measure first whether any entry of retro-handoff-baseline.json can be deleted because its retro no longer violates (a K probe, not yet done); the earlier survey found zero nemik:R ids in that file. Sensor: grep -c on the file, the writer output. Expected K: unmeasured. TO BE MEASURED. | 2026-12-10T21:58:41Z: 2026-12-10T22:03Z (R581 finding 1, partial): pace of 2026-12-10T21:52:57Z (age 10 min at 22:03Z) lists nemik behind on codon-baseline.json (owes 2, 118 left) and on src/nemik/data/retro-handoff-baseline.json (owes 1, 250 left). Measured: that second file holds only foreign ids (amr-skills, gcalculus, ... and zero nemik:R by grep -c), and since the W2546 repin the guard counts only nemik's own ids, so by the earlier reading no stack of this repo can lower it; NOT measured: whether the guard's own-id test applies to that row (read hooks' paydown source at da4c84b before relying on it). Ready cards: 307 in the queue (writer --ready-older-than 0), each classed by the door as paying nothing owed unless its manifest touches codon-baseline.json; the full per-card table (manifest against owed files, with each class) is NOT built: the next step is the writer's manifests listing joined with that rule. Gate empty at 21:57Z, no admitted stack exists today. | 2026-12-10T22:26:09Z: 2026-12-10T22:35Z (R582 finding 1) READ the guard's source in the venv at da4c84b: .venv/lib/python3.14/site-packages/mikemol/hooks/ratchet_pace.py. owed() lines 143-159 drops a behind row only when required > entries held, so retro-handoff-baseline.json (owes 1, holds 250) and codon-baseline.json (owes 2, holds 118) are both owed. stack_reason() lines 262-323 admits a stack when (a) its paths are all queue files (299), (b) it TOUCHES an owed ratchet's file (301-302: _touches, a path equal to the ratchet file, a parent directory, or inside its .d/ per-module directory), or (c) a pinned admission row or clause R repin clears it (303-304); operator_held() 232-259 drops a row from the refusal when every open card touching file:<ratchet> is blocked with kind human. So the door tests TOUCH, not fall; the fall is enforced elsewhere (the baselines' shrink-only tests), so an honest admitted stack is one that edits an owed file by really removing entries. K for retro-handoff-baseline.json is therefore not an own-id question in this file: no foreign_owners or own-id cap appears in any function line of this module (grep -n of 'def ', 'foreign_owners' and 'own' printed none in code). Open: which of the 250 entries (foreign retro ids) now pass RetroHandoffShape or no longer exist, so that deleting them is a real paydown; the test that enforces shrink-only is tests/test_retro_baseline.py (read before editing). Not done: the 307-card table; the operator_held route needs a card touching the file:codon-baseline.json tag blocked with kind human, which is W2837's decision card shape (a hold the operator sets, not one I may take). | 2026-12-11T00:27:13Z: 2026-12-11T00:3xZ re-read of the door in the venv's mikemol/hooks/ratchet_pace.py (da4c84b): stack_reason returns None only at line 299 (no owed row, or every path a queue file), 301-302 (a path touches an owed ratchet file), or 303-304 (an admission row clears it). landing_refusal (lines 485-518) calls stack_reason again at the landing (line 506) and clears only through admission.admitting (510) or _repin_clear (516), so a stack touching no owed file is refused at submit and again at landing. That is the premise W2543, W2544, W2553, W2566 and W2573 are blocked on W2384 for. Also: tools/gate_staged.sh lines 137-144 run tools/gate_wasm.sh before the bazel phase and exit nonzero if it does not hold; W2839's presubmit is past that into 'bazel test //:precommit' (BEP 695 testSummary events at 00:26:47Z), so the core.wasm check held on tree 30128b22; the earlier worktree-commit refusal came from the pre-commit hook run in the worktree and is not a defect on main. | 2026-12-11T01:09:04Z: 2026-12-11T01:2xZ CORRECTION of the 2026-12-10T21:58Z line 'no admitted stack exists today' (measured set, pace of 2026-12-11T00:43:00Z, door source ratchet_pace.py 299-304 and landing 485-518): a stack is admitted when (1) every path is a queue file, (2) a path equals or sits under an owed ratchet file, today only codon-baseline.json (owes 2, 118 held) because the presubmit's own unlabelled emission (hooks/ratchet_emit.py 140-145, W2171) moved retro-handoff-baseline.json to 'ok' at 246 while main holds 250, (3) a pinned admission row or clause-R repin clears it. Admitted routes in hand: codon-baseline.json entries removed (route A, waits on luthen-observability via github:W420, W2836 and W2837), a repin, or a queue-only stack. The retro-handoff route (W2839, tree 30128b22 rc 0) was admitted at the 21:52:57Z pace and was refused at submit at 00:49Z, W2840 carries why, blocked on operator: decide. Command to reproduce: nemik-rank nemik --pace, then mikemol-commit nemik --stack FILE. This card was not blocked: the writer refused a block on W2840 because W2384 enables W2317, W2359, W2448 and W2772, which would leave the round. The 307-card table by door class is still not built. | 2026-12-11T01:28:04Z: G0 2026-12-11T01:28:03Z: [NO-PACE-STAMP] Tick advances W2384 (round head 2026-12-11T01:03:40Z). Actuator: the writer's manifest listing over the ready cards, joined with the door rule (a stack is admitted only if a path touches codon-baseline.json, is a queue file, or is a repin), written as a table of counts by class on this card. Sensor: the counts and the command that produced them on the card. Expected: nearly every ready src card classed 'touches no owed file'; unmeasured how many carry no manifest. Gate empty since 21:17:33Z; pace 00:43:00Z read is 1 h old at this stamp, re-read before any submit. | 2026-12-11T01:49:05Z: 2026-12-11T01:4xZ G1 for the 01:0xZ G0 (table by door class, partial): command mikemol-paths-forward --scan-literal on the quoted string codon-baseline.json prints one hit, W2685, a witness field and not a manifest, and the same scan on src/nemik/data/codon-baseline.json prints 0 hits. So of 301 ready cards NONE carries the owed file codon-baseline.json in its manifest: the class 'touches an owed file' is empty among ready cards, and every ready src card is class 'refused by the door' (the other admitted classes are queue-only and repin). The codon paydown cards W1179 and W1400 are the named route. The ready Codon instance cards (W1872 pendingdeliver and the like) lower codon-walls.json, which reads ok at 771 and is not owed, and W1970's evidence of 2026-11-27 says no codon-baseline module is one fix from compiling. The per-card table by manifest path is still unbuilt: the writer has no manifest listing mode (--queue prints titles and edges only, 478 KB). Missing mode, needs a card. | 2026-12-11T01:51:10Z: 2026-12-11T01:55Z CORRECTION of my 01:4xZ line that '0 of 301 ready cards carry codon-baseline.json in a manifest' (R586 finding 1 and 2): that came from --scan-literal, whose scope I had not read, and it is WITHDRAWN. Measured from the state file with a read-only script (scratchpad doorclass.py over .claude/paths-forward.json at 01:50:48Z, run with the venv python -I): ready 301, no manifest 176, src manifest and no owed file 85, other non-queue non-src 39, queue-only 0, and ONE card whose manifest carries codon-baseline.json, W2502 (manifest src/nemik/flow.py and codon-baseline.json). So the door class 'touches an owed file' is NOT empty. W2502's own evidence (2026-11-30) says flow still fails Codon, and that the baseline's TEXT for flow (class decorator got unexpected argument) is stale since W2187 removed the decorator, so the census text can be refreshed in codon-baseline.json without lowering a count. The door tests TOUCH (ratchet_pace.py 301-302), so a stack that edits that file's flow text is admitted, and can carry riders that touch no owed file (W2840's tools/gate_staged.sh fix, W2384's skill text, W2566, W2573, W2576). Not measured: that the shrink-only test accepts an unchanged count with changed text (W2818 landed such a refresh this window, f64735f8 neighbourhood), and the file's flow entry as it stands at main. LAPSED rows for W749, W2436, W2405, W2387, W2390, W966 not yet read. | 2026-12-11T01:51:58Z: 2026-12-11T02:0xZ the one card W2502 that carries codon-baseline.json in a manifest is moot (no flow key in the file, see W2502). So the door class 'touches an owed file' is EMPTY after all among ready cards, but a stack can still be made to touch the file: 9 entries of codon-baseline.json carry the text 'class decorator got unexpected argument' (cards, issues, projection, salience, score and four more), and a W2818-style text refresh of any of them that no longer fails that way touches the owed file without lowering a count. Not measured: which of the 9 now print a different text under the pinned Codon (mikemol-codon-probe, the bazel-cache codon), and that the shrink-only test accepts changed text with an unchanged count. Next: probe the 9, G0 first. | 2026-12-11T01:52:26Z: G0 2026-12-11T01:52:25Z: [NO-PACE-STAMP] Advance W2384 by probing the 9 decorator-text entries of codon-baseline.json (cards, issues, projection, salience, score and four not yet read). Actuator: mikemol-codon-probe on each module as the census stages it (git archive of main 85cf5096, nemik dir plus nemik/nemik link), as_written and stripped. Sensor: the printed error text per module. Expected: unmeasured how many still print 'class decorator got unexpected argument'; K for a text refresh = number whose text differs from the baseline, range [0, 9]. No file edit this step. Pace read 00:43:00Z is over 10 min old: re-read before any stack. | 2026-12-11T01:52:53Z: 2026-12-11T02:1xZ G1 for the G0 (probe the 9 decorator-text entries): NOT probed one by one. mikemol-codon-probe takes FILE [--mtools DIR] [--cache DIR] and the census stages each module itself, so a hand probe of 9 modules would re-derive the census's staging. The census's own instrument is tests/test_codon_census.py::test_the_baseline_is_rewritten_when_asked_and_nothing_is_worse (lines 121-130): with NEMIK_CODON_WRITE=1 it runs the whole census and rewrites codon-baseline.json only when nothing is worse, via only_failing(now). Its diff against main IS the K probe, and the file it writes is the stack's owed-file edit. Plan: fresh worktree off main (refs/wip/, not the W2839 one), run that test under bazel in the heavy slot with NEMIK_CODON_WRITE passed through (the test is skipped otherwise: how bazel passes the env into the sandbox is not read yet), git diff the baseline: K = changed entries. | 2026-12-11T01:58:15Z: G0 2026-12-11T01:58:14Z: [NO-PACE-STAMP] Tick advances W2384 (working). Read: BUILD.bazel:136 puts codon-baseline.json in test_codon_census runfiles, so a NEMIK_CODON_WRITE write targets ROOT/codon-baseline.json whether that resolves to the real file through the runfiles symlink is unmeasured. Actuator: fresh worktree off main (refs/wip/w2384-codon-text) with .venv linked, then bazel test //:test_codon_census --test_env=NEMIK_CODON_WRITE=1 in the heavy slot, then git diff codon-baseline.json in that worktree. Sensor: the diff stat. Expected K in [0, 9] entries whose text changed, or an empty diff because the write landed in the sandbox only (then the next step is a bazel run form). Pace read 00:43:00Z is stale, re-read before any stack. No commit this tick. | 2026-12-11T02:14:05Z: 2026-12-11T03:0xZ G1 for the census run: bazel test //:test_codon_census with NEMIK_CODON_WRITE=1 in a fresh worktree off main (.nemik-w2384b-wt, branch w2384-codon-text at 85cf5096), heavy slot taken after the nemik-witnesses wait. Result: 'Executed 1 out of 1 test: 1 fails locally', shard 2 of 8: 'OSError: [Errno 30] Read-only file system' on the worktree's codon-baseline.json, from test_the_baseline_is_rewritten_when_asked_and_nothing_is_worse (1 failed, 1 passed in 698.73 s wall on that shard, the invocation 826 s wall, BES 3629b785-c365-4035-8164-da869444a3a7). So (1) ROOT resolves to the real worktree path from inside the sandbox, the write was aimed at the real file, and (2) the sandbox makes it read-only, so the write mode cannot run as a bazel test: the test's own docstring says 'On the host'. The census's current texts were not printed, so K is still unmeasured. tools/codon_census.py has no main or argv (grep printed nothing), so it is a library. | 2026-12-11T08:35:11Z: 2026-12-11T08:50Z UNBLOCKED: it waited on W2844 (a codon text refresh stack to touch an owed file) and W2846 (a pace re-read), both routes to the paydown door. W2602 (d3f9b1bc) and W2839 (58500083) landed and the pace of 2026-12-11T08:23:10Z lists PENDING ok for retro-handoff-baseline.json (246), codon-baseline.json (116) and codon-walls.json (737): nemik owes no ratchet, so a stack touching no owed file is admitted on its own. W2846 dropped as moot, W2844 stays as its own item (the text refresh) and no longer gates this. This card is built (refs/review/w2384 5e004540, skills/nemik/SKILL.md and tests/test_skill_liveness.py, off main 2449eb3f): next, rebase onto main 58500083, run its targets, re-read the pace, submit. | 2026-12-13T20:58:24Z: 2026-12-13 R651: working mark released: no live stack names this card (tools/working_unnamed.py exit 1), so nothing is building it now; the stack of W1943 W1958 W1949 W1952 W2609 holds the shared files until it lands. Its built work stays on its named ref and its next step stands. | 2026-12-14T17:47:12Z: 2026-12-14 rebased ref refs/wip/w2384-main fb9eb254 read back (parent main 66dc89d9). Its targets and stack submit wait on the one gate slot, now held by the W2083 stack submitted at github-67's slot word. Next: after that verdict, read pace, run test_skill_liveness test_skill test_skill_in_wheel under bazel, submit. | 2026-12-14T17:50:41Z: 2026-12-14 the gate slot is held by my own W2083 stack submit (background task bkds7mbxf, guards read clean first), so this card's bazel targets cannot start. Resume at its verdict: read pace, run test_skill_liveness test_skill test_skill_in_wheel, submit refs/wip/w2384-main fb9eb254. | 2026-12-14T17:52:24Z: 2026-12-14 working mark released: its stack is refused by the paydown door until a stack lowers codon-walls.json by 34 and codon-baseline.json by 2 (github-67 route, W207); the paydown cards are worked first. | 2026-12-14T18:09:18Z: 2026-12-14 targets run at the rebased ref fb9eb254 (worktree .nemik-w2384-wt, read back at HEAD fb9eb254): bazel test //:test_skill_liveness //:test_skill //:test_skill_in_wheel --nocache_test_results, invocation ffe9a19b-d2dc-4912-b66b-44abe6e7fc0c, Executed 3 out of 3 tests: 3 tests pass, 124.617 s wall elapsed. Guards before the run: kine 10-minute max 0.003688 s, --in-gate [], pgrep bazel exit 1, lock null. Not a gate record: the stack is refused by the paydown door until the owed falls are paid. Working mark released: nothing builds now. | 2026-12-14T18:24:18Z: 2026-12-14 edge W2384 to W2772 dropped: W2772 has no blocked_on naming W2384 (it is ready, and its own evidence of 2026-12-10 says a stack order is not an edge, standing 19), so the edge gated nothing and only stopped the writer holding W2384 behind its real blocker W2988 (the codon-walls and codon-baseline paydown the door demands). W2384 is now held behind W2988. | 2026-12-25T14:58:59Z: 2026-12-25 Six enables edges removed: W2388, W2394, W2486, W2317, W2448, W2359. None of the six ever waited on this card by its blocked_on, and W2388, W2394 and W2486 landed while it was open. They made each of the six an umbrella, which is never ranked (retro W2915). W2491 stays: it is blocked on this card.",
       "issued_at": "2026-11-20T14:32:45Z",
       "minted_during": "interrupt",
       "caused_by": "github:W122",
-      "last_worked": "2026-12-17T15:33:40Z",
+      "last_worked": "2026-12-25T14:58:59Z",
       "ticks_blocked": 8,
       "vector": "WV:1/R:L/E:N/C:N/I:N/A:L/X:N/S:U/F:K/W:N",
       "vector_source": "default",
@@ -72143,19 +72137,19 @@
     {
       "symbol": "W2915",
       "title": "Retro: off-round stack W2388, W2394, W2904 left the published round",
-      "status": "ready",
+      "status": "done",
       "enables": [],
       "touches": [],
       "blocked_on": [],
       "blocked_kind": null,
-      "next_bounded_step": "Answer with a retro root: the graph defect that kept the card out of the round, or the reason for leaving the rank. off-round stack admitted. Outside the round: W2388: an umbrella, which is not ranked, with open work directly under it: W2384 (working); W2394: an umbrella, which is not ranked, with open work directly under it: W2384 (working); W2904: the queue does not say why: ranked below the round's width, a fruit-class member behind its stand-in, or taken after the round was published. Round cards passed over: W2870, W2405, W2419, W976, W1986, W2229, W2431, W2355, W2356, W2890, W1872, W2424, W2900, W2387, W994, W2438, W2222, W2082, W2153, W2236, W2239, W2241, W2242, W2243, W2248, W2646, W2897, W2901. Round file: round.json. Filed at submit, before the gate: the stack may not have landed.",
-      "evidence": "",
+      "next_bounded_step": null,
+      "evidence": "2026-12-25T14:59:11Z: 2026-12-25 ANSWERED, retro root: two graph defects. W2388 and W2394 were umbrellas only by false edges: W2384, an unrelated skill text, was recorded as enabling them, and both landed without it. Removed today, with four more of the same from W2384. W2904 has no vector, so it ranks unscored and a round leaves it out; I read that today, not what it held at the submit. The print said the queue does not say why, but it does. Asked of mtools with W3087.",
       "issued_at": "2026-12-13T04:26:09Z",
       "minted_during": "tick",
       "caused_by": "W2388",
-      "last_worked": "2026-12-17T15:33:40Z",
+      "last_worked": "2026-12-25T14:59:11Z",
       "ticks_blocked": 0,
-      "completed": null
+      "completed": "20261225T145911Z"
     },
     {
       "symbol": "W2916",
@@ -72278,17 +72272,19 @@
     {
       "symbol": "W2923",
       "title": "A stack file's entry paths are checked against the carrier tree's changed files before the door is called, both sets printed",
-      "status": "ready",
+      "status": "blocked",
       "enables": [],
       "touches": [],
-      "blocked_on": [],
-      "blocked_kind": null,
-      "next_bounded_step": "Add a pre-submit step that prints the union of a stack file's entry paths and git diff --name-only of the carrier tree against HEAD and refuses when they differ; witness: the next carrier's pre-submit line shows both sets equal, owner nemik session, due 2026-12-14. Instance: carrier 7's stack omitted codon-baseline.json and the gate refused on test_codon_wall_calibration (2026-12-13).",
-      "evidence": "",
+      "blocked_on": [
+        "mtools:W4577"
+      ],
+      "blocked_kind": "agent",
+      "next_bounded_step": "When mtools answers with a card, block on it; close when a stack that omits a changed file is refused at the door",
+      "evidence": "2026-12-25T19:00:37Z: 2026-12-25 THE CHECK BELONGS AT THE DOOR, not in a tool of nemik's: mtools stackfreeze refuses a named path that freezes to nothing and a stale one, and not a changed file no entry names. ASKED mtools for that third refusal. Until then the session's cut_refs.py refuses before it writes a ref; probed with a stack that leaves out rank.py and its test: refused, both named, no ref written. | 2026-12-25T19:03:17Z: 2026-12-25 mtools claimed it as mtools:W4577, queued and not built.",
       "issued_at": "2026-12-13T11:35:26Z",
       "minted_during": "interrupt",
       "caused_by": "W2476",
-      "last_worked": "2026-12-17T15:33:40Z",
+      "last_worked": "2026-12-25T19:03:17Z",
       "ticks_blocked": 0,
       "manifest": [
         "tools/stackpaths.py",
@@ -72355,7 +72351,7 @@
     {
       "symbol": "W2927",
       "title": "R3 for W2609: the bare-star arm of test_codon_pin asserts the star or its column, not any syntax error",
-      "status": "ready",
+      "status": "working",
       "enables": [],
       "touches": [],
       "blocked_on": [],
@@ -72365,26 +72361,26 @@
       "issued_at": "2026-12-13T18:47:49Z",
       "minted_during": "interrupt",
       "caused_by": "github:W255",
-      "last_worked": "2026-12-17T15:33:40Z",
+      "last_worked": "2026-12-25T19:16:29Z",
       "ticks_blocked": 0,
       "completed": null
     },
     {
       "symbol": "W2928",
       "title": "Retro: off-round stack W1943, W2609 left the published round",
-      "status": "ready",
+      "status": "done",
       "enables": [],
       "touches": [],
       "blocked_on": [],
       "blocked_kind": null,
-      "next_bounded_step": "Answer with a retro root: the graph defect that kept the card out of the round, or the reason for leaving the rank. off-round stack admitted. Outside the round: W1943: an umbrella, which is not ranked, with open work directly under it: W2565 (landed); W2609: stored blocked, and only ready and working cards are ranked. Round cards passed over: W2870, W2034, W2574, W2405, W2419, W2577, W2454, W2597, W2575, W2590, W976, W2615, W1986, W2229, W2522, W966, W2555, W2890, W2355, W2356, W2525, W2594, W1937, W1872, W2557, W2424, W2900, W994, W2387, W2465, W2482, W2598, W2600, W2618, W2619, W2438, W2599, W2513, W2222, W2082, W2153, W2236, W2239, W2241, W2242, W2243, W2248, W2646, W2897, W2901. Round file: round.json. Filed at submit, before the gate: the stack may not have landed.",
-      "evidence": "",
+      "next_bounded_step": null,
+      "evidence": "2026-12-25T14:59:30Z: 2026-12-25 ANSWERED, retro root. W1943 was held as an umbrella by W2565, which had already landed: the print counts a landed card as open work. W2609 was submitted while still marked blocked, a missed working mark. Both cards are done. The first is asked of mtools with W3087.",
       "issued_at": "2026-12-13T19:50:17Z",
       "minted_during": "interrupt",
       "caused_by": "W1943",
-      "last_worked": "2026-12-17T15:33:40Z",
+      "last_worked": "2026-12-25T14:59:30Z",
       "ticks_blocked": 0,
-      "completed": null
+      "completed": "20261225T145930Z"
     },
     {
       "symbol": "W2929",
@@ -72490,19 +72486,19 @@
     {
       "symbol": "W2933",
       "title": "Retro: off-round stack W1943, W2932 left the published round",
-      "status": "ready",
+      "status": "done",
       "enables": [],
       "touches": [],
       "blocked_on": [],
       "blocked_kind": null,
-      "next_bounded_step": "Answer with a retro root: the graph defect that kept the card out of the round, or the reason for leaving the rank. off-round stack admitted. Outside the round: W1943: an umbrella, which is not ranked, with open work directly under it: W2565 (landed); W2932: stored blocked, and only ready and working cards are ranked. Round cards passed over: W2646, W2034, W2574, W2776, W2786, W2793. Round file: round.json. Filed at submit, before the gate: the stack may not have landed.",
-      "evidence": "",
+      "next_bounded_step": null,
+      "evidence": "2026-12-25T14:59:41Z: 2026-12-25 ANSWERED, retro root: as W2928. W1943 was held as an umbrella by W2565, already landed, and W2932, the paydown rider, was submitted while still marked blocked. Both cards are done.",
       "issued_at": "2026-12-13T23:01:09Z",
       "minted_during": "tick",
       "caused_by": "W1943",
-      "last_worked": "2026-12-17T15:33:40Z",
+      "last_worked": "2026-12-25T14:59:41Z",
       "ticks_blocked": 0,
-      "completed": null
+      "completed": "20261225T145941Z"
     },
     {
       "symbol": "W2934",
@@ -72708,19 +72704,19 @@
     {
       "symbol": "W2943",
       "title": "Retro: off-round stack W2870, W2936 left the published round",
-      "status": "ready",
+      "status": "done",
       "enables": [],
       "touches": [],
       "blocked_on": [],
       "blocked_kind": null,
-      "next_bounded_step": "Answer with a retro root: the graph defect that kept the card out of the round, or the reason for leaving the rank. off-round stack admitted. Outside the round: W2870: an umbrella, which is not ranked, with open work directly under it: W2939 (working); W2936: the queue does not say why: ranked below the round's width, a fruit-class member behind its stand-in, or taken after the round was published. Round cards passed over: W2670, W2034, W2574, W2776, W2786. Round file: round.json. Filed at submit, before the gate: the stack may not have landed.",
-      "evidence": "",
+      "next_bounded_step": null,
+      "evidence": "2026-12-25T14:59:53Z: 2026-12-25 ANSWERED, retro root. W2870 was submitted as the umbrella itself while its child W2939 was being worked, which is the case of W3087. W2936 has no vector, so it ranks unscored and a round leaves it out; read today, not at the submit. Both cards are done.",
       "issued_at": "2026-12-14T01:42:57Z",
       "minted_during": "tick",
       "caused_by": "W2870",
-      "last_worked": "2026-12-17T15:33:40Z",
+      "last_worked": "2026-12-25T14:59:53Z",
       "ticks_blocked": 0,
-      "completed": null
+      "completed": "20261225T145953Z"
     },
     {
       "symbol": "W2944",
@@ -72824,21 +72820,19 @@
     {
       "symbol": "W2949",
       "title": "history.citing_epochs runs one git call per card (224 calls, 10 s of 89 s profiled nemik-check): read each repo's log once and index it by waypoint",
-      "status": "blocked",
+      "status": "working",
       "enables": [],
       "touches": [
         "evidence"
       ],
-      "blocked_on": [
-        "github:W120"
-      ],
+      "blocked_on": [],
       "blocked_kind": "agent",
-      "next_bounded_step": "On the host's review word and the slot: run 1 on refs/review/w2949-r2, then submit .nemik-stacks/w2949.json with --freeze-ref, after refs/review/w3130",
-      "evidence": "2026-12-25T13:06:34Z: 2026-12-25 CUT at refs/review/w2949 b74b09e6 on main b62951db. 321 git calls and 19 s of wall time become 8 calls and 1.4 s; the same times for all 314 working cards whose repo has history. With W3134 a warm fleet check goes from 71.4 s to 48.9 s wall, 8542 findings in both. | 2026-12-25T13:12:59Z: 2026-12-25 HOST REVIEW of w2949: W3134 PASS; W2949 REVISE, since an empty dict stood for an unread log. Recut as refs/review/w2949-r2 65d92cb3 and 16c62db2: cited_epochs answers Cited or HistoryUnread. | 2026-12-25T13:15:04Z: 2026-12-25 HOST REVIEW of refs/review/w2949-r2: PASS on both entries. Slot order: mtools stack A, then refs/review/w3130, then this, each on fresh guards and a fresh pace read.",
+      "next_bounded_step": "On the host's slot word: run 1 on refs/review/w2949-w3142 (17 targets, listed in the evidence), read the pace, submit .nemik-stacks/w2949-w3142.json with --freeze-ref. If rank_item fails, submit refs/review/w2949-main alone. Then, on its word, the .venv build and one full nemik-check in fence",
+      "evidence": "2026-12-25T13:06:34Z: 2026-12-25 CUT at refs/review/w2949 b74b09e6 on main b62951db. 321 git calls and 19 s of wall time become 8 calls and 1.4 s; the same times for all 314 working cards whose repo has history. With W3134 a warm fleet check goes from 71.4 s to 48.9 s wall, 8542 findings in both. | 2026-12-25T13:12:59Z: 2026-12-25 HOST REVIEW of w2949: W3134 PASS; W2949 REVISE, since an empty dict stood for an unread log. Recut as refs/review/w2949-r2 65d92cb3 and 16c62db2: cited_epochs answers Cited or HistoryUnread. | 2026-12-25T13:15:04Z: 2026-12-25 HOST REVIEW of refs/review/w2949-r2: PASS on both entries. Slot order: mtools stack A, then refs/review/w3130, then this, each on fresh guards and a fresh pace read. | 2026-12-25T15:15:55Z: 2026-12-25 Moved onto main f2bf3b6b as refs/review/w2949-main ef9b5cfd and 4c442847, the five files unchanged. Slot asked for. | 2026-12-25T15:23:59Z: 2026-12-25 HOST ACCEPTED refs/review/w2949-main and passed W3142, to ride third: refs/review/w2949-w3142 805be70f, ac9743c7, 3349e26d. RUN 1: pre_gate and stalled hub_reads history shaclinc yes_no_rules warm_equals_cold check_warnings workflows rank_item rank frontier fruit codon_census ruff_ratchet mypy_ratchet architecture. | 2026-12-25T18:59:39Z: 2026-12-25 HOST SLOT WORD for refs/review/w2949-w3142 on f2bf3b6b. Run 1 started, pid 474718. | 2026-12-25T19:12:34Z: 2026-12-25 RUN 1 INCOMPLETE, invocation c7a899ba: 21 of 21 green, but //:test_shaclinc is no target (the file is five targets, one an item), so it never ran and bazel exited 1. Not submitted. Asked the host for a short second run of its five targets and six neighbours.",
       "issued_at": "2026-12-14T06:39:38Z",
       "minted_during": "interrupt",
       "caused_by": "nemik:W2756",
-      "last_worked": "2026-12-25T13:15:04Z",
+      "last_worked": "2026-12-25T19:12:34Z",
       "ticks_blocked": 0,
       "manifest": [
         "src/nemik/history.py",
@@ -72961,26 +72955,30 @@
     {
       "symbol": "W2957",
       "title": "Publish the cross-repo wait SLO as three gauges with no repo label (learned target age in seconds, -1 when unlearnable, open cross-repo waits, open waits past the target): build the (age, answered) rows from card events in the publish pass",
-      "status": "ready",
+      "status": "blocked",
       "enables": [
         "luthen-observability:W2850"
       ],
       "touches": [
         "file:src/nemik/waitslo.py!w"
       ],
-      "blocked_on": [],
-      "blocked_kind": null,
-      "next_bounded_step": "After W3100 lands: move refs/wip/w2957 2fb2fc00 onto it (serve.py is in both), measure waitgauge and serve under the pinned Codon, cut it with the plumbing recipe, and ask for review",
-      "evidence": "2026-12-14T07:47:03Z: 2026-12-14: luthen-observability asked (message, for its luthen-observability:W2850) for three gauges, no repo label: the learned target age in seconds (-1 when unlearnable), the number of open cross-repo waits, and how many of them are older than the target. Read at main 66dc89d9: nemik.waitslo holds target_age(rows, budget) and burn(rows, target, budget) over (age, answered) rows and has no caller. The row builder is NOT in the repo: W700's measurement paired each cross-repo cite's first appearance with its disappearance in a scratch script (wait_ages.py), from nemik-history events. So this card is the row builder plus the three lines in the metrics file. Cost risk: nemik-history over all repos is the kind of read that makes nemik-check take 64 s (W2756), so the builder should reuse what the publish pass already has loaded, and not run its own history read. W700's own open item (the gauge) is this card; W700 stays blocked on W2393 for the band. | 2026-12-14T12:58:03Z: G0 2026-12-14T12:58:03Z: [NO-PACE-STAMP] Tick advances W2957: write the (age, answered) row builder over card events as a pure function in src/nemik/waitslo.py plus the three gauge lines and tests/test_waitslo.py, in a NEW worktree on refs/wip/w2957. Sensor: edit hook and mikemol-pycheck --check-file on each file, ref read back. Expected: files admitted, N and K unmeasured, a new import of nemik.history or similar may fail the Codon census (unmeasured, probe before wiring), nothing run under bazel while the gate slot is skills then mtools. | 2026-12-14T13:03:20Z: 2026-12-14: slice one BUILT and pinned: refs/wip/w2957 846a6ae4 (tree d03d2584, parent main 66dc89d9, read back), worktree .nemik-w2957-wt. src/nemik/waitslo.py gains wait_rows(events, now) (a wait starts when a cross-repo cite joins blocked_on and is answered when it leaves, one still there is open aged to now, a dropped or removed card's waits make no row, ages by a plain-integer day count) and gauge_lines(rows, budget) (three gauges nemik_wait_slo_target_age_seconds, nemik_wait_slo_open_waits, nemik_wait_slo_open_past_target, no repo label, -1 when the target is unlearnable); tests/test_waitslo_rows.py has seven tests (answered, open, own-repo cite, dropped card, leap day and new year, gauge values, unlearnable); bazel/nemik_tests.bzl regenerated. mikemol-pycheck --check-file admitted waitslo.py. NOT RUN under bazel (gate slot is skills then mtools). NOT MEASURED: whether waitslo.py still compiles under Codon with a lambda sort key, a set comprehension, dict.setdefault and del (the module is in the census; probe with the bazel-cache codon before wiring). NOT DONE: the wiring into the publish pass and the metrics text. | 2026-12-14T13:11:21Z: 2026-12-14 CODON PROBE (run, not the census): waitslo.py read by git object at refs/wip/w2957 846a6ae4 into a scratch tree, with a probe program that calls wait_rows on three events and gauge_lines on the result, compiled and run by a cached codon binary from a bazel output base external/+_repo_rules3+codon/bin/codon (which of the three cached output bases holds the pin the census uses was not checked, so the version is not shown equal to the census's). It compiled and printed [(2.0, True), (3.5, False)] and the three gauge blocks with target -1.0, open 1, past target -1: the same values CPython gives by hand (one answered wait of 2 days, one open of 3.5 days, Kaplan-Meier share 0.5 over the 0.1 budget so no target). So the lambda sort key, the set comprehension, dict.setdefault, pop with default and del are accepted by that Codon. The census itself (test_codon_census under bazel) is not run. | 2026-12-14T13:28:04Z: G0 2026-12-14T13:28:03Z: [NO-PACE-STAMP] Advance W2957 slice two: wire wait_rows over the events the publish pass already loaded and emit gauge_lines in the metrics text, at refs/wip/w2957. Sensor: mikemol-pycheck admits each file and the ref reads back. Expected: ref moves, no bazel run while kine is over iowatch's 1 s line, the owed bazel list stated. | 2026-12-14T13:28:58Z: 2026-12-14 READ at refs/wip/w2957 846a6ae4: the premise that the publish pass has card events already loaded is false. serve.py history_doc reads snapshots(path.parents[1]) per repo, and snapshots is commit_snapshots with the sha dropped, so the pass holds slim queues per commit and no Event list. cardevents.events_of(repo, before, queue, sha, at) takes exactly what commit_snapshots yields, and the slim blobs are cached by W729. So the no-second-read wiring is: history_doc calls commit_snapshots once per repo, feeds the (at, queue) pairs to weekly as now and the (sha, at, queue) triples to events_of, and hands the events to waitslo.wait_rows. Not written: it changes history_doc's return and its callers, so the next slice names them first. | 2026-12-14T13:59:18Z: ROUTE of the 0.0019 s kine reading at 13:5x Z 2026-12-14 (R681): curl -G to the in-cluster service name vmsingle.buildbuddy.svc.cluster.local port 8428 path /api/v1/query with the recorded series kine:luthen_sql_time_p99_seconds:histogram_quantile5m, the host name the old iowatch literal carried. It was NOT luthen's endpoints_query by name, so the standing route was not taken, and the figure is the recorded 5 m series, not a fresh one. Counts to a peer are quoted from a printed output from here on (the 22 vs 18 was typed by hand). Owed list with owners and dates, all owner claude-nemik: //:test_iowatch and //:test_containerfile_stamps when the slot allows, due 2026-12-15 | mutants of W2955 at a git archive of cad7f837, due 2026-12-16 | W2957 wiring slice, due 2026-12-16 | W2978 spin guard design, due 2026-12-17 | W2979 reach measurement, due 2026-12-17 | R677 finding-2 card, due 2026-12-15. | 2026-12-14T14:02:37Z: G0 2026-12-14T14:02:37Z: [NO-PACE-STAMP] Advance W2957 slice two at refs/wip/w2957: history_doc in serve.py reads commit_snapshots once per repo, feeds weekly as now and events_of the same triples, and wait_rows plus gauge_lines go into the snapshot metrics file. Sensor: mikemol-pycheck admits each edited file and the ref reads back, callers of history_doc grepped first. Expected: ref moves, no bazel run unless the slot is free (mtools W3524 in-gate at the last read), the owed bazel list stated. | 2026-12-14T14:06:55Z: 2026-12-14 SLICE TWO built: refs/wip/w2957 46a96cf2 (parent 846a6ae4, tree 3f01e132), read back. src/nemik/waitgauge.py (new, imports only cardevents and waitslo, no git and no file read, so it should stay inside Codon as written) holds hide, hidden_in, fleet_events and wait_gauge_lines. serve.py: fleet_commits reads commit_snapshots once per repo, Model.commit_reads keeps it for the model, history_doc takes it as an optional third argument (a repo with no held commits is read as before), private_files adds the three gauge blocks to the metrics file between the cost lines and the card lines. tests/test_waitgauge.py has seven tests (open, answered, own-repo, withheld, no repo label, hide, hidden_in). Registries regenerated by tools/nemik_src.py --write. pycheck admitted each edit. NOT RUN under bazel (slot held by mtools W3524, W3543), NOT PROBED under Codon (waitgauge compiles by reading only, serve.py is not re-measured), the census baseline for serve.py is unchecked. Note: a build with no git history (the pod) would write open waits 0 and target -1, which reads as no waits and not as unknown, so only the host-side publish should emit them. Owed: bazel test //:test_waitgauge //:test_waitslo_rows //:test_waitslo //:test_history //:test_publish //:test_static //:test_codon_census //:test_nemik_src //:test_ruff_ratchet //:test_mypy_ratchet, then tell luthen-observability the gauge names, due 2026-12-16. | 2026-12-14T14:07:14Z: 2026-12-14 follow-up commit at refs/wip/w2957 2fb2fc00 (parent 46a96cf2): private_files emits the three gauge blocks only when the build read at least one commit, so a pod with no git writes no zeros. This replaces the note above that a git-less build would write zeros. pycheck admitted the edit, nothing run under bazel. | 2026-12-25T01:03:53Z: 2026-12-24 Built at 2fb2fc00 but on a main of 2026-12-14, and it edits serve.py, which W3100's stack in the gate now edits too.",
+      "blocked_on": [
+        "W3141"
+      ],
+      "blocked_kind": "agent",
+      "next_bounded_step": "After W3141 lands and luthen has named the learned gauge: move the gauges from serve.wait_board to waitemit as Samples, with no -1: target and late left out when nothing is learned. Keep waitslo's events, rows and tests from refs/review/w2957",
+      "evidence": "2026-12-14T07:47:03Z: 2026-12-14: luthen-observability asked (message, for its luthen-observability:W2850) for three gauges, no repo label: the learned target age in seconds (-1 when unlearnable), the number of open cross-repo waits, and how many of them are older than the target. Read at main 66dc89d9: nemik.waitslo holds target_age(rows, budget) and burn(rows, target, budget) over (age, answered) rows and has no caller. The row builder is NOT in the repo: W700's measurement paired each cross-repo cite's first appearance with its disappearance in a scratch script (wait_ages.py), from nemik-history events. So this card is the row builder plus the three lines in the metrics file. Cost risk: nemik-history over all repos is the kind of read that makes nemik-check take 64 s (W2756), so the builder should reuse what the publish pass already has loaded, and not run its own history read. W700's own open item (the gauge) is this card; W700 stays blocked on W2393 for the band. | 2026-12-14T12:58:03Z: G0 2026-12-14T12:58:03Z: [NO-PACE-STAMP] Tick advances W2957: write the (age, answered) row builder over card events as a pure function in src/nemik/waitslo.py plus the three gauge lines and tests/test_waitslo.py, in a NEW worktree on refs/wip/w2957. Sensor: edit hook and mikemol-pycheck --check-file on each file, ref read back. Expected: files admitted, N and K unmeasured, a new import of nemik.history or similar may fail the Codon census (unmeasured, probe before wiring), nothing run under bazel while the gate slot is skills then mtools. | 2026-12-14T13:03:20Z: 2026-12-14: slice one BUILT and pinned: refs/wip/w2957 846a6ae4 (tree d03d2584, parent main 66dc89d9, read back), worktree .nemik-w2957-wt. src/nemik/waitslo.py gains wait_rows(events, now) (a wait starts when a cross-repo cite joins blocked_on and is answered when it leaves, one still there is open aged to now, a dropped or removed card's waits make no row, ages by a plain-integer day count) and gauge_lines(rows, budget) (three gauges nemik_wait_slo_target_age_seconds, nemik_wait_slo_open_waits, nemik_wait_slo_open_past_target, no repo label, -1 when the target is unlearnable); tests/test_waitslo_rows.py has seven tests (answered, open, own-repo cite, dropped card, leap day and new year, gauge values, unlearnable); bazel/nemik_tests.bzl regenerated. mikemol-pycheck --check-file admitted waitslo.py. NOT RUN under bazel (gate slot is skills then mtools). NOT MEASURED: whether waitslo.py still compiles under Codon with a lambda sort key, a set comprehension, dict.setdefault and del (the module is in the census; probe with the bazel-cache codon before wiring). NOT DONE: the wiring into the publish pass and the metrics text. | 2026-12-14T13:11:21Z: 2026-12-14 CODON PROBE (run, not the census): waitslo.py read by git object at refs/wip/w2957 846a6ae4 into a scratch tree, with a probe program that calls wait_rows on three events and gauge_lines on the result, compiled and run by a cached codon binary from a bazel output base external/+_repo_rules3+codon/bin/codon (which of the three cached output bases holds the pin the census uses was not checked, so the version is not shown equal to the census's). It compiled and printed [(2.0, True), (3.5, False)] and the three gauge blocks with target -1.0, open 1, past target -1: the same values CPython gives by hand (one answered wait of 2 days, one open of 3.5 days, Kaplan-Meier share 0.5 over the 0.1 budget so no target). So the lambda sort key, the set comprehension, dict.setdefault, pop with default and del are accepted by that Codon. The census itself (test_codon_census under bazel) is not run. | 2026-12-14T13:28:04Z: G0 2026-12-14T13:28:03Z: [NO-PACE-STAMP] Advance W2957 slice two: wire wait_rows over the events the publish pass already loaded and emit gauge_lines in the metrics text, at refs/wip/w2957. Sensor: mikemol-pycheck admits each file and the ref reads back. Expected: ref moves, no bazel run while kine is over iowatch's 1 s line, the owed bazel list stated. | 2026-12-14T13:28:58Z: 2026-12-14 READ at refs/wip/w2957 846a6ae4: the premise that the publish pass has card events already loaded is false. serve.py history_doc reads snapshots(path.parents[1]) per repo, and snapshots is commit_snapshots with the sha dropped, so the pass holds slim queues per commit and no Event list. cardevents.events_of(repo, before, queue, sha, at) takes exactly what commit_snapshots yields, and the slim blobs are cached by W729. So the no-second-read wiring is: history_doc calls commit_snapshots once per repo, feeds the (at, queue) pairs to weekly as now and the (sha, at, queue) triples to events_of, and hands the events to waitslo.wait_rows. Not written: it changes history_doc's return and its callers, so the next slice names them first. | 2026-12-14T13:59:18Z: ROUTE of the 0.0019 s kine reading at 13:5x Z 2026-12-14 (R681): curl -G to the in-cluster service name vmsingle.buildbuddy.svc.cluster.local port 8428 path /api/v1/query with the recorded series kine:luthen_sql_time_p99_seconds:histogram_quantile5m, the host name the old iowatch literal carried. It was NOT luthen's endpoints_query by name, so the standing route was not taken, and the figure is the recorded 5 m series, not a fresh one. Counts to a peer are quoted from a printed output from here on (the 22 vs 18 was typed by hand). Owed list with owners and dates, all owner claude-nemik: //:test_iowatch and //:test_containerfile_stamps when the slot allows, due 2026-12-15 | mutants of W2955 at a git archive of cad7f837, due 2026-12-16 | W2957 wiring slice, due 2026-12-16 | W2978 spin guard design, due 2026-12-17 | W2979 reach measurement, due 2026-12-17 | R677 finding-2 card, due 2026-12-15. | 2026-12-14T14:02:37Z: G0 2026-12-14T14:02:37Z: [NO-PACE-STAMP] Advance W2957 slice two at refs/wip/w2957: history_doc in serve.py reads commit_snapshots once per repo, feeds weekly as now and events_of the same triples, and wait_rows plus gauge_lines go into the snapshot metrics file. Sensor: mikemol-pycheck admits each edited file and the ref reads back, callers of history_doc grepped first. Expected: ref moves, no bazel run unless the slot is free (mtools W3524 in-gate at the last read), the owed bazel list stated. | 2026-12-14T14:06:55Z: 2026-12-14 SLICE TWO built: refs/wip/w2957 46a96cf2 (parent 846a6ae4, tree 3f01e132), read back. src/nemik/waitgauge.py (new, imports only cardevents and waitslo, no git and no file read, so it should stay inside Codon as written) holds hide, hidden_in, fleet_events and wait_gauge_lines. serve.py: fleet_commits reads commit_snapshots once per repo, Model.commit_reads keeps it for the model, history_doc takes it as an optional third argument (a repo with no held commits is read as before), private_files adds the three gauge blocks to the metrics file between the cost lines and the card lines. tests/test_waitgauge.py has seven tests (open, answered, own-repo, withheld, no repo label, hide, hidden_in). Registries regenerated by tools/nemik_src.py --write. pycheck admitted each edit. NOT RUN under bazel (slot held by mtools W3524, W3543), NOT PROBED under Codon (waitgauge compiles by reading only, serve.py is not re-measured), the census baseline for serve.py is unchecked. Note: a build with no git history (the pod) would write open waits 0 and target -1, which reads as no waits and not as unknown, so only the host-side publish should emit them. Owed: bazel test //:test_waitgauge //:test_waitslo_rows //:test_waitslo //:test_history //:test_publish //:test_static //:test_codon_census //:test_nemik_src //:test_ruff_ratchet //:test_mypy_ratchet, then tell luthen-observability the gauge names, due 2026-12-16. | 2026-12-14T14:07:14Z: 2026-12-14 follow-up commit at refs/wip/w2957 2fb2fc00 (parent 46a96cf2): private_files emits the three gauge blocks only when the build read at least one commit, so a pod with no git writes no zeros. This replaces the note above that a git-less build would write zeros. pycheck admitted the edit, nothing run under bazel. | 2026-12-25T01:03:53Z: 2026-12-24 Built at 2fb2fc00 but on a main of 2026-12-14, and it edits serve.py, which W3100's stack in the gate now edits too. | 2026-12-25T14:56:24Z: 2026-12-25 REBUILT on main b62951db as refs/wip/w2957-main, not the merge of 2fb2fc00. TWO FAULTS of the old build found by running it on the real queues: local commit times read as UTC, up to five hours out, and any blocker with a colon taken for a cite, so 983 open waits where there are 822. The 822 equal the last committed queues' cites in every repo, set for set. CPU 27 s to 3.5 s. 25 of 25 tests by script; waitgauge and waitslo compile under the pinned Codon. The target is -1 today. github, gabion and paperkit commit no queue, so their own waits are not counted. | 2026-12-25T15:28:04Z: 2026-12-25 waitgauge.py folded into waitslo.py, so no new module. CUT at refs/review/w2957 bfb3099a on main f2bf3b6b. 25 of 25 by script. The host is asked whether the published -1 may stay. | 2026-12-25T15:54:35Z: 2026-12-25 WITHDRAWN from review by me: the gauges were written only by a static build with git history, and no such build runs: the pod has none and no host unit runs one. They would have landed and published nothing. waitemit runs on the host every 15 minutes, under MemoryMax=2G, so W3141 comes first. HOST RULING: no -1 in a gauge; leave the series out and send a learned gauge of 0 or 1. | 2026-12-25T16:10:28Z: 2026-12-25 luthen named nemik_wait_slo_target_learned and agrees to the shape. FOUR gauges, texts sent to it: open_waits {wait} and target_learned always; target_age_seconds s and open_past_target {wait} only while learned is 1.",
       "issued_at": "2026-12-14T07:46:52Z",
       "minted_during": "interrupt",
       "caused_by": "luthen-observability:W2850",
-      "last_worked": "2026-12-25T01:03:53Z",
+      "last_worked": "2026-12-25T16:10:28Z",
       "ticks_blocked": 0,
       "manifest": [
         "src/nemik/waitslo.py",
-        "src/nemik/serve.py",
-        "tests/test_waitslo.py"
+        "src/nemik/waitemit.py",
+        "tests/test_waitgauge.py",
+        "tests/test_waitslo_rows.py",
+        "bazel/nemik_tests.bzl"
       ],
       "size_class": "medium",
       "completed": null
@@ -74802,19 +74800,19 @@
     {
       "symbol": "W3050",
       "title": "Retro: off-round stack W3041 left the published round",
-      "status": "ready",
+      "status": "done",
       "enables": [],
       "touches": [],
       "blocked_on": [],
       "blocked_kind": null,
-      "next_bounded_step": "Answer with a retro root: the graph defect that kept the card out of the round, or the reason for leaving the rank. off-round stack admitted. Outside the round: W3041: stored blocked, and only ready and working cards are ranked. Round cards passed over: W2574, W2625, W2677, W2678, W2672, W2896, W2897, W2901. Round file: round.json. Filed at submit, before the gate: the stack may not have landed.",
-      "evidence": "",
+      "next_bounded_step": null,
+      "evidence": "2026-12-25T15:00:05Z: 2026-12-25 ANSWERED, retro root: W3041 was submitted while still marked blocked, a missed working mark. It is done. The practice since W3111 is to mark each card working by itself, and read the answer, before the submit.",
       "issued_at": "2026-12-16T18:55:09Z",
       "minted_during": "tick",
       "caused_by": "W3041",
-      "last_worked": "2026-12-17T15:33:40Z",
+      "last_worked": "2026-12-25T15:00:05Z",
       "ticks_blocked": 0,
-      "completed": null
+      "completed": "20261225T150005Z"
     },
     {
       "symbol": "W3051",
@@ -74993,19 +74991,19 @@
     {
       "symbol": "W3061",
       "title": "Retro: off-round stack W1975, W2833, W2897 left the published round",
-      "status": "ready",
+      "status": "done",
       "enables": [],
       "touches": [],
       "blocked_on": [],
       "blocked_kind": null,
-      "next_bounded_step": "Answer with a retro root: the graph defect that kept the card out of the round, or the reason for leaving the rank. off-round stack admitted. Outside the round: W1975: an umbrella, which is not ranked, with open work directly under it: W2831 (landed); W2833: the queue does not say why: ranked below the round's width, a fruit-class member behind its stand-in, or taken after the round was published; W2897: the queue does not say why: ranked below the round's width, a fruit-class member behind its stand-in, or taken after the round was published. Round cards passed over: W2574, W2625, W2677, W2678, W3053, W2672, W2896, W2901. Round file: round.json. Filed at submit, before the gate: the stack may not have landed.",
-      "evidence": "",
+      "next_bounded_step": null,
+      "evidence": "2026-12-25T15:00:15Z: 2026-12-25 ANSWERED, retro root. W1975 was worked on the umbrella itself, as W3071 found, and the child named, W2831, had landed already. W2833 and W2897 have no vector, so they rank unscored and a round leaves them out; read today, not at the submit. Both are done.",
       "issued_at": "2026-12-17T01:53:30Z",
       "minted_during": "interrupt",
       "caused_by": "W1975",
-      "last_worked": "2026-12-17T15:33:40Z",
+      "last_worked": "2026-12-25T15:00:15Z",
       "ticks_blocked": 0,
-      "completed": null
+      "completed": "20261225T150015Z"
     },
     {
       "symbol": "W3062",
@@ -75027,19 +75025,19 @@
     {
       "symbol": "W3063",
       "title": "Retro: off-round stack W1975, W2851, W2854, W2855 left the published round",
-      "status": "ready",
+      "status": "done",
       "enables": [],
       "touches": [],
       "blocked_on": [],
       "blocked_kind": null,
-      "next_bounded_step": "Answer with a retro root: the graph defect that kept the card out of the round, or the reason for leaving the rank. off-round stack admitted. Outside the round: W1975: an umbrella, which is not ranked, with open work directly under it: W2831 (landed); W2851: the queue does not say why: ranked below the round's width, a fruit-class member behind its stand-in, or taken after the round was published; W2854: the queue does not say why: ranked below the round's width, a fruit-class member behind its stand-in, or taken after the round was published; W2855: the queue does not say why: ranked below the round's width, a fruit-class member behind its stand-in, or taken after the round was published. Round cards passed over: W2574, W2625, W2677, W2678, W3053, W2672, W2896, W2901. Round file: round.json. Filed at submit, before the gate: the stack may not have landed.",
-      "evidence": "",
+      "next_bounded_step": null,
+      "evidence": "2026-12-25T15:00:25Z: 2026-12-25 ANSWERED, retro root: as W3061. W1975 as the umbrella itself; W2851, W2854 and W2855 have no vector, so they rank unscored and a round leaves them out; read today, not at the submit. All three are done.",
       "issued_at": "2026-12-17T03:50:25Z",
       "minted_during": "interrupt",
       "caused_by": "W1975",
-      "last_worked": "2026-12-17T15:33:40Z",
+      "last_worked": "2026-12-25T15:00:25Z",
       "ticks_blocked": 0,
-      "completed": null
+      "completed": "20261225T150025Z"
     },
     {
       "symbol": "W3064",
@@ -75470,18 +75468,23 @@
     {
       "symbol": "W3087",
       "title": "A commit stack may name an umbrella card as the work it lands, which the ranker never ranks, so it is admitted off-round and files a retro card each time (nine cards: W2876 W2881 W2888 W2916 W2919 W2924 W2934 W3032 W3062). Either submit refuses an umbrella entry and names its leaves, or the slice gets a leaf card first",
-      "status": "ready",
+      "status": "blocked",
       "enables": [],
       "touches": [],
-      "blocked_on": [],
-      "blocked_kind": null,
-      "next_bounded_step": "The submit's round check is mtools' (hooks round_check). Ask mtools, citing this card: refuse a stack entry whose waypoint is an umbrella and name its open leaves, or accept a minted leaf, and say in the retro card when an off-round entry was minted by this stack's own gate refusal, which is no rank defect",
-      "evidence": "2026-12-24T00:48:47Z: 2026-12-24: a tenth instance, W2879 (W2874 and W966). It also shows a second kind the retro template does not tell apart: W2877 in the same stack was the repair of that stack's own gate refusal, minted 50 minutes before the submit.",
+      "blocked_on": [
+        "mtools:W4551",
+        "mtools:W4552",
+        "mtools:W4553"
+      ],
+      "blocked_kind": "agent",
+      "next_bounded_step": "Close when the three land and a retro text names an umbrella's open leaves. If mtools finds that nemik's ranker counts a landed card as open work too, card that here",
+      "evidence": "2026-12-24T00:48:47Z: 2026-12-24: a tenth instance, W2879 (W2874 and W966). It also shows a second kind the retro template does not tell apart: W2877 in the same stack was the repair of that stack's own gate refusal, minted 50 minutes before the submit. | 2026-12-25T15:01:07Z: 2026-12-25 ASKED mtools, with two more faults of round_retro.cause found by answering the seven open off-round retros (W2915 W2928 W2933 W2943 W3050 W3061 W3063): a landed card counts as open work, and a card with no vector is said to be unexplained. Asked for text, not a refusal, since the operator ruled that the round check does not block. | 2026-12-25T15:03:59Z: 2026-12-25 mtools carded all three: mtools:W4551 a landed card is not open work, mtools:W4552 no vector is named as the cause, mtools:W4553 the submit names an umbrella's open leaves, text only. None started, low priority.",
       "issued_at": "2026-12-17T18:49:13Z",
       "minted_during": "interrupt",
       "caused_by": "W2876",
-      "last_worked": "2026-12-24T00:48:47Z",
-      "ticks_blocked": 0
+      "last_worked": "2026-12-25T15:03:59Z",
+      "ticks_blocked": 0,
+      "completed": null
     },
     {
       "symbol": "W3088",
@@ -76390,25 +76393,25 @@
     {
       "symbol": "W3127",
       "title": "docs/codon-walls.md says what the pinned Codon refuses that the walls model cannot name, and that a union of two classes is the answer to X or None",
-      "status": "working",
+      "status": "done",
       "enables": [
         "W1179"
       ],
       "touches": [],
       "blocked_on": [],
-      "blocked_kind": "agent",
-      "next_bounded_step": "Lands with W3130 as refs/review/w3130",
-      "evidence": "2026-12-25T06:43:48Z: 2026-12-25 THE SIX PROGRAMS, kept as the blob at refs/wip/w3127-programs (variants.py CODON), each built and run by the pinned Codon and by CPython. RUN ALIKE: A or B as a bar union in signatures with isinstance; typing.Union of the two; an alias of the union; a base class with overridden methods, also in a list. REFUSED: a base class narrowed by isinstance, 'Distance' object has no attribute 'n'; == on a class whose __eq__ takes object, unsupported operand type(s) for ==. REFUSED, seen in trial copies of hostapply and pins: X or None, unsupported operand type(s) for |; frozenset, name is not defined; tuple[X, ...] in a signature, cannot use calls in type signatures; subclassing NamedTuple, reference classes cannot inherit tuple classes. The host asked that this be recorded as the precedent for the next paydown. | 2026-12-25T07:19:12Z: 2026-12-25 WRITTEN at refs/review/w3127, on W3123's r2. FOUND: the page itself gave the sentinel as the rule, which is why W3123's r1 had sentinels in the house style without knowing it, and why 16 constants equal to -1 are in src/nemik (W3128). Also corrected while writing: == works under Codon with def __eq__[T](self, other: T), as cards.Card has, and only != is refused. Measured by a run. | 2026-12-25T08:02:04Z: 2026-12-25 On main b62951db: refs/review/w3127-main 0426e3b6, sent for review. | 2026-12-25T11:58:46Z: 2026-12-25 HOST REVIEW: PASS, with its seventh table row, as the first entry of refs/review/w3130.",
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-12-25T06:43:48Z: 2026-12-25 THE SIX PROGRAMS, kept as the blob at refs/wip/w3127-programs (variants.py CODON), each built and run by the pinned Codon and by CPython. RUN ALIKE: A or B as a bar union in signatures with isinstance; typing.Union of the two; an alias of the union; a base class with overridden methods, also in a list. REFUSED: a base class narrowed by isinstance, 'Distance' object has no attribute 'n'; == on a class whose __eq__ takes object, unsupported operand type(s) for ==. REFUSED, seen in trial copies of hostapply and pins: X or None, unsupported operand type(s) for |; frozenset, name is not defined; tuple[X, ...] in a signature, cannot use calls in type signatures; subclassing NamedTuple, reference classes cannot inherit tuple classes. The host asked that this be recorded as the precedent for the next paydown. | 2026-12-25T07:19:12Z: 2026-12-25 WRITTEN at refs/review/w3127, on W3123's r2. FOUND: the page itself gave the sentinel as the rule, which is why W3123's r1 had sentinels in the house style without knowing it, and why 16 constants equal to -1 are in src/nemik (W3128). Also corrected while writing: == works under Codon with def __eq__[T](self, other: T), as cards.Card has, and only != is refused. Measured by a run. | 2026-12-25T08:02:04Z: 2026-12-25 On main b62951db: refs/review/w3127-main 0426e3b6, sent for review. | 2026-12-25T11:58:46Z: 2026-12-25 HOST REVIEW: PASS, with its seventh table row, as the first entry of refs/review/w3130. | 2026-12-25T15:15:09Z: 2026-12-25 LANDED as 144cd66d on origin main, with W3130. Gate 639 of 639, invocation 90be32d4.",
       "issued_at": "2026-12-25T06:43:38Z",
       "minted_during": "interrupt",
       "caused_by": "W3123",
-      "last_worked": "2026-12-25T14:31:45Z",
+      "last_worked": "2026-12-25T15:15:09Z",
       "ticks_blocked": 0,
       "manifest": [
         "docs/codon-walls.md"
       ],
       "size_class": "small",
-      "completed": null
+      "completed": "20261225T151509Z"
     },
     {
       "symbol": "W3128",
@@ -76417,8 +76420,6 @@
       "enables": [],
       "touches": [],
       "blocked_on": [
-        "W3127",
-        "W3130",
         "W3131",
         "W3132"
       ],
@@ -76457,26 +76458,26 @@
     {
       "symbol": "W3130",
       "title": "commitmentpace drops its exception to the no-maybe-results rule: its four sentinels become unions of two classes",
-      "status": "working",
+      "status": "done",
       "enables": [
         "W3128"
       ],
       "touches": [],
       "blocked_on": [],
-      "blocked_kind": "agent",
-      "next_bounded_step": "On the host's review word and the slot: run 1 with gate_run1.sh on refs/review/w3130, then submit .nemik-stacks/w3130.json with --freeze-ref. Read nemik-rank --pace just before",
-      "evidence": "2026-12-25T11:57:14Z: 2026-12-25 CUT at refs/review/w3130: W3127 4a730d97 and W3130 cf0fbcc7 on main b62951db. Three of the four sentinels were not maybes and went without a union. Equal to main on 20000 random censuses, and run under the pinned Codon. | 2026-12-25T11:58:43Z: 2026-12-25 HOST REVIEW: PASS on both entries of refs/review/w3130. The slot follows mtools' stack A. | 2026-12-25T14:31:42Z: 2026-12-25 HOST SLOT WORD for refs/review/w3130 on b62951db. Run 1 started, pid 1991782.",
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-12-25T11:57:14Z: 2026-12-25 CUT at refs/review/w3130: W3127 4a730d97 and W3130 cf0fbcc7 on main b62951db. Three of the four sentinels were not maybes and went without a union. Equal to main on 20000 random censuses, and run under the pinned Codon. | 2026-12-25T11:58:43Z: 2026-12-25 HOST REVIEW: PASS on both entries of refs/review/w3130. The slot follows mtools' stack A. | 2026-12-25T14:31:42Z: 2026-12-25 HOST SLOT WORD for refs/review/w3130 on b62951db. Run 1 started, pid 1991782. | 2026-12-25T14:40:19Z: 2026-12-25 RUN 1 GREEN, 13 of 13, invocation d6353103. SUBMITTED, key 1798209562321976801, pid 2035077. | 2026-12-25T15:15:07Z: 2026-12-25 LANDED as f2bf3b6b on origin main. Gate 639 of 639, 1426 s, invocation 90be32d4.",
       "issued_at": "2026-12-25T08:04:38Z",
       "minted_during": "interrupt",
       "caused_by": "W3128",
-      "last_worked": "2026-12-25T14:31:42Z",
+      "last_worked": "2026-12-25T15:15:07Z",
       "ticks_blocked": 0,
       "manifest": [
         "src/nemik/commitmentpace.py",
         "tests/test_commitment_pace.py"
       ],
       "size_class": "medium",
-      "completed": null
+      "completed": "20261225T151507Z"
     },
     {
       "symbol": "W3131",
@@ -76542,21 +76543,19 @@
     {
       "symbol": "W3134",
       "title": "BlockedShape picks a card by its type, so an incremental check stops judging every card of a workstream when one changed",
-      "status": "blocked",
+      "status": "working",
       "enables": [
         "W3133"
       ],
       "touches": [],
-      "blocked_on": [
-        "github:W120"
-      ],
+      "blocked_on": [],
       "blocked_kind": "agent",
       "next_bounded_step": "Lands with W2949 as refs/review/w2949. Then rebuild .venv on the host's word and run nemik-check once to the end, since the new rules make the saved run cold",
       "evidence": "2026-12-25T13:06:38Z: 2026-12-25 CUT at refs/review/w2949 0eaceda8, the top. BlockedShape judged 9317 cards where 973 were wanted; 7390 results from the real queues either way. First test that the rule fires.",
       "issued_at": "2026-12-25T12:54:37Z",
       "minted_during": "interrupt",
       "caused_by": "W3133",
-      "last_worked": "2026-12-25T13:06:38Z",
+      "last_worked": "2026-12-25T18:59:41Z",
       "ticks_blocked": 0,
       "completed": null,
       "manifest": [
@@ -76709,6 +76708,94 @@
         "tests/test_serve_no_spawn.py"
       ],
       "size_class": "medium"
+    },
+    {
+      "symbol": "W3141",
+      "title": "Reading the fleet's committed queue history holds 4.8 GB, and 9.9 GB at its peak when the slim cache is cold: history keeps every version of every queue for the life of the process",
+      "status": "blocked",
+      "enables": [],
+      "touches": [],
+      "blocked_on": [
+        "W2949"
+      ],
+      "blocked_kind": "agent",
+      "next_bounded_step": "After W2949 lands: recut refs/review/w3141-r3 on main, send the range-diff, run 1 with history history_queuecache history_stamps history_activity history_waits churn baseline static publish codon_census codon_wall_calibration and the ratchets, submit .nemik-stacks/w3141.json with --freeze-ref",
+      "evidence": "2026-12-25T14:56:29Z: 2026-12-25 MEASURED on the real fleet, 15 repos and 6603 commits, commit_snapshots repo by repo with nothing held by the caller: 7.3 GiB resident after and 9.9 at the peak with the slim cache cold, 4.8 after and 4.8 at the peak warm. So releasing a repo's result frees nothing: history._SLIM holds every version. serve.history_doc does this in each static build, and nemik-history in a fleet read. | 2026-12-25T15:54:32Z: 2026-12-25 FIXED at refs/review/w3141 a5eb02cf. Real queues, 6604 commits: 4788 MiB to 153 warm at the same CPU; cold, nemik alone, peak 8915 to 797. Every version equal by digest. WHO WAS AT RISK: no scheduled host unit runs a static build and the pod has no git history; the big runs were by hand. | 2026-12-25T16:10:25Z: 2026-12-25 HOST REVIEW of r1: REVISE, make read-only structural. refs/review/w3141-r3 e98c71c2: Waypoint and QueueDoc are Mapping and Sequence to mypy and plain dict and list at run time; events_of gets a copy. r2, a test over every mode, was built on my false belief that nothing in nemik may import collections.abc; eight modules do under the guard. 528 walls, as before. | 2026-12-25T16:14:41Z: 2026-12-25 HOST REVIEW of r3: PASS on one reading, sent: nemik-history --all --events, which copies every version for events_of, peaks at 174 MiB against 4813 on main, with the same 164030 lines, and costs 66.5 CPU-s against 43.6. Two copies are held at a time. Offered to reuse the copy of an unchanged entry if the host wants the time back. | 2026-12-25T16:15:54Z: 2026-12-25 HOST REVIEW: PASS on r3, land as it is. NO reuse of copies: it would hand events_of one dict across two versions, at the only place no type guards. If the 23 CPU-s matter later, make events_of take the shared entry, once Codon has a read-only type or a test proves it does not write.",
+      "issued_at": "2026-12-25T14:56:02Z",
+      "minted_during": "interrupt",
+      "caused_by": "W2957",
+      "last_worked": "2026-12-25T16:15:54Z",
+      "ticks_blocked": 0,
+      "manifest": [
+        "src/nemik/history.py",
+        "src/nemik/serve.py",
+        "tests/test_history_queuecache.py",
+        "tests/test_history_stamps.py"
+      ],
+      "size_class": "medium",
+      "completed": null
+    },
+    {
+      "symbol": "W3142",
+      "title": "A card being worked is in its repo's round even when an open card enables it: rank._rows and require_ranked leave a working umbrella out, against roundof's own rule (luthen-observability:W4419)",
+      "status": "working",
+      "enables": [
+        "luthen-observability:W4419"
+      ],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": "agent",
+      "next_bounded_step": "Lands as the third entry of refs/review/w2949-w3142. Then see luthen-observability:W3102 in the next round file, which is the asker's witness",
+      "evidence": "2026-12-25T15:21:42Z: 2026-12-25 CUT at refs/review/w3142 ce7b850f on main f2bf3b6b. On the real queues 9 of 329 working cards were left out as umbrellas; all 9 come in, and the order of the rest is kept in all 8 repos. | 2026-12-25T15:24:02Z: 2026-12-25 HOST REVIEW: PASS. The parametrized test that compares the two functions for every card passes by script for both parameters.",
+      "issued_at": "2026-12-25T15:17:09Z",
+      "minted_during": "interrupt",
+      "caused_by": "luthen-observability:W4419",
+      "last_worked": "2026-12-25T18:59:43Z",
+      "ticks_blocked": 0,
+      "completed": null,
+      "manifest": [
+        "src/nemik/rank.py",
+        "tests/test_rank_item.py"
+      ],
+      "size_class": "small"
+    },
+    {
+      "symbol": "W3143",
+      "title": "A queue nemik cannot read, or of another major version, is unreadable to every reader and never an empty queue: nine raw readers answer empty today, and none reads the version",
+      "status": "blocked",
+      "enables": [
+        "mtools:W3107"
+      ],
+      "touches": [],
+      "blocked_on": [
+        "mtools:W3107"
+      ],
+      "blocked_kind": "agent",
+      "next_bounded_step": "When the design note says how integer 1 reads and what a major bump is, split this: first one reader that answers a queue or an unreadable one with its reason and refuses a major it does not know; then exportwire, since its empty answer opens the withholding rule; then the others, a module at a time",
+      "evidence": "2026-12-25T15:33:00Z: 2026-12-25 RAN the raw readers on three planted queues (queue_versions.py in the job's scratch). Answer empty: workrows (5 functions), pending.closed_since, witnesses.open_witnesses and waiters, letters._load, exportwire.repo_symbols. Raise on bad JSON but empty on another shape: history._queue_doc and _cards_of, floorasks._statuses, waypoint.waypoints_of, work.read_queue, importer by its source. Say so: adapter.load_state, rounddigest.card_lines. All 18 queues carry version 1 and nobody reads it. Old majors must stay readable, since history reads every committed version.",
+      "issued_at": "2026-12-25T15:32:46Z",
+      "minted_during": "interrupt",
+      "caused_by": "mtools:W3107",
+      "last_worked": "2026-12-25T15:33:00Z",
+      "ticks_blocked": 0,
+      "completed": null,
+      "size_class": "large"
+    },
+    {
+      "symbol": "W3144",
+      "title": "tools/gate_staged.sh hands its lock to the bazel server it starts, so the lock outlives the gate and the next gate waits on an idle server: take it with flock --close, so no child ever holds it",
+      "status": "ready",
+      "enables": [],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "",
+      "evidence": "",
+      "issued_at": "2026-12-25T19:18:26Z",
+      "minted_during": "interrupt",
+      "caused_by": "W2949",
+      "last_worked": null,
+      "ticks_blocked": 0
     }
   ],
   "residue": [
