@@ -20,7 +20,6 @@ from nemik._typing import TYPE_CHECKING
 from nemik.adapter import NEMIK, OSLC_CM
 from nemik.blocks import ref
 from nemik.history import Cited, HistoryUnread, cited_epochs, land_interval
-from nemik.shims.work_cli import in_gate
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -85,7 +84,9 @@ def findings(root: Path, merged: Graph, now: int) -> dict[str, list[tuple[str, s
 
     Args:
         root: The directory holding the repos.
-        merged: The merged queue graph.
+        merged: The merged queue graph, in which the survey has marked the cards that a queued or
+            gating commit stack names (nemik:inGate; nemik:W3135). In a graph nobody marked, a card
+            in the gate would read as stalled, so check.survey does not call this for one.
         now: The current time in epoch seconds.
 
     Returns:
@@ -95,19 +96,17 @@ def findings(root: Path, merged: Graph, now: int) -> dict[str, list[tuple[str, s
     """
     found: dict[str, list[tuple[str, str]]] = {}
     intervals: dict[str, int | None] = {}
-    gated: dict[str, set[str]] = {}
     logs: dict[str, Cited | HistoryUnread] = {}
     for node in merged.subjects(OSLC_CM.state, NEMIK.Working):
         stamp = merged.value(node, NEMIK.lastWorked)
         repo, _, symbol = ref(node).partition(":")
-        if stamp is None:
+        if stamp is None or merged.value(node, NEMIK.inGate) is not None:
             continue
         if repo not in intervals:
             intervals[repo] = land_interval(root / repo)
-            gated[repo] = in_gate(root / repo)
             logs[repo] = cited_epochs(root / repo)
         log = logs[repo]
-        if symbol in gated[repo] or isinstance(log, HistoryUnread):
+        if isinstance(log, HistoryUnread):
             continue
         interval = intervals[repo]
         if interval is None or interval < MIN_INTERVAL:
@@ -118,8 +117,6 @@ def findings(root: Path, merged: Graph, now: int) -> dict[str, list[tuple[str, s
             found.setdefault(repo, []).append(
                 (symbol, text(said, now - worked, interval))
             )
-    for repo, rows in unvectored(merged).items():
-        found.setdefault(repo, []).extend(rows)
     return found
 
 

@@ -481,7 +481,6 @@
   "mikemol.* (third-party)": "reached",
   "pyshacl": "reached",
   "rdflib": "reached",
-  "tempfile": "reached",
   "typing.TypedDict": "reached",
   "weakref": "reached",
   "zlib": "reached"

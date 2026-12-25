@@ -16,7 +16,7 @@ from nemik.serve import PAGE_FILES
 WEB = Path(str(files("nemik.web")))
 # the text files of the page and the lines each holds today; lower a number when its file shrinks
 CEILINGS = {
-    "index.html": 283,
+    "index.html": 274,
     "graph.js": 607,
     "cards.js": 200,
     "panels.js": 302,

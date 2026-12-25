@@ -62,6 +62,44 @@ def test_a_changed_setting_is_remembered_across_a_reload() -> None:
     assert state == {"follow": True, "keys": False}
 
 
+HEADER = """() => ['treemap', 'bySalience'].map(
+  id => document.getElementById(id).checked)"""
+COUNT_DRAWS = """() => {
+  const real = draw;
+  window.drawn = 0;
+  draw = () => { drawn += 1; real(); };
+}"""
+
+
+def test_the_header_boxes_start_off_and_are_remembered_across_a_reload() -> None:
+    """The treemap and the salience order are kept by the same table as the settings."""
+    with _viewer() as page:
+        first: object = page.evaluate(HEADER)
+        page.check("#bySalience")
+        page.reload()
+        webpage.until(page, webpage.CY_READY)
+        one: object = page.evaluate(HEADER)
+        page.uncheck("#bySalience")
+        page.check("#treemap")
+        page.reload()
+        webpage.until(page, webpage.CY_READY)
+        other: object = page.evaluate(HEADER)
+    assert (first, one, other) == ([False, False], [False, True], [True, False])
+
+
+def test_a_header_box_draws_the_graph_anew_and_a_setting_does_not() -> None:
+    """Each header box changes the layout, so its change draws once; a setting changes none."""
+    with _viewer() as page:
+        page.evaluate(COUNT_DRAWS)
+        page.check("#followFocus")
+        page.uncheck("#shortcuts")
+        settings: object = page.evaluate("() => drawn")
+        page.check("#bySalience")
+        page.check("#treemap")
+        header: object = page.evaluate("() => drawn")
+    assert (settings, header) == (0, 2)
+
+
 def test_following_focus_selects_the_focused_card() -> None:
     """With the setting on, focusing a card row selects that card."""
     with _viewer() as page:

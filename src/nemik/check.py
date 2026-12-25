@@ -1322,8 +1322,8 @@ def _fleet_checks(
     )
     # nemik:W1094: a live loop whose ledger has no recent tick line runs none of the practice.
     _add_notes(by_repo, stale_tick_notes(root, repos, time.time(), weights_toml))
-    # nemik:W616, W617: a working card that looks stalled, or whose progress is invisible.
-    _add_rows(by_repo, "Warning", stalled_rows.findings(root, merged, int(time.time())))
+    # nemik:W2211: working cards that carry no vector, which the gate's round check refuses.
+    _add_rows(by_repo, "Warning", stalled_rows.unvectored(merged))
     # nemik:W608: the warrant debt may only fall: a repo above its ceiling is told to warrant.
     _add_notes(by_repo, warrantdebt.findings(merged, warrantdebt.baseline()))
     # nemik:W693: an enables edge whose target does not wait on its source (the operator's
@@ -1357,7 +1357,12 @@ def survey(
 
     nemik:W783: `gate` is "mark" to ask mikemol-commit which cards a commit stack names (a spawn,
     for the CLIs that run beside the committer) and anything else to skip it: nemik-serve never
-    starts a process, so it passes "".
+    starts a process, so it passes "". Such a survey leaves out the stalled rule (nemik:W3135),
+    which reads git and would call a card in the gate stalled.
+
+    nemik:W3135: with `check` false nothing asks either, since only the findings and the page's
+    stage read the marks. Each ask is one process a repo, 18 of them and about 10 s of waiting on
+    2026-12-25, which every command that only reads the graphs paid.
 
     nemik:W2636: `round_text` is the round file's text; a repo whose working cards fill its round
     is warned, and "" warns nobody.
@@ -1374,7 +1379,7 @@ def survey(
             phases[name] = phases.get(name, 0.0) + now - mark[0]
         mark[0] = now
 
-    graphs, refused, merged = _read_queues(root, gate)
+    graphs, refused, merged = _read_queues(root, gate if check else "")
     lap("parse")
     annotate(merged)
     lap("annotate")
@@ -1385,6 +1390,11 @@ def survey(
     by_repo = _shacl_by_repo(root, merged, graphs)
     lap("shacl")
     _fleet_checks(root, merged, by_repo, list(graphs), round_text)
+    if gate == "mark":
+        # nemik:W616, W617: a working card that looks stalled, or whose progress is invisible. Only
+        # in a graph that was marked: in any other, a card in the gate reads as stalled (W3135).
+        late = stalled_rows.findings(root, merged, int(time.time()))
+        _add_rows(by_repo, "Warning", late)
     lap("fleet_checks")
     for repo, g in graphs.items():
         if g is None:

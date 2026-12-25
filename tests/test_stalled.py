@@ -11,6 +11,7 @@ from mikemol.procrun.proc import capture
 
 from nemik import history, stalled
 from nemik.adapter import queue_graph
+from nemik.check import mark_gating
 from nemik.stalled import FACTOR, findings, verdict
 
 if TYPE_CHECKING:
@@ -127,20 +128,6 @@ def _uncited(repo: Path) -> history.Cited:
     return history.Cited({})
 
 
-def _no_gate(repo: Path) -> set[str]:
-    """Answer that no commit stack of the repo is queued or gating.
-
-    Args:
-        repo: The repo's directory, unused.
-
-    Returns:
-        An empty set.
-
-    """
-    del repo
-    return set()
-
-
 def _gating_w1(repo: Path) -> set[str]:
     """Answer that a commit stack carrying W1 is gating.
 
@@ -161,7 +148,6 @@ def test_the_finding_names_the_card_and_its_remedy(
     """A card last worked ten hours before now, uncited, draws the stalled warning for repo a."""
     monkeypatch.setattr(stalled, "land_interval", _interval)
     monkeypatch.setattr(stalled, "cited_epochs", _uncited)
-    monkeypatch.setattr(stalled, "in_gate", _no_gate)
     merged = _queue(tmp_path, "2026-10-17T00:00:00Z")
     now = int(datetime(2026, 10, 17, 10, tzinfo=UTC).timestamp())
     rows = findings(tmp_path, merged, now)
@@ -189,7 +175,6 @@ def test_a_land_interval_under_the_floor_judges_nothing(
     """A zero interval would make every working card stale, so the shape skips the repo."""
     monkeypatch.setattr(stalled, "land_interval", _zero_interval)
     monkeypatch.setattr(stalled, "cited_epochs", _uncited)
-    monkeypatch.setattr(stalled, "in_gate", _no_gate)
     merged = _queue(tmp_path, "2026-10-17T09:59:00Z")
     now = int(datetime(2026, 10, 17, 10, tzinfo=UTC).timestamp())
     assert findings(tmp_path, merged, now) == {}
@@ -198,13 +183,15 @@ def test_a_land_interval_under_the_floor_judges_nothing(
 def test_a_card_in_the_commit_gate_is_never_called_stalled(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
-    """The same stale card, with a gating stack that names it, draws nothing."""
+    """Of two stale cards, the one a gating stack names, as the survey marks it, draws nothing."""
     monkeypatch.setattr(stalled, "land_interval", _interval)
     monkeypatch.setattr(stalled, "cited_epochs", _uncited)
-    monkeypatch.setattr(stalled, "in_gate", _gating_w1)
-    merged = _queue(tmp_path, "2026-10-17T00:00:00Z")
+    monkeypatch.setattr("nemik.check.in_gate", _gating_w1)
+    merged = _queue(tmp_path, "2026-10-17T00:00:00Z", count=2)
+    mark_gating(merged, "a", tmp_path / "a")
     now = int(datetime(2026, 10, 17, 10, tzinfo=UTC).timestamp())
-    assert findings(tmp_path, merged, now) == {}
+    rows = findings(tmp_path, merged, now)
+    assert [symbol for symbol, _ in rows["a"]] == ["W2"]
 
 
 def test_a_log_that_could_not_be_read_calls_no_card_stalled(
@@ -212,7 +199,6 @@ def test_a_log_that_could_not_be_read_calls_no_card_stalled(
 ) -> None:
     """The interval is known and the real git log fails, there being no repo; the card is stale."""
     monkeypatch.setattr(stalled, "land_interval", _interval)
-    monkeypatch.setattr(stalled, "in_gate", _no_gate)
     merged = _queue(tmp_path, "2026-10-17T00:00:00Z")
     now = int(datetime(2026, 10, 17, 10, tzinfo=UTC).timestamp())
     assert findings(tmp_path, merged, now) == {}
@@ -230,7 +216,6 @@ def test_a_repos_log_is_read_once_however_many_cards_are_working(
 
     monkeypatch.setattr(stalled, "land_interval", _interval)
     monkeypatch.setattr(stalled, "cited_epochs", counted)
-    monkeypatch.setattr(stalled, "in_gate", _no_gate)
     merged = _queue(tmp_path, "2026-10-17T00:00:00Z", count=3)
     now = int(datetime(2026, 10, 17, 10, tzinfo=UTC).timestamp())
     rows = findings(tmp_path, merged, now)
@@ -297,15 +282,12 @@ def test_a_working_card_with_a_vector_is_not_named(tmp_path: Path) -> None:
     assert stalled.unvectored(_queue(tmp_path, "2026-10-17T00:00:00Z")) == {}
 
 
-def test_the_survey_findings_carry_the_unvectored_card(
+def test_the_stalled_rule_does_not_speak_for_the_vector_rule(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
-    """findings() is what nemik-check files, so the unvectored card must be in it, once."""
+    """The survey runs the two apart (tests/test_survey_unchecked.py), so neither says both."""
     monkeypatch.setattr(stalled, "land_interval", _interval)
     monkeypatch.setattr(stalled, "cited_epochs", _uncited)
-    monkeypatch.setattr(stalled, "in_gate", _no_gate)
     merged = _queue(tmp_path, "2026-10-17T09:59:00Z", vector="")
     now = int(datetime(2026, 10, 17, 10, tzinfo=UTC).timestamp())
-    rows = findings(tmp_path, merged, now)
-    assert [sym for sym, _ in rows["a"]] == ["--"]
-    assert "no vector: W1." in rows["a"][0][1]
+    assert findings(tmp_path, merged, now) == {}

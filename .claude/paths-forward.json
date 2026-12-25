@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project_root": "/home/mikemol/github/nemik",
-  "counter": 3144,
+  "counter": 3158,
   "waypoints": [
     {
       "symbol": "W1",
@@ -30029,22 +30029,20 @@
     {
       "symbol": "W1226",
       "title": "Every due NUDGE line that tick-open prints gets a recorded disposition at the close, sent or backed off",
-      "status": "blocked",
+      "status": "ready",
       "enables": [
         "W1215"
       ],
       "touches": [],
-      "blocked_on": [
-        "W2450"
-      ],
-      "blocked_kind": "agent",
+      "blocked_on": [],
+      "blocked_kind": null,
       "next_bounded_step": "Add a tick hook that prints each NUDGE line the tick-open produced next to its disposition (sent, or backed off with the reason) so the close cannot pass one unread; a test on a sample tick-open output",
       "evidence": "2026-11-23T02:37:35Z: 2026-11-22 stop hook: not taken. This card adds a TICK HOOK printing each NUDGE line next to its disposition at the close; a tick hook runs inside --tick-open and --tick-close, and nemik:R496 (the warm reviewer's retro, finding 1) found that since 2026-11-15 the Stop hook drives turns and no tick opens (the ledger holds one tick line from 2026-11-15 to 2026-11-23). A hook on a path that does not run cannot be tested or observed. Blocked on W2450, the card carrying the actuator that ties card work to the discipline (a card worked with no G0 is a Violation); then this hook has a path to run on.",
       "issued_at": "2026-10-28T15:44:53Z",
       "minted_during": "interrupt",
       "caused_by": "W1215",
       "last_worked": "2026-12-17T15:33:40Z",
-      "ticks_blocked": 8,
+      "ticks_blocked": 0,
       "manifest": [
         ".claude/tick-hooks.txt"
       ],
@@ -61807,30 +61805,6 @@
       "size_class": "small"
     },
     {
-      "symbol": "W2450",
-      "title": "A card worked with no G0 is a nemik-check Violation, and the writer is asked to refuse working to done without one (R496 finding 1)",
-      "status": "blocked",
-      "enables": [],
-      "touches": [
-        "file:src/nemik/data/shapes.ttl!w",
-        "file:tests/test_card_g0.py!w"
-      ],
-      "blocked_on": [
-        "W2534",
-        "W2535",
-        "W2536"
-      ],
-      "blocked_kind": "agent",
-      "next_bounded_step": "Build the pure predicate in a new small module (ledger rows plus the cards' evidence in, the card symbols out), tested on a planted ledger and two cards (a G0 before the row passes, no G0 fires, a G0 after the row is LATE and fires), with the cut-over read from rank-weights.toml [g0]; wire it beside idle.stale_findings in check._fleet_checks; then the mtools letter for the writer-side refusal (working to done with no G0).",
-      "evidence": "2026-11-23T02:37:34Z: 2026-11-22 minted from the warm reviewer's retro nemik:R496 finding 1: W1094's sensor landed (98ac3b2) but not its actuator; reopening W1094 did not hold (nemik-witnesses --apply closed it again at 2026-11-23T01:54:14Z because its deploy-epoch witness still holds). | 2026-11-23T06:21:32Z: G0 2026-11-23T06:21:32Z: [NO-PACE-STAMP] Precommit (written before the first edit of this card's files): this advances W2450 (nemik:R496 finding 1: a card worked with no G0 is a Violation). Actuator: read how adapter reads ledger rows and a card's notes (ledger.read, the G0 stamp note shape written by tools/stampnote.py), then design a CardWorkedWithoutG0 finding over the ledger and a planted-ledger test; no edit yet. Sensor: the design written on this card with the exact predicate (a ready to working status row with no G0 note on the card since). Expected: the predicate can be stated from the ledger alone, or I name what it lacks. Pace: not read (this card is not a ratchet paydown). | 2026-11-23T06:21:45Z: 2026-11-23 DESIGN (read-only): the predicate can be stated from the ledger and the card's own evidence, both of which the existing W1094 sensor path already reads (idle.stale_findings, src/nemik/idle.py:206, reads the ledger through ledger.read per repo and returns one finding per repo). A G0 is NOT a ledger row: tools/stampnote.py appends 'G0 <UTC stamp>: ...' to the CARD's evidence, and the ledger holds the status rows ('status W<n> ready>working writer ...', as in the 2026-11-22 lines). So CardWorkedWithoutG0 = for each ledger row 'status W<n> ready>working' dated after a declared cut-over (the date this rule took force), the card W<n> carries no evidence note matching 'G0 <stamp>' with a stamp at or before that row's time. Both inputs are in the queue document and the ledger, so it is a pure function over (ledger rows, cards' evidence), plannable in a test with two cards and a ledger (one with the stamp before the row, one without, one stamped after = LATE, not a pass). The finding is a Violation per the reviewer (R496 finding 1), reported per repo with the first few cards named. NOT yet checked: how many of the last 30 days' ready>working rows would fire (the number decides the cut-over date so the Violation does not flood on history, the same lesson as W982's retro ingest and W1010's 263). | 2026-11-23T06:38:58Z: 2026-11-23 MEASURED (read-only, scratch script g0_rows.py over the ledger and the queue document, cut-over 2026-11-15): 101 ready>working ledger rows since 2026-11-15; 19 have a G0 note on the card stamped at or before the row, 0 have a G0 only after it, 82 have NO G0 at all (first named: W1101, W2193, W1102, W1096, W1994, W1083, W1093, W1997). A Violation applied from 2026-11-15 would put 82 findings on nemik-check at once, on history (the same flood W982's retro ingest and W1010's 263 avoided). DECISION: the cut-over is a declared date, in rank-weights.toml next to the other declared bounds, set to the day the shape lands; rows before it are not judged, rows after it are (a Violation). The 82 stay as the measured baseline of the habit, not a finding.",
-      "issued_at": "2026-11-23T02:37:28Z",
-      "minted_during": "interrupt",
-      "caused_by": "W1094",
-      "last_worked": "2026-12-17T15:33:40Z",
-      "ticks_blocked": 8,
-      "completed": null
-    },
-    {
       "symbol": "W2451",
       "title": "W1244a: count the writer spawns in tests/test_salience.py (each _graph or _fleet call that runs mikemol-paths-forward as a subprocess) and name which tests take them",
       "status": "done",
@@ -63731,60 +63705,6 @@
       "witness": "min(label_value(label_replace(kube_pod_container_info{namespace=\"nemik\"}, \"epoch\", \"$1\", \"image\", \".*:([0-9]+)-[0-9a-f]+$\"), \"epoch\")) >= 1795695216",
       "witness_lang": "promql",
       "deploys": true
-    },
-    {
-      "symbol": "W2535",
-      "title": "check wires the no-G0 finding beside idle.stale_findings, with its cut-over date read from rank-weights.toml",
-      "status": "blocked",
-      "enables": [
-        "W2450"
-      ],
-      "touches": [
-        "file:src/nemik/check.py!w",
-        "file:src/nemik/data/rank-weights.toml!w",
-        "file:tests/test_card_g0_wired.py!w"
-      ],
-      "blocked_on": [
-        "W2534"
-      ],
-      "blocked_kind": "agent",
-      "next_bounded_step": "After W2534: read the ledger and the queue documents in check._fleet_checks beside idle.stale_findings, call g0rows' predicate, report a Violation per repo naming the first few cards; the cut-over date is declared in rank-weights.toml [g0] and set to the day the check lands (so the 82 historic rows are a measured baseline of the habit, not a finding); a test over a fixture fleet.",
-      "evidence": "",
-      "issued_at": "2026-11-26T09:18:57Z",
-      "minted_during": "interrupt",
-      "caused_by": "W2450",
-      "last_worked": "2026-12-17T15:33:40Z",
-      "ticks_blocked": 8,
-      "completed": null,
-      "manifest": [
-        "src/nemik/check.py",
-        "src/nemik/data/rank-weights.toml",
-        "src/nemik/data/shapes.ttl",
-        "tests/test_card_g0_wired.py"
-      ],
-      "size_class": "small"
-    },
-    {
-      "symbol": "W2536",
-      "title": "A letter asks mtools' writer to refuse working to done with no G0",
-      "status": "blocked",
-      "enables": [
-        "W2450"
-      ],
-      "touches": [],
-      "blocked_on": [
-        "W2535"
-      ],
-      "blocked_kind": "agent",
-      "next_bounded_step": "After W2535 lands: write the letter to mtools (inbox form) citing nemik's finding: the writer refuses --update --status done on a card that was worked with no G0 note stamped before its ready>working row; give it W2450's measurement (82 of 101 ready>working rows since 2026-11-15 had no G0) and ask for the card on their side.",
-      "evidence": "",
-      "issued_at": "2026-11-26T09:18:57Z",
-      "minted_during": "interrupt",
-      "caused_by": "W2450",
-      "last_worked": "2026-12-17T15:33:40Z",
-      "ticks_blocked": 8,
-      "completed": null,
-      "size_class": "small"
     },
     {
       "symbol": "W2537",
@@ -68569,16 +68489,16 @@
         "shapes.ttl"
       ],
       "blocked_on": [
-        "W2988"
+        "W3146"
       ],
       "blocked_kind": "agent",
-      "next_bounded_step": "Gate refs/wip/w2752-r1-red (expect the silent-superseder tests red for no-instrument, bad-layer, weak-layer) then refs/review/w2752-r2 (the 18 targets of the first gate) after the running driver finishes; card N2, N3 and the committed mutant runner; then name r2 to github.",
-      "evidence": "2026-11-29T22:07:00Z: 2026-11-29 G0: at main 2449eb3f the supersession filter is in RetroSustainShape (shapes.ttl:561) and RetroHandoffProbeShape (:629) and NOT in RetroRootShape (:501, two selects), RetroHandoffShape (:595, one), RetroEnforcementShape (:639, two). Actuator: the same edge clause in those five selects, in worktree .nemik-w2752-wt, with tests red on main first. Sensor: a new tests/test_retro_live_rows.py (a superseded retro draws no row from the three shapes; a live or self-naming one does; incremental equals fresh) under bazel in the fixed worktree. Expected: red on main, green at the ref. LIMIT, stated before the work: the filter retires only retros that HAVE a superseder; an old unsuperseded retro still violates, so the host's 456 rows fall only as far as those retros are superseded or baselined (the card's other arm, not built here). | 2026-11-29T22:24:50Z: 2026-11-29 GATED, not landed: refs/review/w2752 635795eb (tree 3c984467, parent main 2449eb3f). Red control refs/wip/w2752-red 00e81461 (tree bc034705): tests/test_retro_live_rows.py alone on main's shapes, 15 failed 15 passed (the retired, still-failing-superseder and incremental-equals-fresh tests across five clauses; the 15 controls pass), invocation 10f05ceb-aa5a-4c96-8e93-14a2da4a0242. Fix ref: 18 of 18 targets pass (test_retro_live_rows, test_supersedes_incremental, test_retro_supersedes, test_retro_handoff_supersedes, test_retro_baseline, test_retro_sustain_baseline, test_retro_g0_g3, g8, g9_g2, test_retro_ingest, test_shapedepth, test_shapes_meta, test_shape_messages, test_queue_fixture, test_gate, test_nemik_src, test_ruff_ratchet, test_mypy_ratchet), invocation 058eb0d7-161d-4a01-85a1-56895a47ac33; fixed worktree HEAD/tree read before and after (635795eb, 3c984467), status porcelain empty both times. Edit to an existing test: test_supersedes_incremental now selects the probe clause by selfProbe, since the handoff clause I added also names handoffOperator. LIMITS: no mutant run on the shapes yet (a filter that retires every retro is guarded only by the 'nobody supersedes it' control, one per clause); the 456 host rows fall only as far as retros are superseded. W2685 holds the land. | 2026-11-29T23:03:54Z: 2026-11-29 aeternum asked (aeternum:W188, from aeternum-97): baseline or supersede its 28 retros R1 to R28 failing RetroHandoffShape. Read at 2449eb3f: src/nemik/retrobaseline.py has identity baselines for RetroHandoffProbeShape and RetroSustainShape only; RetroHandoffShape (instrument, channel, operator) has none. Told aeternum: baseline, because the rows carry no instrument or channel in their text (hand sample, W2479) so a superseder could only invent them. THIS IS THE SECOND ARM OF THIS CARD, now owed with a requester: a third baseline file for RetroHandoffShape, identity by retro id, shrink-only, registered in ratchets.json like retro-handoff-baseline.json, with the demotion keyed on sourceShape, not message text (as W2357 did). The host's rows (github 213 as of 2026-11-23) and rosettapkg and amr-skills rows are the same shape. Needs the host's word on the baseline's membership (all old ids, or only the ones nobody will supersede) before it is built. | 2026-11-29T23:11:25Z: 2026-11-29 MUTANTS RUN at committed refs, record at refs/wip/w2752i d6543840 (instruments/w2752/mutants.txt, on refs/review/w2752 635795eb): eight mutants, each one change to shapes.ttl, run one at a time in the fixed worktree with HEAD/tree/status read before and after (equal, status empty): remove the clause at each of the five selects, the clause made unconditional, the one-hop edge read the wrong way, the handoff's two-hop edge read the wrong way. ALL KILLED: each single-site removal by that clause's own 3 tests only; unconditional by 25 (including the nobody-supersedes control); wrong-direction-onehop by 12 over four clauses; wrong-direction-handoff by the no-instrument 3. Invocations in the record. NOT run, said in the record: a mutant removing only the self-exclusion filter, an other-repo mutant, a radius mutant for the new clauses. Not landed (W2685). | 2026-11-29T23:45:26Z: 2026-11-29 REVIEW REVISE (github, refs/review/w2752 635795eb, github:W362, the host file change-nemik-w2752-review.json): ONE required row, R1: in RetroEnforcementShape both selects, a retro failing either is retired by a superseder with NO enforcement_layer, and that superseder draws no row of any shape (both selects fire only when the field is present), so an inconvenient enforcement finding vanishes through the pinned writer's accepted path. Everything else held: five clauses the same, one hop same repo by IRI, a retro naming itself stays flagged, a chain flagged at its head, a dangling or short id retires nothing, my red control and all eight kills reproduced; of my three not-run mutants two killed site by site, 'two hops also accepted' survives and is equivalent. FIX (refs/review/w2752-r2 a36a7a0f, tree 0050c112, one commit off main 2449eb3f; red control refs/wip/w2752-r1-red e5a777da, the new test on the reviewed shapes): the two enforcement clauses and the handoff clause retire a row only when the superseder carries its own enforcementLayer or handoff, inside the NOT EXISTS; test_a_superseder_silent_on_the_field_does_not_make_the_row_vanish for each of the five clauses, with a KEPT message that must remain (the no-trigger-or-root clause where the silent R2 is itself refused). The handoff clause was NOT in the review's R1 but is the same hole (its N1: a superseder with no handoff block); it rides this cut. NOT YET GATED, and my mutants of 635795eb do not cover this ref. N1 to N7 of the review still to card: the handoff one is in this cut; no shape judges the supersedes edge itself (a two-cycle retires both); a retired row leaves no line a reviewer can read (a per-edge tombstone report); the mutant runner scripts are not committed; each of my mutants also dropped the file's final newline so 'one change' was two (the W2763 mutants did not); the Violation count steps down at the land with no paydown, which belongs in the land's message. | 2026-11-29T23:58:03Z: 2026-11-29 R1 FIX GATED (fixed worktree HEAD/tree/status read before and after each, equal, status empty): R1 red control refs/wip/w2752-r1-red e5a777da (tree 6b392bc5: the silent-superseder test on the REVIEWED shapes): 3 failed, the three the host predicted (bad-layer, weak-layer, no-instrument; the two root clauses pass because the silent superseder is itself refused for no trigger), invocation 46861636-ff51-4846-844b-5921ba251539. Fix ref refs/review/w2752-r2 a36a7a0f (tree 0050c112, one commit off main 2449eb3f): 18 of 18 targets pass (the first gate's list), invocation 2cab03fa-b0bc-453d-8538-b38b8297ae3e. The reviewed shapes ARE the mutant of the two new conditions (the enforcement-layer triple and the handoff triple removed), and the red control is that mutant's run. Not run: a mutant that requires the wrong predicate (e.g. precommit) in the superseder; the host's N1 handoff case is covered by the no-instrument row. Not landed (W2685). | 2026-12-11T16:55:59Z: G0 2026-12-11T16:55:58Z: [NO-PACE-STAMP] Advance W2752 (the retro-handoff-baseline fall nemik now owes 1, W2861 landed a25ea02e): read its card and shapes.ttl RetroRootShape RetroHandoffShape RetroEnforcementShape at main, and write the smallest stack that makes them judge only the live row so retro-handoff-baseline.json falls. Sensor: the card's next step named and a worktree on a25ea02e with the shape edit, no bazel run beside the tick-open scan. Expect a read and a first edit only. | 2026-12-11T17:07:15Z: 2026-12-11T17:3xZ MEASURED: refs/review/w2752-r2 a36a7a0f cherry-picks clean onto a25ea02e (worktree .nemik-w2752c-wt: shapes.ttl, tests/test_retro_live_rows.py, tests/test_supersedes_incremental.py, bazel/nemik_tests.bzl). tools/retro_handoff_baseline.py --root (the fleet) with the new shapes via PYTHONPATH prints 'kept 246, would drop 0': no baselined id is retired by the supersession filter, because no baselined retro has a superseder. So this stack does NOT lower retro-handoff-baseline.json and does not pay the 1 nemik owes there. The fall needs a superseded baselined retro (the card's W2478 route: a real superseding row written by the pinned writer, as R497 superseded R22) or the second arm's identity baseline. Next: pick baselined ids a reviewer can supersede with real handoff fields, not invent them. | 2026-12-16T10:41:36Z: 2026-12-16: paydown door: the manifest (shapes.ttl, test_retro_live_rows, test_supersedes_incremental, nemik_tests.bzl) names no owed ratchet file (codon-baseline.json or codon-walls.json), and by the 2026-12-11 measurement it does not lower retro-handoff-baseline.json either, so mikemol-commit refuses its stack at submit while W2988 owes a fall. Lifts with the W2988 paydown. Also needs the second arm decision from the card (superseded baselined ids or an identity baseline).",
+      "next_bounded_step": "Closes when W3146 lands: the guard is in refs/review/w3146",
+      "evidence": "2026-11-29T22:07:00Z: 2026-11-29 G0: at main 2449eb3f the supersession filter is in RetroSustainShape (shapes.ttl:561) and RetroHandoffProbeShape (:629) and NOT in RetroRootShape (:501, two selects), RetroHandoffShape (:595, one), RetroEnforcementShape (:639, two). Actuator: the same edge clause in those five selects, in worktree .nemik-w2752-wt, with tests red on main first. Sensor: a new tests/test_retro_live_rows.py (a superseded retro draws no row from the three shapes; a live or self-naming one does; incremental equals fresh) under bazel in the fixed worktree. Expected: red on main, green at the ref. LIMIT, stated before the work: the filter retires only retros that HAVE a superseder; an old unsuperseded retro still violates, so the host's 456 rows fall only as far as those retros are superseded or baselined (the card's other arm, not built here). | 2026-11-29T22:24:50Z: 2026-11-29 GATED, not landed: refs/review/w2752 635795eb (tree 3c984467, parent main 2449eb3f). Red control refs/wip/w2752-red 00e81461 (tree bc034705): tests/test_retro_live_rows.py alone on main's shapes, 15 failed 15 passed (the retired, still-failing-superseder and incremental-equals-fresh tests across five clauses; the 15 controls pass), invocation 10f05ceb-aa5a-4c96-8e93-14a2da4a0242. Fix ref: 18 of 18 targets pass (test_retro_live_rows, test_supersedes_incremental, test_retro_supersedes, test_retro_handoff_supersedes, test_retro_baseline, test_retro_sustain_baseline, test_retro_g0_g3, g8, g9_g2, test_retro_ingest, test_shapedepth, test_shapes_meta, test_shape_messages, test_queue_fixture, test_gate, test_nemik_src, test_ruff_ratchet, test_mypy_ratchet), invocation 058eb0d7-161d-4a01-85a1-56895a47ac33; fixed worktree HEAD/tree read before and after (635795eb, 3c984467), status porcelain empty both times. Edit to an existing test: test_supersedes_incremental now selects the probe clause by selfProbe, since the handoff clause I added also names handoffOperator. LIMITS: no mutant run on the shapes yet (a filter that retires every retro is guarded only by the 'nobody supersedes it' control, one per clause); the 456 host rows fall only as far as retros are superseded. W2685 holds the land. | 2026-11-29T23:03:54Z: 2026-11-29 aeternum asked (aeternum:W188, from aeternum-97): baseline or supersede its 28 retros R1 to R28 failing RetroHandoffShape. Read at 2449eb3f: src/nemik/retrobaseline.py has identity baselines for RetroHandoffProbeShape and RetroSustainShape only; RetroHandoffShape (instrument, channel, operator) has none. Told aeternum: baseline, because the rows carry no instrument or channel in their text (hand sample, W2479) so a superseder could only invent them. THIS IS THE SECOND ARM OF THIS CARD, now owed with a requester: a third baseline file for RetroHandoffShape, identity by retro id, shrink-only, registered in ratchets.json like retro-handoff-baseline.json, with the demotion keyed on sourceShape, not message text (as W2357 did). The host's rows (github 213 as of 2026-11-23) and rosettapkg and amr-skills rows are the same shape. Needs the host's word on the baseline's membership (all old ids, or only the ones nobody will supersede) before it is built. | 2026-11-29T23:11:25Z: 2026-11-29 MUTANTS RUN at committed refs, record at refs/wip/w2752i d6543840 (instruments/w2752/mutants.txt, on refs/review/w2752 635795eb): eight mutants, each one change to shapes.ttl, run one at a time in the fixed worktree with HEAD/tree/status read before and after (equal, status empty): remove the clause at each of the five selects, the clause made unconditional, the one-hop edge read the wrong way, the handoff's two-hop edge read the wrong way. ALL KILLED: each single-site removal by that clause's own 3 tests only; unconditional by 25 (including the nobody-supersedes control); wrong-direction-onehop by 12 over four clauses; wrong-direction-handoff by the no-instrument 3. Invocations in the record. NOT run, said in the record: a mutant removing only the self-exclusion filter, an other-repo mutant, a radius mutant for the new clauses. Not landed (W2685). | 2026-11-29T23:45:26Z: 2026-11-29 REVIEW REVISE (github, refs/review/w2752 635795eb, github:W362, the host file change-nemik-w2752-review.json): ONE required row, R1: in RetroEnforcementShape both selects, a retro failing either is retired by a superseder with NO enforcement_layer, and that superseder draws no row of any shape (both selects fire only when the field is present), so an inconvenient enforcement finding vanishes through the pinned writer's accepted path. Everything else held: five clauses the same, one hop same repo by IRI, a retro naming itself stays flagged, a chain flagged at its head, a dangling or short id retires nothing, my red control and all eight kills reproduced; of my three not-run mutants two killed site by site, 'two hops also accepted' survives and is equivalent. FIX (refs/review/w2752-r2 a36a7a0f, tree 0050c112, one commit off main 2449eb3f; red control refs/wip/w2752-r1-red e5a777da, the new test on the reviewed shapes): the two enforcement clauses and the handoff clause retire a row only when the superseder carries its own enforcementLayer or handoff, inside the NOT EXISTS; test_a_superseder_silent_on_the_field_does_not_make_the_row_vanish for each of the five clauses, with a KEPT message that must remain (the no-trigger-or-root clause where the silent R2 is itself refused). The handoff clause was NOT in the review's R1 but is the same hole (its N1: a superseder with no handoff block); it rides this cut. NOT YET GATED, and my mutants of 635795eb do not cover this ref. N1 to N7 of the review still to card: the handoff one is in this cut; no shape judges the supersedes edge itself (a two-cycle retires both); a retired row leaves no line a reviewer can read (a per-edge tombstone report); the mutant runner scripts are not committed; each of my mutants also dropped the file's final newline so 'one change' was two (the W2763 mutants did not); the Violation count steps down at the land with no paydown, which belongs in the land's message. | 2026-11-29T23:58:03Z: 2026-11-29 R1 FIX GATED (fixed worktree HEAD/tree/status read before and after each, equal, status empty): R1 red control refs/wip/w2752-r1-red e5a777da (tree 6b392bc5: the silent-superseder test on the REVIEWED shapes): 3 failed, the three the host predicted (bad-layer, weak-layer, no-instrument; the two root clauses pass because the silent superseder is itself refused for no trigger), invocation 46861636-ff51-4846-844b-5921ba251539. Fix ref refs/review/w2752-r2 a36a7a0f (tree 0050c112, one commit off main 2449eb3f): 18 of 18 targets pass (the first gate's list), invocation 2cab03fa-b0bc-453d-8538-b38b8297ae3e. The reviewed shapes ARE the mutant of the two new conditions (the enforcement-layer triple and the handoff triple removed), and the red control is that mutant's run. Not run: a mutant that requires the wrong predicate (e.g. precommit) in the superseder; the host's N1 handoff case is covered by the no-instrument row. Not landed (W2685). | 2026-12-11T16:55:59Z: G0 2026-12-11T16:55:58Z: [NO-PACE-STAMP] Advance W2752 (the retro-handoff-baseline fall nemik now owes 1, W2861 landed a25ea02e): read its card and shapes.ttl RetroRootShape RetroHandoffShape RetroEnforcementShape at main, and write the smallest stack that makes them judge only the live row so retro-handoff-baseline.json falls. Sensor: the card's next step named and a worktree on a25ea02e with the shape edit, no bazel run beside the tick-open scan. Expect a read and a first edit only. | 2026-12-11T17:07:15Z: 2026-12-11T17:3xZ MEASURED: refs/review/w2752-r2 a36a7a0f cherry-picks clean onto a25ea02e (worktree .nemik-w2752c-wt: shapes.ttl, tests/test_retro_live_rows.py, tests/test_supersedes_incremental.py, bazel/nemik_tests.bzl). tools/retro_handoff_baseline.py --root (the fleet) with the new shapes via PYTHONPATH prints 'kept 246, would drop 0': no baselined id is retired by the supersession filter, because no baselined retro has a superseder. So this stack does NOT lower retro-handoff-baseline.json and does not pay the 1 nemik owes there. The fall needs a superseded baselined retro (the card's W2478 route: a real superseding row written by the pinned writer, as R497 superseded R22) or the second arm's identity baseline. Next: pick baselined ids a reviewer can supersede with real handoff fields, not invent them. | 2026-12-16T10:41:36Z: 2026-12-16: paydown door: the manifest (shapes.ttl, test_retro_live_rows, test_supersedes_incremental, nemik_tests.bzl) names no owed ratchet file (codon-baseline.json or codon-walls.json), and by the 2026-12-11 measurement it does not lower retro-handoff-baseline.json either, so mikemol-commit refuses its stack at submit while W2988 owes a fall. Lifts with the W2988 paydown. Also needs the second arm decision from the card (superseded baselined ids or an identity baseline). | 2026-12-25T19:59:52Z: 2026-12-25 RE-READ at main 57a0f033: RetroRootShape, RetroHandoffShape, RetroEnforcementShape and RetroDeltaShape all skip a superseded retro, so this card's 11-29 text that three do not is stale. STILL OPEN, shown on the installed shapes with a hand-built graph: a retro with recurring true and layer instructions is named; a superseder that omits enforcement_layer clears it and draws no enforcement row; a superseder that repeats the weak layer is named itself. The writer's retro_refusals accepts a record with no layer. This matters before superseding rows are written in bulk, github:W460.",
       "issued_at": "2026-11-29T16:58:57Z",
       "minted_during": "interrupt",
       "caused_by": "github:W346",
-      "last_worked": "2026-12-17T15:33:40Z",
-      "ticks_blocked": 8,
+      "last_worked": "2026-12-25T20:54:52Z",
+      "ticks_blocked": 0,
       "completed": null,
       "manifest": [
         "src/nemik/data/shapes.ttl",
@@ -69210,16 +69130,17 @@
         "retros"
       ],
       "blocked_on": [
-        "github:W120"
+        "W3146",
+        "mtools:W3268"
       ],
       "blocked_kind": "agent",
-      "next_bounded_step": "Name the filing-side cause (which retro field values draw the Violation: read the shape in data/shapes.ttl and one drawn retro with --retros R716), then decide: change what the reviewer files (a retro with recurring false when the finding is one-off) or supersede in bulk; do not baseline",
-      "evidence": "2026-12-15T19:58:07Z: G0 2026-12-15T19:58:07Z: [NO-PACE-STAMP] Before this tick: advance W2777 by re-running nemik-check --warnings --repo nemik (read only, background, output to a scratch file) to count how many of the 21 named retros still draw the RetroEnforcementShape Violation at main 66dc89d9 plus the queue as it stands now, and writing that count and the retro ids still drawn on the card. Sensor: the scratch file's RetroEnforcementShape lines counted with one grep -c. Expected: fewer than 21 if later superseders retired some, else 21; no supersession written this tick (each needs a reviewer judgement of its enforcement layer), no bazel. | 2026-12-15T20:08:26Z: 2026-12-15 MEASURED: nemik-check --warnings --repo nemik (live pin, output to a scratch file, exit 1) printed 492 lines of which 104 are 'Violation retro/nemik:R<n>' rows and 102 carry 'a recurring failure class is fixed below the hook layer (memory, instructions or trigger): move the fix to a hook or a gate, or declare the failure a one-off (oneOff true)'. The card's 21 (R34 to R544) are mostly gone: of its ids only R527 R528 R529 R530 R531 R534 R535 R536 R537 R539 (10) are still drawn; R34 R35 R36 R37 R38 R41 R42 R43 R44 R46 R544 no longer appear. The other 92 are R560 and later, from R560 to R716: the card's count of 21 is stale, the debt is 102 and grew with each reviewed tick (each warm retro files enforcement_layer 'instructions' with recurring true, which this shape draws). First id R527, last R716. NOT done: any supersession (each needs a judgement of the retro's enforcement layer), and the cause on the filing side (the reviewer's retro template defaults recurring true with layer 'instructions'): a class-level finding, so the fix belongs at the filing, not 102 supersessions. | 2026-12-15T20:10:03Z: 2026-12-15 R731 finding 1, the filing-side cause READ (replaces the hypothesis): --retros R716 prints enforcement_layer: instructions, recurring: True, one_off: False, and nemik-check draws on that exact row 'a recurring failure class is fixed below the hook layer (memory, instructions or trigger): move the fix to a hook or a gate, or declare the failure a one-off (oneOff true)'. The warm reviewer (R731) admits it filed that pair on many retros from R560 on; its R728, R729 and R731 use the gate layer with a proposed writer card, the accepted form. Rule from now: recurring true only with a hook or gate layer and a finding naming the card that proposes it, else recurring false. Still owed (due 2026-12-17): a first batch of at least ten superseding retros for drawn ids from R560 on, layer judged per retro, landed through the writer's supersedes mode; the next nemik-check --warnings --repo nemik must show 'fixed below the hook layer' at most 92, quoted here (it read 102). | 2026-12-16T12:06:59Z: 2026-12-16: the owed batch of superseding retros needs the warm reviewer's per-retro judgement of enforcement layer, and one token spender runs at a time; the host's gate slot word for the cachestore-7 stack (check green, invocation db12eb70-6970-49e0-9c70-34ad3aa2ca33) is pending and a reviewer run would hold the session while it arrives. Resume after the gate lands: send the warm reviewer the ten-retro batch request, due 2026-12-17.",
+      "next_bounded_step": "When W3146 has landed and the writer takes retired_by: the reviewer writes the six empty-gate rows, and R632's, with retired_by (github:W467 for the slot ruling; the G0 ruling of 2026-12-25 for R632)",
+      "evidence": "2026-12-15T19:58:07Z: G0 2026-12-15T19:58:07Z: [NO-PACE-STAMP] Before this tick: advance W2777 by re-running nemik-check --warnings --repo nemik (read only, background, output to a scratch file) to count how many of the 21 named retros still draw the RetroEnforcementShape Violation at main 66dc89d9 plus the queue as it stands now, and writing that count and the retro ids still drawn on the card. Sensor: the scratch file's RetroEnforcementShape lines counted with one grep -c. Expected: fewer than 21 if later superseders retired some, else 21; no supersession written this tick (each needs a reviewer judgement of its enforcement layer), no bazel. | 2026-12-15T20:08:26Z: 2026-12-15 MEASURED: nemik-check --warnings --repo nemik (live pin, output to a scratch file, exit 1) printed 492 lines of which 104 are 'Violation retro/nemik:R<n>' rows and 102 carry 'a recurring failure class is fixed below the hook layer (memory, instructions or trigger): move the fix to a hook or a gate, or declare the failure a one-off (oneOff true)'. The card's 21 (R34 to R544) are mostly gone: of its ids only R527 R528 R529 R530 R531 R534 R535 R536 R537 R539 (10) are still drawn; R34 R35 R36 R37 R38 R41 R42 R43 R44 R46 R544 no longer appear. The other 92 are R560 and later, from R560 to R716: the card's count of 21 is stale, the debt is 102 and grew with each reviewed tick (each warm retro files enforcement_layer 'instructions' with recurring true, which this shape draws). First id R527, last R716. NOT done: any supersession (each needs a judgement of the retro's enforcement layer), and the cause on the filing side (the reviewer's retro template defaults recurring true with layer 'instructions'): a class-level finding, so the fix belongs at the filing, not 102 supersessions. | 2026-12-15T20:10:03Z: 2026-12-15 R731 finding 1, the filing-side cause READ (replaces the hypothesis): --retros R716 prints enforcement_layer: instructions, recurring: True, one_off: False, and nemik-check draws on that exact row 'a recurring failure class is fixed below the hook layer (memory, instructions or trigger): move the fix to a hook or a gate, or declare the failure a one-off (oneOff true)'. The warm reviewer (R731) admits it filed that pair on many retros from R560 on; its R728, R729 and R731 use the gate layer with a proposed writer card, the accepted form. Rule from now: recurring true only with a hook or gate layer and a finding naming the card that proposes it, else recurring false. Still owed (due 2026-12-17): a first batch of at least ten superseding retros for drawn ids from R560 on, layer judged per retro, landed through the writer's supersedes mode; the next nemik-check --warnings --repo nemik must show 'fixed below the hook layer' at most 92, quoted here (it read 102). | 2026-12-16T12:06:59Z: 2026-12-16: the owed batch of superseding retros needs the warm reviewer's per-retro judgement of enforcement layer, and one token spender runs at a time; the host's gate slot word for the cachestore-7 stack (check green, invocation db12eb70-6970-49e0-9c70-34ad3aa2ca33) is pending and a reviewer run would hold the session while it arrives. Resume after the gate lands: send the warm reviewer the ten-retro batch request, due 2026-12-17. | 2026-12-25T19:59:54Z: 2026-12-25 MEASURED with one full nemik-check at 57a0f033: 106 retros of nemik violate, all 106 by the recurring-below-hook rule, 2 of them by the self-probe rule too (108 rows). R527 to R787; layer instructions 100, trigger 6; 10 of the newest 100 retros, so it still grew after R731's rule. The writer's --migrate-retros lists 453 of nemik's retros and only 2 of these 106 (R588, R621), because it judges the handoff block, not the layer: it is not the worklist for this card. The operator's word, relayed by the host 2026-12-25, is that supersession is the route. New ones are to be refused at the door by mtools:W3268, working there. LINT IDS: 527 528 529 530 531 534 535 536 537 539 560 561 562 565 567 568 569 570 571 574 575 576 579 580 581 582 584 586 587 588 589 591 592 595 596 597 599 600 602 605 606 607 608 609 610 611 612 613 614 615 617 620 621 622 624 625 626 627 628 631 632 635 636 637 638 640 641 642 643 644 645 646 648 649 650 651 652 654 655 657 658 659 661 663 666 673 674 675 676 685 688 692 693 696 697 699 701 702 705 706 714 716 748 757 784 787. | 2026-12-25T20:11:16Z: 2026-12-25 BATCH OF TEN, MEASURED: R527 to R531, R534 to R537, R539 reviewed under the host's guard; 0 superseded, 10 NEEDS-JUDGMENT, 282k tokens, no row written. No hook or gate that exists catches any of them, and none is a one-off: the main classes recur in later retros. CLASSES: (A) the commit gate stood empty with no successor staged, 6 of the 10; (B) a G0 late or absent, R527 and part of R530, the missing check is mtools:W2098; (C) card state late after a landing, R529 and part of R527, the missing check is mtools:W2097. Over all 106 a word match (not a judgement, retros can match several) gives G0 61, card state 14, empty gate 8, overdue nudges 5. NO HOOK CARDED FOR (A): W1246 decided on 2026-11-06 against a second hook, and since then the host gives gate slots by word across repos, so an empty nemik gate is often a wait and not a lapse; a hook that refused it would be wrong today. The six stay as they are. ALSO: R502 to R505 carry recurring true with one_off true, and R502 and R504 pass the rule only by that flag; they need a second look. | 2026-12-25T20:12:37Z: 2026-12-25 RULE CHANGED, relayed by the host as the operator's word: a superseding row may record that the enforcement is missing, name the layer the class needs and cite the card that builds it. I have not read the operator's record. The same ten are being judged again. Doubt sent with them: mtools:W4388 and W4569 refuse a submit with no slot word, which by their text does not catch an empty gate. | 2026-12-25T20:17:20Z: 2026-12-25 SECOND PASS on the ten, under the changed rule: R801 supersedes R527 and R802 supersedes R529, both filed, both saying the gate is not built; 8 left, for no existing card covers their root (W4388 and W4569 do not cover an empty gate). CORRECTION of the word match above (G0 61, card state 14): it does not measure the classes. Read by the opening of the root, 37 retros mention a G0 or a landing record, and only R748, R632 and R650 have that as the failure. The other roots are many small classes, most with no card. No second batch was run. | 2026-12-25T20:19:51Z: 2026-12-25 HOST RULINGS: a per-repo empty gate is no failure today, since the host hands out one fleet slot; the class that recurs is a reviewed stack waiting while the gate is idle, github:W467 (not W462, which the host named by mistake). The six empty-gate rows cite W467. The roots of R530 and R528 are carded as W3150 and W3151. The 104 are being classed by a fresh reader first. | 2026-12-25T20:25:49Z: 2026-12-25 CLASS TABLE of the 104, sorted by reading each root (fresh reader; every retro placed once; I read three classes whole and agree). claim-ahead-of-its-reading 12, no hook can judge it: R567 R581 R582 R586 R597 R635 R652 R661 R666 R705 R784 R787. door-rule-not-read-before-cost 10, mtools:W3548: R565 R595 R599 R607 R613 R637 R645 R648 R655 R663. gate-idle-next-stack-not-ready 8, github:W467 in part: R531 R534 R535 R539 R591 R592 R606 R706. landed-mark-incomplete 8, mtools:W2390 and W3695 in part: R562 R580 R602 R612 R641 R654 R657 R757. lint-red-found-in-bazel 6, mtools:W2299 W2388, nemik:W2110: R536 R643 R644 R692 R697 R701. gate-wait-has-no-liveness-reading 5, mtools:W2141: R570 R574 R575 R576 R579. heavy-run-started-without-host-reading 5, mtools:W3549 W4385 in part: R569 R571 R626 R675 R676. wait-tick-leaves-ready-work 5, built in part: R636 R674 R685 R696 R702. owed-item-carried 5, W3151: R528 R537 R611 R617 R649. wait-condition-held-in-prose 5, no card: R620 R625 R628 R693 R699. compile-probe-not-run-first 4, no card: R589 R615 R624 R638. rerun-without-a-cause 4, mtools:W2611 does not cover them: R561 R568 R596 R646. working-mark-without-a-stack 3, W3037: R640 R650 R651. close-names-the-wrong-block 3 and 8 more second, W3003: R631 R673 R688. result-does-not-answer-the-plan 3, no card: R659 R714 R716. plan-missing-or-late 2, mtools:W2098: R632 R748. slow-tick-open 2, W2896 W2994: R621 R658. behaviour-change-not-stated 2, no hook: R600 R608. Singletons 12: R530 (W3150) R560 (W2748) R584 R587 R588 R605 R609 R610 R614 R622 R627 R642. | 2026-12-25T20:30:07Z: 2026-12-25 THIRD PASS, nine retros: 0 filed. The six empty-gate ones do not cite github:W467: it fires on a reviewed stack waiting and none of the six had one, and it is a wake, which is the trigger layer the rule already calls too weak. R632 has an honest row citing W2450, held because W2535's measurement puts that check itself in doubt. R748 and R650 have no card that covers them; W3037 is an Info finding and nemik:W2683, a refusal, was withdrawn. | 2026-12-25T20:55:19Z: 2026-12-25 HOST RULINGS: (1) a superseding row may record a target retired by a ruling; (2) a G0 is owed per stack submit and per tick to the reviewer, not in card evidence, so R632's held row is not filed as written.",
       "issued_at": "2026-11-30T00:00:02Z",
       "minted_during": "interrupt",
       "caused_by": "W2491",
-      "last_worked": "2026-12-17T15:33:40Z",
-      "ticks_blocked": 8,
+      "last_worked": "2026-12-25T20:55:19Z",
+      "ticks_blocked": 0,
       "completed": null
     },
     {
@@ -72351,19 +72272,25 @@
     {
       "symbol": "W2927",
       "title": "R3 for W2609: the bare-star arm of test_codon_pin asserts the star or its column, not any syntax error",
-      "status": "working",
+      "status": "blocked",
       "enables": [],
       "touches": [],
-      "blocked_on": [],
-      "blocked_kind": null,
-      "next_bounded_step": "",
-      "evidence": "",
+      "blocked_on": [
+        "W3144"
+      ],
+      "blocked_kind": "agent",
+      "next_bounded_step": "Lands with W3144 as refs/review/w3144",
+      "evidence": "2026-12-25T19:22:05Z: 2026-12-25 The bare-star test requires the error at the comma after the star, in two programs with the star at different columns: refs/review/w3144 7c2bd8bc. 5 of 5 with the pinned Codon.",
       "issued_at": "2026-12-13T18:47:49Z",
       "minted_during": "interrupt",
       "caused_by": "github:W255",
-      "last_worked": "2026-12-25T19:16:29Z",
+      "last_worked": "2026-12-25T19:22:05Z",
       "ticks_blocked": 0,
-      "completed": null
+      "completed": null,
+      "manifest": [
+        "tests/test_codon_pin.py"
+      ],
+      "size_class": "small"
     },
     {
       "symbol": "W2928",
@@ -72820,19 +72747,19 @@
     {
       "symbol": "W2949",
       "title": "history.citing_epochs runs one git call per card (224 calls, 10 s of 89 s profiled nemik-check): read each repo's log once and index it by waypoint",
-      "status": "working",
+      "status": "done",
       "enables": [],
       "touches": [
         "evidence"
       ],
       "blocked_on": [],
-      "blocked_kind": "agent",
-      "next_bounded_step": "On the host's slot word: run 1 on refs/review/w2949-w3142 (17 targets, listed in the evidence), read the pace, submit .nemik-stacks/w2949-w3142.json with --freeze-ref. If rank_item fails, submit refs/review/w2949-main alone. Then, on its word, the .venv build and one full nemik-check in fence",
-      "evidence": "2026-12-25T13:06:34Z: 2026-12-25 CUT at refs/review/w2949 b74b09e6 on main b62951db. 321 git calls and 19 s of wall time become 8 calls and 1.4 s; the same times for all 314 working cards whose repo has history. With W3134 a warm fleet check goes from 71.4 s to 48.9 s wall, 8542 findings in both. | 2026-12-25T13:12:59Z: 2026-12-25 HOST REVIEW of w2949: W3134 PASS; W2949 REVISE, since an empty dict stood for an unread log. Recut as refs/review/w2949-r2 65d92cb3 and 16c62db2: cited_epochs answers Cited or HistoryUnread. | 2026-12-25T13:15:04Z: 2026-12-25 HOST REVIEW of refs/review/w2949-r2: PASS on both entries. Slot order: mtools stack A, then refs/review/w3130, then this, each on fresh guards and a fresh pace read. | 2026-12-25T15:15:55Z: 2026-12-25 Moved onto main f2bf3b6b as refs/review/w2949-main ef9b5cfd and 4c442847, the five files unchanged. Slot asked for. | 2026-12-25T15:23:59Z: 2026-12-25 HOST ACCEPTED refs/review/w2949-main and passed W3142, to ride third: refs/review/w2949-w3142 805be70f, ac9743c7, 3349e26d. RUN 1: pre_gate and stalled hub_reads history shaclinc yes_no_rules warm_equals_cold check_warnings workflows rank_item rank frontier fruit codon_census ruff_ratchet mypy_ratchet architecture. | 2026-12-25T18:59:39Z: 2026-12-25 HOST SLOT WORD for refs/review/w2949-w3142 on f2bf3b6b. Run 1 started, pid 474718. | 2026-12-25T19:12:34Z: 2026-12-25 RUN 1 INCOMPLETE, invocation c7a899ba: 21 of 21 green, but //:test_shaclinc is no target (the file is five targets, one an item), so it never ran and bazel exited 1. Not submitted. Asked the host for a short second run of its five targets and six neighbours.",
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-12-25T13:06:34Z: 2026-12-25 CUT at refs/review/w2949 b74b09e6 on main b62951db. 321 git calls and 19 s of wall time become 8 calls and 1.4 s; the same times for all 314 working cards whose repo has history. With W3134 a warm fleet check goes from 71.4 s to 48.9 s wall, 8542 findings in both. | 2026-12-25T13:12:59Z: 2026-12-25 HOST REVIEW of w2949: W3134 PASS; W2949 REVISE, since an empty dict stood for an unread log. Recut as refs/review/w2949-r2 65d92cb3 and 16c62db2: cited_epochs answers Cited or HistoryUnread. | 2026-12-25T13:15:04Z: 2026-12-25 HOST REVIEW of refs/review/w2949-r2: PASS on both entries. Slot order: mtools stack A, then refs/review/w3130, then this, each on fresh guards and a fresh pace read. | 2026-12-25T15:15:55Z: 2026-12-25 Moved onto main f2bf3b6b as refs/review/w2949-main ef9b5cfd and 4c442847, the five files unchanged. Slot asked for. | 2026-12-25T15:23:59Z: 2026-12-25 HOST ACCEPTED refs/review/w2949-main and passed W3142, to ride third: refs/review/w2949-w3142 805be70f, ac9743c7, 3349e26d. RUN 1: pre_gate and stalled hub_reads history shaclinc yes_no_rules warm_equals_cold check_warnings workflows rank_item rank frontier fruit codon_census ruff_ratchet mypy_ratchet architecture. | 2026-12-25T18:59:39Z: 2026-12-25 HOST SLOT WORD for refs/review/w2949-w3142 on f2bf3b6b. Run 1 started, pid 474718. | 2026-12-25T19:12:34Z: 2026-12-25 RUN 1 INCOMPLETE, invocation c7a899ba: 21 of 21 green, but //:test_shaclinc is no target (the file is five targets, one an item), so it never ran and bazel exited 1. Not submitted. Asked the host for a short second run of its five targets and six neighbours. | 2026-12-25T19:21:55Z: 2026-12-25 RUN 1b GREEN, 12 targets resolved, 21 tests, invocation a17e1d57. SUBMITTED with W3134 and W3142, key 1798226412369645548, pid 607709. | 2026-12-25T19:47:05Z: 2026-12-25 LANDED as a3964837 on origin main. Gate 639 of 639, 1445 s, invocation bda1792c.",
       "issued_at": "2026-12-14T06:39:38Z",
       "minted_during": "interrupt",
       "caused_by": "nemik:W2756",
-      "last_worked": "2026-12-25T19:12:34Z",
+      "last_worked": "2026-12-25T19:47:05Z",
       "ticks_blocked": 0,
       "manifest": [
         "src/nemik/history.py",
@@ -72840,7 +72767,7 @@
         "tests/test_stalled.py"
       ],
       "size_class": "medium",
-      "completed": null
+      "completed": "20261225T194705Z"
     },
     {
       "symbol": "W2952",
@@ -76524,8 +76451,6 @@
       ],
       "touches": [],
       "blocked_on": [
-        "W2949",
-        "W3134",
         "W3135",
         "W3137",
         "W2511"
@@ -76543,21 +76468,21 @@
     {
       "symbol": "W3134",
       "title": "BlockedShape picks a card by its type, so an incremental check stops judging every card of a workstream when one changed",
-      "status": "working",
+      "status": "done",
       "enables": [
         "W3133"
       ],
       "touches": [],
       "blocked_on": [],
-      "blocked_kind": "agent",
-      "next_bounded_step": "Lands with W2949 as refs/review/w2949. Then rebuild .venv on the host's word and run nemik-check once to the end, since the new rules make the saved run cold",
-      "evidence": "2026-12-25T13:06:38Z: 2026-12-25 CUT at refs/review/w2949 0eaceda8, the top. BlockedShape judged 9317 cards where 973 were wanted; 7390 results from the real queues either way. First test that the rule fires.",
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-12-25T13:06:38Z: 2026-12-25 CUT at refs/review/w2949 0eaceda8, the top. BlockedShape judged 9317 cards where 973 were wanted; 7390 results from the real queues either way. First test that the rule fires. | 2026-12-25T19:47:08Z: 2026-12-25 LANDED as 41049371 on origin main, gate invocation bda1792c. Still owed: the checkout's .venv build and one full cold nemik-check, on the host's word. | 2026-12-25T19:54:23Z: 2026-12-25 THE OWED RUN: .venv rebuilt from 57a0f033; one cold nemik-check in mikemol-fence, 4G and no swap: 242.5 CPU-s, 249 s wall, peak 1.70 GiB, no cap reached. The saved run of the new rules exists.",
       "issued_at": "2026-12-25T12:54:37Z",
       "minted_during": "interrupt",
       "caused_by": "W3133",
-      "last_worked": "2026-12-25T18:59:41Z",
+      "last_worked": "2026-12-25T19:54:23Z",
       "ticks_blocked": 0,
-      "completed": null,
+      "completed": "20261225T194708Z",
       "manifest": [
         "src/nemik/data/shapes.ttl",
         "tests/test_hub_reads.py"
@@ -76573,15 +76498,15 @@
       ],
       "touches": [],
       "blocked_on": [
-        "W2949"
+        "W3141"
       ],
       "blocked_kind": "agent",
-      "next_bounded_step": "After W2949 lands and the host has passed r4: recut on main, run 1 with the evidence's list plus viewer_settings web_render wcag_render keymap, submit .nemik-stacks/w3135.json with --freeze-ref",
-      "evidence": "2026-12-25T13:19:22Z: 2026-12-25 CUT at refs/review/w3135 8566a20d on refs/review/w2949-r2. 26 asks of the gate become 18 in a checked survey and none in an unchecked one. | 2026-12-25T13:27:18Z: 2026-12-25 CORRECTED: r1 rested on a false claim of mine, that no production caller passes an empty gate; nemik-serve does, through a partial at serve.py:108. Recut as refs/review/w3135-r2 ed487282: the stalled rule runs only where the gate was asked. On the real queues one server survey started 326 git calls and 8 commit-tool asks, against the operator's rule of W783, and now starts none. The page loses 16 stalled warnings (W3140). | 2026-12-25T13:30:07Z: 2026-12-25 HOST REVIEW of r2: PASS, if the page says what it leaves out. Recut as refs/review/w3135-r3 da6ebf47 with one line in the Findings panel. RUN 1 LIST: stalled survey_unchecked check_no_fill active_card_gate ready_but_gating serve_gate serve_no_spawn serve_model web_size page_files page_load_order layout static wcag_focus codon_census ruff_ratchet mypy_ratchet architecture. | 2026-12-25T13:38:02Z: 2026-12-25 HOST REVIEW of r3: REVISE, the line was in a closed panel and dodged the page's line ceiling. Recut as refs/review/w3135-r4 a0a14e9e: the text is in the panel's heading, and folding two copies of the settings code took index.html from 283 lines to 274. Six browser tests pass from this tree. | 2026-12-25T13:39:19Z: 2026-12-25 HOST REVIEW: PASS on refs/review/w3135-r4. It waits only for W2949 to land.",
+      "next_bounded_step": "Lands as the top entry of refs/review/next4, unless its browser tests fail; then alone, after them",
+      "evidence": "2026-12-25T13:19:22Z: 2026-12-25 CUT at refs/review/w3135 8566a20d on refs/review/w2949-r2. 26 asks of the gate become 18 in a checked survey and none in an unchecked one. | 2026-12-25T13:27:18Z: 2026-12-25 CORRECTED: r1 rested on a false claim of mine, that no production caller passes an empty gate; nemik-serve does, through a partial at serve.py:108. Recut as refs/review/w3135-r2 ed487282: the stalled rule runs only where the gate was asked. On the real queues one server survey started 326 git calls and 8 commit-tool asks, against the operator's rule of W783, and now starts none. The page loses 16 stalled warnings (W3140). | 2026-12-25T13:30:07Z: 2026-12-25 HOST REVIEW of r2: PASS, if the page says what it leaves out. Recut as refs/review/w3135-r3 da6ebf47 with one line in the Findings panel. RUN 1 LIST: stalled survey_unchecked check_no_fill active_card_gate ready_but_gating serve_gate serve_no_spawn serve_model web_size page_files page_load_order layout static wcag_focus codon_census ruff_ratchet mypy_ratchet architecture. | 2026-12-25T13:38:02Z: 2026-12-25 HOST REVIEW of r3: REVISE, the line was in a closed panel and dodged the page's line ceiling. Recut as refs/review/w3135-r4 a0a14e9e: the text is in the panel's heading, and folding two copies of the settings code took index.html from 283 lines to 274. Six browser tests pass from this tree. | 2026-12-25T13:39:19Z: 2026-12-25 HOST REVIEW: PASS on refs/review/w3135-r4. It waits only for W2949 to land. | 2026-12-25T19:29:04Z: 2026-12-25 The host lets it ride on top of W3141, W3144 and W2927 in one gate. A plain merge conflicts, since r4's base holds W2949 and W3134 under other commits; from 16c62db2 it applies clean. | 2026-12-25T20:49:09Z: 2026-12-25 RECUT as refs/review/next4-r2 f01e26d8 (stack next-r2.json): e555fe0c lowers the wall count 528 to 527 and did not record it, so test_codon_wall_incidence would refuse it. Found with tools/codon_walls.py while run 1 of next4 was running; the first three entries are clean.",
       "issued_at": "2026-12-25T13:06:06Z",
       "minted_during": "interrupt",
       "caused_by": "W3133",
-      "last_worked": "2026-12-25T13:39:19Z",
+      "last_worked": "2026-12-25T20:49:09Z",
       "ticks_blocked": 0,
       "completed": null,
       "manifest": [
@@ -76598,13 +76523,11 @@
     {
       "symbol": "W3136",
       "title": "The stalled rule has never judged the host's cards: it looks for the repo github at root/github, and the host's queue is at the root itself",
-      "status": "blocked",
+      "status": "ready",
       "enables": [],
       "touches": [],
-      "blocked_on": [
-        "W2949"
-      ],
-      "blocked_kind": "agent",
+      "blocked_on": [],
+      "blocked_kind": null,
       "next_bounded_step": "After W2949 lands: pass each repo's directory from its queue path, not root/name; and give each repo whose log is HistoryUnread one finding that says so (the host's review of W2949)",
       "evidence": "2026-12-25T13:15:07Z: 2026-12-25 The host asked for the finding: a repo with unread history is passed over in silence, which is how its own queue went unjudged.",
       "issued_at": "2026-12-25T13:06:08Z",
@@ -76712,19 +76635,19 @@
     {
       "symbol": "W3141",
       "title": "Reading the fleet's committed queue history holds 4.8 GB, and 9.9 GB at its peak when the slim cache is cold: history keeps every version of every queue for the life of the process",
-      "status": "blocked",
+      "status": "working",
       "enables": [],
       "touches": [],
       "blocked_on": [
-        "W2949"
+        "github:W120"
       ],
       "blocked_kind": "agent",
-      "next_bounded_step": "After W2949 lands: recut refs/review/w3141-r3 on main, send the range-diff, run 1 with history history_queuecache history_stamps history_activity history_waits churn baseline static publish codon_census codon_wall_calibration and the ratchets, submit .nemik-stacks/w3141.json with --freeze-ref",
-      "evidence": "2026-12-25T14:56:29Z: 2026-12-25 MEASURED on the real fleet, 15 repos and 6603 commits, commit_snapshots repo by repo with nothing held by the caller: 7.3 GiB resident after and 9.9 at the peak with the slim cache cold, 4.8 after and 4.8 at the peak warm. So releasing a repo's result frees nothing: history._SLIM holds every version. serve.history_doc does this in each static build, and nemik-history in a fleet read. | 2026-12-25T15:54:32Z: 2026-12-25 FIXED at refs/review/w3141 a5eb02cf. Real queues, 6604 commits: 4788 MiB to 153 warm at the same CPU; cold, nemik alone, peak 8915 to 797. Every version equal by digest. WHO WAS AT RISK: no scheduled host unit runs a static build and the pod has no git history; the big runs were by hand. | 2026-12-25T16:10:25Z: 2026-12-25 HOST REVIEW of r1: REVISE, make read-only structural. refs/review/w3141-r3 e98c71c2: Waypoint and QueueDoc are Mapping and Sequence to mypy and plain dict and list at run time; events_of gets a copy. r2, a test over every mode, was built on my false belief that nothing in nemik may import collections.abc; eight modules do under the guard. 528 walls, as before. | 2026-12-25T16:14:41Z: 2026-12-25 HOST REVIEW of r3: PASS on one reading, sent: nemik-history --all --events, which copies every version for events_of, peaks at 174 MiB against 4813 on main, with the same 164030 lines, and costs 66.5 CPU-s against 43.6. Two copies are held at a time. Offered to reuse the copy of an unchanged entry if the host wants the time back. | 2026-12-25T16:15:54Z: 2026-12-25 HOST REVIEW: PASS on r3, land as it is. NO reuse of copies: it would hand events_of one dict across two versions, at the only place no type guards. If the 23 CPU-s matter later, make events_of take the shared entry, once Codon has a read-only type or a test proves it does not write.",
+      "next_bounded_step": "On the host's slot word: run 1 on refs/review/next4 (40 targets, in the evidence), read the pace, submit .nemik-stacks/next.json with --freeze-ref refs/review/next4. If W3135's browser tests fail, submit next3.json with 0e38f9bc",
+      "evidence": "2026-12-25T14:56:29Z: 2026-12-25 MEASURED on the real fleet, 15 repos and 6603 commits, commit_snapshots repo by repo with nothing held by the caller: 7.3 GiB resident after and 9.9 at the peak with the slim cache cold, 4.8 after and 4.8 at the peak warm. So releasing a repo's result frees nothing: history._SLIM holds every version. serve.history_doc does this in each static build, and nemik-history in a fleet read. | 2026-12-25T15:54:32Z: 2026-12-25 FIXED at refs/review/w3141 a5eb02cf. Real queues, 6604 commits: 4788 MiB to 153 warm at the same CPU; cold, nemik alone, peak 8915 to 797. Every version equal by digest. WHO WAS AT RISK: no scheduled host unit runs a static build and the pod has no git history; the big runs were by hand. | 2026-12-25T16:10:25Z: 2026-12-25 HOST REVIEW of r1: REVISE, make read-only structural. refs/review/w3141-r3 e98c71c2: Waypoint and QueueDoc are Mapping and Sequence to mypy and plain dict and list at run time; events_of gets a copy. r2, a test over every mode, was built on my false belief that nothing in nemik may import collections.abc; eight modules do under the guard. 528 walls, as before. | 2026-12-25T16:14:41Z: 2026-12-25 HOST REVIEW of r3: PASS on one reading, sent: nemik-history --all --events, which copies every version for events_of, peaks at 174 MiB against 4813 on main, with the same 164030 lines, and costs 66.5 CPU-s against 43.6. Two copies are held at a time. Offered to reuse the copy of an unchanged entry if the host wants the time back. | 2026-12-25T16:15:54Z: 2026-12-25 HOST REVIEW: PASS on r3, land as it is. NO reuse of copies: it would hand events_of one dict across two versions, at the only place no type guards. If the 23 CPU-s matter later, make events_of take the shared entry, once Codon has a read-only type or a test proves it does not write. | 2026-12-25T19:54:26Z: 2026-12-25 CUT for one gate on main 57a0f033: refs/review/next4, W3141 259355ea, W3144 490ff9cc, W2927 0e38f9bc, W3135 e555fe0c; every range-diff reads equal. RUN 1: history history_queuecache history_stamps history_activity history_waits churn baseline static publish precommit_gate gate_facts gate_verdict gate_wasm image_solve presubmit rebaselines_gate codon_pin stalled survey_unchecked check_no_fill active_card_gate ready_but_gating serve_gate serve_no_spawn serve_model web_size page_files page_load_order layout wcag_focus viewer_settings web_render wcag_render keymap codon_census codon_wall_calibration ruff_ratchet mypy_ratchet architecture. | 2026-12-25T21:11:16Z: 2026-12-25 RUN 1 on next4: 43 of 44, the wall count only (invocation 226f23f6). RUN 1 on next4-r2 f01e26d8: 44 of 44, invocation 97d51664. Guards clear; submitting with --freeze-ref refs/review/next4-r2.",
       "issued_at": "2026-12-25T14:56:02Z",
       "minted_during": "interrupt",
       "caused_by": "W2957",
-      "last_worked": "2026-12-25T16:15:54Z",
+      "last_worked": "2026-12-25T21:11:16Z",
       "ticks_blocked": 0,
       "manifest": [
         "src/nemik/history.py",
@@ -76738,21 +76661,21 @@
     {
       "symbol": "W3142",
       "title": "A card being worked is in its repo's round even when an open card enables it: rank._rows and require_ranked leave a working umbrella out, against roundof's own rule (luthen-observability:W4419)",
-      "status": "working",
+      "status": "done",
       "enables": [
         "luthen-observability:W4419"
       ],
       "touches": [],
       "blocked_on": [],
-      "blocked_kind": "agent",
-      "next_bounded_step": "Lands as the third entry of refs/review/w2949-w3142. Then see luthen-observability:W3102 in the next round file, which is the asker's witness",
-      "evidence": "2026-12-25T15:21:42Z: 2026-12-25 CUT at refs/review/w3142 ce7b850f on main f2bf3b6b. On the real queues 9 of 329 working cards were left out as umbrellas; all 9 come in, and the order of the rest is kept in all 8 repos. | 2026-12-25T15:24:02Z: 2026-12-25 HOST REVIEW: PASS. The parametrized test that compares the two functions for every card passes by script for both parameters.",
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-12-25T15:21:42Z: 2026-12-25 CUT at refs/review/w3142 ce7b850f on main f2bf3b6b. On the real queues 9 of 329 working cards were left out as umbrellas; all 9 come in, and the order of the rest is kept in all 8 repos. | 2026-12-25T15:24:02Z: 2026-12-25 HOST REVIEW: PASS. The parametrized test that compares the two functions for every card passes by script for both parameters. | 2026-12-25T19:47:11Z: 2026-12-25 LANDED as 57a0f033 on origin main, gate invocation bda1792c. The asker's witness, luthen-observability:W3102 in the next round file, needs the installed nemik-rank of luthen's round unit to follow.",
       "issued_at": "2026-12-25T15:17:09Z",
       "minted_during": "interrupt",
       "caused_by": "luthen-observability:W4419",
-      "last_worked": "2026-12-25T18:59:43Z",
+      "last_worked": "2026-12-25T19:47:11Z",
       "ticks_blocked": 0,
-      "completed": null,
+      "completed": "20261225T194711Z",
       "manifest": [
         "src/nemik/rank.py",
         "tests/test_rank_item.py"
@@ -76784,6 +76707,165 @@
     {
       "symbol": "W3144",
       "title": "tools/gate_staged.sh hands its lock to the bazel server it starts, so the lock outlives the gate and the next gate waits on an idle server: take it with flock --close, so no child ever holds it",
+      "status": "blocked",
+      "enables": [],
+      "touches": [],
+      "blocked_on": [
+        "W3141"
+      ],
+      "blocked_kind": "agent",
+      "next_bounded_step": "Lands as the second entry of refs/review/next4",
+      "evidence": "2026-12-25T19:21:59Z: 2026-12-25 REPRODUCED and FIXED at refs/review/w3144 350f3421. The class checked elsewhere: mtools' lander and Python locks are not inherited, mtools domain_witness.sh closes the descriptor (mtools:W2367), linux-sources' gate takes no lock, nemik's image_replica_runner.sh starts nothing that stays. The new test fails against main's script. | 2026-12-25T19:26:08Z: 2026-12-25 HOST REVIEW of r1: REVISE, the mutant died by a timer and the marker leaked to children. refs/review/w3144-r2 96c61ae1: the outliving process ends only when the test ends it, and GATE_LOCKED is unset at once. Main's script and the script without the unset both fail the test. The landing gate runs the stack's own gate_staged.sh (.githooks/pre-commit line 102, nemik:W2090). | 2026-12-25T19:27:38Z: 2026-12-25 HOST REVIEW: PASS on r2 of W3144 and W2927. One stack with W3141 to pay one gate. NIT for the next touch of test_precommit_gate.py: bound the wait for the child's pid file and exit 2.",
+      "issued_at": "2026-12-25T19:18:26Z",
+      "minted_during": "interrupt",
+      "caused_by": "W2949",
+      "last_worked": "2026-12-25T19:54:33Z",
+      "ticks_blocked": 0,
+      "completed": null,
+      "manifest": [
+        "tools/gate_staged.sh",
+        "tests/test_precommit_gate.py"
+      ],
+      "size_class": "small"
+    },
+    {
+      "symbol": "W3145",
+      "title": "Vendor the mikemol-hooks wheel of mtools 2fd3e2d2 or later, which has nemik_refresh, so a host hook run from nemik's install reads the stored check",
+      "status": "blocked",
+      "enables": [
+        "luthen-observability:W4446"
+      ],
+      "touches": [
+        "vendor/wheels"
+      ],
+      "blocked_on": [
+        "github:W120"
+      ],
+      "blocked_kind": "agent",
+      "next_bounded_step": "On the host's review of refs/review/w3145 and its slot word, after next4 lands: recut on the new main, run 1, submit .nemik-stacks/w3145.json; then send luthen the landed sha",
+      "evidence": "2026-12-25T20:06:23Z: 2026-12-25 BUILT: refs/review/w3145 979df87c, tree d6581fa7, on main 57a0f033, 35 files, all fifteen wheels at mtools 2fd3e2d2c85be594868135dae0e1d84342372c9d; merges clean with refs/review/next4. The built hooks wheel, loaded by itself, finds the reader by NEMIK_CHECK and the fence by MIKEMOL_FENCE, else PATH, and answers NotFound for both with neither. BUILD.bazel gains mikemol-fence. NOT RUN: any bazel target. | 2026-12-25T20:17:04Z: 2026-12-25 RECUT: refs/review/w3145-r2 fa491b7e, tree e9bd8013, 36 files: tests/test_hooks_wired.py admits the command that names NEMIK_CHECK and MIKEMOL_FENCE, for W3148 and luthen-observability:W4450, and gives the hook its own state folder. The manifest here leaves out the 15 wheels added and 15 removed.",
+      "issued_at": "2026-12-25T20:01:47Z",
+      "minted_during": "interrupt",
+      "caused_by": "luthen-observability:W4446",
+      "last_worked": "2026-12-25T20:17:04Z",
+      "ticks_blocked": 0,
+      "completed": null,
+      "size_class": "medium",
+      "manifest": [
+        "BUILD.bazel",
+        "MODULE.bazel",
+        "pyproject.toml",
+        "uv.lock",
+        "vendor/wheels/SHA256SUMS",
+        "tests/test_hooks_wired.py"
+      ]
+    },
+    {
+      "symbol": "W3146",
+      "title": "A retro says why its failure is a one-off: field one_off_reason, read as nemik:oneOffReason, and a retro that says one_off with no reason is named",
+      "status": "blocked",
+      "enables": [
+        "github:W460"
+      ],
+      "touches": [],
+      "blocked_on": [
+        "github:W120"
+      ],
+      "blocked_kind": "agent",
+      "next_bounded_step": "On the host's review and slot word, after W3145 lands: recut on main, run 1, submit .nemik-stacks/w3146.json; then the six empty-gate rows with retired_by, once mtools' writer takes the key",
+      "evidence": "2026-12-25T20:09:04Z: 2026-12-25 from the host's batch 1 for github:W460. Order: nemik reads the field first, so a row that carries it is judged from its first day. | 2026-12-25T20:54:33Z: 2026-12-25 BUILT: refs/review/w3146 8f67b578, tree a13fe5ac, on refs/review/next4-r2; carries W2752's guard and W3147's wording. retired_by is one text, a card's cite or the id of a record that a warrant carries. Over the fleet's real retros no Violation or Warning changes; Info gains 226. | 2026-12-25T20:59:35Z: 2026-12-25 HOST PASS on 8f67b578. RECUT refs/review/w3146-r2 28487822, tree fa0e112e: one sentence more in docs/retro-audit.md, that resolving shows the card exists and not that it rules on the failure. Gate order: next4-r2, W3145, mtools W4596, then this.",
+      "issued_at": "2026-12-25T20:08:41Z",
+      "minted_during": "interrupt",
+      "caused_by": "github:W460",
+      "last_worked": "2026-12-25T20:59:35Z",
+      "ticks_blocked": 0,
+      "manifest": [
+        "bazel/nemik_tests.bzl",
+        "docs/retro-audit.md",
+        "skills/nemik/SKILL.md",
+        "src/nemik/adapter.py",
+        "src/nemik/data/nemik.ttl",
+        "src/nemik/data/shapes.ttl",
+        "src/nemik/retroingest.py",
+        "tests/test_retro_retired.py",
+        "tests/test_retro_shapes_universe.py",
+        "tests/test_supersedes_incremental.py"
+      ],
+      "size_class": "small",
+      "completed": null
+    },
+    {
+      "symbol": "W3147",
+      "title": "RetroTimelineShape tells the reader to run mikemol --retro-freeze, which mtools does not have: say what the field holds today, or wait for the mode",
+      "status": "blocked",
+      "enables": [
+        "github:W460"
+      ],
+      "touches": [],
+      "blocked_on": [
+        "W3146"
+      ],
+      "blocked_kind": "agent",
+      "next_bounded_step": "Closes when W3146 lands: the wording is in refs/review/w3146",
+      "evidence": "2026-12-25T20:09:07Z: 2026-12-25: at mtools 2fd3e2d2 the word retro-freeze is only in a card's evidence, never in code. The only code that fills frozen_timeline is retroscaffold.py, with a landing's stack key. The shape is severity Info, 1247 rows in the check of 2026-12-25, so it blocks no row and makes no repo VIOLATE.",
+      "issued_at": "2026-12-25T20:08:44Z",
+      "minted_during": "interrupt",
+      "caused_by": "github:W460",
+      "last_worked": "2026-12-25T20:55:06Z",
+      "ticks_blocked": 0,
+      "manifest": [
+        "src/nemik/data/shapes.ttl",
+        "src/nemik/data/nemik.ttl",
+        "skills/nemik/SKILL.md"
+      ],
+      "size_class": "small",
+      "completed": null
+    },
+    {
+      "symbol": "W3148",
+      "title": "nemik's prompt hook names its reader and its fence: NEMIK_CHECK and MIKEMOL_FENCE before mikemol-hook-nemik-check in .claude/settings.json, once W3145 has landed",
+      "status": "blocked",
+      "enables": [],
+      "touches": [],
+      "blocked_on": [
+        "luthen-observability:W4450",
+        "W3145"
+      ],
+      "blocked_kind": "agent",
+      "next_bounded_step": "Review luthen's ref for the row against the text in the evidence; it applies after W3145 lands, and an answer from the operator stands over it",
+      "evidence": "2026-12-25T20:09:09Z: 2026-12-25: luthen-observability says its rows for this file cover only the beat and tick-stop hooks, so this entry is nemik's own. nemik-check is on this session's PATH and mikemol-fence is not. This session does not edit its own hook settings on a peer's word. | 2026-12-25T20:11:18Z: 2026-12-25 the host says settings changes go through luthen's user apply set after a recorded warm and cold review, citing operator rulings of 10-18 and 10-29, so this need not wait on the operator. This session has not read those two records, and it also put the question to the operator directly the same day; if the operator answers, that answer stands.",
+      "issued_at": "2026-12-25T20:08:46Z",
+      "minted_during": "interrupt",
+      "caused_by": "luthen-observability:W4446",
+      "last_worked": "2026-12-25T20:14:00Z",
+      "ticks_blocked": 0,
+      "completed": null
+    },
+    {
+      "symbol": "W3149",
+      "title": "vendor/wheels/SHA256SUMS lists all fifteen vendored wheels, and a test holds the list to the files",
+      "status": "ready",
+      "enables": [],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "After W3145 lands: ask or check whether mikemol-repin rewrites the file from its own eleven and so would drop the four again; then list all fifteen, with a test that the list and the wheel files agree by name and digest",
+      "evidence": "2026-12-25T20:19:49Z: 2026-12-25 from the host's PASS of refs/review/w3145-r2. The file lists 11 of 15; converge, webpage, endpoints and otlp are pinned by uv.lock alone.",
+      "issued_at": "2026-12-25T20:18:49Z",
+      "minted_during": "interrupt",
+      "caused_by": "W3145",
+      "last_worked": "2026-12-25T20:19:49Z",
+      "ticks_blocked": 0,
+      "manifest": [
+        "vendor/wheels/SHA256SUMS",
+        "vendor/wheels/README.md",
+        "tests/test_pins.py"
+      ],
+      "size_class": "small"
+    },
+    {
+      "symbol": "W3150",
+      "title": "A check run on a stack judges only that stack's files: the runner refuses a tree that also holds another card's edits (the root of retro R530)",
       "status": "ready",
       "enables": [],
       "touches": [],
@@ -76791,9 +76873,152 @@
       "blocked_kind": null,
       "next_bounded_step": "",
       "evidence": "",
-      "issued_at": "2026-12-25T19:18:26Z",
+      "issued_at": "2026-12-25T20:18:51Z",
       "minted_during": "interrupt",
-      "caused_by": "W2949",
+      "caused_by": "W2777",
+      "last_worked": null,
+      "ticks_blocked": 0
+    },
+    {
+      "symbol": "W3151",
+      "title": "A finding or a commitment past its due date is refused somewhere, not only printed (the root of retro R528: an owed rule line deferred round after round)",
+      "status": "ready",
+      "enables": [],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "",
+      "evidence": "",
+      "issued_at": "2026-12-25T20:18:54Z",
+      "minted_during": "interrupt",
+      "caused_by": "W2777",
+      "last_worked": null,
+      "ticks_blocked": 0
+    },
+    {
+      "symbol": "W3152",
+      "title": "A wait is a blocker edge or a witness: a card whose next step waits for something and has neither is named (class wait-condition-held-in-prose, 5 retros)",
+      "status": "ready",
+      "enables": [],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "Design first: which words in a next step claim a wait, measured over the fleet's cards for false hits, before any shape; a Warning in nemik-check for an open card that waits by its text and has neither blocked_on nor a witness",
+      "evidence": "2026-12-25T20:27:48Z: 2026-12-25 roots read. R628 is the clear case: two conditions, one an edge and one only in the evidence text, so the writer freed the card on half the bar. R620 (a background measurement no card held) and R625 fit. R699 waited on a word that was named each time, and R693 is about a reading that could not differ: this check would not catch those two.",
+      "issued_at": "2026-12-25T20:27:17Z",
+      "minted_during": "interrupt",
+      "caused_by": "W2777",
+      "last_worked": "2026-12-25T20:27:48Z",
+      "ticks_blocked": 0,
+      "size_class": "medium"
+    },
+    {
+      "symbol": "W3153",
+      "title": "A Codon paydown run is refused until the card holds the probe's output for the module it claims to lower (class compile-probe-not-run-first, 4 retros)",
+      "status": "ready",
+      "enables": [],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "Design first: where the claim is made (a stack entry whose paths hold codon-baseline.json or codon-walls.json) and what the check reads: the output must show the claimed fall on the stack's own tree, not only that a probe ran",
+      "evidence": "2026-12-25T20:27:50Z: 2026-12-25 roots read. A check that only asks for a probe's output would miss R638, where the probe came first, said the row could not fall, and the swap was built anyway. R615 (probe after three bazel rounds) is the clear case; R589 stopped one probe short; R624 is about mypy and not Codon.",
+      "issued_at": "2026-12-25T20:27:21Z",
+      "minted_during": "interrupt",
+      "caused_by": "W2777",
+      "last_worked": "2026-12-25T20:27:50Z",
+      "ticks_blocked": 0,
+      "size_class": "medium"
+    },
+    {
+      "symbol": "W3154",
+      "title": "A tick's result answers each clause of its plan: met, not met or dropped with a reason, and a close that leaves one unanswered is refused (class result-does-not-answer-the-plan, 3 retros)",
+      "status": "ready",
+      "enables": [],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "Design first, then card the writer's half to mtools: a G0 is free text today, so say how its clauses are listed (one line each) and what the close prints for a clause with no answer; the smallest form is that a close names the G0's card or says it was dropped",
+      "evidence": "2026-12-25T20:27:53Z: 2026-12-25 roots read. R659: the result spoke of another card and never of the planned one, which the smallest form catches. R714 and R716 answered most clauses and left one open, which needs the clause list. Nearest card: mtools:W1934, blocked, a stated intent resolved against a later landing.",
+      "issued_at": "2026-12-25T20:27:23Z",
+      "minted_during": "interrupt",
+      "caused_by": "W2777",
+      "last_worked": "2026-12-25T20:27:53Z",
+      "ticks_blocked": 0,
+      "size_class": "medium"
+    },
+    {
+      "symbol": "W3155",
+      "title": "A rerun after a red names its cause first, also when the tree changed or a guard stopped the run: mtools:W2611 covers neither (class rerun-without-a-cause, 4 retros)",
+      "status": "ready",
+      "enables": [],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "Ask mtools whether mtools:W2611 can widen from an identical tree to any resubmit of the same card after a red or a guard's stop: the submit names the cause, or the reading that would tell the causes apart",
+      "evidence": "2026-12-25T20:27:55Z: 2026-12-25 roots read. R561 and R596: a guard ended the run and the same job was started again with nobody asking what the guard saw. R646: a third heavy run on a third guess, with the reading that would tell the guesses apart never printed. R568: a diagnostic was put in the stack and the gate was its only observer; naming a cause would not have caught that one.",
+      "issued_at": "2026-12-25T20:27:28Z",
+      "minted_during": "interrupt",
+      "caused_by": "W2777",
+      "last_worked": "2026-12-25T20:27:55Z",
+      "ticks_blocked": 0,
+      "size_class": "medium"
+    },
+    {
+      "symbol": "W3156",
+      "title": "A ref is checked for stale generated records before its review: each generator in .claude/generated.json, and tools/codon_walls.py, run on the ref in check mode (class: a generated record not regenerated after an edit)",
+      "status": "ready",
+      "enables": [],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "Put codon-walls.json, codon-baseline.json and the other checked records in .claude/generated.json with their generators, then one command that runs each in check mode on a ref; tools/presubmit.sh calls it first",
+      "evidence": "2026-12-25T20:52:54Z: 2026-12-25 the case: W3135 went to review four times while its wall count fell 528 to 527 unrecorded; found by hand during run 1 of next4. .claude/generated.json names only the two bazel lists today. This session's own pre-review script now runs codon_walls.py and nemik_src.py, which is a habit and not the fix.",
+      "issued_at": "2026-12-25T20:50:17Z",
+      "minted_during": "interrupt",
+      "caused_by": "W3135",
+      "last_worked": "2026-12-25T20:52:54Z",
+      "ticks_blocked": 0,
+      "size_class": "small"
+    },
+    {
+      "symbol": "W3157",
+      "title": "A live retro with recurring true and no enforcement_layer, no retired_by and no one_off is refused: today it draws no row",
+      "status": "blocked",
+      "enables": [],
+      "touches": [],
+      "blocked_on": [
+        "W3146"
+      ],
+      "blocked_kind": "agent",
+      "next_bounded_step": "One more clause in RetroEnforcementShape, a Violation, with its flaw case in the incremental table",
+      "evidence": "2026-12-25T20:59:08Z: 2026-12-25 MEASURED: 0 of the 1899 live retros in scope, over 13 repos, say recurring true with none of the three. So it can be a Violation from its first day; a Warning would only make it weaker. 11 retros have no layer at all (github 9, substrate 2) and none of them says recurring.",
+      "issued_at": "2026-12-25T20:58:33Z",
+      "minted_during": "interrupt",
+      "caused_by": "W3146",
+      "last_worked": "2026-12-25T20:59:08Z",
+      "ticks_blocked": 0,
+      "completed": null,
+      "manifest": [
+        "src/nemik/data/shapes.ttl",
+        "skills/nemik/SKILL.md",
+        "tests/test_supersedes_incremental.py",
+        "tests/test_retro_shapes_universe.py"
+      ],
+      "size_class": "small"
+    },
+    {
+      "symbol": "W3158",
+      "title": "Retro: off-round stack W2927, W3135, W3141, W3144 left the published round",
+      "status": "ready",
+      "enables": [],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "Answer with a retro root: the graph defect that kept the card out of the round, or the reason for leaving the rank. off-round stack admitted. Outside the round: W2927: stored blocked, and only ready and working cards are ranked; W3135: stored blocked, and only ready and working cards are ranked; W3141: the queue does not say why: ranked below the round's width, a fruit-class member behind its stand-in, or taken after the round was published; W3144: stored blocked, and only ready and working cards are ranked. Round cards passed over: W2696, W2935, W3037, W3038, W3106, W3120. Round file: round.json. Filed at submit, before the gate: the stack may not have landed.",
+      "evidence": "",
+      "issued_at": "2026-12-25T21:11:28Z",
+      "minted_during": "interrupt",
+      "caused_by": "W2927",
       "last_worked": null,
       "ticks_blocked": 0
     }
@@ -77315,6 +77540,27 @@
       "title": "nemik.index keeps a graph's index without weakref, which 29 wall rows come from, and still lets the graph go",
       "dropped_at": "2026-12-25T08:40:15Z",
       "reason": "Duplicate of W1847, which has the host's ruling of 2026-11-26 (explicit release, the scope owns each copy) and three child cards",
+      "recoverable": true
+    },
+    {
+      "symbol": "W2535",
+      "title": "check wires the no-G0 finding beside idle.stale_findings, with its cut-over date read from rank-weights.toml",
+      "dropped_at": "2026-12-25T20:31:26Z",
+      "reason": "Host ruling 2026-12-25: a G0 is owed per stack submit, in the stack file, and per tick to the reviewer, not as a note in a card's evidence. Measured first: the check would have fired on 437 of 444 rows. The stack file's half is mtools:W2098",
+      "recoverable": true
+    },
+    {
+      "symbol": "W2450",
+      "title": "A card worked with no G0 is a nemik-check Violation, and the writer is asked to refuse working to done without one (R496 finding 1)",
+      "dropped_at": "2026-12-25T20:31:29Z",
+      "reason": "Host ruling 2026-12-25: a G0 is not owed in card evidence, so a check that reads it there measures the wrong place; mtools:W2098 checks the stack file. src/nemik/g0rows.py, landed by W2534, has no caller",
+      "recoverable": true
+    },
+    {
+      "symbol": "W2536",
+      "title": "A letter asks mtools' writer to refuse working to done with no G0",
+      "dropped_at": "2026-12-25T20:32:01Z",
+      "reason": "Host ruling 2026-12-25: a G0 is not owed in card evidence, so mtools' writer is not asked to refuse a card for want of one; mtools:W2098 checks the stack file",
       "recoverable": true
     }
   ],
@@ -110027,7 +110273,85 @@
         }
       ],
       "id": "nemik:R800"
+    },
+    {
+      "supersedes": "nemik:R527",
+      "card": "W1246",
+      "trigger": "round 30: stacks 654 (e55d02f), 655 (51b83be, c0ea09d) landed, 656 (W1243 vtodo.uid) inflight before the send; UNSCORED 206->204 after nemik-rank --apply (70 weights); gaps 8 min and 1.5 min; G0 before the first edit held",
+      "root": "Four R33 findings were met by practice this round, and the order held. The practice sits in the session's habit (a promised call order, a practice note), so it can lapse on the next stack: W1219's mechanism is mtools:W2097 and the backtick route is a note, not a standing rule. Two nudges due are still unidentified at the open. As of 2026-12-25 the enforcement this class needs is NOT BUILT YET: mtools:W2098 (a submit refuses a working card with no dated G0 line) and mtools:W2097 (a submit refuses or resolves a landed card still marked working) are both blocked cards.",
+      "contributing": [
+        "ATOMIZE W1243 fired and the split is held until 656 lands; a held split with a sticky top item is the case the atomize rule (more than one tick) covers.",
+        "The W1262 witness ran the rule on the Python text and the Warning shape from the historical commit, not nemik-check on their whole file; said on the card.",
+        "D103 paydown is hand-written docstrings, 1 ruff row per site, with 14 sites left; the pay is real but slow relative to annotation batches.",
+        "E501 (W1242) has been owed for four rounds, with W1231 waiting on the operator."
+      ],
+      "precommit": "W1243 G0s at 09:30:15Z and 09:42:05Z, each before its first edit. Reported held: ruff 1937->1936->1935 in the two docstring stacks; the ordering (card marks, baseline, then submit in separate calls) held and the gate accepted 655 and 656.",
+      "delta": "Held by your report: the order of calls; G0 before the first edit; UNSCORED 206 to 204; the W1262 witness on the Python rule and Warning shape; the W1245 bracket. Not held: the 2 nudges due, still unidentified; nemik-check on the whole historical W1752 file was not run. SUPERSESSION 2026-12-25 (nemik:R527 stands as history, with its four findings and its account of nemik:R34): what changed since is that the lapse the root foresaw did recur. nemik:R530 records a late G0 on a stack, nemik:W1219 records later cards left working after their stacks landed (W1273 after c0a10be, W1187 after stack 689), and nemik standing 11 and 17 now carry both rules in words and record further lapses. So instructions did not hold the class and the layer it needs is a gate at the submit. That gate is NOT BUILT YET as of 2026-12-25. mtools:W2098 is blocked on mtools:W2097, which is blocked on mtools:W2531. W2098's title asks only that a G0 line exist; its evidence names the comparison that catches this class, the G0 stamped before the earliest edit of the files the stack carries, and says the rollout decision has not been asked for. Built to the title alone it would admit a G0 written after the edit. mtools:W3486 is built and is a different check: --tick-open refuses when no card carries a G0 since the last tick close, and it does not see an edit made before a G0. Not covered by either card: writing the baseline and the submit in separate calls, and the two unidentified nudges.",
+      "sustain": [
+        "Splitting the submit into card marks, baseline and submit calls (the order held with no refusal).",
+        "G0 before the first edit on both W1243 stacks.",
+        "Running nemik-rank --apply and reading UNSCORED back.",
+        "Saying on the card that the whole-file nemik-check was not run for W1262."
+      ],
+      "enforcement_layer": "gate",
+      "recurring": true,
+      "one_off": false,
+      "handoff": {
+        "instrument": "the two planted submits named in the findings, run against the pinned mikemol-commit once it carries mtools:W2098 and mtools:W2097",
+        "channel": "the nemik session's own run after the repin that brings them in, with the refusal text written on nemik:W1224 and nemik:W1219",
+        "operator": "self"
+      },
+      "findings": [
+        {
+          "finding_card": "mtools:W2098",
+          "finding_owner": "mtools session",
+          "due": "2027-02-14",
+          "finding_witness": "a planted stack whose card carries a dated G0 line stamped after the first edit of a file the stack carries is refused by mikemol-commit at submit with the card named; a second stack whose card has no G0 line is refused too; the same stack with the G0 stamped before the first edit is admitted"
+        },
+        {
+          "finding_card": "mtools:W2097",
+          "finding_owner": "mtools session",
+          "due": "2027-01-31",
+          "finding_witness": "in a queue where one card is marked working and a commit on main already names it by a Waypoint line, a submit of another card's stack either is refused with the landed card named, or prints that it resolved that card's mark"
+        }
+      ],
+      "id": "nemik:R801"
+    },
+    {
+      "supersedes": "nemik:R529",
+      "card": "W1266",
+      "trigger": "round 32: stack 659 (W1266, check.main and metrics.main docstrings) inflight at about 11:05Z; census 7 passed in 336.76 s; tick claimed mtools:W1905 as W1270; no code edits; gate holds a stack",
+      "root": "A thin tick: no gap, no edit, one letter claimed. The risk is a verdict left unrecorded: the 659 outcome is written nowhere yet, and a landing recorded late has been the source of wrong counts before. The open commitments (W1267, W1268, W1269, W1242, W1219) have no new date beyond W1219's 2026-11-01. As of 2026-12-25 the enforcement for a landing left unrecorded on its card is NOT BUILT YET: mtools:W2097 (a submit refuses or resolves a landed card still marked working) is a blocked card.",
+      "contributing": [
+        "The claim of mtools:W1905 as W1270 gave a card with no manifest or owner stated in this message.",
+        "The ruff figure in the G0 (1925 to 1923) differs from the last reported baseline (1927 after 657). The 2-point difference may be a stack landed between, or a count by another command; I could not tell which.",
+        "The queued next steps are named but undated except W1219."
+      ],
+      "precommit": "G0 for 659: docstrings for check.main and metrics.main, ruff 1925 to 1923, mypy unchanged 3914. I did not read the G0 line.",
+      "delta": "Open: the 659 verdict is not recorded. Held by your report: census green (7 passed, 336.76 s). Not held: the ruff baseline link from 1927 to 1925. SUPERSESSION 2026-12-25 (nemik:R529 stands as history, with its three findings and its account of nemik:R36): both open points of this round were closed on nemik:W1266, whose evidence records the 659 landing as f7ed6fc at 2026-10-29T11:20:47Z with ruff 1925 to 1923 and mypy 3914 unchanged, and names bb4919b as the 1927 to 1925 step. The class did recur after it: nemik:W1219 records W1273 left working after c0a10be landed and W1187 left working after stack 689 landed, each found only when the next submit was refused. Today --tick-open prints what the reconciler would set for a landed card and writes nothing, so the record still depends on the session acting on a printed line. The layer the class needs is a gate at the next submit, and it is NOT BUILT YET as of 2026-12-25: mtools:W2097 is blocked on mtools:W2531. Its reach is stated here so it is not read as more: it would act at the next submit, on a card still marked working that a landed commit names. It would not catch a refused verdict left unwritten, a card marked done with no landing figures, a baseline figure that does not link to the one before it, or an open commitment with no date.",
+      "sustain": [
+        "Starting the stack while the gate was otherwise empty, with the census finished before the submit.",
+        "Writing the two main() docstrings after reading their modes (R35-F3 answered by the stack).",
+        "Saying the verdict is not yet recorded instead of predicting it."
+      ],
+      "enforcement_layer": "gate",
+      "recurring": true,
+      "one_off": false,
+      "handoff": {
+        "instrument": "the planted submit named in the finding, run against the pinned mikemol-commit once it carries mtools:W2097",
+        "channel": "the nemik session's own run after the repin that brings it in, with the output written on nemik:W1219",
+        "operator": "self"
+      },
+      "findings": [
+        {
+          "finding_card": "mtools:W2097",
+          "finding_owner": "mtools session",
+          "due": "2027-01-31",
+          "finding_witness": "in a queue where one card is marked working and a commit on main already names it by a Waypoint line, a submit of another card's stack either is refused with the landed card named, or prints that it resolved that card's mark"
+        }
+      ],
+      "id": "nemik:R802"
     }
   ],
-  "retro_counter": 800
+  "retro_counter": 802
 }

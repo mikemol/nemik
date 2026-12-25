@@ -90,7 +90,7 @@
     <details class="sec" id="sec-cards" data-closed-by-default><summary>Cards</summary>
     <ul id="cardlist" class="stat" role="tree" aria-label="Cards"></ul>
     </details>
-    <details class="sec" id="sec-findings" data-closed-by-default><summary>Findings</summary>
+    <details class="sec" id="sec-findings" data-closed-by-default><summary>Findings <span class="stat">(stalled cards are not checked here; run nemik-check)</span></summary>
     <div id="findings"></div>
     </details>
   </aside>
@@ -241,26 +241,17 @@ document.getElementById("depth").onchange = draw;
 document.getElementById("rollup").onchange = draw;
 document.getElementById("showDone").onchange = draw;
 document.getElementById("showNoise").onchange = draw;
-// The treemap toggle is a per-viewer preference; storage can be missing or throw (private window).
-try { document.getElementById("treemap").checked = localStorage.getItem("nemik.treemap") === "1"; } catch (e) { /* default off */ }
-document.getElementById("treemap").onchange = () => {
-  try { localStorage.setItem("nemik.treemap", document.getElementById("treemap").checked ? "1" : "0"); } catch (e) { /* not remembered */ }
-  draw();
-};
-try { document.getElementById("bySalience").checked = localStorage.getItem("nemik.bySalience") === "1"; } catch (e) { /* default off */ }
-document.getElementById("bySalience").onchange = () => {
-  try { localStorage.setItem("nemik.bySalience", document.getElementById("bySalience").checked ? "1" : "0"); } catch (e) { /* not remembered */ }
-  draw();
-};
-// nemik:W471: the two viewer settings, kept in this browser only (storage can be missing or throw).
-for (const [id, key, fallback] of [["followFocus", "nemik.followFocus", false], ["shortcuts", "nemik.shortcuts", true]]) {
-  const box = document.getElementById(id);
+// nemik:W471: the boxes remembered per viewer, in this browser only (storage can be missing or throw, as in
+// a private window). The first two lay the graph out anew when they change.
+for (const [id, fallback, redraws] of [["treemap", false, true], ["bySalience", false, true], ["followFocus", false], ["shortcuts", true]]) {
+  const box = document.getElementById(id), key = `nemik.${id}`;
   try {
     const kept = localStorage.getItem(key);
     box.checked = kept === null ? fallback : kept === "1";
   } catch (e) { box.checked = fallback; }
   box.onchange = () => {
     try { localStorage.setItem(key, box.checked ? "1" : "0"); } catch (e) { /* not remembered */ }
+    if (redraws) draw();
   };
 }
 document.getElementById("showCross").onchange = () => cy && cy.edges(".cross").length && (
