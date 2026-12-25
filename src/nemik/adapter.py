@@ -14,7 +14,6 @@ import re
 import sys
 from datetime import datetime
 from importlib.metadata import PackageNotFoundError, distribution
-from urllib.parse import quote, unquote
 
 from mikemol.pathsforward import attach, ledger, model, store
 from rdflib import RDF, Graph, Literal, Namespace, URIRef
@@ -139,7 +138,7 @@ def resource_uri(repo: str, address: str) -> URIRef:
         The resource's IRI under the repo.
 
     """
-    return URIRef(f"{BASE}{repo}/{quote(address, safe='')}")
+    return URIRef(f"{BASE}{repo}/{urnbase.segment(address)}")
 
 
 def resource_address(uri: str) -> str:
@@ -152,7 +151,7 @@ def resource_address(uri: str) -> str:
         The address with its percent-encoding undone.
 
     """
-    return unquote(uri.removeprefix(BASE).partition("/")[2])
+    return urnbase.text_of(uri.removeprefix(BASE).partition("/")[2])
 
 
 def _instant(text: str) -> Literal:

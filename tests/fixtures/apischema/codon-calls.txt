@@ -7,6 +7,8 @@
 jsonarena|escape("a\"b" + chr(233) + chr(128512))|-
 jsonparse|parse("[1,{\"a\":null}]")|[1,{"a":null}]
 jsonparse|parse("[1,")|error
+urnbase|segment("a b/c[1]" + chr(233) + chr(128512))|a%20b%2Fc%5B1%5D%C3%A9%F0%9F%98%80
+urnbase|text_of("a%20b%2Fc%5B1%5D%25~%C3%A9%E2%82%AC%F0%9F%98%80") == "a b/c[1]%~" + chr(233) + chr(8364) + chr(128512)|True
 manifest|no_such_call()|DIFF
 apischema|load()|KNOWN
 apischema|unmanifested("x", 1)|KNOWN
