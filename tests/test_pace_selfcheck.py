@@ -46,6 +46,22 @@ def test_a_requirement_above_the_best_window_the_series_ever_made_is_named() -> 
     ]
 
 
+def test_a_long_flat_series_is_named_only_when_it_owes_more_than_one() -> None:
+    """nemik:W2895: every ratchet above zero owes one, so that is no contradiction; two would be.
+
+    MUTANT: skipping every series that never fell would hide a requirement no window supports.
+    """
+    flat = [("r", "x", [7] * 40)]
+    assert not contradictions(flat, WINDOW, [("r", "x", "behind", 0, 1)])
+    assert contradictions(flat, WINDOW, [("r", "x", "behind", 0, 2)]) == [
+        "r x owes 2 but its best 10-landing window fell 0"
+    ]
+    slow = [("r", "x", [43, 42, 41] + [40] * 40)]
+    assert contradictions(slow, WINDOW, [("r", "x", "behind", 0, 109)]) == [
+        "r x owes 109 but its best 10-landing window fell 3"
+    ]
+
+
 def test_a_requirement_the_series_has_met_or_a_short_history_is_left_alone() -> None:
     """Owing no more than the best window, or too little history to bound, says nothing."""
     steady = list(range(100, 60, -1))

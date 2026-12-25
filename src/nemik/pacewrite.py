@@ -10,7 +10,7 @@ for the same ratchet is passed back as the prior, and the larger one is written.
 """
 
 from nemik.pacepublish import UNKNOWN, Row
-from nemik.ratchetpace import BEHIND, MIN_WINDOWS, horizon, verdict
+from nemik.ratchetpace import BEHIND, FLOOR, MIN_WINDOWS, horizon, verdict
 
 
 def extras_of(
@@ -100,7 +100,9 @@ def contradictions(
     behind with observed 0 while it fell 18 to 2 (a short history). And a row whose requirement
     exceeds the best `window`-landing fall its whole series ever made, the bound that would have
     caught nemik's 109 (a burst read as a rate); it is skipped while the series holds no more than
-    MIN_WINDOWS whole windows, since a short history bounds nothing.
+    MIN_WINDOWS whole windows, since a short history bounds nothing. A series that never fell and
+    owes FLOOR is not named (nemik:W2895): ratchetpace.required asks that of every ratchet above
+    zero, whatever it did before.
 
     Args:
         series: (repo, ratchet, values oldest first), the series each row was judged on.
@@ -115,7 +117,7 @@ def contradictions(
     for at, (repo, ratchet, values) in enumerate(series):
         owed = rows[at][4]
         best = best_fall(values, window)
-        if best >= 0 and owed > best:
+        if best >= 0 and owed > max(best, FLOOR):
             found.append(
                 f"{repo} {ratchet} owes {owed} but its best {window}-landing window fell {best}"
             )

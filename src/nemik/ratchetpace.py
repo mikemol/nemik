@@ -24,6 +24,7 @@ reads behind until it has fallen again, and a count back at zero owes nothing.
 WINDOW = 10  # landed commits in one window
 STALE_READY = "queue/stale-ready"  # the ratchet name of ageing.stale_count's series
 MIN_WINDOWS = 3  # whole earlier windows a trend needs before it seeds a requirement
+FLOOR = 1  # what every ratchet above zero owes over a window, whatever it did before
 OK = "ok"
 BEHIND = "behind"
 NO_HORIZON = -1  # nothing fell over the window, so no landings-to-zero can be stated
@@ -97,7 +98,7 @@ def required(values: list[int], window: int, prior: int) -> int:
         prior: The largest requirement stated before; the new one never falls below it.
 
     Returns:
-        The larger of the prior requirement, the seed, and one while the value is above zero, but
+        The larger of the prior requirement, the seed, and FLOOR while the value is above zero, but
         never more than the value now: a ratchet cannot fall further than zero, so it is never
         asked for more than it holds (panflute required 6 against a value of 1, W1105); a ratchet
         at zero owes nothing.
@@ -106,7 +107,7 @@ def required(values: list[int], window: int, prior: int) -> int:
     now = values[-1] if values else 0
     if now <= 0:
         return 0
-    return min(max(prior, seed(values, window), 1), now)
+    return min(max(prior, seed(values, window), FLOOR), now)
 
 
 def horizon(values: list[int], window: int) -> int:
