@@ -223,13 +223,32 @@ def backfill(repo: str, repo_dir: Path, since: str | None = None) -> list[Event]
 
     """
     out: list[Event] = []
-    before: QueueDoc = {}
+    before = _copied({})
     if since:
-        before = slim(queue_at(repo_dir, resolve(repo_dir, since)))
+        before = _copied(slim(queue_at(repo_dir, resolve(repo_dir, since))))
     for sha, at, queue in commit_snapshots(repo_dir, since):
-        out.extend(events_of(repo, before, queue, sha, at.isoformat()))
-        before = queue
+        after = _copied(queue)
+        out.extend(events_of(repo, before, after, sha, at.isoformat()))
+        before = after
     return out
+
+
+def _copied(queue: QueueDoc) -> dict[str, list[dict[str, str | list[str]]]]:
+    """Copy a queue into plain dicts and lists, for events_of, which the pinned Codon compiles.
+
+    Codon has no read-only type, so events_of cannot promise to leave a shared card alone.
+
+    Returns:
+        A queue equal to the one given, no part of it shared.
+
+    """
+    return {
+        key: [
+            {name: v if isinstance(v, str) else list(v) for name, v in entry.items()}
+            for entry in entries
+        ]
+        for key, entries in queue.items()
+    }
 
 
 QUEUE_PATH = f".claude/{QUEUE}"
@@ -247,8 +266,16 @@ _CROSS = re.compile(r"([A-Za-z0-9][A-Za-z0-9._-]*):W[1-9][0-9]*")
 
 # nemik:W732: a committed queue as the history readers see it. The fields they read are strings and
 # lists of strings; a parsed queue carries more (evidence, titles), which `slim` drops.
-Waypoint = dict[str, str | list[str]]
-QueueDoc = dict[str, list[Waypoint]]
+# nemik:W3141: the versions of a queue share their cards, so to every reader both are read-only and
+# mypy refuses a write. The names exist at run time too, for the modules that import them.
+if TYPE_CHECKING:
+    from collections.abc import Mapping, Sequence
+
+    Waypoint = Mapping[str, str | Sequence[str]]
+    QueueDoc = Mapping[str, Sequence[Waypoint]]
+else:
+    Waypoint = dict[str, str | list[str]]
+    QueueDoc = dict[str, list[Waypoint]]
 
 # nemik:W729: the slim queue of each git blob, by blob id. A blob never changes, so the answer is
 # kept for the process and, compressed, under the user cache directory: a later build reads and
@@ -256,6 +283,31 @@ QueueDoc = dict[str, list[Waypoint]]
 _SLIM: dict[str, QueueDoc] = {}
 # the two keys of a committed queue that the history readers use
 _QUEUE_KEYS = ("waypoints", "residue")
+# nemik:W3141: the last state seen of each entry, by queue key and symbol. A commit changes a few
+# cards of a thousand, so the versions share the entries that did not change; with a copy in each,
+# the fleet's 6600 commits held 4.8 GiB. Entries with no symbol have one slot between them, so
+# they stay right and share little. It lives as long as the process, with one entry a symbol.
+_LATEST: dict[tuple[str, str], Waypoint] = {}
+BLOB_BATCH = 16  # raw queues read from git at once: one is up to 13 MB
+
+
+def _shared(queue: QueueDoc) -> QueueDoc:
+    """Replace each entry that equals the last state seen of it by that very object.
+
+    Returns:
+        A queue equal to the one given.
+
+    """
+    out: dict[str, list[Waypoint]] = {}
+    for key, entries in queue.items():
+        kept: list[Waypoint] = []
+        for entry in entries:
+            name = (key, str(entry.get("symbol", "")))
+            if _LATEST.get(name) != entry:
+                _LATEST[name] = entry
+            kept.append(_LATEST[name])
+        out[key] = kept
+    return out
 
 
 def _queue_doc(raw: str | bytes) -> QueueDoc:
@@ -277,7 +329,7 @@ def _queue_doc(raw: str | bytes) -> QueueDoc:
         msg = f"queue document is a {type(value).__name__}, not an object"
         raise TypeError(msg)
     parts: dict[str, object] = value
-    doc: QueueDoc = {key: [] for key in _QUEUE_KEYS}
+    doc: dict[str, list[Waypoint]] = {key: [] for key in _QUEUE_KEYS}
     for key in _QUEUE_KEYS:
         if key not in parts:
             continue
@@ -303,7 +355,7 @@ def _slim_known(oid: str) -> bool:
     if oid in _SLIM:
         return True
     try:
-        _SLIM[oid] = _queue_doc(zlib.decompress(_slim_path(oid).read_bytes()))
+        _SLIM[oid] = _shared(_queue_doc(zlib.decompress(_slim_path(oid).read_bytes())))
     except OSError:
         return False
     except zlib.error:
@@ -316,7 +368,7 @@ def _slim_known(oid: str) -> bool:
 
 
 def _slim_keep(oid: str, queue: QueueDoc) -> None:
-    _SLIM[oid] = queue
+    _SLIM[oid] = _shared(queue)
     path = _slim_path(oid)
     tmp = path.with_suffix(f".{os.getpid()}")
     try:
@@ -508,7 +560,7 @@ KEPT = (
 LENGTHS = {"evidence": "evidence_len", "next_bounded_step": "next_len"}
 
 
-def _plain(value: str | list[str] | int | None) -> str | list[str]:
+def _plain(value: str | Sequence[str] | int | None) -> str | list[str]:
     """Write a queue value as a string or a list of strings.
 
     A queue stores numbers (weight) and nulls (an unset field) beside text; the events and the
@@ -1007,8 +1059,8 @@ def stamp_snapshots(queue: QueueDoc) -> list[Snapshot]:
         (
             issued,
             completed,
-            card | {"status": "done"},
-            card | {"status": _open_status(card)},
+            {**card, "status": "done"},
+            {**card, "status": _open_status(card)},
         )
         for card, issued, completed in born
     ]
@@ -1079,9 +1131,12 @@ def commit_snapshots(
         ]
     else:
         oids = _blob_ids(repo, shas)
-        need = sorted({oid for oid in oids if oid and not _slim_known(oid)})
-        for oid, text in zip(need, _read_blobs(repo, need), strict=True):
-            _slim_keep(oid, slim(_queue_doc(text) if text else {}))
+        # in commit order, so that each version meets the one before it (see _shared)
+        need = list({oid: "" for oid in oids if oid and not _slim_known(oid)})
+        for at in range(0, len(need), BLOB_BATCH):
+            batch = need[at : at + BLOB_BATCH]
+            for oid, text in zip(batch, _read_blobs(repo, batch), strict=True):
+                _slim_keep(oid, slim(_queue_doc(text) if text else {}))
         queues = [_SLIM.get(oid, {}) for oid in oids]
     return [
         (sha, datetime.fromisoformat(stamp), queue)

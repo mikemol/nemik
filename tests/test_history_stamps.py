@@ -130,7 +130,7 @@ def _large(count: int) -> QueueDoc:
     """
     cards: list[Waypoint] = []
     for n in range(count):
-        card: Waypoint = {
+        card: dict[str, str | list[str]] = {
             "symbol": f"W{n}",
             "status": "done" if n % 3 == 0 else "ready",
             "issued_at": f"2026-11-02T{n // 60 % 24:02d}:{n % 60:02d}:00Z",
@@ -189,7 +189,7 @@ def _old_snapshots(doc: QueueDoc) -> list[Snapshot]:
             closed = completed is not None and completed <= at
             now = str(card.get("status", ""))
             status = "done" if closed else ("ready" if now == "done" else now)
-            cards.append(card | {"status": status})
+            cards.append({**card, "status": status})
         out.append((at, {"waypoints": cards}))
     return out
 
@@ -231,7 +231,7 @@ def _random_queue(draws: _Draws) -> QueueDoc:
     pool = [f"2026-11-0{1 + n // 24}T{n % 24:02d}:00:00Z" for n in range(STAMP_POOL)]
     cards: list[Waypoint] = []
     for n in range(draws.below(MAX_CARDS)):
-        card: Waypoint = {
+        card: dict[str, str | list[str]] = {
             "symbol": f"W{n}",
             "status": STATUSES[draws.below(len(STATUSES))],
         }

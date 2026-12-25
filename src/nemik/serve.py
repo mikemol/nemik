@@ -1607,14 +1607,20 @@ def history_doc(
     out: dict[str, list[dict[str, object]]] = {}
     for repo, path in workstream_files(root, QUEUE):
         hide = {r.partition(":")[2] for r in withheld if r.partition(":")[0] == repo}
-        snaps = []
-        for at, q in snapshots(path.parents[1]):
-            kept = dict(q)
-            kept["waypoints"] = [
-                w for w in q.get("waypoints", []) if w["symbol"] not in hide
+        rows = weekly(
+            [
+                (
+                    at,
+                    {
+                        key: [e for e in q[key] if e.get("symbol") not in hide]
+                        if key == "waypoints"
+                        else q[key]
+                        for key in q
+                    },
+                )
+                for at, q in snapshots(path.parents[1])
             ]
-            snaps.append((at, kept))
-        rows = weekly(snaps)
+        )
         out[repo] = [
             {k: v for k, v in r.items() if k != "oldest_blocked"} for r in rows
         ]
