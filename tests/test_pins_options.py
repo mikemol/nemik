@@ -6,7 +6,16 @@ from pathlib import Path
 
 import pytest
 
-from nemik.pins import BAD_USAGE, RECEIPT, STUCK_AFTER, USAGE, VALUED, read_options
+from nemik.pins import (
+    BAD_USAGE,
+    RECEIPT,
+    STUCK_AFTER,
+    USAGE,
+    VALUED,
+    AtMost,
+    Unlimited,
+    read_options,
+)
 from nemik.queuefiles import default_root
 
 LIMITS = ["--max-behind", "3", "--stuck-after", "9"]
@@ -17,7 +26,7 @@ def test_no_flags_read_the_defaults() -> None:
     options = read_options([])
     assert options.repos == []
     assert options.root == default_root()
-    assert options.max_behind is None
+    assert isinstance(options.max_behind, Unlimited)
     assert options.receipt == RECEIPT
     assert options.cluster
     assert options.stuck_after == STUCK_AFTER
@@ -31,7 +40,8 @@ def test_every_flag_and_the_repo_words_are_read() -> None:
     assert options.root == Path("/r")
     assert options.receipt == Path("/f")
     assert not options.cluster
-    assert (options.max_behind, options.stuck_after) == (3, 9)
+    assert isinstance(options.max_behind, AtMost)
+    assert (options.max_behind.commits, options.stuck_after) == (3, 9)
 
 
 def test_help_prints_the_usage_and_exits_zero(

@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from nemik.pins import installed
+from nemik.pins import Named, Unnamed, installed
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -21,12 +21,17 @@ def test_the_receipt_names_the_installed_commit(tmp_path: Path) -> None:
         "[tool]\n"
         f'requirements = [{{ name = "nemik", git = "file:///x/nemik?rev={SHA}" }}]\n'
     )
-    assert installed(receipt) == SHA
+    commit = installed(receipt)
+    assert isinstance(commit, Named)
+    assert commit.sha == SHA
 
 
 def test_no_receipt_or_another_tool_is_not_an_install(tmp_path: Path) -> None:
-    """No receipt or another tool is not an install."""
-    assert installed(tmp_path / "absent.toml") is None
+    """No receipt and another tool's receipt each say why no commit is named."""
+    absent = installed(tmp_path / "absent.toml")
+    assert isinstance(absent, Unnamed)
     other = tmp_path / "uv-receipt.toml"
     other.write_text('[tool]\nrequirements = [{ name = "ruff" }]\n')
-    assert installed(other) is None
+    without = installed(other)
+    assert isinstance(without, Unnamed)
+    assert absent.why != without.why

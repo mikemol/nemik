@@ -6,26 +6,30 @@ A pin is `git+https://github.com/<owner>/<peer>[.git]@<sha>` in a repo's pyproje
 MODULE.bazel. For each pin of a peer that is also cloned under the root, this prints how many
 commits the peer's HEAD is ahead of the pinned one. It reads local clones only and writes nothing:
 whether the peer has PUBLISHED that HEAD is not asked here (a pin can only name a published commit).
+
+nemik:W3123: it compiles under the pinned Codon. That reads no `X | None`, but it does read a union
+of two classes and tells them apart by isinstance, so an answer that may be missing is one of two
+classes here, and the missing one says why.
 """
 
-from __future__ import annotations
-
 import re
-import tomllib
 from pathlib import Path
-from typing import NamedTuple
-
-from mikemol.procrun.proc import TimeoutExpired, capture
 
 from nemik.flags import command_line, parse_flags
 from nemik.queuefiles import default_root
 from nemik.say import say, warn
+from nemik.spawn import NO_LIMIT, capture
+from nemik.tomlreader import loads
 from nemik.tomlview import table, tables
 
 VALUED = ["--root", "--max-behind", "--receipt", "--stuck-after"]
 SWITCHES = ["--help", "--no-cluster"]
 STUCK_AFTER = 5  # call the ship stuck past this many commits
 BAD_USAGE = 2  # argparse's exit status for a command line it could not read
+# A known hole: wall time, which a loaded host can spend (nemik:W3126).
+KUBECTL_SECONDS = 60
+# Where a started program's output is held while it runs (nemik.spawn), removed after.
+SCRATCH = Path.home() / ".cache" / "nemik"
 USAGE = (
     "usage: nemik-pins [--root ROOT] [--max-behind N] [--receipt FILE] [--no-cluster] "
     "[--stuck-after N] [repos ...]\n"
@@ -39,12 +43,80 @@ USAGE = (
 )
 
 
+class Counted:
+    """A distance that was counted."""
+
+    commits: int
+
+    def __init__(self, commits: int) -> None:
+        """Hold how many commits the peer's HEAD is ahead."""
+        self.commits = commits
+
+
+class Uncounted:
+    """A distance that could not be counted."""
+
+    why: str
+
+    def __init__(self, why: str) -> None:
+        """Hold what stopped the count."""
+        self.why = why
+
+
+class Named:
+    """A commit that something runs or was installed from."""
+
+    sha: str
+
+    def __init__(self, sha: str) -> None:
+        """Hold the commit's id."""
+        self.sha = sha
+
+
+class Unnamed:
+    """No commit: nothing is installed that way, or it could not be read."""
+
+    why: str
+
+    def __init__(self, why: str) -> None:
+        """Hold what is missing."""
+        self.why = why
+
+
+class AtMost:
+    """The --max-behind that was given."""
+
+    commits: int
+
+    def __init__(self, commits: int) -> None:
+        """Hold the furthest a pin may be behind."""
+        self.commits = commits
+
+
+class Unlimited:
+    """No --max-behind was given: no distance is too far."""
+
+
+class Pin:
+    """One repo's pin of a peer: the repo that holds it, the peer and the pinned sha."""
+
+    repo: str
+    peer: str
+    sha: str
+
+    def __init__(self, repo: str, peer: str, sha: str) -> None:
+        """Hold the three."""
+        self.repo = repo
+        self.peer = peer
+        self.sha = sha
+
+
 class Command:
     """The parsed command line of nemik-pins (nemik:W1187, W1874: read with nemik.flags)."""
 
     repos: list[str]
     root: Path
-    max_behind: int | None
+    max_behind: AtMost | Unlimited
     receipt: Path
     cluster: bool
     stuck_after: int
@@ -53,7 +125,7 @@ class Command:
         self,
         repos: list[str],
         root: Path,
-        limits: tuple[int | None, int],
+        limits: tuple[AtMost | Unlimited, int],
         receipt: Path,
         switches: list[str],
     ) -> None:
@@ -75,11 +147,17 @@ def _whole_number(text: str, name: str, fallback: int, errors: list[str]) -> int
         return fallback
 
 
-def read_options(argv: list[str] | None) -> Command:
+def _limit(given: str, errors: list[str]) -> AtMost | Unlimited:
+    if given:
+        return AtMost(_whole_number(given, "--max-behind", 0, errors))
+    return Unlimited()
+
+
+def read_options(argv: list[str]) -> Command:
     """Read nemik-pins's command line, printing usage or errors and exiting like argparse.
 
     Args:
-        argv: The command line; None reads the process's own.
+        argv: The words after the program name.
 
     Returns:
         The options, each defaulted as the argparse form defaulted it.
@@ -89,14 +167,12 @@ def read_options(argv: list[str] | None) -> Command:
             value that is not a whole number.
 
     """
-    words = command_line() if argv is None else argv
-    flags = parse_flags(words, VALUED, SWITCHES)
+    flags = parse_flags(argv, VALUED, SWITCHES)
     if flags.has("--help") or "-h" in flags.rest:
         say(USAGE)
         raise SystemExit(0)
     errors = list(flags.errors)
-    given = flags.first("--max-behind", "")
-    behind_limit = _whole_number(given, "--max-behind", 0, errors) if given else None
+    limit = _limit(flags.first("--max-behind", ""), errors)
     stuck_text = flags.first("--stuck-after", str(STUCK_AFTER))
     stuck = _whole_number(stuck_text, "--stuck-after", STUCK_AFTER, errors)
     if errors:
@@ -106,7 +182,7 @@ def read_options(argv: list[str] | None) -> Command:
     return Command(
         flags.rest,
         Path(flags.first("--root", str(default_root()))),
-        (behind_limit, stuck),
+        (limit, stuck),
         Path(flags.first("--receipt", str(RECEIPT))),
         flags.switches,
     )
@@ -122,113 +198,166 @@ _FILES = ("pyproject.toml", "MODULE.bazel")
 _WHEEL = re.compile(r"mikemol_\w+-[\d.]+\+([0-9a-f]{7,40})-py3-none-any\.whl")
 
 
-class Pin(NamedTuple):
-    """One repo's pin of a peer: the repo that holds it, the peer and the pinned sha."""
-
-    repo: str
-    peer: str
-    sha: str
-
-
 def pins(root: Path) -> list[Pin]:
     """Every distinct (repo, peer, sha) pin in the pin files of each repo under `root`.
 
     Returns:
-        The distinct pins, sorted.
+        The distinct pins, sorted by the three.
 
     """
-    found: set[Pin] = set()
+    found: set[tuple[str, str, str]] = set()
     for name in _FILES:
         for path in sorted(root.glob(f"*/{name}")):
-            if path.parent.name.startswith("."):
+            repo = path.parent.name
+            if repo.startswith("."):
                 continue  # a worktree of another repo, not a repo (see check.workstream_files)
             text = path.read_text(errors="replace")
-            found.update(Pin(path.parent.name, m[1], m[2]) for m in _PIN.finditer(text))
-            found.update(
-                Pin(path.parent.name, "mtools", w[1]) for w in _WHEEL.finditer(text)
-            )
-    return sorted(found)
+            found.update((repo, str(m[1]), str(m[2])) for m in _PIN.finditer(text))
+            found.update((repo, "mtools", str(w[1])) for w in _WHEEL.finditer(text))
+    return [Pin(row[0], row[1], row[2]) for row in sorted(found)]
 
 
-def behind(root: Path, pin: Pin) -> int | None:
+def behind(root: Path, pin: Pin, scratch: Path) -> Counted | Uncounted:
     """Count the commits the peer's HEAD is ahead of the pin.
 
-    None when the peer is not cloned under `root` or does not know the pinned commit.
+    Args:
+        root: Where the peers are cloned.
+        pin: The pin.
+        scratch: An existing directory, where git's output is held while it runs.
 
     Returns:
-        The commit count, or None when the peer is not cloned or does not know the commit.
+        The count, or Uncounted when the peer is not cloned under `root` or does not know the pinned
+        commit.
 
     """
     clone = root / pin.peer
     if not (clone / ".git").exists():
-        return None
-    run = capture(["git", "-C", str(clone), "rev-list", "--count", f"{pin.sha}..HEAD"])
-    return int(run.stdout) if run.returncode == 0 and run.stdout.strip() else None
+        return Uncounted("the peer is not cloned")
+    argv = ["git", "-C", str(clone), "rev-list", "--count", f"{pin.sha}..HEAD"]
+    run = capture(argv, NO_LIMIT, str(scratch))
+    if run.returncode != 0 or not run.stdout.strip():
+        return Uncounted("the clone does not hold the commit")
+    return Counted(int(run.stdout))
 
 
 RECEIPT = Path.home() / ".local/share/uv/tools/nemik/uv-receipt.toml"
 _REV = re.compile(r"[?&]rev=([0-9a-f]{7,40})")
 
 
-def installed(receipt: Path) -> str | None:
+def installed(receipt: Path) -> Named | Unnamed:
     """nemik:W379: the commit the host's `uv tool install` of nemik was made from.
 
-    Read from uv's receipt (`git = "file:///...?rev=<sha>"`); None when nemik is not installed that
-    way.
+    Read from uv's receipt (`git = "file:///...?rev=<sha>"`).
 
     Returns:
-        The rev in the receipt's nemik requirement, or None when there is no receipt or no such
-        requirement.
+        The rev in the receipt's nemik requirement, or Unnamed when there is no receipt or no such
+        requirement: nemik is not installed that way.
 
     """
     if not receipt.is_file():
-        return None
+        return Unnamed("no receipt")
 
-    parsed: object = tomllib.loads(receipt.read_text(encoding="utf-8"))
-    tool = table(table(parsed).get("tool"))
+    tool = table(loads(receipt.read_text(encoding="utf-8")).get("tool"))
     for req in tables(tool.get("requirements")):
         if req.get("name") == "nemik" and (m := _REV.search(str(req.get("git", "")))):
-            return m[1]
-    return None
+            return Named(str(m[1]))
+    return Unnamed("the receipt names no commit of nemik")
 
 
 _IMAGE_SHA = re.compile(r"-([0-9a-f]{40})$")
 
 
-def deployed(namespace: str = "nemik") -> str | None:
+def deployed(scratch: Path, namespace: str = "nemik") -> Named | Unnamed:
     """nemik:W455: the commit the cluster's nemik Deployment runs, from its image tag.
 
-    The tag reads `.../nemik:<epoch>-<sha40>`; None when kubectl or the cluster cannot be read.
+    The tag reads `.../nemik:<epoch>-<sha40>`.
 
     Found 2026-10-13: pushes were confirmed on origin, but the ship stopped at 3470e43 and the page
     ran 60 commits behind for a day and a half with nothing saying so.
 
     Returns:
-        The 40-hex commit at the end of the image tag, or None when kubectl or the cluster cannot
+        The 40-hex commit at the end of the image tag, or Unnamed when kubectl or the cluster cannot
         be read or the tag carries none.
 
     """
+    path = "jsonpath={.items[0].spec.template.spec.containers[0].image}"
+    argv = ["kubectl", "-n", namespace, "get", "deploy", "-o", path]
     try:
-        run = capture(
-            [
-                "kubectl",
-                "-n",
-                namespace,
-                "get",
-                "deploy",
-                "-o",
-                "jsonpath={.items[0].spec.template.spec.containers[0].image}",
-            ],
-            timeout=60,
-        )
-    except (OSError, TimeoutExpired):
-        return None
-    m = _IMAGE_SHA.search(run.stdout.strip()) if run.returncode == 0 else None
-    return m[1] if m else None
+        run = capture(argv, KUBECTL_SECONDS, str(scratch))
+    except OSError:
+        return Unnamed("kubectl could not be started")
+    if run.returncode != 0:
+        return Unnamed(f"kubectl exited {run.returncode}")
+    m = _IMAGE_SHA.search(run.stdout.strip())
+    return Named(str(m[1])) if m else Unnamed("the image tag carries no commit")
 
 
-def main(argv: list[str] | None = None) -> int:
+def _shown(distance: Counted | Uncounted, unknown: str) -> str:
+    if isinstance(distance, Counted):
+        return str(distance.commits)
+    return unknown
+
+
+def _commits(distance: Counted | Uncounted) -> int:
+    # A distance that was not counted is no commits here, so --max-behind passes it: a known hole,
+    # as it was before nemik:W3123, and nemik:W3125 gives it an exit of its own.
+    if isinstance(distance, Counted):
+        return distance.commits
+    return 0
+
+
+def _host_line(args: Command, scratch: Path) -> int:
+    """Say how far behind the host's own install of nemik's tools is (nemik:W379).
+
+    It is a pin too, of nemik by the operator's PATH; reinstalling stays a deliberate step, so this
+    says how to level it and does not.
+
+    Returns:
+        The commits it is behind, 0 when it is not installed or cannot be counted.
+
+    """
+    commit = installed(args.receipt)
+    if isinstance(commit, Unnamed):
+        return 0
+    distance = behind(args.root, Pin("host", "nemik", commit.sha), scratch)
+    clone = args.root / "nemik"
+    argv = ["git", "-C", str(clone), "rev-parse", "HEAD"]
+    head = capture(argv, NO_LIMIT, str(scratch)).stdout.strip()
+    shown = _shown(distance, "unknown")
+    say(f"host installs nemik@{commit.sha[:12]}: behind {shown}")
+    if _commits(distance) > 0:
+        say(f"  level it: uv tool install --force 'nemik @ git+file://{clone}@{head}'")
+    return _commits(distance)
+
+
+def _cluster_line(args: Command, scratch: Path) -> int:
+    """Say how far behind the cluster's nemik is: a push is not a deploy until it runs (W455).
+
+    Returns:
+        The commits it is behind, 0 when it cannot be read or counted.
+
+    """
+    commit = deployed(scratch)
+    if isinstance(commit, Unnamed):
+        say("cluster deploys nemik@unknown (kubectl or the Deployment unreadable)")
+        return 0
+    distance = behind(args.root, Pin("cluster", "nemik", commit.sha), scratch)
+    shown = _shown(distance, "unknown")
+    say(f"cluster deploys nemik@{commit.sha[:12]}: behind {shown}")
+    n = _commits(distance)
+    if n > max(args.stuck_after, 0):
+        say("  the ship is stuck: a stuck ship goes to luthen-observability")
+    elif n > 0:
+        say("  in flight: the newest pushes are still building or rolling")
+    return n
+
+
+def main(argv: list[str], scratch: Path) -> int:
     """nemik-pins: how many commits each repo's pin of a peer is behind that peer's HEAD.
+
+    Args:
+        argv: The words after the program name.
+        scratch: An existing directory, where a started program's output is held while it runs.
 
     Returns:
         6 when --max-behind is given and some pin is further behind than it, else 0.
@@ -236,52 +365,27 @@ def main(argv: list[str] | None = None) -> int:
     """
     args = read_options(argv)
     worst = 0
-    # nemik:W379: the host's own install of nemik's tools is a pin too, of nemik by the operator's
-    # PATH; reinstalling stays a deliberate step, so this says how far behind it is and how to
-    # level it.
     if not args.repos or "nemik" in args.repos:
-        sha = installed(args.receipt)
-        if sha is not None:
-            n = behind(args.root, Pin("host", "nemik", sha))
-            head = capture(
-                ["git", "-C", str(args.root / "nemik"), "rev-parse", "HEAD"]
-            ).stdout.strip()
-            shown = "unknown" if n is None else n
-            say(f"host installs nemik@{sha[:12]}: behind {shown}")
-            if n:
-                say(
-                    f"  level it: uv tool install --force "
-                    f"'nemik @ git+file://{args.root / 'nemik'}@{head}'"
-                )
-            worst = max(worst, n or 0)
-        # nemik:W455: a push is not a deploy until the cluster runs it
-        live = deployed() if args.cluster else None
+        worst = _host_line(args, scratch)
         if args.cluster:
-            if live is None:
-                say(
-                    "cluster deploys nemik@unknown (kubectl or the Deployment unreadable)"
-                )
-            else:
-                n = behind(args.root, Pin("cluster", "nemik", live))
-                shown = "unknown" if n is None else n
-                say(f"cluster deploys nemik@{live[:12]}: behind {shown}")
-                if n and n > args.stuck_after:
-                    say(
-                        "  the ship is stuck: a stuck ship goes to luthen-observability"
-                    )
-                elif n:
-                    say("  in flight: the newest pushes are still building or rolling")
-                worst = max(worst, n or 0)
+            worst = max(worst, _cluster_line(args, scratch))
     for pin in pins(args.root):
         if args.repos and pin.repo not in args.repos:
             continue
-        n = behind(args.root, pin)
-        shown = "unknown (peer not cloned, or commit not in it)" if n is None else n
+        distance = behind(args.root, pin, scratch)
+        shown = _shown(distance, "unknown (peer not cloned, or commit not in it)")
         say(f"{pin.repo} pins {pin.peer}@{pin.sha[:12]}: behind {shown}")
-        worst = max(worst, n or 0)
-    over = args.max_behind is not None and worst > args.max_behind
-    return 6 if over else 0
+        worst = max(worst, _commits(distance))
+    limit = args.max_behind
+    return 6 if isinstance(limit, AtMost) and worst > limit.commits else 0
 
 
-if __name__ == "__main__":
-    raise SystemExit(main())
+def cli() -> int:
+    """Run nemik-pins over the process's own arguments: the console script.
+
+    Returns:
+        What main returns.
+
+    """
+    SCRATCH.mkdir(parents=True, exist_ok=True)
+    return main(command_line(), SCRATCH)

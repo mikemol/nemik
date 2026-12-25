@@ -11776,3 +11776,51 @@
 2026-12-25T01:03:56Z  status W2898 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
 2026-12-25T01:04:42Z  status W2898 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
 2026-12-25T01:22:08Z  status W2901 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T01:25:17Z  status W2901 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T01:57:22Z  status W3031 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T01:57:43Z  status W3112 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T01:57:43Z  status W3114 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T01:57:45Z  status W2901 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T01:57:45Z  status W2957 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T01:57:45Z  status W3100 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T01:57:45Z  status W3115 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T01:57:47Z  status W1995 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T01:57:47Z  status W1996 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T01:57:50Z  status W1993 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T01:57:50Z  status W1996 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T01:57:52Z  status W2895 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T02:01:51Z  status W2901 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T02:06:05Z  interrupt W3117 minted    -         "nemik.adapter encodes a resource address without urllib.parse, which 38 of the 568 wall rows come from"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W2901
+2026-12-25T02:11:02Z  status W3117 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T03:51:02Z  interrupt W3118 minted    -         "nemik_blocks_inbound has no age: publish the oldest peer ask's age per repo and claimed state, and count the asks whose time cannot be read"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=luthen-observability:W4348
+2026-12-25T03:51:18Z  status W3118 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T05:58:22Z  status W3117 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T05:58:25Z  status W2901 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T05:58:35Z  interrupt W3119 minted    -         "nemik.index keeps a graph's index without weakref, which 29 wall rows come from, and still lets the graph go"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3117
+2026-12-25T05:59:25Z  interrupt W3120 minted    -         "The ratchet atomizer prints the writer commands that apply its plan, one episode key per ratchet and key"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W1993
+2026-12-25T05:59:25Z  interrupt W3121 minted    -         "nemik-check names a ratchet leaf card closed while its key is still in the census"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W1993
+2026-12-25T05:59:25Z  interrupt W3122 minted    -         "Decide whether one file owed in both Codon ratchets is one leaf card or two"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W1993
+2026-12-25T05:59:45Z  status W3122 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T05:59:50Z  status W3121 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T06:10:14Z  status W3120 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T06:16:31Z  interrupt W3123 minted    -         "nemik.pins compiles under the pinned Codon, so codon-baseline.json falls by its two cells"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3117
+2026-12-25T06:20:17Z  status W3123 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T06:21:35Z  interrupt W3124 minted    -         "Codon compiles nemik.pins' import, not its run: default_root mixes text and Path, and TomlError has no Codon constructor"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3123
+2026-12-25T06:22:06Z  status W3117 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T06:22:09Z  status W2901 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T06:33:22Z  status W3123 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T06:36:17Z  interrupt W3125 minted    -         "nemik-pins --max-behind passes when a pin cannot be counted: an uncounted pin needs an exit of its own"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3123
+2026-12-25T06:36:19Z  interrupt W3126 minted    -         "Known hole: nemik-pins stops kubectl by 60 s of wall time, a typed bound that a loaded host can spend"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3123
+2026-12-25T06:41:37Z  status W3125 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T06:41:39Z  status W3126 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T06:43:38Z  interrupt W3127 minted    -         "docs/codon-walls.md says what the pinned Codon refuses that the walls model cannot name, and that a union of two classes is the answer to X or None"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3123
+2026-12-25T07:15:03Z  status W3123 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T07:15:31Z  status W3127 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T07:17:28Z  interrupt W3128 minted    -         "Sixteen constants equal to -1 in 14 modules stand for a missing answer: each becomes a union of two classes, or says why it is a number"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3127
+2026-12-25T07:19:12Z  status W3127 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T07:19:52Z  status W3128 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T07:25:14Z  status W3117 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T07:25:16Z  status W2901 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T07:25:18Z  status W3117 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T07:25:20Z  status W2901 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-25T07:28:50Z  status W3031 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465

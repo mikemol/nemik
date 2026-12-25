@@ -364,7 +364,7 @@ venv_from_hub(
         "nemik-days": "nemik.calendars:days_main",
         "nemik-calendar-write": "nemik.calwrite:main",
         "nemik-history": "nemik.history:main",
-        "nemik-pins": "nemik.pins:main",
+        "nemik-pins": "nemik.pins:cli",
         "nemik-critical": "nemik.check:critical_main",
         "nemik-work": "nemik.shims.work_cli:cli",
         "nemik-starved": "nemik.starved:main",
