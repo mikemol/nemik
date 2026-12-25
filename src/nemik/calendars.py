@@ -26,6 +26,7 @@ from mikemol.procrun.proc import capture
 from rdflib import Graph, Literal, URIRef
 from rdflib.namespace import DCTERMS, RDF
 
+from nemik._typing import TYPE_CHECKING
 from nemik.adapter import NEMIK, OSLC_CM
 from nemik.blocks import ref
 from nemik.check import survey
@@ -33,6 +34,9 @@ from nemik.queuefiles import default_root
 from nemik.say import say, warn
 from nemik.tomlview import table
 from nemik.vtodo import DEFAULT_HELPER
+
+if TYPE_CHECKING:
+    from typing import NotRequired
 
 DEFAULT_CONFIG = Path.home() / ".config" / "nemik" / "calendars.toml"
 _LABEL = re.compile(r"[a-z][a-z0-9-]{0,31}")
@@ -164,18 +168,20 @@ def load_collections(path: Path = DEFAULT_CONFIG) -> dict[str, str]:
     return {label: c.name for label, c in load_calendars(path).items()}
 
 
-class Occurrence(TypedDict, total=False):
+# nemik:W3100: a key that may be absent is NotRequired, not `total=False` on the class: the pinned
+# Codon cannot parse a class keyword argument.
+class Occurrence(TypedDict):
     """One calendar row: an event occurrence, then what days_main and dedupe add to it."""
 
-    label: str
-    uid: str | None
-    start: str | None
-    end: str | None
-    all_day: bool | None
-    summary: str | None
-    recurrence_id: str | None
-    also: list[str]
-    waiting: list[str]
+    label: NotRequired[str]
+    uid: NotRequired[str | None]
+    start: NotRequired[str | None]
+    end: NotRequired[str | None]
+    all_day: NotRequired[bool | None]
+    summary: NotRequired[str | None]
+    recurrence_id: NotRequired[str | None]
+    also: NotRequired[list[str]]
+    waiting: NotRequired[list[str]]
 
 
 def _text(value: object) -> str | None:

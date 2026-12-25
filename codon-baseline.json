@@ -1,19 +1,19 @@
 {
  "adapter": {
   "as_written": "no module named '__future__'",
-  "stripped": "no module named 'collections.abc'"
+  "stripped": "no module named 'hashlib'"
  },
  "alarm": {
   "as_written": "no module named '__future__'",
   "stripped": "cannot import name 'UTC' from 'datetime'"
  },
  "blocks": {
-  "as_written": "no module named '__future__'",
-  "stripped": "no module named 'rdflib'"
+  "as_written": "syntax error, unexpected ','",
+  "stripped": "syntax error, unexpected ','"
  },
  "blocks_cli": {
-  "as_written": "no module named '__future__'",
-  "stripped": "no module named 'argparse'"
+  "as_written": "syntax error, unexpected ','",
+  "stripped": "syntax error, unexpected ','"
  },
  "cachestore": {
   "as_written": "no module named '__future__'",
@@ -24,8 +24,8 @@
   "stripped": "syntax error, unexpected ','"
  },
  "calwrite": {
-  "as_written": "no module named '__future__'",
-  "stripped": "no module named 'argparse'"
+  "as_written": "syntax error, unexpected ','",
+  "stripped": "syntax error, unexpected ','"
  },
  "catalog": {
   "as_written": "no module named '__future__'",
@@ -48,8 +48,8 @@
   "stripped": "no module named 'argparse'"
  },
  "forecast": {
-  "as_written": "no module named 'rdflib'",
-  "stripped": "no module named 'rdflib'"
+  "as_written": "no module named '__future__'",
+  "stripped": "no module named 'hashlib'"
  },
  "health": {
   "as_written": "no module named '__future__'",
@@ -64,7 +64,7 @@
   "stripped": "no module named 'mikemol.procrun.proc'"
  },
  "hostroot_cli": {
-  "as_written": "no module named 'argparse'",
+  "as_written": "no module named '__future__'",
   "stripped": "no module named 'argparse'"
  },
  "idle": {
@@ -81,19 +81,19 @@
  },
  "issues": {
   "as_written": "no module named '__future__'",
-  "stripped": "class decorator got unexpected argument"
+  "stripped": "cannot import name 'TypedDict' from 'typing'"
  },
  "metrics": {
   "as_written": "no module named '__future__'",
-  "stripped": "no module named 'argparse'"
+  "stripped": "cannot import name 'UTC' from 'datetime'"
  },
  "mspdi": {
   "as_written": "no module named '__future__'",
   "stripped": "no module named 'xml.parsers'"
  },
  "outbox": {
-  "as_written": "no module named 'rdflib'",
-  "stripped": "no module named 'rdflib'"
+  "as_written": "no module named 'rdflib.namespace'",
+  "stripped": "no module named 'rdflib.namespace'"
  },
  "overlaps": {
   "as_written": "syntax error, unexpected ','",
@@ -140,16 +140,16 @@
   "stripped": "no module named 'rdflib'"
  },
  "salience": {
-  "as_written": "class decorator got unexpected argument",
-  "stripped": "class decorator got unexpected argument"
+  "as_written": "syntax error, unexpected ','",
+  "stripped": "syntax error, unexpected ','"
  },
  "score": {
   "as_written": "class decorator got unexpected argument",
   "stripped": "class decorator got unexpected argument"
  },
  "serve": {
-  "as_written": "no module named '__future__'",
-  "stripped": "no module named 'argparse'"
+  "as_written": "syntax error, unexpected ','",
+  "stripped": "syntax error, unexpected ','"
  },
  "shaclcache": {
   "as_written": "no module named '__future__'",
@@ -160,16 +160,16 @@
   "stripped": "no module named 'pyshacl'"
  },
  "stackable": {
-  "as_written": "no module named 'rdflib'",
-  "stripped": "no module named 'rdflib'"
+  "as_written": "no module named '__future__'",
+  "stripped": "no module named 'hashlib'"
  },
  "stackable_cli": {
   "as_written": "syntax error, unexpected ','",
   "stripped": "syntax error, unexpected ','"
  },
  "stalled": {
-  "as_written": "no module named 'rdflib'",
-  "stripped": "no module named 'rdflib'"
+  "as_written": "no module named '__future__'",
+  "stripped": "no module named 'hashlib'"
  },
  "starved": {
   "as_written": "no module named '__future__'",
@@ -184,16 +184,16 @@
   "stripped": "no module named 'rdflib'"
  },
  "vtodo": {
-  "as_written": "no module named '__future__'",
-  "stripped": "no module named 'tomllib'"
+  "as_written": "syntax error, unexpected ','",
+  "stripped": "syntax error, unexpected ','"
  },
  "waitemit": {
   "as_written": "no module named 'argparse'",
   "stripped": "no module named 'argparse'"
  },
  "waitrows": {
-  "as_written": "no module named 'rdflib'",
-  "stripped": "no module named 'rdflib'"
+  "as_written": "no module named '__future__'",
+  "stripped": "no module named 'hashlib'"
  },
  "wake": {
   "as_written": "syntax error, unexpected ','",
@@ -204,8 +204,8 @@
   "stripped": "no module named 'hashlib'"
  },
  "wcagjudge": {
-  "as_written": "no module named 'importlib.resources'",
-  "stripped": "no module named 'importlib.resources'"
+  "as_written": "syntax error, unexpected ','",
+  "stripped": "syntax error, unexpected ','"
  },
  "withheld": {
   "as_written": "no module named '__future__'",
@@ -213,14 +213,14 @@
  },
  "withheldage": {
   "as_written": "no module named '__future__'",
-  "stripped": "no module named 'collections.abc'"
+  "stripped": "no module named 'hashlib'"
  },
  "witnesses": {
-  "as_written": "syntax error, unexpected '='",
-  "stripped": "syntax error, unexpected '='"
+  "as_written": "syntax error, unexpected ','",
+  "stripped": "syntax error, unexpected ','"
  },
  "witnesses_cli": {
   "as_written": "no module named '__future__'",
-  "stripped": "cannot import name 'endpoint' from 'nemik.__init__'"
+  "stripped": "no module named 'http.client'"
  }
 }

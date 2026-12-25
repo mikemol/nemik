@@ -59,6 +59,8 @@ from nemik.score import (
 from nemik.stackable import manifest
 
 if TYPE_CHECKING:
+    from typing import NotRequired
+
     from rdflib.term import Node
 
     from nemik.score import Bands, Guarantees
@@ -188,26 +190,28 @@ class FruitRow(TypedDict):
     class_weight: int
 
 
-class RankRow(TypedDict, total=False):
+# nemik:W3100: a key that may be absent is NotRequired, not `total=False` on the class: the pinned
+# Codon cannot parse a class keyword argument.
+class RankRow(TypedDict):
     """One ranked card: its identity, its objectives and where the order put it."""
 
-    symbol: str
-    title: str
-    state: str
-    manifest: list[str]
-    operator: int
-    tier: int
-    gate: int
-    band: int
-    band_name: str
-    band_why: str
-    weight: int | Rat
-    downstream: int
-    salience: float | None
-    key: tuple[object, ...]
-    fruit: FruitRow
-    repo: str
-    cite: str
+    symbol: NotRequired[str]
+    title: NotRequired[str]
+    state: NotRequired[str]
+    manifest: NotRequired[list[str]]
+    operator: NotRequired[int]
+    tier: NotRequired[int]
+    gate: NotRequired[int]
+    band: NotRequired[int]
+    band_name: NotRequired[str]
+    band_why: NotRequired[str]
+    weight: NotRequired[int | Rat]
+    downstream: NotRequired[int]
+    salience: NotRequired[float | None]
+    key: NotRequired[tuple[object, ...]]
+    fruit: NotRequired[FruitRow]
+    repo: NotRequired[str]
+    cite: NotRequired[str]
 
 
 def _objective(row: RankRow, name: str) -> Rat:

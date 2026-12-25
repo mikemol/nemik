@@ -28,6 +28,7 @@ from typing import NamedTuple, TypedDict
 
 from mikemol.procrun.proc import capture_bytes
 
+from nemik._typing import TYPE_CHECKING
 from nemik.adapter import ledger_rows
 from nemik.cachestore import user_dir
 from nemik.cardevents import Event, events_of
@@ -42,6 +43,9 @@ from nemik.verify import lead_report, score_shingle, shingle_pairs
 from nemik.wake import read_liveness
 from nemik.where import EVENT_FIELDS, event_row, matches, parse, parse_fields
 from nemik.workmarks import IDLE_MINUTES, idle, pair
+
+if TYPE_CHECKING:
+    from typing import NotRequired
 
 RELIABILITY_BINS = 4  # --score cuts each lead's chances into this many bins
 
@@ -1301,32 +1305,34 @@ def baseline_spec(repo: Path, spec: str | None) -> str | None:
     return None
 
 
-class Variance(TypedDict, total=False):
+# nemik:W3100: a key that may be absent is NotRequired, not `total=False` on the class: the pinned
+# Codon cannot parse a class keyword argument.
+class Variance(TypedDict):
     """Planned versus actual since a baseline: what `variance` answers."""
 
-    planned: int
-    closed: list[str]
-    dropped: list[str]
-    still_open: list[str]
-    added: dict[str, list[str]]
-    done_share: float | None
+    planned: NotRequired[int]
+    closed: NotRequired[list[str]]
+    dropped: NotRequired[list[str]]
+    still_open: NotRequired[list[str]]
+    added: NotRequired[dict[str, list[str]]]
+    done_share: NotRequired[float | None]
 
 
-class ShapeDrift(TypedDict, total=False):
+class ShapeDrift(TypedDict):
     """How far the graph's shape moved since a baseline: what `shape_drift` answers."""
 
-    edges_added: int
-    edges_removed: int
-    retitled: list[str]
-    rewired: list[str]
-    touched_share: float | None
+    edges_added: NotRequired[int]
+    edges_removed: NotRequired[int]
+    retitled: NotRequired[list[str]]
+    rewired: NotRequired[list[str]]
+    touched_share: NotRequired[float | None]
 
 
-class BaselineReport(Variance, total=False):
+class BaselineReport(Variance):
     """One repo's line of the baseline report: the variance, the shape and the baseline named."""
 
-    baseline: str | None
-    shape: ShapeDrift
+    baseline: NotRequired[str | None]
+    shape: NotRequired[ShapeDrift]
 
 
 def variance(base: QueueDoc, now: QueueDoc) -> Variance:

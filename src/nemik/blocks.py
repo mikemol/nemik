@@ -32,6 +32,8 @@ from nemik.tomlreader import loads as loads_toml
 from nemik.tomlview import strings, table
 
 if TYPE_CHECKING:
+    from typing import NotRequired
+
     from rdflib.term import Node
 
     from nemik.exact import Rat
@@ -102,15 +104,17 @@ def bare_wait_edges(g: Graph) -> list[tuple[Node, Node]]:
     return found
 
 
-class InboundRow(TypedDict, total=False):
+# nemik:W3100: a key that may be absent is NotRequired, not `total=False` on the class: the pinned
+# Codon cannot parse a class keyword argument.
+class InboundRow(TypedDict):
     """One waypoint waiting on another workstream: what `inbound` returns per waiting waypoint."""
 
-    blocked: str
-    title: str
-    blocked_on: list[str]
-    blocker: str
-    claimed_by: list[str]
-    letters: list[str]
+    blocked: NotRequired[str]
+    title: NotRequired[str]
+    blocked_on: NotRequired[list[str]]
+    blocker: NotRequired[str]
+    claimed_by: NotRequired[list[str]]
+    letters: NotRequired[list[str]]
 
 
 def inbound(g: Graph, *, letters: bool = False) -> list[InboundRow]:
@@ -738,25 +742,25 @@ def credential_shaped_asks(g: Graph) -> list[tuple[str, str]]:
     return out
 
 
-class AskRow(TypedDict, total=False):
+class AskRow(TypedDict):
     """One open waypoint waiting on the operator, as `operator_asks` and `with_salience` give it."""
 
-    ref: str
-    title: str
-    ask: str
-    apply_loop_cannot: bool
-    sudo_shaped: bool
-    category: str
-    ticks_blocked: int
-    last_activity: str
-    waiting: list[str]
-    dtstart: str
-    due: str
-    alarms: list[str]
-    rrule: str
-    exdates: list[str]
-    same_ask: list[str]
-    salience: float
+    ref: NotRequired[str]
+    title: NotRequired[str]
+    ask: NotRequired[str]
+    apply_loop_cannot: NotRequired[bool]
+    sudo_shaped: NotRequired[bool]
+    category: NotRequired[str]
+    ticks_blocked: NotRequired[int]
+    last_activity: NotRequired[str]
+    waiting: NotRequired[list[str]]
+    dtstart: NotRequired[str]
+    due: NotRequired[str]
+    alarms: NotRequired[list[str]]
+    rrule: NotRequired[str]
+    exdates: NotRequired[list[str]]
+    same_ask: NotRequired[list[str]]
+    salience: NotRequired[float]
 
 
 def operator_asks(g: Graph, last: dict[str, str] | None = None) -> list[AskRow]:

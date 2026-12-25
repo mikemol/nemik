@@ -11,8 +11,26 @@ from nemik import endpoint, witnesses, witnesses_cli
 
 if TYPE_CHECKING:
     from pathlib import Path
+    from types import ModuleType
 
     import pytest
+
+
+def _held(module: ModuleType, name: str) -> object:
+    """Read what a module holds under a name.
+
+    Returns:
+        The object.
+
+    """
+    found: object = getattr(module, name)
+    return found
+
+
+def test_the_entry_point_runs_the_real_main() -> None:
+    """The last test replaces run_witnesses, so this ties that name to nemik.witnesses.main."""
+    assert _held(witnesses_cli, "run_witnesses") is witnesses.main
+
 
 ANSWER = (
     '{"state": "answered", "name": "vmsingle-http", "side": "host",'
@@ -97,6 +115,6 @@ def test_the_entry_point_exports_then_runs_witnesses(
         seen.append(os.environ.get("NEMIK_VM_URL", "unset"))
         seen.extend(argv or [])
 
-    monkeypatch.setattr(witnesses, "main", fake_main)
+    monkeypatch.setattr(witnesses_cli, "run_witnesses", fake_main)
     witnesses_cli.main(["--apply"])
     assert seen == ["http://vmsingle.example.test:8428", "--apply"]

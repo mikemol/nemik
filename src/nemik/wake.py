@@ -42,6 +42,8 @@ from nemik.queuefiles import default_root
 from nemik.say import say, warn
 
 if TYPE_CHECKING:
+    from typing import NotRequired
+
     from rdflib import Graph
     from rdflib.term import Node
 
@@ -54,48 +56,50 @@ AWAKE = {"ok": "awake", "dormant": "asleep"}
 ROSTER_ORDER = {"asleep": 0, "idle": 1, "unknown": 2, "awake": 3}
 
 
-class LivenessRecord(TypedDict, total=False):
+# nemik:W3100: a key that may be absent is NotRequired, not `total=False` on the class: the pinned
+# Codon cannot parse a class keyword argument.
+class LivenessRecord(TypedDict):
     """One repo's loop liveness as luthen's checks.loop_liveness writes it."""
 
-    verdict: str
-    last_tick: str
-    history: list[list[str]]
+    verdict: NotRequired[str]
+    last_tick: NotRequired[str]
+    history: NotRequired[list[list[str]]]
 
 
 Liveness = dict[str, LivenessRecord]
 
 
-class Alarm(TypedDict, total=False):
+class Alarm(TypedDict):
     """One fired alarm as fired_alarms builds it; an error row has no message."""
 
-    ref: str
-    repo: str
-    trigger: str
-    error: str
-    state: str
-    at: str
-    recurrence_id: str
-    title: str
-    message: str
+    ref: NotRequired[str]
+    repo: NotRequired[str]
+    trigger: NotRequired[str]
+    error: NotRequired[str]
+    state: NotRequired[str]
+    at: NotRequired[str]
+    recurrence_id: NotRequired[str]
+    title: NotRequired[str]
+    message: NotRequired[str]
 
 
-class Waiter(TypedDict, total=False):
+class Waiter(TypedDict):
     """One thing a roster row waits on; only the operator's carry a salience."""
 
-    blocked: str
-    claimed_by: list[str]
-    title: str
-    salience: float
+    blocked: NotRequired[str]
+    claimed_by: NotRequired[list[str]]
+    title: NotRequired[str]
+    salience: NotRequired[float]
 
 
-class WakeRow(TypedDict, total=False):
+class WakeRow(TypedDict):
     """One roster row: a workstream, its liveness, and what waits on it."""
 
-    repo: str
-    state: str
-    last_tick: str
-    last_tick_age_s: float | None
-    waiting: list[Waiter]
+    repo: NotRequired[str]
+    state: NotRequired[str]
+    last_tick: NotRequired[str]
+    last_tick_age_s: NotRequired[float | None]
+    waiting: NotRequired[list[Waiter]]
 
 
 def _checker_output(py: Path, cwd: Path) -> str:

@@ -16,10 +16,10 @@ in the gate, whatever the gate's length.
 
 from datetime import datetime
 
-from nemik import history
 from nemik._typing import TYPE_CHECKING
 from nemik.adapter import NEMIK, OSLC_CM
 from nemik.blocks import ref
+from nemik.history import citing_epochs, land_interval
 from nemik.shims.work_cli import in_gate
 
 if TYPE_CHECKING:
@@ -102,12 +102,12 @@ def findings(root: Path, merged: Graph, now: int) -> dict[str, list[tuple[str, s
         if stamp is None:
             continue
         if repo not in intervals:
-            intervals[repo] = history.land_interval(root / repo)
+            intervals[repo] = land_interval(root / repo)
             gated[repo] = in_gate(root / repo)
         if symbol in gated[repo]:
             continue
         interval = intervals[repo]
-        cites = history.citing_epochs(root / repo, symbol)
+        cites = citing_epochs(root / repo, symbol)
         if interval is None or interval < MIN_INTERVAL or cites is None:
             continue
         worked = int(datetime.fromisoformat(str(stamp)).timestamp())

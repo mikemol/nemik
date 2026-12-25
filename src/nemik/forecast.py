@@ -10,10 +10,10 @@ no children at all has nothing to count, so it is reported as unforecastable, ne
 
 from datetime import datetime, timedelta
 
-from nemik import history
 from nemik._typing import TYPE_CHECKING
 from nemik.adapter import NEMIK, OSLC_CM
 from nemik.blocks import ref
+from nemik.history import close_rate
 from nemik.queuefiles import QUEUE, workstream_files
 
 if TYPE_CHECKING:
@@ -112,7 +112,7 @@ def lines(root: Path, merged: Graph, now: datetime) -> list[str]:
     ]
     for repo, path in workstream_files(root, QUEUE):
         top = path.parents[1] if path.parent.name == ".claude" else path.parent
-        rate = history.close_rate(top, since, WINDOW_DAYS)
+        rate = close_rate(top, since, WINDOW_DAYS)
         if rate is None:
             continue
         slowest, bare = summary(merged, repo, rate)

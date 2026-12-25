@@ -14,8 +14,27 @@ from nemik.stalled import FACTOR, findings, verdict
 
 if TYPE_CHECKING:
     from pathlib import Path
+    from types import ModuleType
 
     from rdflib import Graph
+
+
+def _held(module: ModuleType, name: str) -> object:
+    """Read what a module holds under a name.
+
+    Returns:
+        The object.
+
+    """
+    found: object = getattr(module, name)
+    return found
+
+
+def test_the_two_names_the_tests_replace_are_historys_own() -> None:
+    """The tests below replace them on nemik.stalled, so this ties that name to the real reader."""
+    assert _held(stalled, "land_interval") is history.land_interval
+    assert _held(stalled, "citing_epochs") is history.citing_epochs
+
 
 HOUR = 3600
 INTERVAL = HOUR
@@ -133,8 +152,8 @@ def test_the_finding_names_the_card_and_its_remedy(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
     """A card last worked ten hours before now, uncited, draws the stalled warning for repo a."""
-    monkeypatch.setattr(history, "land_interval", _interval)
-    monkeypatch.setattr(history, "citing_epochs", _uncited)
+    monkeypatch.setattr(stalled, "land_interval", _interval)
+    monkeypatch.setattr(stalled, "citing_epochs", _uncited)
     monkeypatch.setattr(stalled, "in_gate", _no_gate)
     merged = _queue(tmp_path, "2026-10-17T00:00:00Z")
     now = int(datetime(2026, 10, 17, 10, tzinfo=UTC).timestamp())
@@ -161,8 +180,8 @@ def test_a_land_interval_under_the_floor_judges_nothing(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
     """A zero interval would make every working card stale, so the shape skips the repo."""
-    monkeypatch.setattr(history, "land_interval", _zero_interval)
-    monkeypatch.setattr(history, "citing_epochs", _uncited)
+    monkeypatch.setattr(stalled, "land_interval", _zero_interval)
+    monkeypatch.setattr(stalled, "citing_epochs", _uncited)
     monkeypatch.setattr(stalled, "in_gate", _no_gate)
     merged = _queue(tmp_path, "2026-10-17T09:59:00Z")
     now = int(datetime(2026, 10, 17, 10, tzinfo=UTC).timestamp())
@@ -173,8 +192,8 @@ def test_a_card_in_the_commit_gate_is_never_called_stalled(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
     """The same stale card, with a gating stack that names it, draws nothing."""
-    monkeypatch.setattr(history, "land_interval", _interval)
-    monkeypatch.setattr(history, "citing_epochs", _uncited)
+    monkeypatch.setattr(stalled, "land_interval", _interval)
+    monkeypatch.setattr(stalled, "citing_epochs", _uncited)
     monkeypatch.setattr(stalled, "in_gate", _gating_w1)
     merged = _queue(tmp_path, "2026-10-17T00:00:00Z")
     now = int(datetime(2026, 10, 17, 10, tzinfo=UTC).timestamp())
@@ -197,8 +216,8 @@ def test_the_survey_findings_carry_the_unvectored_card(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
     """findings() is what nemik-check files, so the unvectored card must be in it, once."""
-    monkeypatch.setattr(history, "land_interval", _interval)
-    monkeypatch.setattr(history, "citing_epochs", _uncited)
+    monkeypatch.setattr(stalled, "land_interval", _interval)
+    monkeypatch.setattr(stalled, "citing_epochs", _uncited)
     monkeypatch.setattr(stalled, "in_gate", _no_gate)
     merged = _queue(tmp_path, "2026-10-17T09:59:00Z", vector="")
     now = int(datetime(2026, 10, 17, 10, tzinfo=UTC).timestamp())

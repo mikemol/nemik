@@ -37,13 +37,8 @@ NO_NAME = re.compile(r"cannot import name '(\w+)' from '([\w.]+)'")
 KEYWORD_ONLY = "syntax error, unexpected ','"
 # The undercounts the walls model has today, one reason each. The list only shrinks: a module
 # the model comes to explain fails the test until it is removed here, and a new gap fails it
-# until the model (or the operator's ruling, nemik:W2820) covers it.
-KNOWN_GAPS = {
-    "adapter": "a guarded collections.abc use the model does not see",
-    "withheldage": "a guarded collections.abc use the model does not see",
-    "witnesses": "a class keyword argument, a wall the model has no label for",
-    "witnesses_cli": "the package init nemik.__init__ is a wall inside the package",
-}
+# until the model (or the operator's ruling, nemik:W2820) covers it. Empty since nemik:W3100.
+KNOWN_GAPS: dict[str, str] = {}
 CLASS_ARG = "class decorator got unexpected argument"
 
 

@@ -7,8 +7,7 @@ opa runs it through nemik.witnesses.opa_json. A violation is a token pair under 
 theme; a pair whose token the page does not define is reported as unjudged, never skipped.
 """
 
-from importlib.resources import files
-
+from nemik.packaged import files
 from nemik.wcagfacts import facts, focus, marks
 from nemik.witnesses import opa_json
 

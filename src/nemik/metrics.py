@@ -261,8 +261,6 @@ def working_tick_lines(root: Path) -> list[str]:
     return out
 
 
-# nemik:W620: what builds one group of families' lines when a run asks for them
-type Producer = Callable[[], list[str]]
 TYPE_LINE_WORDS = 3  # "# TYPE", the metric name, its kind
 DAY = 86400  # seconds in the arrival window
 
@@ -1257,7 +1255,8 @@ def main(argv: list[str] | None = None) -> None:
     for _, g, _ in surveyed:
         if g is not None:
             merged += g
-    steps: list[tuple[tuple[str, ...], Producer]] = [
+    # nemik:W620: each with what builds its group of families' lines when a run asks for them
+    steps: list[tuple[tuple[str, ...], Callable[[], list[str]]]] = [
         (("nemik_blocks_inbound",), lambda: inbound_lines(merged)),
         (("nemik_pathsforward_adoption",), lambda: adoption_lines(merged)),
         (("nemik_waiting_on",), lambda: waiting_lines(args.root, merged)),

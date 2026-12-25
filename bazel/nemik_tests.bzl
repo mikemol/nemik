@@ -565,6 +565,7 @@ TESTS_PY = [
     "tests/test_tracker.py",
     "tests/test_trs.py",
     "tests/test_trs_published.py",
+    "tests/test_typeddict_keys.py",
     "tests/test_umbrella_block.py",
     "tests/test_umbrella_complete.py",
     "tests/test_umbrella_descent.py",

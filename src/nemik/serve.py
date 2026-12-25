@@ -31,7 +31,6 @@ from datetime import UTC, datetime
 from functools import partial
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from importlib.metadata import PackageNotFoundError, version
-from importlib.resources import files
 from pathlib import Path
 from typing import TypedDict
 
@@ -81,6 +80,7 @@ from nemik.outbox import outbox
 from nemik.overlaps import overlaps
 from nemik.pacepublish import metric_lines, read_pace, readable_lines
 from nemik.pacing import limits, paces
+from nemik.packaged import files
 from nemik.passcount import BUILT, SKIPPED, bump, lines, merge, parse, render
 from nemik.pieces import GraphDoc, split
 from nemik.queuefiles import LEDGER, QUEUE, default_root, workstream_files
@@ -217,6 +217,7 @@ def check_report(name: str, graph: Graph, root: Path) -> str | None:
 
 if TYPE_CHECKING:
     from collections.abc import Callable
+    from typing import NotRequired
 
     from nemik.blocks import AskRow, InboundRow
     from nemik.score import Weights
@@ -943,26 +944,28 @@ NodeRow = TypedDict(
 )
 
 
-class EdgeRow(TypedDict, total=False):
+# nemik:W3100: a key that may be absent is NotRequired, not `total=False` on the class: the pinned
+# Codon cannot parse a class keyword argument. NodeRow's is a call's, which it can.
+class EdgeRow(TypedDict):
     """One edge of graph.json."""
 
-    source: str
-    target: str
-    kind: str
-    satisfied: bool
-    current: float
+    source: NotRequired[str]
+    target: NotRequired[str]
+    kind: NotRequired[str]
+    satisfied: NotRequired[bool]
+    current: NotRequired[float]
 
 
-class ViewDoc(TypedDict, total=False):
+class ViewDoc(TypedDict):
     """The document to_json builds and graph.json publishes (nemik:W1490)."""
 
-    nodes: list[NodeRow]
-    edges: list[EdgeRow]
-    inbound: list[InboundRow]
-    operator: list[AskRow]
-    findings: dict[str, list[list[str]]]
-    health: dict[str, dict[str, object]]
-    ruler: dict[str, list[str]]
+    nodes: NotRequired[list[NodeRow]]
+    edges: NotRequired[list[EdgeRow]]
+    inbound: NotRequired[list[InboundRow]]
+    operator: NotRequired[list[AskRow]]
+    findings: NotRequired[dict[str, list[list[str]]]]
+    health: NotRequired[dict[str, dict[str, object]]]
+    ruler: NotRequired[dict[str, list[str]]]
 
 
 def to_json(

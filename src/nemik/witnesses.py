@@ -42,6 +42,7 @@ from nemik.workrows import edges_of
 
 if TYPE_CHECKING:
     from collections.abc import Callable
+    from typing import NotRequired
 
 # input.<observer>["<key>"], the only fact shape a witness may reference.
 # The key is a Rego string literal, so it may carry escaped quotes (a promql label matcher).
@@ -156,18 +157,20 @@ class Sample(TypedDict):
     value: list[str]
 
 
-class Data(TypedDict, total=False):
+# nemik:W3100: a key that may be absent is NotRequired, not `total=False` on the class: the pinned
+# Codon cannot parse a class keyword argument.
+class Data(TypedDict):
     """The `data` of either answer: `alerts` from vmalert, `result` from a query."""
 
-    alerts: list[Alert]
-    result: list[Sample]
+    alerts: NotRequired[list[Alert]]
+    result: NotRequired[list[Sample]]
 
 
-class Body(TypedDict, total=False):
+class Body(TypedDict):
     """A successful answer of vmalert or VictoriaMetrics."""
 
-    status: str
-    data: Data
+    status: NotRequired[str]
+    data: NotRequired[Data]
 
 
 class Expression(TypedDict):
@@ -182,26 +185,26 @@ class OpaResult(TypedDict):
     expressions: list[Expression]
 
 
-class OpaAnswer(TypedDict, total=False):
+class OpaAnswer(TypedDict):
     """opa eval's `--format json` answer."""
 
-    result: list[OpaResult]
+    result: NotRequired[list[OpaResult]]
 
 
-class Card(TypedDict, total=False):
+class Card(TypedDict):
     """The fields of a queue card that this module reads."""
 
-    symbol: str
-    status: str
-    witness: str
-    witness_lang: str
-    blocked_on: list[str]
+    symbol: NotRequired[str]
+    status: NotRequired[str]
+    witness: NotRequired[str]
+    witness_lang: NotRequired[str]
+    blocked_on: NotRequired[list[str]]
 
 
-class Queue(TypedDict, total=False):
+class Queue(TypedDict):
     """A paths-forward.json, as far as this module reads it."""
 
-    waypoints: list[Card]
+    waypoints: NotRequired[list[Card]]
 
 
 def _pid(key: str) -> Fact | None:

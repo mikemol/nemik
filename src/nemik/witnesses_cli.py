@@ -11,10 +11,11 @@ the environment is never overwritten.
 
 from __future__ import annotations
 
-from nemik import endpoint, witnesses
+from nemik.endpoint import export_defaults
+from nemik.witnesses import main as run_witnesses
 
 
 def main(argv: list[str] | None = None) -> None:
     """Export the default backend addresses, then run nemik-witnesses."""
-    endpoint.export_defaults()
-    witnesses.main(argv)
+    export_defaults()
+    run_witnesses(argv)

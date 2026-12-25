@@ -359,6 +359,8 @@ def hub_modules_depend_on_everything_below() -> None:
     # nemik:W2558: serve removes a snapshot tree through rmtree, a leaf over pathlib with no
     # nemik import, so shutil's wall leaves it.
     # nemik:W3073: serve takes TYPE_CHECKING from _typing too, as metrics does (nemik:W1852).
+    # nemik:W3031: and finds the page's files through packaged, a leaf over pathlib, where
+    # importlib.resources was a wall for the pinned Codon.
     expected = {
         "metrics": lower
         | {
@@ -384,6 +386,7 @@ def hub_modules_depend_on_everything_below() -> None:
         | {
             "_typing",
             "outbox",
+            "packaged",
             "passcount",
             "cachestore",
             "lastgood",
