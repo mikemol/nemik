@@ -8,11 +8,13 @@ and refuse `from __future__ import annotations`, the line that blocks most modul
 """
 
 import os
+import re
 from pathlib import Path
 
 import installed
 import pytest
 
+ANSI = re.compile(r"\x1b\[[0-9;]*m")
 _STAGED = os.environ.get("NEMIK_CODON")
 if not _STAGED:
     pytest.skip(
@@ -70,10 +72,15 @@ def test_a_bare_star_keyword_only_marker_is_a_syntax_error(tmp_path: Path) -> No
     declared rebaseline (a fall by a better measurement), not to adopt the star by hand.
     """
     program = tmp_path / "kwonly.py"
-    program.write_text(KWONLY)
-    run = installed.run(str(CODON), "run", str(program))
-    assert run.returncode != 0, "the pinned Codon accepts a bare star: see nemik:W2609"
-    assert "syntax error" in run.stderr
+    # nemik:W2927: any slip in the program is a syntax error too, so the error must be the one at
+    # the comma after the star, and move with it
+    for text in (KWONLY, KWONLY.replace("a: int,", "a: int, more: int = 0,")):
+        program.write_text(text)
+        run = installed.run(str(CODON), "run", str(program))
+        assert run.returncode != 0, "Codon accepts a bare star: see nemik:W2609"
+        comma = text.index("*,") + 2
+        said = ANSI.sub("", run.stderr)
+        assert f"kwonly.py:1 ({comma}): error: syntax error, unexpected ','" in said
 
 
 def test_an_options_object_and_a_boolean_positional_compile(tmp_path: Path) -> None:
