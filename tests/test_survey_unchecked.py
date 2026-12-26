@@ -128,14 +128,10 @@ def test_a_card_is_called_stalled_only_by_a_survey_that_asked_what_is_in_the_gat
     def in_gate(_repo: Path) -> set[str]:
         return gating
 
-    def land_interval(_repo: Path) -> int:
-        return HOUR
-
     def cited_epochs(_repo: Path) -> Cited:
-        return Cited({})
+        return Cited({"W9": [0, HOUR, 2 * HOUR]})
 
     monkeypatch.setattr("nemik.check.in_gate", in_gate)
-    monkeypatch.setattr("nemik.stalled.land_interval", land_interval)
     monkeypatch.setattr("nemik.stalled.cited_epochs", cited_epochs)
     _queue(tmp_path, "a", OLD)
     [(_, _, unasked)] = survey(tmp_path, gate="")

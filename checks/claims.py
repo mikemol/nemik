@@ -361,6 +361,9 @@ def hub_modules_depend_on_everything_below() -> None:
     # nemik:W3073: serve takes TYPE_CHECKING from _typing too, as metrics does (nemik:W1852).
     # nemik:W3031: and finds the page's files through packaged, a leaf over pathlib, where
     # importlib.resources was a wall for the pinned Codon.
+    # nemik:W3037: metrics counts the stale working cards through stalled, the rule check warns by,
+    # and hands it shims.work_cli's in_gate, which asks the committer what is in the gate: check
+    # reaches both already, and stalled itself does not import the shim.
     expected = {
         "metrics": lower
         | {
@@ -369,6 +372,8 @@ def hub_modules_depend_on_everything_below() -> None:
             "flags",
             "forecast",
             "history",
+            "shims",
+            "stalled",
             "tiers",
             "ledgersummary",
             "realize",

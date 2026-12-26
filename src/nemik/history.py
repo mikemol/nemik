@@ -252,7 +252,7 @@ def _copied(queue: QueueDoc) -> dict[str, list[dict[str, str | list[str]]]]:
 
 
 QUEUE_PATH = f".claude/{QUEUE}"
-MIN_LANDINGS = 3  # nemik:W616: fewer cited commits than this teach no land interval
+MIN_LANDINGS = 3  # nemik:W616: fewer landings than this teach no land interval
 _DATE = re.compile(r"\d{4}-\d{2}-\d{2}([T ]\d{2}:\d{2}(:\d{2})?)?")
 # nemik:W1127: a time of day names its zone (Z or an offset), or it is read as the machine's local
 # time and prints a plausible answer for the wrong instant (luthen's "12:34Z" was 12:34 local)
@@ -805,25 +805,65 @@ def cited_epochs(repo: Path) -> Cited | HistoryUnread:
     return Cited(found)
 
 
-def land_interval(repo: Path) -> int | None:
-    """Learn how often the repo lands cited work, in seconds (nemik:W616).
+TOGETHER = 60  # seconds: commits closer than this landed in one stack
+LANDINGS_READ = 50  # the newest landings, which the interval is learned from
+
+
+class LandPace:
+    """How often a repo lands cited work."""
+
+    interval: int
+
+    def __init__(self, interval: int) -> None:
+        """Hold the usual gap between two landings, in seconds, never under TOGETHER."""
+        self.interval = interval
+
+
+class NoPace:
+    """A repo whose log was read and holds too few landings to learn a pace from."""
+
+    landings: int
+
+    def __init__(self, landings: int) -> None:
+        """Hold how many landings there are."""
+        self.landings = landings
+
+
+def landings_of(times: list[int]) -> list[int]:
+    """Find when a repo landed, from its commits' times: a stack lands its commits together.
 
     Args:
-        repo: The repo's working directory.
+        times: Commit times in epoch seconds, oldest first.
 
     Returns:
-        The median gap between its newest 50 commits that carry a Waypoint trailer, or None when
-        the history is unreadable or holds fewer than three such commits.
+        The time of each landing's first commit. A commit less than TOGETHER seconds after the one
+        before it is of the same landing.
 
     """
-    out = _git(repo, "log", "-E", "--grep=^Waypoint: ", "--format=%ct", "-n", "50")
-    if out is None:
-        return None
-    times = sorted(int(word) for word in out.split() if word.isdigit())
-    if len(times) < MIN_LANDINGS:
-        return None
-    gaps = [times[i + 1] - times[i] for i in range(len(times) - 1)]
-    return int(statistics.median(gaps))
+    return [at for i, at in enumerate(times) if i == 0 or at - times[i - 1] >= TOGETHER]
+
+
+def land_pace(log: Cited) -> LandPace | NoPace:
+    """Learn how often a repo lands cited work, from the commits that cite its cards (nemik:W616).
+
+    nemik:W3037: the gap is between landings, not commits. Between commits its median was 0 or 1 in
+    the repos that land most in stacks, nemik, mtools and luthen-observability, which read as no
+    pace, so none of their working cards was ever called stalled.
+
+    Args:
+        log: The repo's cited commits.
+
+    Returns:
+        LandPace, with the median gap between the newest LANDINGS_READ landings; NoPace when there
+        are fewer than MIN_LANDINGS.
+
+    """
+    times = sorted({at for cited in log.epochs.values() for at in cited})
+    landed = landings_of(times)[-LANDINGS_READ:]
+    if len(landed) < MIN_LANDINGS:
+        return NoPace(len(landed))
+    gaps = [landed[i + 1] - landed[i] for i in range(len(landed) - 1)]
+    return LandPace(int(statistics.median(gaps)))
 
 
 def reopened_since(repo: Path, since: str) -> int | None:

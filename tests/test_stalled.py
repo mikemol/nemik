@@ -9,10 +9,10 @@ from typing import TYPE_CHECKING
 import pytest
 from mikemol.procrun.proc import capture
 
-from nemik import history, stalled
+from nemik import history, metrics, stalled
 from nemik.adapter import queue_graph
 from nemik.check import mark_gating
-from nemik.stalled import FACTOR, findings, verdict
+from nemik.stalled import FACTOR, OLDEST_SHOWN, ROWS_AT_MOST, findings, verdict
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -32,15 +32,16 @@ def _held(module: ModuleType, name: str) -> object:
     return found
 
 
-def test_the_two_names_the_tests_replace_are_historys_own() -> None:
-    """The tests below replace them on nemik.stalled, so this ties that name to the real reader."""
-    assert _held(stalled, "land_interval") is history.land_interval
+def test_the_name_the_tests_replace_is_historys_own() -> None:
+    """The tests below replace it on nemik.stalled, so this ties that name to the real reader."""
     assert _held(stalled, "cited_epochs") is history.cited_epochs
 
 
 HOUR = 3600
 INTERVAL = HOUR
 NOW = 1_000_000_000
+MIDNIGHT = "2026-10-17T00:00:00Z"
+TEN = int(datetime(2026, 10, 17, 10, tzinfo=UTC).timestamp())  # ten hours later
 
 
 def test_a_fresh_card_is_ok() -> None:
@@ -100,32 +101,32 @@ def _queue(
     return queue_graph("a", path)
 
 
-def _interval(repo: Path) -> int | None:
-    """Answer a land interval of one hour.
+def _hourly(repo: Path) -> history.Cited:
+    """Answer a log of a repo that lands every hour and cites none of the cards under test.
 
     Args:
         repo: The repo's directory, unused.
 
     Returns:
-        One hour in seconds.
+        Three landings, all of W99.
 
     """
     del repo
-    return INTERVAL
+    return history.Cited({"W99": [2 * HOUR, HOUR, 0]})
 
 
-def _uncited(repo: Path) -> history.Cited:
-    """Answer a log that was read and cites no card.
+def _two_landings(repo: Path) -> history.Cited:
+    """Answer a log with eight commits in two landings.
 
     Args:
         repo: The repo's directory, unused.
 
     Returns:
-        No commit of any card.
+        The commits.
 
     """
     del repo
-    return history.Cited({})
+    return history.Cited({"W1": [HOUR + 3, HOUR + 2, HOUR + 1, HOUR, 3, 2, 1, 0]})
 
 
 def _gating_w1(repo: Path) -> set[str]:
@@ -146,62 +147,115 @@ def test_the_finding_names_the_card_and_its_remedy(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
     """A card last worked ten hours before now, uncited, draws the stalled warning for repo a."""
-    monkeypatch.setattr(stalled, "land_interval", _interval)
-    monkeypatch.setattr(stalled, "cited_epochs", _uncited)
-    merged = _queue(tmp_path, "2026-10-17T00:00:00Z")
-    now = int(datetime(2026, 10, 17, 10, tzinfo=UTC).timestamp())
-    rows = findings(tmp_path, merged, now)
+    monkeypatch.setattr(stalled, "cited_epochs", _hourly)
+    rows = findings(tmp_path, _queue(tmp_path, MIDNIGHT), TEN)
     assert [sym for sym, _ in rows["a"]] == ["W1"]
     assert "looks stalled" in rows["a"][0][1]
 
 
-def _zero_interval(repo: Path) -> int:
-    """Answer a learned land interval of zero: stacked commits that landed in one instant.
-
-    Args:
-        repo: The repo's directory, unused.
-
-    Returns:
-        0.
-
-    """
-    del repo
-    return 0
-
-
-def test_a_land_interval_under_the_floor_judges_nothing(
+def test_one_stale_card_more_than_the_most_makes_one_row(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
-    """A zero interval would make every working card stale, so the shape skips the repo."""
-    monkeypatch.setattr(stalled, "land_interval", _zero_interval)
-    monkeypatch.setattr(stalled, "cited_epochs", _uncited)
-    merged = _queue(tmp_path, "2026-10-17T09:59:00Z")
-    now = int(datetime(2026, 10, 17, 10, tzinfo=UTC).timestamp())
-    assert findings(tmp_path, merged, now) == {}
+    """nemik:W3037: one repo had 172 stale cards, whose rows would fill a session's first prompt.
+
+    The one row says how many there are, names a few, and gives the command that lists them all.
+    """
+    monkeypatch.setattr(stalled, "cited_epochs", _hourly)
+    most = _queue(tmp_path, MIDNIGHT, count=ROWS_AT_MOST)
+    apart = [symbol for symbol, _ in findings(tmp_path, most, TEN)["a"]]
+    assert "--" not in apart
+    assert len(apart) == ROWS_AT_MOST
+    more = _queue(tmp_path, MIDNIGHT, count=ROWS_AT_MOST + 1)
+    [(symbol, said)] = findings(tmp_path, more, TEN)["a"]
+    assert symbol == "--"
+    assert said.startswith(f"{ROWS_AT_MOST + 1} working cards look stalled")
+    assert said.count("(10 h)") == OLDEST_SHOWN
+    assert "--working-stale 0.167" in said
+
+
+def test_the_one_row_names_the_longest_quiet_cards() -> None:
+    """MUTANT: the first five in the queue's order would leave out W7, which is the oldest."""
+    stale = [stalled.Stale(f"W{at}", at * HOUR, "stalled") for at in range(1, 8)]
+    said = stalled.many(stalled.Judged(HOUR, stale))
+    assert "W7 (7 h), W6 (6 h), W5 (5 h), W4 (4 h), W3 (3 h)." in said
+    assert "atomize" not in said
+
+
+def test_the_one_row_counts_the_cards_that_commits_still_cite() -> None:
+    """Their remedy is another one, so the row says how many they are."""
+    stale = [stalled.Stale("W1", HOUR, "invisible"), stalled.Stale("W2", 0, "stalled")]
+    said = stalled.many(stalled.Judged(HOUR, stale))
+    assert "2 working cards look stalled (1 still cited by commits: atomize" in said
+
+
+def test_a_repo_with_no_pace_says_that_it_was_not_judged(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """MUTANT: skipped, it would read as a repo with no stalled card."""
+    monkeypatch.setattr(stalled, "cited_epochs", _two_landings)
+    [(symbol, said)] = findings(tmp_path, _queue(tmp_path, MIDNIGHT), TEN)["a"]
+    assert symbol == "--"
+    assert "no working card here is judged" in said
+    assert "2 landing(s)" in said
+
+
+def test_a_repo_with_no_history_says_that_it_was_not_judged(tmp_path: Path) -> None:
+    """The real git log fails, there being no repo; the card is stale, and is not called so."""
+    [(symbol, said)] = findings(tmp_path, _queue(tmp_path, MIDNIGHT), TEN)["a"]
+    assert symbol == "--"
+    assert "git gives no history" in said
 
 
 def test_a_card_in_the_commit_gate_is_never_called_stalled(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
     """Of two stale cards, the one a gating stack names, as the survey marks it, draws nothing."""
-    monkeypatch.setattr(stalled, "land_interval", _interval)
-    monkeypatch.setattr(stalled, "cited_epochs", _uncited)
+    monkeypatch.setattr(stalled, "cited_epochs", _hourly)
     monkeypatch.setattr("nemik.check.in_gate", _gating_w1)
-    merged = _queue(tmp_path, "2026-10-17T00:00:00Z", count=2)
+    merged = _queue(tmp_path, MIDNIGHT, count=2)
     mark_gating(merged, "a", tmp_path / "a")
-    now = int(datetime(2026, 10, 17, 10, tzinfo=UTC).timestamp())
-    rows = findings(tmp_path, merged, now)
+    rows = findings(tmp_path, merged, TEN)
     assert [symbol for symbol, _ in rows["a"]] == ["W2"]
 
 
-def test_a_log_that_could_not_be_read_calls_no_card_stalled(
+def test_the_gauge_counts_the_stale_cards_that_are_not_in_the_gate(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
-    """The interval is known and the real git log fails, there being no repo; the card is stale."""
-    monkeypatch.setattr(stalled, "land_interval", _interval)
-    merged = _queue(tmp_path, "2026-10-17T00:00:00Z")
-    now = int(datetime(2026, 10, 17, 10, tzinfo=UTC).timestamp())
-    assert findings(tmp_path, merged, now) == {}
+    """Of three stale cards a gating stack names one, though nobody marked the graph."""
+    monkeypatch.setattr(stalled, "cited_epochs", _hourly)
+    unmarked = _queue(tmp_path, MIDNIGHT, count=3)
+    assert stalled.lines(tmp_path, unmarked, TEN, _gating_w1) == [
+        "# TYPE nemik_working_stale gauge",
+        'nemik_working_stale{repo="a"} 2',
+        "# TYPE nemik_working_unjudged gauge",
+        'nemik_working_unjudged{repo="a"} 0',
+    ]
+
+
+def test_the_gauge_of_a_repo_that_was_not_judged_is_never_a_zero(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """It has no count at all, and a flag that says there is none."""
+    monkeypatch.setattr(stalled, "cited_epochs", _two_landings)
+    unmarked = _queue(tmp_path, MIDNIGHT)
+    assert stalled.lines(tmp_path, unmarked, TEN, _gating_w1) == [
+        "# TYPE nemik_working_stale gauge",
+        "# TYPE nemik_working_unjudged gauge",
+        'nemik_working_unjudged{repo="a"} 1',
+    ]
+
+
+def test_the_metrics_command_prints_the_gauge_when_it_is_named(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """MUTANT: a family that history_lines does not know prints nothing, as a fleet of no repos."""
+    monkeypatch.setattr(stalled, "cited_epochs", _hourly)
+    claude = tmp_path / "a" / ".claude"
+    claude.mkdir(parents=True)
+    _queue(claude, MIDNIGHT)
+    (claude / "a.json").rename(claude / "paths-forward.json")
+    metrics.main(["--root", str(tmp_path), "--family", "nemik_working_stale"])
+    assert 'nemik_working_stale{repo="a"} 1' in capsys.readouterr().out
 
 
 def test_a_repos_log_is_read_once_however_many_cards_are_working(
@@ -212,13 +266,10 @@ def test_a_repos_log_is_read_once_however_many_cards_are_working(
 
     def counted(repo: Path) -> history.Cited:
         reads.append(repo)
-        return history.Cited({})
+        return _hourly(repo)
 
-    monkeypatch.setattr(stalled, "land_interval", _interval)
     monkeypatch.setattr(stalled, "cited_epochs", counted)
-    merged = _queue(tmp_path, "2026-10-17T00:00:00Z", count=3)
-    now = int(datetime(2026, 10, 17, 10, tzinfo=UTC).timestamp())
-    rows = findings(tmp_path, merged, now)
+    rows = findings(tmp_path, _queue(tmp_path, MIDNIGHT, count=3), TEN)
     assert sorted(symbol for symbol, _ in rows["a"]) == ["W1", "W2", "W3"]
     assert reads == [tmp_path / "a"]
 
@@ -254,8 +305,39 @@ def test_a_log_is_indexed_by_the_whole_lines_that_name_a_card(tmp_path: Path) ->
     assert log.epochs == {"W1": [NOW + 1, NOW], "W2": [NOW + 1], "W11": [NOW + 2]}
 
 
+def test_commits_that_land_together_are_one_landing(tmp_path: Path) -> None:
+    """nemik:W3037: three stacks of four commits, two hours apart, land every two hours.
+
+    MUTANT: by the gap between commits the interval is 1 s, and every working card is stale.
+    """
+    assert capture(["git", "init", "-q", str(tmp_path)]).returncode == 0
+    for stack in range(3):
+        for at in range(4):
+            _commit(tmp_path, NOW + stack * 2 * HOUR + at, "one\n\nWaypoint: W1")
+    log = history.cited_epochs(tmp_path)
+    assert isinstance(log, history.Cited)
+    pace = history.land_pace(log)
+    assert isinstance(pace, history.LandPace)
+    assert pace.interval == 2 * HOUR
+
+
+def test_a_commit_that_names_two_cards_is_one_commit() -> None:
+    """MUTANT: counted once a card, it would be a second landing no time after the first."""
+    both = [2 * HOUR, HOUR, 0]
+    pace = history.land_pace(history.Cited({"W1": both, "W2": both}))
+    assert isinstance(pace, history.LandPace)
+    assert pace.interval == HOUR
+
+
+def test_too_few_landings_teach_no_interval(tmp_path: Path) -> None:
+    """Two landings hold eight commits, which are not eight landings."""
+    pace = history.land_pace(_two_landings(tmp_path))
+    assert isinstance(pace, history.NoPace)
+    assert pace.landings == len(["the first", "the second"])
+
+
 def test_a_log_that_cites_no_card_was_still_read(tmp_path: Path) -> None:
-    """MUTANT: read as unread, a repo whose cards nobody cites would never be warned."""
+    """MUTANT: read as unread, the repo would be told that git gives no history."""
     assert capture(["git", "init", "-q", str(tmp_path)]).returncode == 0
     _commit(tmp_path, NOW, "no card")
     log = history.cited_epochs(tmp_path)
@@ -272,22 +354,20 @@ def test_a_directory_without_history_is_unread_and_says_so(tmp_path: Path) -> No
 
 def test_a_working_card_with_no_vector_is_named(tmp_path: Path) -> None:
     """nemik:W2211: it ranks unscored, so the round check will refuse the stack that works it."""
-    rows = stalled.unvectored(_queue(tmp_path, "2026-10-17T00:00:00Z", vector=""))
+    rows = stalled.unvectored(_queue(tmp_path, MIDNIGHT, vector=""))
     assert [sym for sym, _ in rows["a"]] == ["--"]
     assert "no vector: W1." in rows["a"][0][1]
 
 
 def test_a_working_card_with_a_vector_is_not_named(tmp_path: Path) -> None:
     """MUTANT: a check that named every working card would name this one too."""
-    assert stalled.unvectored(_queue(tmp_path, "2026-10-17T00:00:00Z")) == {}
+    assert stalled.unvectored(_queue(tmp_path, MIDNIGHT)) == {}
 
 
 def test_the_stalled_rule_does_not_speak_for_the_vector_rule(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
     """The survey runs the two apart (tests/test_survey_unchecked.py), so neither says both."""
-    monkeypatch.setattr(stalled, "land_interval", _interval)
-    monkeypatch.setattr(stalled, "cited_epochs", _uncited)
+    monkeypatch.setattr(stalled, "cited_epochs", _hourly)
     merged = _queue(tmp_path, "2026-10-17T09:59:00Z", vector="")
-    now = int(datetime(2026, 10, 17, 10, tzinfo=UTC).timestamp())
-    assert findings(tmp_path, merged, now) == {}
+    assert findings(tmp_path, merged, TEN) == {}

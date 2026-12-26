@@ -63,7 +63,7 @@ from mikemol.pathsforward.store import UnreadableStateError
 from rdflib import RDF, Graph
 from rdflib.namespace import DCTERMS
 
-from nemik import cachestore, forecast, history, tiers
+from nemik import cachestore, forecast, history, stalled, tiers
 from nemik._typing import TYPE_CHECKING
 from nemik.adapter import (
     BASE,
@@ -84,6 +84,7 @@ from nemik.realize import judged, verdicts
 from nemik.runlogs import unmigrated_at_source
 from nemik.say import say, warn
 from nemik.score import load_weights
+from nemik.shims.work_cli import in_gate
 from nemik.stackable import stackable_count
 from nemik.stackable_cli import drifted, history_cited
 from nemik.wake import read_liveness, roster
@@ -315,6 +316,10 @@ HELP = {
         "1 for a repo whose queue state could not be read (no git, or git refused): never clean."
     ),
     "nemik_ready_stale": "Ready cards untouched past how long 9 in 10 small cards take to finish.",
+    "nemik_working_stale": "Working cards that look stalled, or whose progress is invisible.",
+    "nemik_working_unjudged": (
+        "1 for a repo whose working cards no land interval could judge: never none stale."
+    ),
     "nemik_run_log_unmigrated": "Source run-log lines that predate the run-row shape, by stream.",
 }
 
@@ -942,6 +947,8 @@ def history_lines(
         out += stackable_lines(root, merged)
     if "nemik_landed_open_candidates" in wanted:
         out += candidate_lines(root, merged)
+    if set(stalled.FAMILIES) & set(wanted):
+        out += stalled.lines(root, merged, int(now.timestamp()), in_gate)
     out += git_family_lines(root, now, wanted)
     return out
 
@@ -1075,6 +1082,7 @@ HISTORY_FAMILIES = (
     "nemik_queue_dirty",
     "nemik_queue_dirty_seconds",
     "nemik_queue_dirty_unknown",
+    *stalled.FAMILIES,
 )
 REALIZABILITY = ("nemik_realizability_waypoints", "nemik_realizability_unjudged")
 GRAPH_FREE = frozenset(
