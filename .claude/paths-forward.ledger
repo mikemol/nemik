@@ -11971,3 +11971,23 @@
 2026-12-26T06:51:59Z  status W3037 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
 2026-12-26T06:52:01Z  status W1713 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
 2026-12-26T06:55:01Z  status W2947 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T07:07:08Z  status W2948 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T07:34:45Z  status W3037 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T07:34:48Z  status W1713 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T07:34:48Z  status W3162 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T07:34:48Z  status W3163 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T07:34:54Z  status W2948 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T07:36:32Z  status W3162 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T07:47:29Z  status W3162 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T07:47:33Z  status W3163 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T07:56:27Z  interrupt W3166 minted    -         "Count the functions that run under Codon, not only the modules that import: withheld.load and withheldage.problem are counted as paid and do not run"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=nemik:W1754
+2026-12-26T08:02:52Z  interrupt W3167 minted    -         "nemik-exports says a missing or unreadable withheld list in one line and exits 7, CANNOT_RUN, not 1 through a traceback"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=nemik:W1754
+2026-12-26T08:03:00Z  status W3167 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T08:06:43Z  status W1754 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T08:06:46Z  status W3162 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T08:06:49Z  status W3163 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T08:06:53Z  status W2672 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T08:06:55Z  status W2947 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T08:08:44Z  status W2954 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T08:08:48Z  interrupt W3168 minted    -         "The image replica has tested nothing since 2026-12-24: started by the lander, its git clone inherits the lander's git environment and dies in 2 s"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=nemik:W2954
+2026-12-26T08:10:14Z  status W2953 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465

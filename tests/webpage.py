@@ -30,6 +30,7 @@ from playwright.sync_api import Request as LaunchedRequest
 from playwright.sync_api import Response as LaunchedResponse
 from playwright.sync_api import sync_playwright
 
+from nemik.pdf import unbounded
 from nemik.tracker import BOOL, INT, Tree, parse_tree
 
 if TYPE_CHECKING:
@@ -142,8 +143,8 @@ def watch(page: Unbounded) -> None:
     library_watch(page)
     page.add_init_script(RECORD_FAILED)
     page.add_init_script(RECORD_PROGRESS)
-    page.set_default_timeout(0)
-    page.set_default_navigation_timeout(0)
+    # nemik:W2947: the same two calls nemik-pdf makes; the cast holds since they are all it uses
+    unbounded(cast("LaunchedPage", page))
 
 
 def wait_ready(page: Waitable, expr: str, idle_frames: int) -> None:
