@@ -34,8 +34,7 @@
   "rdflib": "reached",
   "tempfile": "reached",
   "tomllib": "reached",
-  "typing.TypedDict": "reached",
-  "zlib": "reached"
+  "typing.TypedDict": "reached"
  },
  "cachestore": {
   "hashlib": "reached",
@@ -57,8 +56,7 @@
   "rdflib": "reached",
   "tempfile": "reached",
   "tomllib": "reached",
-  "typing.TypedDict": "reached",
-  "zlib": "reached"
+  "typing.TypedDict": "reached"
  },
  "calwrite": {
   "argparse": "reached",
@@ -74,8 +72,7 @@
   "rdflib": "reached",
   "tempfile": "reached",
   "tomllib": "reached",
-  "typing.TypedDict": "reached",
-  "zlib": "reached"
+  "typing.TypedDict": "reached"
  },
  "catalog": {
   "hashlib": "reached",
@@ -97,8 +94,7 @@
   "rdflib": "reached",
   "tempfile": "reached",
   "tomllib": "reached",
-  "typing.TypedDict": "reached",
-  "zlib": "reached"
+  "typing.TypedDict": "reached"
  },
  "critical": {
   "argparse": "reached",
@@ -242,8 +238,7 @@
   "rdflib": "reached",
   "tempfile": "reached",
   "tomllib": "reached",
-  "typing.TypedDict": "reached",
-  "zlib": "reached"
+  "typing.TypedDict": "reached"
  },
  "pacing": {
   "argparse": "reached",
@@ -259,8 +254,7 @@
   "rdflib": "reached",
   "tempfile": "reached",
   "tomllib": "reached",
-  "typing.TypedDict": "reached",
-  "zlib": "reached"
+  "typing.TypedDict": "reached"
  },
  "pdf": {
   "mikemol.* (third-party)": "reached",
@@ -296,8 +290,7 @@
   "rdflib": "reached",
   "tempfile": "reached",
   "tomllib": "reached",
-  "typing.TypedDict": "reached",
-  "zlib": "reached"
+  "typing.TypedDict": "reached"
  },
  "rank": {
   "argparse": "reached",
@@ -313,8 +306,7 @@
   "rdflib": "reached",
   "tempfile": "reached",
   "tomllib": "reached",
-  "typing.TypedDict": "reached",
-  "zlib": "reached"
+  "typing.TypedDict": "reached"
  },
  "realize": {
   "hashlib": "reached",
@@ -403,19 +395,14 @@
   "zlib": "reached"
  },
  "stalled": {
-  "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
   "class decorator with arguments": "reached",
   "dataclasses.dataclass": "reached",
-  "datetime": "reached",
-  "dateutil": "reached",
   "hashlib": "reached",
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
-  "pyshacl": "reached",
   "rdflib": "reached",
-  "typing.TypedDict": "reached",
-  "zlib": "reached"
+  "typing.TypedDict": "reached"
  },
  "starved": {
   "argparse": "reached",
@@ -431,8 +418,7 @@
   "rdflib": "reached",
   "tempfile": "reached",
   "tomllib": "reached",
-  "typing.TypedDict": "reached",
-  "zlib": "reached"
+  "typing.TypedDict": "reached"
  },
  "staticserve": {
   "http.server": "reached",
@@ -458,8 +444,7 @@
   "rdflib": "reached",
   "tempfile": "reached",
   "tomllib": "reached",
-  "typing.TypedDict": "reached",
-  "zlib": "reached"
+  "typing.TypedDict": "reached"
  },
  "waitemit": {
   "argparse": "reached",
@@ -475,8 +460,7 @@
   "rdflib": "reached",
   "tempfile": "reached",
   "tomllib": "reached",
-  "typing.TypedDict": "reached",
-  "zlib": "reached"
+  "typing.TypedDict": "reached"
  },
  "waitrows": {
   "argparse": "reached",
@@ -492,8 +476,7 @@
   "rdflib": "reached",
   "tempfile": "reached",
   "tomllib": "reached",
-  "typing.TypedDict": "reached",
-  "zlib": "reached"
+  "typing.TypedDict": "reached"
  },
  "wake": {
   "bare '*,' keyword-only marker": "reached",

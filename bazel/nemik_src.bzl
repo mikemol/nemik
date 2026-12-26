@@ -81,6 +81,7 @@ NEMIK_PY = [
     "src/nemik/jsonarena.py",
     "src/nemik/jsonparse.py",
     "src/nemik/landings.py",
+    "src/nemik/landpace.py",
     "src/nemik/languish.py",
     "src/nemik/lastgood.py",
     "src/nemik/ledgersummary.py",

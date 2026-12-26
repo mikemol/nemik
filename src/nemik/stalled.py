@@ -19,10 +19,12 @@ A repo with more than ROWS_AT_MOST stale cards gets one row for them all.
 
 from datetime import datetime
 
+from mikemol.procrun.proc import capture_bytes
+
 from nemik._typing import TYPE_CHECKING
 from nemik.adapter import NEMIK, OSLC_CM
 from nemik.blocks import ref
-from nemik.history import HistoryUnread, NoPace, cited_epochs, land_pace
+from nemik.landpace import CITES, LOG_FORMAT, Cited, NoPace, epochs_in, land_pace
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -33,6 +35,41 @@ if TYPE_CHECKING:
     Asks = Callable[[Path], set[str]]  # names the cards of a repo that are in the gate
 
 FAMILIES = ("nemik_working_stale", "nemik_working_unjudged")
+
+
+class HistoryUnread:
+    """A repo whose log git could not give, which is not a repo where no commit cites a card."""
+
+    why: str
+
+    def __init__(self, why: str) -> None:
+        """Hold what stopped the read."""
+        self.why = why
+
+
+def cited_epochs(repo: Path) -> Cited | HistoryUnread:
+    """List when commits cited each card of a repo, from one read of its log (nemik:W616, W2949).
+
+    One `git log` a card cost nemik-check 321 processes and 19 s of wall time on 2026-12-25, which
+    its own CPU time did not show; one a repo costs 8 and 1.4 s.
+
+    Args:
+        repo: The repo's working directory.
+
+    Returns:
+        Cited, by symbol, from the commits whose message names one in a whole line; HistoryUnread
+        when git gave no log. No git at all is no log too: the pod's image has none (nemik:W572).
+
+    """
+    log = ["log", "-E", f"--grep=^{CITES}", f"--format={LOG_FORMAT}"]
+    try:
+        done = capture_bytes(["git", "-C", str(repo), *log])
+    except OSError as err:
+        return HistoryUnread(f"git did not start for {repo}: {err}")
+    if done.returncode != 0:
+        return HistoryUnread(f"git gave no log for {repo}")
+    return Cited(epochs_in(done.stdout.decode()))
+
 
 # A card is stale after this many land intervals without activity: one interval alone would flag
 # every card worked an hour ago in a repo that lands every twenty minutes.

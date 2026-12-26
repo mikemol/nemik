@@ -1,47 +1,71 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2026 Mike Mol
-"""nemik:W616, W617, W682: a stale working card is stalled, or its progress is invisible."""
+"""nemik:W616, W617, W682: a stale working card is stalled, or its progress is invisible.
+
+What stale means is learned from how often the repo lands (nemik.landpace), tested first.
+"""
 
 import json
+import statistics
 from datetime import UTC, datetime
 from typing import TYPE_CHECKING
 
 import pytest
 from mikemol.procrun.proc import capture
 
-from nemik import history, metrics, stalled
+from nemik import landpace, metrics, stalled
 from nemik.adapter import queue_graph
 from nemik.check import mark_gating
+from nemik.landpace import Cited, land_pace
 from nemik.stalled import FACTOR, OLDEST_SHOWN, ROWS_AT_MOST, findings, verdict
 
 if TYPE_CHECKING:
     from pathlib import Path
-    from types import ModuleType
 
     from rdflib import Graph
-
-
-def _held(module: ModuleType, name: str) -> object:
-    """Read what a module holds under a name.
-
-    Returns:
-        The object.
-
-    """
-    found: object = getattr(module, name)
-    return found
-
-
-def test_the_name_the_tests_replace_is_historys_own() -> None:
-    """The tests below replace it on nemik.stalled, so this ties that name to the real reader."""
-    assert _held(stalled, "cited_epochs") is history.cited_epochs
-
 
 HOUR = 3600
 INTERVAL = HOUR
 NOW = 1_000_000_000
 MIDNIGHT = "2026-10-17T00:00:00Z"
 TEN = int(datetime(2026, 10, 17, 10, tzinfo=UTC).timestamp())  # ten hours later
+
+
+def test_commits_that_land_together_are_one_landing() -> None:
+    """nemik:W3037: three stacks of four commits, two hours apart, land every two hours.
+
+    MUTANT: by the gap between commits the interval is 1 s, and every working card is stale.
+    """
+    times = [stack * 2 * HOUR + at for stack in range(3) for at in range(4)]
+    assert landpace.landings_of(times) == [0, 2 * HOUR, 4 * HOUR]
+    near, far = landpace.TOGETHER - 1, 2 * landpace.TOGETHER - 1
+    assert landpace.landings_of([0, near, far]) == [0, far]
+    pace = land_pace(Cited({"W1": times[::-1]}))
+    assert isinstance(pace, landpace.LandPace)
+    assert pace.interval == 2 * HOUR
+
+
+def test_a_commit_that_names_two_cards_is_one_commit() -> None:
+    """MUTANT: counted once a card, it would be a second landing no time after the first."""
+    both = [2 * HOUR, HOUR, 0]
+    pace = land_pace(Cited({"W1": both, "W2": both}))
+    assert isinstance(pace, landpace.LandPace)
+    assert pace.interval == HOUR
+
+
+def test_too_few_landings_teach_no_interval() -> None:
+    """Two landings hold eight commits, which are not eight landings."""
+    pace = land_pace(Cited({"W1": [HOUR + 3, HOUR + 2, HOUR + 1, HOUR, 3, 2, 1, 0]}))
+    assert isinstance(pace, landpace.NoPace)
+    assert pace.landings == landpace.MIN_LANDINGS - 1
+
+
+@pytest.mark.parametrize(
+    "values", [[5], [9, 1], [1, 2], [3, 1, 2], [7, 1, 5, 2], [0, 0, 7, 9, 9, 100]]
+)
+def test_the_median_is_the_standard_librarys_rounded_down(values: list[int]) -> None:
+    """It replaces int(statistics.median()), and Codon has its own, so it is held to CPython's."""
+    assert landpace.middle(values) == int(statistics.median(values))
 
 
 def test_a_fresh_card_is_ok() -> None:
@@ -101,7 +125,7 @@ def _queue(
     return queue_graph("a", path)
 
 
-def _hourly(repo: Path) -> history.Cited:
+def _hourly(repo: Path) -> Cited:
     """Answer a log of a repo that lands every hour and cites none of the cards under test.
 
     Args:
@@ -112,10 +136,10 @@ def _hourly(repo: Path) -> history.Cited:
 
     """
     del repo
-    return history.Cited({"W99": [2 * HOUR, HOUR, 0]})
+    return Cited({"W99": [2 * HOUR, HOUR, 0]})
 
 
-def _two_landings(repo: Path) -> history.Cited:
+def _two_landings(repo: Path) -> Cited:
     """Answer a log with eight commits in two landings.
 
     Args:
@@ -126,7 +150,7 @@ def _two_landings(repo: Path) -> history.Cited:
 
     """
     del repo
-    return history.Cited({"W1": [HOUR + 3, HOUR + 2, HOUR + 1, HOUR, 3, 2, 1, 0]})
+    return Cited({"W1": [HOUR + 3, HOUR + 2, HOUR + 1, HOUR, 3, 2, 1, 0]})
 
 
 def _gating_w1(repo: Path) -> set[str]:
@@ -264,7 +288,7 @@ def test_a_repos_log_is_read_once_however_many_cards_are_working(
     """nemik:W2949: a read a card was 321 processes a check, and 19 s of waiting."""
     reads: list[Path] = []
 
-    def counted(repo: Path) -> history.Cited:
+    def counted(repo: Path) -> Cited:
         reads.append(repo)
         return _hourly(repo)
 
@@ -294,62 +318,41 @@ def _commit(repo: Path, epoch: int, message: str) -> None:
 
 
 def test_a_log_is_indexed_by_the_whole_lines_that_name_a_card(tmp_path: Path) -> None:
-    """A commit counts once for each card it names; a mention inside a line names none."""
+    """The log is git's own: a commit counts once for each card it names, a mention for none."""
     assert capture(["git", "init", "-q", str(tmp_path)]).returncode == 0
     _commit(tmp_path, NOW, "one\n\nWaypoint: W1")
     _commit(tmp_path, NOW + 1, "both\n\nWaypoint: W1\nWaypoint: W2\nWaypoint: W1")
     _commit(tmp_path, NOW + 2, "a longer symbol\n\nWaypoint: W11\n\nand more text")
     _commit(tmp_path, NOW + 3, "a mention\n\nsee Waypoint: W1 above")
-    log = history.cited_epochs(tmp_path)
-    assert isinstance(log, history.Cited)
+    log = stalled.cited_epochs(tmp_path)
+    assert isinstance(log, Cited)
     assert log.epochs == {"W1": [NOW + 1, NOW], "W2": [NOW + 1], "W11": [NOW + 2]}
-
-
-def test_commits_that_land_together_are_one_landing(tmp_path: Path) -> None:
-    """nemik:W3037: three stacks of four commits, two hours apart, land every two hours.
-
-    MUTANT: by the gap between commits the interval is 1 s, and every working card is stale.
-    """
-    assert capture(["git", "init", "-q", str(tmp_path)]).returncode == 0
-    for stack in range(3):
-        for at in range(4):
-            _commit(tmp_path, NOW + stack * 2 * HOUR + at, "one\n\nWaypoint: W1")
-    log = history.cited_epochs(tmp_path)
-    assert isinstance(log, history.Cited)
-    pace = history.land_pace(log)
-    assert isinstance(pace, history.LandPace)
-    assert pace.interval == 2 * HOUR
-
-
-def test_a_commit_that_names_two_cards_is_one_commit() -> None:
-    """MUTANT: counted once a card, it would be a second landing no time after the first."""
-    both = [2 * HOUR, HOUR, 0]
-    pace = history.land_pace(history.Cited({"W1": both, "W2": both}))
-    assert isinstance(pace, history.LandPace)
-    assert pace.interval == HOUR
-
-
-def test_too_few_landings_teach_no_interval(tmp_path: Path) -> None:
-    """Two landings hold eight commits, which are not eight landings."""
-    pace = history.land_pace(_two_landings(tmp_path))
-    assert isinstance(pace, history.NoPace)
-    assert pace.landings == len(["the first", "the second"])
 
 
 def test_a_log_that_cites_no_card_was_still_read(tmp_path: Path) -> None:
     """MUTANT: read as unread, the repo would be told that git gives no history."""
     assert capture(["git", "init", "-q", str(tmp_path)]).returncode == 0
     _commit(tmp_path, NOW, "no card")
-    log = history.cited_epochs(tmp_path)
-    assert isinstance(log, history.Cited)
+    log = stalled.cited_epochs(tmp_path)
+    assert isinstance(log, Cited)
     assert log.epochs == {}
 
 
 def test_a_directory_without_history_is_unread_and_says_so(tmp_path: Path) -> None:
     """No repository is no log: never an error, and never a log that cites no card."""
-    log = history.cited_epochs(tmp_path / "absent")
-    assert isinstance(log, history.HistoryUnread)
+    log = stalled.cited_epochs(tmp_path / "absent")
+    assert isinstance(log, stalled.HistoryUnread)
     assert str(tmp_path / "absent") in log.why
+
+
+def test_a_host_without_git_is_unread_too(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """nemik:W572: the pod's image has no git, and its build must go on."""
+    monkeypatch.setenv("PATH", str(tmp_path / "empty"))
+    log = stalled.cited_epochs(tmp_path)
+    assert isinstance(log, stalled.HistoryUnread)
+    assert "git did not start" in log.why
 
 
 def test_a_working_card_with_no_vector_is_named(tmp_path: Path) -> None:

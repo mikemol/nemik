@@ -17,7 +17,7 @@ import pytest
 
 from nemik import serve
 from nemik.check import survey
-from nemik.history import Cited
+from nemik.landpace import Cited
 
 PACKAGE = Path(str(files("nemik")))
 ROW = 3  # (repo, graph, findings)
