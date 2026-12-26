@@ -230,3 +230,43 @@ class Rat:
         if self.denominator == Num(1):
             return str(self.numerator)
         return str(self.numerator) + "/" + str(self.denominator)
+
+
+def _count(digits: str) -> int:
+    # The number a run of digits is; a sign is not a digit
+    if not digits.isdecimal():
+        msg = "not a whole number: " + repr(digits)
+        raise ValueError(msg)
+    return int(digits)
+
+
+def _whole(digits: str) -> int:
+    # The number a run of digits is, with a sign before it or without one
+    if digits[:1] in {"-", "+"}:
+        return _count(digits[1:]) * (-1 if digits[:1] == "-" else 1)
+    return _count(digits)
+
+
+def read(text: str) -> Rat:
+    """Read a number as it is written, exactly: `0.02` is 1/50, never the nearest float.
+
+    nemik:W1899: fractions.Fraction(text) read the weights of rank-weights.toml. The forms are a
+    decimal, with an exponent or without one, and `a/b`. Any other text is a ValueError and `a/0`
+    a ZeroDivisionError, as they were from Fraction.
+
+    Args:
+        text: The number's text.
+
+    Returns:
+        The number.
+
+    """
+    top, slash, bottom = text.partition("/")
+    if slash:
+        return Rat(_whole(top), _count(bottom))
+    mantissa, marked, power = text.replace("E", "e").partition("e")
+    whole, _, part = mantissa.partition(".")
+    value = _whole(whole + part)
+    places = len(part) - (_whole(power) if marked else 0)
+    scale = int("1" + "0" * abs(places))
+    return Rat(value, scale) if places > 0 else Rat(value * scale)

@@ -16,7 +16,6 @@ import sys
 import tempfile
 import tomllib
 from dataclasses import dataclass
-from fractions import Fraction
 from pathlib import Path
 from typing import NamedTuple, TypedDict
 
@@ -76,15 +75,15 @@ if TYPE_CHECKING:
 OBJECTIVES = ("operator", "band", "weight", "tier", "gate")
 
 
-def _parsed(value: str | float) -> Rat:
-    """Read a declared weight exactly (nemik:W2785: fractions parses it, Rat holds it).
+def _parsed(value: float) -> Rat:
+    """Hold a weight that was loaded as a float at that float's own value (nemik:W1884).
 
     Returns:
         the value as a Rat.
 
     """
-    exact = Fraction(value)
-    return Rat(exact.numerator, exact.denominator)
+    numerator, denominator = value.as_integer_ratio()
+    return Rat(numerator, denominator)
 
 
 def load_tiers(text: str | None = None) -> dict[str, str]:

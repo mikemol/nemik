@@ -14,14 +14,13 @@ only after this audit (W241).
 from __future__ import annotations
 
 from dataclasses import dataclass
-from fractions import Fraction
 from typing import NamedTuple
 
 from rdflib.namespace import PROV
 
 from nemik._typing import TYPE_CHECKING
 from nemik.adapter import NEMIK, OSLC_CM
-from nemik.exact import Rat
+from nemik.exact import Rat, read
 from nemik.flow import Flow, solve
 from nemik.index import downstream_weight, open_card, ref_of, repo_of, successors
 from nemik.packaged import files
@@ -64,17 +63,6 @@ class MemoAudits:
     def __exit__(self, *args: object) -> None:
         """Put back what the enclosing block had, an empty table or none."""
         _MEMO[0] = self.outer
-
-
-def _parsed(value: str | float) -> Rat:
-    """Read a declared weight exactly (nemik:W2785: fractions parses it, Rat holds it).
-
-    Returns:
-        the value as a Rat.
-
-    """
-    exact = Fraction(value)
-    return Rat(exact.numerator, exact.denominator)
 
 
 def memo_audits() -> MemoAudits:
@@ -530,7 +518,7 @@ def table_weights(name: str, text: str | None = None) -> dict[str, Rat]:
         text = files("nemik.data").joinpath("rank-weights.toml").read_text()
     parsed: object = loads_toml(text)
     entries = table(table(parsed).get(name))
-    return {str(gate): _parsed(str(w)) for gate, w in entries.items()}
+    return {str(gate): read(str(w)) for gate, w in entries.items()}
 
 
 def load_gate_weights(text: str | None = None) -> dict[str, Rat]:
