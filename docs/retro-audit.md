@@ -60,8 +60,13 @@ A retro is a separate list, `retros`, beside `waypoints` in the queue document; 
 names are snake_case like the cards' (`blocked_on`), and the adapter maps each to the vocabulary's camelCase property:
 
 - a retro: `id`, `card` (the cite reviewed), `trigger`, `root`, `contributing` (list), `precommit`, `frozen_timeline`
-  (the hash), `delta`, `sustain` (list), `enforcement_layer` (memory, instructions, trigger, hook or gate), `recurring`
-  and `one_off` (booleans), `findings`, `handoff`.
+  (a stack key, a commit or a hash), `delta`, `sustain` (list), `enforcement_layer` (memory, instructions, trigger, hook
+  or gate), `recurring` and `one_off` (booleans), `one_off_reason` (a text), `retired_by`, `findings`, `handoff`.
+- `retired_by` (nemik:W3146, host ruling 2026-12-25) is for a retro that supersedes another whose failure a ruling ended:
+  the cite of the ruling's card (`W<n>` or `<repo>:W<n>`), or the `urn:claude:transcript:` id of a record that a card's
+  warrant carries. It stands in place of `enforcement_layer`, and `recurring` is then false. nemik checks that the card
+  or the record exists, not that it rules on this failure: that stays the judgement of who writes the retro, and of its
+  review.
 - a finding: `finding_card` (a cite) with `finding_owner`, `due` and `finding_witness`, or `certify_change` alone.
 - a handoff: `instrument`, `channel`, `operator` (`self` or `other`).
 - the link back: the action card carries `caused_by: <retro id>`, so it is checkable from either side. A finding's card

@@ -672,11 +672,31 @@ def _queue_graph(repo: str, state_path: Path, known: frozenset[str]) -> Graph:
     return g
 
 
+# how mtools' writer names a transcript record in a card's warrant
+TRANSCRIPT_URN = "urn:claude:transcript:"
+
+
+def _ruling_cited(repo: str, cite: str) -> URIRef | Literal:
+    """Give the node a retro's `retired_by` names (nemik:W3146).
+
+    Returns:
+        The waypoint of a `W<n>` or `<repo>:W<n>`, the record of a transcript URN (a card's warrant
+        carries the same IRI), or the text as a literal, which no shape reads as a ruling.
+
+    """
+    if model.is_reference(cite):
+        return reference_uri(repo, cite)
+    if cite.startswith(TRANSCRIPT_URN) and " " not in cite:
+        return URIRef(cite)
+    return Literal(cite)
+
+
 def _add_retros(g: Graph, repo: str, retros: object) -> None:
     """Add the queue's scaffold-form retros as the nodes the retro shapes judge (nemik:W982).
 
     nemik.retroingest reads the retros list into text tuples; a predicate `a` is rdf:type, an
-    object that is a node becomes a urn:nemik: reference and any other object a literal. The
+    object that is a node becomes a urn:nemik: reference, the ruling a retro is retired by becomes
+    the node it cites (nemik:W3146), and any other object a literal. The
     nodes live under the repo (`urn:nemik:<repo>/retro/<id>`) because nemik.check files a finding
     under the first path segment of its focus node: one under `retro/...` would be filed under a
     repo called "retro" and reported nowhere. The shapes had only ever run on fixtures, so a real
@@ -688,6 +708,8 @@ def _add_retros(g: Graph, repo: str, retros: object) -> None:
             g.add((node, RDF.type, URIRef(f"{NEMIK}{obj}")))
         elif is_node:
             g.add((node, URIRef(f"{NEMIK}{predicate}"), URIRef(f"{BASE}{repo}/{obj}")))
+        elif predicate == "retiredBy":
+            g.add((node, NEMIK.retiredBy, _ruling_cited(repo, obj)))
         else:
             g.add((node, URIRef(f"{NEMIK}{predicate}"), Literal(obj)))
 

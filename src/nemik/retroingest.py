@@ -4,8 +4,9 @@
 
 A queue document carries a `retros` list beside `waypoints` (the record form settled with mtools in
 docs/retro-audit.md): id, card, trigger, root, contributing, precommit, frozen_timeline, delta,
-sustain, enforcement_layer, recurring, one_off, findings (finding_card, finding_owner, due,
-finding_witness, certify_change) and handoff (instrument, channel, operator). This reads one into
+sustain, enforcement_layer, recurring, one_off, one_off_reason, retired_by, findings (finding_card,
+finding_owner, due, finding_witness, certify_change) and handoff (instrument, channel, operator).
+This reads one into
 `(subject, predicate, object, is_node)` tuples of text: nemik.adapter turns them into rdflib
 terms, so this stays pure (builtin types only, no import but nemik.tomlview) and the Codon census
 compiles it.
@@ -34,6 +35,9 @@ TEXT_FIELDS = [
     ("frozen_timeline", "frozenTimeline"),
     ("enforcement_layer", "enforcementLayer"),
     ("delta", "delta"),
+    ("one_off_reason", "oneOffReason"),
+    # a citation, which nemik.adapter turns into the node it names (nemik:W3146)
+    ("retired_by", "retiredBy"),
 ]
 LIST_FIELDS = [("contributing", "contributing"), ("sustain", "sustain")]
 FLAG_FIELDS = [("recurring", "recurring"), ("one_off", "oneOff")]

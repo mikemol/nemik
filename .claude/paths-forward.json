@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project_root": "/home/mikemol/github/nemik",
-  "counter": 3158,
+  "counter": 3160,
   "waypoints": [
     {
       "symbol": "W1",
@@ -63679,9 +63679,7 @@
       "symbol": "W2534",
       "title": "A pure predicate names the cards worked with no G0, from the ledger rows and the cards' evidence, tested on a planted ledger",
       "status": "landed",
-      "enables": [
-        "W2450"
-      ],
+      "enables": [],
       "touches": [
         "file:src/nemik/g0rows.py!w",
         "file:tests/test_card_g0.py!w"
@@ -70623,25 +70621,6 @@
       "completed": null
     },
     {
-      "symbol": "W2841",
-      "title": "Release the four file claims a dropped card W924 still holds as claude-nemik (BUILD.bazel, shardselect, conftest, test_shard_select) or name the mode",
-      "status": "blocked",
-      "enables": [],
-      "touches": [],
-      "blocked_on": [
-        "mtools:W3582"
-      ],
-      "blocked_kind": "agent",
-      "next_bounded_step": "Read W924's claims through the writer first (--show W924, --scan-literal on each of the four paths), record in evidence that they are the four MOVED lines of tick-open, then release or renew each claim; witness is the next tick-close printing no LAPSED W924 row. Do not run nemik-inbound for this",
-      "evidence": "2026-12-11T05:50:19Z: 2026-12-11 READ through the writer: --show W924 prints only the residue row (dropped 2026-10-23T20:57:31Z, reason: flat positional sharding superseded by W925); it prints no claims. The writer's --help lists no mode that releases or renews a file claim, so the release path is still unnamed: the four LAPSED W924 rows (BUILD.bazel, tools/shardselect.py, tests/conftest.py, tests/test_shard_select.py, holder claude-nemik, base 67eb4a88) match the four MOVED lines in the tick-open output. Next: read the writer's source for who writes the file-claim rows and which verb clears them; if none, that missing mode is the work, carded for mtools. | 2026-12-11T05:58:12Z: G0 2026-12-11T05:58:12Z: [NO-PACE-STAMP] 2026-12-11T05:58Z: [NO-PACE-STAMP] Read-only: read the writer source for who writes file-claim rows (LAPSED W924, MOVED lines) and which verb clears them. Sensor: the evidence note naming the verb or the absent mode. First reading (unmeasured): no verb exists and the missing mode is mtools' to build. Outcomes: (a) a verb is found, so run it and expect the next tick-close to print no LAPSED W924 row. (b) none, so card the mode for mtools. Gate W2602 inflight at 05:58Z (about 100 min in; prior long gates 103 and 113 min): expect a verdict by about 06:15Z, liveness reading by the pgrep build-event-file recipe at 06:10Z if none. | 2026-12-11T05:59:23Z: 2026-12-11T06:05Z READ of the installed writer (pin 85cf5096, mikemol/pathsforward/cli.py and lease.py): leases are released only by --update SYMBOL --status X with X not working (cli.py line 1617 calls lease.release). --drop calls dropto.release (line 2731), which removes blocked-on edges, not leases. W924 was dropped on 2026-10-23 while it held its four leases, so they were never released: tick-open's _tend_leases (line 1957) renews them for holder claude-nemik each tick (the four MOVED lines) and --check prints LAPSED (line 1633) because the record stays until its waypoint leaves working, and a residue card cannot take --update. So no verb clears them: outcome (b) of the G0. The missing mode is minted as W2847 (drop must release the card's leases). Not tried: a hand edit of the state file, which is refused. | 2026-12-17T01:05:35Z: 2026-12-16: mtools:W3514 releases leases only at drop time, so W924's four old leases stay. Asked mtools by message for a verb that releases the leases of a card already in residue. | 2026-12-17T07:10:32Z: 2026-12-17 nudge for mtools:W3582: not re-sent, mtools was already asked by message for a verb that releases a residue card's leases, and the card waits on their queue edge",
-      "issued_at": "2026-12-11T01:04:40Z",
-      "minted_during": "interrupt",
-      "caused_by": "W2839",
-      "last_worked": "2026-12-17T15:33:40Z",
-      "ticks_blocked": 8,
-      "completed": null
-    },
-    {
       "symbol": "W2842",
       "title": "The codon census prints its current per-module texts against codon-baseline.json without writing, so a text refresh stack has a measured K",
       "status": "blocked",
@@ -70705,7 +70684,7 @@
       "title": "mtools writer: --drop of a card holding file leases must release them, so a dropped W924 stops printing LAPSED and MOVED each tick",
       "status": "done",
       "enables": [
-        "W2841"
+        "W2903"
       ],
       "touches": [],
       "blocked_on": [],
@@ -71453,11 +71432,11 @@
       ],
       "blocked_kind": "agent",
       "next_bounded_step": "When mtools:W4443 lands: replace bazel/venv.bzl with a bazel_dep on mikemol_rules_py and a git_override at the landed sha, strip_prefix rules_py. Read the landing gate's and the next repin's SymlinkTree count and wall",
-      "evidence": "2026-12-24T12:05:36Z: 2026-12-24 MEASURED again on W3089's gate, 0720e769: 633 link trees, 3761 s of 4279 s wall with one being built. A tree holds 8620 links (test_say's runfiles manifest), 6351 of them .venv's, so a change to .venv's file list relinks about 5.5 million files. A gate that leaves the list alone rebuilds 7 trees. So the cost falls on repins and on any new or renamed module in src/nemik, which .venv also holds. NOT KNOWN: whether bazel's sandbox stages a directory artifact as one link or as its files, which decides if this helps. | 2026-12-24T12:11:37Z: 2026-12-24 HOST: this goes ahead of the repins it speeds up, and is a resource fix too. CUT at refs/wip/w2884, on 97fd7a62: site-packages is one directory artifact, filled by one copy action, and nemik's own source stays a link per file in .venv/src through a .pth. The rule's shell text was run by hand on real files, and both kinds import. EXPERIMENT: six targets, four arms in one fresh output base: before, before with one wheel fewer as a stand-in for a repin, after, after with one wheel fewer. refs/wip/w2884-before-repin and refs/wip/w2884-after-repin are probes and must never land. EXPECTED: about 6350 fewer links a tree, and no link tree rebuilt in the last arm. FAILED if the sandbox stages the directory file by file and the tests get slower. It would also clear the stale dist-info of W3108. | 2026-12-24T12:35:00Z: 2026-12-24 The cut, refs/wip/w2884 612befbc28456ff06fc17da56e5eadd901eadb9c, is with the host for review and a slot word. | 2026-12-24T12:37:43Z: 2026-12-24 HOST RULE: one bazel base per repo, for every run. REVISED PLAN sent: the four arms run in the gate worktree, so in nemik's own base, under the gate's lock and with its --inject_repository flag, and the worktree returns to HEAD after. The two probe refs are deleted once the counts are here. This session's run 1s had each made their own base. The worktrees of W3089, W3091 and W2524 are removed: their contents equalled the landed review refs, compared by tree. | 2026-12-24T13:16:18Z: 2026-12-24 HOST SLOT WORD for the four arms. Guards: no bazel, in-gate empty for mtools, luthen-observability and nemik, the three refs as sent. Started detached, log .nemik-stacks/w2884-run.log. | 2026-12-24T13:20:07Z: 2026-12-24 EXPERIMENT RUN, four arms, all 6 of 6 tests pass in each. LINKS on disk per target: before 8621, before with one wheel fewer 8614, after 2546, after with one wheel fewer 2546. LINK TREES rebuilt: 6, 6, 6, 0. SymlinkTree mean wall: 46.6 s, 0.6 s, 1.2 s, none. TestRunner mean wall: 2.9, 2.9, 2.7, 2.5 s, so the sandbox did not make the tests slower. The new copy action: 30.1 s in arm 3, 16.4 s in arm 4. WHOLE RUN wall: 98, 7, 35, 20 s. BuildBuddy 474a9e4a, ca3ef64d, aaac9903, e6326f60. SHOWN: 70 percent fewer links, and a changed wheel rebuilds no link tree. NOT SHOWN: the time saved in a gate. The stand-in repin changed 7 links a tree and relinked in 0.6 s, where W3089 took 131 s a tree over 633, and for six targets the copy costs more than it saves. The wall time of arm 1 against arm 2, 46.6 s and 0.6 s for the same trees, says the cost is mostly in trees that are cold on disk. The worktree is back at 47bc465e. | 2026-12-24T13:23:39Z: 2026-12-24 HOST: landing is the measurement, on three conditions. (1) The change goes into mtools' source, asked by message. FOUND: mtools moved the rule to rules_py/venv.bzl in its mikemol_rules_py module, nemik holds an old copy with two edits of its own, and mikemol-repin moves wheels only, so the route to nemik is an open question. (2) One copy process: BUILT at refs/wip/w2884 b414f514, run by hand over the real 6294 files in 8.25 s cold and 1.14 s warm, every file and exec bit equal. Its wall under bazel is still owed. (3) THE MEASUREMENT, named before landing: from bazel's profile, the count and wall of SymlinkTree in the landing gate and in the next repin's gate, sent as series with the telemetry skill. EXPECTED: the landing rebuilds every tree once, the next repin rebuilds 0. If the repin rebuilds them, the design is refuted: card it and revert the rule. | 2026-12-24T14:45:03Z: 2026-12-24 mtools claims it as mtools:W4443, as its own reviewed cut, not built. THE ROUTE, from mtools: the module was written to be taken by git_override at a commit, untried from here. Until it lands nemik keeps its own copy, and W2137's edit must be in mtools' version first.",
+      "evidence": "2026-12-24T12:05:36Z: 2026-12-24 MEASURED again on W3089's gate, 0720e769: 633 link trees, 3761 s of 4279 s wall with one being built. A tree holds 8620 links (test_say's runfiles manifest), 6351 of them .venv's, so a change to .venv's file list relinks about 5.5 million files. A gate that leaves the list alone rebuilds 7 trees. So the cost falls on repins and on any new or renamed module in src/nemik, which .venv also holds. NOT KNOWN: whether bazel's sandbox stages a directory artifact as one link or as its files, which decides if this helps. | 2026-12-24T12:11:37Z: 2026-12-24 HOST: this goes ahead of the repins it speeds up, and is a resource fix too. CUT at refs/wip/w2884, on 97fd7a62: site-packages is one directory artifact, filled by one copy action, and nemik's own source stays a link per file in .venv/src through a .pth. The rule's shell text was run by hand on real files, and both kinds import. EXPERIMENT: six targets, four arms in one fresh output base: before, before with one wheel fewer as a stand-in for a repin, after, after with one wheel fewer. refs/wip/w2884-before-repin and refs/wip/w2884-after-repin are probes and must never land. EXPECTED: about 6350 fewer links a tree, and no link tree rebuilt in the last arm. FAILED if the sandbox stages the directory file by file and the tests get slower. It would also clear the stale dist-info of W3108. | 2026-12-24T12:35:00Z: 2026-12-24 The cut, refs/wip/w2884 612befbc28456ff06fc17da56e5eadd901eadb9c, is with the host for review and a slot word. | 2026-12-24T12:37:43Z: 2026-12-24 HOST RULE: one bazel base per repo, for every run. REVISED PLAN sent: the four arms run in the gate worktree, so in nemik's own base, under the gate's lock and with its --inject_repository flag, and the worktree returns to HEAD after. The two probe refs are deleted once the counts are here. This session's run 1s had each made their own base. The worktrees of W3089, W3091 and W2524 are removed: their contents equalled the landed review refs, compared by tree. | 2026-12-24T13:16:18Z: 2026-12-24 HOST SLOT WORD for the four arms. Guards: no bazel, in-gate empty for mtools, luthen-observability and nemik, the three refs as sent. Started detached, log .nemik-stacks/w2884-run.log. | 2026-12-24T13:20:07Z: 2026-12-24 EXPERIMENT RUN, four arms, all 6 of 6 tests pass in each. LINKS on disk per target: before 8621, before with one wheel fewer 8614, after 2546, after with one wheel fewer 2546. LINK TREES rebuilt: 6, 6, 6, 0. SymlinkTree mean wall: 46.6 s, 0.6 s, 1.2 s, none. TestRunner mean wall: 2.9, 2.9, 2.7, 2.5 s, so the sandbox did not make the tests slower. The new copy action: 30.1 s in arm 3, 16.4 s in arm 4. WHOLE RUN wall: 98, 7, 35, 20 s. BuildBuddy 474a9e4a, ca3ef64d, aaac9903, e6326f60. SHOWN: 70 percent fewer links, and a changed wheel rebuilds no link tree. NOT SHOWN: the time saved in a gate. The stand-in repin changed 7 links a tree and relinked in 0.6 s, where W3089 took 131 s a tree over 633, and for six targets the copy costs more than it saves. The wall time of arm 1 against arm 2, 46.6 s and 0.6 s for the same trees, says the cost is mostly in trees that are cold on disk. The worktree is back at 47bc465e. | 2026-12-24T13:23:39Z: 2026-12-24 HOST: landing is the measurement, on three conditions. (1) The change goes into mtools' source, asked by message. FOUND: mtools moved the rule to rules_py/venv.bzl in its mikemol_rules_py module, nemik holds an old copy with two edits of its own, and mikemol-repin moves wheels only, so the route to nemik is an open question. (2) One copy process: BUILT at refs/wip/w2884 b414f514, run by hand over the real 6294 files in 8.25 s cold and 1.14 s warm, every file and exec bit equal. Its wall under bazel is still owed. (3) THE MEASUREMENT, named before landing: from bazel's profile, the count and wall of SymlinkTree in the landing gate and in the next repin's gate, sent as series with the telemetry skill. EXPECTED: the landing rebuilds every tree once, the next repin rebuilds 0. If the repin rebuilds them, the design is refuted: card it and revert the rule. | 2026-12-24T14:45:03Z: 2026-12-24 mtools claims it as mtools:W4443, as its own reviewed cut, not built. THE ROUTE, from mtools: the module was written to be taken by git_override at a commit, untried from here. Until it lands nemik keeps its own copy, and W2137's edit must be in mtools' version first. | 2026-12-25T23:29:08Z: 2026-12-25 MEASURED A THIRD TIME, on W3145's gate, the next repin, 8c229d73, from bazel's profile: 636 link trees, 85565 slot-seconds in 'Create symlink tree in-process', mean 134.5 s and longest 300 s a tree, against 19326 slot-seconds for every process it ran. All 24 slots were taken from start to end; tests ran in earnest only in the last 15 minutes. Wall 4477 s; next4-r2's gate, with the same 636 tests executed and no wheel changed, took 1585 s. So a repin costs about 48 minutes more. Its run 1, 708c6acc: 99 trees at 141 s each, the same rate. A median test's manifest has 8623 entries: .venv 73 percent, the python toolchain 22; in site-packages mypy 1102, numpy 902 and tzdata 627 per test, the most. PEERS: the host's CPUs were 75 to 85 percent busy during the trees while bazel itself used 0.2 of a CPU, so others loaded the host; whether that slowed the links is not shown. Refusing a gate at submit for a busy host would not have caught this.",
       "issued_at": "2026-12-12T01:32:24Z",
       "minted_during": "interrupt",
       "caused_by": "github:W418",
-      "last_worked": "2026-12-24T14:45:03Z",
+      "last_worked": "2026-12-25T23:29:08Z",
       "ticks_blocked": 0,
       "completed": null,
       "manifest": [
@@ -71813,11 +71792,11 @@
       ],
       "blocked_kind": "agent",
       "next_bounded_step": "After mtools:W3609 lands, repin, run one --lock and confirm the four W924 LAPSED lines are gone",
-      "evidence": "2026-12-17T14:04:11Z: 2026-12-17: the pinned writer releases leases only on a status change (cli.py _lease_for_status), so a residue card's leases stay. Asked mtools for a release mode | 2026-12-17T14:08:00Z: 2026-12-17: mtools answered: card mtools:W3609, fix drafted on review/W3609-release-leases eb5e0006b, not reviewed or landed. --drop will release leases and --lock will release leases of cards no longer in the queue",
+      "evidence": "2026-12-17T14:04:11Z: 2026-12-17: the pinned writer releases leases only on a status change (cli.py _lease_for_status), so a residue card's leases stay. Asked mtools for a release mode | 2026-12-17T14:08:00Z: 2026-12-17: mtools answered: card mtools:W3609, fix drafted on review/W3609-release-leases eb5e0006b, not reviewed or landed. --drop will release leases and --lock will release leases of cards no longer in the queue | 2026-12-25T22:09:53Z: 2026-12-25 READ AGAIN for W2935 and W2841, which ask the same and are dropped onto this card: --drop releases a card's leases since mtools 3e840eee, and the installed writer has it, but nothing releases the leases of a card already in residue, and at mtools 2fd3e2d2 --lock does not either. The four LAPSED W924 lines still print. The fix is mtools:W3609, whose ref must be recut on its main without the part that landed.",
       "issued_at": "2026-12-12T18:11:21Z",
       "minted_during": "interrupt",
       "caused_by": "nemik:W2901",
-      "last_worked": "2026-12-17T15:33:40Z",
+      "last_worked": "2026-12-25T22:09:53Z",
       "ticks_blocked": 8,
       "completed": null
     },
@@ -72441,23 +72420,6 @@
       "completed": "20261217T184933Z"
     },
     {
-      "symbol": "W2935",
-      "title": "Release the four lapsed file leases of dropped W924: --update refuses residue, so no verb frees them and each close prints them",
-      "status": "ready",
-      "enables": [],
-      "touches": [],
-      "blocked_on": [],
-      "blocked_kind": null,
-      "next_bounded_step": "read the writer's lease code in the installed mikemol.pathsforward for a release verb on a residue symbol; if none, ask mtools for one citing this card",
-      "evidence": "",
-      "issued_at": "2026-12-13T23:33:35Z",
-      "minted_during": "interrupt",
-      "caused_by": "W924",
-      "last_worked": "2026-12-17T15:33:40Z",
-      "ticks_blocked": 0,
-      "completed": null
-    },
-    {
       "symbol": "W2936",
       "title": "W2646a: name the balance ratio r for an out-of-spec deviation, cite gcalc laws.py no-wall, state orientation as the side of 1",
       "status": "done",
@@ -72640,44 +72602,6 @@
       "last_worked": "2026-12-25T14:59:53Z",
       "ticks_blocked": 0,
       "completed": "20261225T145953Z"
-    },
-    {
-      "symbol": "W2944",
-      "title": "nemik-witnesses gains a logs observer: input.logsql[query] returns the hit count from VictoriaLogs, for luthen-observability:W3785",
-      "status": "ready",
-      "enables": [],
-      "touches": [],
-      "blocked_on": [],
-      "blocked_kind": null,
-      "next_bounded_step": "After W2870 lands, rebase refs/wip/w2944 onto main and submit with a ratchet rider by the pace read.",
-      "evidence": "2026-12-14T01:44:25Z: 2026-12-14: asked by luthen-observability (message about 02:00Z, their W3785): witnesses need 'this unit logged Starting after that unit logged Finished', which only the journal in VictoriaLogs shows; nemik-witnesses has observers pid, file, git_ref, alert, promql, apply and commit_queue, no logs one. Proposed shape: input.logsql[query] returns the hit count of a LogsQL query over a window, read through luthen's endpoint resolution (endpoints_query by name, not a hand-typed port). Open design points before building: how the window is declared, how a before/after order of two log lines is expressed as a count, and whether a Rego query over the count is enough. Read the witnesses module's existing observer for promql as the pattern first. | 2026-12-14T01:57:36Z: 2026-12-14 design read from src/nemik/witnesses.py on main. OBSERVERS (line 370) maps a name to a function taking a key string and returning a Fact or None. _promql (line 334) calls _get with NEMIK_VM_URL, /api/v1/query and the query, and returns values plus an empty flag, None when unobservable. A logs observer follows the same shape: _logsql(key) calls _get with NEMIK_VLOGS_URL, /select/logsql/query, the query and limit 1, and returns count, latest_ns (the newest hit's _time as integer ns) and an empty flag, None when unobservable. ORDER ANSWER: the order of two log lines is a comparison of two observed keys in Rego, not a combined query: latest_ns of the Starting key greater than latest_ns of the Finished key. So no new query syntax, and the window rides in the LogsQL itself (_time:5m). The count comes from a stats count() form. The endpoint resolves like the other observers (env var, then luthen endpoints_query by name). Needs: the observer, its OBSERVERS entry, a test with a stub server in the style of the promql tests, and the SKILL.md and docs lines for input.logsql. It is not a command, so the five registries do not apply. | 2026-12-14T01:58:31Z: 2026-12-14 fact-reference scan read: witnesses.py line 500 builds the promql fact only for a promql-language witness, and Rego references are collected by the observer-name scan beside it, so a logsql observer needs an OBSERVERS entry (line 375), a _logsql beside _promql (line 334), a lang branch near line 479 and 500 only if logsql gets its own witness-lang, and a test beside test_alert_and_promql_witnesses (tests/test_witnesses.py line 185) that stubs _get. | 2026-12-14T02:30:55Z: G0 2026-12-14T02:30:55Z: [NO-PACE-STAMP] advance W2944: in a scratch worktree off main add _logsql beside _promql in nemik.witnesses with its OBSERVERS entry and a stubbed-_get test beside test_alert_and_promql_witnesses, pin to refs/wip/w2944; sensor: edit hook clean on each write, no bazel while the W2870 stack gates (standing 20); expect three edits, count and latest_ns facts, K unmeasured for ruff and mypy; the W2870 landing sequence runs first if bzh3gjvgr prints COMMITTED. | 2026-12-14T02:32:35Z: 2026-12-14 built in .nemik-w2944-wt, pinned refs/wip/w2944 = 3a0e162d (parent 218bba4d): src/nemik/witnesses.py gains _rfc3339_ns and _logsql (reads NEMIK_VLOGS_URL, asks /select/logsql/query for the key plus a stats count() as n, max(_time) as latest, returns count, latest_ns and empty, None when the endpoint is unset or unreadable) and an OBSERVERS entry logsql; tests/test_witnesses.py has _serve set NEMIK_VLOGS_URL, a stubbed LogsQL route, a test of count, empty and the order of two keys by latest_ns, and a test that an unset endpoint is undefined. Edit hook clean on every write after two corrections (Body is a TypedDict, so the row is cast to dict[str, str]; a long line was reflowed). NOT verified: that VictoriaLogs answers a stats pipe with one JSON line carrying n and latest as these names, which the stub assumes and a live read from luthen's logs endpoint would settle (ask luthen for one sample line of such a query); not run under bazel (the gate is held by bzh3gjvgr); Codon census and ruff and mypy K unmeasured. | 2026-12-14T02:34:50Z: 2026-12-14 luthen's real VictoriaLogs lines (read-only, query shape filter | stats count() as n, max(_time) as latest): hits give n as a string and latest as RFC3339 UTC with Z and six fraction digits; no hits give n 0 with NO latest field. The built _logsql already reads latest only when count is nonzero and accepts one to nine fraction digits, so it matches; the stub's zero row wrongly carried an empty latest, so the test now answers a no-hit key with the bare n 0 row and the starting key with a six-digit time. refs/wip/w2944 moved to f4ec2af3 (parent 218bba4d). Still unverified: a GET (luthen sent a POST form via checks.vlogs_query, and my _read issues a GET, which VictoriaLogs documents for this path but nobody here has run), and the Codon census, ruff and mypy K, and bazel. | 2026-12-14T02:58:26Z: 2026-12-14 GET settled by luthen (read-only, same path): GET /select/logsql/query?query=<url-encoded LogsQL> returns 200 with the same shapes as POST: hits {n:156816, latest:2026-12-14T02:57:48.286453Z}, no hits {n:0} with no latest field. _logsql issues a GET with urlencode, so it matches. Remaining unverified for refs/wip/w2944 (f4ec2af3): bazel run, the Codon census, ruff and mypy K.",
-      "issued_at": "2026-12-14T01:44:20Z",
-      "minted_during": "tick",
-      "caused_by": "luthen-observability:W3785",
-      "last_worked": "2026-12-17T15:33:40Z",
-      "ticks_blocked": 0,
-      "completed": null
-    },
-    {
-      "symbol": "W2945",
-      "title": "waitemit.py switches onto nemik.endpointurl and nemik.otlpshapes, leaving mikemol.otlp and mikemol.endpoints",
-      "status": "ready",
-      "enables": [],
-      "touches": [],
-      "blocked_on": [],
-      "blocked_kind": null,
-      "next_bounded_step": "",
-      "evidence": "",
-      "issued_at": "2026-12-14T04:46:04Z",
-      "minted_during": "interrupt",
-      "caused_by": "W1949",
-      "last_worked": "2026-12-17T15:33:40Z",
-      "ticks_blocked": 0,
-      "manifest": [
-        "src/nemik/waitemit.py"
-      ],
-      "size_class": "small",
-      "completed": null
     },
     {
       "symbol": "W2946",
@@ -72878,7 +72802,7 @@
     {
       "symbol": "W2957",
       "title": "Publish the cross-repo wait SLO as three gauges with no repo label (learned target age in seconds, -1 when unlearnable, open cross-repo waits, open waits past the target): build the (age, answered) rows from card events in the publish pass",
-      "status": "ready",
+      "status": "working",
       "enables": [
         "luthen-observability:W2850"
       ],
@@ -72887,18 +72811,18 @@
       ],
       "blocked_on": [],
       "blocked_kind": null,
-      "next_bounded_step": "After W3141 lands and luthen has named the learned gauge: move the gauges from serve.wait_board to waitemit as Samples, with no -1: target and late left out when nothing is learned. Keep waitslo's events, rows and tests from refs/review/w2957",
-      "evidence": "2026-12-14T07:47:03Z: 2026-12-14: luthen-observability asked (message, for its luthen-observability:W2850) for three gauges, no repo label: the learned target age in seconds (-1 when unlearnable), the number of open cross-repo waits, and how many of them are older than the target. Read at main 66dc89d9: nemik.waitslo holds target_age(rows, budget) and burn(rows, target, budget) over (age, answered) rows and has no caller. The row builder is NOT in the repo: W700's measurement paired each cross-repo cite's first appearance with its disappearance in a scratch script (wait_ages.py), from nemik-history events. So this card is the row builder plus the three lines in the metrics file. Cost risk: nemik-history over all repos is the kind of read that makes nemik-check take 64 s (W2756), so the builder should reuse what the publish pass already has loaded, and not run its own history read. W700's own open item (the gauge) is this card; W700 stays blocked on W2393 for the band. | 2026-12-14T12:58:03Z: G0 2026-12-14T12:58:03Z: [NO-PACE-STAMP] Tick advances W2957: write the (age, answered) row builder over card events as a pure function in src/nemik/waitslo.py plus the three gauge lines and tests/test_waitslo.py, in a NEW worktree on refs/wip/w2957. Sensor: edit hook and mikemol-pycheck --check-file on each file, ref read back. Expected: files admitted, N and K unmeasured, a new import of nemik.history or similar may fail the Codon census (unmeasured, probe before wiring), nothing run under bazel while the gate slot is skills then mtools. | 2026-12-14T13:03:20Z: 2026-12-14: slice one BUILT and pinned: refs/wip/w2957 846a6ae4 (tree d03d2584, parent main 66dc89d9, read back), worktree .nemik-w2957-wt. src/nemik/waitslo.py gains wait_rows(events, now) (a wait starts when a cross-repo cite joins blocked_on and is answered when it leaves, one still there is open aged to now, a dropped or removed card's waits make no row, ages by a plain-integer day count) and gauge_lines(rows, budget) (three gauges nemik_wait_slo_target_age_seconds, nemik_wait_slo_open_waits, nemik_wait_slo_open_past_target, no repo label, -1 when the target is unlearnable); tests/test_waitslo_rows.py has seven tests (answered, open, own-repo cite, dropped card, leap day and new year, gauge values, unlearnable); bazel/nemik_tests.bzl regenerated. mikemol-pycheck --check-file admitted waitslo.py. NOT RUN under bazel (gate slot is skills then mtools). NOT MEASURED: whether waitslo.py still compiles under Codon with a lambda sort key, a set comprehension, dict.setdefault and del (the module is in the census; probe with the bazel-cache codon before wiring). NOT DONE: the wiring into the publish pass and the metrics text. | 2026-12-14T13:11:21Z: 2026-12-14 CODON PROBE (run, not the census): waitslo.py read by git object at refs/wip/w2957 846a6ae4 into a scratch tree, with a probe program that calls wait_rows on three events and gauge_lines on the result, compiled and run by a cached codon binary from a bazel output base external/+_repo_rules3+codon/bin/codon (which of the three cached output bases holds the pin the census uses was not checked, so the version is not shown equal to the census's). It compiled and printed [(2.0, True), (3.5, False)] and the three gauge blocks with target -1.0, open 1, past target -1: the same values CPython gives by hand (one answered wait of 2 days, one open of 3.5 days, Kaplan-Meier share 0.5 over the 0.1 budget so no target). So the lambda sort key, the set comprehension, dict.setdefault, pop with default and del are accepted by that Codon. The census itself (test_codon_census under bazel) is not run. | 2026-12-14T13:28:04Z: G0 2026-12-14T13:28:03Z: [NO-PACE-STAMP] Advance W2957 slice two: wire wait_rows over the events the publish pass already loaded and emit gauge_lines in the metrics text, at refs/wip/w2957. Sensor: mikemol-pycheck admits each file and the ref reads back. Expected: ref moves, no bazel run while kine is over iowatch's 1 s line, the owed bazel list stated. | 2026-12-14T13:28:58Z: 2026-12-14 READ at refs/wip/w2957 846a6ae4: the premise that the publish pass has card events already loaded is false. serve.py history_doc reads snapshots(path.parents[1]) per repo, and snapshots is commit_snapshots with the sha dropped, so the pass holds slim queues per commit and no Event list. cardevents.events_of(repo, before, queue, sha, at) takes exactly what commit_snapshots yields, and the slim blobs are cached by W729. So the no-second-read wiring is: history_doc calls commit_snapshots once per repo, feeds the (at, queue) pairs to weekly as now and the (sha, at, queue) triples to events_of, and hands the events to waitslo.wait_rows. Not written: it changes history_doc's return and its callers, so the next slice names them first. | 2026-12-14T13:59:18Z: ROUTE of the 0.0019 s kine reading at 13:5x Z 2026-12-14 (R681): curl -G to the in-cluster service name vmsingle.buildbuddy.svc.cluster.local port 8428 path /api/v1/query with the recorded series kine:luthen_sql_time_p99_seconds:histogram_quantile5m, the host name the old iowatch literal carried. It was NOT luthen's endpoints_query by name, so the standing route was not taken, and the figure is the recorded 5 m series, not a fresh one. Counts to a peer are quoted from a printed output from here on (the 22 vs 18 was typed by hand). Owed list with owners and dates, all owner claude-nemik: //:test_iowatch and //:test_containerfile_stamps when the slot allows, due 2026-12-15 | mutants of W2955 at a git archive of cad7f837, due 2026-12-16 | W2957 wiring slice, due 2026-12-16 | W2978 spin guard design, due 2026-12-17 | W2979 reach measurement, due 2026-12-17 | R677 finding-2 card, due 2026-12-15. | 2026-12-14T14:02:37Z: G0 2026-12-14T14:02:37Z: [NO-PACE-STAMP] Advance W2957 slice two at refs/wip/w2957: history_doc in serve.py reads commit_snapshots once per repo, feeds weekly as now and events_of the same triples, and wait_rows plus gauge_lines go into the snapshot metrics file. Sensor: mikemol-pycheck admits each edited file and the ref reads back, callers of history_doc grepped first. Expected: ref moves, no bazel run unless the slot is free (mtools W3524 in-gate at the last read), the owed bazel list stated. | 2026-12-14T14:06:55Z: 2026-12-14 SLICE TWO built: refs/wip/w2957 46a96cf2 (parent 846a6ae4, tree 3f01e132), read back. src/nemik/waitgauge.py (new, imports only cardevents and waitslo, no git and no file read, so it should stay inside Codon as written) holds hide, hidden_in, fleet_events and wait_gauge_lines. serve.py: fleet_commits reads commit_snapshots once per repo, Model.commit_reads keeps it for the model, history_doc takes it as an optional third argument (a repo with no held commits is read as before), private_files adds the three gauge blocks to the metrics file between the cost lines and the card lines. tests/test_waitgauge.py has seven tests (open, answered, own-repo, withheld, no repo label, hide, hidden_in). Registries regenerated by tools/nemik_src.py --write. pycheck admitted each edit. NOT RUN under bazel (slot held by mtools W3524, W3543), NOT PROBED under Codon (waitgauge compiles by reading only, serve.py is not re-measured), the census baseline for serve.py is unchecked. Note: a build with no git history (the pod) would write open waits 0 and target -1, which reads as no waits and not as unknown, so only the host-side publish should emit them. Owed: bazel test //:test_waitgauge //:test_waitslo_rows //:test_waitslo //:test_history //:test_publish //:test_static //:test_codon_census //:test_nemik_src //:test_ruff_ratchet //:test_mypy_ratchet, then tell luthen-observability the gauge names, due 2026-12-16. | 2026-12-14T14:07:14Z: 2026-12-14 follow-up commit at refs/wip/w2957 2fb2fc00 (parent 46a96cf2): private_files emits the three gauge blocks only when the build read at least one commit, so a pod with no git writes no zeros. This replaces the note above that a git-less build would write zeros. pycheck admitted the edit, nothing run under bazel. | 2026-12-25T01:03:53Z: 2026-12-24 Built at 2fb2fc00 but on a main of 2026-12-14, and it edits serve.py, which W3100's stack in the gate now edits too. | 2026-12-25T14:56:24Z: 2026-12-25 REBUILT on main b62951db as refs/wip/w2957-main, not the merge of 2fb2fc00. TWO FAULTS of the old build found by running it on the real queues: local commit times read as UTC, up to five hours out, and any blocker with a colon taken for a cite, so 983 open waits where there are 822. The 822 equal the last committed queues' cites in every repo, set for set. CPU 27 s to 3.5 s. 25 of 25 tests by script; waitgauge and waitslo compile under the pinned Codon. The target is -1 today. github, gabion and paperkit commit no queue, so their own waits are not counted. | 2026-12-25T15:28:04Z: 2026-12-25 waitgauge.py folded into waitslo.py, so no new module. CUT at refs/review/w2957 bfb3099a on main f2bf3b6b. 25 of 25 by script. The host is asked whether the published -1 may stay. | 2026-12-25T15:54:35Z: 2026-12-25 WITHDRAWN from review by me: the gauges were written only by a static build with git history, and no such build runs: the pod has none and no host unit runs one. They would have landed and published nothing. waitemit runs on the host every 15 minutes, under MemoryMax=2G, so W3141 comes first. HOST RULING: no -1 in a gauge; leave the series out and send a learned gauge of 0 or 1. | 2026-12-25T16:10:28Z: 2026-12-25 luthen named nemik_wait_slo_target_learned and agrees to the shape. FOUR gauges, texts sent to it: open_waits {wait} and target_learned always; target_age_seconds s and open_past_target {wait} only while learned is 1.",
+      "next_bounded_step": "From refs/wip/w2957-emit: (1) keep each repo's last commit read, its open waits and its answered ages in a state file, and read only the commits after it (commit_snapshots takes since); start over when that commit is no ancestor of HEAD; test that a resumed read equals a whole one. (2) hand waitslo plain dicts, symbol to blockers, so it needs no collections.abc and compiles again. Then review",
+      "evidence": "2026-12-14T07:47:03Z: 2026-12-14: luthen-observability asked (message, for its luthen-observability:W2850) for three gauges, no repo label: the learned target age in seconds (-1 when unlearnable), the number of open cross-repo waits, and how many of them are older than the target. Read at main 66dc89d9: nemik.waitslo holds target_age(rows, budget) and burn(rows, target, budget) over (age, answered) rows and has no caller. The row builder is NOT in the repo: W700's measurement paired each cross-repo cite's first appearance with its disappearance in a scratch script (wait_ages.py), from nemik-history events. So this card is the row builder plus the three lines in the metrics file. Cost risk: nemik-history over all repos is the kind of read that makes nemik-check take 64 s (W2756), so the builder should reuse what the publish pass already has loaded, and not run its own history read. W700's own open item (the gauge) is this card; W700 stays blocked on W2393 for the band. | 2026-12-14T12:58:03Z: G0 2026-12-14T12:58:03Z: [NO-PACE-STAMP] Tick advances W2957: write the (age, answered) row builder over card events as a pure function in src/nemik/waitslo.py plus the three gauge lines and tests/test_waitslo.py, in a NEW worktree on refs/wip/w2957. Sensor: edit hook and mikemol-pycheck --check-file on each file, ref read back. Expected: files admitted, N and K unmeasured, a new import of nemik.history or similar may fail the Codon census (unmeasured, probe before wiring), nothing run under bazel while the gate slot is skills then mtools. | 2026-12-14T13:03:20Z: 2026-12-14: slice one BUILT and pinned: refs/wip/w2957 846a6ae4 (tree d03d2584, parent main 66dc89d9, read back), worktree .nemik-w2957-wt. src/nemik/waitslo.py gains wait_rows(events, now) (a wait starts when a cross-repo cite joins blocked_on and is answered when it leaves, one still there is open aged to now, a dropped or removed card's waits make no row, ages by a plain-integer day count) and gauge_lines(rows, budget) (three gauges nemik_wait_slo_target_age_seconds, nemik_wait_slo_open_waits, nemik_wait_slo_open_past_target, no repo label, -1 when the target is unlearnable); tests/test_waitslo_rows.py has seven tests (answered, open, own-repo cite, dropped card, leap day and new year, gauge values, unlearnable); bazel/nemik_tests.bzl regenerated. mikemol-pycheck --check-file admitted waitslo.py. NOT RUN under bazel (gate slot is skills then mtools). NOT MEASURED: whether waitslo.py still compiles under Codon with a lambda sort key, a set comprehension, dict.setdefault and del (the module is in the census; probe with the bazel-cache codon before wiring). NOT DONE: the wiring into the publish pass and the metrics text. | 2026-12-14T13:11:21Z: 2026-12-14 CODON PROBE (run, not the census): waitslo.py read by git object at refs/wip/w2957 846a6ae4 into a scratch tree, with a probe program that calls wait_rows on three events and gauge_lines on the result, compiled and run by a cached codon binary from a bazel output base external/+_repo_rules3+codon/bin/codon (which of the three cached output bases holds the pin the census uses was not checked, so the version is not shown equal to the census's). It compiled and printed [(2.0, True), (3.5, False)] and the three gauge blocks with target -1.0, open 1, past target -1: the same values CPython gives by hand (one answered wait of 2 days, one open of 3.5 days, Kaplan-Meier share 0.5 over the 0.1 budget so no target). So the lambda sort key, the set comprehension, dict.setdefault, pop with default and del are accepted by that Codon. The census itself (test_codon_census under bazel) is not run. | 2026-12-14T13:28:04Z: G0 2026-12-14T13:28:03Z: [NO-PACE-STAMP] Advance W2957 slice two: wire wait_rows over the events the publish pass already loaded and emit gauge_lines in the metrics text, at refs/wip/w2957. Sensor: mikemol-pycheck admits each file and the ref reads back. Expected: ref moves, no bazel run while kine is over iowatch's 1 s line, the owed bazel list stated. | 2026-12-14T13:28:58Z: 2026-12-14 READ at refs/wip/w2957 846a6ae4: the premise that the publish pass has card events already loaded is false. serve.py history_doc reads snapshots(path.parents[1]) per repo, and snapshots is commit_snapshots with the sha dropped, so the pass holds slim queues per commit and no Event list. cardevents.events_of(repo, before, queue, sha, at) takes exactly what commit_snapshots yields, and the slim blobs are cached by W729. So the no-second-read wiring is: history_doc calls commit_snapshots once per repo, feeds the (at, queue) pairs to weekly as now and the (sha, at, queue) triples to events_of, and hands the events to waitslo.wait_rows. Not written: it changes history_doc's return and its callers, so the next slice names them first. | 2026-12-14T13:59:18Z: ROUTE of the 0.0019 s kine reading at 13:5x Z 2026-12-14 (R681): curl -G to the in-cluster service name vmsingle.buildbuddy.svc.cluster.local port 8428 path /api/v1/query with the recorded series kine:luthen_sql_time_p99_seconds:histogram_quantile5m, the host name the old iowatch literal carried. It was NOT luthen's endpoints_query by name, so the standing route was not taken, and the figure is the recorded 5 m series, not a fresh one. Counts to a peer are quoted from a printed output from here on (the 22 vs 18 was typed by hand). Owed list with owners and dates, all owner claude-nemik: //:test_iowatch and //:test_containerfile_stamps when the slot allows, due 2026-12-15 | mutants of W2955 at a git archive of cad7f837, due 2026-12-16 | W2957 wiring slice, due 2026-12-16 | W2978 spin guard design, due 2026-12-17 | W2979 reach measurement, due 2026-12-17 | R677 finding-2 card, due 2026-12-15. | 2026-12-14T14:02:37Z: G0 2026-12-14T14:02:37Z: [NO-PACE-STAMP] Advance W2957 slice two at refs/wip/w2957: history_doc in serve.py reads commit_snapshots once per repo, feeds weekly as now and events_of the same triples, and wait_rows plus gauge_lines go into the snapshot metrics file. Sensor: mikemol-pycheck admits each edited file and the ref reads back, callers of history_doc grepped first. Expected: ref moves, no bazel run unless the slot is free (mtools W3524 in-gate at the last read), the owed bazel list stated. | 2026-12-14T14:06:55Z: 2026-12-14 SLICE TWO built: refs/wip/w2957 46a96cf2 (parent 846a6ae4, tree 3f01e132), read back. src/nemik/waitgauge.py (new, imports only cardevents and waitslo, no git and no file read, so it should stay inside Codon as written) holds hide, hidden_in, fleet_events and wait_gauge_lines. serve.py: fleet_commits reads commit_snapshots once per repo, Model.commit_reads keeps it for the model, history_doc takes it as an optional third argument (a repo with no held commits is read as before), private_files adds the three gauge blocks to the metrics file between the cost lines and the card lines. tests/test_waitgauge.py has seven tests (open, answered, own-repo, withheld, no repo label, hide, hidden_in). Registries regenerated by tools/nemik_src.py --write. pycheck admitted each edit. NOT RUN under bazel (slot held by mtools W3524, W3543), NOT PROBED under Codon (waitgauge compiles by reading only, serve.py is not re-measured), the census baseline for serve.py is unchecked. Note: a build with no git history (the pod) would write open waits 0 and target -1, which reads as no waits and not as unknown, so only the host-side publish should emit them. Owed: bazel test //:test_waitgauge //:test_waitslo_rows //:test_waitslo //:test_history //:test_publish //:test_static //:test_codon_census //:test_nemik_src //:test_ruff_ratchet //:test_mypy_ratchet, then tell luthen-observability the gauge names, due 2026-12-16. | 2026-12-14T14:07:14Z: 2026-12-14 follow-up commit at refs/wip/w2957 2fb2fc00 (parent 46a96cf2): private_files emits the three gauge blocks only when the build read at least one commit, so a pod with no git writes no zeros. This replaces the note above that a git-less build would write zeros. pycheck admitted the edit, nothing run under bazel. | 2026-12-25T01:03:53Z: 2026-12-24 Built at 2fb2fc00 but on a main of 2026-12-14, and it edits serve.py, which W3100's stack in the gate now edits too. | 2026-12-25T14:56:24Z: 2026-12-25 REBUILT on main b62951db as refs/wip/w2957-main, not the merge of 2fb2fc00. TWO FAULTS of the old build found by running it on the real queues: local commit times read as UTC, up to five hours out, and any blocker with a colon taken for a cite, so 983 open waits where there are 822. The 822 equal the last committed queues' cites in every repo, set for set. CPU 27 s to 3.5 s. 25 of 25 tests by script; waitgauge and waitslo compile under the pinned Codon. The target is -1 today. github, gabion and paperkit commit no queue, so their own waits are not counted. | 2026-12-25T15:28:04Z: 2026-12-25 waitgauge.py folded into waitslo.py, so no new module. CUT at refs/review/w2957 bfb3099a on main f2bf3b6b. 25 of 25 by script. The host is asked whether the published -1 may stay. | 2026-12-25T15:54:35Z: 2026-12-25 WITHDRAWN from review by me: the gauges were written only by a static build with git history, and no such build runs: the pod has none and no host unit runs one. They would have landed and published nothing. waitemit runs on the host every 15 minutes, under MemoryMax=2G, so W3141 comes first. HOST RULING: no -1 in a gauge; leave the series out and send a learned gauge of 0 or 1. | 2026-12-25T16:10:28Z: 2026-12-25 luthen named nemik_wait_slo_target_learned and agrees to the shape. FOUR gauges, texts sent to it: open_waits {wait} and target_learned always; target_age_seconds s and open_past_target {wait} only while learned is 1. | 2026-12-25T23:37:57Z: 2026-12-25 REBUILT for waitemit on main d11daa6e: refs/wip/w2957-emit, tree ae084c18, 5 files. Four gauges, no label and no -1: open_waits and target_learned always, the target's age and the count past it only when learned. The event texts are gone: one pass over each repo's queues. 33 test cases pass by script. ON THE REAL FLEET, nothing sent: 831 open waits, equal to the cites in the last committed queues in every repo; no target learned; peak 156 to 305 MiB. NOT READY, two reasons. COST: 32 CPU-s warm a run, 38 the first time, since each run reads all 6610 committed queues again; at one run each 15 minutes that is near an hour of CPU a day, and it grows. CODON: waitslo compiled before and does not now, for want of collections.abc behind the typing guard, so codon-baseline.json would rise. Four repos have no committed history and their own waits are not counted: gabion, github, paperkit, storychaos.",
       "issued_at": "2026-12-14T07:46:52Z",
       "minted_during": "interrupt",
       "caused_by": "luthen-observability:W2850",
-      "last_worked": "2026-12-25T16:10:28Z",
+      "last_worked": "2026-12-25T23:37:57Z",
       "ticks_blocked": 0,
       "manifest": [
         "src/nemik/waitslo.py",
         "src/nemik/waitemit.py",
-        "tests/test_waitgauge.py",
         "tests/test_waitslo_rows.py",
+        "tests/test_waitemit_slo.py",
         "bazel/nemik_tests.bzl"
       ],
       "size_class": "medium",
@@ -74455,24 +74379,26 @@
     {
       "symbol": "W3037",
       "title": "Answer luthen-observability:W3892: nemik-check Warning on a working card that has no ref under refs/wip or refs/review",
-      "status": "ready",
+      "status": "blocked",
       "enables": [
         "luthen-observability:W3892"
       ],
       "touches": [],
-      "blocked_on": [],
-      "blocked_kind": null,
-      "next_bounded_step": "Find how check.py already reads a repo's git for a card (the landed and stalled findings), then add: a working card with a manifest, named by no refs/wip or refs/review ref name nor by a commit subject on one, is an Info; count it over the fleet before making it a Warning",
-      "evidence": "2026-12-25T01:04:56Z: 2026-12-24 READ luthen-observability:W3892: it asks for a Warning on a working card with no refs/wip/<card> or refs/review/<card>-*. MATCHING BY REF NAME ALONE WOULD BE WRONG: today W3112, W1995 and W2895 are working and their work is on refs/review/w3100-r2, one ref for a stack of four. Their symbols are in the commit subjects, so those must be read too. A card with no manifest, or worked by reading only, has nothing to put on a ref. A repo whose git cannot be read is unknown, not a finding.",
+      "blocked_on": [
+        "github:W120"
+      ],
+      "blocked_kind": "agent",
+      "next_bounded_step": "Host review of refs/review/w3037, with its question: 318 rows one by one, or one row a repo; then run 1 and submit .nemik-stacks/w3037.json",
+      "evidence": "2026-12-25T01:04:56Z: 2026-12-24 READ luthen-observability:W3892: it asks for a Warning on a working card with no refs/wip/<card> or refs/review/<card>-*. MATCHING BY REF NAME ALONE WOULD BE WRONG: today W3112, W1995 and W2895 are working and their work is on refs/review/w3100-r2, one ref for a stack of four. Their symbols are in the commit subjects, so those must be read too. A card with no manifest, or worked by reading only, has nothing to put on a ref. A repo whose git cannot be read is unknown, not a finding. | 2026-12-26T01:27:03Z: 2026-12-26 COUNTED FIRST, as this card asked. The rule asked for, a working card that no wip or review ref names, gives 86 rows, 14 of them with a manifest, and misses most of luthen's: 170 of its 180 working cards are named by some old ref. FOUND INSTEAD: the stalled rule already says this and was off in the three busiest repos. land_interval was the median gap between commits, 0 or 1 s where commits land in stacks, and under 60 s a repo is not judged, silently. FIXED at refs/review/w3037, tree 08093405, on d11daa6e: the gap is between landings. nemik 211 min, mtools 135, luthen 79. Over 346 working cards: 315 stalled, 3 invisible, 28 ok, where about 20 were named. 24 test cases pass by script; merges clean with w3146-fold. NOT RUN: any bazel target.",
       "issued_at": "2026-12-16T12:28:06Z",
       "minted_during": "interrupt",
       "caused_by": "luthen-observability:W3892",
-      "last_worked": "2026-12-25T01:04:56Z",
+      "last_worked": "2026-12-26T01:27:03Z",
       "ticks_blocked": 0,
       "completed": null,
       "manifest": [
-        "src/nemik/check.py",
-        "src/nemik/shapes.ttl"
+        "src/nemik/history.py",
+        "tests/test_stalled.py"
       ],
       "size_class": "medium"
     },
@@ -75864,11 +75790,11 @@
       "blocked_on": [],
       "blocked_kind": null,
       "next_bounded_step": "After W2524's stack: a command that takes a LogsQL query, appends the count, and first counts the part before the first pipe as the control. Exit 0 with at_least, exit 2 with the reason. mtools' gate wants the command, the witness fact is optional. Resolve victorialogs-http by name",
-      "evidence": "2026-12-24T06:29:34Z: 2026-12-24 HOST RULING on mtools:W4407, four terms: (1) LogsQL over victorialogs-http resolved by name through the pinned endpoints, like the promql observer, usable by witnesses. (2) An unreadable store or refused query is unknown with the reason, never 0. (3) Counts are at least N. (4) A positive control, any record in the stream within the window, before an absence is read. PROPOSED to mtools: the fact input.logsql[filter].at_least, and a command that exits 0 with a count or 2 with a reason. Asked for the stream, the waypoints field and its shape. | 2026-12-24T06:31:45Z: 2026-12-24 mtools answered: waypoints is comma-joined text, match a whole token. The gate wants the command. READ from the store: the selector is service.name mikemol-commit with service.namespace the repo. event, repo, waypoints, path and stack_key are only inside the _msg JSON, so a query on them as fields answers 0 with no error, and it must unpack_json first. Tried on nemik's 48 h: W3073 1, W307 0, W9999 0, control 9 records. LIMIT: the control does not notice a renamed key. mtools was told and may ship the two as fields. | 2026-12-24T06:33:09Z: 2026-12-24 mtools ACCEPTS the interface and will ship event and waypoints as fields (mtools:W4409, after its W4335 lands). Records from before that never carry them, so the unpack_json query stays for any window that reaches back past it.",
+      "evidence": "2026-12-24T06:29:34Z: 2026-12-24 HOST RULING on mtools:W4407, four terms: (1) LogsQL over victorialogs-http resolved by name through the pinned endpoints, like the promql observer, usable by witnesses. (2) An unreadable store or refused query is unknown with the reason, never 0. (3) Counts are at least N. (4) A positive control, any record in the stream within the window, before an absence is read. PROPOSED to mtools: the fact input.logsql[filter].at_least, and a command that exits 0 with a count or 2 with a reason. Asked for the stream, the waypoints field and its shape. | 2026-12-24T06:31:45Z: 2026-12-24 mtools answered: waypoints is comma-joined text, match a whole token. The gate wants the command. READ from the store: the selector is service.name mikemol-commit with service.namespace the repo. event, repo, waypoints, path and stack_key are only inside the _msg JSON, so a query on them as fields answers 0 with no error, and it must unpack_json first. Tried on nemik's 48 h: W3073 1, W307 0, W9999 0, control 9 records. LIMIT: the control does not notice a renamed key. mtools was told and may ship the two as fields. | 2026-12-24T06:33:09Z: 2026-12-24 mtools ACCEPTS the interface and will ship event and waypoints as fields (mtools:W4409, after its W4335 lands). Records from before that never carry them, so the unpack_json query stays for any window that reaches back past it. | 2026-12-25T23:30:48Z: 2026-12-25 TAKES OVER W2944, whose asker (luthen-observability:W3785) closed on 12-14 by reading the log another way. REUSABLE from refs/wip/w2944 f4ec2af3, which merges clean on d11daa6e: _rfc3339_ns, the '| stats count() as n, max(_time) as latest' form, settled against the live store (n is a string; no hits give n 0 and no latest field; GET works), latest_ns so a witness can order two log lines by comparing two keys, and the stub server test. NOT GOOD ENOUGH against the four terms: an unreadable store gives None with no reason, the count is stated as exact, and there is no positive control. It also left logsql out of witnessreads.FIELDS, so nemik-check would have warned on every witness that used it, and it reads NEMIK_VLOGS_URL, which endpoint.py does not resolve by name.",
       "issued_at": "2026-12-24T06:29:16Z",
       "minted_during": "interrupt",
       "caused_by": "mtools:W4407",
-      "last_worked": "2026-12-24T06:33:09Z",
+      "last_worked": "2026-12-25T23:30:48Z",
       "ticks_blocked": 0,
       "completed": null,
       "manifest": [
@@ -76714,25 +76640,23 @@
     {
       "symbol": "W3145",
       "title": "Vendor the mikemol-hooks wheel of mtools 2fd3e2d2 or later, which has nemik_refresh, so a host hook run from nemik's install reads the stored check",
-      "status": "working",
+      "status": "done",
       "enables": [
         "luthen-observability:W4446"
       ],
       "touches": [
         "vendor/wheels"
       ],
-      "blocked_on": [
-        "github:W120"
-      ],
-      "blocked_kind": "agent",
-      "next_bounded_step": "On the host's review of refs/review/w3145 and its slot word, after next4 lands: recut on the new main, run 1, submit .nemik-stacks/w3145.json; then send luthen the landed sha",
-      "evidence": "2026-12-25T20:06:23Z: 2026-12-25 BUILT: refs/review/w3145 979df87c, tree d6581fa7, on main 57a0f033, 35 files, all fifteen wheels at mtools 2fd3e2d2c85be594868135dae0e1d84342372c9d; merges clean with refs/review/next4. The built hooks wheel, loaded by itself, finds the reader by NEMIK_CHECK and the fence by MIKEMOL_FENCE, else PATH, and answers NotFound for both with neither. BUILD.bazel gains mikemol-fence. NOT RUN: any bazel target. | 2026-12-25T20:17:04Z: 2026-12-25 RECUT: refs/review/w3145-r2 fa491b7e, tree e9bd8013, 36 files: tests/test_hooks_wired.py admits the command that names NEMIK_CHECK and MIKEMOL_FENCE, for W3148 and luthen-observability:W4450, and gives the hook its own state folder. The manifest here leaves out the 15 wheels added and 15 removed. | 2026-12-25T21:46:34Z: 2026-12-25 HOST PASS, and the slot word. REPLANTED: refs/review/w3145-r3 441d215e on 73893946, with SHA256SUMS listing all fifteen. Run 1 started.",
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-12-25T20:06:23Z: 2026-12-25 BUILT: refs/review/w3145 979df87c, tree d6581fa7, on main 57a0f033, 35 files, all fifteen wheels at mtools 2fd3e2d2c85be594868135dae0e1d84342372c9d; merges clean with refs/review/next4. The built hooks wheel, loaded by itself, finds the reader by NEMIK_CHECK and the fence by MIKEMOL_FENCE, else PATH, and answers NotFound for both with neither. BUILD.bazel gains mikemol-fence. NOT RUN: any bazel target. | 2026-12-25T20:17:04Z: 2026-12-25 RECUT: refs/review/w3145-r2 fa491b7e, tree e9bd8013, 36 files: tests/test_hooks_wired.py admits the command that names NEMIK_CHECK and MIKEMOL_FENCE, for W3148 and luthen-observability:W4450, and gives the hook its own state folder. The manifest here leaves out the 15 wheels added and 15 removed. | 2026-12-25T21:46:34Z: 2026-12-25 HOST PASS, and the slot word. REPLANTED: refs/review/w3145-r3 441d215e on 73893946, with SHA256SUMS listing all fifteen. Run 1 started. | 2026-12-25T23:23:39Z: 2026-12-25 LANDED as d11daa6e on origin main. Gate 639 of 639, 4477 s wall, invocation 8c229d73. Sent to luthen for its W4446 and W4448. Still owed: the checkout's .venv rebuild, on the host's word.",
       "issued_at": "2026-12-25T20:01:47Z",
       "minted_during": "interrupt",
       "caused_by": "luthen-observability:W4446",
-      "last_worked": "2026-12-25T21:46:34Z",
+      "last_worked": "2026-12-25T23:23:39Z",
       "ticks_blocked": 0,
-      "completed": null,
+      "completed": "20261225T232339Z",
       "size_class": "medium",
       "manifest": [
         "BUILD.bazel",
@@ -76746,21 +76670,19 @@
     {
       "symbol": "W3146",
       "title": "A retro says why its failure is a one-off: field one_off_reason, read as nemik:oneOffReason, and a retro that says one_off with no reason is named",
-      "status": "blocked",
+      "status": "working",
       "enables": [
         "github:W460"
       ],
       "touches": [],
-      "blocked_on": [
-        "github:W120"
-      ],
+      "blocked_on": [],
       "blocked_kind": "agent",
-      "next_bounded_step": "On the host's review and slot word, after W3145 lands: recut on main, run 1, submit .nemik-stacks/w3146.json; then the six empty-gate rows with retired_by, once mtools' writer takes the key",
-      "evidence": "2026-12-25T20:09:04Z: 2026-12-25 from the host's batch 1 for github:W460. Order: nemik reads the field first, so a row that carries it is judged from its first day. | 2026-12-25T20:54:33Z: 2026-12-25 BUILT: refs/review/w3146 8f67b578, tree a13fe5ac, on refs/review/next4-r2; carries W2752's guard and W3147's wording. retired_by is one text, a card's cite or the id of a record that a warrant carries. Over the fleet's real retros no Violation or Warning changes; Info gains 226. | 2026-12-25T20:59:35Z: 2026-12-25 HOST PASS on 8f67b578. RECUT refs/review/w3146-r2 28487822, tree fa0e112e: one sentence more in docs/retro-audit.md, that resolving shows the card exists and not that it rules on the failure. Gate order: next4-r2, W3145, mtools W4596, then this.",
+      "next_bounded_step": "On the host's slot word, after mtools W4596: run 1 on refs/review/w3146-fold (the list is in the evidence), then submit .nemik-stacks/w3146-fold.json; recut first if main has moved",
+      "evidence": "2026-12-25T20:09:04Z: 2026-12-25 from the host's batch 1 for github:W460. Order: nemik reads the field first, so a row that carries it is judged from its first day. | 2026-12-25T20:54:33Z: 2026-12-25 BUILT: refs/review/w3146 8f67b578, tree a13fe5ac, on refs/review/next4-r2; carries W2752's guard and W3147's wording. retired_by is one text, a card's cite or the id of a record that a warrant carries. Over the fleet's real retros no Violation or Warning changes; Info gains 226. | 2026-12-25T20:59:35Z: 2026-12-25 HOST PASS on 8f67b578. RECUT refs/review/w3146-r2 28487822, tree fa0e112e: one sentence more in docs/retro-audit.md, that resolving shows the card exists and not that it rules on the failure. Gate order: next4-r2, W3145, mtools W4596, then this. | 2026-12-25T23:24:35Z: 2026-12-25 REPLANTED on d11daa6e, range-diffs equal: refs/review/w3146-r3 2601dac1, and W3157 as refs/review/w3157-r4 8561a80e. OFFERED as one entry: refs/review/w3146-fold 548fab51, stack w3146-fold.json, the same tree as w3157-r4 (ce5ea507), since the two share files and would need two gates. The host chooses. | 2026-12-25T23:29:15Z: 2026-12-25 HOST: take the fold, refs/review/w3146-fold 548fab51; w3157-r3 PASS. RUN 1: pre_gate retro_retired supersedes_incremental retro_shapes_universe retro_ingest retro_g0_g3 retro_g1 retro_g4 retro_g5_g6 retro_g7 retro_g8 retro_g9_g2 retro_supersedes retro_handoff_supersedes retro_baseline retro_sustain_baseline retro_sustain_text retrolayers retroreport shapes_meta shape_messages shapedepth shapes_no_iri_text vocabulary_declared shaclinc queue_fixture gate codon_wall_calibration.",
       "issued_at": "2026-12-25T20:08:41Z",
       "minted_during": "interrupt",
       "caused_by": "github:W460",
-      "last_worked": "2026-12-25T20:59:35Z",
+      "last_worked": "2026-12-26T01:16:40Z",
       "ticks_blocked": 0,
       "manifest": [
         "bazel/nemik_tests.bzl",
@@ -76811,16 +76733,15 @@
       "enables": [],
       "touches": [],
       "blocked_on": [
-        "luthen-observability:W4450",
-        "W3145"
+        "luthen-observability:W4450"
       ],
       "blocked_kind": "agent",
-      "next_bounded_step": "Review luthen's ref for the row against the text in the evidence; it applies after W3145 lands, and an answer from the operator stands over it",
+      "next_bounded_step": "Rebuild the checkout's .venv from d11daa6e or later, tell luthen, then its row W4450 applies; an answer from the operator stands over it",
       "evidence": "2026-12-25T20:09:09Z: 2026-12-25: luthen-observability says its rows for this file cover only the beat and tick-stop hooks, so this entry is nemik's own. nemik-check is on this session's PATH and mikemol-fence is not. This session does not edit its own hook settings on a peer's word. | 2026-12-25T20:11:18Z: 2026-12-25 the host says settings changes go through luthen's user apply set after a recorded warm and cold review, citing operator rulings of 10-18 and 10-29, so this need not wait on the operator. This session has not read those two records, and it also put the question to the operator directly the same day; if the operator answers, that answer stands.",
       "issued_at": "2026-12-25T20:08:46Z",
       "minted_during": "interrupt",
       "caused_by": "luthen-observability:W4446",
-      "last_worked": "2026-12-25T20:14:00Z",
+      "last_worked": "2026-12-25T23:23:42Z",
       "ticks_blocked": 0,
       "completed": null
     },
@@ -76973,12 +76894,12 @@
         "W3146"
       ],
       "blocked_kind": "agent",
-      "next_bounded_step": "Host review of refs/review/w3157-r3 e87c04cf, then its turn after W3146",
-      "evidence": "2026-12-25T20:59:08Z: 2026-12-25 MEASURED: 0 of the 1899 live retros in scope, over 13 repos, say recurring true with none of the three. So it can be a Violation from its first day; a Warning would only make it weaker. 11 retros have no layer at all (github 9, substrate 2) and none of them says recurring. | 2026-12-25T21:12:09Z: 2026-12-25 BUILT as a Violation, by the host's word: refs/review/w3157 17fe2ce8, tree 3348080b, on w3146-r2, 4 files. Over the fleet's real retros no row appears or goes; 73 test cases pass by script. | 2026-12-25T21:27:02Z: 2026-12-25 HOST PASS on 17fe2ce8 with a nit; RECUT refs/review/w3157-r2 88511928, tree 3cf054d9: a silent superseder clears nothing here either; one that says recurring clears, being judged itself. | 2026-12-25T21:46:37Z: 2026-12-25 RECUT refs/review/w3157-r3 e87c04cf, tree 27d94882: a superseder may clear by one_off with its one_off_reason, in all three rules on the layer.",
+      "next_bounded_step": "Lands inside refs/review/w3146-fold; it cannot be dropped alone from there",
+      "evidence": "2026-12-25T20:59:08Z: 2026-12-25 MEASURED: 0 of the 1899 live retros in scope, over 13 repos, say recurring true with none of the three. So it can be a Violation from its first day; a Warning would only make it weaker. 11 retros have no layer at all (github 9, substrate 2) and none of them says recurring. | 2026-12-25T21:12:09Z: 2026-12-25 BUILT as a Violation, by the host's word: refs/review/w3157 17fe2ce8, tree 3348080b, on w3146-r2, 4 files. Over the fleet's real retros no row appears or goes; 73 test cases pass by script. | 2026-12-25T21:27:02Z: 2026-12-25 HOST PASS on 17fe2ce8 with a nit; RECUT refs/review/w3157-r2 88511928, tree 3cf054d9: a silent superseder clears nothing here either; one that says recurring clears, being judged itself. | 2026-12-25T21:46:37Z: 2026-12-25 RECUT refs/review/w3157-r3 e87c04cf, tree 27d94882: a superseder may clear by one_off with its one_off_reason, in all three rules on the layer. | 2026-12-25T23:29:18Z: 2026-12-25 HOST PASS on r3 e87c04cf; folded with W3146 in 548fab51, by the host's word.",
       "issued_at": "2026-12-25T20:58:33Z",
       "minted_during": "interrupt",
       "caused_by": "W3146",
-      "last_worked": "2026-12-25T21:46:37Z",
+      "last_worked": "2026-12-25T23:29:18Z",
       "ticks_blocked": 0,
       "completed": null,
       "manifest": [
@@ -77005,6 +76926,32 @@
       "caused_by": "W2927",
       "last_worked": null,
       "ticks_blocked": 0
+    },
+    {
+      "symbol": "W3159",
+      "title": "nemik-rank --pace shows what the pace self-check found, and the self-check also names a row whose stated fall differs from its series' fall",
+      "status": "ready",
+      "enables": [
+        "github:W465"
+      ],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "First the visible half: the pace file carries the self-check's lines and nemik-rank --pace prints them beside the row they name; read what luthen's egress gate accepts in that file before adding a key. Then the equality check, as a guard",
+      "evidence": "2026-12-25T22:06:45Z: 2026-12-25 READ AND RUN: github:W465's planted case (13 to 2 over 5 landings, observed 0, required 1) is already named by pacewrite.contradictions, 'reads behind (owes 1) but fell 11 over its last 5 landings', since W1155 (f559de42, 2026-10-27), with a like case in tests/test_pace_selfcheck.py (18 to 2, observed 0); a flat series stays silent. NOT covered: a row that reads ok with a stated fall other than its series' (5 against 11, and 9 against 0, both silent), and the finding goes to the pace run's stderr, not to nemik-rank --pace. | 2026-12-25T22:07:12Z: 2026-12-25 WHY IT MATTERS, read in mtools ratchet_pace.py at 2fd3e2d2: the submit door takes only rows whose state is behind and never recomputes them, so a row that wrongly reads ok lets its debt pass; and for a .json ratchet, touching the file is enough, its count is not compared. | 2026-12-25T22:08:09Z: 2026-12-25 MEASURED over the live series, read only: 153 rows (115 ok, 38 behind), and in 0 of them does the stated fall differ from the series' own, so the equality check is a guard for later. The self-check does name five rows today, on a stderr nobody reads: mtools buildtel owes 2 (best window fell 1), corpus 2 (0), gmailstruct 2 (1), mdstruct 2 (0), pathsforward 4 (0), each a pyproject.toml. | 2026-12-25T22:10:05Z: 2026-12-25 the five rows were sent to mtools directly, on the host's word, with the caveat on the window and that a reset needs the operator.",
+      "issued_at": "2026-12-25T22:06:10Z",
+      "minted_during": "interrupt",
+      "caused_by": "github:W465",
+      "last_worked": "2026-12-25T22:10:05Z",
+      "ticks_blocked": 0,
+      "manifest": [
+        "src/nemik/pacewrite.py",
+        "src/nemik/pacepublish.py",
+        "src/nemik/hostroot_cli.py",
+        "src/nemik/rank.py",
+        "tests/test_pace_selfcheck.py"
+      ],
+      "size_class": "small"
     }
   ],
   "residue": [
@@ -77546,6 +77493,41 @@
       "dropped_at": "2026-12-25T20:32:01Z",
       "reason": "Host ruling 2026-12-25: a G0 is not owed in card evidence, so mtools' writer is not asked to refuse a card for want of one; mtools:W2098 checks the stack file",
       "recoverable": true
+    },
+    {
+      "symbol": "W2935",
+      "title": "Release the four lapsed file leases of dropped W924: --update refuses residue, so no verb frees them and each close prints them",
+      "dropped_at": "2026-12-25T22:09:56Z",
+      "reason": "Duplicate of W2903: the four leases of dropped W924, waiting on mtools:W3609. Its own step is done: the writer was read, and it has no release verb for a residue card",
+      "recoverable": true
+    },
+    {
+      "symbol": "W2841",
+      "title": "Release the four file claims a dropped card W924 still holds as claude-nemik (BUILD.bazel, shardselect, conftest, test_shard_select) or name the mode",
+      "dropped_at": "2026-12-25T22:09:58Z",
+      "reason": "Duplicate of W2903, which waits on mtools:W3609, the card with the code; mtools:W3582 was minted for this one",
+      "recoverable": true
+    },
+    {
+      "symbol": "W3160",
+      "title": "Why the gate of W3145 took 4477 s against 1585 s with the same 636 tests and the same critical path: which slots waited, and on what",
+      "dropped_at": "2026-12-25T23:29:12Z",
+      "reason": "Answered, and a duplicate of W2884: the gate rebuilt 636 runfiles trees because the repin changed the .venv every test links; the reading is on W2884",
+      "recoverable": true
+    },
+    {
+      "symbol": "W2944",
+      "title": "nemik-witnesses gains a logs observer: input.logsql[query] returns the hit count from VictoriaLogs, for luthen-observability:W3785",
+      "dropped_at": "2026-12-25T23:30:51Z",
+      "reason": "Taken over by W3106, which has a live asker (mtools:W2971) and the host's four terms; what refs/wip/w2944 has to reuse, and where it falls short, is written there",
+      "recoverable": true
+    },
+    {
+      "symbol": "W2945",
+      "title": "waitemit.py switches onto nemik.endpointurl and nemik.otlpshapes, leaving mikemol.otlp and mikemol.endpoints",
+      "dropped_at": "2026-12-26T01:17:20Z",
+      "reason": "Would pay nothing. waitemit's first Codon refusal is argparse, not the mikemol libraries; it also imports nemik.check, which reaches every wall in its row, 'mikemol.* (third-party)' among them; and it would still need mikemol.otlp.sender to post. nemik:R638 records the same swap built once for a sibling change and lowering nothing. waitemit is the CPython shell by the design of docs/waitemit-codon.md, and waitlog, the part meant to compile, already uses nemik.endpointurl and otlpshapes.Resource. otlpshapes.Sample has no caller but its test",
+      "recoverable": true
     }
   ],
   "job_id": "43433c0e",
@@ -77592,6 +77574,15 @@
       "renewed_at": "2026-12-23T15:43:08Z",
       "expires_at": "2026-12-23T16:13:08Z",
       "lapse_ledgered": true
+    },
+    {
+      "tag": "file:src/nemik/waitslo.py!w",
+      "holder": "(unlocked)",
+      "waypoint": "W2957",
+      "base_sha": "d11daa6e0d2c111493903e141dc41c4014faa178",
+      "taken_at": "2026-12-25T23:31:14Z",
+      "renewed_at": "2026-12-25T23:31:14Z",
+      "expires_at": "2026-12-26T00:01:14Z"
     }
   ],
   "advice": [

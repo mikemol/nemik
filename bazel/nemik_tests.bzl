@@ -439,6 +439,7 @@ TESTS_PY = [
     "tests/test_retro_g9_g2.py",
     "tests/test_retro_handoff_supersedes.py",
     "tests/test_retro_ingest.py",
+    "tests/test_retro_retired.py",
     "tests/test_retro_shapes_universe.py",
     "tests/test_retro_supersedes.py",
     "tests/test_retro_sustain_baseline.py",

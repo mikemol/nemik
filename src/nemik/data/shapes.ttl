@@ -723,6 +723,14 @@ nemik:RetroHandoffProbeShape a sh:NodeShape ;
 # strongest: memory, instructions, trigger, hook, gate. A failure class that has recurred and is
 # fixed below the hook layer is refused unless the retro declares it a one-off: a reminder is what
 # failed the first time.
+#
+# nemik:W2752: a superseder retires a row of this shape only when it speaks of the enforcement itself:
+# by a layer, by retiredBy, or by oneOff with its reason (nemik:W3157). One that says none of them
+# would draw no row here and hide the older one.
+#
+# nemik:W3146 (host ruling 2026-12-25): a failure may stop being one because a ruling changed the
+# process. The superseding retro then names the ruling (retiredBy) in place of a layer, and the
+# ruling must resolve: a card of the fleet, or a transcript record that a card's warrant carries.
 nemik:RetroEnforcementShape a sh:NodeShape ;
     sh:targetClass nemik:Retro ;
     sh:severity sh:Violation ;
@@ -734,7 +742,19 @@ nemik:RetroEnforcementShape a sh:NodeShape ;
                 FILTER(!(STR(?l) IN ("memory", "instructions", "trigger", "hook", "gate")))
                 # nemik:W2563: only a LIVE retro is judged, as the root shape does
                 FILTER NOT EXISTS {
-                    ?other <https://github.com/mikemol/nemik/ns#supersedes> $this .
+                    ?other <https://github.com/mikemol/nemik/ns#supersedes> $this ;
+                           <https://github.com/mikemol/nemik/ns#enforcementLayer> ?kept .
+                    FILTER(?other != $this)
+                }
+                FILTER NOT EXISTS {
+                    ?other <https://github.com/mikemol/nemik/ns#supersedes> $this ;
+                           <https://github.com/mikemol/nemik/ns#retiredBy> ?ruling .
+                    FILTER(?other != $this)
+                }
+                FILTER NOT EXISTS {
+                    ?other <https://github.com/mikemol/nemik/ns#supersedes> $this ;
+                           <https://github.com/mikemol/nemik/ns#oneOff> ?once ;
+                           <https://github.com/mikemol/nemik/ns#oneOffReason> ?why .
                     FILTER(?other != $this)
                 }
             }""" ] ;
@@ -747,6 +767,98 @@ nemik:RetroEnforcementShape a sh:NodeShape ;
                 FILTER(STR(?r) = "true")
                 FILTER(STR(?l) IN ("memory", "instructions", "trigger"))
                 FILTER NOT EXISTS { $this <https://github.com/mikemol/nemik/ns#oneOff> ?o . FILTER(STR(?o) = "true") }
+                FILTER NOT EXISTS {
+                    ?other <https://github.com/mikemol/nemik/ns#supersedes> $this ;
+                           <https://github.com/mikemol/nemik/ns#enforcementLayer> ?kept .
+                    FILTER(?other != $this)
+                }
+                FILTER NOT EXISTS {
+                    ?other <https://github.com/mikemol/nemik/ns#supersedes> $this ;
+                           <https://github.com/mikemol/nemik/ns#retiredBy> ?ruling .
+                    FILTER(?other != $this)
+                }
+                FILTER NOT EXISTS {
+                    ?other <https://github.com/mikemol/nemik/ns#supersedes> $this ;
+                           <https://github.com/mikemol/nemik/ns#oneOff> ?once ;
+                           <https://github.com/mikemol/nemik/ns#oneOffReason> ?why .
+                    FILTER(?other != $this)
+                }
+            }""" ] ;
+    sh:sparql [
+        sh:message "a recurring failure class with nothing said of what stops it: name the enforcement_layer, or the ruling that retired it (retired_by), or call it a one-off" ;
+        sh:select """
+            SELECT $this WHERE {
+                $this <https://github.com/mikemol/nemik/ns#recurring> ?r .
+                FILTER(STR(?r) = "true")
+                FILTER NOT EXISTS { $this <https://github.com/mikemol/nemik/ns#enforcementLayer> ?l }
+                FILTER NOT EXISTS { $this <https://github.com/mikemol/nemik/ns#retiredBy> ?ruling }
+                FILTER NOT EXISTS { $this <https://github.com/mikemol/nemik/ns#oneOff> ?o . FILTER(STR(?o) = "true") }
+                FILTER NOT EXISTS {
+                    ?other <https://github.com/mikemol/nemik/ns#supersedes> $this ;
+                           <https://github.com/mikemol/nemik/ns#enforcementLayer> ?kept .
+                    FILTER(?other != $this)
+                }
+                FILTER NOT EXISTS {
+                    ?other <https://github.com/mikemol/nemik/ns#supersedes> $this ;
+                           <https://github.com/mikemol/nemik/ns#retiredBy> ?ended .
+                    FILTER(?other != $this)
+                }
+                FILTER NOT EXISTS {
+                    ?other <https://github.com/mikemol/nemik/ns#supersedes> $this ;
+                           <https://github.com/mikemol/nemik/ns#oneOff> ?once ;
+                           <https://github.com/mikemol/nemik/ns#oneOffReason> ?why .
+                    FILTER(?other != $this)
+                }
+                # nemik:W3157: one that is recurring too is judged by this rule itself, so the chain
+                # draws one row, at its live end; a one-off is not judged, so it needs its reason
+                FILTER NOT EXISTS {
+                    ?other <https://github.com/mikemol/nemik/ns#supersedes> $this ;
+                           <https://github.com/mikemol/nemik/ns#recurring> ?again .
+                    FILTER(?other != $this)
+                    FILTER NOT EXISTS { ?other <https://github.com/mikemol/nemik/ns#oneOff> ?once }
+                }
+            }""" ] ;
+    sh:sparql [
+        sh:message "retired by a ruling that resolves to nothing: retired_by names a card (<repo>:W<n>) or a transcript record a card's warrant carries" ;
+        sh:select """
+            SELECT $this WHERE {
+                $this <https://github.com/mikemol/nemik/ns#retiredBy> ?ruling .
+                FILTER NOT EXISTS { ?ruling a <http://open-services.net/ns/cm#ChangeRequest> }
+                FILTER NOT EXISTS { ?ruling a <https://github.com/mikemol/nemik/ns#Dropped> }
+                FILTER NOT EXISTS { ?ruling a <http://www.w3.org/ns/prov#Entity> }
+                FILTER NOT EXISTS {
+                    ?other <https://github.com/mikemol/nemik/ns#supersedes> $this .
+                    FILTER(?other != $this)
+                }
+            }""" ] ;
+    sh:sparql [
+        sh:message "a failure retired by a ruling is no longer one, so the retro does not also call it recurring: say recurring false, or name the layer that stops it" ;
+        sh:select """
+            SELECT $this WHERE {
+                $this <https://github.com/mikemol/nemik/ns#retiredBy> ?ruling ;
+                      <https://github.com/mikemol/nemik/ns#recurring> ?r .
+                FILTER(STR(?r) = "true")
+                FILTER NOT EXISTS {
+                    ?other <https://github.com/mikemol/nemik/ns#supersedes> $this .
+                    FILTER(?other != $this)
+                }
+            }""" ] .
+
+# nemik:W3146: a retro that calls its failure a one-off passes the rule above, so it says why it is
+# one. Info: the field is newer than the retros, which are written once and cannot gain it.
+nemik:RetroOneOffReasonShape a sh:NodeShape ;
+    sh:targetClass nemik:Retro ;
+    sh:severity sh:Info ;
+    sh:sparql [
+        sh:message "a one-off with no reason: say why the failure will not come back (one_off_reason), since one_off passes the enforcement rule" ;
+        sh:select """
+            SELECT $this WHERE {
+                $this <https://github.com/mikemol/nemik/ns#oneOff> ?o .
+                FILTER(STR(?o) = "true")
+                FILTER NOT EXISTS {
+                    $this <https://github.com/mikemol/nemik/ns#oneOffReason> ?why .
+                    FILTER(STRLEN(STR(?why)) > 0)
+                }
                 FILTER NOT EXISTS {
                     ?other <https://github.com/mikemol/nemik/ns#supersedes> $this .
                     FILTER(?other != $this)
@@ -775,15 +887,15 @@ nemik:RetroDeltaShape a sh:NodeShape ;
                 }
             }""" ] .
 
-# A retro's timeline is frozen (nemik:W757, gate G1): the ledger lines it reasons from are written
-# once and hashed (mtools --retro-freeze), so the retro cannot be fitted to a timeline rewritten
-# afterwards. Info, not a verdict: nemik cannot check the hash against the lines, only that one was
-# recorded.
+# A retro's timeline is frozen (nemik:W757, gate G1): the lines it reasons from are fixed by what
+# frozen_timeline holds, so the retro cannot be fitted to a timeline rewritten afterwards. No command
+# freezes one yet (nemik:W3147); mtools' retro scaffold fills in the landing's stack key. Info, not a
+# verdict: nemik cannot check the field against the lines, only that it is there.
 nemik:RetroTimelineShape a sh:NodeShape ;
     sh:targetClass nemik:Retro ;
     sh:severity sh:Info ;
     sh:sparql [
-        sh:message "no frozen timeline: this retro records no content hash of its write-once timeline (mikemol --retro-freeze), so the timeline can change under it" ;
+        sh:message "no frozen timeline: this retro does not say what fixes its timeline (frozen_timeline: a stack key, a commit or a hash), so the timeline can change under it" ;
         sh:select """
             SELECT $this WHERE {
                 $this a <https://github.com/mikemol/nemik/ns#Retro> .

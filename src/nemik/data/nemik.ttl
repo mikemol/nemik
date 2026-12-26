@@ -138,12 +138,14 @@ nemik:findingCard a rdf:Property ; rdfs:comment "The card that carries a finding
 nemik:findingOwner a rdf:Property ; rdfs:comment "Who owns a finding's card (nemik:W754, G7)." .
 nemik:findingWitness a rdf:Property ; rdfs:comment "What shows a finding's fix landed, a query and not prose (nemik:W754, G7)." .
 # nemik:W757 (gate G1): the retro's timeline is frozen before it is read.
-nemik:frozenTimeline a rdf:Property ; rdfs:comment "The content hash of the retro's write-once timeline (ledger lines frozen by mtools --retro-freeze); absent means the timeline can still change under the retro (nemik:W757, G1)." .
+nemik:frozenTimeline a rdf:Property ; rdfs:comment "What fixes the retro's timeline: a landing's stack key, a commit or a content hash; absent means the timeline can still change under the retro (nemik:W757, G1)." .
 
 # nemik:W651 (gates G9 and G2): how strongly a retro's fix is enforced, and what changed.
 nemik:enforcementLayer a rdf:Property ; rdfs:comment "Where a retro's fix is enforced: memory, instructions, trigger, hook or gate, weakest to strongest (nemik:W651, G9)." .
 nemik:recurring a rdf:Property ; rdfs:comment "'true' when the retro's failure class has happened before; such a class below the hook layer is refused unless declared one-off (nemik:W651, G9)." .
 nemik:oneOff a rdf:Property ; rdfs:comment "'true' when the retro declares the failure a one-off, so a layer below hook is acceptable (nemik:W651, G9)." .
+nemik:oneOffReason a rdf:Property ; rdfs:comment "Why a failure the retro calls a one-off will not come back (nemik:W3146)." .
+nemik:retiredBy a rdf:Property ; rdfs:comment "The ruling that ended a failure's standing as one, in place of an enforcement layer: a card, or a transcript record a card's warrant carries (nemik:W3146)." .
 nemik:delta a rdf:Property ; rdfs:comment "What the retro computed changed between prediction and outcome; empty is not a delta (nemik:W651, G2)." .
 
 # nemik:W755 (gate G8): a retro's handoff to whoever acts on it.

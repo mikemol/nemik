@@ -60,6 +60,19 @@ FLAWS: dict[str, tuple[dict[str, object], str]] = {
         {"enforcement_layer": "memory"},
         "below the hook layer",
     ),
+    "recurring-and-silent": (
+        {"enforcement_layer": ""},
+        "nothing said of what stops it",
+    ),
+    "unresolved-ruling": (
+        {"retired_by": "b:W9", "recurring": False},
+        "a ruling that resolves to nothing",
+    ),
+    "retired-and-recurring": (
+        {"retired_by": "W1"},
+        "does not also call it recurring",
+    ),
+    "unexplained-one-off": ({"one_off": True}, "a one-off with no reason"),
     "blameful-root": (
         {"root": "someone forgot to run the registry targets"},
         "the root reads as blame",
