@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from nemik.exportcli import main
+from nemik.exportcli import export as main
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -83,7 +83,7 @@ def _run(tmp_path: Path) -> Path:
     listing.write_text(json.dumps(LUTHEN), encoding="utf-8")
     out = tmp_path / "exports"
     argv = ["--root", str(root), "--withheld", str(listing), "--out", str(out)]
-    main(argv)
+    assert main(argv) == 0
     return out
 
 

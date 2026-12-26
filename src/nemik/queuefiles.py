@@ -31,7 +31,8 @@ def default_root() -> Path:
         The directory named by $NEMIK_ROOT, else ~/github.
 
     """
-    return Path(os.environ.get("NEMIK_ROOT") or host_fleet())
+    named = os.environ.get("NEMIK_ROOT", "")
+    return Path(named) if named else host_fleet()
 
 
 def workstream_files(root: Path, name: str) -> list[tuple[str, Path]]:
