@@ -59,7 +59,7 @@ from nemik.critical import parse_args as critical_args
 from nemik.critical import report as critical_report
 from nemik.digest import collapse, delta
 from nemik.floorasks import floor_asks, unresolved
-from nemik.hostapply import HOST_REF, load_file
+from nemik.hostapply import HOST_REF, HostApply, load_file
 from nemik.idle import findings as idle_findings
 from nemik.idle import stale_findings as stale_tick_findings
 from nemik.impasse import impasses
@@ -859,9 +859,9 @@ def _mark_unresolved(root: Path, merged: Graph) -> None:
     """
     try:
         export = load_file(root)
-    except ValueError:
+    except (OSError, ValueError):
         return
-    if export is None:
+    if not isinstance(export, HostApply):
         return
     for node, cited in list(merged.subject_objects(NEMIK.blockedOn)):
         m = HOST_REF.fullmatch(str(cited).strip())
@@ -1689,7 +1689,7 @@ DIGEST_FILE = "fleet-survey.json"
 WARNINGS_FILE = "fleet-warnings.json"  # nemik:W2511: each repo's warning rows
 CODE_SUFFIXES = frozenset({".py", ".ttl", ".toml", ".json"})
 # what a survey reads outside the queues, by path: the root's host-apply export and loop prompt
-# (hostapply.load, idle.prompt_lag), and in each repo the loop prompt it last acknowledged and the
+# (load_file, idle.prompt_lag), and in each repo the loop prompt it last acknowledged and the
 # pyproject nemik.adoption reads
 ROOT_READS = ("host-apply.json", ".claude/loop-prompt.md")
 REPO_READS = (".git/mtools/loop-prompt.seen", "pyproject.toml")

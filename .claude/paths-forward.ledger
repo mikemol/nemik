@@ -11949,3 +11949,25 @@
 2026-12-26T01:16:40Z  status W3146 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
 2026-12-26T01:17:59Z  status W3037 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
 2026-12-26T01:27:03Z  status W3037 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T01:53:23Z  status W2752 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T01:53:23Z  status W3146 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T01:53:23Z  status W3147 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T01:53:23Z  status W3157 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T01:53:26Z  status W3157 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T01:53:29Z  status W2752 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T01:53:29Z  status W2784 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T01:53:32Z  status W3147 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T02:05:04Z  interrupt W3161 minted    -         "luthen registers nemik_working_stale and nemik_working_unjudged, so the stale-card count is stored and its trend can be read"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=nemik:W3037
+2026-12-26T02:05:22Z  status W3161 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T02:06:28Z  interrupt W3162 minted    -         "The host-apply witness reads the export luthen publishes, and runs no program from luthen's checkout"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=nemik:W1713
+2026-12-26T02:06:31Z  interrupt W3163 minted    -         "A host citation that could not be checked says so: an export that is missing or unreadable is one Warning, never silence"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=nemik:W1713
+2026-12-26T02:06:34Z  interrupt W3164 minted    -         "nemik runs no program from a sibling checkout: the liveness read in wake.py and the queries in endpoint.py"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=nemik:W1713
+2026-12-26T02:06:44Z  status W3162 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T02:06:46Z  status W3163 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T06:44:41Z  status W2946 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T06:46:04Z  status W2946 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T06:46:39Z  interrupt W3165 minted    -         "rewakeage says an unusable stamp and a repo never nudged with a class of their own, and wake.py's two translations go"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=nemik:W2946
+2026-12-26T06:46:50Z  status W3165 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T06:51:59Z  status W3037 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T06:52:01Z  status W1713 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T06:55:01Z  status W2947 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465

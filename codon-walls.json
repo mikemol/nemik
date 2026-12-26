@@ -188,9 +188,6 @@
   "weakref": "reached",
   "zlib": "reached"
  },
- "hostapply": {
-  "mikemol.* (third-party)": "reached"
- },
  "hostroot_cli": {
   "argparse": "reached",
   "datetime": "reached",
