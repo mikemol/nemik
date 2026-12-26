@@ -59,7 +59,7 @@ from nemik.critical import parse_args as critical_args
 from nemik.critical import report as critical_report
 from nemik.digest import collapse, delta
 from nemik.floorasks import floor_asks, unresolved
-from nemik.hostapply import HOST_REF, HostApply, load_file
+from nemik.hostapply import EXPORT, HOST_REF, HostApply, is_stale, load_file
 from nemik.idle import findings as idle_findings
 from nemik.idle import stale_findings as stale_tick_findings
 from nemik.impasse import impasses
@@ -77,7 +77,7 @@ from nemik.letters import (
     split_orphans,
 )
 from nemik.marks import MARKS, bad_instants, mark_source, marks_from_text
-from nemik.pacecli import EXPORT_TREE, behind_files, pace_gap
+from nemik.pacecli import EXPORT_TREE, behind_files, export_dir, pace_gap
 from nemik.pacepublish import PACE_FILE
 from nemik.packaged import files
 from nemik.paydownrank import paydown_cards
@@ -851,22 +851,94 @@ def _read_queues(
     return graphs, refused, merged
 
 
+class Unread:
+    """A host-apply export that nobody could read, which is not one that holds no row."""
+
+    why: str
+
+    def __init__(self, why: str) -> None:
+        """Hold what stopped the read, as the end of a sentence about the export."""
+        self.why = why
+
+
+def host_export(root: Path) -> HostApply | Unread:
+    """Read luthen's host-apply export for a root (nemik:W3163). It starts no process.
+
+    Args:
+        root: The fleet root.
+
+    Returns:
+        The export, or Unread when the file is missing, unreadable or malformed.
+
+    """
+    try:
+        read = load_file(export_dir(root, EXPORT))
+    except (OSError, ValueError) as error:
+        return Unread(f"cannot be read ({type(error).__name__})")
+    return read if isinstance(read, HostApply) else Unread("is missing")
+
+
+def _is_old(export: HostApply) -> bool:
+    return is_stale(export, dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ"))
+
+
+def _host_citations(merged: Graph) -> list[tuple[Node, Node, str]]:
+    # Each blocked card that cites a host-apply row: the card, the citation and the row's id.
+    found: list[tuple[Node, Node, str]] = []
+    for node, cited in merged.subject_objects(NEMIK.blockedOn):
+        match = HOST_REF.fullmatch(str(cited).strip())
+        if match and (node, OSLC_CM.state, NEMIK.Blocked) in merged:
+            found.append((node, cited, match[1]))
+    return found
+
+
 def _mark_unresolved(root: Path, merged: Graph) -> None:
     """Mark a cited host-apply row the export does not hold (nemik:W256).
 
-    Only the file is read (no exporter subprocess), and no export at all leaves the citation as
-    it was.
+    An export that could not be read leaves the citation unmarked, and `_unchecked_citations` says
+    so: unmarked would otherwise read as resolved (nemik:W3163).
     """
-    try:
-        export = load_file(root)
-    except (OSError, ValueError):
+    cited = _host_citations(merged)
+    if not cited:
         return
-    if not isinstance(export, HostApply):
+    export = host_export(root)
+    if isinstance(export, Unread):
         return
-    for node, cited in list(merged.subject_objects(NEMIK.blockedOn)):
-        m = HOST_REF.fullmatch(str(cited).strip())
-        if m and m[1] not in export.rows:
-            merged.add((node, NEMIK.unresolvedBlocker, cited))
+    for node, text, row in cited:
+        if row not in export.rows:
+            merged.add((node, NEMIK.unresolvedBlocker, text))
+
+
+def _unchecked_citations(
+    root: Path, merged: Graph, by_repo: dict[str, list[Finding]]
+) -> None:
+    """Warn each repo whose host citations were held against no export, or against an old one."""
+    counts: dict[str, int] = {}
+    for node, _, _ in _host_citations(merged):
+        repo = ref(node).partition(":")[0]
+        counts[repo] = counts.get(repo, 0) + 1
+    if not counts:
+        return
+    export = host_export(root)
+    if isinstance(export, HostApply) and not _is_old(export):
+        return
+    why = export.why if isinstance(export, Unread) else "is over an hour old"
+    for repo, count in counts.items():
+        said = (
+            f"{count} host:<row> citation(s) here, and luthen's {EXPORT} {why}: whether the row "
+            "exists or is applied is unknown. luthen's nemik export writes the file; ask there "
+            "why it did not"
+        )
+        by_repo.setdefault(repo, []).append(("Warning", "--", said))
+
+
+def _host_key(root: Path) -> bytes:
+    # What a survey takes from the export, for its cache key: the rows' ids and whether it could be
+    # read or was old. Not the file's bytes: luthen stamps it anew every few minutes.
+    export = host_export(root)
+    if isinstance(export, Unread):
+        return export.why.encode()
+    return "\n".join([str(_is_old(export)), *sorted(export.rows)]).encode()
 
 
 def parse_retro_baseline(text: str, name: str = RETRO_BASELINE) -> list[str]:
@@ -1316,6 +1388,8 @@ def _fleet_checks(
     _pace_gap_findings(root, by_repo)
     # nemik:W577: a loop that ticks idle with nothing workable is told to disarm or name its wait.
     _add_notes(by_repo, idle_notes(root, merged, repos, weights_toml))
+    # nemik:W3163: a host:<row> citation nobody could hold against luthen's export.
+    _unchecked_citations(root, merged, by_repo)
     # nemik:W1997: a card waiting on a blocker that keeps landing, from the landings document.
     _rolling_findings(
         root, merged, by_repo, _declared_int(weights_toml, "rolling", "percentile", 90)
@@ -1688,10 +1762,10 @@ def integrity_report(root: Path, only: str | None = None) -> int:
 DIGEST_FILE = "fleet-survey.json"
 WARNINGS_FILE = "fleet-warnings.json"  # nemik:W2511: each repo's warning rows
 CODE_SUFFIXES = frozenset({".py", ".ttl", ".toml", ".json"})
-# what a survey reads outside the queues, by path: the root's host-apply export and loop prompt
-# (load_file, idle.prompt_lag), and in each repo the loop prompt it last acknowledged and the
-# pyproject nemik.adoption reads
-ROOT_READS = ("host-apply.json", ".claude/loop-prompt.md")
+# what a survey reads outside the queues, by path: the root's loop prompt (idle.prompt_lag), and in
+# each repo the loop prompt it last acknowledged and the pyproject nemik.adoption reads. The
+# host-apply export is a part of its own (_host_key)
+ROOT_READS = (".claude/loop-prompt.md",)
 REPO_READS = (".git/mtools/loop-prompt.seen", "pyproject.toml")
 # seconds: findings about "how long ago" change with the clock, in these steps
 CLOCK_BUCKET = 600
@@ -1725,7 +1799,7 @@ def survey_inputs(root: Path, *, digest: bool, round_text: str = "") -> list[byt
 
     """
     here = Path(__file__).resolve().parent
-    parts = [b"digest" if digest else b"full", round_text.encode()]
+    parts = [b"digest" if digest else b"full", round_text.encode(), _host_key(root)]
     parts.extend(
         path.read_bytes()
         for path in sorted(here.rglob("*"))
