@@ -36,8 +36,8 @@ def test_due_nudges_backs_off_for_thirty_minutes() -> None:
     assert due_nudges(rows, {"alpha": NOW.timestamp() - 31 * 60}, NOW) == rows
 
 
-def test_due_nudges_filters_state_waiting_and_backoff_then_records_seen() -> None:
-    """Due nudges filters state waiting and backoff then records seen."""
+def test_due_nudges_filters_state_waiting_and_backoff_and_records_nothing() -> None:
+    """MUTANT: marked as sent when listed, alpha went quiet though nobody was told (W1226)."""
     rows: list[WakeRow] = [
         {"repo": "alpha", "state": "asleep", "waiting": [{"blocked": "x"}]},
         {
@@ -55,5 +55,4 @@ def test_due_nudges_filters_state_waiting_and_backoff_then_records_seen() -> Non
     seen = {"delta": NOW.timestamp() - 60}
     due = due_nudges(rows, seen, NOW)
     assert [r["repo"] for r in due] == ["alpha"]
-    assert seen["alpha"] == NOW.timestamp()  # recorded for next call's backoff
-    assert seen["delta"] == NOW.timestamp() - 60  # untouched: it wasn't due
+    assert seen == {"delta": NOW.timestamp() - 60}

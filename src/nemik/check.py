@@ -2054,7 +2054,7 @@ def wake_main(argv: list[str] | None = None, g: Graph | None = None) -> None:
     args = wake_args(argv)
     if g is None:
         g = Graph()
-        if not args.series_only:
+        if not args.series_only and not args.sent:
             for _, qg, _ in survey(args.root, check=False):
                 if qg is not None:
                     g += qg

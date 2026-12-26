@@ -93,17 +93,35 @@ def test_a_bad_alarm_is_reported_not_fatal(tmp_path: Path) -> None:
     assert any(a["at"] == "2026-10-01T20:00:00Z" for a in got)
 
 
-def test_alarms_nudge_delivers_each_firing_once(
+def _recorded(state: Path) -> list[str]:
+    """Read the names the nudges state file holds.
+
+    Returns:
+        The names, sorted.
+
+    """
+    held = cast("dict[str, float]", json.loads(state.read_text(encoding="utf-8")))
+    return sorted(held)
+
+
+def _life(root: Path) -> None:
+    """Make a fleet of one repo, life, whose queue holds no card."""
+    queue = root / "life" / ".claude" / "paths-forward.json"
+    queue.parent.mkdir(parents=True)
+    queue.write_text("{}", encoding="utf-8")
+
+
+def test_a_firing_is_listed_until_it_is_recorded_as_sent(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    """nemik:W167: --alarms --nudge prints a firing on the first run only, sharing nudges state."""
+    """nemik:W167, W1226: a look changes nothing; --sent with the line's own key ends one firing."""
+    _life(tmp_path)
     g, state = _graph(tmp_path), tmp_path / "nudges.json"
-    payload: dict[str, object] = {"life": 1.0}
-    state.write_text(json.dumps(payload))  # a repo nudge already recorded there
+    kept = '{"life": 1.0}'  # a repo nudge already recorded there
+    state.write_text(kept, encoding="utf-8")
     argv = [
         "--alarms",
         "--nudge",
-        "--json",
         "--since",
         "2026-10-01T00:00:00+00:00",
         "--until",
@@ -113,15 +131,48 @@ def test_alarms_nudge_delivers_each_firing_once(
         "--liveness",
         str(tmp_path / "none"),
     ]
-    main(argv, g)
+    main([*argv, "--json"], g)
     first = _alarms(capsys.readouterr().out)
+    main([*argv, "--json"], g)
+    assert _alarms(capsys.readouterr().out) == first
+    assert state.read_text(encoding="utf-8") == kept
     main(argv, g)
-    second = _alarms(capsys.readouterr().out)
-    assert first
-    assert second == []
-    assert cast("dict[str, object]", json.loads(state.read_text()))[
-        "life"
-    ] == pytest.approx(1.0, rel=0, abs=0)  # the repo nudge state survives
+    asked = [ln for ln in capsys.readouterr().out.splitlines() if "once sent:" in ln]
+    assert len(asked) == len(first)
+    key = asked[0].split("'")[1]
+    assert f"'key': '{key}'" in first[0]  # the JSON row carries it for a program
+    main(["--sent", key, "--nudges-state", str(state), "--root", str(tmp_path)])
+    capsys.readouterr()
+    main([*argv, "--json"], g)
+    assert _alarms(capsys.readouterr().out) == first[1:]
+    assert _recorded(state) == sorted(["life", key])
+
+
+@pytest.mark.parametrize(
+    "wrong",
+    [
+        "lief",
+        "alarm|",
+        "alarm|lief:W9||2026-10-01T20:00:00Z",
+        "alarm|life:W9||soon",
+        "alarm|life:W9|2026-10-01T20:00:00Z",
+        "alarn|life:W9||2026-10-01T20:00:00Z",
+    ],
+)
+def test_a_repo_is_recorded_as_sent_and_a_name_nobody_has_is_refused(
+    wrong: str, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """With one unknown name nothing is recorded, so a typo cannot silence a row."""
+    _life(tmp_path)
+    state = tmp_path / "nudges.json"
+    words = ["--root", str(tmp_path), "--nudges-state", str(state), "--sent", "life"]
+    with pytest.raises(SystemExit):
+        main([*words, "--sent", wrong])
+    assert f"no such repo or alarm: {wrong}" in capsys.readouterr().err
+    assert not state.exists()
+    main(words)
+    assert "recorded as sent: life" in capsys.readouterr().out
+    assert _recorded(state) == ["life"]
 
 
 def test_live_owner_gets_a_send_ready_line_and_a_sleeper_does_not(

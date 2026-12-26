@@ -11,13 +11,15 @@ def _a(at: str, rid: str = "", ref: str = "life:W12") -> Alarm:
     return {"ref": ref, "recurrence_id": rid, "at": at, "trigger": "-PT15M"}
 
 
-def test_a_firing_is_delivered_once_across_overlapping_windows() -> None:
-    """A firing is delivered once across overlapping windows."""
+def test_a_firing_is_listed_until_it_is_recorded_across_overlapping_windows() -> None:
+    """Listing a firing does not deliver it (nemik:W1226); recording its key does, once."""
     seen: dict[str, float] = {}
-    first = undelivered([_a("2026-10-01T13:00:00Z")], seen)
-    again = undelivered([_a("2026-10-01T13:00:00Z")], seen)
-    assert len(first) == 1
-    assert again == []
+    firing = _a("2026-10-01T13:00:00Z")
+    assert undelivered([firing], seen) == [firing]
+    assert undelivered([firing], seen) == [firing]
+    assert seen == {}
+    seen[alarm_key(firing)] = 1.0
+    assert undelivered([_a("2026-10-01T13:00:00Z")], seen) == []
 
 
 def test_occurrences_and_instants_are_distinct() -> None:

@@ -38,7 +38,7 @@ from nemik.blocks import inbound, operator_asks, with_salience
 from nemik.flags import command_line, parse_flags
 from nemik.luthenseries import load
 from nemik.pacecli import export_dir
-from nemik.queuefiles import default_root
+from nemik.queuefiles import QUEUE, default_root, workstream_files
 from nemik.say import say, warn
 
 if TYPE_CHECKING:
@@ -78,6 +78,7 @@ class Alarm(TypedDict):
     state: NotRequired[str]
     at: NotRequired[str]
     recurrence_id: NotRequired[str]
+    key: NotRequired[str]
     title: NotRequired[str]
     message: NotRequired[str]
 
@@ -383,12 +384,13 @@ def due_nudges(
 ) -> list[WakeRow]:
     """Rows worth nudging now (asleep or idle, something waiting, backoff not active).
 
-    `seen` is {repo: unix_seconds_last_nudged}, read and written by the caller (nudges_path() by
-    default) -- should_nudge() itself owns no state file. Mutates `seen` in place for the repos
-    returned, so a caller can write it straight back out.
+    Args:
+        rows: The roster.
+        seen: {repo: unix seconds of its last nudge}, as record_sent keeps it; not changed.
+        now: The moment to judge at; the real now by default.
 
     Returns:
-        The rows to nudge, with `seen` updated for them.
+        The rows to nudge.
 
     """
     now = now or datetime.now(UTC)
@@ -400,10 +402,8 @@ def due_nudges(
         last: rewakeage.Nudged | rewakeage.NeverNudged = rewakeage.NeverNudged(repo)
         if repo in seen:
             last = rewakeage.Nudged(seen[repo])
-        if not rewakeage.should_nudge(last, now):
-            continue
-        seen[repo] = now.timestamp()
-        due.append(r)
+        if rewakeage.should_nudge(last, now):
+            due.append(r)
     return due
 
 
@@ -430,6 +430,9 @@ def _write_seen(path: Path, seen: dict[str, float]) -> None:
     path.write_text(json.dumps(seen, sort_keys=True), encoding="utf-8")
 
 
+ALARM = "alarm|"  # how a firing's key starts; no repo's name holds a bar
+
+
 def alarm_key(a: Alarm) -> str:
     """nemik:W166: a firing's identity, (ref, RECURRENCE-ID, instant), in the nudges state's keys.
 
@@ -439,34 +442,62 @@ def alarm_key(a: Alarm) -> str:
         The key, `alarm|<ref>|<recurrence id>|<instant>`.
 
     """
-    return f"alarm|{a['ref']}|{a['recurrence_id']}|{a['at']}"
+    return f"{ALARM}{a['ref']}|{a['recurrence_id']}|{a['at']}"
 
 
-def undelivered(
-    fired: list[Alarm], seen: dict[str, float], now: datetime | None = None
-) -> list[Alarm]:
-    """Pick undelivered fired alarms, marking each delivered in `seen` (mutated, like due_nudges).
+def _is_alarm_key(text: str, known: set[str]) -> bool:
+    # The shape alarm_key writes, for a card of a known repo and an instant that can be read. A key
+    # that passes and names no firing silences nothing: the real one is still listed.
+    parts = text.split("|")
+    if len(parts) != len(("alarm", "ref", "recurrence", "instant")):
+        return False
+    at = rewakeage.age_of(parts[3], datetime.now(UTC))
+    known_repo = parts[1].partition(":")[0] in known
+    return text.startswith(ALARM) and known_repo and isinstance(at, rewakeage.Age)
 
-    A firing is delivered once: the same (ref, occurrence, instant) seen again by an overlapping
-    window is skipped. Error rows (a bad trigger) have no instant, are never marked, and so stay
-    visible every run until the queue is fixed.
+
+def undelivered(fired: list[Alarm], seen: dict[str, float]) -> list[Alarm]:
+    """Pick the fired alarms nobody has recorded as sent (`record_sent`).
+
+    A firing is delivered once: the same (ref, occurrence, instant) in an overlapping window is
+    skipped once recorded. Error rows (a bad trigger) have no instant, cannot be recorded, and so
+    stay visible every run until the queue is fixed.
+
+    Args:
+        fired: The alarms that fired.
+        seen: What the state file holds; not changed.
 
     Returns:
         The alarms not yet delivered, error rows included.
 
     """
-    now = now or datetime.now(UTC)
-    out: list[Alarm] = []
-    for a in fired:
-        if a.get("error"):
-            out.append(a)
-            continue
-        k = alarm_key(a)
-        if k in seen:
-            continue
-        seen[k] = now.timestamp()
-        out.append(a)
-    return out
+    return [a for a in fired if a.get("error") or alarm_key(a) not in seen]
+
+
+def record_sent(
+    path: Path, names: list[str], known: set[str], now: datetime
+) -> list[str]:
+    """Record that a nudge or an alarm was sent, which starts its backoff (nemik:W1226).
+
+    Only this writes the state file. Printing a due row used to, so a look at the list silenced
+    every row on it for thirty minutes, though nobody had been told.
+
+    Args:
+        path: The nudges state file.
+        names: The repos nudged, and the keys of the alarms sent, as the due lines print them.
+        known: The fleet's repos.
+        now: When they were sent.
+
+    Returns:
+        The names that are neither; with any, nothing is recorded.
+
+    """
+    wrong = [n for n in names if n not in known and not _is_alarm_key(n, known)]
+    if not wrong:
+        seen = _read_seen(path)
+        seen.update(dict.fromkeys(names, now.timestamp()))
+        _write_seen(path, seen)
+    return wrong
 
 
 def series_lines(series: Series, repos: list[str], *, only: bool = False) -> list[str]:
@@ -560,6 +591,7 @@ VALUED = [
     "--series",
     "--series-max-age",
     "--repo",
+    "--sent",
 ]
 SWITCHES = [
     "--all",
@@ -573,7 +605,8 @@ SWITCHES = [
 DEFAULT_SERIES_MAX_AGE = 900
 BAD_USAGE = 2  # argparse's exit status for a command line it could not read
 USAGE = (
-    "usage: nemik-wake [--root ROOT] [--liveness FILE] [--all] [--json] [--nudge] [...]"
+    "usage: nemik-wake [--root ROOT] [--liveness FILE] [--all] [--json] [--nudge] [...]\n"
+    "       nemik-wake --sent NAME [--sent NAME ...]   record that a due row was sent"
 )
 
 
@@ -595,6 +628,7 @@ class Options:
     repo: list[str] | None
     series: Path | None
     series_max_age: int
+    sent: list[str]
     help: bool
     errors: list[str]
 
@@ -622,6 +656,7 @@ class Options:
         self.series_only = flags.has("--series-only")
         self.only = flags.has("--only")
         self.repo = flags.every("--repo") or None
+        self.sent = flags.every("--sent")
         given = flags.first("--series", "")
         self.series = Path(given) if given else None
         self.series_max_age = DEFAULT_SERIES_MAX_AGE
@@ -672,9 +707,10 @@ def _report_alarms(g: Graph, args: Options, live: Liveness, source: str) -> None
     if args.nudge:
         # nemik:W167: alarms go out through the nudge path, so each firing is delivered once
         # (W166's key) in the same state file the repo nudges use.
-        seen = _read_seen(args.nudges_state)
-        fired = undelivered(fired, seen)
-        _write_seen(args.nudges_state, seen)
+        fired = undelivered(fired, _read_seen(args.nudges_state))
+        for a in fired:
+            if not a.get("error"):
+                a["key"] = alarm_key(a)  # what a reader of the JSON gives --sent
     if args.json:
         say(
             _dump_doc(
@@ -696,6 +732,8 @@ def _report_alarms(g: Graph, args: Options, live: Liveness, source: str) -> None
         )
         if a.get("message"):
             say(f"      send: {a['message'].splitlines()[0]}")
+        if a.get("key"):
+            say(f"      once sent: nemik-wake --sent '{a['key']}'")
 
 
 def _report_roster(g: Graph, args: Options, live: Liveness, source: str) -> None:
@@ -709,9 +747,7 @@ def _report_roster(g: Graph, args: Options, live: Liveness, source: str) -> None
         if args.all or r["state"] != "awake"
     ]
     if args.nudge:
-        seen = _read_seen(args.nudges_state)
-        rows = due_nudges(rows, seen)
-        _write_seen(args.nudges_state, seen)
+        rows = due_nudges(rows, _read_seen(args.nudges_state))
     if args.json:
         say(
             _dump_doc({"liveness": source, "roster": rows, "operator": operator_row(g)})
@@ -729,6 +765,8 @@ def _report_roster(g: Graph, args: Options, live: Liveness, source: str) -> None
                 or f"waiting on {r['repo']}: claim with --enables {w['blocked']}"
             )
             say(f"          {w['blocked']:28} {claim:22} {w['title'][:60]}")
+        if args.nudge:
+            say(f"          once sent: nemik-wake --sent {r['repo']}")
     op = operator_row(g)
     say(f"\nYOU     operator  ({len(op['waiting'])} need you: nemik-operator)")
     # nemik:W298: the five heaviest, with the demand waiting behind each
@@ -736,18 +774,37 @@ def _report_roster(g: Graph, args: Options, live: Liveness, source: str) -> None
         say(f"  {w['salience']:6.1f} {w['blocked']:28} {w['title'][:60]}")
 
 
+def _report_sent(args: Options) -> None:
+    """Record the names --sent gives and say so, or refuse them all when one is unknown.
+
+    Raises:
+        SystemExit: 2 when a name is neither a repo of the fleet nor an alarm's key.
+
+    """
+    known = {repo for repo, _ in workstream_files(args.root, QUEUE)}
+    wrong = record_sent(args.nudges_state, args.sent, known, datetime.now(UTC))
+    if wrong:
+        warn(f"nemik-wake: error: --sent: no such repo or alarm: {', '.join(wrong)}")
+        raise SystemExit(BAD_USAGE)
+    say(f"recorded as sent: {', '.join(args.sent)}")
+
+
 def report(args: Options, g: Graph) -> None:
     """Print the roster of workstreams, or with --alarms the alarms that fired.
 
     The roster lists the workstreams that are not awake (all with --all) plus the operator row.
-    --nudge keeps only rows due a nudge, or only alarms not yet delivered, and records them in
-    the nudges state file. --json prints machine-readable output.
+    --nudge keeps only rows due a nudge, or only alarms not yet delivered, and changes nothing;
+    --sent NAME records one as sent in the nudges state file, and prints no roster (nemik:W1226).
+    --json prints machine-readable output.
 
     Args:
         args: the parsed command line.
         g: the fleet's merged graph.
 
     """
+    if args.sent:
+        _report_sent(args)
+        return
     if args.series_only:
         series_report(
             args.repo or [], series_path(args), args.series_max_age, only=args.only
