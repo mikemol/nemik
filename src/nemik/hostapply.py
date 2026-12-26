@@ -20,7 +20,8 @@ checks.host_apply_export`); nemik READS it and never writes or executes anything
 A malformed export is reported in `problems`, not repaired and not silently partial.
 
 nemik:W1713: this module compiles under the pinned Codon, so it reads JSON through nemik.tracker
-and instants through nemik.marks. Running luthen's exporter is nemik.witnesses' part.
+and instants through nemik.marks. It runs nothing: luthen publishes the file, and
+nemik.pacecli.export_dir says where it is for a root (nemik:W3162).
 """
 
 import re
@@ -298,10 +299,23 @@ def fact(export: HostApply, name: str, now: str) -> Fact | NoSuchRow:
     if name not in export.rows:
         return NoSuchRow(name)
     seen = Fact(export.rows[name], export.as_of)
-    then = epoch_seconds(export.as_of)
-    current = epoch_seconds(now)
-    if UNREADABLE not in {then, current}:
-        seen.stale = current - then > MAX_AGE_SECONDS
+    seen.stale = is_stale(export, now)
     marked = isinstance(seen.row.applied, Applied)
     seen.holds = marked and not seen.stale and not export.problems
     return seen
+
+
+def is_stale(export: HostApply, now: str) -> bool:
+    """Say whether an export is too old to prove anything, or its age cannot be read.
+
+    Args:
+        export: The export.
+        now: The current instant, as `YYYY-MM-DDTHH:MM:SS` ending in `Z` or `+00:00`.
+
+    Returns:
+        True when it is older than MAX_AGE_SECONDS, or when either instant is unreadable.
+
+    """
+    then = epoch_seconds(export.as_of)
+    current = epoch_seconds(now)
+    return UNREADABLE in {then, current} or current - then > MAX_AGE_SECONDS

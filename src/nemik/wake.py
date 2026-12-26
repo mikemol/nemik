@@ -37,7 +37,7 @@ from nemik.alarm import Schedule, fires_between
 from nemik.blocks import inbound, operator_asks, with_salience
 from nemik.flags import command_line, parse_flags
 from nemik.luthenseries import load
-from nemik.pacecli import EXPORT_TREE
+from nemik.pacecli import export_dir
 from nemik.queuefiles import default_root
 from nemik.say import say, warn
 
@@ -48,6 +48,8 @@ if TYPE_CHECKING:
     from rdflib.term import Node
 
     from nemik.luthenseries import Series
+
+SERIES = "luthen-series.json"  # luthen's loop and token snapshot
 
 # nemik:W549: mtools' mikemol.hooks.rewake (mtools:W1299) owns the constant and the pure pair.
 REWAKE_S = rewake.REWAKE_S
@@ -553,16 +555,16 @@ def series_report(
 
 
 def series_path(args: Options) -> Path:
-    """Locate the series snapshot: --series, else the root's, else luthen's export tree.
+    """Locate the series snapshot: --series, else where luthen's export is for the root.
 
     Returns:
-        The snapshot's path; luthen's export tree when the root holds none (nemik:W1287).
+        The snapshot's path; in luthen's export tree when the root is the host's own fleet and
+        holds none (nemik:W1287, W3162).
 
     """
     if args.series:
         return args.series
-    here = args.root / "luthen-series.json"
-    return here if here.exists() else EXPORT_TREE / "luthen-series.json"
+    return export_dir(args.root, SERIES) / SERIES
 
 
 VALUED = [

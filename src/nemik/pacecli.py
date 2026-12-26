@@ -19,6 +19,7 @@ import sys
 from pathlib import Path
 
 from nemik.pacepublish import BEHIND, OK, PACE_FILE, UNKNOWN, read_extras, read_pace
+from nemik.queuefiles import host_fleet
 
 EXPORT_TREE = Path.home() / ".local" / "share" / "luthen" / "nemik-export"
 BEHIND_EXIT = 1
@@ -31,6 +32,25 @@ ERA_DAYS = 146097  # days in a 400-year era
 STAMP_LENGTH = 20  # YYYY-MM-DDTHH:MM:SSZ
 MARCH = 3
 WRAP = 10  # the March-based month index (Jan, Feb) that belongs to the next civil year
+
+
+def export_dir(root: Path, name: str) -> Path:
+    """Find where luthen's export of a name is read for a root (nemik:W3162).
+
+    A pod's root is a copy of the export tree and a test's holds what the test wrote, so each has
+    its own file. The host's fleet root has none: there the file is in luthen's export tree.
+
+    Args:
+        root: The directory a command was given as its root.
+        name: The export's file name.
+
+    Returns:
+        The root, or luthen's export tree when the root is the host's fleet and holds no such file.
+
+    """
+    if (root / name).exists() or str(root.resolve()) != str(host_fleet().resolve()):
+        return root
+    return EXPORT_TREE
 
 
 def epoch_of(stamp: str) -> int:

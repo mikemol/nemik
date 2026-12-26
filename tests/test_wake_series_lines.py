@@ -204,13 +204,21 @@ def test_the_default_snapshot_is_in_luthens_export_tree(
     capsys: pytest.CaptureFixture[str],
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """With no --series and none under the root, the export tree's file is read."""
+    """With no --series and none under the host's fleet, the export tree's file is read.
+
+    The control: another root is never answered from there, but told its own file is missing.
+    """
     export = tmp_path / "export"
     export.mkdir()
     _fresh_snapshot(export / "luthen-series.json")
     root = tmp_path / "root"
     root.mkdir()
-    monkeypatch.setattr("nemik.wake.EXPORT_TREE", export)
-    main(["--series-only", "--only", "--root", str(root), "--repo", "mtools"])
+    monkeypatch.setattr("nemik.pacecli.EXPORT_TREE", export)
+    monkeypatch.setattr("nemik.pacecli.host_fleet", lambda: root)
+    words = ["--series-only", "--only", "--repo", "mtools", "--root"]
+    main([*words, str(root)])
     lines = capsys.readouterr().out.splitlines()
     assert [ln.split()[:2] for ln in lines] == [["mtools", "ok"]]
+    with pytest.raises(SystemExit):
+        main([*words, str(tmp_path)])
+    assert str(tmp_path / "luthen-series.json") in capsys.readouterr().err

@@ -28,12 +28,13 @@ from pathlib import Path
 from typing import TypedDict
 
 from mikemol.pathsforward.opa_eval import OpaUnavailableError, resolve
-from mikemol.procrun.proc import TimeoutExpired, capture
+from mikemol.procrun.proc import capture
 
 from nemik import edgeletters, hostapply
 from nemik._typing import TYPE_CHECKING
 from nemik.delivery import owed, stamp
 from nemik.flags import command_line, parse_flags
+from nemik.pacecli import export_dir
 from nemik.queuefiles import QUEUE, default_root, workstream_files
 from nemik.say import say, warn
 from nemik.shims.work_cli import commit_queue_answer, run_writer
@@ -352,44 +353,6 @@ def _promql(key: str) -> Fact | None:
     return {"values": values, "empty": not values}
 
 
-LUTHEN = "luthen-observability"
-EXPORTER = "checks.host_apply_export"
-EXPORTER_TIMEOUT_S = 60
-
-
-def host_apply(root: Path) -> hostapply.HostApply | hostapply.NoExport:
-    """Read `<root>/host-apply.json`, else run luthen's exporter from its venv.
-
-    The same two sources, in the same order, as nemik's liveness read (`nemik.wake.read_liveness`).
-
-    Args:
-        root: The fleet's root.
-
-    Returns:
-        The export, or NoExport when there is neither a file nor a runnable exporter. An export
-        that cannot be read raises ValueError or OSError.
-
-    Raises:
-        ValueError: when the exporter failed.
-
-    """
-    read = hostapply.load_file(root)
-    luthen = root / LUTHEN
-    python = luthen / ".venv" / "bin" / "python"
-    if isinstance(read, hostapply.HostApply) or not python.exists():
-        return read
-    command = [str(python), "-m", EXPORTER]
-    try:
-        done = capture(command, cwd=luthen, timeout=EXPORTER_TIMEOUT_S)
-    except TimeoutExpired as exc:
-        message = f"host-apply export unreadable: {exc}"
-        raise ValueError(message) from exc
-    if done.returncode != 0:
-        message = f"host-apply export unreadable: exporter exited {done.returncode}"
-        raise ValueError(message)
-    return hostapply.parse(done.stdout)
-
-
 def _apply(key: str) -> Fact | None:
     """Say whether a row of luthen's host-apply export has a live file matching its source.
 
@@ -402,7 +365,8 @@ def _apply(key: str) -> Fact | None:
 
     """
     try:
-        export = host_apply(default_root())
+        where = export_dir(default_root(), hostapply.EXPORT)
+        export = hostapply.load_file(where)
     except (OSError, ValueError):
         return None
     if isinstance(export, hostapply.NoExport):

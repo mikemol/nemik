@@ -14,14 +14,24 @@ from pathlib import Path
 QUEUE, LEDGER = "paths-forward.json", "paths-forward.ledger"
 
 
+def host_fleet() -> Path:
+    """Name the host's own fleet, whatever $NEMIK_ROOT says (nemik:W3162).
+
+    Returns:
+        ~/github.
+
+    """
+    return Path.home() / "github"
+
+
 def default_root() -> Path:
-    """$NEMIK_ROOT, else ~/github.
+    """$NEMIK_ROOT, else the host's own fleet.
 
     Returns:
         The directory named by $NEMIK_ROOT, else ~/github.
 
     """
-    return Path(os.environ.get("NEMIK_ROOT") or Path.home() / "github")
+    return Path(os.environ.get("NEMIK_ROOT") or host_fleet())
 
 
 def workstream_files(root: Path, name: str) -> list[tuple[str, Path]]:

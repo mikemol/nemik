@@ -7,23 +7,42 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from nemik import hostapply
+from nemik import hostapply, pacecli
 from nemik.hostapply import Applied, Fact, HostApply, NoExport, NotApplied, load_file
-from nemik.witnesses import host_apply
+from nemik.pacecli import export_dir
+from nemik.witnesses import facts
 
 if TYPE_CHECKING:
     from pathlib import Path
 
 
-def test_load_file_never_runs_the_exporter(tmp_path: Path) -> None:
-    """An installed exporter is left alone by the file-only read, and run by the witness's."""
+def test_a_witness_never_runs_a_program_from_luthens_checkout(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """MUTANT: the exporter in the checkout's venv was run when the root held no file (W3162)."""
+    ran = tmp_path / "ran"
     python = tmp_path / "luthen-observability" / ".venv" / "bin" / "python"
     python.parent.mkdir(parents=True)
-    python.write_text("#!/bin/sh\nexit 3\n", encoding="utf-8")
+    python.write_text(f"#!/bin/sh\ntouch {ran}\n", encoding="utf-8")
     python.chmod(0o700)
-    assert isinstance(load_file(tmp_path), NoExport)
-    with pytest.raises(ValueError, match="exited 3"):
-        host_apply(tmp_path)
+    monkeypatch.setenv("NEMIK_ROOT", str(tmp_path))
+    _, missing = facts('input.apply["home-mount"].applied == true')
+    assert missing == ['apply["home-mount"]']
+    assert not ran.exists()
+
+
+def test_the_hosts_fleet_reads_luthens_export_tree_and_any_other_root_its_own(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A file in the root wins; without one only the host's own fleet looks elsewhere."""
+    fleet, tree = tmp_path / "fleet", tmp_path / "tree"
+    fleet.mkdir()
+    monkeypatch.setattr(pacecli, "host_fleet", lambda: fleet)
+    monkeypatch.setattr(pacecli, "EXPORT_TREE", tree)
+    assert export_dir(fleet, hostapply.EXPORT) == tree
+    assert export_dir(tmp_path, hostapply.EXPORT) == tmp_path
+    (fleet / hostapply.EXPORT).write_text("{}", encoding="utf-8")
+    assert export_dir(fleet, hostapply.EXPORT) == fleet
 
 
 NOW = "2026-10-09T06:00:00Z"
@@ -222,20 +241,20 @@ def test_another_version_is_refused(version: object) -> None:
 
 
 def test_the_file_beside_liveness_json_is_read(tmp_path: Path) -> None:
-    """The file is read, and no exporter is needed for it."""
+    """The file is read from the directory it is asked in."""
     (tmp_path / "host-apply.json").write_text(json.dumps(_export()), encoding="utf-8")
-    export = host_apply(tmp_path)
+    export = load_file(tmp_path)
     assert isinstance(export, HostApply)
     assert "beesd-verbosity" in export.rows
 
 
-def test_neither_file_nor_exporter_is_no_export(tmp_path: Path) -> None:
+def test_no_file_is_no_export(tmp_path: Path) -> None:
     """It is told apart from an export that holds no row."""
-    assert isinstance(host_apply(tmp_path), NoExport)
+    assert isinstance(load_file(tmp_path), NoExport)
 
 
 def test_a_file_that_is_not_json_is_refused(tmp_path: Path) -> None:
     """The refusal says where the text stops being JSON."""
     (tmp_path / "host-apply.json").write_text("{not json", encoding="utf-8")
     with pytest.raises(ValueError, match="offset"):
-        host_apply(tmp_path)
+        load_file(tmp_path)
