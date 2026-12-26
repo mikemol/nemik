@@ -196,12 +196,12 @@
   "stripped": "no module named 'hashlib'"
  },
  "wcagjudge": {
-  "as_written": "syntax error, unexpected ','",
-  "stripped": "syntax error, unexpected ','"
+  "as_written": "no module named '__future__'",
+  "stripped": "no module named 'http.client'"
  },
  "witnesses": {
-  "as_written": "syntax error, unexpected ','",
-  "stripped": "syntax error, unexpected ','"
+  "as_written": "no module named '__future__'",
+  "stripped": "no module named 'http.client'"
  },
  "witnesses_cli": {
   "as_written": "no module named '__future__'",

@@ -263,7 +263,6 @@
  },
  "pendingdeliver": {
   "argparse": "reached",
-  "bare '*,' keyword-only marker": "reached",
   "datetime": "reached",
   "http.client": "reached",
   "mikemol.* (third-party)": "reached",
@@ -501,7 +500,6 @@
   "typing.TypedDict": "reached"
  },
  "wcagjudge": {
-  "bare '*,' keyword-only marker": "reached",
   "datetime": "reached",
   "http.client": "reached",
   "mikemol.* (third-party)": "reached",
@@ -510,7 +508,6 @@
   "urllib.parse": "reached"
  },
  "witnesses": {
-  "bare '*,' keyword-only marker": "reached",
   "datetime": "reached",
   "http.client": "reached",
   "mikemol.* (third-party)": "reached",
@@ -519,7 +516,6 @@
   "urllib.parse": "reached"
  },
  "witnesses_cli": {
-  "bare '*,' keyword-only marker": "reached",
   "datetime": "reached",
   "http.client": "reached",
   "mikemol.* (third-party)": "reached",

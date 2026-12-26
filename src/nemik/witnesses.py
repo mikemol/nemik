@@ -827,7 +827,6 @@ def poller(query: str, lang: str = "") -> Callable[[], tuple[str, str]]:
 def wait(
     poll: Callable[[], tuple[str, str]],
     window: tuple[float, float],
-    *,
     sleep: Callable[[float], None] = time.sleep,
     clock: Callable[[], float] = time.monotonic,
     stamp: Callable[[], str] = lambda: datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
