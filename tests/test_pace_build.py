@@ -2,6 +2,8 @@
 # Copyright (c) 2026 Mike Mol
 """nemik:W1197: the pace file's header names the build that computed it, or says unknown."""
 
+from importlib.metadata import PackageNotFoundError
+
 import pytest
 
 from nemik.hostroot_cli import UNKNOWN_BUILD, build_sha, with_build
@@ -23,6 +25,11 @@ UNRECORDED = [
     f'{{"vcs_info": {{"commit_id": "{SHA.upper()}"}}}}',
     '{"vcs_info": {"commit_id": "dirty"}}',
     '["vcs_info"]',
+    # nemik:W3029: a value of another type where PEP 610 has an object or a string
+    '{"vcs_info": ["git"]}',
+    '{"vcs_info": "git"}',
+    '{"vcs_info": {"commit_id": 5}}',
+    '{"vcs_info": {"commit_id": null}}',
 ]
 
 
@@ -35,6 +42,14 @@ class _Dist:
     def read_text(self, name: str) -> str:
         assert name == "direct_url.json"
         return self.text
+
+
+class _Bare:
+    """A stand-in installed distribution with no direct_url.json, as one from an index has none."""
+
+    @staticmethod
+    def read_text(name: str) -> None:
+        assert name == "direct_url.json"
 
 
 def _installed(monkeypatch: pytest.MonkeyPatch, text: str) -> None:
@@ -69,3 +84,19 @@ def test_anything_but_a_whole_lowercase_sha_is_unknown(
     for text in UNRECORDED:
         _installed(monkeypatch, text)
         assert build_sha() == UNKNOWN_BUILD, text
+
+
+def test_no_direct_url_and_no_install_are_unknown(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """nemik:W3029: importlib.metadata reads a missing file as None, and raises for no install."""
+
+    def bare(_name: str) -> _Bare:
+        return _Bare()
+
+    def absent(name: str) -> _Bare:
+        raise PackageNotFoundError(name)
+
+    for distribution in (bare, absent):
+        monkeypatch.setattr("nemik.hostroot_cli.distribution", distribution)
+        assert build_sha() == UNKNOWN_BUILD
