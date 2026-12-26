@@ -23,7 +23,7 @@ from gate_verdict import (
 )
 from hook_facts import NO_WORKING_CARD
 from mikemol.procrun.proc import capture
-from nemik_src import SRC_SPEC, TESTS_SPEC, render
+from nemik_src import SPECS, render
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOL = ROOT / "tools" / "gate_verdict.py"
@@ -33,9 +33,10 @@ OTHER = "b" * 40
 HEAD = "c" * 40
 MODULES = ["src/nemik/__init__.py", "src/nemik/a.py"]
 TESTS = ["tests/test_a.py", "tests/conftest.py"]
-SRC_LIST = render(MODULES, SRC_SPEC)
-TESTS_LIST = render(TESTS, TESTS_SPEC)
-PATHS = "".join(f"{path}\n" for path in MODULES + TESTS)
+SHELL = [".githooks/pre-commit", "tools/gate.sh"]
+NAMED = [*MODULES, *TESTS, *SHELL]
+LISTS = [render(NAMED, spec) for spec in SPECS]
+PATHS = "".join(f"{path}\n" for path in NAMED)
 STAMPS = f"tree {TREE}\nhead {HEAD}\n"
 TRACKED = f"facts tracked\n{STAMPS}{PATHS}"
 CHANGED = f"facts changed\n{STAMPS}tests/test_a.py\n"
@@ -182,12 +183,17 @@ def test_a_well_formed_verdict_of_each_shape_is_read() -> None:
 
 def test_named_inputs_holds_or_names_the_unlisted_module() -> None:
     """The judgment of nemik:W2087 as a verdict, stamped with the facts' tree and HEAD."""
-    assert _run("named_inputs", TRACKED, SRC_LIST, TESTS_LIST) == _ok()
-    more = TRACKED + "src/nemik/c.py\n"
-    found = _run("named_inputs", more, SRC_LIST, TESTS_LIST)
-    assert isinstance(found, Judged)
-    assert (found.state, found.tree, found.head) == (State.PROBLEMS, TREE, HEAD)
-    assert found.problems
+    assert _run("named_inputs", TRACKED, *LISTS) == _ok()
+    for new in ("src/nemik/c.py", "tests/test_c.py", "tools/new.sh"):
+        found = _run("named_inputs", f"{TRACKED}{new}\n", *LISTS)
+        assert isinstance(found, Judged)
+        assert (found.state, found.tree, found.head) == (State.PROBLEMS, TREE, HEAD)
+        assert new in found.problems[0]
+
+
+def test_a_list_not_handed_in_is_not_judged() -> None:
+    """nemik:W2157: with one list file short the judgment cannot be made, never a pass."""
+    assert isinstance(_run("named_inputs", TRACKED, *LISTS[:-1]), CannotJudge)
 
 
 def test_wheels_hold_or_name_the_untracked_wheel() -> None:
@@ -210,7 +216,7 @@ def test_the_working_card_rule_is_stamped_with_tree_and_head() -> None:
 @pytest.mark.parametrize(
     ("kind", "texts"),
     [
-        ("named_inputs", [CHANGED, SRC_LIST, TESTS_LIST]),
+        ("named_inputs", [CHANGED, *LISTS]),
         ("wheels", [CHANGED, PYPROJECT]),
         ("working_card", [TRACKED, READY]),
         ("wheels", [f"facts tracked\ntree {TREE}\n{PATHS}", PYPROJECT]),

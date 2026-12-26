@@ -22,8 +22,8 @@
 #   tools/gate_facts.sh WORKTREE TREE HEAD          write WORKTREE/.gate-facts/tracked.txt and changed.txt
 #   tools/gate_facts.sh --check WORKTREE TREE HEAD  exit 1 unless the files on disk are what git says now
 #
-# tracked.txt: the paths of the tree under src/nemik, tests and vendor/wheels (the named-inputs and
-# wheel checks read it). changed.txt: the paths that differ between HEAD and the tree (the working-card
+# tracked.txt: the paths of the tree under src/nemik, tests, vendor/wheels, .githooks and tools (the
+# named-inputs and wheel checks read it; nemik:W2157 added the last two for bazel/nemik_shell.bzl). changed.txt: the paths that differ between HEAD and the tree (the working-card
 # rule reads it). Each is written whole to a temporary file and moved into place.
 set -eu
 mode="write"
@@ -44,7 +44,7 @@ emit() {
 	case "$1" in
 	tracked)
 		printf 'facts tracked\ntree %s\nhead %s\n' "$tree" "$head"
-		git -C "$wt" ls-tree -r --name-only "$tree" -- src/nemik tests vendor/wheels
+		git -C "$wt" ls-tree -r --name-only "$tree" -- src/nemik tests vendor/wheels .githooks tools
 		;;
 	changed)
 		printf 'facts changed\ntree %s\nhead %s\n' "$tree" "$head"

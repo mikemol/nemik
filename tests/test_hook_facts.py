@@ -16,15 +16,15 @@ from hook_facts import (
     wheel_problems,
     working_card_problems,
 )
-from nemik_src import SRC_SPEC, TESTS_SPEC, render
+from nemik_src import SPECS, render
 
 TREE = "a" * 40
 OTHER = "b" * 40
 HEAD = "c" * 40
 MODULES = ["src/nemik/__init__.py", "src/nemik/a.py", "src/nemik/b.py"]
 TESTS = ["tests/test_a.py", "tests/conftest.py"]
-SRC_LIST = render(MODULES, SRC_SPEC)
-TESTS_LIST = render(TESTS, TESTS_SPEC)
+SHELL = [".githooks/pre-commit", "tools/gate.sh"]
+LISTS = [render([*MODULES, *TESTS, *SHELL], spec) for spec in SPECS]
 READY = '{"waypoints": [{"symbol": "W1", "status": "ready"}]}'
 WORKING = '{"waypoints": [{"symbol": "W1", "status": "ready"}, {"status": "working"}]}'
 DONE = '{"waypoints": [{"symbol": "W1", "status": "done"}]}'
@@ -205,25 +205,36 @@ def test_a_caller_that_does_not_say_the_tree_and_head_is_refused(
         require_diff(_diff("README.md"), tree, head, "changed.txt")
 
 
-def test_a_current_pair_of_lists_has_no_named_inputs_problem() -> None:
+def test_current_lists_have_no_named_inputs_problem() -> None:
     """The lists are exactly what the tool renders for the tracked paths."""
-    tracked = _facts(*MODULES, *TESTS, "tests/data.json", "README.md")
-    assert named_inputs_problems(tracked, SRC_LIST, TESTS_LIST) == []
+    tracked = _facts(*MODULES, *TESTS, *SHELL, "tests/data.json", "README.md")
+    assert named_inputs_problems(tracked, LISTS) == []
 
 
 def test_a_tracked_module_no_list_names_is_the_w1997_refusal() -> None:
     """A new src/nemik module with no entry in bazel/nemik_src.bzl."""
-    tracked = _facts(*MODULES, "src/nemik/rolling.py", *TESTS)
-    problems = named_inputs_problems(tracked, SRC_LIST, TESTS_LIST)
+    tracked = _facts(*MODULES, "src/nemik/rolling.py", *TESTS, *SHELL)
+    problems = named_inputs_problems(tracked, LISTS)
     assert len(problems) == 1
     assert "bazel/nemik_src.bzl" in problems[0]
     assert "src/nemik/rolling.py" in problems[0]
 
 
+def test_a_shell_file_or_a_hook_no_list_names_is_refused() -> None:
+    """nemik:W2157: a new script in tools, or a new git hook, is named or the gate refuses."""
+    for new in ("tools/new.sh", ".githooks/post-merge"):
+        problems = named_inputs_problems(
+            _facts(*MODULES, *TESTS, *SHELL, new, "tools/new.py"), LISTS
+        )
+        assert len(problems) == 1
+        assert "bazel/nemik_shell.bzl" in problems[0]
+        assert new in problems[0]
+
+
 def test_a_test_file_the_tests_list_lacks_and_a_named_one_gone_are_both_found() -> None:
     """Missing and extra, in the tests list."""
-    tracked = _facts(*MODULES, "tests/test_a.py", "tests/test_new.py")
-    problems = named_inputs_problems(tracked, SRC_LIST, TESTS_LIST)
+    tracked = _facts(*MODULES, *SHELL, "tests/test_a.py", "tests/test_new.py")
+    problems = named_inputs_problems(tracked, LISTS)
     assert len(problems) == 1
     assert "bazel/nemik_tests.bzl" in problems[0]
     assert "tests/test_new.py" in problems[0]

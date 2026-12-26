@@ -8,6 +8,10 @@
   {
    "path": "bazel/nemik_tests.bzl",
    "generator": "tools/nemik_src.py"
+  },
+  {
+   "path": "bazel/nemik_shell.bzl",
+   "generator": "tools/nemik_src.py"
   }
  ]
 }

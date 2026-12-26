@@ -28,7 +28,10 @@ def _strings(pattern: str, text: str) -> list[str]:
 
 
 def _bazel_data_paths() -> set[str]:
-    """Repo-relative paths named in the test targets' data (labels and @repos skipped).
+    """Repo-relative paths named in the test targets' data (own labels and @repos skipped).
+
+    A label in another package of ours, `//bazel:nemik_shell.bzl`, is the path it names
+    (nemik:W2157: with it skipped, a file one test reads was in the gate and not in the image).
 
     Returns:
         The named paths whose first segment exists at the repo root.
@@ -39,6 +42,8 @@ def _bazel_data_paths() -> set[str]:
     block = build[start : build.index("for src, item in TARGETS", start)]
     names = set(_strings(r'"([A-Za-z.][^":@$]*)"', block))
     names |= set(_strings(r'glob\(\["([^"*]+)', block))
+    labels = _strings(r'"//([^":]+:[^"]+)"', block)
+    names |= {label.replace(":", "/") for label in labels}
     return {n for n in names if (ROOT / n.split("/")[0]).exists()}
 
 

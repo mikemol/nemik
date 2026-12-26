@@ -426,6 +426,7 @@ TESTS_PY = [
     "tests/test_replay_window.py",
     "tests/test_replica_cli.py",
     "tests/test_replica_report.py",
+    "tests/test_required_scripts.py",
     "tests/test_required_value.py",
     "tests/test_requirement_reset.py",
     "tests/test_reset_gauge.py",

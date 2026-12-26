@@ -48,7 +48,7 @@ EXIT_PROBLEMS = 1
 EXIT_CANNOT_JUDGE = 7
 USAGE = 2
 KINDS = ("named_inputs", "wheels", "working_card")
-JUDGE_ARGS = {"named_inputs": 3, "wheels": 2, "working_card": 2}
+JUDGE_ARGS = {"named_inputs": 4, "wheels": 2, "working_card": 2}
 JUDGE_MIN = 4
 STATUS_ARGS = 4
 JUDGED_FIELDS = {"state", "problems", "tree", "head"}
@@ -224,8 +224,12 @@ def _read(path: Path) -> str:
         raise VerdictError(msg) from err
 
 
-def named_inputs_verdict(tracked: str, src_list: str, tests_list: str) -> Verdict:
+def named_inputs_verdict(tracked: str, *lists: str) -> Verdict:
     """Judge the named-inputs lists against the tracked paths.
+
+    Args:
+        tracked: The tracked facts.
+        *lists: The text of each list file, in the order of nemik_src's SPECS.
 
     Returns:
         The verdict, stamped with the tracked facts' tree and HEAD.
@@ -235,7 +239,7 @@ def named_inputs_verdict(tracked: str, src_list: str, tests_list: str) -> Verdic
         facts = parse(tracked, "tracked.txt")
     except FactsError as err:
         return CannotJudge([str(err)])
-    problems = named_inputs_problems(facts, src_list, tests_list)
+    problems = named_inputs_problems(facts, list(lists))
     return judged(problems, facts.tree, facts.head)
 
 
@@ -324,7 +328,7 @@ def judge(kind: str, files: list[Path]) -> Verdict:
     except VerdictError as err:
         return CannotJudge([f"{kind}: {err}"])
     if kind == "named_inputs":
-        return named_inputs_verdict(first, rest[0], rest[1])
+        return named_inputs_verdict(first, *rest)
     if kind == "wheels":
         return wheels_verdict(first, rest[0])
     return working_card_verdict(first, rest[0])

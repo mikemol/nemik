@@ -6,8 +6,9 @@ import shutil
 from pathlib import Path
 
 import pytest
-from hook_facts import parse, parse_diff
+from hook_facts import named_inputs_problems, parse, parse_diff
 from mikemol.procrun.proc import capture
+from nemik_src import SPECS, render
 
 TOOLS = Path(__file__).parent.parent / "tools"
 SCRIPT = TOOLS / "gate_facts.sh"
@@ -37,6 +38,27 @@ def _write(repo: Path, name: str, text: str) -> None:
 
 def _read(repo: Path, name: str) -> str:
     return (repo / ".gate-facts" / name).read_text("utf-8")
+
+
+def test_the_writer_reports_the_paths_of_every_named_inputs_list(
+    tmp_path: Path,
+) -> None:
+    """nemik:W2157: a list whose directory the writer leaves out would never match its facts.
+
+    The lists are rendered from what git tracks, and the judgment reads what the real writer wrote.
+    MUTANT: with tools or .githooks left out of the writer, the shell list has extra names.
+    """
+    _git(tmp_path, "init", "-q")
+    names = [f"{tree}/new{suffix}" for spec in SPECS for tree, suffix in spec.kinds]
+    for name in names:
+        _write(tmp_path, name, "x\n")
+    _git(tmp_path, "add", "-A")
+    _git(tmp_path, "commit", "-q", "-m", "base")
+    head = _git(tmp_path, "rev-parse", "HEAD")
+    assert _run(str(tmp_path), _git(tmp_path, "write-tree"), head) == (0, "")
+    tracked = parse(_read(tmp_path, "tracked.txt"), "t")
+    lists = [render(names, spec) for spec in SPECS]
+    assert named_inputs_problems(tracked, lists) == []
 
 
 @pytest.fixture()

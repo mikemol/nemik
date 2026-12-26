@@ -2,9 +2,10 @@
 # Copyright (c) 2026 Mike Mol
 """nemik:W2343: the commit hook's git-fed checks, as pure functions over a facts text.
 
-The hook judged three things in shell, from git. Every file under src/nemik and tests is named
-in bazel/nemik_src.bzl and bazel/nemik_tests.bzl (nemik:W2087, the operator's ruling that inputs
-are named from `git ls-files`). Every wheel the pyproject.toml names is tracked (nemik:W276). And
+The hook judged three things in shell, from git. Every python file under src/nemik and tests, every
+git hook and every shell file of tools is named in its list, bazel/nemik_src.bzl, nemik_tests.bzl or
+nemik_shell.bzl (nemik:W2087, W2157, the operator's ruling that inputs are named from
+`git ls-files`). Every wheel the pyproject.toml names is tracked (nemik:W276). And
 code or tests changed while the queue has ready cards and no working one (nemik:W319).
 
 A bazel test is hermetic and cannot run git, so git's answers arrive as DATA: the gate writes
@@ -30,7 +31,7 @@ stale facts text is an exception, never an empty list.
 import re
 from typing import NamedTuple
 
-from nemik_src import SRC_SPEC, TESTS_SPEC, check
+from nemik_src import SPECS, check
 
 STAMP_FIELDS = 2
 TRACKED = "facts tracked"
@@ -184,25 +185,21 @@ def require_diff(diff: Diff, tree: str, head: str, source: str) -> None:
         raise FactsError(msg)
 
 
-def _under(facts: Facts, tree: str) -> list[str]:
-    return [path for path in facts.paths if path.startswith(f"{tree}/")]
-
-
-def named_inputs_problems(tracked: Facts, src_list: str, tests_list: str) -> list[str]:
-    """Compare both named-inputs lists with the tracked paths.
+def named_inputs_problems(tracked: Facts, lists: list[str]) -> list[str]:
+    """Compare the named-inputs lists with the tracked paths.
 
     Args:
         tracked: The tracked paths of the staged tree.
-        src_list: The text of bazel/nemik_src.bzl.
-        tests_list: The text of bazel/nemik_tests.bzl.
+        lists: The text of each list file, in the order of nemik_src's SPECS.
 
     Returns:
         One problem per list that is not exactly what `tools/nemik_src.py --write` renders.
 
     """
     return [
-        *check(src_list, _under(tracked, SRC_SPEC.tree), SRC_SPEC),
-        *check(tests_list, _under(tracked, TESTS_SPEC.tree), TESTS_SPEC),
+        problem
+        for text, spec in zip(lists, SPECS, strict=True)
+        for problem in check(text, tracked.paths, spec)
     ]
 
 

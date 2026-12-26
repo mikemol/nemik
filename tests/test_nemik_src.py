@@ -10,7 +10,7 @@ the generated text on fixtures, with no git.
 
 from pathlib import Path
 
-from nemik_src import TESTS_SPEC, check, compare, named_in, render
+from nemik_src import SHELL_SPEC, TESTS_SPEC, check, compare, named_in, render
 
 from nemik.stackable import generated_files
 
@@ -18,6 +18,18 @@ ROOT = Path(__file__).resolve().parents[1]
 TRACKED = ["src/nemik/__init__.py", "src/nemik/a.py", "src/nemik/core/x.py"]
 FIRST = '    "src/nemik/__init__.py",'
 SECOND = '    "src/nemik/a.py",'
+
+
+def test_the_shell_list_names_every_hook_and_the_shell_files_of_tools() -> None:
+    """nemik:W2157: a hook has no suffix; a python tool and a shell file elsewhere are not named."""
+    hook, script = ".githooks/pre-push", "tools/gate.sh"
+    tracked = [script, hook, "tools/gate.py", "tests/venv_pytest.sh"]
+    text = render(tracked, SHELL_SPEC)
+    assert named_in(text) == {hook, script}
+    assert "SHELL_FILES = [" in text.splitlines()
+    assert check(text, tracked, SHELL_SPEC) == []
+    (missing,) = check(text, [*tracked, "tools/new.sh"], SHELL_SPEC)
+    assert "tools/new.sh" in missing
 
 
 def test_only_python_files_are_named() -> None:
@@ -71,6 +83,7 @@ def test_the_list_is_registered_as_generated() -> None:
     text = (ROOT / ".claude" / "generated.json").read_text(encoding="utf-8")
     assert "bazel/nemik_src.bzl" in generated_files(text)
     assert "bazel/nemik_tests.bzl" in generated_files(text)
+    assert "bazel/nemik_shell.bzl" in generated_files(text)
 
 
 def test_the_tests_list_names_the_python_files_of_the_tests_tree() -> None:
@@ -82,7 +95,7 @@ def test_the_tests_list_names_the_python_files_of_the_tests_tree() -> None:
         "tests/data.json",
     ]
     text = render(tracked, TESTS_SPEC)
-    assert named_in(text, TESTS_SPEC) == {
+    assert named_in(text) == {
         "tests/test_a.py",
         "tests/conftest.py",
         "tests/webpage.py",

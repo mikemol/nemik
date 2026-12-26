@@ -18,15 +18,16 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from mikemol.procrun.proc import capture
-from nemik_src import TESTS_SPEC, render
+from nemik_src import SHELL_SPEC, TESTS_SPEC, render
 
 HERE = Path(__file__).parent
 HOOK = HERE.parent / ".githooks" / "pre-commit"
 TOOL = HERE.parent / "tools" / "nemik_src.py"
+NO_SHELL = render([], SHELL_SPEC)  # the throwaway repos track no hook and no .sh file
 QUIET_QUEUE = '{"waypoints": [{"symbol": "W1", "status": "done"}]}'
 MODULES = ["src/nemik/a.py", "src/nemik/b.py"]
 REFUSED = 1
-REFUSAL = "does not name the tracked python files"
+REFUSAL = "does not name the tracked files"
 
 
 @dataclass(frozen=True)
@@ -91,6 +92,7 @@ def _run(
     (repo / "bazel" / "nemik_tests.bzl").write_text(
         render([], TESTS_SPEC), encoding="utf-8"
     )
+    (repo / "bazel" / "nemik_shell.bzl").write_text(NO_SHELL, encoding="utf-8")
     for module in MODULES:
         (repo / module).parent.mkdir(parents=True, exist_ok=True)
         (repo / module).write_text("X = 1\n", encoding="utf-8")
@@ -290,6 +292,7 @@ def _tests_repo(tmp: Path) -> tuple[Path, dict[str, str]]:
     (repo / "bazel" / "nemik_tests.bzl").write_text(
         render([TEST_FILE], TESTS_SPEC), encoding="utf-8"
     )
+    (repo / "bazel" / "nemik_shell.bzl").write_text(NO_SHELL, encoding="utf-8")
     for path in [*MODULES, TEST_FILE]:
         (repo / path).parent.mkdir(parents=True, exist_ok=True)
         (repo / path).write_text("X = 1\n", encoding="utf-8")
@@ -333,6 +336,21 @@ def test_staging_only_the_tests_list_with_a_file_dropped_is_refused(
     done = capture(["sh", str(HOOK)], cwd=repo, env=env)
     assert done.returncode == REFUSED
     assert REFUSAL in done.stderr
+
+
+def test_staging_only_a_shell_file_the_list_does_not_name_is_refused(
+    tmp_path: Path,
+) -> None:
+    """nemik:W2157: the guard fires on a new script in tools, or a new git hook, alone."""
+    for name in ("tools/new.sh", ".githooks/post-merge"):
+        repo, env = _tests_repo(tmp_path / Path(name).stem)
+        (repo / name).parent.mkdir(exist_ok=True)
+        (repo / name).write_text("exit 0\n", encoding="utf-8")
+        _git(repo, "add", name)
+        done = capture(["sh", str(HOOK)], cwd=repo, env=env)
+        assert done.returncode == REFUSED
+        assert REFUSAL in done.stderr
+        assert "bazel/nemik_shell.bzl" in done.stderr
 
 
 def test_staging_a_changed_test_file_the_list_names_passes_the_check(

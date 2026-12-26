@@ -1,4 +1,5 @@
 load("@nemik_dev//:requirements.bzl", "all_requirements")
+load("//bazel:nemik_shell.bzl", "SHELL_FILES")
 load("//bazel:nemik_src.bzl", "NEMIK_PY")
 load("//bazel:nemik_tests.bzl", "TESTS_PY")
 load("//bazel:venv.bzl", "venv_from_hub")
@@ -100,6 +101,9 @@ TARGETS = [(src, "") for src in glob(["tests/test_*.py"]) if src != "tests/test_
             + (["tools/gate_facts.sh", "tools/gate_staged.sh", "tools/hook_facts.py", "tools/nemik_src.py"] if src == "tests/test_gate_facts.py" else [])
             # nemik:W2365: the pre-submit is run by its test in a throwaway repository with a stub gate, and read to pin its one gate call
             + (["tools/presubmit.sh"] if src == "tests/test_presubmit.py" else [])
+            # nemik:W2157: every shell file that may run a launcher from .venv/bin, by the list the gate holds to
+            # git's tracked paths (settings.json is in data above)
+            + (["//bazel:nemik_shell.bzl", "tools/nemik_src.py"] + SHELL_FILES if src == "tests/test_required_scripts.py" else [])
             # nemik:W2345: the verdict tool is imported by name from tools/ with the judgments it calls, run as a build tool in a throwaway tree, and the gate script and the BUILD file are read to pin their wiring
             + (["tools/gate_verdict.py", "tools/gate_verdict.sh", "tools/gate_facts.sh", "tools/gate_staged.sh", "tools/hook_facts.py", "tools/nemik_src.py"] if src == "tests/test_gate_verdict.py" else [])
             # nemik:W2379: the wasm step is run by its test against stub bazel and worktree scripts, with the real build script and gate script
@@ -279,7 +283,7 @@ sh_binary(
 )
 
 GATE_VERDICTS = {
-    "named_inputs": ["@gate_facts//:tracked.txt", "//bazel:nemik_src.bzl", "//bazel:nemik_tests.bzl"],
+    "named_inputs": ["@gate_facts//:tracked.txt", "//bazel:nemik_src.bzl", "//bazel:nemik_tests.bzl", "//bazel:nemik_shell.bzl"],
     "wheels": ["@gate_facts//:tracked.txt", "pyproject.toml"],
     "working_card": ["@gate_facts//:changed.txt", ".claude/paths-forward.json"],
 }
@@ -332,6 +336,13 @@ venv_from_hub(
         "mikemol-ics": "mikemol.icsstruct.cli:main",
         "mikemol-hook-inbound-asks": "mikemol.hooks.entry:inbound_asks_main",
         "mikemol-hook-nemik-check": "mikemol.hooks.entry:nemik_check_main",
+        # nemik:W2157: .claude/settings.json runs these from .venv/bin too. They were in no list, and worked only
+        # because a build into the same .venv leaves the launchers of an older one (2026-11-15) in place.
+        "mikemol-hook-structural-query": "mikemol.hooks.entry:structural_query_main",
+        "mikemol-hook-no-chaining": "mikemol.hooks.entry:no_chaining_main",
+        "mikemol-hook-no-verify": "mikemol.hooks.entry:no_verify_main",
+        "mikemol-hook-shellcheck": "mikemol.hooks.entry:shellcheck_main",
+        "mikemol-hook-pycheck": "mikemol.hooks.entry:pycheck_main",
         # nemik:W342: the commit kata, so this repo commits through its isolated path (no index lock
         # held through the gate) with its own pinned copy, not another repo's venv.
         "mikemol-commit": "mikemol.hooks.commit_kata:main",

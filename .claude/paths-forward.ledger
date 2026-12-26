@@ -12015,3 +12015,61 @@
 2026-12-26T10:15:12Z  interrupt W3172 minted    -         "tools/gate_staged.sh puts its worktree back to HEAD's files when it exits, refused or green, so the next run in it starts clean"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=github:W120
 2026-12-26T10:17:58Z  status W3172 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
 2026-12-26T10:27:16Z  interrupt W3173 minted    -         "Retro: off-round stack W2990, W3167 left the published round"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W2990
+2026-12-26T10:32:20Z  interrupt W3174 minted    -         "history and projection stop using dataclasses.field, a Codon wall 22 modules reach"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W1226
+2026-12-26T10:34:19Z  status W3174 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T10:36:16Z  interrupt W3175 minted    -         "The Codon walls model does not count sys.executable, which the pinned Codon refuses and seven modules of nemik use"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3174
+2026-12-26T10:42:32Z  status W3175 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T10:45:49Z  status W3166 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T10:52:13Z  status W2157 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T10:54:46Z  status W3167 blocked>done writer    "blocked -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T10:54:47Z  status W2946 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T10:54:47Z  status W3165 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T10:54:49Z  status W3165 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T10:54:50Z  status W2948 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T10:54:52Z  status W2990 blocked>done writer    "blocked -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T10:54:52Z  status W2992 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T10:54:52Z  status W2995 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T10:54:53Z  status W2995 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T10:58:09Z  status W2157 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T10:58:21Z  status W2992 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T11:07:14Z  interrupt W3176 minted    -         "A shared check that a repo's venv rule lists the launchers its own settings, git hooks and scripts run, for the repos that build .venv with venv_from_hub"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W2157
+2026-12-26T11:07:39Z  status W3176 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T11:21:03Z  status W2973 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T11:21:22Z  interrupt W3177 minted    -         "tools/codon_runs.py records each public function as accepted, refused with its first error, or unmeasured, in codon-runs.json, with a calibration test of one refused and one accepted program"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3166
+2026-12-26T11:21:22Z  interrupt W3178 minted    -         "The gate sends the three codon-runs counts (accepted, refused, unmeasured) as a series"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3166
+2026-12-26T11:21:22Z  interrupt W3179 minted    -         "codon-runs.json is registered as a ratchet, with its birth entry in rebaselines.json"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3166
+2026-12-26T11:21:22Z  interrupt W3180 minted    -         "The four exception classes with no __init__ get one, the first fall of codon-runs.json (9 functions)"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3166
+2026-12-26T11:21:45Z  status W3178 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T11:21:47Z  status W3179 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T11:21:50Z  status W3180 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T11:24:00Z  status W3177 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T11:57:57Z  status W1226 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T11:58:00Z  status W3172 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T11:58:02Z  status W3174 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T11:58:05Z  status W2157 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T12:03:24Z  interrupt W3181 minted    -         "Each test has its own CPU budget: tests/conftest.py moves the soft RLIMIT_CPU before every test, under a hard limit for the whole session"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W2978
+2026-12-26T12:03:30Z  status W2978 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T12:04:19Z  interrupt W3182 minted    -         "test_containerfile reads a root label that names a file (//:foo.json or :foo.json) as its path, where today it skips it"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W2157
+2026-12-26T12:04:29Z  interrupt W3183 minted    -         "Read the first image build whose test stage runs after luthen's W4498: do test_required_scripts and test_console_script_launcher pass there"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W2157
+2026-12-26T12:04:42Z  status W3183 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T12:12:12Z  status W3181 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T12:20:36Z  status W3181 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T13:29:29Z  status W3170 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T13:45:35Z  interrupt W3184 minted    -         "tools/affected_tests.py takes a changed class's module as changed whole, so no gap is left to a line on stderr"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3170
+2026-12-26T13:47:35Z  status W3184 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T14:02:14Z  status W3020 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T14:02:18Z  status W3019 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T14:02:21Z  status W3021 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T14:02:28Z  status W3016 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T14:02:31Z  status W3017 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T14:02:34Z  status W3018 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T14:02:37Z  status W2690 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T14:02:37Z  status W3023 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T14:02:41Z  status W3024 blocked>done writer    "blocked -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T14:15:44Z  status W3029 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T14:21:29Z  status W3177 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T14:24:06Z  interrupt W3185 minted    -         "bazel test builds no runfiles tree on disk: --nobuild_runfile_links in .bazelrc, so a repin's gate relinks nothing"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=github:W120
+2026-12-26T14:24:11Z  interrupt W3186 minted    -         "Each nemik test takes the part of the venv it uses, not //:.venv whole: the general case of W3177's targets, twin of mtools:W3228"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=mtools:W3228
+2026-12-26T14:24:17Z  interrupt W3187 minted    -         "A series says for how long a repo's gate sat empty while it had ready work, in place of standing rule 13's stamps by hand"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=github:W120
+2026-12-26T14:25:50Z  status W3185 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T14:26:00Z  status W3186 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465

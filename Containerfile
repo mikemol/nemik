@@ -59,6 +59,9 @@ COPY mypy-house.ini mypy-baseline.json codon-baseline.json ./
 COPY codon-walls.json codon-wall-table.json ratchets.json rebaselines.json ./
 COPY stubs ./stubs
 COPY BUILD.bazel Containerfile ./
+# nemik:W2157: test_required_scripts reads the list of the git hooks and tools' shell files, and the
+# console-script launcher test (nemik:W2137) reads the venv rule, which was missing here before.
+COPY bazel/nemik_shell.bzl bazel/venv.bzl ./bazel/
 # nemik:W703: test_containerfile holds the workflow's gated-tree branch to the Containerfile's stages.
 COPY .forgejo ./.forgejo
 # The hooks wiring (mikemol-hook-inbound-asks, mikemol-hook-nemik-check) is tested against the settings file.
