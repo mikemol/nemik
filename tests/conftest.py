@@ -28,12 +28,18 @@ def shard_of[T](items: list[T], total: int, index: int) -> list[T]:
 
 
 def pytest_configure(config: pytest.Config) -> None:
-    """Give the session its CPU stop, by the size its target declares (nemik:W1140).
+    """Give the collection its CPU stop, by the size its target declares (nemik:W1140).
 
     Bazel's own timeout is wall time, which a loaded host spends for a test that is not slow; the
     stop here is the CPU the test spends (tools/cpuline.py), and bazel's timeout is the outer guard.
     """
     del config
+    bound_cpu(budget_for(os.environ.get("TEST_SIZE", "medium")))
+
+
+def pytest_runtest_setup(item: pytest.Item) -> None:
+    """Start the CPU budget again for each test, before its fixtures (nemik:W3181)."""
+    del item
     bound_cpu(budget_for(os.environ.get("TEST_SIZE", "medium")))
 
 

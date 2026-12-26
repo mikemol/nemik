@@ -87,7 +87,13 @@ ENV NEMIK_CHROMIUM=/opt/chrome-headless-shell-linux64/chrome-headless-shell
 # that names the step it was in (the image build was cancelled 20:00 after each start, 2026-10-18).
 RUN date -u +"test stage: deps start %FT%TZ" && uv sync --frozen --extra docs \
     && .venv/bin/playwright install-deps chromium-headless-shell && date -u +"test stage: deps end %FT%TZ"
-RUN date -u +"test stage: pytest start %FT%TZ" && .venv/bin/pytest -q -rs --durations=15 tests \
+# nemik:W2955, W3181: this is ONE process running the whole suite, and tests/conftest.py bounds a session's
+# CPU by TEST_SIZE, medium (600 s) when unset. One replica build at 66dc89d9 read 1946.5 CPU s for it (the
+# process plus the children it waited for, tools/cpuline.py). enormous gives the session 7200 s, and each
+# test in it 1800 (cpuline.ONE_TEST), so one that spins is stopped and named and the rest still run. It is
+# an ENV instruction on its own line, so no shell parses it, and only tests/conftest.py reads it.
+ENV TEST_SIZE=enormous
+RUN date -u +"test stage: pytest start %FT%TZ" &&.venv/bin/pytest -q -rs --durations=15 tests \
     && date -u +"test stage: pytest end %FT%TZ" && touch /app/.tested
 
 # nemik:W703: a tree the commit gate already ran on (a Gated-Tree trailer equal to the pushed tree,

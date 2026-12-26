@@ -25,10 +25,15 @@ if TYPE_CHECKING:
 # size has always meant (small 60, medium 300, large 900, enormous 3600), so a test that spends its
 # whole wall budget in CPU alone, on one core, still has room
 CPU_BY_SIZE = {"small": 120, "medium": 600, "large": 1800, "enormous": 7200}
-# CPU seconds after the soft stop that the kernel ends a process ignoring it
+# The most that one test may have, whatever its session's size: enormous is a size for a session of
+# many tests (the image's one run of the suite), and a test that spins would have all of it
+ONE_TEST = CPU_BY_SIZE["large"]
+# CPU seconds after the session's end that the kernel ends a process ignoring its stop
 KILL_AFTER = 60
-# the budget this process was given, once it has been
+# the budget the running test was given, once one has been
 CPU_SET: list[int] = []
+# the CPU second of this process at which its session's budget is spent, once it has one
+SESSION_END: list[int] = []
 
 
 class CpuBudgetError(RuntimeError):
@@ -62,25 +67,31 @@ def over(_signum: int, _frame: FrameType | None) -> None:
 
 
 def bound_cpu(budget: int) -> None:
-    """Limit the CPU this process may spend from now, and make the limit raise a named error.
+    """Limit the CPU the next test may spend, and make the limit raise a named error.
 
-    The soft limit raises SIGXCPU, which `over` turns into CpuBudgetError in the test's own thread;
-    the hard limit, KILL_AFTER seconds later, ends a process that swallowed it. A limit can only
-    fall once set, so the first call sets it and a later one changes nothing. A child process (a
-    browser) inherits a limit of its own, and a busy host moves none of this: CPU time is not wall
-    time.
+    The soft limit raises SIGXCPU, which `over` turns into CpuBudgetError in the test's own thread.
+    A process may move its soft limit anywhere under its hard one, so each call starts a test's
+    budget again, and tests/conftest.py calls this before every test (nemik:W3181: in the image's
+    one run of the suite a healthy test was failed for the sum of those before it).
+
+    The first call also bounds the session, by the same budget, and no later call moves that. The
+    soft limit never passes the session's end, and the hard limit, KILL_AFTER seconds later, ends a
+    process that swallowed the error. So a target whose size is ONE_TEST or less is bounded as it
+    always was, and a larger session gives each of its tests ONE_TEST. A child process (a browser)
+    inherits a limit of its own, and a busy host moves none of this: CPU time is not wall time.
 
     Args:
-        budget: CPU seconds this process may spend from now.
+        budget: CPU seconds of the session's size, the most that all of its tests may spend.
 
     """
-    if CPU_SET:
-        return
-    used = resource.getrusage(resource.RUSAGE_SELF)
-    soft = int(used.ru_utime + used.ru_stime) + budget
-    resource.setrlimit(resource.RLIMIT_CPU, (soft, soft + KILL_AFTER))
-    signal.signal(signal.SIGXCPU, over)
-    CPU_SET.append(budget)
+    spent = resource.getrusage(resource.RUSAGE_SELF)
+    used = int(spent.ru_utime + spent.ru_stime)
+    if not SESSION_END:
+        SESSION_END.append(used + budget)
+        signal.signal(signal.SIGXCPU, over)
+    end, own = SESSION_END[0], min(budget, ONE_TEST)
+    resource.setrlimit(resource.RLIMIT_CPU, (min(used + own, end), end + KILL_AFTER))
+    CPU_SET[:] = [own]
 
 
 def cpu_line(wall_s: float) -> str:

@@ -1,7 +1,9 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2026 Mike Mol
-"""nemik:W1140: a test's stop is the CPU it spends, never wall time, and the stop names itself."""
+"""nemik:W1140, W3181: a test's stop is the CPU it spends, never wall time, and names itself."""
 
+import resource
+import signal
 import sys
 from pathlib import Path
 
@@ -19,16 +21,70 @@ try:
 except cpuline.CpuBudgetError as stopped:
     print("STOPPED", stopped)
 """
-TWICE = """
+# the limits asked for are printed, not set: a child cannot go over the hard limit it has from the
+# session that runs this file, which is a medium one
+LIMITS = """
+import sys
+
 import cpuline
 
-cpuline.bound_cpu(5)
-cpuline.bound_cpu(500)
-print("BUDGET", cpuline.CPU_SET)
+cpuline.resource.setrlimit = lambda _which, limits: print(*limits)
+for _ in range(2):
+    cpuline.bound_cpu(cpuline.budget_for(sys.argv[1]))
 """
+BURN = """
+import time
 
 
-def run(script: Path, source: str) -> tuple[int, str, str]:
+def burn(seconds):
+    end = time.process_time() + seconds
+    while time.process_time() < end:
+        pass
+"""
+# three tests that together spend more than one test may, one that never ends, and one after it
+SUITE = f"""{BURN}
+
+def test_a():
+    burn(0.9)
+
+
+def test_b():
+    burn(0.9)
+
+
+def test_c():
+    burn(0.9)
+
+
+def test_spins():
+    burn(1000)
+
+
+def test_z():
+    burn(0.9)
+"""
+SWALLOWS = f"""{BURN}
+
+def test_swallows():
+    while True:
+        try:
+            burn(1000)
+        except Exception:
+            pass
+"""
+# the real conftest.py after sizes small enough to wait for, in CPU seconds
+SMALL, KILL_AFTER = 2, 1
+SIZES = f"""
+import cpuline
+
+cpuline.ONE_TEST = {SMALL}
+cpuline.KILL_AFTER = {KILL_AFTER}
+cpuline.CPU_BY_SIZE.update(small={SMALL}, enormous=20)
+"""
+START_UP = 5  # CPU seconds that python and pytest may spend beside the tests
+
+
+def run(script: Path, source: str, *words: str) -> tuple[int, str, str]:
     """Run `source` in a fresh interpreter that can import cpuline.
 
     Returns:
@@ -37,8 +93,24 @@ def run(script: Path, source: str) -> tuple[int, str, str]:
     """
     script.write_text(source, encoding="utf-8")
     here = str(Path(cpuline.__file__).parent)
-    done = capture([sys.executable, str(script)], env={"PYTHONPATH": here})
+    done = capture([sys.executable, str(script), *words], env={"PYTHONPATH": here})
     return done.returncode, done.stdout, done.stderr
+
+
+def suite(where: Path, source: str, size: str) -> tuple[int, str]:
+    """Run tests under the real conftest.py, in a session of a size.
+
+    Returns:
+        pytest's exit status and output.
+
+    """
+    real = Path(__file__).with_name("conftest.py").read_text(encoding="utf-8")
+    (where / "conftest.py").write_text(f"{SIZES}\n{real}", encoding="utf-8")
+    (where / "test_it.py").write_text(source, encoding="utf-8")
+    env = {"PYTHONPATH": str(Path(cpuline.__file__).parent), "TEST_SIZE": size}
+    words = ["-m", "pytest", "-q", "-p", "no:cacheprovider", str(where / "test_it.py")]
+    done = capture([sys.executable, *words], env=env)
+    return done.returncode, done.stdout + done.stderr
 
 
 def test_a_spinning_process_fails_naming_its_cpu_budget(tmp_path: Path) -> None:
@@ -48,11 +120,46 @@ def test_a_spinning_process_fails_naming_its_cpu_budget(tmp_path: Path) -> None:
     assert "STOPPED the test spent its CPU budget (1 CPU seconds)" in out
 
 
-def test_the_first_budget_stands(tmp_path: Path) -> None:
-    """A limit can only fall once set, so a second call neither raises it nor errors."""
-    code, out, err = run(tmp_path / "twice.py", TWICE)
+@pytest.mark.parametrize(
+    ("size", "limits"),
+    [
+        ("small", "120 180"),
+        ("medium", "600 660"),
+        ("large", "1800 1860"),
+        ("enormous", "1800 7260"),
+    ],
+)
+def test_a_session_ends_by_its_size_and_a_test_by_no_more_than_the_large_one(
+    size: str, limits: str, tmp_path: Path
+) -> None:
+    """The limits of the first test and of the second; only an enormous session has two budgets."""
+    code, out, err = run(tmp_path / "limits.py", LIMITS, size)
     assert code == 0, err
-    assert "BUDGET [5]" in out
+    assert out.splitlines() == [limits, limits]
+
+
+def test_each_test_of_a_long_session_has_its_own_budget(tmp_path: Path) -> None:
+    """nemik:W3181: only the test that spins fails, and the one after it runs.
+
+    MUTANT: with the budget given once for the session, test_b fails too: it does not spin, and is
+    only the one that was running when the CPU ran out.
+    """
+    _, out = suite(tmp_path, SUITE, "enormous")
+    assert "1 failed, 4 passed" in out, out
+    (failed,) = [line for line in out.splitlines() if line.startswith("FAILED")]
+    assert "::test_spins" in failed
+    assert "CpuBudgetError: the test spent its CPU budget (2 CPU seconds)" in out
+
+
+def test_a_test_that_swallows_its_stop_ends_near_its_sessions_size(
+    tmp_path: Path,
+) -> None:
+    """The kernel ends the process: the hard limit follows the size, not the longest session."""
+    before = resource.getrusage(resource.RUSAGE_CHILDREN).ru_utime
+    code, out = suite(tmp_path, SWALLOWS, "small")
+    spent = resource.getrusage(resource.RUSAGE_CHILDREN).ru_utime - before
+    assert code == -signal.SIGKILL, out
+    assert SMALL < spent < SMALL + KILL_AFTER + START_UP
 
 
 def test_the_handler_names_the_budget_it_was_given(
