@@ -363,6 +363,7 @@ TESTS_PY = [
     "tests/test_pdf.py",
     "tests/test_pdf_load_retry.py",
     "tests/test_pdf_options.py",
+    "tests/test_pdf_timeouts.py",
     "tests/test_pdf_which.py",
     "tests/test_peerwindow.py",
     "tests/test_pending.py",

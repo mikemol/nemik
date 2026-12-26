@@ -35,6 +35,22 @@ from nemik import pdfviews
 from nemik.flags import command_line, parse_flags
 
 
+def unbounded(page: Page) -> None:
+    """Take the page's two default wall-clock deadlines off its actions and navigations.
+
+    A click, a check or a goto that waits 30 s of wall time in a browser a loaded host starves
+    fails the render through no fault of the page (nemik:W2672, the precedent nemik:W1140). Only
+    the two page defaults are lifted: the timeout of `chromium.launch` stays. `load` installs the
+    error record itself.
+
+    Args:
+        page: A page that has not navigated.
+
+    """
+    page.set_default_timeout(0)
+    page.set_default_navigation_timeout(0)
+
+
 class Lookup:
     """The answer of a PATH search: what was found and where it looked (nemik:W1871)."""
 
@@ -254,6 +270,7 @@ def loaded_page(browser: Browser, url: str) -> Page:
     while True:
         tries += 1
         page = browser.new_page(viewport=VIEWPORT)
+        unbounded(page)
         try:
             load_naming_failures(page, url)
         except NetworkChangedError:

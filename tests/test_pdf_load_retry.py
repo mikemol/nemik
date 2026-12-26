@@ -25,6 +25,7 @@ if TYPE_CHECKING:
 CHANGED = "net::ERR_NETWORK_CHANGED"
 REFUSED = "net::ERR_CONNECTION_REFUSED"
 TWO_PAGES = 2
+NO_DEADLINES = [0, 0]
 
 
 class _Request(NamedTuple):
@@ -36,6 +37,13 @@ class _Page:
     def __init__(self) -> None:
         self.handlers: dict[str, Callable[[_Request], None]] = {}
         self.closed = False
+        self.deadlines: list[float] = []
+
+    def set_default_timeout(self, timeout: float) -> None:
+        self.deadlines.append(timeout)
+
+    def set_default_navigation_timeout(self, timeout: float) -> None:
+        self.deadlines.append(timeout)
 
     def on(self, event: str, handler: Callable[[_Request], None]) -> None:
         self.handlers[event] = handler
@@ -86,6 +94,7 @@ def test_a_load_lost_to_a_network_change_is_opened_again(
     assert len(browser.pages) == TWO_PAGES
     assert browser.pages[0].closed
     assert cast("object", page) is browser.pages[1]
+    assert all(opened.deadlines == NO_DEADLINES for opened in browser.pages)
 
 
 def test_three_loads_lost_to_a_network_change_raise_with_the_failure_text(
@@ -98,6 +107,7 @@ def test_three_loads_lost_to_a_network_change_raise_with_the_failure_text(
         pdf.loaded_page(cast("Browser", browser), "http://x/")
     assert len(browser.pages) == pdf.LOAD_TRIES
     assert all(page.closed for page in browser.pages)
+    assert all(opened.deadlines == NO_DEADLINES for opened in browser.pages)
 
 
 def test_another_failure_is_not_tried_again(monkeypatch: pytest.MonkeyPatch) -> None:
