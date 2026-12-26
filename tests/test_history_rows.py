@@ -34,15 +34,23 @@ def _diff() -> Diff:
         A populated Diff.
 
     """
-    return Diff(
-        minted=["W1", "W2"],
-        closed=["W3"],
-        dropped=["W4"],
-        flips=[("W5", "ready", "done")],
-        edges_added=[("waits", "W1", "W3")],
-        edges_removed=[("enables", "W2", "W4")],
-        new_cross_blocks=[("W1", "mtools:W9")],
-    )
+    diff = Diff()
+    diff.minted.extend(["W1", "W2"])
+    diff.closed.append("W3")
+    diff.dropped.append("W4")
+    diff.flips.append(("W5", "ready", "done"))
+    diff.edges_added.append(("waits", "W1", "W3"))
+    diff.edges_removed.append(("enables", "W2", "W4"))
+    diff.new_cross_blocks.append(("W1", "mtools:W9"))
+    return diff
+
+
+def test_a_filled_diff_leaves_the_next_one_empty() -> None:
+    """Each Diff makes its own lists: a change recorded in one is not in another."""
+    filled: dict[str, object] = asdict(_diff())
+    fresh: dict[str, object] = asdict(Diff())
+    assert [name for name, value in filled.items() if not value] == []
+    assert [name for name, value in fresh.items() if value] == []
 
 
 def test_a_diff_row_is_what_asdict_gave() -> None:

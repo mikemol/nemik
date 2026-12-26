@@ -20,7 +20,7 @@ import statistics
 import sys
 import zlib
 from collections import Counter
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta
 from itertools import starmap
 from pathlib import Path
@@ -381,15 +381,28 @@ def _slim_keep(oid: str, queue: QueueDoc) -> None:
 
 @dataclass
 class Diff:
-    """What changed in one repo's queue between two states."""
+    """What changed in one repo's queue between two states.
 
-    minted: list[str] = field(default_factory=list)
-    closed: list[str] = field(default_factory=list)
-    dropped: list[str] = field(default_factory=list)
-    flips: list[tuple[str, str, str]] = field(default_factory=list)
-    edges_added: list[tuple[str, str, str]] = field(default_factory=list)
-    edges_removed: list[tuple[str, str, str]] = field(default_factory=list)
-    new_cross_blocks: list[tuple[str, str]] = field(default_factory=list)
+    The lists are made in __init__: Codon has no dataclasses.field (nemik:W3174).
+    """
+
+    minted: list[str]
+    closed: list[str]
+    dropped: list[str]
+    flips: list[tuple[str, str, str]]
+    edges_added: list[tuple[str, str, str]]
+    edges_removed: list[tuple[str, str, str]]
+    new_cross_blocks: list[tuple[str, str]]
+
+    def __init__(self) -> None:
+        """Start with no change of any kind."""
+        self.minted = []
+        self.closed = []
+        self.dropped = []
+        self.flips = []
+        self.edges_added = []
+        self.edges_removed = []
+        self.new_cross_blocks = []
 
 
 def _status(queue: QueueDoc) -> dict[str, str]:

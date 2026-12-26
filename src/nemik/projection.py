@@ -20,7 +20,7 @@ cite).
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 from nemik._typing import TYPE_CHECKING
 from nemik.index import cards
@@ -47,7 +47,7 @@ class Task:
     cite: str
     name: str
     done: bool
-    preds: tuple[Link, ...] = field(default_factory=tuple)
+    preds: tuple[Link, ...] = ()
 
     @property
     def repo(self) -> str:
