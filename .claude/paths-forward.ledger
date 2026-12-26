@@ -12073,3 +12073,73 @@
 2026-12-26T14:24:17Z  interrupt W3187 minted    -         "A series says for how long a repo's gate sat empty while it had ready work, in place of standing rule 13's stamps by hand"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=github:W120
 2026-12-26T14:25:50Z  status W3185 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
 2026-12-26T14:26:00Z  status W3186 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T14:47:47Z  interrupt W3188 minted    -         "The probe of tools/codon_runs.py writes values of Tree, Row, Event, object and the rest, so the 169 unmeasured functions are called"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3177
+2026-12-26T14:48:57Z  status W3188 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T14:52:26Z  interrupt W3189 minted    -         "history keeps its slim queues as plain JSON, so zlib goes, a Codon wall 18 modules reach"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W1179
+2026-12-26T15:05:01Z  status W3189 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T15:05:53Z  interrupt W3190 minted    -         "Remove the unread cache directories ~/.cache/nemik/slim and slim2, dry run first, on the operator's own word"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3189
+2026-12-26T15:05:57Z  interrupt W3191 minted    -         "Measure a split of nemik.history: the git and cache reading in its own module, away from the readers other modules import, and what codon-walls falls by"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3189
+2026-12-26T15:06:33Z  status W3190 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T15:14:18Z  status W1226 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T15:14:20Z  status W3172 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T15:14:22Z  status W3174 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T15:14:24Z  status W2157 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T15:18:41Z  status W3191 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T15:20:03Z  interrupt W3192 minted    -         "The checkout's .venv is a link into its own bazel output base, so nemik cannot use one base until the venv the hooks run from lives outside bazel's output"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=mtools:W3426
+2026-12-26T15:24:14Z  status W2979 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T15:24:59Z  interrupt W3193 minted    -         "settings.json's hook commands run from the pinned install, rendered by luthen's user-apply settings unit"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3192
+2026-12-26T15:24:59Z  interrupt W3194 minted    -         ".githooks and tools/gate_staged.sh start their tools from the pinned install, mikemol-bazel-admit first"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3192
+2026-12-26T15:24:59Z  interrupt W3195 minted    -         "setup.sh and the scripts of tools stop naming .venv/bin for tools that the pinned install holds"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3192
+2026-12-26T15:25:44Z  status W3193 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T15:26:18Z  status W3194 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T15:37:34Z  interrupt W3196 minted    -         "mikemol-hook-structural-query refuses nothing in nemik: no routing table resolves there, and the hook says so only on stderr"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3193
+2026-12-26T15:42:17Z  status W3194 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T15:46:38Z  interrupt W3197 minted    -         "Reap ~/.cache/nemik/codon copies of a Codon that MODULE.bazel no longer pins: a rehearsed delete after the next Codon repin"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3194
+2026-12-26T15:56:39Z  status W2979 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T15:57:08Z  status W3181 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T15:57:11Z  status W1899 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T15:57:14Z  status W3170 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T15:57:17Z  status W3185 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T16:00:06Z  status W3197 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T16:11:29Z  status W2979 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T16:26:32Z  status W3181 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T16:34:54Z  status W2979 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T16:43:00Z  interrupt W3198 minted    -         "The sandbox rule follows a path made from __file__ into the function it is passed to, and out of the module it is imported from"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W2979
+2026-12-26T16:43:45Z  interrupt W3199 minted    -         "witnesses.wait drops its keyword-only marker, a Codon wall 4 modules reach through it"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3194
+2026-12-26T16:47:58Z  interrupt W3200 minted    -         "projection.Link and Task become plain classes with list links: a Codon wall of 4 pairs, held back by two rules that oppose each other on a boolean argument"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3199
+2026-12-26T16:48:06Z  status W3199 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T17:48:18Z  interrupt W3201 minted    -         "The pace reader refuses a ratchet reading whose repo is a dot-named worktree, so nemik_ratchet_behind names workstreams only"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=github:W483
+2026-12-26T17:48:21Z  interrupt W3202 minted    -         "nemik-check names the longest-blocked open cards and the head of what blocks each: the first card down the chain that can be worked, the ask or the deadlock it ends in"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=github:W483
+2026-12-26T17:53:25Z  interrupt W3203 minted    -         "The web view shows a goal as a tree: the goal, each finding under it, and under each finding its supporting cards of every repo, open and done, with their state"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=github:W484
+2026-12-26T17:53:28Z  interrupt W3204 minted    -         "nemik-metrics counts the open and the done supporting cards of each finding under a goal, labelled by finding, repo and state"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=github:W504
+2026-12-26T17:54:13Z  status W2625 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T17:55:06Z  status W2625 working>ready writer    "working -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T17:55:10Z  status W3203 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T18:01:53Z  status W3187 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T18:23:18Z  status W3203 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T18:23:52Z  status W2625 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T18:27:55Z  interrupt W3205 minted    -         "No module of nemik imports tomllib: check, calendars, health, pacing, rank, starved and vtodo read TOML with nemik.tomlreader, a Codon wall of 16 pairs"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W2625
+2026-12-26T18:34:49Z  status W3205 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T18:34:53Z  status W2625 working>ready writer    "working -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T18:39:01Z  interrupt W3206 minted    -         "nemik-check --critical-out FILE writes each repo's critical chain and the fleet's cycles from the graph the check has already read, whole or not at all"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=mtools:W3327
+2026-12-26T19:03:02Z  interrupt W3207 minted    -         "The goal page shows a supporter it could not resolve as a row of its own kind, unresolved, with the cite as written, so a mistyped repo does not vanish from it"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3203
+2026-12-26T19:05:11Z  status W3206 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T19:06:12Z  status W3206 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T19:07:42Z  status W3206 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T19:21:10Z  status W3206 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T19:35:06Z  status W3204 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T19:41:59Z  interrupt W3208 minted    -         "nemik drops tempfile where a module of the Codon census reaches it: shims.work_cli finds the temp directory itself and rank makes its file as nemik.spawn does, a wall of up to 22 pairs"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W2126
+2026-12-26T19:48:16Z  interrupt W3209 minted    -         "score, salience, rank and history hold their records as plain classes, not dataclasses: two Codon walls go from every module but projection's own"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3208
+2026-12-26T20:11:24Z  status W3209 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T20:15:41Z  status W3200 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T20:39:59Z  status W2625 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T20:41:53Z  status W3201 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T20:47:09Z  status W3201 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T20:49:44Z  interrupt W3210 minted    -         "nemik's gate and its post-commit label the ratchet counts with the repo that owns the worktree, from git's common directory, not with the name of the directory they run in"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3201
+2026-12-26T20:57:42Z  interrupt W3211 minted    -         "workstream_files leaves out a git worktree whatever its name: an undotted one on disk with a queue is listed as a workstream, and every card of its repo counts twice"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3201
+2026-12-26T21:50:52Z  status W3181 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T21:52:08Z  status W2677 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T21:53:19Z  interrupt W3212 minted    -         "The pieces corpus test compares the order of keys, which it sorts away today, so a split that puts the fleet piece elsewhere passes it"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W2678
+2026-12-26T21:53:22Z  interrupt W3213 minted    -         "nemik.pieces.split and assemble compile under the pinned Codon when called, not only when imported, so a native program can come from the one source"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W2426
+2026-12-26T21:53:32Z  status W2426 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T21:53:32Z  status W2676 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465

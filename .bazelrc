@@ -4,6 +4,11 @@ common --enable_bzlmod
 # minutes keeps the warm cache through a tick and frees the heap after it.
 startup --max_idle_secs=600
 test --test_output=errors --test_summary=terse
+# nemik:W3185 (mtools:W4596, bd5de01d5): a test's sandbox stages its own inputs, so the runfiles tree bazel
+# links on disk for each target is a second copy that nothing reads. A tree here is some 8,600 links, and a
+# change of the venv's file list relinks them all: 636 trees took a repin's gate about 48 minutes on
+# 2026-12-25 (nemik:W2884). Only the `test` command: `bazel run //:pycheck_file` needs its tree.
+test --nobuild_runfile_links
 # nemik:W2221 (operator 2026-11-16, relayed by github-cb: "Not streaming to build buddy, even if not
 # using a gate, is a bug."): every bazel run streams to BuildBuddy, so a scratch run has an invocation
 # id to read per-target durations from (the bes-logs skill). The two addresses are the directory's
