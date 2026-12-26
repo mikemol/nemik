@@ -95,6 +95,8 @@ TESTS_PY = [
     "tests/test_codon_census.py",
     "tests/test_codon_closure.py",
     "tests/test_codon_pin.py",
+    "tests/test_codon_programs.py",
+    "tests/test_codon_runs.py",
     "tests/test_codon_stamps.py",
     "tests/test_codon_wall_calibration.py",
     "tests/test_codon_wall_closure.py",

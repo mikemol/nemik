@@ -130,6 +130,14 @@ if ! out=$(.venv/bin/python3 tools/rebaselines_gate.py --root "$real_root" --hea
     echo "gate_staged: a ratchet rose with no declared rebaseline (rebaselines.json), or the check could not run: commit refused" >&2
     exit 1
 fi
+# nemik:W3177: an entry leaves codon-runs.json only when its function compiles. A test sees one tree, so it
+# cannot see that an entry left while its function was changed to one that no call can be written for: this
+# compares with HEAD's file, and refuses when git cannot give it.
+if ! out=$(.venv/bin/python3 tools/codon_runs.py --root "$wt" --since "$head_sha" 2>&1); then
+    printf '%s\n' "$out" | tail -n 30 >&2
+    echo "gate_staged: codon-runs.json lost an entry that does not compile, or the check could not run: commit refused" >&2
+    exit 1
+fi
 # nemik:W1027 (the pilot for mtools:W1928): send nemik's ratchet values as mikemol.ratchet.value, one
 # gauge per ratchet file per gate run, so the pace (W987) is computable from the store. NOTHING HERE CAN
 # CHANGE THE VERDICT: an absent tool or a failed send is said and ignored. The name is the repo's own,

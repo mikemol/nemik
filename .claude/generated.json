@@ -12,6 +12,10 @@
   {
    "path": "bazel/nemik_shell.bzl",
    "generator": "tools/nemik_src.py"
+  },
+  {
+   "path": "bazel/codon_cones.bzl",
+   "generator": "tools/codon_programs.py"
   }
  ]
 }

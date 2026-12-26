@@ -1,3 +1,4 @@
 # nemik:W2137: the console-script launcher test reads the template out of the venv rule.
 # nemik:W2345, W2157: the gate's named-inputs verdict reads the three generated lists as inputs.
-exports_files(["venv.bzl", "nemik_src.bzl", "nemik_tests.bzl", "nemik_shell.bzl"])
+# nemik:W3177: the list of each module's import cone is compared with the source by its test.
+exports_files(["venv.bzl", "nemik_src.bzl", "nemik_tests.bzl", "nemik_shell.bzl", "codon_cones.bzl"])

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project_root": "/home/mikemol/github/nemik",
-  "counter": 3213,
+  "counter": 3214,
   "waypoints": [
     {
       "symbol": "W1",
@@ -41494,9 +41494,7 @@
       "blocked_on": [
         "W1774",
         "W1782",
-        "W1818",
-        "W1884",
-        "W1899"
+        "W1818"
       ],
       "blocked_kind": "agent",
       "next_bounded_step": "Wave 5 of 19: change 5 module(s); 0 rows compile once the walls through this wave are fixed (docs/codon-walls.md).",
@@ -41505,7 +41503,7 @@
       "minted_during": "interrupt",
       "caused_by": null,
       "last_worked": "2026-12-17T15:33:40Z",
-      "ticks_blocked": 8,
+      "ticks_blocked": 0,
       "manifest": [
         "src/nemik/blocks.py",
         "src/nemik/cachestore.py",
@@ -43010,7 +43008,6 @@
       "blocked_on": [
         "W1882",
         "W1883",
-        "W1884",
         "W1885",
         "W1886",
         "W1887",
@@ -43032,7 +43029,7 @@
       "minted_during": "interrupt",
       "caused_by": null,
       "last_worked": "2026-12-17T15:33:40Z",
-      "ticks_blocked": 8,
+      "ticks_blocked": 0,
       "completed": null,
       "vector": "WV:1/R:L/E:N/C:N/I:N/A:L/X:N/S:U/F:K/W:N",
       "vector_source": "default"
@@ -47305,22 +47302,20 @@
     {
       "symbol": "W1884",
       "title": "Codon instance rank: nemik.rank stops using fractions",
-      "status": "blocked",
+      "status": "done",
       "enables": [
         "W1680",
         "W1731"
       ],
       "touches": [],
-      "blocked_on": [
-        "W1899"
-      ],
-      "blocked_kind": "agent",
-      "next_bounded_step": "Closes when W1899 lands: rank's use of fractions leaves in the same commit",
-      "evidence": "2026-11-26T07:56:33Z: 2026-11-26: the fractions wall in rank's closure is the Frac change in salience.py and blocks.py (plus rank's own use): a cross-file type change the edit gate refuses file by file (each fix blocked by the other's mypy error), which is W2505, blocked on mtools:W2902 by the operator's ruling of 2026-11-26 (via github-82: 'Block it on w2902; the classifier's refusal of frac_codemod2 --write stands; no permission rule, no other route'). Blocked on W2505. | 2026-12-26T12:37:50Z: 2026-12-26: the cross-file type change that the 2026-11-26 ruling held back landed as W2785 on 2026-12-09, by the operator's later ruling that the debt must be paid. What was left in rank is one private function, changed by an ordinary edit in W1899's commit. | 2026-12-26T12:44:18Z: 2026-12-26, the host's reading, so that nobody asks again: the ruling of 2026-11-26 binds one thing, that the classifier's refusal of frac_codemod2 --write is not routed around, by a permission rule or by another tool that does that write. The operator's newer word is on nemik:W2785, 2026-12-08T15:46:02Z, 'The debt must be paid', and W2785 landed as f58ee13c by hand-written edits that the edit hook judged. W1899 takes that same route. This is the host's reading of the two records, not a new word of the operator's.",
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-11-26T07:56:33Z: 2026-11-26: the fractions wall in rank's closure is the Frac change in salience.py and blocks.py (plus rank's own use): a cross-file type change the edit gate refuses file by file (each fix blocked by the other's mypy error), which is W2505, blocked on mtools:W2902 by the operator's ruling of 2026-11-26 (via github-82: 'Block it on w2902; the classifier's refusal of frac_codemod2 --write stands; no permission rule, no other route'). Blocked on W2505. | 2026-12-26T12:37:50Z: 2026-12-26: the cross-file type change that the 2026-11-26 ruling held back landed as W2785 on 2026-12-09, by the operator's later ruling that the debt must be paid. What was left in rank is one private function, changed by an ordinary edit in W1899's commit. | 2026-12-26T12:44:18Z: 2026-12-26, the host's reading, so that nobody asks again: the ruling of 2026-11-26 binds one thing, that the classifier's refusal of frac_codemod2 --write is not routed around, by a permission rule or by another tool that does that write. The operator's newer word is on nemik:W2785, 2026-12-08T15:46:02Z, 'The debt must be paid', and W2785 landed as f58ee13c by hand-written edits that the edit hook judged. W1899 takes that same route. This is the host's reading of the two records, not a new word of the operator's. | 2026-12-26T22:18:42Z: 2026-12-26: landed d35077a6db2bead03b3620939409307beb1cf24c on origin/main, gate 645, invocation 6b13e7c1-181a-4ecc-8315-daef4af47ed8",
       "issued_at": "2026-11-05T21:53:41Z",
       "minted_during": "tick",
       "caused_by": null,
-      "last_worked": "2026-12-26T12:44:18Z",
+      "last_worked": "2026-12-26T22:18:42Z",
       "ticks_blocked": 0,
       "manifest": [
         "src/nemik/rank.py"
@@ -47329,7 +47324,7 @@
       "weight": 120,
       "vector": "WV:1/R:L/E:N/C:N/I:N/A:L/X:N/S:U/F:K/W:N",
       "vector_source": "default",
-      "completed": null
+      "completed": "20261226T221842Z"
     },
     {
       "symbol": "W1885",
@@ -47752,20 +47747,20 @@
     {
       "symbol": "W1899",
       "title": "Codon instance salience: nemik.salience stops using fractions",
-      "status": "working",
+      "status": "done",
       "enables": [
         "W1680",
         "W1979"
       ],
       "touches": [],
       "blocked_on": [],
-      "blocked_kind": "agent",
-      "next_bounded_step": "Run 1 of refs/review/w3181-w1899 e3209c45 with the solve on the host's slot word, after w1226-r9 lands and luthen's stack31, then the submit with stack file w3181-w1899.json",
-      "evidence": "2026-11-26T12:13:55Z: 2026-11-26: salience's Fraction is not an import to swap but the number type of the flow model: salience.py builds demand, salience and DECIMALS-rounded currents as Fractions, and its closure (nemik.flow's solve, nemik.score's weights) does the exact rational arithmetic the ranking's equality tests rest on. The pinned Codon has no fractions module (the same Codon-safe stdlib boundary as the siblings W1854/W1861/W1870 etc., which wait on mtools:W1344), so the replacement is a shared exact-rational type in a Codon-safe mikemol.* module, one home for flow, score and salience, not a salience-local rewrite (a local one would fork the arithmetic the flow tests pin). | 2026-12-26T12:37:47Z: 2026-12-26: the shared exact type this card waited for is nemik.exact.Rat (W2785, f58ee13c), so mtools:W1344 is not needed. Built with W1884: exact.read replaces Fraction for the weights' texts, rank uses the float's own ratio; codon-walls 463 to 437. nemik-rank --flow prints the same bytes for nemik and luthen-observability, old against new. exact.read compiles under the pinned Codon and gives the same answers when run. | 2026-12-26T12:44:24Z: 2026-12-26: host PASS on e3209c45.",
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-11-26T12:13:55Z: 2026-11-26: salience's Fraction is not an import to swap but the number type of the flow model: salience.py builds demand, salience and DECIMALS-rounded currents as Fractions, and its closure (nemik.flow's solve, nemik.score's weights) does the exact rational arithmetic the ranking's equality tests rest on. The pinned Codon has no fractions module (the same Codon-safe stdlib boundary as the siblings W1854/W1861/W1870 etc., which wait on mtools:W1344), so the replacement is a shared exact-rational type in a Codon-safe mikemol.* module, one home for flow, score and salience, not a salience-local rewrite (a local one would fork the arithmetic the flow tests pin). | 2026-12-26T12:37:47Z: 2026-12-26: the shared exact type this card waited for is nemik.exact.Rat (W2785, f58ee13c), so mtools:W1344 is not needed. Built with W1884: exact.read replaces Fraction for the weights' texts, rank uses the float's own ratio; codon-walls 463 to 437. nemik-rank --flow prints the same bytes for nemik and luthen-observability, old against new. exact.read compiles under the pinned Codon and gives the same answers when run. | 2026-12-26T12:44:24Z: 2026-12-26: host PASS on e3209c45. | 2026-12-26T22:18:41Z: 2026-12-26: landed d35077a6db2bead03b3620939409307beb1cf24c on origin/main, gate 645, invocation 6b13e7c1-181a-4ecc-8315-daef4af47ed8",
       "issued_at": "2026-11-05T21:53:49Z",
       "minted_during": "tick",
       "caused_by": null,
-      "last_worked": "2026-12-26T21:50:55Z",
+      "last_worked": "2026-12-26T22:18:41Z",
       "ticks_blocked": 0,
       "manifest": [
         "codon-walls.json",
@@ -47778,7 +47773,7 @@
       "weight": 142,
       "vector": "WV:1/R:L/E:N/C:N/I:N/A:L/X:N/S:U/F:K/W:N",
       "vector_source": "default",
-      "completed": null
+      "completed": "20261226T221841Z"
     },
     {
       "symbol": "W1900",
@@ -50196,7 +50191,6 @@
         "W1847",
         "W1896",
         "W1898",
-        "W1899",
         "W1900",
         "W1901",
         "W1902",
@@ -50212,7 +50206,7 @@
       "minted_during": "interrupt",
       "caused_by": null,
       "last_worked": "2026-12-17T15:33:40Z",
-      "ticks_blocked": 8,
+      "ticks_blocked": 0,
       "manifest": [
         "src/nemik/blocks.py",
         "src/nemik/cards.py",
@@ -61245,19 +61239,21 @@
     {
       "symbol": "W2426",
       "title": "W2148b: a bazel target builds the native pieces binary with the pinned Codon (pieces.split/assemble compile, W2147) and a test runs it on the pieces corpus",
-      "status": "ready",
+      "status": "blocked",
       "enables": [
         "W2148"
       ],
       "touches": [],
-      "blocked_on": [],
-      "blocked_kind": null,
-      "next_bounded_step": "Do what the title says: W2148b: a bazel target builds the native pieces binary with the pinned Codon (pieces.split/assemble compile, W2147) and a test runs it on the pieces corpus",
-      "evidence": "2026-11-28T08:41:23Z: 2026-11-28: parked behind W2633 in one pass under the chain-only ruling (github-82, host L266799): only the cards luthen's world-update chain waits on, plus W2613, until luthen's cuts are out. Its next step is unchanged. Lifting is one --update-many pass over W2633's blocked-on list. | 2026-11-28T14:43:34Z: 2026-11-28: the chain-only pause is LIFTED by the operator (host transcript L273709, uuid 0e8f5751-bb78-4c62-9076-02cf5cf8f2fc, 14:37:07Z: 'get rid of that pause; the point behind the question was to understand and fix why the graph wasn't doing the right thing'): unparked from W2633 and ready again.",
+      "blocked_on": [
+        "W3213"
+      ],
+      "blocked_kind": "agent",
+      "next_bounded_step": "When a consumer without Python exists and nemik.pieces.split compiles when called (W3213): a bazel target builds the program from that one source, and a test runs it over the pieces corpus",
+      "evidence": "2026-11-28T08:41:23Z: 2026-11-28: parked behind W2633 in one pass under the chain-only ruling (github-82, host L266799): only the cards luthen's world-update chain waits on, plus W2613, until luthen's cuts are out. Its next step is unchanged. Lifting is one --update-many pass over W2633's blocked-on list. | 2026-11-28T14:43:34Z: 2026-11-28: the chain-only pause is LIFTED by the operator (host transcript L273709, uuid 0e8f5751-bb78-4c62-9076-02cf5cf8f2fc, 14:37:07Z: 'get rid of that pause; the point behind the question was to understand and fix why the graph wasn't doing the right thing'): unparked from W2633 and ready again. | 2026-12-26T21:55:24Z: 2026-12-26: its three children W2677, W2678 and W2679 are dropped on the host's agreement: they carried a second, hand-kept copy of pieces.split, which is the opposite of the Codon work, and showed no speed. If a consumer without Python appears, the route is pieces.split itself compiling, and the program comes from the one source. The three probes are kept at refs/wip/w2677 and refs/wip/w2678.",
       "issued_at": "2026-11-22T22:20:16Z",
       "minted_during": "interrupt",
       "caused_by": "W2148",
-      "last_worked": "2026-12-17T15:33:40Z",
+      "last_worked": "2026-12-26T21:55:24Z",
       "ticks_blocked": 0,
       "completed": null
     },
@@ -66691,21 +66687,21 @@
     {
       "symbol": "W2676",
       "title": "W2426a: probe whether pieces.py plus a small main compiles and runs under the pinned Codon, and how it reads and writes JSON",
-      "status": "ready",
+      "status": "done",
       "enables": [
         "W2426"
       ],
       "touches": [],
       "blocked_on": [],
       "blocked_kind": null,
-      "next_bounded_step": "Corrected question: does split() instantiate under the pinned Codon? Answer so far: no, it fails at pieces.py:76 (W2677). Close when a cure probe on W2677 prints the split keys, or re-aim to the cure",
-      "evidence": "2026-11-28T23:42:48Z: 2026-11-28 working mark released to ready by criterion (nemik:W2681, github-82 github:W309): no wip or review ref carrying commits off main names this card and no process runs for it; a working mark is a claim on capacity and this one had no ref or process behind it | 2026-12-15T20:10:33Z: G0 2026-12-15T20:10:30Z: [NO-PACE-STAMP] Before this probe: stage src/nemik from main 66dc89d9 by git archive into a fresh scratch directory with the census's self-link (nemik/nemik pointing at .), write a probe file holding only import nemik.pieces, and run mikemol-codon-probe on it. Sensor: the probe's printed lines (nothing printed means it compiled, per the W2670 evidence of 2026-12-14). Expected: pieces.py compiles if its imports are Codon-clean; if it names a missing module or an unsupported feature the first error line is the answer. Not run: a main that reads and writes JSON, which is the card's second half. | 2026-12-15T20:11:10Z: 2026-12-15 PROBE (first half): src/nemik extracted by git archive from main 66dc89d9 into a fresh scratch directory, the census's self-link nemik/nemik pointing at . made inside it, a probe file holding only 'import nemik.pieces' placed in src/nemik, and mikemol-codon-probe run on that file: it printed nothing and the shell reported completion with no error, so pieces.py and its imports (operator, nemik.tomlview, nemik.urnbase, per git grep of its import lines) compile under the pinned Codon. A compile checks only what is instantiated; nothing was run. NOT done: running a main (read and write JSON) which is this card's second half, and the exit code was read from the shell's completion, not printed. | 2026-12-15T20:12:02Z: 2026-12-15 PROBE (second half): a probe file in the same staged tree (main 66dc89d9, self-link) importing json, calling json.loads on a nested object with an int, a list and a nested object and printing the parsed value and json.dumps of it, was run by mikemol-codon-probe, which runs the file. It printed {\"a\": 1, \"b\": [1, 2, 3], \"c\": {\"d\": \"x\"}} twice (the parsed value, then the dump). So the pinned Codon compiles AND runs json.loads and json.dumps on a nested object, and pieces.py compiles (first half, same session). NOT shown: reading a file from disk, the real graph.json size or depth, the output format against CPython's, or how the house JSON readers (nemik.jsonarena was named in memory) compare. The card's question how it reads and writes JSON is answered for strings, and files are one more probe in W2677. | 2026-12-15T20:22:12Z: 2026-12-15 PROBE (files, closes the card): same staged tree, mikemol-codon-probe on a file that wrote the string {\"k\": [1, 2], \"s\": \"v\"} to a scratch file, read it back, json.loads it and printed the value and json.dumps of it: it printed {\"k\": [1, 2], \"s\": \"v\"} twice, so the pinned Codon reads and writes a JSON file and round-trips a mixed-value object through json.loads. FIRST attempt of that probe failed to compile: json.dumps of a dict LITERAL {\"k\": [1, 2], \"s\": \"v\"} gave 'str does not match expected type List[int]' at the dumps call (probe_file.py:7), so a Codon main must dump a value that json.loads produced, or a typed structure, never a mixed dict literal. ANSWER to the card: pieces.py compiles under the pinned Codon (probe printed nothing), a small main runs, json.loads and json.dumps work on strings and files, and the mixed dict literal is the one shape that does not compile. Evidence bearing W2677 (the real main) and W2678. | 2026-12-15T20:29:13Z: 2026-12-15 CORRECTION of the closing line above: 'pieces.py compiles' held for the module import only. Instantiating nemik.pieces.split under the pinned Codon fails at pieces.py:76 (the mixed-value dict literal), found by the W2677 probe: a compile of an import checks only what is instantiated, as this card's own earlier line warned. The card's first half answered 'the import compiles', not 'split runs'; W2677 carries the failing line and the cure to try. | 2026-12-15T20:30:43Z: 2026-12-15 R732 finding 1: reopened to ready so the status agrees with the CORRECTION: the pieces half of the question is answered NO at pieces.py:76 (W2677's probe), and only the import and the JSON round trips were answered yes. | 2026-12-15T20:31:55Z: 2026-12-15: the card's corrected question (does split instantiate under the pinned Codon) is carried by W2677, whose cure-B probe (a typed class with json.loads values) answers it. Blocked on W2677, to close with its result.",
+      "next_bounded_step": null,
+      "evidence": "2026-11-28T23:42:48Z: 2026-11-28 working mark released to ready by criterion (nemik:W2681, github-82 github:W309): no wip or review ref carrying commits off main names this card and no process runs for it; a working mark is a claim on capacity and this one had no ref or process behind it | 2026-12-15T20:10:33Z: G0 2026-12-15T20:10:30Z: [NO-PACE-STAMP] Before this probe: stage src/nemik from main 66dc89d9 by git archive into a fresh scratch directory with the census's self-link (nemik/nemik pointing at .), write a probe file holding only import nemik.pieces, and run mikemol-codon-probe on it. Sensor: the probe's printed lines (nothing printed means it compiled, per the W2670 evidence of 2026-12-14). Expected: pieces.py compiles if its imports are Codon-clean; if it names a missing module or an unsupported feature the first error line is the answer. Not run: a main that reads and writes JSON, which is the card's second half. | 2026-12-15T20:11:10Z: 2026-12-15 PROBE (first half): src/nemik extracted by git archive from main 66dc89d9 into a fresh scratch directory, the census's self-link nemik/nemik pointing at . made inside it, a probe file holding only 'import nemik.pieces' placed in src/nemik, and mikemol-codon-probe run on that file: it printed nothing and the shell reported completion with no error, so pieces.py and its imports (operator, nemik.tomlview, nemik.urnbase, per git grep of its import lines) compile under the pinned Codon. A compile checks only what is instantiated; nothing was run. NOT done: running a main (read and write JSON) which is this card's second half, and the exit code was read from the shell's completion, not printed. | 2026-12-15T20:12:02Z: 2026-12-15 PROBE (second half): a probe file in the same staged tree (main 66dc89d9, self-link) importing json, calling json.loads on a nested object with an int, a list and a nested object and printing the parsed value and json.dumps of it, was run by mikemol-codon-probe, which runs the file. It printed {\"a\": 1, \"b\": [1, 2, 3], \"c\": {\"d\": \"x\"}} twice (the parsed value, then the dump). So the pinned Codon compiles AND runs json.loads and json.dumps on a nested object, and pieces.py compiles (first half, same session). NOT shown: reading a file from disk, the real graph.json size or depth, the output format against CPython's, or how the house JSON readers (nemik.jsonarena was named in memory) compare. The card's question how it reads and writes JSON is answered for strings, and files are one more probe in W2677. | 2026-12-15T20:22:12Z: 2026-12-15 PROBE (files, closes the card): same staged tree, mikemol-codon-probe on a file that wrote the string {\"k\": [1, 2], \"s\": \"v\"} to a scratch file, read it back, json.loads it and printed the value and json.dumps of it: it printed {\"k\": [1, 2], \"s\": \"v\"} twice, so the pinned Codon reads and writes a JSON file and round-trips a mixed-value object through json.loads. FIRST attempt of that probe failed to compile: json.dumps of a dict LITERAL {\"k\": [1, 2], \"s\": \"v\"} gave 'str does not match expected type List[int]' at the dumps call (probe_file.py:7), so a Codon main must dump a value that json.loads produced, or a typed structure, never a mixed dict literal. ANSWER to the card: pieces.py compiles under the pinned Codon (probe printed nothing), a small main runs, json.loads and json.dumps work on strings and files, and the mixed dict literal is the one shape that does not compile. Evidence bearing W2677 (the real main) and W2678. | 2026-12-15T20:29:13Z: 2026-12-15 CORRECTION of the closing line above: 'pieces.py compiles' held for the module import only. Instantiating nemik.pieces.split under the pinned Codon fails at pieces.py:76 (the mixed-value dict literal), found by the W2677 probe: a compile of an import checks only what is instantiated, as this card's own earlier line warned. The card's first half answered 'the import compiles', not 'split runs'; W2677 carries the failing line and the cure to try. | 2026-12-15T20:30:43Z: 2026-12-15 R732 finding 1: reopened to ready so the status agrees with the CORRECTION: the pieces half of the question is answered NO at pieces.py:76 (W2677's probe), and only the import and the JSON round trips were answered yes. | 2026-12-15T20:31:55Z: 2026-12-15: the card's corrected question (does split instantiate under the pinned Codon) is carried by W2677, whose cure-B probe (a typed class with json.loads values) answers it. Blocked on W2677, to close with its result. | 2026-12-26T21:55:28Z: 2026-12-26: answered. pieces.py compiles as an import; pieces.split does not when called, since Codon's object holds no value; JSON values read and written by a small main work, and its output equalled split's in bytes. The route from there is W3213.",
       "issued_at": "2026-11-28T23:32:34Z",
       "minted_during": "interrupt",
       "caused_by": "W2426",
-      "last_worked": "2026-12-17T15:33:40Z",
+      "last_worked": "2026-12-26T21:55:28Z",
       "ticks_blocked": 0,
-      "completed": null
+      "completed": "20261226T215528Z"
     },
     {
       "symbol": "W2680",
@@ -66905,19 +66901,21 @@
     {
       "symbol": "W2690",
       "title": "A leaf per remaining module with a keyword-only marker (15 modules besides alarm, listed by grep), each built after alarm proves the form under mypy and ruff",
-      "status": "ready",
+      "status": "blocked",
       "enables": [
         "W1257"
       ],
       "touches": [],
-      "blocked_on": [],
-      "blocked_kind": null,
-      "next_bounded_step": "Work W3023 (hostapply), then witnesses. The other 13 leaves are cut after their library wall falls, each with a manifest.",
-      "evidence": "2026-12-16T01:22:18Z: 2026-12-15 ordering read from main 66dc89d9 by grep for the library imports that Codon refuses (rdflib, argparse, tomllib, collections.abc) in the 15 modules the marker names: 13 of the 15 carry at least one (blocks 3, blocks_cli 2, calendars 4, calwrite 3, check 4, history 1, overlaps 2, rank 4, salience 2, serve 3, stackable_cli 2, vtodo 3, wake 1 matching lines), so the marker is not the LAST wall of any of them and a leaf edit cannot make the module compile, only move its first error. Only witnesses and hostapply import none of them: hostapply is the first leaf (minted as W3023), witnesses stops on TypedDict total=False, not the marker (witnesses.py:?, baseline reads unexpected =). The ruff cost applies to every leaf (FBT is selected): a leaf gives its boolean parameter a typed parameter class or an int, as fires_between did under W2519.",
+      "blocked_on": [
+        "W3200"
+      ],
+      "blocked_kind": "agent",
+      "next_bounded_step": "After W3200 lands: salience and blocks in one stack, as they reach 26 and 25 of the 26 pairs, then wake (18) and check (15); a boolean becomes one of two classes that hold their answer in a field, W3200's form; any other keyword goes by position or into the options class the function has",
+      "evidence": "2026-12-16T01:22:18Z: 2026-12-15 ordering read from main 66dc89d9 by grep for the library imports that Codon refuses (rdflib, argparse, tomllib, collections.abc) in the 15 modules the marker names: 13 of the 15 carry at least one (blocks 3, blocks_cli 2, calendars 4, calwrite 3, check 4, history 1, overlaps 2, rank 4, salience 2, serve 3, stackable_cli 2, vtodo 3, wake 1 matching lines), so the marker is not the LAST wall of any of them and a leaf edit cannot make the module compile, only move its first error. Only witnesses and hostapply import none of them: hostapply is the first leaf (minted as W3023), witnesses stops on TypedDict total=False, not the marker (witnesses.py:?, baseline reads unexpected =). The ruff cost applies to every leaf (FBT is selected): a leaf gives its boolean parameter a typed parameter class or an int, as fires_between did under W2519. | 2026-12-26T22:26:53Z: 2026-12-26 MEASURED on refs/review/w3201-r4 with codon_walls.closure: the marker is 26 pairs, held by 13 modules in 24 signatures. Reached through each: salience 26, blocks 25, wake 18, check 15, rank 9, history 5, vtodo 3, overlaps 2, calendars 2, stackable_cli 2, blocks_cli, calwrite and serve 1. ONE pair goes with salience alone and none with any other alone, so single leaves pay nothing. The two leaves named before are done: W3023 by W1713, witnesses by W3199 (in review). The obstacle of 2026-12-15, a boolean with no accepted form, is answered by W3200.",
       "issued_at": "2026-11-29T00:58:20Z",
       "minted_during": "interrupt",
       "caused_by": "W1257",
-      "last_worked": "2026-12-17T15:33:40Z",
+      "last_worked": "2026-12-26T22:26:53Z",
       "ticks_blocked": 0,
       "size_class": "small",
       "completed": null
@@ -72692,41 +72690,37 @@
     {
       "symbol": "W2955",
       "title": "Containerfile test stage runs the whole suite as one process under the default medium CPU budget (600 s of the 1946 s it needs): give that RUN its own TEST_SIZE so the run ends by its tests and prints its failure summary",
-      "status": "blocked",
+      "status": "done",
       "enables": [],
       "touches": [
         "file:Containerfile!w"
       ],
-      "blocked_on": [
-        "github:W120"
-      ],
-      "blocked_kind": "agent",
-      "next_bounded_step": "Wait for github-67's word on the revision at refs/wip/w2955-image-cpu-budget 4a64c777 (tree 6585f70b); run bazel test //:test_containerfile_stamps //:test_ruff_ratchet //:test_mypy_ratchet //:test_nemik_src when the gate slot is nemik's, and the mutants github-67 listed (enormousX, the variable in an echo, on date, unexported after a semicolon, in a comment, in the stamp string, env -u, on a separate command) at committed refs.",
-      "evidence": "2026-12-14T07:43:08Z: 2026-12-14: built in a new worktree off origin/main 66dc89d9: Containerfile line 87 now runs the pytest step as TEST_SIZE=enormous .venv/bin/pytest (with a comment citing this card), plus tests/test_containerfile_stamps.py::test_the_whole_suite_run_has_the_enormous_cpu_budget. Pinned at refs/wip/w2955-image-cpu-budget = 8cab590e (tree 72d36f11, parent 66dc89d9), read back. tests/test_containerfile_stamps.py's existing index(.venv/bin/pytest -q) still finds its text. NOT run: bazel is held by the one-gate order, and no replica run was made. Whether this alone gets the image built is UNKNOWN: 7 real failures remain (W2956) and the image test stage may take the gated stage when the Gated-Tree trailer matches (W703). | 2026-12-14T12:52:00Z: 2026-12-14: asked github-67 for a word on refs/wip/w2955-image-cpu-budget 8cab590e and the bazel slot for test_containerfile_stamps, saying full gate not run (one-gate order, nemik:W2975). Waits on that word. | 2026-12-14T12:53:30Z: 2026-12-14: github-67 has the ref in warm review from git objects; its word binds sha and tree and claims no gate. Answered its two questions: 600 and 1946.5 are CPU seconds (user plus sys; cpuline.py:79-81, 96-98; the replica log lines 1126-1325 at 66dc89d9, wall 2817 s) and the seven failures are NOT named on W2956 (it is empty; the summary never printed). Slot: skills holds it for one gate, then mtools; test_containerfile_stamps after github's word with kine under 1 s shown first unless nemik:W2976 and W2977 have landed. | 2026-12-14T13:02:37Z: 2026-12-14 github-67 verdict on 8cab590e tree 72d36f11: REVISE (warm PASS, cold REVISE, claims no gate). The fix is sound: a prefix assignment on the pytest command, enormous is 7200 CPU s of the process, the SIGXCPU mechanism is consistent. R1: the new test passes for the wrong reason in 8 of 17 non-equivalent mutants (enormousX reads as medium; the variable in an echo, on date, unexported after a semicolon, in a shell comment, in the stamp string, env -u after the assignment, on a separate command of the same RUN). R2: the comment's about 1950 CPU seconds is UNWARRANTED as written. R3: the lost 600 s spin guard is uncarded. Not blocking: .resolve() may reach the working tree under a bazel sandbox (pre-existing). | 2026-12-14T13:03:34Z: G0 2026-12-14T13:03:34Z: [NO-PACE-STAMP] Tick advances W2955: revise refs/wip/w2955-image-cpu-budget per github-67's REVISE (R1 test parses the RUN into commands and requires the prefix assignment on the pytest command with the name in cpuline.CPU_BY_SIZE, R2 comment says what 1946.5 is, R3 carded as W2978). New worktree on 8cab590e, edit Containerfile comment and tests/test_containerfile_stamps.py, plumbing commit to a new sha on refs/wip/w2955-image-cpu-budget. Sensor: edit hook and mikemol-pycheck --check-file, ref read back. Expected: admitted, N and K unmeasured, nothing run under bazel (slot is skills then mtools). | 2026-12-14T13:04:45Z: 2026-12-14: REVISED per github-67's REVISE: refs/wip/w2955-image-cpu-budget 4a64c777 (tree 6585f70b, parent 8cab590e the reviewed sha, read back), worktree .nemik-w2955r-wt. R1: tests/test_containerfile_stamps.py now joins the RUN step across its backslash continuations, cuts it at &&, takes the command holding .venv/bin/pytest, requires every word before the pytest word to be a NAME=value assignment (so an echo, date, a semicolon, env -u or a separate command fails), requires exactly one TEST_SIZE assignment, equal to enormous, and a key of cpuline.CPU_BY_SIZE. R2: the Containerfile comment says 1946.5 is the shard cpu line of one replica build at 66dc89d9 (the process plus the children it waited for, tools/cpuline.py) in 2817 s of wall, that RLIMIT_CPU counts the process's own user plus system time, that the own-process share was not read apart (only that it passed 600), that enormous is the largest size CPU_BY_SIZE knows and large (1800) is under that one line. I did not state github-67's own-process 600 and children 1350 split because I did not read it. R3: carded as W2978. The .resolve() note is W2979. mikemol-pycheck: test file admitted. NOT RUN under bazel; the 17 mutants of the review are not run (no committed mutant refs yet). | 2026-12-14T13:05:42Z: 2026-12-14 github-67 received 4a64c777 (tree 6585f70b): warm review running from git objects, binding sha and tree, no gate claimed; the parser is new logic so expect a cold read after the warm one. No gate slot yet: skills' W242-r0 gate is running, then mtools' stack, then nemik, under nemik's own 1 s kine line unless nemik:W2976 and W2977 have landed. | 2026-12-14T13:17:38Z: second REVISE answered at refs/wip/w2955-image-cpu-budget d2af6cec (tree 4de74932, parent 4a64c777): tests/test_containerfile_stamps.py takes the text as an argument, reads every mention of the pytest binary, and accepts only one statement equal to a named CANONICAL line, with a nine-plant refused table and re-indent accepted. The Containerfile comment drops the large-size sentence. mikemol-pycheck admitted the test file. Mutants at committed refs and bazel test still to run. | 2026-12-14T13:25:15Z: third REVISE answered by option 1 at refs/wip/w2955-image-cpu-budget 45a59d73 (tree d73e471c, parent d2af6cec): ENV TEST_SIZE=enormous on its own line in the test stage, the RUN no longer carries it. The test scans the stage line by line: one non-comment line holds TEST_SIZE and it is that ENV, value a CPU_BY_SIZE key, before the pytest RUN. Plants: medium, unknown size, no setting, second ENV, RUN assignment, ARG, set after the run, moved to the gated stage, comment accepted. The ENV holds for later steps of the stage, only touch follows, and only tests/conftest.py and tools/cpuline.py read the variable. Process finding is nemik:W2980. pycheck admitted. bazel test and cold read still owed. | 2026-12-14T13:26:19Z: ENV scope check, run in the ref's tree at 45a59d73: grep -rn TEST_SIZE src tools tests --include=*.py lists tests/conftest.py and tools/cpuline.py as readers plus tests/test_containerfile_stamps.py as the checker. And grep -n -E '^(FROM|ENV|RUN|ARG)' Containerfile from the test stage's FROM to the next FROM shows only the pytest RUN after the ENV, whose last command is touch /app/.tested. Review order from github-67: W2976 warm, W2955 r3 warm, W2977 warm, then colds. | 2026-12-14T13:50:24Z: fifth revision at refs/wip/w2955-image-cpu-budget cad7f837 (tree 56fcb124, parent 45a59d73) answers github-67's warm PASS and cold REVISE: claim narrowed in the test docstring and the Containerfile comment to a line in the stage text, a heredoc in the stage and a continuation line before the ENV refused, the dead CPU_BY_SIZE conjunct dropped (the value is held by the assert in the shipped-stage test), plants for a second pytest run, a later stage's own size, a line that only quotes the pytest RUN and an indented ENV, the comment states the 600 to 7200 CPU s trade citing nemik:W2978, says only tests/conftest.py reads TEST_SIZE, and calls exit 152 an observation of one run. pycheck admitted the test. No bazel run, mutants not run. | 2026-12-14T13:59:54Z: github-67 warm PASS-SUBMIT at cad7f837 (17 tests passed under plain pytest from a git archive in their run). Residue plants added at refs/wip/w2955-image-cpu-budget 6d8935d5 (tree 1a80821c, parent cad7f837): no pytest run, a blank line between a continuation and the ENV, a size that starts like the right one (enormous2). pycheck admitted. The figures 1946.5, 2817 and 152 stay one run, whether the failure summary now prints is unwitnessed until a replica run, the lost spin guard is nemik:W2978. Owed: bazel test //:test_containerfile_stamps on the slot, result line and sha to github-67, due 2026-12-15. | 2026-12-14T14:01:33Z: github-67 PASS-SUBMIT (carrier word resting on cad7f837) at 6d8935d5 (tree 1a80821c): the diff to cad7f837 is the test file alone, three REFUSED entries, the Containerfile blob unchanged, 20 passed under plain pytest from a git archive in their run, no mutants replanted on the new plants. Owed to them: bazel test on the stamps target with result line and sha, after mtools' stack W3524 and W3543 (in-gate by mikemol-commit --in-gate on the mtools repo) lands and kine allows.",
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-12-14T07:43:08Z: 2026-12-14: built in a new worktree off origin/main 66dc89d9: Containerfile line 87 now runs the pytest step as TEST_SIZE=enormous .venv/bin/pytest (with a comment citing this card), plus tests/test_containerfile_stamps.py::test_the_whole_suite_run_has_the_enormous_cpu_budget. Pinned at refs/wip/w2955-image-cpu-budget = 8cab590e (tree 72d36f11, parent 66dc89d9), read back. tests/test_containerfile_stamps.py's existing index(.venv/bin/pytest -q) still finds its text. NOT run: bazel is held by the one-gate order, and no replica run was made. Whether this alone gets the image built is UNKNOWN: 7 real failures remain (W2956) and the image test stage may take the gated stage when the Gated-Tree trailer matches (W703). | 2026-12-14T12:52:00Z: 2026-12-14: asked github-67 for a word on refs/wip/w2955-image-cpu-budget 8cab590e and the bazel slot for test_containerfile_stamps, saying full gate not run (one-gate order, nemik:W2975). Waits on that word. | 2026-12-14T12:53:30Z: 2026-12-14: github-67 has the ref in warm review from git objects; its word binds sha and tree and claims no gate. Answered its two questions: 600 and 1946.5 are CPU seconds (user plus sys; cpuline.py:79-81, 96-98; the replica log lines 1126-1325 at 66dc89d9, wall 2817 s) and the seven failures are NOT named on W2956 (it is empty; the summary never printed). Slot: skills holds it for one gate, then mtools; test_containerfile_stamps after github's word with kine under 1 s shown first unless nemik:W2976 and W2977 have landed. | 2026-12-14T13:02:37Z: 2026-12-14 github-67 verdict on 8cab590e tree 72d36f11: REVISE (warm PASS, cold REVISE, claims no gate). The fix is sound: a prefix assignment on the pytest command, enormous is 7200 CPU s of the process, the SIGXCPU mechanism is consistent. R1: the new test passes for the wrong reason in 8 of 17 non-equivalent mutants (enormousX reads as medium; the variable in an echo, on date, unexported after a semicolon, in a shell comment, in the stamp string, env -u after the assignment, on a separate command of the same RUN). R2: the comment's about 1950 CPU seconds is UNWARRANTED as written. R3: the lost 600 s spin guard is uncarded. Not blocking: .resolve() may reach the working tree under a bazel sandbox (pre-existing). | 2026-12-14T13:03:34Z: G0 2026-12-14T13:03:34Z: [NO-PACE-STAMP] Tick advances W2955: revise refs/wip/w2955-image-cpu-budget per github-67's REVISE (R1 test parses the RUN into commands and requires the prefix assignment on the pytest command with the name in cpuline.CPU_BY_SIZE, R2 comment says what 1946.5 is, R3 carded as W2978). New worktree on 8cab590e, edit Containerfile comment and tests/test_containerfile_stamps.py, plumbing commit to a new sha on refs/wip/w2955-image-cpu-budget. Sensor: edit hook and mikemol-pycheck --check-file, ref read back. Expected: admitted, N and K unmeasured, nothing run under bazel (slot is skills then mtools). | 2026-12-14T13:04:45Z: 2026-12-14: REVISED per github-67's REVISE: refs/wip/w2955-image-cpu-budget 4a64c777 (tree 6585f70b, parent 8cab590e the reviewed sha, read back), worktree .nemik-w2955r-wt. R1: tests/test_containerfile_stamps.py now joins the RUN step across its backslash continuations, cuts it at &&, takes the command holding .venv/bin/pytest, requires every word before the pytest word to be a NAME=value assignment (so an echo, date, a semicolon, env -u or a separate command fails), requires exactly one TEST_SIZE assignment, equal to enormous, and a key of cpuline.CPU_BY_SIZE. R2: the Containerfile comment says 1946.5 is the shard cpu line of one replica build at 66dc89d9 (the process plus the children it waited for, tools/cpuline.py) in 2817 s of wall, that RLIMIT_CPU counts the process's own user plus system time, that the own-process share was not read apart (only that it passed 600), that enormous is the largest size CPU_BY_SIZE knows and large (1800) is under that one line. I did not state github-67's own-process 600 and children 1350 split because I did not read it. R3: carded as W2978. The .resolve() note is W2979. mikemol-pycheck: test file admitted. NOT RUN under bazel; the 17 mutants of the review are not run (no committed mutant refs yet). | 2026-12-14T13:05:42Z: 2026-12-14 github-67 received 4a64c777 (tree 6585f70b): warm review running from git objects, binding sha and tree, no gate claimed; the parser is new logic so expect a cold read after the warm one. No gate slot yet: skills' W242-r0 gate is running, then mtools' stack, then nemik, under nemik's own 1 s kine line unless nemik:W2976 and W2977 have landed. | 2026-12-14T13:17:38Z: second REVISE answered at refs/wip/w2955-image-cpu-budget d2af6cec (tree 4de74932, parent 4a64c777): tests/test_containerfile_stamps.py takes the text as an argument, reads every mention of the pytest binary, and accepts only one statement equal to a named CANONICAL line, with a nine-plant refused table and re-indent accepted. The Containerfile comment drops the large-size sentence. mikemol-pycheck admitted the test file. Mutants at committed refs and bazel test still to run. | 2026-12-14T13:25:15Z: third REVISE answered by option 1 at refs/wip/w2955-image-cpu-budget 45a59d73 (tree d73e471c, parent d2af6cec): ENV TEST_SIZE=enormous on its own line in the test stage, the RUN no longer carries it. The test scans the stage line by line: one non-comment line holds TEST_SIZE and it is that ENV, value a CPU_BY_SIZE key, before the pytest RUN. Plants: medium, unknown size, no setting, second ENV, RUN assignment, ARG, set after the run, moved to the gated stage, comment accepted. The ENV holds for later steps of the stage, only touch follows, and only tests/conftest.py and tools/cpuline.py read the variable. Process finding is nemik:W2980. pycheck admitted. bazel test and cold read still owed. | 2026-12-14T13:26:19Z: ENV scope check, run in the ref's tree at 45a59d73: grep -rn TEST_SIZE src tools tests --include=*.py lists tests/conftest.py and tools/cpuline.py as readers plus tests/test_containerfile_stamps.py as the checker. And grep -n -E '^(FROM|ENV|RUN|ARG)' Containerfile from the test stage's FROM to the next FROM shows only the pytest RUN after the ENV, whose last command is touch /app/.tested. Review order from github-67: W2976 warm, W2955 r3 warm, W2977 warm, then colds. | 2026-12-14T13:50:24Z: fifth revision at refs/wip/w2955-image-cpu-budget cad7f837 (tree 56fcb124, parent 45a59d73) answers github-67's warm PASS and cold REVISE: claim narrowed in the test docstring and the Containerfile comment to a line in the stage text, a heredoc in the stage and a continuation line before the ENV refused, the dead CPU_BY_SIZE conjunct dropped (the value is held by the assert in the shipped-stage test), plants for a second pytest run, a later stage's own size, a line that only quotes the pytest RUN and an indented ENV, the comment states the 600 to 7200 CPU s trade citing nemik:W2978, says only tests/conftest.py reads TEST_SIZE, and calls exit 152 an observation of one run. pycheck admitted the test. No bazel run, mutants not run. | 2026-12-14T13:59:54Z: github-67 warm PASS-SUBMIT at cad7f837 (17 tests passed under plain pytest from a git archive in their run). Residue plants added at refs/wip/w2955-image-cpu-budget 6d8935d5 (tree 1a80821c, parent cad7f837): no pytest run, a blank line between a continuation and the ENV, a size that starts like the right one (enormous2). pycheck admitted. The figures 1946.5, 2817 and 152 stay one run, whether the failure summary now prints is unwitnessed until a replica run, the lost spin guard is nemik:W2978. Owed: bazel test //:test_containerfile_stamps on the slot, result line and sha to github-67, due 2026-12-15. | 2026-12-14T14:01:33Z: github-67 PASS-SUBMIT (carrier word resting on cad7f837) at 6d8935d5 (tree 1a80821c): the diff to cad7f837 is the test file alone, three REFUSED entries, the Containerfile blob unchanged, 20 passed under plain pytest from a git archive in their run, no mutants replanted on the new plants. Owed to them: bazel test on the stamps target with result line and sha, after mtools' stack W3524 and W3543 (in-gate by mikemol-commit --in-gate on the mtools repo) lands and kine allows. | 2026-12-26T22:18:39Z: 2026-12-26: landed 7009ace55ba07f65b799f0d09e8653936c4b5cdc on origin/main, gate 645, invocation 6b13e7c1-181a-4ecc-8315-daef4af47ed8",
       "issued_at": "2026-12-14T07:42:16Z",
       "minted_during": "interrupt",
       "caused_by": "nemik:W2954",
-      "last_worked": "2026-12-17T15:33:40Z",
-      "ticks_blocked": 8,
-      "completed": null
+      "last_worked": "2026-12-26T22:18:39Z",
+      "ticks_blocked": 0,
+      "completed": "20261226T221839Z"
     },
     {
       "symbol": "W2956",
       "title": "Name the 7 tests that fail in the image's test stage at 66dc89d9 (14 at 9f0c5aa) once the failure summary prints, and card each with its cause",
-      "status": "blocked",
+      "status": "ready",
       "enables": [],
       "touches": [],
-      "blocked_on": [
-        "W2955"
-      ],
-      "blocked_kind": "agent",
+      "blocked_on": [],
+      "blocked_kind": null,
       "next_bounded_step": "Once a replica run carries the declared TEST_SIZE and -rfE (W2955, W3053 r2), read the failing names from its log and card each cause",
       "evidence": "2026-12-17T15:26:07Z: 2026-12-17 from W3079 (folded, duplicate per R790): no replica log under .git holds a failing test name, because the CPU stop's INTERNALERROR drops pytest's summary. Counts before the stop: 0c54772 14 failed, c8ee0e0 22 failed 1 error, bc90927 13 failed, 7703136 31 failed 1 error. A run ended early may count differently. Also answer why the bazel gate passes what the image fails",
       "issued_at": "2026-12-14T07:42:17Z",
       "minted_during": "interrupt",
       "caused_by": "nemik:W2954",
       "last_worked": "2026-12-17T15:33:40Z",
-      "ticks_blocked": 8,
+      "ticks_blocked": 0,
       "completed": null
     },
     {
@@ -74187,19 +74181,17 @@
     {
       "symbol": "W3029",
       "title": "hostroot_cli narrowing: test_pace_build pins vcs_info as list or string, commit_id as int or null, read_text returning None and PackageNotFoundError",
-      "status": "blocked",
+      "status": "working",
       "enables": [],
       "touches": [],
-      "blocked_on": [
-        "W3184"
-      ],
+      "blocked_on": [],
       "blocked_kind": "agent",
       "next_bounded_step": "Land refs/review/w3029 in the stack that carries W3184 and a ratchet fall",
       "evidence": "2026-12-16T05:07:23Z: 2026-12-16: host warm github:R1214 residue (1) on refs/review/w2988-hostroot-main f9e819cb: these inputs were unpinned before the change too. Owner: this session. Not blocking the hostroot entry. | 2026-12-26T14:15:44Z: 2026-12-26: refs/review/w3029 f9cb1b08cfcf778d96b236776a37e1dd407dd66d, tree 902d222d, on refs/review/w3184: six cases in tests/test_pace_build.py; the code already answered unknown for each. 4 tests pass outside bazel, three mutants each fail one. | 2026-12-26T14:16:30Z: 2026-12-26: host review of f9cb1b08: PASS.",
       "issued_at": "2026-12-16T05:07:10Z",
       "minted_during": "interrupt",
       "caused_by": "W2988",
-      "last_worked": "2026-12-26T14:16:30Z",
+      "last_worked": "2026-12-26T22:20:11Z",
       "ticks_blocked": 0,
       "due": "20261222",
       "size_class": "small",
@@ -77097,22 +77089,22 @@
     {
       "symbol": "W3170",
       "title": "The pre-gate run picks its tests from the bazel graph: every test whose declared inputs include a changed file, not a hand-made list",
-      "status": "working",
+      "status": "done",
       "enables": [
         "github:W485",
         "github:W490"
       ],
       "touches": [],
       "blocked_on": [],
-      "blocked_kind": "agent",
-      "next_bounded_step": "Host review of W3170 in refs/review/w3181-r5 6e61b80e; its run 1 is the full suite; then it lands with W3181 and W1899",
-      "evidence": "2026-12-26T10:00:51Z: 2026-12-26: w3167-stack cb6d95a0 passed its 32-target run 1, then the gate refused it on test_codon_wall_calibration (invocation b742b064). That test declares codon-baseline.json as data and was not in the hand-made list. Same class as luthen-observability:W4501. | 2026-12-26T13:29:29Z: 2026-12-26: second instance, w1226-r9 refused on test_alarm_delivery (invocation e869cf2a). Built as tools/affected_tests.py. Bazel's rdeps cannot do it: every test takes :.venv. For w3167-stack it picks 171 of 637 with test_codon_wall_calibration, for w1226-r9 70 of 640 with test_alarm_delivery. gate_run1.sh now takes its list from it. | 2026-12-26T13:40:15Z: 2026-12-26: host REVISE, a change through another module was not seen. Now followed to a fixpoint by name. w1226-r9 150 of 640, w3167-stack 275 of 637, each with the test the gate failed on. mtools told the shape for mtools:W4679. | 2026-12-26T13:45:06Z: 2026-12-26: refs/review/w3181-r5 6e61b80e: a change reaching tests/conftest.py picks every test (641 of 641 on this stack); a module loaded by a computed name is picked on any change; changed classes named on stderr. w1226-r10 155 of 640, w3167-stack 281 of 637. 23 cases pass outside bazel, two mutants fail.",
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-12-26T10:00:51Z: 2026-12-26: w3167-stack cb6d95a0 passed its 32-target run 1, then the gate refused it on test_codon_wall_calibration (invocation b742b064). That test declares codon-baseline.json as data and was not in the hand-made list. Same class as luthen-observability:W4501. | 2026-12-26T13:29:29Z: 2026-12-26: second instance, w1226-r9 refused on test_alarm_delivery (invocation e869cf2a). Built as tools/affected_tests.py. Bazel's rdeps cannot do it: every test takes :.venv. For w3167-stack it picks 171 of 637 with test_codon_wall_calibration, for w1226-r9 70 of 640 with test_alarm_delivery. gate_run1.sh now takes its list from it. | 2026-12-26T13:40:15Z: 2026-12-26: host REVISE, a change through another module was not seen. Now followed to a fixpoint by name. w1226-r9 150 of 640, w3167-stack 275 of 637, each with the test the gate failed on. mtools told the shape for mtools:W4679. | 2026-12-26T13:45:06Z: 2026-12-26: refs/review/w3181-r5 6e61b80e: a change reaching tests/conftest.py picks every test (641 of 641 on this stack); a module loaded by a computed name is picked on any change; changed classes named on stderr. w1226-r10 155 of 640, w3167-stack 281 of 637. 23 cases pass outside bazel, two mutants fail. | 2026-12-26T22:18:43Z: 2026-12-26: landed 656a24e33fd7f9fc7196009fb42e17b4742e94d8 on origin/main, gate 645, invocation 6b13e7c1-181a-4ecc-8315-daef4af47ed8",
       "issued_at": "2026-12-26T10:00:29Z",
       "minted_during": "interrupt",
       "caused_by": "luthen-observability:W4501",
-      "last_worked": "2026-12-26T21:50:58Z",
+      "last_worked": "2026-12-26T22:18:43Z",
       "ticks_blocked": 0,
-      "completed": null
+      "completed": "20261226T221843Z"
     },
     {
       "symbol": "W3171",
@@ -77204,21 +77196,19 @@
     {
       "symbol": "W3177",
       "title": "tools/codon_runs.py records each public function as accepted, refused with its first error, or unmeasured, in codon-runs.json, with a calibration test of one refused and one accepted program",
-      "status": "blocked",
+      "status": "working",
       "enables": [
         "W3166"
       ],
       "touches": [],
-      "blocked_on": [
-        "github:W120"
-      ],
+      "blocked_on": [],
       "blocked_kind": "agent",
       "next_bounded_step": "Land w3177-w3191 from refs/review/w3177-r6, after w3181-r7: run 1 with the image solve, then submit",
       "evidence": "2026-12-26T11:21:42Z: 2026-12-26: num.ratio_float's refusal is the probe's own: num.codon declares ratio_float(numerator: Num, denominator: Num). So the first reading is 309 accepted, 63 refused, 1 to be probed again, 169 unmeasured. The whole reading took about half an hour with 2 workers beside a gate, too long for a gate test as it is. | 2026-12-26T11:24:00Z: 2026-12-26: tools/codon_runs.py is on refs/wip/w3177. codon-runs.json lists only what is not accepted: refused with its first error, unmeasured with why; absent means accepted. The full reading runs now. The host accepted one compile a module, each target with its own module's cone as inputs. | 2026-12-26T11:59:22Z: 2026-12-26: full reading by tools/codon_runs.py: 310 accepted, 63 refused, 169 unmeasured; only num.ratio_float changed. One program a module: 96 modules, 310 calls, 454 s of wall time with 2 workers, slowest 16 s, none refused together that was accepted alone. | 2026-12-26T12:00:02Z: 2026-12-26: refs/wip/w3177 now holds the tool, codon-runs.json (310, 63, 169) and tests/test_codon_runs.py, whose 21 cases pass outside bazel. | 2026-12-26T13:57:09Z: 2026-12-26: cones by codon_walls.closure on refs/wip/w3177: 96 modules with 310 accepted calls; a cone is 1 file at the median and 10 of 192 at most. With only its cone staged, a module's accepted calls compile in one program: 8 of 8 tried (the 4 smallest cones, the 4 largest), 9 to 16 s wall each, niced beside a gate. The other 88 not tried. | 2026-12-26T14:12:53Z: 2026-12-26: all 96 modules compile their accepted calls, 310 in all, with only their cone staged: 96 of 96, no undeclared input. 872 s of wall time one at a time at nice 19, slowest 13.4 s. 62 cones are one file, the widest 10 of 192. Over the last 300 commits of main (2026-11-05 to 2026-12-26), against today's cones: 241 touch no cone, the mean is 0.5 targets a commit, the most 25 of 96. Two things rerun all 96: a change of src/nemik/__init__.py, and one of the compiler or of tools/codon_runs.py. | 2026-12-26T14:15:34Z: 2026-12-26: inputs that rerun every target, over the same 300 commits (from ec87ad4e, 2026-11-05): src/nemik/__init__.py 0 (last changed 2de42ac8, 2026-11-04; it holds no code), the compiler pin 0 (once ever, 2026-10-15), tools/codon_runs.py not on main yet. Missed before: it imports tools/codon_census.py, which changed in 2 of them (6692b501, f58ee13c). Also missed: a test through tests/venv_pytest.sh takes //:.venv, which holds the whole package, so the 0.5 a commit holds only for a target that does not take it. | 2026-12-26T14:16:27Z: 2026-12-26: a pinned interpreter without the package is there already, so this card has no blocker: MODULE.bazel registers rules_python's 3.14 toolchain, and mikemol.procrun, the one import of codon_runs.py outside the stdlib and tools/, is its own vendored wheel repository, @procrun, a py_library. Read in the source, not built. Host review of W3029: PASS. | 2026-12-26T14:21:29Z: 2026-12-26: refs/review/w3177 6a05807106a0c8344b60afb4639a00b05e3e5b76, tree cf6da472, on refs/review/w3029. 97 targets, no //:.venv; one action writes each module's program, so codon-runs.json stays one file. 27 cases pass outside bazel and one program compiled through the tool. Nothing run under bazel yet. | 2026-12-26T14:29:48Z: 2026-12-26: refs/review/w3177-r2 537fd656d000c46e7d91ec7324bdca80ea71814f replaces 6a058071: the compiler has 180 CPU seconds, by ulimit in the shell that execs it. A test with a compiler that loops holds it; without the limit that test never finishes. The proof script is cone_proof.sh in this session's job directory, not yet run. Its slot is after mtools:W4644, which follows w1226-r10. | 2026-12-26T14:36:52Z: 2026-12-26: host review of 537fd656: PASS. refs/review/w3177-r3 68e70d26c4a3f9884e8ff4d949e6c099dd0a3638, tree e138130a, holds W3184, W3029 and W3177 on refs/review/w3181-r6; W3177 differs from r2 by the docstring line on the per-process budget. | 2026-12-26T14:48:53Z: 2026-12-26: refs/review/w3177-r4 a4574b69e8014e1f6a4402dffa0bb793b268bfca, tree 8c08a031: codon-runs.json holds only the 63 refused functions; the gate's step codon_runs.py --since HEAD refuses an entry that left while its function became one no call can be written for. The Containerfile now copies codon-runs.json and codon_cones.bzl. The proof runs on this ref. | 2026-12-26T14:50:57Z: 2026-12-26: host review of w3177-r4 a4574b69: PASS. | 2026-12-26T15:50:31Z: 2026-12-26: the proof run on w3177-r5 stopped at step 1 (16763701): rules_python does not put a main's directory on sys.path, so codon_programs did not find codon_runs. refs/review/w3177-r6 45a0db7787f1f2f9bdbb4e7573ef17c240687aa2 adds imports = tools; the same rule rehearsed outside bazel now passes for the action and three compiles. | 2026-12-26T15:56:17Z: 2026-12-26 PROOF on refs/review/w3177-r6 45a0db77, by bazel's own lines: a change outside both cones, both cached, 0 of 2 executed (6f593a5c); another module's entry of codon-runs.json, both cached, 0 of 2 (8c790a2a); ageing.py, ageing executed and pacerun cached (e180a4fd); all 98 pass, 97 executed, 136.0 s elapsed (3fd253f4).",
       "issued_at": "2026-12-26T11:21:22Z",
       "minted_during": "interrupt",
       "caused_by": "W3166",
-      "last_worked": "2026-12-26T15:56:17Z",
+      "last_worked": "2026-12-26T22:20:14Z",
       "ticks_blocked": 0,
       "manifest": [
         ".claude/generated.json",
@@ -77304,7 +77294,7 @@
     {
       "symbol": "W3181",
       "title": "Each test has its own CPU budget: tests/conftest.py moves the soft RLIMIT_CPU before every test, under a hard limit for the whole session",
-      "status": "working",
+      "status": "done",
       "enables": [
         "W2955",
         "github:W492"
@@ -77314,15 +77304,15 @@
         "file:tests/conftest.py!w"
       ],
       "blocked_on": [],
-      "blocked_kind": "agent",
-      "next_bounded_step": "Host reads refs/review/w3181-r8 against r7; then run 1 and submit on its slot word",
-      "evidence": "2026-12-26T12:17:54Z: 2026-12-26: built as refs/review/w3181 (tree 84ee3d28, on w1226-r9): tests/conftest.py starts the budget again before each test, the hard limit bounds the session at 7200 CPU s. The new test runs the real conftest.py over five tests; with the old rule it fails and blames a test that does not spin. Outside bazel only. | 2026-12-26T12:26:43Z: 2026-12-26: host REVISE on 0005fe8e, the hard limit weakened. r2 (tree 5e9089f1): the session keeps its size's end and the kill 60 s later, each test has the size's budget and never more than large, and the image's stage sets TEST_SIZE=enormous with W2955's reviewed test. 43 tests in 5 modules pass outside bazel. | 2026-12-26T16:26:32Z: 2026-12-26 RED: run 1 of w3181-r7 (1b7af3f2) passed 644 of 645; test_cpubound failed 2 cases, 'not allowed to raise maximum limit': the case's child inherits the hard CPU limit of the medium session that runs it. Reproduced under prlimit --cpu=600:660. refs/review/w3181-r8 ccf2c4729687216a0f26c4f19bd9c2b54edef023 prints the limits instead of setting them: 9 of 9 under the same limit, a planted budget fails 2.",
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-12-26T12:17:54Z: 2026-12-26: built as refs/review/w3181 (tree 84ee3d28, on w1226-r9): tests/conftest.py starts the budget again before each test, the hard limit bounds the session at 7200 CPU s. The new test runs the real conftest.py over five tests; with the old rule it fails and blames a test that does not spin. Outside bazel only. | 2026-12-26T12:26:43Z: 2026-12-26: host REVISE on 0005fe8e, the hard limit weakened. r2 (tree 5e9089f1): the session keeps its size's end and the kill 60 s later, each test has the size's budget and never more than large, and the image's stage sets TEST_SIZE=enormous with W2955's reviewed test. 43 tests in 5 modules pass outside bazel. | 2026-12-26T16:26:32Z: 2026-12-26 RED: run 1 of w3181-r7 (1b7af3f2) passed 644 of 645; test_cpubound failed 2 cases, 'not allowed to raise maximum limit': the case's child inherits the hard CPU limit of the medium session that runs it. Reproduced under prlimit --cpu=600:660. refs/review/w3181-r8 ccf2c4729687216a0f26c4f19bd9c2b54edef023 prints the limits instead of setting them: 9 of 9 under the same limit, a planted budget fails 2. | 2026-12-26T22:18:38Z: 2026-12-26: landed 7009ace55ba07f65b799f0d09e8653936c4b5cdc on origin/main, gate 645, invocation 6b13e7c1-181a-4ecc-8315-daef4af47ed8",
       "issued_at": "2026-12-26T12:03:24Z",
       "minted_during": "interrupt",
       "caused_by": "W2978",
-      "last_worked": "2026-12-26T21:50:52Z",
+      "last_worked": "2026-12-26T22:18:38Z",
       "ticks_blocked": 0,
-      "completed": null
+      "completed": "20261226T221838Z"
     },
     {
       "symbol": "W3182",
@@ -77368,21 +77358,19 @@
     {
       "symbol": "W3184",
       "title": "tools/affected_tests.py takes a changed class's module as changed whole, so no gap is left to a line on stderr",
-      "status": "blocked",
+      "status": "working",
       "enables": [
         "github:W490"
       ],
       "touches": [],
-      "blocked_on": [
-        "W3170"
-      ],
-      "blocked_kind": "agent",
+      "blocked_on": [],
+      "blocked_kind": null,
       "next_bounded_step": "Put refs/review/w3184 a03a47d5 in the first stack after w3181-r5 that carries a ratchet fall, and land it",
       "evidence": "2026-12-26T13:47:33Z: 2026-12-26: host asks for it as a card, not a fold. Measured by a script over the tool of 6e61b80e: w1226-r10 155 of 640 as it is, 248 with directly changed classes, 265 with classes reached through a name they use; w3167-stack 281, 281, 300 of 637. The stderr line of W3170 names only directly changed classes, so the second kind is silent today. | 2026-12-26T13:50:25Z: 2026-12-26: built, refs/review/w3184 a03a47d570e163cfdb97ded9d345dbd224d8d629 on w3181-r5: every name of a src/nemik module uses the classes beside it, to the fixpoint. 265 of 640 for w1226-r10, 300 of 637 for w3167-stack. 24 cases pass outside bazel, a mutant fails 2. The list of run 1 for w1226-r10 comes from tools/affected_tests.py at a03a47d5: 268 targets. | 2026-12-26T13:54:44Z: 2026-12-26: host review of a03a47d5: PASS.",
       "issued_at": "2026-12-26T13:45:35Z",
       "minted_during": "interrupt",
       "caused_by": "W3170",
-      "last_worked": "2026-12-26T13:54:44Z",
+      "last_worked": "2026-12-26T22:20:08Z",
       "ticks_blocked": 0,
       "manifest": [
         "tools/affected_tests.py",
@@ -77394,21 +77382,21 @@
     {
       "symbol": "W3185",
       "title": "bazel test builds no runfiles tree on disk: --nobuild_runfile_links in .bazelrc, so a repin's gate relinks nothing",
-      "status": "working",
+      "status": "done",
       "enables": [
         "github:W486"
       ],
       "touches": [],
       "blocked_on": [],
-      "blocked_kind": "agent",
-      "next_bounded_step": "Host review of refs/review/w3181-r6; its run 1 is the whole suite and proves the flag; from the profile, 0 SymlinkTree actions",
-      "evidence": "2026-12-26T14:25:50Z: 2026-12-26: from the host's study of gate time. The saving is on repins and new modules, 636 trees and about 48 minutes on W3145's gate, against about 7 trees on another gate (nemik:W2884). In refs/review/w3181-r6. At risk: tests/venv_pytest.sh, tests/installed.py, tools/gate_verdict.sh; bazel run //:pycheck_file reads its tree on disk and the line does not touch it. | 2026-12-26T14:27:00Z: 2026-12-26: w1226-r10 changes .venv's file list (W2157's five launchers), so its run 1 and its gate relink the trees; w3181-r6 adds no file to it, so it gains little itself and the next repin gains the most. | 2026-12-26T15:15:16Z: 2026-12-26 BEFORE, from bazel's own profiles, both with W2157's change of .venv's file list: run 1 of w1226-r10 (69a383ba): 268 trees linked, 33779 slot-seconds, mean 126 s, at least one being built for 1478 s of wall time, first test at 1400 s, 2346 s in all. Its gate (2b366cba): 264 trees linked, 29239 slot-seconds, mean 111 s, at least one being built for 1502 s of 1780 s. AFTER is to be read from w3181-r6's run 1 and gate, and from the next repin's. | 2026-12-26T16:26:35Z: 2026-12-26 AFTER: the full suite with the flag (1b7af3f2, 645 tests) built 0 symlink trees by its profile, against 268 in the comparable run before it. No claim on wall time: the caches differed.",
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-12-26T14:25:50Z: 2026-12-26: from the host's study of gate time. The saving is on repins and new modules, 636 trees and about 48 minutes on W3145's gate, against about 7 trees on another gate (nemik:W2884). In refs/review/w3181-r6. At risk: tests/venv_pytest.sh, tests/installed.py, tools/gate_verdict.sh; bazel run //:pycheck_file reads its tree on disk and the line does not touch it. | 2026-12-26T14:27:00Z: 2026-12-26: w1226-r10 changes .venv's file list (W2157's five launchers), so its run 1 and its gate relink the trees; w3181-r6 adds no file to it, so it gains little itself and the next repin gains the most. | 2026-12-26T15:15:16Z: 2026-12-26 BEFORE, from bazel's own profiles, both with W2157's change of .venv's file list: run 1 of w1226-r10 (69a383ba): 268 trees linked, 33779 slot-seconds, mean 126 s, at least one being built for 1478 s of wall time, first test at 1400 s, 2346 s in all. Its gate (2b366cba): 264 trees linked, 29239 slot-seconds, mean 111 s, at least one being built for 1502 s of 1780 s. AFTER is to be read from w3181-r6's run 1 and gate, and from the next repin's. | 2026-12-26T16:26:35Z: 2026-12-26 AFTER: the full suite with the flag (1b7af3f2, 645 tests) built 0 symlink trees by its profile, against 268 in the comparable run before it. No claim on wall time: the caches differed. | 2026-12-26T22:18:45Z: 2026-12-26: landed 93732f4b8b638b58ca86175467359977105874ae on origin/main, gate 645, invocation 6b13e7c1-181a-4ecc-8315-daef4af47ed8",
       "issued_at": "2026-12-26T14:24:06Z",
       "minted_during": "interrupt",
       "caused_by": "github:W120",
-      "last_worked": "2026-12-26T21:51:01Z",
+      "last_worked": "2026-12-26T22:18:45Z",
       "ticks_blocked": 0,
-      "completed": null,
+      "completed": "20261226T221845Z",
       "manifest": [
         ".bazelrc"
       ],
@@ -77529,19 +77517,17 @@
     {
       "symbol": "W3191",
       "title": "Measure a split of nemik.history: the git and cache reading in its own module, away from the readers other modules import, and what codon-walls falls by",
-      "status": "blocked",
+      "status": "working",
       "enables": [],
       "touches": [],
-      "blocked_on": [
-        "github:W120"
-      ],
+      "blocked_on": [],
       "blocked_kind": "agent",
       "next_bounded_step": "Host review of W3191 in refs/review/w3177-r5, where it takes W3189's place as the stack's fall",
       "evidence": "2026-12-26T15:18:41Z: 2026-12-26: measured, then built: history's readers of the cited log are nemik.landpace (pure, compiles under Codon) and one git call in nemik.stalled. codon-walls 437 to 420, and no file format changes. Over 27 repos the citations and paces are equal to main's (digest 41009bed17513d0f). refs/review/w3177-r5 4822ec7398fbc8e6ef5631991fa103377fc5d789.",
       "issued_at": "2026-12-26T15:05:57Z",
       "minted_during": "interrupt",
       "caused_by": "W3189",
-      "last_worked": "2026-12-26T15:18:41Z",
+      "last_worked": "2026-12-26T22:20:04Z",
       "ticks_blocked": 0,
       "completed": null,
       "manifest": [
@@ -78008,7 +77994,12 @@
       "minted_during": "interrupt",
       "caused_by": "W2678",
       "last_worked": null,
-      "ticks_blocked": 0
+      "ticks_blocked": 0,
+      "manifest": [
+        "tests/test_pieces_corpus.py",
+        "tools/gen_pieces_corpus.py"
+      ],
+      "size_class": "small"
     },
     {
       "symbol": "W3213",
@@ -78023,6 +78014,24 @@
       "issued_at": "2026-12-26T21:53:22Z",
       "minted_during": "interrupt",
       "caused_by": "W2426",
+      "last_worked": null,
+      "ticks_blocked": 0
+    },
+    {
+      "symbol": "W3214",
+      "title": "A gate reuses the test results of the run before it: 642 of 645 tests ran again on the files run 1 had just passed",
+      "status": "ready",
+      "enables": [
+        "github:W490"
+      ],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "Prove the cause first: bazel aquery of one test under two PATHs, and whether its Environment line differs; if it does, build --incompatible_strict_action_env in .bazelrc, then a run 1 and a gate on one tree, counting what the gate executes",
+      "evidence": "",
+      "issued_at": "2026-12-26T22:20:37Z",
+      "minted_during": "interrupt",
+      "caused_by": "W3185",
       "last_worked": null,
       "ticks_blocked": 0
     }
@@ -78684,24 +78693,6 @@
       "taken_at": "2026-12-25T23:31:14Z",
       "renewed_at": "2026-12-25T23:31:14Z",
       "expires_at": "2026-12-26T00:01:14Z"
-    },
-    {
-      "tag": "file:tools/cpuline.py!w",
-      "holder": "(unlocked)",
-      "waypoint": "W3181",
-      "base_sha": "2b1375b560c0a56b5a9976b13efe552d74a68fbc",
-      "taken_at": "2026-12-26T21:50:52Z",
-      "renewed_at": "2026-12-26T21:50:52Z",
-      "expires_at": "2026-12-26T22:20:52Z"
-    },
-    {
-      "tag": "file:tests/conftest.py!w",
-      "holder": "(unlocked)",
-      "waypoint": "W3181",
-      "base_sha": "2b1375b560c0a56b5a9976b13efe552d74a68fbc",
-      "taken_at": "2026-12-26T21:50:52Z",
-      "renewed_at": "2026-12-26T21:50:52Z",
-      "expires_at": "2026-12-26T22:20:52Z"
     }
   ],
   "advice": [

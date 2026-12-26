@@ -1,8 +1,10 @@
 load("@nemik_dev//:requirements.bzl", "all_requirements")
+load("//bazel:codon_cones.bzl", "CODON_CONES")
 load("//bazel:nemik_shell.bzl", "SHELL_FILES")
 load("//bazel:nemik_src.bzl", "NEMIK_PY")
 load("//bazel:nemik_tests.bzl", "TESTS_PY")
 load("//bazel:venv.bzl", "venv_from_hub")
+load("@rules_python//python:defs.bzl", "py_binary", "py_test")
 load("@rules_shell//shell:sh_binary.bzl", "sh_binary")
 load("@rules_shell//shell:sh_test.bzl", "sh_test")
 
@@ -102,6 +104,10 @@ TARGETS = [(src, "") for src in glob(["tests/test_*.py"]) if src != "tests/test_
             # nemik:W2365: the pre-submit is run by its test in a throwaway repository with a stub gate, and read to pin its one gate call
             + (["tools/presubmit.sh"] if src == "tests/test_presubmit.py" else [])
             + (["tools/affected_tests.py"] if src == "tests/test_affected_tests.py" else [])
+            # nemik:W3177: what Codon accepts when a function is called: the reader, the recorded file and the source it is read against
+            + (["tools/codon_runs.py", "tools/codon_census.py", "codon-runs.json", "codon-baseline.json", "src/nemik/num.codon"] + NEMIK_PY if src in ("tests/test_codon_runs.py", "tests/test_codon_programs.py") else [])
+            + (["tools/codon_programs.py", "tools/codon_compile.py", "tools/codon_walls.py", "//bazel:codon_cones.bzl"] if src == "tests/test_codon_programs.py" else [])
+            + (["tools/gate_staged.sh"] if src == "tests/test_codon_runs.py" else [])
             # nemik:W2157: every shell file that may run a launcher from .venv/bin, by the list the gate holds to
             # git's tracked paths (settings.json is in data above)
             + (["//bazel:nemik_shell.bzl", "tools/nemik_src.py"] + SHELL_FILES if src == "tests/test_required_scripts.py" else [])
@@ -241,11 +247,50 @@ TARGETS = [(src, "") for src in glob(["tests/test_*.py"]) if src != "tests/test_
     for src, item in TARGETS
 ]
 
+# nemik:W3177: one target a module compiles one program that calls every function codon-runs.json accepts. None
+# takes //:.venv: it holds the whole package, so any source change would rerun them all. Each runs on the pinned
+# toolchain's python with its module's import cone, its own program and the compiler. The programs come from one
+# action over the whole package: it reruns often and cheaply, and a program that comes out the same keeps its
+# target cached.
+py_binary(
+    name = "codon_programs",
+    srcs = ["tools/codon_census.py", "tools/codon_programs.py", "tools/codon_runs.py", "tools/codon_walls.py"],
+    # rules_python runs the main by its path and does not import from its directory, as plain python does
+    imports = ["tools"],
+    legacy_create_init = 0,
+    main = "tools/codon_programs.py",
+    deps = ["@procrun//:lib"],
+)
+
+genrule(
+    name = "codon_program_files",
+    srcs = ["codon-baseline.json", "codon-runs.json", "src/nemik/num.codon"] + NEMIK_PY,
+    outs = ["codon_program/" + module + ".py" for module in CODON_CONES],
+    cmd = "$(location :codon_programs) --root . --programs $(RULEDIR)/codon_program",
+    tools = [":codon_programs"],
+)
+
+[
+    py_test(
+        name = "codon_runs_" + module.replace(".", "_"),
+        # one program took 7 to 16 s of wall time beside a gate
+        size = "medium",
+        srcs = ["tools/codon_census.py", "tools/codon_compile.py"],
+        args = ["$(rootpath @codon//:bin/codon)", "$(rootpath codon_program/" + module + ".py)"],
+        data = ["@codon//:files", "@codon//:bin/codon", "codon_program/" + module + ".py"] + cone,
+        imports = ["tools"],
+        legacy_create_init = 0,
+        main = "tools/codon_compile.py",
+        deps = ["@procrun//:lib"],
+    )
+    for module, cone in CODON_CONES.items()
+]
+
 # nemik:W521: the commit gate as one target: every test above, and (as they land) the lint, type, shell and
 # warrant stages. tools/gate_staged.sh runs `bazel test //:precommit`; the hook refuses when bazel is absent.
 test_suite(
     name = "precommit",
-    tests = [":" + src.removeprefix("tests/").removesuffix(".py") + ("_" + item if item else "") for src, item in TARGETS if src not in LIVE],
+    tests = [":" + src.removeprefix("tests/").removesuffix(".py") + ("_" + item if item else "") for src, item in TARGETS if src not in LIVE] + [":codon_runs_" + module.replace(".", "_") for module in CODON_CONES],
 )
 
 # nemik:W2110: the tests the gate runs that a hand-picked pre-gate run kept leaving out, each named by a
