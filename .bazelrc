@@ -9,6 +9,12 @@ test --test_output=errors --test_summary=terse
 # change of the venv's file list relinks them all: 636 trees took a repin's gate about 48 minutes on
 # 2026-12-25 (nemik:W2884). Only the `test` command: `bazel run //:pycheck_file` needs its tree.
 test --nobuild_runfile_links
+# nemik:W3214: an action's PATH is bazel's own (/bin:/usr/bin:/usr/local/bin), not its caller's. Without this
+# bazel 8.7.0 inherits PATH, and reuses a result only for the caller's PATH it was made with: a run from a
+# session's shell and the gate under git's hook each ran every test again (2026-12-26: 642 of 645 tests, 1261 s,
+# two minutes after run 1 had passed them). On //:test_exact a change of PATH alone reran it, "client environment
+# has changed", and with this line it did not. bazel 9 has it on by default. For `build` and so for every command.
+build --incompatible_strict_action_env
 # nemik:W2221 (operator 2026-11-16, relayed by github-cb: "Not streaming to build buddy, even if not
 # using a gate, is a bug."): every bazel run streams to BuildBuddy, so a scratch run has an invocation
 # id to read per-target durations from (the bes-logs skill). The two addresses are the directory's
