@@ -101,6 +101,7 @@ TARGETS = [(src, "") for src in glob(["tests/test_*.py"]) if src != "tests/test_
             + (["tools/gate_facts.sh", "tools/gate_staged.sh", "tools/hook_facts.py", "tools/nemik_src.py"] if src == "tests/test_gate_facts.py" else [])
             # nemik:W2365: the pre-submit is run by its test in a throwaway repository with a stub gate, and read to pin its one gate call
             + (["tools/presubmit.sh"] if src == "tests/test_presubmit.py" else [])
+            + (["tools/affected_tests.py"] if src == "tests/test_affected_tests.py" else [])
             # nemik:W2157: every shell file that may run a launcher from .venv/bin, by the list the gate holds to
             # git's tracked paths (settings.json is in data above)
             + (["//bazel:nemik_shell.bzl", "tools/nemik_src.py"] + SHELL_FILES if src == "tests/test_required_scripts.py" else [])

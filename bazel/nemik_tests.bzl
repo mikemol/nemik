@@ -17,6 +17,7 @@ TESTS_PY = [
     "tests/test_active_card_gate.py",
     "tests/test_adoption.py",
     "tests/test_adoption_undecodable.py",
+    "tests/test_affected_tests.py",
     "tests/test_ageing.py",
     "tests/test_akonadi_guard.py",
     "tests/test_alarm.py",
