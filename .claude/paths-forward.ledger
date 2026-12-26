@@ -11991,3 +11991,27 @@
 2026-12-26T08:08:44Z  status W2954 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
 2026-12-26T08:08:48Z  interrupt W3168 minted    -         "The image replica has tested nothing since 2026-12-24: started by the lander, its git clone inherits the lander's git environment and dies in 2 s"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=nemik:W2954
 2026-12-26T08:10:14Z  status W2953 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T08:43:14Z  status W1754 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T08:43:14Z  status W1755 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T08:43:14Z  status W3167 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T08:43:15Z  status W1755 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T08:43:16Z  status W3162 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T08:43:18Z  status W3163 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T08:43:19Z  status W2672 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T08:43:20Z  status W2947 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T08:55:52Z  status W3167 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T08:57:15Z  interrupt W3169 minted    -         "wake.age_seconds answers Age or NoStamp, and the null is written only where a row becomes JSON"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=nemik:W2946
+2026-12-26T08:57:18Z  status W3167 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T08:57:21Z  status W2946 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T08:57:23Z  status W2948 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T08:58:05Z  status W2971 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T08:58:12Z  status W2965 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T09:00:37Z  status W1226 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T09:08:42Z  status W1226 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T09:10:16Z  status W1975 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T10:00:29Z  interrupt W3170 minted    -         "The pre-gate run picks its tests from the bazel graph: every test whose declared inputs include a changed file, not a hand-made list"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=luthen-observability:W4501
+2026-12-26T10:00:32Z  interrupt W3171 minted    -         "The Codon walls model does not know json.loads of a plain object, so a module cannot drop its last import wall while its main reaches one"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3167
+2026-12-26T10:00:58Z  status W3167 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T10:15:12Z  interrupt W3172 minted    -         "tools/gate_staged.sh puts its worktree back to HEAD's files when it exits, refused or green, so the next run in it starts clean"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=github:W120
+2026-12-26T10:17:58Z  status W3172 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T10:27:16Z  interrupt W3173 minted    -         "Retro: off-round stack W2990, W3167 left the published round"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W2990

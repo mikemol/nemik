@@ -7,17 +7,26 @@ its
 state, what it enables, what waits for it. Inside `indexed()` the first asker of a graph builds
 those maps once and every later asker reads them. Outside the scope nothing is cached, so a caller
 that mutates a graph between questions never reads a stale answer; inside it, an entry is checked
-against the graph's identity and size, which catches the additions a build makes (assume_done
+against the graph's token and size, which catches the additions a build makes (assume_done
 copies).
 
 nemik:W1842, W1843, W1844: this module no longer imports collections.abc, contextlib or dataclasses,
 nor nemik.adapter. The scope is a class with __enter__ and __exit__, the index a plain class, and
 the few rdflib terms it asks for are built here from nemik.vocab's strings.
+
+nemik:W2990: it no longer imports weakref. The scope holds no reference to a graph or an index
+(nemik:W518: a strong one kept every copy a build made alive to the end of the scope, +140 MB at
+the peak of a publish): the index is kept on the graph itself, in vars(g), with the scope's own
+generation object and the graph's size. It dies with its graph, so a graph the build drops frees its
+index at once (a scope-keyed dict kept it to the scope's exit: measured 2.39 MB per copy of 9000
+triples). The price, said plainly: when the scope exits, a graph still alive keeps its stale index
+until it is freed or asked again inside a later scope; outside a scope index() answers None and
+reads nothing of it. That is one index for each live graph and never more: 7,325,280 bytes for the
+fleet's merged graph (381,975 triples, 2026-12-17), which nemik-serve holds until its next rebuild.
+tests/test_index_retention.py pins the limit (nemik:W2995).
 """
 
 from __future__ import annotations
-
-import weakref
 
 from rdflib import URIRef
 from rdflib.namespace import DCTERMS
@@ -39,6 +48,7 @@ WAITS_FOR = URIRef(NEMIK_BASE + "waitsFor")
 TICKS_BLOCKED = URIRef(NEMIK_BASE + "ticksBlocked")
 DONE = URIRef(NEMIK_BASE + "Done")
 BLOCKED = URIRef(NEMIK_BASE + "Blocked")
+KEPT = "_nemik_index"
 
 
 def cards(g: Graph) -> dict[str, Card]:
@@ -126,13 +136,17 @@ class Index:
         return state in self.state.get(node, ())
 
 
-_SCOPE: list[dict[int, tuple[weakref.ref[Graph], int, Index]] | None] = [None]
+class Generation:
+    """One outermost `indexed()` block: it has no fields, since only which one it is matters."""
+
+
+_SCOPE: list[Generation | None] = [None]
 
 
 class Scope:
     """Keep each graph's index for the duration of a block (one build): `with indexed():`."""
 
-    outer: dict[int, tuple[weakref.ref[Graph], int, Index]] | None
+    outer: Generation | None
 
     def __init__(self) -> None:
         """Start with no enclosing scope remembered."""
@@ -141,7 +155,7 @@ class Scope:
     def __enter__(self) -> None:
         """Open the scope, or join the one already open."""
         self.outer = _SCOPE[0]
-        _SCOPE[0] = {} if self.outer is None else self.outer
+        _SCOPE[0] = Generation() if self.outer is None else self.outer
 
     def __exit__(self, kind: object, error: object, trace: object) -> None:
         """Close the scope, restoring the enclosing one (or none)."""
@@ -151,20 +165,36 @@ class Scope:
 indexed = Scope
 
 
+class Kept:
+    """What a graph carries: the scope it was indexed in, its size then, and the index."""
+
+    scope: Generation
+    size: int
+    index: Index
+
+    def __init__(self, scope: Generation, size: int, index: Index) -> None:
+        """Hold the scope generation, the graph's size and its index."""
+        self.scope = scope
+        self.size = size
+        self.index = index
+
+
 def index(g: Graph) -> Index | None:
     """Give the graph's index inside `indexed()`, else None (the caller asks the graph).
 
     Returns:
         The graph's index inside an `indexed()` scope, built on first use and built
-        again when the graph's size changed; None outside a scope.
+        again when the graph's size changed or a later scope asks; None outside a scope.
 
     """
     scope = _SCOPE[0]
     if scope is None:
         return None
-    hit = scope.get(id(g))
-    if hit is not None and hit[0]() is g and hit[1] == len(g):
-        return hit[2]
+    # rdflib's own instance dict, so its values are anything: only a Kept is read out of it
+    attrs: dict[str, object] = vars(g)
+    hit = attrs.get(KEPT)
+    if isinstance(hit, Kept) and hit.scope is scope and hit.size == len(g):
+        return hit.index
     ix = Index()
     for s, o in g.subject_objects(STATE):
         ix.state.setdefault(s, set()).add(o)
@@ -172,15 +202,7 @@ def index(g: Graph) -> Index | None:
         ix.enables.setdefault(s, set()).add(o)
     for s, o in g.subject_objects(WAITS_FOR):
         ix.waited_by.setdefault(o, set()).add(s)
-    key = id(g)
-
-    def forget(dead: weakref.ref[Graph]) -> None:
-        # nemik:W518: the entry goes with its graph. A strong reference kept every copy a build made
-        # (one per repo) alive to the end of the scope: +140 MB at the peak of a publish.
-        if key in scope and scope[key][0] is dead:
-            del scope[key]
-
-    scope[key] = (weakref.ref(g, forget), len(g), ix)
+    attrs[KEPT] = Kept(scope, len(g), ix)
     return ix
 
 

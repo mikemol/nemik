@@ -247,6 +247,8 @@ TESTS_PY = [
     "tests/test_inbound_title.py",
     "tests/test_incremental_redraw.py",
     "tests/test_index.py",
+    "tests/test_index_lifetime.py",
+    "tests/test_index_retention.py",
     "tests/test_installed_script.py",
     "tests/test_integrity_findings.py",
     "tests/test_integrity_report.py",

@@ -73,7 +73,7 @@
  },
  "index": {
   "as_written": "no module named '__future__'",
-  "stripped": "no module named 'weakref'"
+  "stripped": "no module named 'rdflib'"
  },
  "issues": {
   "as_written": "no module named '__future__'",
