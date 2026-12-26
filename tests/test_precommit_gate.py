@@ -119,6 +119,48 @@ def test_the_gates_lock_ends_with_the_gate_whatever_it_started(tmp_path: Path) -
     assert (tmp_path / "wt.marker").read_text(encoding="utf-8") == "unset\n"
 
 
+# stands in for tools/gate_facts.sh: it keeps what the gate had in its worktree, leaves an untracked
+# file there as the real one does, and refuses with a status the gate turns into its own
+SEEN = """#!/bin/sh
+cat "$1/kept.txt" "$1/new.txt" > "$1.seen"
+ls "$1/gone.txt" >> "$1.seen" 2>/dev/null
+echo facts > "$1/.gate-facts"
+exit 3
+"""
+
+
+def test_a_refused_gate_puts_its_worktree_back_and_names_the_tree(
+    tmp_path: Path,
+) -> None:
+    """nemik:W3172: a refused stack stayed staged in the gate's worktree for the next run to find.
+
+    The stack here changes a file, adds one and deletes one, and all three are undone.
+    MUTANT: with no EXIT trap the worktree still holds the three changes.
+    """
+    repo, wt = tmp_path / "repo", tmp_path / "wt"
+    (repo / "tools").mkdir(parents=True)
+    (repo / "tools" / "gate_facts.sh").write_text(SEEN, encoding="utf-8")
+    (repo / "kept.txt").write_text("old\n", encoding="utf-8")
+    (repo / "gone.txt").write_text("x\n", encoding="utf-8")
+    who = ["-c", "user.name=t", "-c", "user.email=t@example.com"]
+    for args in (["init", "-q"], ["add", "-A"], [*who, "commit", "-q", "-m", "x"]):
+        assert capture(["git", "-C", str(repo), *args]).returncode == 0
+    (repo / "kept.txt").write_text("staged\n", encoding="utf-8")
+    (repo / "new.txt").write_text("added\n", encoding="utf-8")
+    (repo / "gone.txt").unlink()
+    assert capture(["git", "-C", str(repo), "add", "-A"]).returncode == 0
+    staged = capture(["git", "-C", str(repo), "write-tree"]).stdout.strip()
+    env = {"PATH": "/usr/bin:/bin", "MIKEMOL_REAL_ROOT": str(repo), "GATE_WT": str(wt)}
+    run = capture(["bash", str(SCRIPT)], env=env, cwd=repo)
+    assert run.returncode == 1, run.stderr
+    seen = (tmp_path / "wt.seen").read_text(encoding="utf-8")
+    assert seen == "staged\nadded\n", "the gate did not judge the staged tree"
+    left = capture(["git", "-C", str(wt), "status", "--porcelain"]).stdout.splitlines()
+    assert left == ["?? .gate-facts"]
+    assert (wt / "kept.txt").read_text(encoding="utf-8") == "old\n"
+    assert f"the gate judged tree {staged}" in run.stderr
+
+
 def test_the_suite_covers_every_test_target() -> None:
     """The suite covers every test target."""
     build = (ROOT / "BUILD.bazel").read_text()

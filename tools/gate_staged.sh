@@ -42,6 +42,15 @@ head_sha="$(git -C "$real_root" rev-parse HEAD)" || exit 1
 git -C "$wt" checkout --quiet --detach --force "$head_sha" || exit 1
 git -C "$wt" clean -fdxq -e 'bazel-*' -e .venv || exit 1
 tree="$(GIT_INDEX_FILE="$idx" git -C "$real_root" write-tree)" || exit 1
+# nemik:W3172: however the gate ends, its worktree goes back to HEAD's files while the lock is still held. A
+# refused stack stayed staged in it, and the next run there had to work out whose files they were. Untracked
+# files (.gate-facts, the caches) stay. The staged tree is an object in the repository: its sha is said, so a
+# refusal can still be looked at. A trap that does not call exit leaves the gate's own status as it was.
+trap 'if git -C "$wt" checkout --quiet --detach --force "$head_sha"; then
+    echo "gate_staged: $wt is back at $head_sha; the gate judged tree $tree" >&2
+else
+    echo "gate_staged: $wt could NOT be put back at $head_sha: it still holds tree $tree" >&2
+fi' EXIT
 git -C "$wt" read-tree --reset -u "$tree" || exit 1
 # nemik:W2344: the git facts the cached bazel checks judge (tools/gate_facts.sh), written from the STAGED
 # tree object into this worktree and stamped with its sha, never from the live checkout. A bazel test
