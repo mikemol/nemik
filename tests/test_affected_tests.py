@@ -8,17 +8,7 @@ picked reads as one that the change does not touch.
 """
 
 import pytest
-from affected_tests import affected, changed_classes
-
-
-def test_a_class_whose_source_changed_is_named_for_the_caller() -> None:
-    """The one thing not followed: an object handed on by something that names neither."""
-    path = "src/nemik/wake.py"
-    held = "class Row:\n    size = {}\n\n\nclass Same:\n    pass\n"
-    old, new = {path: held.format(1)}, {path: held.format(2)}
-    assert changed_classes([path], old, new) == ["nemik.wake.Row"]
-    assert changed_classes([path], old, old) == []
-
+from affected_tests import affected
 
 PYPROJECT = """
 [project]
@@ -158,6 +148,26 @@ def test_a_removed_name_and_a_moved_import_are_changes() -> None:
     moved = {"src/nemik/report.py": elsewhere}
     assert _picked(moved, {"test_it": text.format("lines")})
     assert not _picked(moved, {"test_it": text.format("title")})
+
+
+@pytest.mark.parametrize(
+    ("before", "after"),
+    [("size = LIMIT", "size = LIMIT + 1"), ("LIMIT = 3", "LIMIT = 4")],
+)
+def test_a_changed_class_changes_its_whole_module(before: str, after: str) -> None:
+    """nemik:W3184: an object can reach a test that names neither its class nor its maker.
+
+    So the class's module is taken whole, whether its own source changed or a name that it uses.
+    """
+    path = "src/nemik/held.py"
+    held = "LIMIT = 3\n\n\nclass Row:\n    size = LIMIT\n\n\ndef far():\n    return 1\n"
+    texts = {
+        path: held,
+        "tests/test_far.py": "from nemik.held import far\n",
+        "tests/test_away.py": "X = 1\n",
+    }
+    new = {**texts, path: held.replace(before, after)}
+    assert affected([path], texts, new, PYPROJECT) == {"tests/test_far.py": path}
 
 
 def test_a_change_that_reaches_the_conftest_picks_every_test() -> None:

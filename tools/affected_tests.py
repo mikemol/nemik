@@ -18,8 +18,9 @@ A call that loads a module by a computed name uses every name there is.
 A test is picked when it changed; when it uses a changed name; when it runs a command that ends in
 one (pyproject.toml's scripts) or starts a module that has one; or when it writes the name of a
 changed data file or tool. tests/conftest.py is part of every test, so a change that reaches it
-picks them all. NOT SEEN, and said on standard error when a class changed: a test that is handed an
-object of the class and names neither the class nor what made the object.
+picks them all. A changed class of src/nemik changes its whole module (nemik:W3184): a test can be
+handed an object of it and name neither the class nor what made the object. NOT SEEN: such a test
+when it names nothing else of that module either, nor anything that uses it.
 
     python3 tools/affected_tests.py BASE [REF]     print the names, each with the change it follows
 """
@@ -225,6 +226,12 @@ def read(path: str, text: str, known: frozenset[str]) -> File:
         if not defined and not _is_quiet(node):
             rest.append(ast.unparse(node))
             rest_uses |= found
+    # An object of a class can reach a test that names neither the class nor what made the object,
+    # so in the package every name uses the classes beside it
+    classes = [n for n in tree.body if isinstance(n, ast.ClassDef)]
+    if path.startswith(PACKAGE):
+        for found in uses.values():
+            found.update(Use(reader.module, node.name) for node in classes)
     frozen = {name: frozenset(found) for name, found in uses.items()}
     return File(reader.module, sources, frozen, "\n".join(rest), frozenset(rest_uses))
 
@@ -388,39 +395,6 @@ def affected(
     return out
 
 
-def changed_classes(
-    changed: list[str], old: dict[str, str], new: dict[str, str]
-) -> list[str]:
-    """Name the classes whose own source changed.
-
-    A test that is handed an object of one, and names neither the class nor what made the object, is
-    not picked, so the caller says which they are.
-
-    Args:
-        changed: The changed paths, from the root of the repository.
-        old: The python files before, by path.
-        new: The python files after.
-
-    Returns:
-        The classes of src/nemik, as `module.Class`, sorted.
-
-    """
-    out: list[str] = []
-    for path in changed:
-        if path.startswith(PACKAGE) and module_of(path):
-            was, now = (
-                {
-                    node.name: ast.unparse(node)
-                    for node in ast.parse(side.get(path, "")).body
-                    if isinstance(node, ast.ClassDef)
-                }
-                for side in (old, new)
-            )
-            names = {name for name in now if was.get(name, now[name]) != now[name]}
-            out += [f"{module_of(path)}.{name}" for name in names]
-    return sorted(out)
-
-
 def _git(root: Path, *args: str) -> bytes:
     done = capture_bytes(["git", "-C", str(root), *args])
     if done.returncode != 0:
@@ -483,12 +457,6 @@ def main(argv: list[str] | None = None) -> int:
     if CONFTEST in found:
         sys.stderr.write(
             f"every test: {CONFTEST} is part of each, and {found[CONFTEST]} reaches it\n"
-        )
-    classes = changed_classes(changed, old, new)
-    if classes:
-        sys.stderr.write(
-            f"not seen: a test handed an object of {', '.join(classes)}, if it names"
-            " neither the class nor what made the object\n"
         )
     for path, why in sorted(found.items()):
         if path.startswith("tests/test_"):
