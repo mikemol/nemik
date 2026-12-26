@@ -2007,8 +2007,6 @@ def publish(
         current/ was built.
 
     """
-    # nemik:W1096: this process builds once and exits, so the parse cache only doubles the graphs
-    adapter.forget_parsed()
     # nemik:W2064: before the quiet-fleet exit, so a stray dir never lingers
     # nemik:W2065: and the count rides the environment to the build's gauges, as the cache flag does
     os.environ["NEMIK_PARTIAL_REMOVED"] = str(remove_partial_snaps(base))
@@ -2210,6 +2208,9 @@ def main(argv: list[str] | None = None) -> None:
             warn(f"ERROR: {e}")
             raise SystemExit(2) from e
         return
+    # nemik:W2948: this process alone rebuilds from the same queues, so it asks for the parsed
+    # graphs to be kept and a rebuild re-parses only the files that moved (nemik:W402)
+    adapter.keep_parsed()
     model = Model(
         args.root,
         runs=args.runs,

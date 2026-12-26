@@ -37,6 +37,7 @@ def _counting(monkeypatch: pytest.MonkeyPatch) -> dict[str, int]:
 
     monkeypatch.setattr(adapter, "_queue_graph", build)
     monkeypatch.setattr(adapter, "_PARSED", {})
+    monkeypatch.setattr(adapter, "_KEEP", [True])
     return calls
 
 

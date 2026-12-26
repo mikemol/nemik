@@ -16,7 +16,8 @@ The holder of a graph that outlived the survey was `adapter._PARSED`, the parse 
 the pristine graph per (kind, repo) and hands out a copy per call. A publish parses each file once
 and never asks again, so there it was only a second copy. `forget_parsed` (landed 280f450) made a
 publish build keep none: process peak 1049.9 to 737.1 MiB on the host (-312.8 MiB, -30 percent),
-cgroup peak 1G to 769.8M.
+cgroup peak 1G to 769.8M. Since nemik:W2948 no process keeps any unless it calls `keep_parsed`,
+which only the long-lived server does, so `forget_parsed` is gone.
 
 ## What the pod reads (2026-11-15T01:50Z, luthen-observability W2655; unverified here)
 

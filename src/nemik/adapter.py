@@ -340,21 +340,20 @@ def load_state(state_path: Path) -> model.State:
 # files that moved; a new or vanished repo changes `known` and so every queue's key. One entry per
 # (kind, repo): a moved file replaces its stale entry instead of growing the cache.
 _PARSED: dict[tuple[str, str], tuple[tuple[object, ...], Graph, int]] = {}
-# nemik:W1096: whether the cache above is kept at all. A long-lived reader wants it; a one-shot
-# build (nemik-serve --publish) parses each file once and never asks again, so the cache only holds
-# a second copy of every queue and ledger graph beside the copy it hands out (measured: the whole
-# card-and-edge graph is held several times at the build's peak).
-_KEEP = [True]
+# nemik:W1096, W2948: whether the cache above is kept at all: only where a process asks. nemik-serve
+# reads the same queues again and again, and asks. Every other command parses each file once, so
+# there the cache would only hold a second copy of every graph beside the one it hands out: 340 to
+# 430 MiB at the peak, and the CPU of copying 418,000 triples, over the 19 queues of 2026-12-26.
+_KEEP = [False]
 
 
-def forget_parsed() -> None:
-    """Stop keeping parsed graphs and drop what is kept; a one-shot build calls this first."""
-    _KEEP[0] = False
-    _PARSED.clear()
+def keep_parsed() -> None:
+    """Keep parsed graphs from now on; a process that reads the queues more than once calls this."""
+    _KEEP[0] = True
 
 
 def parsed_count() -> int:
-    """Count the parsed graphs kept (nemik:W1096), to see that a one-shot build keeps none.
+    """Count the parsed graphs kept (nemik:W1096), to see that a one-shot command keeps none.
 
     Returns:
         How many (kind, repo) entries the parse cache holds.
