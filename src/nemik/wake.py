@@ -27,10 +27,10 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import TypedDict
 
-from mikemol.hooks import rewake
 from mikemol.procrun.proc import capture
 from rdflib.namespace import DCTERMS
 
+from nemik import rewakeage
 from nemik._typing import TYPE_CHECKING
 from nemik.adapter import BASE, NEMIK, OSLC_CM
 from nemik.alarm import Schedule, fires_between
@@ -50,9 +50,6 @@ if TYPE_CHECKING:
     from nemik.luthenseries import Series
 
 SERIES = "luthen-series.json"  # luthen's loop and token snapshot
-
-# nemik:W549: mtools' mikemol.hooks.rewake (mtools:W1299) owns the constant and the pure pair.
-REWAKE_S = rewake.REWAKE_S
 
 AWAKE = {"ok": "awake", "dormant": "asleep"}
 ROSTER_ORDER = {"asleep": 0, "idle": 1, "unknown": 2, "awake": 3}
@@ -165,35 +162,18 @@ def read_liveness(root: Path, source: str | None) -> tuple[Liveness, str]:
         return {}, f"unreadable: {exc}"
 
 
-def age_seconds(last_tick: str | None, now: datetime | None = None) -> float | None:
-    """Seconds between an ISO-8601 `last_tick` and `now` (default: real now); None if unusable.
+def age_seconds(last_tick: str, now: datetime | None = None) -> float | None:
+    """Seconds between an ISO-8601 `last_tick` and `now` (default: real now).
 
     A caller gets an age, not a raw timestamp it has to subtract itself -- the gap luthen's W117
-    named (nemik:W18).
+    named (nemik:W18). It goes into a row that is published as JSON, where no age is a null.
 
     Returns:
         The age in seconds, or None when the stamp is unusable.
 
     """
-    return rewake.age_seconds(last_tick, now or datetime.now(UTC))
-
-
-def should_nudge(
-    last_nudged: float | None, now: datetime | None = None, rewake_s: int = REWAKE_S
-) -> bool:
-    """Say whether to nudge again, given when (unix seconds, or None) it was last nudged.
-
-    nemik:W18/luthen W117: the backoff+dedup decision luthen's checks/waker.py currently
-    reinvents per-repo (a REWAKE_S threshold plus a seen-timestamp file). This is that decision,
-    factored out as a pure function -- it takes no side effect and owns no state file itself;
-    the caller decides WHICH rows are nudge candidates (e.g. state in asleep/idle, or
-    stale/future/unknown) and where `last_nudged` came from and gets recorded.
-
-    Returns:
-        True when the backoff has elapsed or the repo was never nudged.
-
-    """
-    return rewake.should_nudge(last_nudged, now or datetime.now(UTC), rewake_s)
+    seen = rewakeage.age_of(last_tick, now or datetime.now(UTC))
+    return seen.seconds if isinstance(seen, rewakeage.Age) else None
 
 
 def _roster_key(row: WakeRow) -> tuple[int, int, str]:
@@ -416,9 +396,13 @@ def due_nudges(
     for r in rows:
         if r["state"] not in {"asleep", "idle"} or not r["waiting"]:
             continue
-        if not should_nudge(seen.get(r["repo"]), now):
+        repo = r["repo"]
+        last: rewakeage.Nudged | rewakeage.NeverNudged = rewakeage.NeverNudged(repo)
+        if repo in seen:
+            last = rewakeage.Nudged(seen[repo])
+        if not rewakeage.should_nudge(last, now):
             continue
-        seen[r["repo"]] = now.timestamp()
+        seen[repo] = now.timestamp()
         due.append(r)
     return due
 
