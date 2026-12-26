@@ -1654,6 +1654,24 @@ def build_static(
         )
 
 
+def _withheld_refs(withheld: Path | None, *, private: bool) -> frozenset[str]:
+    """Read what a build must withhold: a public one with no list fails closed.
+
+    Returns:
+        The withheld refs; none for a private build that was given no list.
+
+    Raises:
+        ValueError: a public build was given no list.
+
+    """
+    if withheld is not None:
+        return frozenset(load_withheld(withheld))
+    if not private:
+        message = "no withheld list was named: the gate did not run, so not publishing"
+        raise ValueError(message)
+    return frozenset()
+
+
 def build_static_unscoped(
     root: Path,
     out: Path,
@@ -1682,13 +1700,11 @@ def build_static_unscoped(
         TypeError: graph.json is not an object, so nothing is published.
 
     """
-    refs = (
-        frozenset() if private and withheld is None else load_withheld(withheld)
-    )  # public fails closed
+    refs = _withheld_refs(withheld, private=private)
     if exports is not None:
         refs |= withheld_by_exports(workstream_files(root, QUEUE), exports)
     model = Model(root, refs, series=root / SERIES_FILE, series_max_age=SERIES_MAX_AGE)
-    docs = apply(static_data(model), refs)
+    docs = apply(static_data(model), set(refs))
     if bad := [f for name, doc in docs.items() for f in unmanifested(name, doc)]:
         raise ValueError("unmanifested fields, refusing to publish: " + ", ".join(bad))
     # nemik:W415: graph.json's pieces, cut after the checks above from the document they checked,

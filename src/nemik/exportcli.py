@@ -46,7 +46,7 @@ def main(argv: list[str] | None = None) -> None:
     )
     ap.add_argument("--out", type=Path, required=True, help="the exports directory")
     args = ap.parse_args(argv, namespace=_Options())
-    refs = set(load(args.withheld))
+    refs = load(args.withheld)
     args.out.mkdir(parents=True, exist_ok=True)
     files = workstream_files(args.root, QUEUE)
     found = repo_symbols(files)

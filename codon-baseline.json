@@ -199,14 +199,6 @@
   "as_written": "syntax error, unexpected ','",
   "stripped": "syntax error, unexpected ','"
  },
- "withheld": {
-  "as_written": "no module named '__future__'",
-  "stripped": "no module named 'hashlib'"
- },
- "withheldage": {
-  "as_written": "no module named '__future__'",
-  "stripped": "no module named 'hashlib'"
- },
  "witnesses": {
   "as_written": "syntax error, unexpected ','",
   "stripped": "syntax error, unexpected ','"

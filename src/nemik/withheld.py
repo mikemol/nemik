@@ -13,12 +13,10 @@ silently disappears (luthen confirmed this reading 2026-10-01: "no edges into it
 content, not losing the dependency). An edge between two withheld items is dropped.
 """
 
-from __future__ import annotations
-
 import json
 
 from nemik._typing import TYPE_CHECKING
-from nemik.adapter import BASE
+from nemik.urnbase import BASE
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -55,8 +53,8 @@ def _list(value: object) -> list[object]:
     return []
 
 
-def load(path: Path | None) -> frozenset[str]:
-    """Read the withheld list the gate wrote.
+def load(path: Path) -> set[str]:
+    """Read the withheld list the gate wrote. A public build that names none must refuse itself.
 
     Returns:
         The refs it withholds.
@@ -66,11 +64,11 @@ def load(path: Path | None) -> frozenset[str]:
             version or has items that are not refs.
 
     """
-    if path is None or not path.exists():
+    if not path.exists():
         msg = f"withheld list {path} is missing: the gate did not run, refusing to publish"
         raise WithheldError(msg)
     try:
-        doc: object = json.loads(path.read_text())
+        doc: object = json.loads(path.read_text(encoding="utf-8"))
     except ValueError as e:
         msg = f"withheld list {path} is not JSON: {e}"
         raise WithheldError(msg) from e
@@ -86,7 +84,7 @@ def load(path: Path | None) -> frozenset[str]:
     if not isinstance(items, list) or not all(refs):
         msg = f"withheld list {path}: items must be a list of {{ref, field, rule}}"
         raise WithheldError(msg)
-    return frozenset(refs)
+    return set(refs)
 
 
 def _id(ref: str) -> str:
@@ -168,7 +166,7 @@ def _node_id(node: dict[str, object]) -> str:
     return _s(node["id"])
 
 
-def apply(docs: dict[str, object], refs: frozenset[str]) -> dict[str, object]:
+def apply(docs: dict[str, object], refs: set[str]) -> dict[str, object]:
     """Drop every withheld item whole from the documents (stubs where a published item points).
 
     Returns:

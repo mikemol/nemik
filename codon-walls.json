@@ -133,11 +133,7 @@
   "urllib.parse": "reached"
  },
  "exportcli": {
-  "argparse": "reached",
-  "hashlib": "reached",
-  "importlib.metadata": "reached",
-  "mikemol.* (third-party)": "reached",
-  "rdflib": "reached"
+  "argparse": "reached"
  },
  "forecast": {
   "argparse": "reached",
@@ -606,18 +602,6 @@
   "tempfile": "reached",
   "typing.TypedDict": "reached",
   "urllib.parse": "reached"
- },
- "withheld": {
-  "hashlib": "reached",
-  "importlib.metadata": "reached",
-  "mikemol.* (third-party)": "reached",
-  "rdflib": "reached"
- },
- "withheldage": {
-  "hashlib": "reached",
-  "importlib.metadata": "reached",
-  "mikemol.* (third-party)": "reached",
-  "rdflib": "reached"
  },
  "witnesses": {
   "bare '*,' keyword-only marker": "reached",

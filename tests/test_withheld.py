@@ -10,7 +10,7 @@ from typing import TypedDict, cast
 import pytest
 
 from nemik.apischema import unmanifested
-from nemik.serve import Model, static_data
+from nemik.serve import Model, build_static, static_data
 from nemik.withheld import WithheldError, apply, load
 
 FLEET = Path(__file__).parent / "fixtures" / "fleet"
@@ -81,8 +81,14 @@ def test_missing_list_fails(tmp_path: Path) -> None:
     """Missing list fails."""
     with pytest.raises(WithheldError, match="did not run"):
         load(tmp_path / "withheld.json")
-    with pytest.raises(WithheldError, match="did not run"):
-        load(None)
+
+
+def test_a_public_build_that_names_no_list_writes_nothing(tmp_path: Path) -> None:
+    """MUTANT: read as an empty list, every withheld card would be published."""
+    out = tmp_path / "out"
+    with pytest.raises(ValueError, match="no withheld list was named"):
+        build_static(FLEET, out, None)
+    assert not out.exists()
 
 
 def test_a_list_that_is_not_an_object_fails(tmp_path: Path) -> None:
@@ -98,10 +104,10 @@ def test_a_malformed_document_is_refused_not_published(docs: dict[str, object]) 
     broken = copy.deepcopy(docs)
     broken["graph.json"] = {"nodes": {}, "edges": [], "inbound": [], "operator": []}
     with pytest.raises(TypeError, match="expected an array"):
-        apply(broken, frozenset({"alpha:W1"}))
+        apply(broken, {"alpha:W1"})
     broken["graph.json"] = []
     with pytest.raises(TypeError, match="expected an object"):
-        apply(broken, frozenset({"alpha:W1"}))
+        apply(broken, {"alpha:W1"})
 
 
 def test_unknown_version_fails(tmp_path: Path) -> None:
