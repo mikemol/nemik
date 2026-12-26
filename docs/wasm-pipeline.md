@@ -66,8 +66,11 @@ calls that return plain numbers, or copy the result out first).
   with `codon run --release` as well as in wasm, and `codon run` (no `--release`) hides it. The core
   assigns the product to a local first. Anything compiled for the page is built `--release`, so the
   census and the probes should be too (W824).
-- The build is deterministic: separate temp directories give the same bytes, which is what makes the
-  committed hash a check.
+- The build is deterministic from fixed paths, which is what makes the committed hash a check. Codon
+  embeds the path of the sources and of its own library, so `tools/build_wasm.sh` builds in one
+  directory and runs one kept copy of the pinned Codon, both under one constant path. The module is
+  published, so that path names no home. Run in place, Codon gave another module in each bazel output
+  base (nemik:W3194).
 
 ## Decided (nemik:W814)
 

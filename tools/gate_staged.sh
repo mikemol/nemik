@@ -152,12 +152,12 @@ fi
 # nemik:W821: the page's wasm is built from Python by tools/build_wasm.sh and committed with its hash
 # (docs/wasm-pipeline.md). Rebuild it from the staged tree and compare: a core change without its
 # rebuilt core.wasm, or a hand edit of the binary, is refused. nemik:W2379: the step is tools/gate_wasm.sh,
-# which names the pinned Codon by label (bazel's cquery of @codon//:bin/codon, from the REAL checkout, whose
-# output base the committed module was built with) and NEVER skips: a tool it needs that is not there (the
-# pinned Codon, or the host's llc or wasm-ld) is exit 7, CANNOT_RUN, and the gate refuses on it like on 1.
+# which names the pinned Codon by label (bazel's cquery of @codon//:bin/codon, here in the gate's own
+# worktree and output base, nemik:W3194) and NEVER skips: a tool it needs that is not there (the pinned
+# Codon, or the host's llc or wasm-ld) is exit 7, CANNOT_RUN, and the gate refuses on it like on 1.
 if [ -f tools/build_wasm.sh ]; then
     wasm_status=0
-    sh tools/gate_wasm.sh run "$real_root" "$wt" "$admit" -- /usr/bin/bazel || wasm_status=$?
+    sh tools/gate_wasm.sh run "$wt" "$admit" -- /usr/bin/bazel || wasm_status=$?
     if [ "$wasm_status" -ne 0 ]; then
         echo "gate_staged: the core.wasm check did not hold (status $wasm_status: 1 refused, 7 not run): commit refused" >&2
         exit "$wasm_status"

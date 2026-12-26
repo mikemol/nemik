@@ -14,23 +14,27 @@
 #    /usr/lib/llvm/23 cannot commit; nemik:W2381 pins llc and wasm-ld as bazel inputs so no host can lack them.
 #
 #   tools/gate_wasm.sh codon BAZEL...                print the pinned Codon's absolute path
-#   tools/gate_wasm.sh run REAL_ROOT WT BAZEL...     rebuild WT's core.wasm with it and compare the hash
+#   tools/gate_wasm.sh run WT BAZEL...               rebuild WT's core.wasm with it and compare the hash
 #
 # BAZEL... is the bazel command as words (the gate passes its admission wrapper). Status: 0 the committed
-# module is what the staged core builds; 1 it is not, or the build failed; 7 the check could not run. The
-# module embeds the absolute path of Codon's stdlib, which has the output base's hash in it, and the gate's
-# worktree has an output base of its own: so Codon is named from the REAL checkout, the one the committed
-# module was built with.
+# module is what the staged core builds; 1 it is not, or the build failed; 7 the check could not run.
+#
+# nemik:W3194: bazel is asked in WT, so in the gate's own output base. It was asked in the real checkout, a
+# second base in every gate, because the module held the path of the Codon that built it; build_wasm.sh now
+# runs a kept copy of the pinned Codon, at one path, so any base's Codon gives the same module.
 set -eu
 cannot_run=7
 
 usage() {
-    echo "usage: gate_wasm.sh codon BAZEL... | run REAL_ROOT WT BAZEL..." >&2
+    echo "usage: gate_wasm.sh codon BAZEL... | run WT BAZEL..." >&2
     exit 2
 }
 
 codon_path() {
-    found=$("$@" cquery --output=files @codon//:bin/codon 2>/dev/null) || found=""
+    # with the gate's facts repository, as its every build: a call without it would analyze everything again
+    facts=""
+    if [ -d .gate-facts ]; then facts="--inject_repository=gate_facts=$PWD/.gate-facts"; fi
+    found=$("$@" cquery ${facts:+"$facts"} --output=files @codon//:bin/codon 2>/dev/null) || found=""
     if [ -z "$found" ]; then
         echo "gate_wasm: bazel did not name @codon//:bin/codon (the cquery failed or printed nothing)" >&2
         exit "$cannot_run"
@@ -48,10 +52,9 @@ codon_path() {
 }
 
 run() {
-    real_root=$1
-    wt=$2
-    shift 2
-    codon=$(cd "$real_root" && codon_path "$@")
+    wt=$1
+    shift
+    codon=$(cd "$wt" && codon_path "$@")
     status=0
     out=$(CODON="$codon" sh "$wt/tools/build_wasm.sh" "$wt/.core.wasm" 2>&1) || status=$?
     if [ "$status" -eq "$cannot_run" ]; then
@@ -78,7 +81,7 @@ codon)
     ;;
 run)
     shift
-    [ "$#" -ge 3 ] || usage
+    [ "$#" -ge 2 ] || usage
     run "$@"
     ;;
 *) usage ;;

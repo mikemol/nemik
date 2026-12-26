@@ -26,6 +26,13 @@ def test_the_module_is_a_wasm_binary() -> None:
     assert (WEB / "core.wasm").read_bytes()[:4] == MAGIC
 
 
+def test_the_module_names_no_home_directory() -> None:
+    """nemik:W3194: it is published, and Codon writes the paths it was built from into it."""
+    held = (WEB / "core.wasm").read_bytes()
+    assert b"/stdlib/internal/" in held, "Codon's paths are not written as they were"
+    assert b"/home/" not in held
+
+
 def test_the_server_answers_it_as_application_wasm(tmp_path: Path) -> None:
     """GET /core.wasm is the file's bytes under the wasm media type the browser needs."""
     httpd = PageServer(("127.0.0.1", 0), handler(Model(tmp_path)))
