@@ -19,6 +19,7 @@ from nemik.pacerun import (
     rename_faults,
     retired_of,
     tombstones_of,
+    with_history,
 )
 from nemik.ratchetseries import renamed_series
 
@@ -166,6 +167,85 @@ def test_a_forgotten_debt_never_reads_as_a_paid_one(
     assert read_pace(text)[2] == [("r", "y.json", *want)]
     told = [] if KEY in floors else [NOT_REMEMBERED]
     assert rename_faults("", floors, stones) == told
+
+
+@pytest.mark.parametrize(
+    ("renames", "cut", "want"),
+    [
+        ({}, [], [5, 4]),
+        ({"a": "c"}, [], [7, 5, 5, 4]),
+        ({"b": "c"}, [], [9, 5, 5, 4]),
+        ({"a": "b", "b": "c"}, [], [11, 9, 9, 5, 5, 4]),
+        ({"a": "none", "none": "c"}, [], [7, 5, 5, 4]),
+        ({"a": "c", "b": "c"}, [], [5, 4]),
+        ({"a": "b", "b": "c"}, ["b"], [9, 5, 5, 4]),
+        ({"a": "b", "b": "c"}, ["c"], [5, 4]),
+        ({"a": "c", "c": "a"}, [], [7, 5, 5, 4]),
+    ],
+)
+def test_a_successor_has_the_history_of_what_it_was(
+    renames: dict[str, str], cut: list[str], want: list[int]
+) -> None:
+    """nemik:W2248: the older falls stand, and the step at the rename is none.
+
+    Two renamed to one have no history that is the sum's, and nothing goes before a re-baseline.
+    """
+    held = {"a": [30, 28], "b": [24, 20], "c": [5, 4]}
+    assert with_history("c", held, renames, cut) == want
+
+
+@pytest.mark.parametrize(
+    ("listed", "state", "seen"),
+    [(RENAME, "ok", 4), (LISTED, "behind", 0)],
+)
+def test_a_new_name_alone_does_not_make_a_ratchet_behind(
+    listed: str, state: str, seen: int
+) -> None:
+    """nemik:W2248: x.json fell the 4 it owes, then became y.json, which counts otherwise.
+
+    The 9 to 20 at the rename is no rise. Without the link y.json has fallen by nothing. The old
+    path has no row and is not read as ended (nemik:W2249).
+    """
+    export = _at(20, 20, 20, 20).replace("[3,3]", "[13,9]")
+    stones = tombstones_of(listed)
+    text = pace_document_floored(export, "", STAMP, {KEY: 4, NEW: 4}, stones)
+    assert read_pace(text)[2] == [("r", "y.json", state, seen, 4)]
+    assert '"value": "20"' in text
+
+
+def test_a_name_that_no_run_ever_sent_does_not_break_the_chain() -> None:
+    """nemik:W2248: x.json became z.json and then y.json between two gate runs."""
+    first = RENAME.replace('"to":"y.json"', '"to":"z.json"')
+    second = RENAME.replace('"ratchet":"x.json"', '"ratchet":"z.json"')
+    export = _at(2, 2, 2, 2).replace("[3,3]", "[13,9]")
+    stones = tombstones_of(first + second)
+    known = {KEY: 0, "r\nz.json": 0}
+    text = pace_document_floored(export, "", STAMP, known, stones)
+    assert read_pace(text)[2] == [("r", "y.json", "ok", 4, 1)]
+
+
+def test_nothing_goes_before_a_declared_rebaseline() -> None:
+    """nemik:W2248: codon-baseline.json has one, 264 to 168. It starts there after a rename too."""
+    name = "codon-baseline.json"
+    export = _at(264, 264, 168, 168).replace("[3,3]", "[290,264]")
+    stones = tombstones_of(RENAME.replace("y.json", name).replace('"r"', '"nemik"'))
+    text = pace_document_floored(
+        export.replace("y.json", name).replace('"r"', '"nemik"'),
+        "",
+        STAMP,
+        {"nemik\nx.json": 0},
+        stones,
+    )
+    assert read_pace(text)[2] == [("nemik", name, "behind", 0, 1)]
+
+
+def test_a_ratchet_that_is_still_written_keeps_its_history_to_itself() -> None:
+    """nemik:W2248: its fall is not credited twice, once to it and once to its successor."""
+    going = GOING.replace("y.json", "x.json").replace("[2,2,2,2]", "[13,13,13,9]")
+    stones = tombstones_of(RENAME)
+    text = pace_document_floored(going + GOING, "", STAMP, {KEY: 0}, stones)
+    rows = [("r", "x.json", "ok", 4, 1), ("r", "y.json", "behind", 0, 1)]
+    assert read_pace(text)[2] == rows
 
 
 def _exported(selector: str, _root: Path, since: str) -> str:

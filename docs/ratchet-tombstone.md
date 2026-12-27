@@ -56,7 +56,14 @@ the series alone and the row reads `unknown` until someone writes the tombstone.
 A rename pays nothing down. When the tombstone's series carries the label `to` (mtools:W2385, only
 with the reason `renamed-to`), the successor's requirement is the sum of what the ratchets renamed
 to it owed, or its own when that is larger, and never more than its value. A chain of renames is
-followed. The successor gets no history of values: its trend starts at its own first sample.
+followed.
+
+The successor's history is the renamed ratchet's values and then its own (nemik:W2248), so a ratchet
+that was paid down fast enough does not read `behind` for having a new name. The step between the
+last old value and the first new one counts as neither a fall nor a rise, so a paydown landed in the
+renaming commit itself earns nothing in the pace: land it before or after. Two cases start at the
+successor's own first sample: several ratchets renamed to one, and a successor with a declared
+re-baseline.
 
 What was owed is known, which may be 0, or it is not remembered, and the second never reads as the
 first:

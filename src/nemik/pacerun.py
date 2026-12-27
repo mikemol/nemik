@@ -192,6 +192,42 @@ def forgotten(priors: dict[str, int], renames: dict[str, str]) -> dict[str, list
     return out
 
 
+def with_history(
+    key: str, held: dict[str, list[int]], renames: dict[str, str], cut: list[str]
+) -> list[int]:
+    """Put a renamed ratchet's values ahead of its successor's (nemik:W2248).
+
+    A successor with a few samples of its own has fallen by nothing, so it read behind from its
+    first landing, however fast it was paid down under its old name. The step at the rename earns
+    nothing and costs nothing: the older values are moved by it, so that each fall among them
+    stands and the first new value follows the last old one with none.
+
+    Args:
+        key: The ratchet.
+        held: Each ratchet's values, oldest first, from its declared re-baseline on.
+        renames: {a retired ratchet that has ended: its successor}.
+        cut: The ratchets whose history starts at a declared re-baseline: nothing goes before it.
+
+    Returns:
+        The values. A chain of renames is followed and a loop ends. A ratchet that several were
+        renamed to starts at its own: no one of their histories is that of the sum.
+
+    """
+    before = _before(renames)
+    values = list(held.get(key, []))
+    here, seen = key, [key]
+    while here not in cut and len(before.get(here, [])) == 1:
+        here = before[here][0]
+        if here in seen:
+            break
+        seen.append(here)
+        older = held.get(here, [])
+        if older and values:
+            step = values[0] - older[-1]
+            values = [value + step for value in older] + values
+    return values
+
+
 def resets_of(export: str) -> list[str]:
     """Name the ratchets whose required fall now stands below a level it once held.
 
@@ -260,7 +296,8 @@ def pace_document_floored(
         step earns no paydown credit. A stated requirement that a declared reset names (nemik:W1165)
         is read as the declared new one, from the previous file and from the store's floor alike.
         A renamed ratchet's successor owes what it did (nemik:W3227), and reads unknown where it
-        would read ok while what a predecessor owed is not remembered.
+        would read ok while what a predecessor owed is not remembered. Its history is the
+        predecessor's and then its own (nemik:W2248).
         Each row also states the ratchet's value and its horizon,
         the landings to zero at the pace it last fell (nemik:W1114). An answer that holds no
         series raises ValueError, so no empty file replaces a good one.
@@ -373,9 +410,22 @@ def _judged(
     read = series_of(answer) if is_answer else export_series(answer)
     ended = [] if is_answer else ended_series(answer)
     gone = {f"{repo}\n{ratchet}" for repo, ratchet in ended} & set(stones.retired)
+    held: dict[str, list[int]] = {}
+    cut: list[str] = []
+    for repo, ratchet, values in read:
+        key = f"{repo}\n{ratchet}"
+        held[key] = since(values, repo, ratchet, DECLARED)
+        if len(held[key]) < len(values):
+            cut.append(key)
+    # a ratchet that is still written keeps its own history, whatever its tombstone says
+    past = {
+        old: new
+        for old, new in stones.renames.items()
+        if old in gone or old not in held
+    }
     series = [
-        (repo, ratchet, since(values, repo, ratchet, DECLARED))
-        for repo, ratchet, values in read
+        (repo, ratchet, with_history(f"{repo}\n{ratchet}", held, past, cut))
+        for repo, ratchet, _ in read
         if f"{repo}\n{ratchet}" not in gone
     ]
     ended = [pair for pair in ended if f"{pair[0]}\n{pair[1]}" not in gone]
