@@ -9,6 +9,7 @@ are mtools' mikemol.webpage (nemik:W717, W848), re-exported here so the tests ke
 
 import os
 import tempfile
+import warnings
 from contextlib import contextmanager
 from pathlib import Path
 from typing import TYPE_CHECKING, Protocol, cast
@@ -35,6 +36,21 @@ from nemik.tracker import BOOL, INT, Tree, parse_tree
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Generator
+
+
+def tell_lost(tries: int, why: list[str]) -> None:
+    """Say that a page's load was lost and is tried again (nemik:W3222).
+
+    A loss that a later try makes good leaves a passing test, and pytest drops what such a test
+    writes to stderr; it prints a warning for either, so the test's log counts these losses too.
+
+    Args:
+        tries: Which try was lost, from 1.
+        why: The requests that failed, each with Chromium's reason.
+
+    """
+    warnings.warn(f"nemik page load lost, try {tries}: {why}", stacklevel=3)
+
 
 __all__ = [
     "CY_READY",
@@ -77,6 +93,9 @@ NETWORK_CHANGED = "net::ERR_NETWORK_CHANGED"
 # nemik:W846: the requests the latest page load saw fail or answer an error status, kept for
 # served() to name when a page error surfaces after the load returned
 NOTED_REFUSED: list[str] = []
+# nemik:W3222: each request that failed since the last `watch`, with Chromium's own reason, for
+# until() to name: a page that lost its scripts did not say why, so a network change was a guess
+WHY_FAILED: list[str] = []
 NETSTAT = Path("/proc/net/netstat")
 LOAD_TRIES = 3
 LISTENING_WORDS = 2  # the server's line is "listening" and a port
@@ -143,8 +162,16 @@ def watch(page: Unbounded) -> None:
     library_watch(page)
     page.add_init_script(RECORD_FAILED)
     page.add_init_script(RECORD_PROGRESS)
-    # nemik:W2947: the same two calls nemik-pdf makes; the cast holds since they are all it uses
-    unbounded(cast("LaunchedPage", page))
+    # nemik:W2947: the same two calls nemik-pdf makes; the cast holds since they and `on` are all
+    # that is used
+    launched = cast("LaunchedPage", page)
+    unbounded(launched)
+    WHY_FAILED.clear()
+
+    def note(request: LaunchedRequest) -> None:
+        WHY_FAILED.append(f"{request.url} ({request.failure})")
+
+    launched.on("requestfailed", note)
 
 
 def wait_ready(page: Waitable, expr: str, idle_frames: int) -> None:
@@ -206,9 +233,14 @@ def until(page: Waitable, expr: str, idle_frames: int = IDLE_FRAMES) -> None:
         except PageBrokenError as e:
             failed = page.evaluate("() => window.__failed || []")
             if failed and tries < LOAD_TRIES:
-                page.goto(str(page.evaluate("() => location.href")))
+                tell_lost(tries, WHY_FAILED)
+                # nemik:W3222: a goto of the page's own address loads nothing when it has a hash
+                cast("LaunchedPage", page).reload()
                 continue
-            message = f"{e}; resources that failed to load: {failed}"
+            message = (
+                f"{e}; resources that failed to load: {failed}; "
+                f"requests that failed, and why: {WHY_FAILED}"
+            )
             raise PageBrokenError(message) from e
         return
 
@@ -543,6 +575,7 @@ def launched_page(
         if broke is None:
             return browser, page
         if tries < LOAD_TRIES and lost_to_a_network_change(refused):
+            tell_lost(tries, refused)
             page.close()
             continue
         message = f"{broke}; requests refused or failed: {refused}"

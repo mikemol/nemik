@@ -76,7 +76,8 @@ def test_a_script_that_did_not_load_is_named_when_the_page_breaks() -> None:
     lost = (
         '<script src="http://127.0.0.1:1/lost.js"></script><script>usesLost();</script>'
     )
-    with pytest.raises(webpage.PageBrokenError, match=r"usesLost.*lost\.js"):
+    why = r"usesLost.*lost\.js.*and why: .*lost\.js \(net::ERR_[A-Z_]+\)"
+    with pytest.raises(webpage.PageBrokenError, match=why):
         _serve(lost)
 
 
@@ -132,14 +133,20 @@ def test_a_load_lost_to_a_network_change_is_opened_again(
 
     monkeypatch.setattr(webpage, "first_load", flaky)
     url = "data:text/html," + quote(READIES)
+    told = f"page load lost, try 1: .*{webpage.NETWORK_CHANGED}"
     with sync_playwright() as p:
-        browser, _ = webpage.launched_page(p, url, wait=READY)
+        with pytest.warns(UserWarning, match=told):
+            browser, _ = webpage.launched_page(p, url, wait=READY)
         browser.close()
     assert calls == [url] * 2
 
 
-def test_a_script_lost_once_is_loaded_again_by_the_wait() -> None:
-    """W846: the first request for the script fails, the second succeeds, and the wait returns."""
+@pytest.mark.parametrize("fragment", ["", "#/repo/W1"])
+def test_a_script_lost_once_is_loaded_again_by_the_wait(fragment: str) -> None:
+    """W846: the first request for the script fails, the second succeeds, and the wait returns.
+
+    nemik:W3222: under a hash too, where a goto of the page's own address loads nothing.
+    """
     asked: list[str] = []
 
     def lose_the_first(route: Route) -> None:
@@ -166,8 +173,10 @@ def test_a_script_lost_once_is_loaded_again_by_the_wait() -> None:
         page = browser.new_page()
         page.route("**/ready.js", lose_the_first)
         webpage.watch(page)
-        page.goto("data:text/html," + quote(html))
-        webpage.until(page, READY)
+        page.goto("data:text/html," + quote(html) + fragment)
+        told = r"page load lost, try 1: .*ready\.js \(net::ERR_FAILED\)"
+        with pytest.warns(UserWarning, match=told):
+            webpage.until(page, READY)
         browser.close()
     assert len(asked) > 1
 

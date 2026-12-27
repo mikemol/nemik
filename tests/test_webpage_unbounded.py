@@ -27,6 +27,9 @@ class RecordingPage:
     def evaluate(self, expression: str) -> None:
         """Ignore an evaluation."""
 
+    def on(self, event: str, handler: object) -> None:
+        """Ignore a handler of an event."""
+
     def set_default_timeout(self, timeout: float) -> None:
         """Remember the action deadline."""
         self.action = timeout
