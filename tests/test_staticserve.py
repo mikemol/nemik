@@ -2,6 +2,8 @@
 # Copyright (c) 2026 Mike Mol
 """nemik:W502: the snapshot file server: types, validators, containment, readiness, no rdflib."""
 
+from __future__ import annotations
+
 import hashlib
 import http.client
 import json
@@ -53,7 +55,7 @@ def served(tmp_path: Path) -> Iterator[tuple[Path, int]]:
 def _get(
     port: int, path: str, headers: dict[str, str] | None = None, method: str = "GET"
 ) -> tuple[int, dict[str, str], bytes]:
-    conn = http.client.HTTPConnection("127.0.0.1", port, timeout=10)
+    conn = http.client.HTTPConnection("127.0.0.1", port, timeout=None)
     conn.request(method, path, headers=headers or {})
     resp = conn.getresponse()
     body = resp.read()

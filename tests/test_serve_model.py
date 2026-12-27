@@ -53,7 +53,7 @@ def test_concurrent_refresh_rebuilds_once(tmp_path: Path) -> None:
     barrier = threading.Barrier(5)
 
     def hit() -> None:
-        barrier.wait(timeout=2)
+        barrier.wait()
         model.refresh()
 
     with mock.patch("nemik.serve.survey", slow_survey):
@@ -61,9 +61,10 @@ def test_concurrent_refresh_rebuilds_once(tmp_path: Path) -> None:
         for t in threads:
             t.start()
         for t in threads:
-            # a cap, not an expectation: at host load ~100 one rebuild outlasted a 2 s join and the
-            # assertion read 0 rebuilds that were still running (nemik:W339's gate, 2026-10-13)
-            t.join(timeout=120)
+            # no deadline: at host load ~100 one rebuild outlasted a 2 s join and the assertion
+            # read 0 rebuilds still running (nemik:W339's gate, 2026-10-13); a 120 s cap was a
+            # taller wall clock of the same kind (nemik:W2243). The test's stop is its CPU budget.
+            t.join()
 
     assert model.rebuilds == 1, f"expected exactly one rebuild, got {model.rebuilds}"
 

@@ -39,7 +39,7 @@ def test_the_server_answers_it_as_application_wasm(tmp_path: Path) -> None:
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
     port = int(httpd.server_address[1])
     try:
-        connection = http.client.HTTPConnection("127.0.0.1", port, timeout=30)
+        connection = http.client.HTTPConnection("127.0.0.1", port, timeout=None)
         connection.request("GET", "/core.wasm")
         reply = connection.getresponse()
         got = (reply.status, reply.getheader("Content-Type"), reply.read())

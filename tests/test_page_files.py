@@ -68,7 +68,7 @@ def test_the_live_server_answers_a_listed_file_with_its_type(
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
     port = int(httpd.server_address[1])
     try:
-        connection = http.client.HTTPConnection("127.0.0.1", port, timeout=30)
+        connection = http.client.HTTPConnection("127.0.0.1", port, timeout=None)
         connection.request("GET", f"/{PROBE}")
         reply = connection.getresponse()
         got = (reply.status, reply.getheader("Content-Type"), reply.read())
