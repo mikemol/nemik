@@ -76,6 +76,16 @@ nemik-stale = "nemik.stale:main"
 docs = [
     "paperkit",
 ]
+# nemik:W3221: what the modules that run on the host only import: nemik.waitemit (otlp, endpoints) and
+# nemik.pdf (webpage, playwright). An install for the host asks for nemik[host]; the pod's image does not
+# (Containerfile: uv sync --no-dev), so it carries no browser driver and no protobuf. The dev group below
+# names them too, since the tests run those modules. tests/test_declared_imports.py holds the two together.
+host = [
+    "mikemol-otlp",
+    "mikemol-endpoints",
+    "mikemol-webpage",
+    "playwright>=1.63.0",
+]
 
 [build-system]
 requires = ["hatchling>=1.33"]  # nemik:W2386: the same floor as the dev group below, and the one uv.lock pins (1.33.0): luthen's uv tool install builds the wheel with THIS, the wheel test with the dev group

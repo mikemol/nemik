@@ -552,6 +552,12 @@ dependencies = [
 docs = [
     { name = "paperkit" },
 ]
+host = [
+    { name = "mikemol-endpoints" },
+    { name = "mikemol-otlp" },
+    { name = "mikemol-webpage" },
+    { name = "playwright" },
+]
 
 [package.dev-dependencies]
 dev = [
@@ -572,21 +578,25 @@ dev = [
 requires-dist = [
     { name = "mikemol-atomicwrite", path = "vendor/wheels/mikemol_atomicwrite-0.1.0+2fd3e2d-py3-none-any.whl" },
     { name = "mikemol-converge", path = "vendor/wheels/mikemol_converge-0.1.0+2fd3e2d-py3-none-any.whl" },
+    { name = "mikemol-endpoints", marker = "extra == 'host'", path = "vendor/wheels/mikemol_endpoints-0.1.0+2fd3e2d-py3-none-any.whl" },
     { name = "mikemol-fence", path = "vendor/wheels/mikemol_fence-0.1.0+2fd3e2d-py3-none-any.whl" },
     { name = "mikemol-frontier", path = "vendor/wheels/mikemol_frontier-0.1.0+2fd3e2d-py3-none-any.whl" },
     { name = "mikemol-hooks", path = "vendor/wheels/mikemol_hooks-0.1.0+2fd3e2d-py3-none-any.whl" },
     { name = "mikemol-icsstruct", path = "vendor/wheels/mikemol_icsstruct-0.1.0+2fd3e2d-py3-none-any.whl" },
+    { name = "mikemol-otlp", marker = "extra == 'host'", path = "vendor/wheels/mikemol_otlp-0.1.0+2fd3e2d-py3-none-any.whl" },
     { name = "mikemol-pathsforward", path = "vendor/wheels/mikemol_pathsforward-0.1.0+2fd3e2d-py3-none-any.whl" },
     { name = "mikemol-procrun", path = "vendor/wheels/mikemol_procrun-0.1.0+2fd3e2d-py3-none-any.whl" },
     { name = "mikemol-ratchet", path = "vendor/wheels/mikemol_ratchet-0.1.0+2fd3e2d-py3-none-any.whl" },
     { name = "mikemol-rulerseq", path = "vendor/wheels/mikemol_rulerseq-0.1.0+2fd3e2d-py3-none-any.whl" },
     { name = "mikemol-transcriptstruct", path = "vendor/wheels/mikemol_transcriptstruct-0.1.0+2fd3e2d-py3-none-any.whl" },
+    { name = "mikemol-webpage", marker = "extra == 'host'", path = "vendor/wheels/mikemol_webpage-0.1.0+2fd3e2d-py3-none-any.whl" },
     { name = "paperkit", marker = "extra == 'docs'", git = "https://github.com/mikemol/paperkit.git?rev=b5877102af3b48005fde814416bff5b8f06ba5cd" },
+    { name = "playwright", marker = "extra == 'host'", specifier = ">=1.63.0" },
     { name = "pyshacl", specifier = ">=0.26" },
     { name = "python-dateutil", specifier = ">=2.9" },
     { name = "rdflib", specifier = ">=7" },
 ]
-provides-extras = ["docs"]
+provides-extras = ["docs", "host"]
 
 [package.metadata.requires-dev]
 dev = [
