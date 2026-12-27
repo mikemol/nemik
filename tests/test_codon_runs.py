@@ -8,19 +8,17 @@ module, //:codon_runs_<module>.
 """
 
 import ast
+import json
 from pathlib import Path
 
 import pytest
 from codon_runs import (
-    NUMS,
-    SCALARS,
+    RUNS_FILE,
     UNJUDGED,
     Counts,
     Plan,
     Runs,
-    UnwritableError,
     accepted_calls,
-    arguments,
     counts,
     escaped,
     main,
@@ -30,24 +28,158 @@ from codon_runs import (
     read_runs,
     unknown,
 )
+from codon_values import Package, UnwritableError, Writer
 from mikemol.procrun.proc import capture
 
+from nemik.tomlview import table, tables
+
 ROOT = Path(__file__).resolve().parents[1]
+BORN_AT = 65
+
+
+def _rows(name: str, key: str, column: str) -> list[dict[str, object]]:
+    """Read the rows of a declaration file that name codon-runs.json.
+
+    Returns:
+        The rows of the list under `key` whose `column` is that file.
+
+    """
+    parsed: object = json.loads((ROOT / name).read_text(encoding="utf-8"))
+    rows = tables(table(parsed).get(key))
+    return [row for row in rows if row.get(column) == RUNS_FILE]
+
+
+def test_the_file_is_a_ratchet_declared_only_at_its_birth() -> None:
+    """nemik:W3179: a second declaration would be a rise, and the count is held to the first."""
+    registered = _rows("ratchets.json", "ratchets", "path")
+    assert [row.get("kind") for row in registered] == ["baseline"]
+    [born] = _rows("rebaselines.json", "rebaselines", "ratchet")
+    assert (born.get("old"), born.get("new")) == (0, BORN_AT)
+    assert sum(len(refused) for refused in read_runs(ROOT).values()) <= BORN_AT
+
+
 GATE = ROOT / "tools" / "gate_staged.sh"
 OWED: Runs = {"m": {"bad": "an error"}}
 PLAN = Plan(
     {"m": {"good": "1", "bad": '"a"'}, "n": {"only": ""}},
     {"m": {"far": "Tree"}, "n": {}},
+    {},
 )
 LISTED = '{"held": {"owed": "an error"}}'
 CALLABLE = "def owed(a: str) -> str:\n    return a\n"
 UNWRITABLE = "def owed(a: object) -> object:\n    return a\n"
+# nemik's own types: m uses what low defines, and mid only hands it on
+TYPES = {
+    "low.py": "from typing import NamedTuple\n\n"
+    "Pair = tuple[str, int]\ntype Pairs = list[Pair]\n\n\n"
+    "class Row:\n    def __init__(self, a: Pair, *, b: int = 2) -> None: ...\n\n\n"
+    "class Cell(NamedTuple):\n    at: int\n    row: Row\n    note: str = ''\n\n\n"
+    "class Loop:\n    def __init__(self, inner: Loop) -> None: ...\n\n\n"
+    "class Bare:\n    a: int\n\n\n"
+    "Choice = int | str\nChoices = list[Choice]\n\n\n"
+    "class Chosen:\n    def __init__(self, a: Choice) -> None: ...\n",
+    "mid.py": "from nemik.low import Cell as Square\n",
+    "num.codon": "",
+    "num.py": "class Rat:\n    def __init__(self, over: int) -> None: ...\n",
+    "m.py": "from nemik.low import Bare, Choice, Choices, Chosen, Loop\n"
+    "from nemik.low import Pair, Pairs, Row\n"
+    "from nemik.num import Rat\nfrom nemik._typing import TYPE_CHECKING\n\n"
+    "if TYPE_CHECKING:\n    from nemik.mid import Square\n",
+}
+
+
+def _writer(root: Path) -> Writer:
+    """Write the package of TYPES and give a writer of values over it.
+
+    Returns:
+        The writer.
+
+    """
+    base = root / "nemik"
+    base.mkdir()
+    for name, text in TYPES.items():
+        (base / name).write_text(text, encoding="utf-8")
+    return Writer(Package(root))
 
 
 def _function(text: str) -> ast.FunctionDef:
     node = ast.parse(text).body[0]
     assert isinstance(node, ast.FunctionDef)
     return node
+
+
+def _answer(writer: Writer, signature: str) -> str:
+    """Ask for the arguments of a function of m's.
+
+    Returns:
+        The arguments, or `no value of` the type that has none, or `no end` for a type that is
+        followed into itself: an answer to assert on, whichever it is.
+
+    """
+    try:
+        return writer.arguments(_function(f"def f({signature}): ..."), "m")
+    except UnwritableError as why:
+        return f"no value of {why}"
+    except RecursionError:
+        return "no end"
+
+
+@pytest.mark.parametrize(
+    ("kind", "words"),
+    [
+        ("Pair", '("a", 1,)'),
+        ("Pairs", '[("a", 1,)]'),
+        ("Row", 'low_Row(("a", 1,))'),
+        ("Square", 'low_Cell(1, low_Row(("a", 1,)))'),
+        ("dict[str, Row]", '{"a": low_Row(("a", 1,))}'),
+        ("Rat", "num_Rat(Num(1))"),
+        ("'Row'", 'low_Row(("a", 1,))'),
+        ("str | None", '"a"'),
+        ("None | str", "None"),
+        ("Choice", "1"),
+        ("list[Chosen]", "[low_Chosen(1)]"),
+    ],
+)
+def test_a_type_of_nemiks_own_is_followed_to_what_it_is(
+    tmp_path: Path, kind: str, words: str
+) -> None:
+    """nemik:W3241: an alias, a class by its constructor and a NamedTuple by its fields.
+
+    Through an import that renames it and one that is there for the types alone; an integer of
+    nemik.num's is its own. Of a union it is the first member, for a parameter of a class that is
+    itself in a list too, and never for what the list holds.
+    """
+    assert _answer(_writer(tmp_path), f"a: {kind}") == words
+
+
+def test_a_program_imports_the_classes_its_own_calls_build(tmp_path: Path) -> None:
+    """nemik:W3241: by a name that says their module, and none that another module's calls build."""
+    writer = _writer(tmp_path)
+    words = _answer(writer, "a: Rat, b: Row")
+    assert _answer(writer, "a: Square") == 'low_Cell(1, low_Row(("a", 1,)))'
+    assert sorted(writer.imports) == ["low_Cell", "low_Row", "num_Rat"]
+    assert program("m", {"f": words}, writer.imports).splitlines()[2:6] == [
+        "from nemik.m import f",
+        "from nemik.num import Num",
+        "from nemik.low import Row as low_Row",
+        "from nemik.num import Rat as num_Rat",
+    ]
+
+
+@pytest.mark.parametrize("kind", ["Loop", "Bare", "Missing", "bytes"])
+def test_a_class_that_cannot_be_built_is_said(tmp_path: Path, kind: str) -> None:
+    """One that holds itself, one that does not say what it is built from, and one not nemik's."""
+    answer = _answer(_writer(tmp_path), f"a: list[{kind}]")
+    assert answer == f"no value of {kind}"
+
+
+@pytest.mark.parametrize("held", ["list[int | str]", "Choices", "dict[str, Choice]"])
+def test_a_union_in_a_container_is_unmeasured(tmp_path: Path, held: str) -> None:
+    """nemik:W3241: Codon reads [1] as a list of int, and refuses it for a list of int | str.
+
+    That is the literal's fault, so such a function is not counted as one nemik owes.
+    """
+    assert _answer(_writer(tmp_path), f"a: {held}") == "no value of int | str"
 
 
 @pytest.mark.parametrize(
@@ -63,10 +195,11 @@ def _function(text: str) -> ast.FunctionDef:
     ],
 )
 def test_a_call_gives_each_parameter_that_has_no_default(
-    signature: str, words: str
+    tmp_path: Path, signature: str, words: str
 ) -> None:
     """The literal follows the annotation; a default is left to the function."""
-    assert arguments(_function(f"def f({signature}): ..."), SCALARS) == words
+    function = _function(f"def f({signature}): ...")
+    assert _writer(tmp_path).arguments(function, "m") == words
 
 
 @pytest.mark.parametrize(
@@ -74,27 +207,31 @@ def test_a_call_gives_each_parameter_that_has_no_default(
     [
         "def f(a: Tree): ...",
         "def f(a: list[object]): ...",
-        "def f(a: str | None): ...",
+        "def f(a: object | str): ...",
         "def f(a): ...",
         "def f[T](a: str): ...",
     ],
 )
-def test_a_call_nobody_can_write_is_said_and_not_guessed(text: str) -> None:
-    """One parameter with no literal makes the function unmeasured, never accepted."""
+def test_a_call_nobody_can_write_is_said_and_not_guessed(
+    tmp_path: Path, text: str
+) -> None:
+    """One parameter with no value makes the function unmeasured, never accepted."""
+    writer = _writer(tmp_path)
     with pytest.raises(UnwritableError):
-        arguments(_function(text), SCALARS)
+        writer.arguments(_function(text), "m")
 
 
-def test_a_module_with_a_codon_side_is_given_its_own_integers() -> None:
+def test_a_module_with_a_codon_side_is_given_its_own_integers(tmp_path: Path) -> None:
     """num.codon takes Num: a plain 1 is refused there, and the refusal was the probe's own."""
-    words = arguments(_function("def f(a: int): ..."), NUMS)
+    words = _writer(tmp_path).arguments(_function("def f(a: int): ..."), "num")
     assert words == "Num(1)"
-    assert "from nemik.num import Num" in program("num", {"f": words}).splitlines()
+    lines = program("num", {"f": words}, {}).splitlines()
+    assert "from nemik.num import Num" in lines
 
 
 def test_a_program_calls_every_function_and_only_when_asked() -> None:
     """The calls sit under a test of the word count, so that nothing runs if the program does."""
-    lines = program("core.text", {"b": "1", "a": '"x"'}).splitlines()
+    lines = program("core.text", {"b": "1", "a": '"x"'}, {}).splitlines()
     assert lines[2:4] == [
         "from nemik.core.text import a",
         "from nemik.core.text import b",
@@ -139,6 +276,7 @@ def _git(repo: Path, *args: str) -> str:
 
 def _write(repo: Path, held: str, listed: str) -> None:
     (repo / "src" / "nemik").mkdir(parents=True, exist_ok=True)
+    (repo / "src" / "nemik" / "__init__.py").write_text("", encoding="utf-8")
     (repo / "src" / "nemik" / "held.py").write_text(held, encoding="utf-8")
     (repo / "codon-baseline.json").write_text("{}", encoding="utf-8")
     (repo / "codon-runs.json").write_text(listed, encoding="utf-8")
@@ -219,6 +357,25 @@ def test_a_rewrite_keeps_what_it_can_no_longer_measure(tmp_path: Path) -> None:
     assert read_runs(tmp_path) == {"held": {"owed": "an error"}}
     _write(tmp_path, CALLABLE, LISTED)
     assert main(argv) == 0
+    assert read_runs(tmp_path) == {}
+
+
+def test_a_rewrite_compiles_over_the_modules_own_files(tmp_path: Path) -> None:
+    """nemik:W3241: --write stages what the module's target is given: its cone, and no more.
+
+    The compiler here refuses a tree that lacks what held imports, or has what it does not.
+    """
+    _write(tmp_path, f"from nemik.used import LIMIT\n\n\n{CALLABLE}", "{}")
+    for name in ("used.py", "other.py"):
+        file = tmp_path / "src" / "nemik" / name
+        file.write_text("LIMIT = 1\n", encoding="utf-8")
+    codon = tmp_path / "codon"
+    lines = ["#!/bin/sh", "test -f nemik/used.py || echo 'x: error: lacks one' >&2"]
+    lines += ["test ! -f nemik/other.py || echo 'x: error: one too many' >&2"]
+    lines += ["test -f nemik/used.py && test ! -f nemik/other.py"]
+    codon.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    codon.chmod(0o755)
+    assert main(["--root", str(tmp_path), "--write", str(codon)]) == 0
     assert read_runs(tmp_path) == {}
 
 

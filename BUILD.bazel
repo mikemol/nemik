@@ -105,9 +105,9 @@ TARGETS = [(src, "") for src in glob(["tests/test_*.py"]) if src != "tests/test_
             + (["tools/presubmit.sh"] if src == "tests/test_presubmit.py" else [])
             + (["tools/affected_tests.py"] if src == "tests/test_affected_tests.py" else [])
             # nemik:W3177: what Codon accepts when a function is called: the reader, the recorded file and the source it is read against
-            + (["tools/codon_runs.py", "tools/codon_census.py", "codon-runs.json", "codon-baseline.json", "src/nemik/num.codon"] + NEMIK_PY if src in ("tests/test_codon_runs.py", "tests/test_codon_programs.py") else [])
-            + (["tools/codon_programs.py", "tools/codon_compile.py", "tools/codon_walls.py", "//bazel:codon_cones.bzl"] if src == "tests/test_codon_programs.py" else [])
-            + (["tools/gate_staged.sh"] if src == "tests/test_codon_runs.py" else [])
+            + (["tools/codon_runs.py", "tools/codon_census.py", "tools/codon_cones.py", "tools/codon_values.py", "tools/codon_walls.py", "codon-runs.json", "codon-baseline.json", "src/nemik/num.codon"] + NEMIK_PY if src in ("tests/test_codon_runs.py", "tests/test_codon_programs.py") else [])
+            + (["tools/codon_programs.py", "tools/codon_compile.py", "//bazel:codon_cones.bzl"] if src == "tests/test_codon_programs.py" else [])
+            + (["tools/gate_staged.sh", "ratchets.json", "rebaselines.json"] if src == "tests/test_codon_runs.py" else [])
             # nemik:W2157: every shell file that may run a launcher from .venv/bin, by the list the gate holds to
             # git's tracked paths (settings.json is in data above)
             + (["//bazel:nemik_shell.bzl", "tools/nemik_src.py"] + SHELL_FILES if src == "tests/test_required_scripts.py" else [])
@@ -258,7 +258,7 @@ TARGETS = [(src, "") for src in glob(["tests/test_*.py"]) if src != "tests/test_
 # target cached.
 py_binary(
     name = "codon_programs",
-    srcs = ["tools/codon_census.py", "tools/codon_programs.py", "tools/codon_runs.py", "tools/codon_walls.py"],
+    srcs = ["tools/codon_census.py", "tools/codon_cones.py", "tools/codon_programs.py", "tools/codon_runs.py", "tools/codon_values.py", "tools/codon_walls.py"],
     # rules_python runs the main by its path and does not import from its directory, as plain python does
     imports = ["tools"],
     legacy_create_init = 0,

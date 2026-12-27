@@ -16,8 +16,8 @@ import argparse
 import sys
 from pathlib import Path
 
+from codon_cones import cones
 from codon_runs import Runs, accepted_calls, off_baseline, plan, program, read_runs
-from codon_walls import closure, module_name, read_package
 
 ROOT = Path(__file__).resolve().parents[1]
 CONES_FILE = "bazel/codon_cones.bzl"
@@ -46,39 +46,6 @@ def accepted(root: Path) -> Runs:
     planned, runs = plan(root / "src", names), read_runs(root)
     calls = {name: accepted_calls(planned, runs, name) for name in names}
     return {name: found for name, found in calls.items() if found}
-
-
-def cones(root: Path, names: list[str]) -> dict[str, list[str]]:
-    """Name the files of each module's import cone.
-
-    Args:
-        root: The repository root.
-        names: The modules, by dotted name.
-
-    Returns:
-        {module: paths from the root, sorted}. A `.codon` file is named beside the module it
-        stands for, and the package's own __init__.py is in every cone. An import under
-        `if TYPE_CHECKING:` counts: Codon reads it and refuses a file that is not there.
-
-    """
-    src = root / "src"
-    package = {
-        name: facts._replace(nemik=facts.nemik | facts.guarded)
-        for name, facts in read_package(src).items()
-    }
-    files: dict[str, list[str]] = {}
-    for path in sorted((src / "nemik").rglob("*.py")):
-        module = module_name(path.relative_to(src / "nemik"))
-        both = [path, path.with_suffix(".codon")]
-        files[module] = [p.relative_to(root).as_posix() for p in both if p.exists()]
-    return {
-        name: sorted(
-            path
-            for module in {"nemik", *closure(name, package)}
-            for path in files[module]
-        )
-        for name in names
-    }
 
 
 def render(found: dict[str, list[str]]) -> str:
@@ -121,11 +88,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--write", action="store_true", help=f"regenerate {CONES_FILE}")
     ap.add_argument("--programs", type=Path, metavar="DIR", help="write the programs")
     args = ap.parse_args(argv, namespace=Options())
+    planned = plan(args.root / "src", off_baseline(args.root))
     calls = accepted(args.root)
     if args.programs is not None:
         args.programs.mkdir(parents=True, exist_ok=True)
         for name, found in calls.items():
-            text = program(name, found)
+            text = program(name, found, planned.imports)
             (args.programs / f"{name}.py").write_text(text, encoding="utf-8")
     text = render(cones(args.root, list(calls)))
     target = args.root / CONES_FILE

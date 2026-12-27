@@ -5,16 +5,18 @@
 codon-baseline.json counts modules that Codon will import, and Codon checks a function's body only
 when something calls it, so a module can leave that file while its functions fail (nemik:W3166).
 This measures the second thing. For each module off codon-baseline.json, a public function whose
-required parameters all have types a literal can be written for is called in a small program, and
-the program is compiled. It is never run: accepted says that Codon compiles the call, not that the
-answer is right.
+required parameters all have types a value can be written for (tools/codon_values.py) is called in
+a small program, and the program is compiled. It is never run: accepted says that Codon compiles
+the call, not that the answer is right.
 
 codon-runs.json holds {module: {function: first error}} for the refused functions, so its count is
 what nemik's own code owes. A callable function it does not hold is accepted, and
 tools/codon_compile.py holds it to that. A function no call can be written for is UNMEASURED: read
 from the source each time and printed, never stored, since a new and correct function can be one.
+The file is a registered ratchet (nemik:W3179): a module that leaves codon-baseline.json brings its
+refused functions here, so its stack mends as many of others, or its own.
 
-AN ENTRY LEAVES THE FILE ONLY BY COMPILING. Were its function given a parameter no literal can be
+AN ENTRY LEAVES THE FILE ONLY BY COMPILING. Were its function given a parameter no value can be
 written for, the entry would be dropped and nothing paid, so --since refuses that, comparing with
 the file of a commit, and --write keeps the entry. A function that is gone takes its entry with it:
 one renamed AND made unmeasured at once is not seen, and shows as a rise of the unmeasured.
@@ -36,7 +38,9 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import NamedTuple, cast
 
-from codon_census import first_error, modules, stage
+from codon_census import first_error, modules
+from codon_cones import stage_cones
+from codon_values import Package, UnwritableError, Writer
 from mikemol.procrun.proc import capture
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -48,35 +52,20 @@ ESCAPED = "refused before, and no call can be written for it now: it stays liste
 WORKERS = 2
 # a program calls its functions only when given more words than this, and nobody runs it at all
 NEVER = 9
-SCALARS = {
-    "str": '"a"',
-    "int": "1",
-    "float": "1.0",
-    "bool": "True",
-    "Path": 'Path("x")',
-}
-# nemik.num's Codon side is num.codon, whose integers are Num (nemik:W2803)
-NUMS = {**SCALARS, "int": "Num(1)"}
-OPEN = {"list": "[", "set": "{", "dict": "{", "tuple": "("}
-CLOSE = {"list": "]", "set": "}", "dict": "}", "tuple": ",)"}
 
 Build = Callable[[Path, Path], tuple[int, str]]
 Runs = dict[str, dict[str, str]]
 
 
-class UnwritableError(Exception):
-    """No literal of a type can be written; the message is the type."""
-
-    def __init__(self, message: str) -> None:
-        """Hold the type as the source spells it."""
-        super().__init__(message)
-
-
 class Plan(NamedTuple):
-    """What can be called, {module: {function: arguments}}, and what cannot, {.. : why}."""
+    """What can be called, {module: {function: arguments}}, and what cannot, {.. : why}.
+
+    `imports` is the line that imports each class the arguments build, by the name they use.
+    """
 
     calls: Runs
     unmeasured: Runs
+    imports: dict[str, str]
 
 
 class Counts(NamedTuple):
@@ -85,66 +74,6 @@ class Counts(NamedTuple):
     accepted: int
     refused: int
     unmeasured: int
-
-
-def literal(kind: ast.expr, scalars: dict[str, str]) -> str:
-    """Write a value of an annotated type.
-
-    Args:
-        kind: The annotation.
-        scalars: The literal of each plain type.
-
-    Returns:
-        The literal's source.
-
-    Raises:
-        UnwritableError: the type is not a scalar here, nor a list, set, dict or tuple of them.
-
-    """
-    if isinstance(kind, ast.Name) and kind.id in scalars:
-        return scalars[kind.id]
-    if not (isinstance(kind, ast.Subscript) and isinstance(kind.value, ast.Name)):
-        raise UnwritableError(ast.unparse(kind))
-    outer = kind.value.id
-    if outer not in OPEN:
-        raise UnwritableError(ast.unparse(kind))
-    inner = kind.slice.elts if isinstance(kind.slice, ast.Tuple) else [kind.slice]
-    joint = ": " if outer == "dict" else ", "
-    return OPEN[outer] + joint.join(literal(i, scalars) for i in inner) + CLOSE[outer]
-
-
-def arguments(function: ast.FunctionDef, scalars: dict[str, str]) -> str:
-    """Write the arguments a call needs: one for each parameter with no default.
-
-    Args:
-        function: The function.
-        scalars: The literal of each plain type.
-
-    Returns:
-        The arguments' source, joined.
-
-    Raises:
-        UnwritableError: a parameter's type has no literal, or the function is generic.
-
-    """
-    if function.type_params:
-        msg = "a generic function"
-        raise UnwritableError(msg)
-    given = function.args
-    needed = given.args[: len(given.args) - len(given.defaults)]
-    named = [
-        arg
-        for arg, default in zip(given.kwonlyargs, given.kw_defaults, strict=True)
-        if default is None
-    ]
-    words: list[str] = []
-    for arg in [*needed, *named]:
-        if arg.annotation is None:
-            msg = f"{arg.arg} has no annotation"
-            raise UnwritableError(msg)
-        prefix = f"{arg.arg}=" if arg in named else ""
-        words.append(prefix + literal(arg.annotation, scalars))
-    return ", ".join(words)
 
 
 def plan(src: Path, names: list[str]) -> Plan:
@@ -158,60 +87,77 @@ def plan(src: Path, names: list[str]) -> Plan:
         The calls, and the functions no call can be written for.
 
     """
+    writer = Writer(Package(src))
     calls: Runs = {name: {} for name in names}
     unmeasured: Runs = {name: {} for name in names}
     for name in names:
         path = src / "nemik" / (name.replace(".", "/") + ".py")
-        scalars = NUMS if path.with_suffix(".codon").exists() else SCALARS
         for node in ast.parse(path.read_text(encoding="utf-8")).body:
             if isinstance(node, ast.FunctionDef) and not node.name.startswith("_"):
                 try:
-                    calls[name][node.name] = arguments(node, scalars)
+                    calls[name][node.name] = writer.arguments(node, name)
                 except UnwritableError as why:
                     unmeasured[name][node.name] = str(why)
-    return Plan(calls, unmeasured)
+    return Plan(calls, unmeasured, writer.imports)
 
 
-def program(module: str, calls: dict[str, str]) -> str:
+def _built(calls: dict[str, str]) -> list[str]:
+    """Name what the arguments of some calls construct.
+
+    Returns:
+        The names, sorted, each once.
+
+    """
+    return sorted(
+        {
+            node.func.id
+            for words in calls.values()
+            for node in ast.walk(ast.parse(f"f({words})"))
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
+        }
+    )
+
+
+def program(module: str, calls: dict[str, str], imports: dict[str, str]) -> str:
     """Write a program that calls functions of one module, to be compiled and not run.
 
     Args:
         module: The module, by dotted name.
         calls: The arguments of each call, by function.
+        imports: The line that imports each class, by the name the arguments use (Plan.imports).
 
     Returns:
-        The program's source.
+        The program's source. It imports the classes its own calls build, and no others: the
+        target that compiles it holds the files of its module's cone alone.
 
     """
-    wanted = sorted(calls)
-    if any("Num(" in words for words in calls.values()):
-        wanted.append("Num")
+    known = {"Num": "from nemik.num import Num", **imports}
     lines = [
         "import sys",
         "from pathlib import Path",
-        *[f"from nemik.{module} import {name}" for name in wanted],
+        *[f"from nemik.{module} import {name}" for name in sorted(calls)],
+        *[known[name] for name in _built(calls) if name in known],
         f"if len(sys.argv) > {NEVER}:",
         *[f"    {name}({words})" for name, words in sorted(calls.items())],
     ]
     return "\n".join(lines) + "\n"
 
 
-def compiles(build: Build, tree: Path, module: str, calls: dict[str, str]) -> str:
+def compiles(build: Build, tree: Path, stem: str, text: str) -> str:
     """Compile one program over a staged tree.
 
     Args:
         build: Runs the compiler on a program, writing to an output path.
         tree: The staged tree (codon_census.stage, stripped).
-        module: The module, by dotted name.
-        calls: The arguments of each call, by function.
+        stem: The program's name in the tree.
+        text: Its source.
 
     Returns:
         "" when it compiles, otherwise Codon's first error.
 
     """
-    stem = "_".join(["call", *module.split("."), *(calls if len(calls) == 1 else ())])
     path = tree / f"{stem}.py"
-    path.write_text(program(module, calls), encoding="utf-8")
+    path.write_text(text, encoding="utf-8")
     out = tree / stem
     status, stderr = build(path, out)
     out.unlink(missing_ok=True)
@@ -219,10 +165,13 @@ def compiles(build: Build, tree: Path, module: str, calls: dict[str, str]) -> st
 
 
 def measure(src: Path, tree: Path, build: Build, planned: Plan) -> Runs:
-    """Probe every callable function of a plan, one program each.
+    """Probe every callable function of a plan, one program each, as its module's target does.
+
+    Each is compiled over the files of its module's cone alone (nemik:W3241): over the whole
+    package a function whose cone lacks a file is accepted here and refused by the target.
 
     Args:
-        src: The directory holding the nemik package.
+        src: The directory holding the nemik package, `src` of the repository.
         tree: An empty scratch directory.
         build: Runs the compiler on a program, writing to an output path.
         planned: The plan of the package.
@@ -231,7 +180,7 @@ def measure(src: Path, tree: Path, build: Build, planned: Plan) -> Runs:
         The refused functions, each with its first error.
 
     """
-    stage(src, tree, strip=True)
+    staged = stage_cones(src.parent, list(planned.calls), tree)
     jobs = [
         (module, name, words)
         for module, calls in planned.calls.items()
@@ -240,7 +189,9 @@ def measure(src: Path, tree: Path, build: Build, planned: Plan) -> Runs:
 
     def probe(job: tuple[str, str, str]) -> str:
         module, name, words = job
-        return compiles(build, tree, module, {name: words})
+        stem = "_".join(["call", *module.split("."), name])
+        text = program(module, {name: words}, planned.imports)
+        return compiles(build, staged[module], stem, text)
 
     out: Runs = {}
     with ThreadPoolExecutor(max_workers=WORKERS) as pool:

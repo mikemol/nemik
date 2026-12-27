@@ -20,6 +20,13 @@
    "new": 9,
    "reason": "birth of the retro sustain baseline (nemik W2514): the retros with no sustain (nemik:RetroSustainShape, gate G6), counted debt that only shrinks and is paid down by superseding each retro with a real sustain section (nemik:W2529 reads the writer's supersedes). The operator's words (host line 225627, uuid b8699232) were 'Create the baseline at the measured 268... this is fine for now. But there needs to be a concerted effort to pay down the debt'. OUR CORRECTION, not the operator's: the 268 was mis-measured, because nemik.retroingest read a retro's sustain only as a list of texts and the writer's schema also accepts one text (262 of the 268 carried a text sustain: github 229, aeternum 28, rosettapkg 4, nemik 1). The baseline is born at the count measured at the land with the corrected reader, NINE retros of two kinds. (1) SIX were thin when the 268 was measured: github R242 and R244, luthen-observability R5 to R8 (each confirmed to carry no sustain by its repo's own --retros). (2) THREE, github R253, R254 and R255, were written AFTER the warrant, while RetroSustainShape still read Info; they are the host's cold-review retros, and the host's briefs caused them (a stale retro skeleton, since fixed). Nine is below the 268 of the warrant, a fall the ratchet allows, and it is the seed, not a later rise; after this land the shape is a Violation, so nothing more can join (tests/test_retro_sustain_baseline pins the file to a subset of these nine: it may only shrink). Supersession of each is open on github:W158 and luthen-observability",
    "warrant": "695f3e0a-d36f-4080-9c67-7548978cd99e:225627"
+  },
+  {
+   "ratchet": "codon-runs.json",
+   "old": 0,
+   "new": 65,
+   "reason": "birth of the ratchet over codon-runs.json (nemik W3179): the public functions of nemik that the pinned Codon refuses once they are called, a class of debt that nothing counted. The operator's words (host line 632438, uuid 5b649c25): 'New classes of debt start at their current count, and then count down. New files start at zero.' 65 is our measurement of that count and not a number the operator chose: 58 were listed, and the calls that nemik W3241 taught the tool to write found 7 more. 48 public functions still cannot be called by it, so what Codon says of them is not known. From here a module leaves codon-baseline.json only with as many refusals mended as its functions bring",
+   "warrant": "695f3e0a-d36f-4080-9c67-7548978cd99e:632438"
   }
  ]
 }

@@ -70,6 +70,14 @@ CODON_CONES = {
         "src/nemik/pacepublish.py",
         "src/nemik/rebaselines.py",
     ],
+    "cardweather": [
+        "src/nemik/__init__.py",
+        "src/nemik/cardweather.py",
+    ],
+    "climate": [
+        "src/nemik/__init__.py",
+        "src/nemik/climate.py",
+    ],
     "collapse": [
         "src/nemik/__init__.py",
         "src/nemik/collapse.py",
@@ -79,6 +87,15 @@ CODON_CONES = {
         "src/nemik/commitmentpace.py",
         "src/nemik/ratchetpace.py",
         "src/nemik/tracker.py",
+    ],
+    "cones": [
+        "src/nemik/__init__.py",
+        "src/nemik/_typing.py",
+        "src/nemik/cones.py",
+    ],
+    "connectors": [
+        "src/nemik/__init__.py",
+        "src/nemik/connectors.py",
     ],
     "core.chains": [
         "src/nemik/__init__.py",
@@ -107,6 +124,10 @@ CODON_CONES = {
     "drift": [
         "src/nemik/__init__.py",
         "src/nemik/drift.py",
+    ],
+    "edgeletters": [
+        "src/nemik/__init__.py",
+        "src/nemik/edgeletters.py",
     ],
     "editverbs": [
         "src/nemik/__init__.py",
@@ -260,6 +281,12 @@ CODON_CONES = {
         "src/nemik/jsonparse.py",
         "src/nemik/marks.py",
     ],
+    "mirrorreq": [
+        "src/nemik/__init__.py",
+        "src/nemik/mirror.py",
+        "src/nemik/mirrorreq.py",
+        "src/nemik/tracker.py",
+    ],
     "netforecast": [
         "src/nemik/__init__.py",
         "src/nemik/netforecast.py",
@@ -348,6 +375,12 @@ CODON_CONES = {
         "src/nemik/tomlreader.py",
         "src/nemik/tomlview.py",
     ],
+    "pollevents": [
+        "src/nemik/__init__.py",
+        "src/nemik/events.py",
+        "src/nemik/pollevents.py",
+        "src/nemik/tracker.py",
+    ],
     "preview": [
         "src/nemik/__init__.py",
         "src/nemik/preview.py",
@@ -375,6 +408,10 @@ CODON_CONES = {
         "src/nemik/__init__.py",
         "src/nemik/readstrace.py",
     ],
+    "rebaselines": [
+        "src/nemik/__init__.py",
+        "src/nemik/rebaselines.py",
+    ],
     "replica": [
         "src/nemik/__init__.py",
         "src/nemik/replica.py",
@@ -391,6 +428,13 @@ CODON_CONES = {
     "retrolayers": [
         "src/nemik/__init__.py",
         "src/nemik/retrolayers.py",
+    ],
+    "retroreport": [
+        "src/nemik/__init__.py",
+        "src/nemik/retroingest.py",
+        "src/nemik/retrolayers.py",
+        "src/nemik/retroreport.py",
+        "src/nemik/tomlview.py",
     ],
     "retrostub": [
         "src/nemik/__init__.py",
@@ -475,6 +519,12 @@ CODON_CONES = {
         "src/nemik/__init__.py",
         "src/nemik/stale.py",
     ],
+    "supports": [
+        "src/nemik/__init__.py",
+        "src/nemik/_typing.py",
+        "src/nemik/cards.py",
+        "src/nemik/supports.py",
+    ],
     "tiers": [
         "src/nemik/__init__.py",
         "src/nemik/tiers.py",
@@ -499,6 +549,10 @@ CODON_CONES = {
         "src/nemik/otlpshapes.py",
         "src/nemik/otlpwire.py",
         "src/nemik/waitlog.py",
+    ],
+    "waitseries": [
+        "src/nemik/__init__.py",
+        "src/nemik/waitseries.py",
     ],
     "waitslo": [
         "src/nemik/__init__.py",

@@ -10,7 +10,8 @@ from pathlib import Path
 
 import pytest
 from codon_compile import main as compile_one
-from codon_programs import CONES_FILE, accepted, cones, main, render
+from codon_cones import cones
+from codon_programs import CONES_FILE, accepted, main, render
 
 ROOT = Path(__file__).resolve().parents[1]
 LOW = "def low(a: str) -> str:\n    return a\n"

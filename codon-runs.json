@@ -6,7 +6,8 @@
   "ask_category": "Assert failed:\tnot calling function [cardflags.py:174:40]\nExpression:\tft\nSource:\t\t/github/workspace/codon/parser/visitors/translate/translate.cpp:340"
  },
  "cones": {
-  "load": "'JSON' does not match expected type 'object'"
+  "load": "'JSON' does not match expected type 'object'",
+  "parallel": "'strict' is an invalid keyword argument for zip()"
  },
  "endpointurl": {
   "base_url": "expected type expression"
@@ -33,6 +34,11 @@
   "floor_asks": "'str' does not match expected type 'Optional[str]'",
   "unresolved": "'str' does not match expected type 'Optional[str]'"
  },
+ "issues": {
+  "plan_text": "'List[str]' does not match expected type 'str'",
+  "to_issues": "'List[str]' does not match expected type 'str'",
+  "write": "'List[str]' does not match expected type 'str'"
+ },
  "letters": {
   "alert_closed": "'str' does not match expected type 'Optional[str]'",
   "alert_key": "'str' does not match expected type 'Optional[str]'",
@@ -42,8 +48,10 @@
   "report": "'str' does not match expected type 'Optional[str]'"
  },
  "luthenseries": {
+  "board": "cannot typecheck 'self'",
   "load": "'object' does not match expected type 'JSON'",
-  "parse": "'object' does not match expected type 'JSON'"
+  "parse": "'object' does not match expected type 'JSON'",
+  "stranded": "cannot typecheck 'self'"
  },
  "pacecli": {
   "behind_files": "expected type expression",
@@ -80,16 +88,14 @@
  "roundof": {
   "supply": "'List[str]' does not match expected type 'Set[str]'"
  },
- "shapedepth": {
-  "depth": "no function 'OrderedDict.get' with arguments (OrderedDict[str,Set[str]], str, Tuple)",
-  "query_depth": "no function 'OrderedDict.get' with arguments (OrderedDict[str,Set[str]], str, Tuple)",
-  "radius": "no function 'OrderedDict.get' with arguments (OrderedDict[str,Set[str]], str, Tuple)"
- },
  "snaplink": {
   "link_unchanged": "'Path' does not match expected type 'str'"
  },
  "tomlreader": {
   "loads": "__init__() missing 1 required positional argument: 'func'"
+ },
+ "tracker": {
+  "row_of": "'List[str]' does not match expected type 'str'"
  },
  "waitlog": {
   "logs_url": "expected type expression"
