@@ -76,8 +76,11 @@ If you already write your own paths-forward-shaped file with your own tooling:
    ledger is append-only. Route every new line through `$PF --ledger` from here on.
 2. Compare your `blocked_on`/`enables` vocabulary against §4.4 above before writing
    a migration plan, rather than guessing at nemik's shapes from the SHACL file.
-3. Check your result with `~/github/nemik/.venv/bin/nemik-check --root ~/github`
-   and `nemik-metrics` (adoption state, ledger-unparsed count).
+3. Check your result with
+   `~/.local/share/luthen-tools/live/nemik/bin/nemik-check --root ~/github`
+   and `nemik-metrics` (adoption state, ledger-unparsed count). That is luthen's pinned
+   install of nemik. nemik's own checkout has a `.venv` too, whose modules are links to
+   that checkout's files, so it runs whatever those are at the moment.
 
 ## 5. Known gaps in the writer (cite these, don't route around them)
 
