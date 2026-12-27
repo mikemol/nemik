@@ -19,8 +19,10 @@ A test is picked when it changed; when it uses a changed name; when it runs a co
 one (pyproject.toml's scripts) or starts a module that has one; or when it writes the name of a
 changed data file or tool. tests/conftest.py is part of every test, so a change that reaches it
 picks them all. A changed class of src/nemik changes its whole module (nemik:W3184): a test can be
-handed an object of it and name neither the class nor what made the object. NOT SEEN: such a test
-when it names nothing else of that module either, nor anything that uses it.
+handed an object of it and name neither the class nor what made the object. A change of a file that
+sets up every bazel run picks them all (nemik:W3216). NOT SEEN: a test that is handed
+such an object and names nothing else of that module, nor anything that uses it; and how a changed
+BUILD.bazel runs a test that does not write its name.
 
     python3 tools/affected_tests.py BASE [REF]     print the names, each with the change it follows
 """
@@ -42,6 +44,18 @@ PACKAGE = "src/nemik/"
 TREES = ("tools/", "checks/", "tests/")
 CONFTEST = "tests/conftest.py"
 PYPROJECT = "pyproject.toml"
+# nemik:W3216: what bazel, its rules or its locked packages are, for every test there is
+SETTINGS = {
+    ".bazelignore",
+    ".bazelrc",
+    ".bazelversion",
+    "MODULE.bazel",
+    "MODULE.bazel.lock",
+    "uv.lock",
+}
+# The one *.bzl that is not of them: the names of the test files. A line of it is a target of its
+# own and changes no other, and every stack that adds a test changes it
+NAMES = "bazel/nemik_tests.bzl"
 ANY = ""  # the name of a use that could be of anything in the module
 
 
@@ -78,6 +92,22 @@ class Hint(NamedTuple):
 
     text: re.Pattern[str]
     why: str
+
+
+def sets_up_every_run(path: str) -> bool:
+    """Tell a file that every bazel run is set up from.
+
+    Args:
+        path: The file, from the root of the repository.
+
+    Returns:
+        Whether it is one of SETTINGS, a patch of a rule set, or a file of rules (*.bzl, by its
+        shape, so that a new one counts) other than the list of the tests.
+
+    """
+    if path in SETTINGS or path.startswith("patches/"):
+        return True
+    return path.endswith(".bzl") and path != NAMES
 
 
 def module_of(path: str) -> str:
@@ -388,10 +418,11 @@ def affected(
             whys += [hint.why for hint in starts if hint.text.search(held)]
             if whys:
                 out[path] = whys[0]
-    if CONFTEST in out:
-        for path in now:
-            if path.startswith("tests/test_"):
-                out.setdefault(path, out[CONFTEST])
+    whole = [out[CONFTEST]] if CONFTEST in out else []
+    whole += [path for path in changed if sets_up_every_run(path)]
+    for path in now:
+        if whole and path.startswith("tests/test_"):
+            out.setdefault(path, whole[0])
     return out
 
 
@@ -458,6 +489,8 @@ def main(argv: list[str] | None = None) -> int:
         sys.stderr.write(
             f"every test: {CONFTEST} is part of each, and {found[CONFTEST]} reaches it\n"
         )
+    for path in filter(sets_up_every_run, changed):
+        sys.stderr.write(f"every test: {path} sets up each bazel run\n")
     for path, why in sorted(found.items()):
         if path.startswith("tests/test_"):
             name = path.removeprefix("tests/").removesuffix(".py")

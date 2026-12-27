@@ -185,6 +185,40 @@ def test_a_change_that_reaches_the_conftest_picks_every_test() -> None:
 
 
 @pytest.mark.parametrize(
+    "path",
+    [
+        ".bazelignore",
+        ".bazelrc",
+        ".bazelversion",
+        "MODULE.bazel",
+        "MODULE.bazel.lock",
+        "bazel/nemik_src.bzl",
+        "patches/a-rule-set.patch",
+        "some/new/rules.bzl",
+        "uv.lock",
+    ],
+)
+def test_a_file_that_sets_up_every_run_picks_every_test(path: str) -> None:
+    """nemik:W3216: for .bazelrc it picked 158 of 645, the ones that wrote a changed name.
+
+    A file of rules is known by its shape, so one that no list names picks them all too.
+    """
+    tests = {"test_one": "X = 1\n", "test_two": f'Y = "{path}"\n', "helper": "Z = 3\n"}
+    found = _picked({path: ""}, tests)
+    assert found == {"test_one.py": path, "test_two.py": path}
+
+
+@pytest.mark.parametrize(
+    "path", ["docs/uv.lock", "bazel/nemik_tests.bzl", "BUILD.bazel", "docs/a.patch"]
+)
+def test_a_file_that_does_not_picks_the_tests_that_name_it(path: str) -> None:
+    """The list of the tests grows with each new one, and a line of it changes no other."""
+    name = path.rpartition("/")[2]
+    tests = {"test_one": "X = 1\n", "test_two": f'Y = "{name}"\n'}
+    assert _picked({path: ""}, tests) == {"test_two.py": path}
+
+
+@pytest.mark.parametrize(
     "call",
     [
         "importlib.import_module(name)",
