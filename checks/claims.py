@@ -369,10 +369,12 @@ def hub_modules_depend_on_everything_below() -> None:
     # nemik:W3204: metrics counts the cards behind a declared goal's findings through supports too,
     # over index's plain cards, and reads which goals from the packaged TOML: packaged, tomlreader
     # and tomlview, leaves all three.
+    # nemik:W2796: metrics counts a repo's undeclared waits through cardflags, a leaf over cites.
     expected = {
         "metrics": lower
         | {
             "_typing",
+            "cardflags",
             "index",
             "packaged",
             "supports",

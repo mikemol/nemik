@@ -49,6 +49,10 @@
                                              card's repo, state open or done (W3204)
     nemik_finding_goal_unresolved{goal}      1 for a declared goal that is no card read, so its
                                              panel is empty for a reason; else 0
+    nemik_block_undeclared{repo}             waits of the repo's blocked cards on its own open cards
+                                             that do not list them in enables: common, no fault
+    nemik_block_undeclared_widest{repo}      the most of those on one blocker: high after a sweep
+                                             that parks a queue behind a card (W2796)
 
 Pushing is not nemik's job: luthen hosts the push path, which admits metric names only when
 its policy entails them. This command prints, and the host decides what to import.
@@ -79,6 +83,7 @@ from nemik.adapter import (
     reference_uri,
 )
 from nemik.blocks import inbound, operator_asks, ref, with_salience
+from nemik.cardflags import undeclared_waits
 from nemik.check import Finding, ready_neither, survey
 from nemik.flags import command_line, parse_flags
 from nemik.health import STATUSES, health, thresholds
@@ -291,6 +296,12 @@ HELP = {
     "nemik_open_leaf_age_seconds": "Age of the open leaves from issued_at, by quantile.",
     "nemik_blocks_inbound": "Open waypoints elsewhere waiting on this repo, claimed or not.",
     "nemik_waiting_on": "Open waypoints elsewhere waiting on this repo, by its liveness.",
+    "nemik_block_undeclared": (
+        "Waits of the repo's blocked cards on its own open cards with no enables edge back."
+    ),
+    "nemik_block_undeclared_widest": (
+        "The most of the repo's undeclared waits that are on one blocker."
+    ),
     "nemik_pathsforward_adoption": "1 per repo naming how its queue writer is installed.",
     "nemik_realizability_waypoints": "Live waypoints per realizability coordinate.",
     "nemik_realizability_unjudged": "1 for a repo whose queue could not be judged.",
@@ -1223,6 +1234,36 @@ def waiting_lines(root: Path, merged: Graph) -> list[str]:
     return out
 
 
+def undeclared_lines(g: Graph) -> list[str]:
+    """nemik:W2796: per repo, its waits on its own cards that the blocker does not declare.
+
+    Args:
+        g: The merged queue graph, annotated.
+
+    Returns:
+        Two gauges, zeros too: how many such waits there are, and the most of them on one blocker.
+        Only blocked cards and open blockers count: a finished blocker has a finding of its own.
+
+    """
+    plain = cards(g)
+    still = {cite for cite, card in plain.items() if not card.done}
+    rows = [
+        (card.cite, [b for b in card.waits_for if b in still], card.enabled_by)
+        for card in plain.values()
+        if card.state == "blocked"
+    ]
+    on = Counter(blocker for _, blocker in undeclared_waits(rows))
+    repos = sorted({card.repo for card in plain.values()})
+    held = {repo: [n for b, n in on.items() if plain[b].repo == repo] for repo in repos}
+    out = ["# TYPE nemik_block_undeclared gauge"]
+    out += [f"nemik_block_undeclared{label(repo=r)} {sum(held[r])}" for r in repos]
+    out.append("# TYPE nemik_block_undeclared_widest gauge")
+    for repo in repos:
+        most = max(held[repo], default=0)
+        out.append(f"nemik_block_undeclared_widest{label(repo=repo)} {most}")
+    return out
+
+
 def spool_lines(spool: Path) -> list[str]:
     """Count the prompts and turns the global hook recorded, by repo.
 
@@ -1329,6 +1370,10 @@ def main(argv: list[str] | None = None) -> None:
         (("nemik_blocks_inbound",), lambda: inbound_lines(merged)),
         (("nemik_pathsforward_adoption",), lambda: adoption_lines(merged)),
         (("nemik_waiting_on",), lambda: waiting_lines(args.root, merged)),
+        (
+            ("nemik_block_undeclared", "nemik_block_undeclared_widest"),
+            lambda: undeclared_lines(merged),
+        ),
         (
             ("nemik_operator_salience", "nemik_operator_asks"),
             lambda: operator_lines(merged),

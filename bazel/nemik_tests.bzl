@@ -584,6 +584,7 @@ TESTS_PY = [
     "tests/test_umbrella_block.py",
     "tests/test_umbrella_complete.py",
     "tests/test_umbrella_descent.py",
+    "tests/test_undeclared_waits.py",
     "tests/test_unmanifested_mark.py",
     "tests/test_venv_current.py",
     "tests/test_verify.py",

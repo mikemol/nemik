@@ -243,6 +243,29 @@ def unclaimed_blocks(
     return [(card, blocker) for card, blocker, claims in rows if not claims]
 
 
+def undeclared_waits(
+    rows: list[tuple[str, list[str], list[str]]],
+) -> list[tuple[str, str]]:
+    """List the waits inside one repo that the blocker does not declare (nemik:W2796).
+
+    A wait with no matching edge is common and no fault. Many of them on one blocker are what a
+    sweep leaves that parks a queue behind a card.
+
+    Args:
+        rows: For each waiting card its cite, the cards it waits for and those that enable it.
+
+    Returns:
+        (waiting card, blocker) for each blocker of the card's own repo that does not enable it.
+
+    """
+    return [
+        (card, blocker)
+        for card, waits, enablers in rows
+        for blocker in waits
+        if _repo(blocker) == _repo(card) and blocker not in enablers
+    ]
+
+
 def ready_behind_open(
     enablers: dict[str, list[str]], ready: set[str], open_cards: set[str]
 ) -> dict[str, list[str]]:
