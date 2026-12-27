@@ -12,8 +12,6 @@
  },
  "blocks": {
   "bare '*,' keyword-only marker": "reached",
-  "class decorator with arguments": "reached",
-  "dataclasses.dataclass": "reached",
   "hashlib": "reached",
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
@@ -23,8 +21,6 @@
  "blocks_cli": {
   "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
-  "class decorator with arguments": "reached",
-  "dataclasses.dataclass": "reached",
   "datetime": "reached",
   "dateutil": "reached",
   "hashlib": "reached",
@@ -44,8 +40,6 @@
  "calendars": {
   "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
-  "class decorator with arguments": "reached",
-  "dataclasses.dataclass": "reached",
   "datetime": "reached",
   "dateutil": "reached",
   "hashlib": "reached",
@@ -59,8 +53,6 @@
  "calwrite": {
   "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
-  "class decorator with arguments": "reached",
-  "dataclasses.dataclass": "reached",
   "datetime": "reached",
   "dateutil": "reached",
   "hashlib": "reached",
@@ -80,8 +72,6 @@
  "check": {
   "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
-  "class decorator with arguments": "reached",
-  "dataclasses.dataclass": "reached",
   "datetime": "reached",
   "dateutil": "reached",
   "hashlib": "reached",
@@ -95,8 +85,6 @@
  "critical": {
   "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
-  "class decorator with arguments": "reached",
-  "dataclasses.dataclass": "reached",
   "hashlib": "reached",
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
@@ -114,8 +102,6 @@
  "forecast": {
   "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
-  "class decorator with arguments": "reached",
-  "dataclasses.dataclass": "reached",
   "datetime": "reached",
   "dateutil": "reached",
   "hashlib": "reached",
@@ -128,8 +114,6 @@
  },
  "health": {
   "bare '*,' keyword-only marker": "reached",
-  "class decorator with arguments": "reached",
-  "dataclasses.dataclass": "reached",
   "hashlib": "reached",
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
@@ -139,8 +123,6 @@
  "history": {
   "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
-  "class decorator with arguments": "reached",
-  "dataclasses.dataclass": "reached",
   "datetime": "reached",
   "dateutil": "reached",
   "hashlib": "reached",
@@ -188,8 +170,6 @@
  "metrics": {
   "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
-  "class decorator with arguments": "reached",
-  "dataclasses.dataclass": "reached",
   "datetime": "reached",
   "dateutil": "reached",
   "hashlib": "reached",
@@ -221,8 +201,6 @@
  "overlaps": {
   "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
-  "class decorator with arguments": "reached",
-  "dataclasses.dataclass": "reached",
   "datetime": "reached",
   "dateutil": "reached",
   "hashlib": "reached",
@@ -236,8 +214,6 @@
  "pacing": {
   "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
-  "class decorator with arguments": "reached",
-  "dataclasses.dataclass": "reached",
   "datetime": "reached",
   "dateutil": "reached",
   "hashlib": "reached",
@@ -270,8 +246,6 @@
  "queuerows": {
   "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
-  "class decorator with arguments": "reached",
-  "dataclasses.dataclass": "reached",
   "datetime": "reached",
   "dateutil": "reached",
   "hashlib": "reached",
@@ -285,8 +259,6 @@
  "rank": {
   "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
-  "class decorator with arguments": "reached",
-  "dataclasses.dataclass": "reached",
   "datetime": "reached",
   "dateutil": "reached",
   "hashlib": "reached",
@@ -317,23 +289,17 @@
  },
  "salience": {
   "bare '*,' keyword-only marker": "reached",
-  "class decorator with arguments": "reached",
-  "dataclasses.dataclass": "reached",
   "hashlib": "reached",
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
   "rdflib": "reached"
  },
  "score": {
-  "class decorator with arguments": "reached",
-  "dataclasses.dataclass": "reached",
   "mikemol.* (third-party)": "reached"
  },
  "serve": {
   "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
-  "class decorator with arguments": "reached",
-  "dataclasses.dataclass": "reached",
   "datetime": "reached",
   "dateutil": "reached",
   "hashlib": "reached",
@@ -368,8 +334,6 @@
  "stackable_cli": {
   "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
-  "class decorator with arguments": "reached",
-  "dataclasses.dataclass": "reached",
   "datetime": "reached",
   "dateutil": "reached",
   "hashlib": "reached",
@@ -383,8 +347,6 @@
  },
  "stalled": {
   "bare '*,' keyword-only marker": "reached",
-  "class decorator with arguments": "reached",
-  "dataclasses.dataclass": "reached",
   "hashlib": "reached",
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
@@ -394,8 +356,6 @@
  "starved": {
   "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
-  "class decorator with arguments": "reached",
-  "dataclasses.dataclass": "reached",
   "datetime": "reached",
   "dateutil": "reached",
   "hashlib": "reached",
@@ -419,8 +379,6 @@
  "vtodo": {
   "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
-  "class decorator with arguments": "reached",
-  "dataclasses.dataclass": "reached",
   "datetime": "reached",
   "dateutil": "reached",
   "hashlib": "reached",
@@ -434,8 +392,6 @@
  "waitemit": {
   "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
-  "class decorator with arguments": "reached",
-  "dataclasses.dataclass": "reached",
   "datetime": "reached",
   "dateutil": "reached",
   "hashlib": "reached",
@@ -449,8 +405,6 @@
  "waitrows": {
   "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
-  "class decorator with arguments": "reached",
-  "dataclasses.dataclass": "reached",
   "datetime": "reached",
   "dateutil": "reached",
   "hashlib": "reached",
@@ -463,8 +417,6 @@
  },
  "wake": {
   "bare '*,' keyword-only marker": "reached",
-  "class decorator with arguments": "reached",
-  "dataclasses.dataclass": "reached",
   "datetime": "reached",
   "dateutil": "reached",
   "hashlib": "reached",
@@ -475,8 +427,6 @@
  },
  "warrantdebt": {
   "bare '*,' keyword-only marker": "reached",
-  "class decorator with arguments": "reached",
-  "dataclasses.dataclass": "reached",
   "hashlib": "reached",
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",

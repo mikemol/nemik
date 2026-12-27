@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 import pytest
 
 from nemik.adapter import NEMIK, queue_graph, waypoint_uri
-from nemik.score import band, load_bands, load_guarantees, tagged_band
+from nemik.score import Weights, band, load_bands, load_guarantees, tagged_band
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -18,6 +18,38 @@ V = "WV:1/R:{R}/E:{E}/C:{C}/I:{I}/A:{A}/X:N/S:{S}/F:K/W:N"
 
 
 METRICS = {"R": "L", "E": "N", "C": "N", "I": "N", "A": "N", "S": "U"}
+
+
+def test_weights_are_the_same_key_when_every_number_is_the_same() -> None:
+    """nemik:W3209: equality and hash are written out, where dataclass made them before."""
+    memo = {Weights(1, 2, 8, 15): "kept"}
+    assert memo.get(Weights(1, 2, 8, 15)) == "kept"
+    others = [
+        Weights(3, 2, 8, 15),
+        Weights(1, 3, 8, 15),
+        Weights(1, 2, 3, 15),
+        Weights(1, 2, 8),
+    ]
+    assert [w for w in others if w in memo] == []
+    # the lookup compares only when the hashes meet, so the comparison is asked for itself too
+    assert [w for w in others if w == Weights(1, 2, 8, 15)] == []
+
+
+def test_each_copy_of_the_bands_sets_its_part_and_leaves_the_rest() -> None:
+    """The bands handed in are not changed, and a copy keeps what an earlier copy had set."""
+    before = load_bands()
+    chain = (("a:W1", ("a:W2",)),)
+    watched = B.watching(frozenset({"file:x"}))
+    chained = watched.chained(chain)
+    tagged = chained.tagged((("high", "t"),), ("high",))
+    assert (tagged.behind, tagged.chain) == (frozenset({"file:x"}), chain)
+    assert (tagged.tags, tagged.gate) == ((("high", "t"),), ("high",))
+    assert (chained.tags, chained.gate) == (B.tags, B.gate)
+    assert (tagged.order, tagged.rules) == (B.order, B.rules)
+    assert (tagged.unscored, tagged.unmatched) == (B.unscored, B.unmatched)
+    assert before == B
+    unlike = [B.watching(frozenset({"file:x"})), B.chained(chain), B.tagged((), ())]
+    assert [bands for bands in unlike if bands == B] == []
 
 
 def vec(**given: str) -> str:

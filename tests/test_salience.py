@@ -179,6 +179,8 @@ def test_an_ask_shows_what_it_needs_and_whom_it_displaces(tmp_path: Path) -> Non
     assert effect.needs == [("a:W2", local)]
     assert effect.displaced == [("a:W1", 1, 2)]
     assert not effect.stranded
+    effect.strand()
+    assert effect.stranded
 
 
 def test_an_ask_outside_the_ranking_is_refused(tmp_path: Path) -> None:

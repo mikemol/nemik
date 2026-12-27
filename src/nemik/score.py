@@ -9,8 +9,6 @@ guarantees `nemik-rank --check` enforces (W133). The vector is parsed only by mt
 
 from __future__ import annotations
 
-from dataclasses import dataclass
-
 from mikemol.pathsforward.model import RefusedError
 from mikemol.pathsforward.vector import parse
 
@@ -31,31 +29,76 @@ def packaged_bands() -> Bands:
         for b in ORDER
     }
     tags = tuple((b, TAG[b]) for b in ORDER if b in TAG)
-    return Bands(
-        tuple(ORDER), rules, UNSCORED, UNMATCHED, frozenset(), tags, tuple(GATE)
-    )
+    return Bands(tuple(ORDER), rules, UNSCORED, UNMATCHED).tagged(tags, tuple(GATE))
 
 
-@dataclass(frozen=True)
 class Bands:
-    """The urgency bands from bands.toml: their order, the rules for each and the two fallbacks."""
+    """The urgency bands from bands.toml: their order, the rules for each and the two fallbacks.
+
+    Read-only once made: `tagged`, `watching` and `chained` each give a copy with their part set.
+    """
 
     order: tuple[str, ...]
     rules: dict[str, tuple[dict[str, frozenset[str]], ...]]
     unscored: str
     unmatched: str
     # the `file:<ratchet>` tags of the ratchets the repo being ranked is behind on (nemik:W993)
-    behind: frozenset[str] = frozenset()
+    behind: frozenset[str]
     # nemik:W2039: (band, touches tag) pairs from bands.toml's [tag] table. A card whose owner
     # tagged it so is in that band (gate-repair and velocity), so no tag name is hard-coded.
-    tags: tuple[tuple[str, str], ...] = ()
+    tags: tuple[tuple[str, str], ...]
     # nemik:W2039: the bands bands.toml's `gate` key makes a strict first tier of a repo's ranking,
     # above band and weight, so within a repo a card in one outranks every other.
-    gate: tuple[str, ...] = ()
+    gate: tuple[str, ...]
     # nemik:W2212: each open card a gate-repair card waits on, directly or through other cards, with
     # the gate-repair card(s) it is on the chain of, as (`repo:W<n>`, roots) pairs: a repair that
     # waits behind them cannot land, so they take the gate band, and an audit sees the path.
-    chain: tuple[tuple[str, tuple[str, ...]], ...] = ()
+    chain: tuple[tuple[str, tuple[str, ...]], ...]
+
+    def __init__(
+        self,
+        order: tuple[str, ...],
+        rules: dict[str, tuple[dict[str, frozenset[str]], ...]],
+        unscored: str,
+        unmatched: str,
+    ) -> None:
+        """Hold the order, the rules and the fallbacks, with no tag, gate, ratchet or chain."""
+        self.order = order
+        self.rules = rules
+        self.unscored = unscored
+        self.unmatched = unmatched
+        self.behind = frozenset()
+        self.tags = ()
+        self.gate = ()
+        self.chain = ()
+
+    def __eq__[T](self, other: T) -> bool:
+        """Say whether two sets of bands are the same.
+
+        Returns:
+            True when `other` is a Bands with every field equal.
+
+        """
+        return (
+            isinstance(other, Bands)
+            and self.order == other.order
+            and self.rules == other.rules
+            and self.unscored == other.unscored
+            and self.unmatched == other.unmatched
+            and self.behind == other.behind
+            and self.tags == other.tags
+            and self.gate == other.gate
+            and self.chain == other.chain
+        )
+
+    def __hash__(self) -> int:
+        """Hash the bands' names, which equal bands share.
+
+        Returns:
+            The hash of the order as one string.
+
+        """
+        return hash("|".join(self.order))
 
     def rank(self, band: str) -> int:
         """0 is most urgent.
@@ -66,6 +109,32 @@ class Bands:
         """
         return self.order.index(band)
 
+    def _copy(self) -> Bands:
+        """Copy the bands, for one of the three below to set its part of.
+
+        Returns:
+            Equal bands that are another object.
+
+        """
+        made = Bands(self.order, self.rules, self.unscored, self.unmatched)
+        made.behind = self.behind
+        made.tags = self.tags
+        made.gate = self.gate
+        made.chain = self.chain
+        return made
+
+    def tagged(self, tags: tuple[tuple[str, str], ...], gate: tuple[str, ...]) -> Bands:
+        """Say which bands a tag puts a card in, and which of them are a gate.
+
+        Returns:
+            These bands with the two set.
+
+        """
+        made = self._copy()
+        made.tags = tags
+        made.gate = gate
+        return made
+
     def watching(self, behind: frozenset[str]) -> Bands:
         """Say which ratchets the repo being ranked is behind on.
 
@@ -73,16 +142,9 @@ class Bands:
             These bands with the behind tags set, so a card that pays one down takes velocity.
 
         """
-        return Bands(
-            self.order,
-            self.rules,
-            self.unscored,
-            self.unmatched,
-            behind,
-            self.tags,
-            self.gate,
-            self.chain,
-        )
+        made = self._copy()
+        made.behind = behind
+        return made
 
     def chained(self, chain: tuple[tuple[str, tuple[str, ...]], ...]) -> Bands:
         """Say which cards a gate-repair card waits on (nemik:W2212).
@@ -91,16 +153,9 @@ class Bands:
             These bands with the chain set, so each of those cards takes the gate band.
 
         """
-        return Bands(
-            self.order,
-            self.rules,
-            self.unscored,
-            self.unmatched,
-            self.behind,
-            self.tags,
-            self.gate,
-            chain,
-        )
+        made = self._copy()
+        made.chain = chain
+        return made
 
 
 def _table(value: object) -> dict[str, object]:
@@ -193,15 +248,8 @@ def load_bands(text: str | None = None) -> Bands:
     if outside:
         msg = f"bands.toml: gate names bands {sorted(outside)} that are not in order"
         raise ValueError(msg)
-    return Bands(
-        order,
-        rules,
-        str(d["unscored"]),
-        str(d["unmatched"]),
-        frozenset(),
-        tags,
-        gate,
-    )
+    found = Bands(order, rules, str(d["unscored"]), str(d["unmatched"]))
+    return found.tagged(tags, gate)
 
 
 def band(vector: str | None, bands: Bands) -> tuple[str, str]:
@@ -285,7 +333,6 @@ def _matches(values: dict[str, str], rule: dict[str, frozenset[str]]) -> bool:
     return all(values[m] in allowed for m, allowed in rule.items())
 
 
-@dataclass(frozen=True)
 class Policy:
     """An item class that blocks the ready items sharing a surface with its open members (W133)."""
 
@@ -295,7 +342,20 @@ class Policy:
     # nemik:W138 (luthen's letter, section 3): when set, only dependents carrying one of these
     # touches tags are blocked ("no tenant-facing rollout while a trust-boundary item is open");
     # empty blocks every dependent on a shared surface, as W133 did.
-    only: frozenset[str] = frozenset()
+    only: frozenset[str]
+
+    def __init__(
+        self,
+        name: str,
+        tag: str | None,
+        rules: tuple[dict[str, frozenset[str]], ...],
+        only: frozenset[str] = frozenset(),
+    ) -> None:
+        """Hold the class's name, tag and rules, and the tags it is limited to."""
+        self.name = name
+        self.tag = tag
+        self.rules = rules
+        self.only = only
 
     def blocks(self, touches: set[str]) -> bool:
         """Whether a dependent with these touches is in the class's scope at all.
@@ -324,12 +384,16 @@ class Policy:
         return values is not None and any(_matches(values, r) for r in self.rules)
 
 
-@dataclass(frozen=True)
 class Guarantees:
     """The bands.toml guarantee: the floor band and the policies that block shared surfaces."""
 
     floor: str | None
     policies: tuple[Policy, ...]
+
+    def __init__(self, floor: str | None, policies: tuple[Policy, ...]) -> None:
+        """Hold the floor and the policies."""
+        self.floor = floor
+        self.policies = policies
 
 
 def load_guarantees(text: str | None = None, bands: Bands | None = None) -> Guarantees:
@@ -363,14 +427,49 @@ def load_guarantees(text: str | None = None, bands: Bands | None = None) -> Guar
     return Guarantees(floor, policies)
 
 
-@dataclass(frozen=True)
 class Weights:
-    """The edge weights of rank-weights.toml: one per class of downstream card."""
+    """The edge weights of rank-weights.toml: one per class of downstream card.
+
+    Treat them as read-only: the hash reads every field.
+    """
 
     local: int
     peer: int
     peer_blocked: int
-    operator: int = 0
+    operator: int
+
+    def __init__(
+        self, local: int, peer: int, peer_blocked: int, operator: int = 0
+    ) -> None:
+        """Hold the four weights."""
+        self.local = local
+        self.peer = peer
+        self.peer_blocked = peer_blocked
+        self.operator = operator
+
+    def __eq__[T](self, other: T) -> bool:
+        """Say whether two sets of weights are the same.
+
+        Returns:
+            True when `other` is a Weights with the same four numbers.
+
+        """
+        return (
+            isinstance(other, Weights)
+            and self.local == other.local
+            and self.peer == other.peer
+            and self.peer_blocked == other.peer_blocked
+            and self.operator == other.operator
+        )
+
+    def __hash__(self) -> int:
+        """Hash the four weights, so equal ones hash alike.
+
+        Returns:
+            The hash of the numbers as one string.
+
+        """
+        return hash(f"{self.local}|{self.peer}|{self.peer_blocked}|{self.operator}")
 
 
 def load_weights(text: str | None = None) -> Weights:

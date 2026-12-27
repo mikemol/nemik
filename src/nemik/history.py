@@ -20,7 +20,6 @@ import statistics
 import sys
 import zlib
 from collections import Counter
-from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta
 from itertools import starmap
 from pathlib import Path
@@ -378,12 +377,8 @@ def _slim_keep(oid: str, queue: QueueDoc) -> None:
         return
 
 
-@dataclass
 class Diff:
-    """What changed in one repo's queue between two states.
-
-    The lists are made in __init__: Codon has no dataclasses.field (nemik:W3174).
-    """
+    """What changed in one repo's queue between two states."""
 
     minted: list[str]
     closed: list[str]
@@ -1505,13 +1500,18 @@ def classify(old: QueueDoc, new: QueueDoc) -> str:
     return "identical"
 
 
-@dataclass(frozen=True)
 class Churn:
     """One poll step over the span: how many polls, and how many found each class of change."""
 
     step: int
     polls: int
     counts: dict[str, int]
+
+    def __init__(self, step: int, polls: int, counts: dict[str, int]) -> None:
+        """Hold the step, its polls and the polls by class of change."""
+        self.step = step
+        self.polls = polls
+        self.counts = counts
 
     def share(self, cls: str) -> float:
         """Measure how much of the polling a change class took.

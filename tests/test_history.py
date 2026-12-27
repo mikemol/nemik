@@ -134,7 +134,12 @@ def test_slim_drops_what_no_history_reader_uses_and_keeps_its_answers() -> None:
     assert "'evidence_len': '500'" in str(slim(old))
     assert "title" not in str(slim(new))
     assert "r" * 500 not in str(slim(new))
-    assert diff(slim(old), slim(new)) == diff(old, new)
+    short, whole = diff(slim(old), slim(new)), diff(old, new)
+    assert (short.minted, short.closed) == (whole.minted, whole.closed)
+    assert (short.dropped, short.flips) == (whole.dropped, whole.flips)
+    assert short.edges_added == whole.edges_added
+    assert short.edges_removed == whole.edges_removed
+    assert short.new_cross_blocks == whole.new_cross_blocks
 
 
 def test_the_queue_at_many_revisions_is_read_by_one_git_process(tmp_path: Path) -> None:

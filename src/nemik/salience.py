@@ -13,7 +13,6 @@ only after this audit (W241).
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 from typing import NamedTuple
 
 from rdflib.namespace import PROV
@@ -75,13 +74,41 @@ def memo_audits() -> MemoAudits:
     return MemoAudits()
 
 
-@dataclass(frozen=True)
 class Row:
     """One ready card of the ranked repo under both arms."""
 
     ref: str
     old: int
     new: Rat
+
+    def __init__(self, ref: str, old: int, new: Rat) -> None:
+        """Hold the card and its weight under the old arm and the new."""
+        self.ref = ref
+        self.old = old
+        self.new = new
+
+    def __eq__[T](self, other: T) -> bool:
+        """Say whether two rows are the same.
+
+        Returns:
+            True when `other` is a Row of the same card and weights.
+
+        """
+        return (
+            isinstance(other, Row)
+            and self.ref == other.ref
+            and self.old == other.old
+            and self.new == other.new
+        )
+
+    def __hash__(self) -> int:
+        """Hash the card, which equal rows share.
+
+        Returns:
+            The hash of its cite.
+
+        """
+        return hash(self.ref)
 
 
 def _old_key(r: Row) -> tuple[int, int]:
@@ -96,15 +123,29 @@ def _need_key(item: tuple[str, Rat]) -> tuple[Rat, str]:
     return (Rat() - item[1], item[0])
 
 
-@dataclass(frozen=True)
 class Audit:
     """Both arms over one repo's ready cards, and the flow's own account of the solve."""
 
     rows: list[Row]
     flow: Flow
     sources: int
-    demand: dict[str, Rat] | None = None
-    closures: dict[str, frozenset[str]] | None = None
+    demand: dict[str, Rat] | None
+    closures: dict[str, frozenset[str]] | None
+
+    def __init__(
+        self,
+        rows: list[Row],
+        flow: Flow,
+        sources: int,
+        demand: dict[str, Rat] | None = None,
+        closures: dict[str, frozenset[str]] | None = None,
+    ) -> None:
+        """Hold the rows, the solve, how many sources it had, and each source's demand."""
+        self.rows = rows
+        self.flow = flow
+        self.sources = sources
+        self.demand = demand
+        self.closures = closures
 
     def contested(self, ref: str) -> list[tuple[str, Rat, Rat, list[str]]]:
         """List the sources in `ref`'s downstream closure whose demand is split with another card.
@@ -454,7 +495,6 @@ def audit(
     return result
 
 
-@dataclass(frozen=True)
 class AskEffect:
     """What one waiting card (an operator ask is one) needs and what it displaces.
 
@@ -462,12 +502,29 @@ class AskEffect:
     largest first (its path to the frontier). `displaced` lists the ready cards of the ranked repo
     that sit lower with this source's demand than without it: (card, position without, position
     with). Nothing here is a policy: the ask is already a demand source in the model.
+    `stranded` starts false; `strand` says that no ready card is in its cone.
     """
 
     ref: str
     needs: list[tuple[str, Rat]]
     displaced: list[tuple[str, int, int]]
     stranded: bool
+
+    def __init__(
+        self,
+        ref: str,
+        needs: list[tuple[str, Rat]],
+        displaced: list[tuple[str, int, int]],
+    ) -> None:
+        """Hold what the card needs and what it displaces."""
+        self.ref = ref
+        self.needs = needs
+        self.displaced = displaced
+        self.stranded = False
+
+    def strand(self) -> None:
+        """Say that no ready card is in the card's cone."""
+        self.stranded = True
 
 
 def ask_effect(
@@ -499,8 +556,10 @@ def ask_effect(
     displaced = [
         (c, before[c] + 1, after[c] + 1) for c in sorted(after) if after[c] > before[c]
     ]
-    needs = sorted(absorbed, key=_need_key)
-    return AskEffect(ref, needs, displaced, stranded)
+    effect = AskEffect(ref, sorted(absorbed, key=_need_key), displaced)
+    if stranded:
+        effect.strand()
+    return effect
 
 
 def table_weights(name: str, text: str | None = None) -> dict[str, Rat]:

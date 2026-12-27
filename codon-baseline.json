@@ -136,8 +136,8 @@
   "stripped": "syntax error, unexpected ','"
  },
  "score": {
-  "as_written": "class decorator got unexpected argument",
-  "stripped": "class decorator got unexpected argument"
+  "as_written": "no module named '__future__'",
+  "stripped": "no module named 'mikemol.pathsforward.model'"
  },
  "serve": {
   "as_written": "syntax error, unexpected ','",

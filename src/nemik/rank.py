@@ -14,7 +14,6 @@ import json
 import re
 import sys
 import tempfile
-from dataclasses import dataclass
 from pathlib import Path
 from typing import NamedTuple, TypedDict
 
@@ -112,13 +111,23 @@ TIERS = load_tiers()
 WEIGHT_MODELS = ("flow", "downstream")
 
 
-@dataclass(frozen=True)
 class Composition:
     """How the objectives compose into one order: tiers, scalarization and weight model."""
 
     tiers: tuple[tuple[str, ...], ...]
     scalarize: dict[str, float]
-    weight_model: str = "downstream"
+    weight_model: str
+
+    def __init__(
+        self,
+        tiers: tuple[tuple[str, ...], ...],
+        scalarize: dict[str, float],
+        weight_model: str = "downstream",
+    ) -> None:
+        """Hold the tiers, the weight of each objective in a tier, and the weight model."""
+        self.tiers = tiers
+        self.scalarize = scalarize
+        self.weight_model = weight_model
 
 
 def load_composition(text: str | None = None) -> Composition:
