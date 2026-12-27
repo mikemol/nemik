@@ -72,6 +72,8 @@ git -C "$wt" restore --source="$commit" --staged --worktree -- . ':!.claude/path
 tree="$(git -C "$root" rev-parse "$commit^{tree}")" || verdict 75 "CANNOT-RUN the commit's tree"
 sh "$wt/tools/gate_facts.sh" "$wt" "$tree" "$base" 9>&- || verdict 75 "CANNOT-RUN no facts written"
 cd "$wt" || verdict 75 "CANNOT-RUN $wt cannot be entered"
+# nemik:W3228: a server that lives in another's cgroup ends with it, as one did under this run on 2026-12-27
+"$pin/python3" "$wt/tools/own_server.py" "$wt" "$pin/mikemol-bazel-admit" -- /usr/bin/bazel 9>&- || verdict 75 "CANNOT-RUN another's bazel server could not be shut down"
 
 # A target that is not there is left out by bazel test, which says so when all the others are done: ask first
 "$pin/mikemol-bazel-admit" -- /usr/bin/bazel query "--inject_repository=gate_facts=$wt/.gate-facts" --noshow_progress "set(${targets[*]})" >"$log.query" 2>&1 9>&- ||

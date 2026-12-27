@@ -345,6 +345,7 @@ TESTS_PY = [
     "tests/test_outbox_log.py",
     "tests/test_overlap_claims.py",
     "tests/test_overlaps.py",
+    "tests/test_own_server.py",
     "tests/test_pace_board.py",
     "tests/test_pace_build.py",
     "tests/test_pace_cli.py",

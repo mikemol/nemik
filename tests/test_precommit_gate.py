@@ -45,6 +45,16 @@ def test_the_gate_is_the_precommit_suite() -> None:
     )
 
 
+def test_the_gate_is_rid_of_anothers_server_before_it_calls_bazel() -> None:
+    """nemik:W3228: a server in another's cgroup ends with it; the gate refuses beside one."""
+    code = _code(SCRIPT)
+    (at,) = [i for i, line in enumerate(code) if "tools/own_server.py" in line]
+    calls = [i for i, line in enumerate(code) if line.startswith("bazel ")]
+    assert at < min(calls)
+    assert "|| {" in code[at]
+    assert "exit 1" in code[at]
+
+
 def test_the_gate_replays_the_images_environment_before_the_suite() -> None:
     """W571: a clean-environment collection and an editable-style mypy run precede the suite."""
     code = "\n".join(_code(SCRIPT))

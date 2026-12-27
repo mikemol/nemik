@@ -73,6 +73,9 @@ bazel() {
 }
 
 cd "$wt" || exit 1
+# nemik:W3228: a server that somebody else's command started may be stopped with that command's scope, in the
+# middle of this gate. It goes first; one that lives where this gate does stays, with its analysis.
+"$real_root/.venv/bin/python3" "$wt/tools/own_server.py" "$wt" "$admit" -- /usr/bin/bazel >&2 || { echo "gate_staged: another's bazel server could not be shut down: commit refused" >&2; exit 1; }
 # The tree's .venv is a bazel output, never tracked, and some checks run it by path (paper.toml's
 # `claim:` check is `.venv/bin/python3 checks/claims.py`): build it here as the checkout has it.
 bazel build //:.venv --show_result=0 --noshow_progress || exit 1

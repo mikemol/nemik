@@ -64,6 +64,9 @@ class Fleet:
         (self.repo / ".gitignore").write_text("/bazel-bin\n", encoding="utf-8")
         _script(self.repo / "tools/gate_facts.sh", "#!/bin/sh\nexit 0\n")
         _script(self.repo / "tools/image_solve.sh", '#!/bin/sh\nexit "$SOLVE"\n')
+        stuck = 'os.path.exists(os.environ["CALLS"] + ".stuck")'
+        server = f"import os\nraise SystemExit(int({stuck}))\n"
+        _script(self.repo / "tools/own_server.py", server)
         self.first = self.commit("first's\n", "test_first")
         self.head = self.commit("main's\n", "test_main")
         self.target = self.commit("the commit's\n", "test_one")
@@ -197,6 +200,15 @@ def test_it_does_not_start_beside_the_gate(tmp_path: Path) -> None:
     with Path(f"{fleet.gate}.lock").open("w", encoding="utf-8") as held:
         fcntl.flock(held, fcntl.LOCK_EX)
         status, last = fleet.run()
+    assert (status, last.partition(" ")[0]) == (CANNOT_RUN, "CANNOT-RUN")
+    assert fleet.asked() == []
+
+
+def test_it_does_not_start_beside_a_server_it_cannot_shut_down(tmp_path: Path) -> None:
+    """nemik:W3228: tools/own_server.py is asked first, and here it says that it could not."""
+    fleet = Fleet(tmp_path)
+    (tmp_path / "calls.stuck").touch()
+    status, last = fleet.run()
     assert (status, last.partition(" ")[0]) == (CANNOT_RUN, "CANNOT-RUN")
     assert fleet.asked() == []
 
