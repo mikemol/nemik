@@ -113,6 +113,26 @@ def test_every_checkout_form_is_refused_and_the_root_alone_is_not() -> None:
     assert checkout_paths(f"`{LIVE_PIN}` and a prebuild/ word") == []
 
 
+def test_a_repo_with_no_watchdog_is_not_said_to_have_no_session() -> None:
+    """nemik:W2384: on 2026-12-27 nemik's watchdog read 0 for hours while its session worked.
+
+    The command is one reading of every repo: it names no repo and waits for nothing, so that no
+    session copies a bound in wall time from it. It takes the largest sample of the hour and not
+    the last, as the operator ruled (host line 85795): a failure is a range with nothing above 0.
+    """
+    [line] = [each for each in SKILL.splitlines() if "mikemol.watchdog.armed" in each]
+    window = 'max_over_time({__name__="mikemol.watchdog.armed"}[1h])'
+    command = f"mikemol-otlp query-metrics 'max by (repo) ({window})'"
+    assert line.strip() == f"`{command}`."
+    text = " ".join(SKILL.split())
+    assert "every repo that sent a sample in the hour" in text
+    assert "none did, and NOT that there was no session" in text
+    assert (
+        "nothing is sent where no watchdog ran and no tool was called, "
+        "or where the repo's settings do not wire the beat hook"
+    ) in text
+
+
 def test_every_tool_name_is_in_a_code_span() -> None:
     """The skill's prose names each tool in backticks."""
     assert bare_tools(SKILL, _scripts()) == []

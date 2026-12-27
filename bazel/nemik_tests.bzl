@@ -188,6 +188,7 @@ TESTS_PY = [
     "tests/test_gate.py",
     "tests/test_gate_facts.py",
     "tests/test_gate_repair_band.py",
+    "tests/test_gate_repair_text.py",
     "tests/test_gate_run1.py",
     "tests/test_gate_verdict.py",
     "tests/test_gate_wasm.py",

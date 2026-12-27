@@ -131,6 +131,8 @@ A waypoint is `ready`, `working`, `blocked`, `done` or `dropped`, and every chan
 | `python -m nemik.pdf VIEW --out FILE [--repo REPO] [--url URL] [--address ADDRESS]` | prints one of five standard views of the web page to a PDF, from a running `nemik-serve` (the host's on port 8765 unless `--url` names another): `fleet` (umbrellas rolled up), `treemap`, `repo` (needs `--repo`; that repo and two hops of what it waits on), `asks` and `rank` (the card list in that order); or the view `address` with `--address '#/<repo>[/W<n>]'`, which opens the page at that address (the page reads it on load) and sets no control, to print a repo with a card shown (W955). Otherwise it sets the page's header controls in headless Chromium, clicks "fit all", and prints one page the size of the screen (1700 by 1250 CSS pixels, a 2x canvas so it zooms) with the side panels continuing on later pages; prints the file's path, exit 2 for an unknown view (W890, W892, W893; docs/pdf-views.md). To get the file in front of the operator, who is often on a phone: run it into a scratch directory, then send the file with SendUserFile | when the operator asks to see the graph, the asks or the ranking and cannot reach the web page |
 | `nemik-static` | serves a published snapshot (the `--static` output, or `ROOT/current` flipped atomically) as files: no model, no rdflib, validators from `hashes.json` (304), `/healthz` and a `/metrics` the build wrote (W502; measured 80k requests, 29.7 to 33.1 MB RSS) | the pod's server once it stops building graphs (W500); any host that should only serve |
 
+**Tagging a card `--touches gate-repair`** (nemik:W2355, W2356. The rule is mtools', from the way it dropped the tag from the open cards that failed it (mtools:W3147): a peer and host rule, not an operator ruling. The eight sentences below are the ones in `bands.toml`, and tests/test_gate_repair_text.py fails if either file changes one without the other. The round is what `nemik-rank REPO --round` lists, the working cards plus a ready fill; the chain is the open cards a tagged card waits on; `velocity` is the other tag of `bands.toml`'s `[tag]` table, a band below this one). A card earns `gate-repair` when landing it repairs a gate that is red or blocked now, in its own repo, and the card names the witness in its evidence (not in the `--witness` query field): the open card that records the red or blocked gate, or a measured recurrence. It does not admit a repair of gate machinery while no gate is red or blocked (that is ordinary work, or `velocity` if it speeds the gate), a card that is merely important, or a card a gate repair waits on (the chain lifts those). The tag lifts the card above `velocity`, above every priority band and above any weight in its repo, and it lifts every open card the tagged card waits on, through any number of `blocked_on` edges and into other repos, so a false tag or a false edge under a tagged card lifts them all; the chain stops at a done card, and an `enables` edge lifts nothing. The round still pins working cards and fills only the room they leave, so a ready tagged card can come first in the order and not be in the round; marking it working pins it into the next published round. `--update W<n> --touches ...` REPLACES the card's whole touches list, so give every tag the card keeps; the card's evidence is the record of the tag: write the witness in it when the tag is taken and the reason when it is removed. Remove the tag when the gate is green again or the repair has landed. A false tag is a defect, not a preference. `nemik-rank REPO --item repo:W<n>` names the band and the reason a card is in it.
+
 ## What `nemik-check` warns about, and the fix
 
 | shape | means | fix |
@@ -229,6 +231,16 @@ by another session's work, that is **weather**, and it gets one waypoint of its 
   reading, not a recollection, and sessions start all the time. A repo with no `inbox/` can still
   be messaged live. The first
   line must stand alone. Send the commit hash only after the commit prints it.
+- **Has a repo's watchdog run in the last hour?** Ask over the range, never at one instant
+  (operator, host line 85677, uuid c1dc57e0-fe7a-4f28-8ccc-f0511a32a47a): a real failure is "a lack
+  of nonzero over a range" (host line 85795, uuid 6a4ba541-6e2c-45a8-9cc6-3de7230e7165).
+  `mikemol-otlp query-metrics 'max by (repo) (max_over_time({__name__="mikemol.watchdog.armed"}[1h]))'`.
+  It prints a row for every repo that sent a sample in the hour, so the other rows show that the
+  reader answers. A 1 says that a watchdog ran in the hour; it can have stopped since. A 0 says
+  that none did, and NOT that there was no session: the tool calls of a session with no watchdog
+  send it. A repo with no row is UNKNOWN: the sending is best effort, and nothing is sent where no
+  watchdog ran and no tool was called, or where the repo's settings do not wire the beat hook.
+  Ask `ListAgents` before you hold a message back (nemik:W2384).
 - An ask you receive becomes a waypoint in your queue (`--caused-by <their-repo>:W<n>`), not a
   chat promise. Reply saying which symbol took it.
 - Archive handled letters to `inbox/archive/`.

@@ -219,6 +219,8 @@ TARGETS = [(src, "") for src in glob(["tests/test_*.py"]) if src != "tests/test_
             + (["tools/codon_call.py", "tools/codon_census.py"] if src in ("tests/test_codon_call.py", "tests/test_codon_calls.py") else [])
             + (["tools/hookcheck.py"] if src == "tests/test_hookcheck.py" else [])
             + (["@codon//:files", "@codon//:bin/codon"] if src == "tests/test_codon_calls.py" else [])
+            # nemik:W2355: the gate-repair rule is read as text from bands.toml and the skill
+            + (["src/nemik/data/bands.toml"] if src == "tests/test_gate_repair_text.py" else [])
             # nemik:W623: the pre-commit hook is copied and run by its test
             + ([".githooks/pre-commit"] if src in ("tests/test_githooks_snapshot.py", "tests/test_precommit_queue_check.py", "tests/test_precommit_nemik_src.py") else [])
             # nemik:W2087: the named-inputs guard in the hook runs the tool, which its test copies into a throwaway repo

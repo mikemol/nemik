@@ -20,8 +20,7 @@
 # gate or the round check itself is in it by its owner's tag, declared here and not in code: a gate
 # repair that waits behind the work the gate carries cannot land, so it cannot be ranked by the flow
 # it unblocks. The [tag] table below maps a band to the `touches` tag that puts a card in it, most
-# urgent band first; the ledger records the tag when a card takes it (the writer ledgers --update
-# touches).
+# urgent band first. What the tag admits, and what records it, is the paragraph above [tag].
 order = ["gate-repair", "velocity", "critical", "high", "elevated", "normal", "low"]
 unscored = "normal"
 unmatched = "normal"
@@ -32,6 +31,28 @@ unmatched = "normal"
 # first; rounds are per repo.)
 gate = ["gate-repair"]
 
+# nemik:W2355, W2356: what `--touches gate-repair` admits. The owner writes the tag, so it is a claim
+# and the band takes it at its word. The rule below is the one mtools applied when it dropped the
+# tag from the open cards that failed it (mtools:W3147: its evidence is the record): a peer and host
+# rule, not an operator ruling. The same sentences are in skills/nemik/SKILL.md, held together by
+# tests/test_gate_repair_text.py.
+#
+# A card earns `gate-repair` when landing it repairs a gate that is red or blocked now, in its own
+# repo, and the card names the witness in its evidence (not in the `--witness` query field): the
+# open card that records the red or blocked gate, or a measured recurrence. It does not admit a
+# repair of gate machinery while no gate is red or blocked (that is ordinary work, or `velocity` if
+# it speeds the gate), a card that is merely important, or a card a gate repair waits on (the chain
+# lifts those). The tag lifts the card above `velocity`, above every priority band and above any
+# weight in its repo, and it lifts every open card the tagged card waits on, through any number of
+# `blocked_on` edges and into other repos, so a false tag or a false edge under a tagged card lifts
+# them all; the chain stops at a done card, and an `enables` edge lifts nothing. The round still
+# pins working cards and fills only the room they leave, so a ready tagged card can come first in
+# the order and not be in the round; marking it working pins it into the next published round.
+# `--update W<n> --touches ...` REPLACES the card's whole touches list, so give every tag the card
+# keeps; the card's evidence is the record of the tag: write the witness in it when the tag is taken
+# and the reason when it is removed. Remove the tag when the gate is green again or the repair has landed. A
+# false tag is a defect, not a preference. `nemik-rank REPO --item repo:W<n>` names the band and the
+# reason a card is in it.
 [tag]
 gate-repair = "gate-repair"
 velocity = "velocity"
