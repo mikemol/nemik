@@ -12,6 +12,7 @@ SHELL_FILES = [
     ".githooks/pre-push",
     "tools/build_wasm.sh",
     "tools/gate_facts.sh",
+    "tools/gate_run1.sh",
     "tools/gate_staged.sh",
     "tools/gate_verdict.sh",
     "tools/gate_wasm.sh",
