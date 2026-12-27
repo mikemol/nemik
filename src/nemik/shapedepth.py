@@ -20,8 +20,97 @@ FLOOR = 1  # a property shape reads the value it names: one hop
 UNBOUNDED = -1  # no radius: a query reads any distance, so the caller does a full run
 TERM = re.compile(r'<[^>]*>[+*?]?|"[^"]*"|[?$]\w+|[\w:.-]+[+*?]?|[;,{}()|/^]')
 FILTER = re.compile(r"FILTER\s*\(")
+# nemik:W3237: an IRI, a comment, a quoted text on one line with no backslash, or one character
+LEXEME = re.compile(r'<[^<>"{}|^`\\\s]*>|#[^\n]*|"[^"\\\n]*"|[\s\S]')
+EMPTY = '""'
+UNKNOWN = {'"', "'", "\\"}
 KEYWORDS = {"FILTER", "NOT", "EXISTS", "OPTIONAL", "UNION", "MINUS"}
 ENDS = {".", "{", "}"}
+
+
+class UnreadableQueryError(ValueError):
+    """A query holds a form this reader does not know, so nothing is said of what it reads."""
+
+    def __init__(self, form: str) -> None:
+        """Hold the form."""
+        super().__init__(form)
+
+
+def _plain(text: str) -> str:
+    """Leave out of a query what is not its own text: comments, and what quoted texts say.
+
+    After it a brace or a parenthesis is always the query's. An IRI keeps its text, and can hold no
+    brace, by SPARQL's own grammar.
+
+    Args:
+        text: The query text.
+
+    Returns:
+        The text, each comment gone and each quoted text empty.
+
+    Raises:
+        UnreadableQueryError: a quoted text in single or in triple quotes, one with a backslash or
+            with no end, or an IRI with a parenthesis. No shape has one, and a wrong reading here
+            would keep a stale verdict in silence.
+
+    """
+    out: list[str] = []
+    pieces: list[str] = LEXEME.findall(text)
+    for piece in pieces:
+        if piece[0] == "#":
+            continue
+        if piece[0] == '"' and len(piece) > 1:
+            if out and out[-1] == EMPTY:
+                raise UnreadableQueryError(piece)
+            out.append(EMPTY)
+        elif piece in UNKNOWN or (len(piece) > 1 and ("(" in piece or ")" in piece)):
+            raise UnreadableQueryError(piece)
+        else:
+            out.append(piece)
+    return "".join(out)
+
+
+def _groups(expression: str) -> str:
+    """Keep the { ... } groups of a filter's expression, and nothing else of it (nemik:W3237).
+
+    FILTER(NOT EXISTS { ... } || NOT EXISTS { ... }) reads patterns as FILTER NOT EXISTS { ... }
+    does, only with an `or` between them.
+
+    Args:
+        expression: The text between the filter's parentheses, plain (_plain).
+
+    Returns:
+        The groups, braces kept, joined by blanks.
+
+    """
+    kept: list[str] = []
+    level = 0
+    start = 0
+    for at, char in enumerate(expression):
+        if char == "{":
+            if level == 0:
+                start = at
+            level += 1
+        elif char == "}":
+            level -= 1
+            if level == 0:
+                kept.append(expression[start : at + 1])
+    return " ".join(kept)
+
+
+def _body(text: str) -> str:
+    """Give the patterns of a query: what stands after WHERE, without its filters' comparisons.
+
+    Args:
+        text: The query text; one that _plain cannot read raises UnreadableQueryError.
+
+    Returns:
+        The patterns' text.
+
+    """
+    plain = _plain(text)
+    where = plain.upper().find("WHERE")
+    return _strip_filters(plain[where + len("WHERE") :] if where >= 0 else plain)
 
 
 def _strip_filters(text: str) -> str:
@@ -31,7 +120,8 @@ def _strip_filters(text: str) -> str:
         text: The query text.
 
     Returns:
-        The text without them. FILTER NOT EXISTS { ... } keeps its braces: those are patterns.
+        The text without them, but for the groups in them: { ... } holds patterns, whether after
+        FILTER NOT EXISTS or inside the parentheses.
 
     """
     out = text
@@ -44,7 +134,8 @@ def _strip_filters(text: str) -> str:
         while end < len(out) and level:
             level += {"(": 1, ")": -1}.get(out[end], 0)
             end += 1
-        out = out[: found.start()] + " " + out[end:]
+        groups = _groups(out[found.end() : end - 1])
+        out = f"{out[: found.start()]} {groups} {out[end:]}"
 
 
 def _statements(body: str) -> list[list[str]]:
@@ -130,7 +221,7 @@ def _reach(pairs: list[tuple[str, str]]) -> int:
     queue: list[str] = ["?this"]
     while queue:
         here = queue.pop(0)
-        for there in adjacent.get(here, ()):
+        for there in sorted(adjacent.get(here, set())):
             if there not in seen:
                 seen[there] = seen[here] + 1
                 queue.append(there)
@@ -147,13 +238,12 @@ def query_depth(text: str) -> int:
         Its variable hops from $this, or UNBOUNDED when unbounded.
 
     """
-    where = text.upper().find("WHERE")
-    body = _strip_filters(text[where + len("WHERE") :] if where >= 0 else text)
-    if body.count("{") != body.count("}"):
-        return UNBOUNDED
     try:
+        body = _body(text)
         found = _statements(body)
     except ValueError:
+        return UNBOUNDED
+    if body.count("{") != body.count("}"):
         return UNBOUNDED
     return _reach([pair for statement in found for pair in _pairs(statement)])
 
@@ -208,10 +298,8 @@ def predicates(text: str) -> list[str]:
         query that cannot be read, because either may read any predicate.
 
     """
-    where = text.upper().find("WHERE")
-    body = _strip_filters(text[where + len("WHERE") :] if where >= 0 else text)
     try:
-        found = _statements(body)
+        found = _statements(_body(text))
     except ValueError:
         return ["?"]
     out: list[str] = []
