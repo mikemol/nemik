@@ -48,10 +48,9 @@
   "report": "'str' does not match expected type 'Optional[str]'"
  },
  "luthenseries": {
-  "board": "cannot typecheck 'self'",
+  "board": "'str' does not match expected type 'int'",
   "load": "'object' does not match expected type 'JSON'",
-  "parse": "'object' does not match expected type 'JSON'",
-  "stranded": "cannot typecheck 'self'"
+  "parse": "'object' does not match expected type 'JSON'"
  },
  "pacecli": {
   "behind_files": "expected type expression",

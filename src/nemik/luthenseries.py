@@ -28,6 +28,12 @@ TOKEN_KINDS = ["input", "output", "cache_create", "cache_read"]
 class Repo:
     """One repo's loop, as luthen last saw it."""
 
+    # nemik:W3243: Codon takes a class that declares no field for a generic one, and refuses `self`
+    verdict: str
+    last_tick: int
+    stamps: list[int]
+    verdicts: list[str]
+
     def __init__(
         self, verdict: str, last_tick: int, stamps: list[int], verdicts: list[str]
     ) -> None:
@@ -65,6 +71,11 @@ class Repo:
 class Token:
     """One session's cumulative token count of one kind."""
 
+    repo: str
+    session: str
+    kind: str
+    value: int
+
     def __init__(self, repo: str, session: str, kind: str, value: int) -> None:
         """Hold one count.
 
@@ -96,6 +107,10 @@ class Token:
 
 class Series:
     """The whole snapshot."""
+
+    as_of: int
+    repos: dict[str, Repo]
+    tokens: list[Token]
 
     def __init__(self, as_of: int, repos: dict[str, Repo], tokens: list[Token]) -> None:
         """Hold the snapshot.
