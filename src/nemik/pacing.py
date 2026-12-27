@@ -13,7 +13,6 @@ enforce a pace is a separate decision (the doc's "advisory first").
 from __future__ import annotations
 
 import argparse
-import tomllib
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import NamedTuple
@@ -26,6 +25,7 @@ from nemik.blocks import ref
 from nemik.check import survey
 from nemik.queuefiles import default_root
 from nemik.say import say
+from nemik.tomlreader import loads as loads_toml
 from nemik.tomlview import table
 
 
@@ -58,7 +58,7 @@ def limits(text: str | None = None) -> tuple[float, float, int]:
     """
     if text is None:
         text = packaged.text("rank-weights.toml")
-    parsed: object = tomllib.loads(text)
+    parsed: object = loads_toml(text)
     t = table(table(parsed).get("pacing"))
     return (
         float(str(t.get("rate", 50))),

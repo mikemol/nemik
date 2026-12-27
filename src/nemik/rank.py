@@ -14,7 +14,6 @@ import json
 import re
 import sys
 import tempfile
-import tomllib
 from dataclasses import dataclass
 from pathlib import Path
 from typing import NamedTuple, TypedDict
@@ -56,6 +55,7 @@ from nemik.score import (
     tagged_band,
 )
 from nemik.stackable import manifest
+from nemik.tomlreader import loads as loads_toml
 
 if TYPE_CHECKING:
     from typing import NotRequired
@@ -102,7 +102,7 @@ def load_tiers(text: str | None = None) -> dict[str, str]:
             .joinpath("rank-weights.toml")
             .read_text(encoding="utf-8")
         )
-    document: dict[str, object] = tomllib.loads(text)
+    document: dict[str, object] = loads_toml(text)
     return tiers.parse(document)
 
 
@@ -139,7 +139,7 @@ def load_composition(text: str | None = None) -> Composition:
     """
     if text is None:
         text = files("nemik.data").joinpath("rank-weights.toml").read_text()
-    document: dict[str, object] = tomllib.loads(text)
+    document: dict[str, object] = loads_toml(text)
     o = _toml_table(document.get("order"))
     raw_tiers = o.get("tiers", [["weight"]])
     rows: list[object] = raw_tiers if isinstance(raw_tiers, list) else []

@@ -1138,7 +1138,9 @@ def adoption_lines(merged: Graph) -> list[str]:
         merged.triples((None, NEMIK.pathsforwardAdoption, None))
     ):
         repo = str(ws).removeprefix(BASE)
-        out.append(f"nemik_pathsforward_adoption{label(repo=repo, state=str(state))} 1")
+        # nemik:W3205: the reason an unreadable state gives is for a reader, not for a label
+        word = str(state).partition(":")[0]
+        out.append(f"nemik_pathsforward_adoption{label(repo=repo, state=word)} 1")
     return out
 
 

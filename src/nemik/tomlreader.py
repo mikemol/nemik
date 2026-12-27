@@ -2,18 +2,20 @@
 # Copyright (c) 2026 Mike Mol
 """nemik:W2872: a pure-Python TOML reader, for the modules that must compile under Codon.
 
-`tomllib` is a Codon wall (codon-baseline.json). Four modules read nemik's own packaged TOML with
-this reader (blocks, salience, score, warrantdebt; nemik:W3089). Eight still import tomllib
-(calendars, check, health, pacing, pins, rank, starved, vtodo). Import `loads` by name: the pinned
-Codon does not resolve `from nemik import tomlreader`. `loads` here
+`tomllib` is a Codon wall, and since nemik:W3205 no module of nemik imports it. Most read nemik's
+own packaged TOML with this reader; calendars and vtodo read the operator's two files in
+~/.config/nemik, pins reads uv's install receipt, and check reads the pyproject.toml of every repo
+in the fleet, and says so when this reader refuses one. Import `loads` by name: the pinned Codon
+does not resolve `from nemik import tomlreader`. `loads` here
 reads the same TOML 1.0 text into strings, integers, floats, booleans, lists and dicts. It uses no
 class decorator, union or standard library parser. A date or time value is refused with
 `TomlError`, since no file nemik reads holds one.
 
 What tests/test_tomlreader.py holds: `loads` equal to `tomllib.loads` over four packaged files
 (bands.toml, connectors.toml, rank-weights.toml, workflows.toml) and over a table of valid and
-invalid documents. Not covered: pyproject.toml, ruff-house.toml, paper.toml and the files
-calendars, pins, vtodo and check read. Known gap: it accepts a table redefinition after an inline
+invalid documents. No test covers a file outside this repo. On 2026-12-26 both readers gave the same
+for the 82 pyproject.toml committed in the fleet's repos, at the top or one directory down, and for
+the two files in ~/.config/nemik. Known gap: it accepts a table redefinition after an inline
 table or dotted key, control characters in strings, and `0x_1`, which `tomllib` refuses; none
 occurs in the four packaged files and INVALID holds none of them.
 """

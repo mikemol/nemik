@@ -11,14 +11,14 @@ crossed a threshold.
 
 from __future__ import annotations
 
-import tomllib
 from typing import NamedTuple
 
-from nemik import tomlview
 from nemik._typing import TYPE_CHECKING
 from nemik.blocks import operator_asks
 from nemik.index import cards
 from nemik.packaged import files
+from nemik.tomlreader import loads as loads_toml
+from nemik.tomlview import table
 
 if TYPE_CHECKING:
     from rdflib import Graph
@@ -70,9 +70,9 @@ def thresholds(text: str | None = None) -> dict[str, tuple[float, float]]:
     """
     if text is None:
         text = files("nemik.data").joinpath("rank-weights.toml").read_text()
-    parsed: object = tomllib.loads(text)
-    table = tomlview.table(tomlview.table(parsed).get("health"))
-    return {s: _floors(table[s]) for s in SIGNALS if s in table}
+    parsed: object = loads_toml(text)
+    declared = table(table(parsed).get("health"))
+    return {s: _floors(declared[s]) for s in SIGNALS if s in declared}
 
 
 def health(g: Graph, repo: str, limits: dict[str, tuple[float, float]]) -> Health:

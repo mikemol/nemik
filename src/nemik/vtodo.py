@@ -24,7 +24,6 @@ import operator
 import re
 import sys
 import time
-import tomllib
 from pathlib import Path
 
 from mikemol.pathsforward.vtimezone import vtimezone
@@ -40,6 +39,7 @@ from nemik.icswrite import escape, serialize
 from nemik.packaged import files
 from nemik.queuefiles import LEDGER, default_root, workstream_files
 from nemik.say import say, say_raw, write_whole
+from nemik.tomlreader import loads as loads_toml
 from nemik.tomlview import strings, table
 
 if TYPE_CHECKING:
@@ -66,7 +66,7 @@ def opted_in(path: Path) -> set[str]:
     """
     if not path.exists():
         return set()
-    parsed: object = tomllib.loads(path.read_text(encoding="utf-8"))
+    parsed: object = loads_toml(path.read_text(encoding="utf-8"))
     repos = set(strings(table(parsed).get("repos")))
     return _Every() if "*" in repos else repos
 
@@ -184,7 +184,7 @@ def priority(salience: float, text: str | None = None) -> int:
     """
     if text is None:
         text = files("nemik.data").joinpath("rank-weights.toml").read_text()
-    parsed: object = tomllib.loads(text)
+    parsed: object = loads_toml(text)
     steps = table(table(parsed).get("ask_priority"))
     for floor, level in sorted(
         ((float(k), int(str(v))) for k, v in steps.items()), reverse=True

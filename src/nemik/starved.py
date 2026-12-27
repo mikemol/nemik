@@ -14,7 +14,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import tomllib
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import NamedTuple
@@ -29,6 +28,7 @@ from nemik.queuefiles import default_root
 from nemik.rank import fleet_repos, load_composition, rank
 from nemik.say import say
 from nemik.score import load_weights
+from nemik.tomlreader import loads as loads_toml
 from nemik.tomlview import table
 
 DEFAULT_DAYS = 14
@@ -61,7 +61,7 @@ def days_limit(text: str | None = None) -> int:
     """
     if text is None:
         text = files("nemik.data").joinpath("rank-weights.toml").read_text()
-    parsed: object = tomllib.loads(text)
+    parsed: object = loads_toml(text)
     section = table(table(parsed).get("starvation"))
     return int(str(section.get("days", DEFAULT_DAYS)))
 

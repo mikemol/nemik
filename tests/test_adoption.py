@@ -2,7 +2,6 @@
 # Copyright (c) 2026 Mike Mol
 """nemik:W1179: adoption judges a parsed pyproject, and check reads the repo for it."""
 
-
 from typing import TYPE_CHECKING
 
 from nemik import adoption
@@ -58,7 +57,7 @@ def test_state_is_read_from_the_repo_tree(tmp_path: Path) -> None:
     wired = f'[project]\nname = "x"\ndependencies = ["{PACKAGE}"]\n'
     cases = [
         ("none", None, "no-pyproject"),
-        ("bad", "= not toml", "missing"),
+        ("bad", "= not toml", "unreadable: pyproject.toml: line 1: expected a key"),
         ("without", bare, "missing"),
         ("with", wired, "declared"),
     ]

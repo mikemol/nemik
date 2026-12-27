@@ -19,7 +19,6 @@ import json
 import os
 import sys
 import time
-import tomllib
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -102,6 +101,7 @@ from nemik.roundfile import no_fill_findings, round_sizes
 from nemik.say import say
 from nemik.shaclinc import identified as shacl_identified
 from nemik.shims.work_cli import in_gate
+from nemik.tomlreader import loads as loads_toml
 from nemik.tomlview import table
 from nemik.wake import parse_args as wake_args
 from nemik.wake import report as wake_report
@@ -229,7 +229,7 @@ def idle_declared(text: str) -> tuple[int, list[str]]:
         The number of consecutive idle ticks that triggers the warning, and the idle outcomes.
 
     """
-    document: dict[str, object] = tomllib.loads(text)
+    document: dict[str, object] = loads_toml(text)
     section = document.get("idle")
     if not isinstance(section, dict):
         return IDLE_TICKS, IDLE_OUTCOMES
@@ -251,7 +251,7 @@ def idle_stale_minutes(text: str) -> int:
         `tick_stale_minutes` of [idle], or the default when it is absent or not a whole number.
 
     """
-    document: dict[str, object] = tomllib.loads(text)
+    document: dict[str, object] = loads_toml(text)
     minutes = table(document.get("idle")).get("tick_stale_minutes", IDLE_STALE_MINUTES)
     return minutes if isinstance(minutes, int) else IDLE_STALE_MINUTES
 
@@ -483,7 +483,7 @@ def manifest_ratchet() -> dict[str, int]:
 
     """
     text = files("nemik.data").joinpath("rank-weights.toml").read_text(encoding="utf-8")
-    document: dict[str, object] = tomllib.loads(text)
+    document: dict[str, object] = loads_toml(text)
     table = document.get("manifest_ratchet")
     if not isinstance(table, dict):
         return {}
@@ -783,34 +783,56 @@ def unchecked(
         yield repo, g, [] if g is not None else [("Unreadable", "--", refused[repo])]
 
 
+def _unreadable(name: str, error: OSError | ValueError) -> str:
+    """Word the adoption state of a repo whose pyproject is there and cannot be read.
+
+    Args:
+        name: The file, from the repo's root.
+        error: What stopped the read; an OSError's own text holds the host's path, so only its
+            reason is kept.
+
+    Returns:
+        `unreadable: <file>: <reason>`.
+
+    """
+    why = str(error.strerror) if isinstance(error, OSError) else str(error)
+    return f"unreadable: {name}: {why}"
+
+
 def adoption_state(queue_path: Path) -> str:
     """Say how the repo holding `queue_path` installs its queue writer (nemik:W1179).
 
     The file and TOML reads live here and the judgements on the parsed documents in nemik.adoption,
-    a pure module the Codon census can compile.
+    a pure module the Codon census can compile. nemik:W3205: a file that is there and cannot be
+    read is never told as one that lacks the dependency, whatever kept it from being read.
 
     Returns:
-        One of declared, owner, missing, no-pyproject or unobservable (see nemik.adoption).
+        One of declared, owner, missing, no-pyproject or unobservable (see nemik.adoption), or
+        `unreadable: <file>: <reason>` when a file that could have said otherwise was not read.
 
     """
     if queue_path.parent.name != ".claude":
         return "unobservable"
     repo = queue_path.parents[1]
-    for sub in repo.glob("*/pyproject.toml"):
+    refused: list[str] = []
+    for sub in sorted(repo.glob("*/pyproject.toml")):
         try:
-            owned: dict[str, object] = tomllib.loads(sub.read_text(encoding="utf-8"))
-        except (OSError, ValueError):
+            owned: dict[str, object] = loads_toml(sub.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as error:
+            refused.append(_unreadable(f"{sub.parent.name}/{sub.name}", error))
             continue
         if adoption.owns(owned):
             return "owner"
     py = repo / "pyproject.toml"
     if not py.exists():
-        return "no-pyproject"
+        return refused[0] if refused else "no-pyproject"
     try:
-        doc: dict[str, object] = tomllib.loads(py.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return "missing"
-    return "declared" if adoption.declares(doc) else "missing"
+        doc: dict[str, object] = loads_toml(py.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        return _unreadable(py.name, error)
+    if adoption.declares(doc):
+        return "declared"
+    return refused[0] if refused else "missing"
 
 
 def _gate_mark(graph: Graph, repo: str, repo_dir: Path, gate: str) -> None:
@@ -1484,7 +1506,7 @@ def _declared_int(text: str, section: str, key: str, default: int) -> int:
         The declared integer, or `default` when the section or key is absent or not an integer.
 
     """
-    parsed: object = tomllib.loads(text)
+    parsed: object = loads_toml(text)
     value = table(table(parsed).get(section)).get(key, default)
     return value if isinstance(value, int) and not isinstance(value, bool) else default
 

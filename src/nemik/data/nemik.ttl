@@ -121,7 +121,7 @@ nemik:operatorAsk a rdf:Property ; rdfs:comment "needs-you | answered | conditio
 nemik:askNoReason a rdf:Property ; rdfs:comment "True when a stated ask of the operator names no reason only the operator can move it, as a token after decide or act: [credential], [sudo], [physical], [ruling-conflict] with a transcript uuid or a memory file, [sign-off] naming the grant it falls outside (nemik.blocks.lacks_reason, nemik:W3090, github:W452)." .
 nemik:ticksBlocked a rdf:Property ; rdfs:comment "mtools' ticks_blocked counter." .
 nemik:unresolvedBlocker a rdf:Property ; rdfs:comment "A blocked_on value on a blocked waypoint that resolves to no workstream, waypoint or operator." .
-nemik:pathsforwardAdoption a rdf:Property ; rdfs:comment "declared | owner | missing | no-pyproject | unobservable: whether the workstream runs mikemol-paths-forward from its own environment (nemik.adoption)." .
+nemik:pathsforwardAdoption a rdf:Property ; rdfs:comment "declared | owner | missing | no-pyproject | unobservable | unreadable (then the file and the reason): whether the workstream runs mikemol-paths-forward from its own environment (nemik.adoption)." .
 nemik:weather a rdf:Property ; rdfs:comment "nemik:W174: a hash of the waypoint's witness query; equal values wait on the same outage. The query text is not in the graph." .
 # nemik:W648 (retro node, gates G0 and G3): the vocabulary the Retro shapes judge. nemik:trigger above is shared with run rows.
 nemik:Retro a rdfs:Class ; rdfs:comment "A retrospective on a card or a failure: what was predicted, what started the review, and why it could happen (nemik:W492)." .

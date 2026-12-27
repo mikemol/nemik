@@ -464,8 +464,18 @@ nemik:MalformedBlockerShape a sh:NodeShape ;
             }""" ] .
 
 # The operator's intent: each repo installs mikemol-pathsforward and runs it from its own .venv.
+# nemik:W3205: a pyproject.toml that is there and cannot be read says neither, and is told as itself.
 nemik:AdoptionShape a sh:NodeShape ;
     sh:targetSubjectsOf nemik:pathsforwardAdoption ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message "whether the queue's writer is this repo's own dependency is not known: {?why}; make that file readable to nemik.tomlreader, or teach the reader what it holds" ;
+        sh:select """
+            SELECT $this ?why WHERE {
+                $this <https://github.com/mikemol/nemik/ns#pathsforwardAdoption> ?state .
+                FILTER(STRSTARTS(STR(?state), "unreadable: "))
+                BIND(STRAFTER(STR(?state), "unreadable: ") AS ?why)
+            }""" ] ;
     sh:property [ sh:path nemik:pathsforwardAdoption ; sh:not [ sh:in ( "missing" "no-pyproject" ) ] ;
                   sh:severity sh:Warning ;
                   sh:message "the queue's writer is not this repo's own dependency: uv add a sha-pinned mikemol-pathsforward (mtools INSTALL.md) and run .venv/bin/mikemol-paths-forward" ] .

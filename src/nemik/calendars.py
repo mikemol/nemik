@@ -17,7 +17,6 @@ import os
 import re
 import sys
 import tempfile
-import tomllib
 from datetime import date, datetime
 from pathlib import Path
 from typing import NamedTuple, TypedDict
@@ -32,6 +31,7 @@ from nemik.blocks import ref
 from nemik.check import survey
 from nemik.queuefiles import default_root
 from nemik.say import say, warn
+from nemik.tomlreader import loads as loads_toml
 from nemik.tomlview import table
 from nemik.vtodo import DEFAULT_HELPER
 
@@ -147,7 +147,7 @@ def load_calendars(path: Path = DEFAULT_CONFIG) -> dict[str, Calendar]:
     """
     if not path.exists():
         return {}
-    parsed: object = tomllib.loads(path.read_text(encoding="utf-8"))
+    parsed: object = loads_toml(path.read_text(encoding="utf-8"))
     cals: object = table(parsed).get("calendars", {})
     if not isinstance(cals, dict):
         msg = f'{path}: [calendars] must be a table of label = "collection name"'

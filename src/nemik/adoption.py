@@ -10,6 +10,7 @@ each repo's pyproject.toml and reports one of:
     owner           the repo that ships the package (it contains its pyproject)
     missing         a pyproject.toml without that dependency
     no-pyproject    no pyproject.toml at all
+    unreadable      one that is there and could not be read, with the file and the reason after it
     unobservable    a queue read from an export with no repo tree beside it (luthen's pod)
 
 This module is the pure half (nemik:W1179): functions of a parsed document with builtin types and
