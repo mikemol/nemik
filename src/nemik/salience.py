@@ -33,46 +33,6 @@ if TYPE_CHECKING:
 
 DECIMALS = 4
 
-# nemik:W403: one document build asked for the same repo's solve up to four times (the ranking, the
-# edge widths twice, the operator-ask weights), each a full flow solve over the same graph: 58
-# solves, 245 of 268 profiled seconds. Inside `memo_audits()` an identical audit is answered from
-# this table; outside it nothing is cached, so a CLI run computes exactly as before.
-_MEMO: list[dict[tuple[object, ...], Audit] | None] = [None]
-
-
-class MemoAudits:
-    """The block of one build, in which repeated identical audits are answered from a table.
-
-    A class with __enter__ and __exit__, not contextlib.contextmanager (nemik:W1897): contextlib
-    is a wall for the pinned Codon, and the compiler calls __exit__ with no arguments where
-    CPython passes three, so it takes *args (a defaulted `object` parameter aborts the compile).
-    """
-
-    outer: dict[tuple[object, ...], Audit] | None
-
-    def __init__(self) -> None:
-        """Hold no table until the block is entered."""
-        self.outer = None
-
-    def __enter__(self) -> None:
-        """Open the table, or share the one an enclosing block opened."""
-        self.outer = _MEMO[0]
-        _MEMO[0] = {} if self.outer is None else self.outer
-
-    def __exit__(self, *args: object) -> None:
-        """Put back what the enclosing block had, an empty table or none."""
-        _MEMO[0] = self.outer
-
-
-def memo_audits() -> MemoAudits:
-    """Answer repeated identical audits from a table for the duration of the block (one build).
-
-    Returns:
-        The block to enter with `with`.
-
-    """
-    return MemoAudits()
-
 
 class Row:
     """One ready card of the ranked repo under both arms."""
@@ -200,6 +160,48 @@ class Audit:
         return sorted(out)
 
 
+# nemik:W403: one document build asked for the same repo's solve up to four times (the ranking, the
+# edge widths twice, the operator-ask weights), each a full flow solve over the same graph: 58
+# solves, 245 of 268 profiled seconds. Inside `memo_audits()` an identical audit is answered from
+# this table; outside it nothing is cached, so a CLI run computes exactly as before. It stands below
+# Audit, as Codon reads a module's annotations in order (nemik:W2690).
+_SOLVED: list[dict[tuple[object, ...], Audit] | None] = [None]
+
+
+class MemoAudits:
+    """The block of one build, in which repeated identical audits are answered from a table.
+
+    A class with __enter__ and __exit__, not contextlib.contextmanager (nemik:W1897): contextlib
+    is a wall for the pinned Codon, and the compiler calls __exit__ with no arguments where
+    CPython passes three, so it takes *args (a defaulted `object` parameter aborts the compile).
+    """
+
+    outer: dict[tuple[object, ...], Audit] | None
+
+    def __init__(self) -> None:
+        """Hold no table until the block is entered."""
+        self.outer = None
+
+    def __enter__(self) -> None:
+        """Open the table, or share the one an enclosing block opened."""
+        self.outer = _SOLVED[0]
+        _SOLVED[0] = {} if self.outer is None else self.outer
+
+    def __exit__(self, *args: object) -> None:
+        """Put back what the enclosing block had, an empty table or none."""
+        _SOLVED[0] = self.outer
+
+
+def memo_audits() -> MemoAudits:
+    """Answer repeated identical audits from a table for the duration of the block (one build).
+
+    Returns:
+        The block to enter with `with`.
+
+    """
+    return MemoAudits()
+
+
 def _number(ref: str) -> int:
     return int(ref.rsplit("W", 1)[1])
 
@@ -239,14 +241,26 @@ def _memo_key(
     )
 
 
-def _open_graph(
-    g: Graph, *, workable: bool
-) -> tuple[set[Node], dict[Node, set[Node]], set[Node]]:
+def _workable(g: Graph, ready: set[Node]) -> set[Node]:
+    """Leave out the cards that nobody can pick up now.
+
+    Returns:
+        those of `ready` whose state is ready or working.
+
+    """
+    return {
+        n
+        for n in ready
+        if (n, OSLC_CM.state, NEMIK.Ready) in g
+        or (n, OSLC_CM.state, NEMIK.Working) in g
+    }
+
+
+def _open_graph(g: Graph) -> tuple[set[Node], dict[Node, set[Node]], set[Node]]:
     """Read the open cards, what each waits for and which have nothing to wait for.
 
     Returns:
-        the open cards, their open prerequisites and the ready ground (narrowed to ready or
-        working cards when `workable`).
+        the open cards, their open prerequisites and the ready ground.
 
     """
     nodes = {n for n in g.subjects(OSLC_CM.state, None) if open_card(g, n)}
@@ -255,15 +269,7 @@ def _open_graph(
         for s in successors(g, p):
             if s in nodes and s != p:
                 prereq.setdefault(s, set()).add(p)
-    ready = {n for n in nodes if n not in prereq}
-    if workable:
-        ready = {
-            n
-            for n in ready
-            if (n, OSLC_CM.state, NEMIK.Ready) in g
-            or (n, OSLC_CM.state, NEMIK.Working) in g
-        }
-    return nodes, prereq, ready
+    return nodes, prereq, {n for n in nodes if n not in prereq}
 
 
 def _cone(g: Graph, n: Node, nodes: set[Node]) -> set[Node]:
@@ -386,13 +392,13 @@ class AuditOptions(NamedTuple):
 
 
 NO_OPTIONS = AuditOptions()
+WORKABLE = AuditOptions(workable=True)
 
 
 def audit(
     g: Graph,
     repo: str,
     weights: Weights | None = None,
-    *,
     options: AuditOptions = NO_OPTIONS,
 ) -> Audit:
     """Run both arms over the ready cards of `repo`.
@@ -427,7 +433,7 @@ def audit(
     # bypass it.
     key: tuple[object, ...] | None = None
     if (
-        _MEMO[0] is not None
+        _SOLVED[0] is not None
         and options.residue is None
         and options.gate_weights is None
     ):
@@ -443,9 +449,11 @@ def audit(
                 options.wait_weight,
             ),
         )
-        if key in _MEMO[0]:
-            return _MEMO[0][key]
-    nodes, prereq, ready = _open_graph(g, workable=options.workable)
+        if key in _SOLVED[0]:
+            return _SOLVED[0][key]
+    nodes, prereq, ready = _open_graph(g)
+    if options.workable:
+        ready = _workable(g, ready)
     mine = sorted((n for n in ready if repo_of(n) == repo), key=_node_number)
     population, reach = _reach(g, mine, nodes)
     sources = sorted((x for x in population if x in prereq), key=str)
@@ -490,8 +498,8 @@ def audit(
         demand,
         reach,
     )
-    if key is not None and _MEMO[0] is not None:
-        _MEMO[0][key] = result
+    if key is not None and _SOLVED[0] is not None:
+        _SOLVED[0][key] = result
     return result
 
 
@@ -671,7 +679,6 @@ def salience_of(
     g: Graph,
     repo: str,
     weights: Weights,
-    *,
     toward: str = "",
 ) -> dict[str, Rat]:
     """Solve `repo`'s ready cards and return each card's exact flow salience, by `repo:W<n>`.
@@ -700,20 +707,19 @@ def edge_currents(
     g: Graph,
     repo: str,
     weights: Weights,
-    *,
-    workable: bool = True,
+    options: AuditOptions = WORKABLE,
 ) -> dict[tuple[str, str], float]:
     """Give the demand across each dependency in `repo`'s solve, by (needing card, prerequisite).
 
     Each key is the `repo:W<n>` of the card that needs and of its prerequisite: what the view draws
     as an edge's width (nemik:W264). Floats: the view needs a magnitude, not the exact fraction.
-    `workable` False takes the open ground, so the edges into an operator ask (a card waiting
-    outside the graph) carry their current too (W298).
+    NO_OPTIONS takes the open ground, so the edges into an operator ask (a card waiting outside
+    the graph) carry their current too (W298).
 
     Returns:
         The demand on each dependency as a float, keyed by (needing card,
         prerequisite).
 
     """
-    flow = audit(g, repo, weights, options=AuditOptions(workable=workable)).flow
+    flow = audit(g, repo, weights, options).flow
     return {edge: float(amount) for edge, amount in flow.current.items()}

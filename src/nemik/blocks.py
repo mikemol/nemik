@@ -117,16 +117,12 @@ class InboundRow(TypedDict):
     letters: NotRequired[list[str]]
 
 
-def inbound(g: Graph, *, letters: bool = False) -> list[InboundRow]:
+def inbound(g: Graph) -> list[InboundRow]:
     """Every open waypoint waiting on another workstream, with the blocker's claiming waypoints.
 
-    With `letters`, each row also carries the letter files the waiting waypoint cites (nemik:W275):
-    the CLI shows them; the served and published documents leave them out, since a file name can
-    say more than the title it sits beside.
-
     Returns:
-        One row per waiting waypoint (blocked, title, blocked_on, blocker, claimed_by, and the
-        letters when asked), sorted by blocker, blocked and claimed_by.
+        One row per waiting waypoint (blocked, title, blocked_on, blocker and claimed_by), sorted
+        by blocker, blocked and claimed_by.
 
     """
     out: list[InboundRow] = []
@@ -157,10 +153,27 @@ def inbound(g: Graph, *, letters: bool = False) -> list[InboundRow]:
             "blocker": blocker,
             "claimed_by": sorted(ref(c) for c in claims),
         }
-        if letters:
-            row["letters"] = sorted(str(o) for o in g.objects(node, NEMIK.letter))
         out.append(row)
     return sorted(out, key=operator.itemgetter("blocker", "blocked", "claimed_by"))
+
+
+def inbound_with_letters(g: Graph) -> list[InboundRow]:
+    """Give `inbound`'s rows with the letter files each waiting waypoint cites (nemik:W275).
+
+    The CLI shows them; the served and published documents take `inbound`'s, since a file name can
+    say more than the title it sits beside.
+
+    Returns:
+        The same rows in the same order, each with its letters, sorted, or none.
+
+    """
+    cited: dict[str, list[str]] = {}
+    for node, _, letter in g.triples((None, NEMIK.letter, None)):
+        cited.setdefault(ref(node), []).append(str(letter))
+    rows = inbound(g)
+    for row in rows:
+        row["letters"] = sorted(cited.get(row["blocked"], []))
+    return rows
 
 
 def ready_behind_open(g: Graph) -> dict[Node, list[Node]]:

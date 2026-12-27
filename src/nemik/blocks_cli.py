@@ -21,7 +21,7 @@ from nemik.adapter import ledger_graph
 from nemik.blocks import (
     CATEGORIES,
     credential_shaped_asks,
-    inbound,
+    inbound_with_letters,
     operator_asks,
     sudo_shaped_asks,
     with_salience,
@@ -128,9 +128,7 @@ def main(argv: list[str] | None = None, g: Graph | None = None) -> None:
             if qg is not None:
                 g += qg
     blocks = [
-        b
-        for b in inbound(g, letters=True)
-        if not args.repo or b["blocker"] == args.repo
+        b for b in inbound_with_letters(g) if not args.repo or b["blocker"] == args.repo
     ]
     if args.json:
         say(json.dumps(blocks, indent=2))

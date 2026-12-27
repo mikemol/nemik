@@ -92,7 +92,7 @@ from nemik.roundcli import bindings_of
 from nemik.roundfile import ROUND_FILE
 from nemik.roundgauges import round_board
 from nemik.runlogs import runs_graph
-from nemik.salience import edge_currents, memo_audits
+from nemik.salience import NO_OPTIONS, edge_currents, memo_audits
 from nemik.say import say, warn
 from nemik.score import load_weights
 from nemik.stackable import manifest
@@ -1288,7 +1288,7 @@ def _edge_widths(
             gn,
             repo,
             weights,
-            workable=False,
+            NO_OPTIONS,
         ).items():
             if pair[1] in asked:
                 crossed[pair] += amount

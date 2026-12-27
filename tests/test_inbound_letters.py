@@ -17,7 +17,7 @@ from nemik.adapter import (
     waypoint_uri,
     workstream_uri,
 )
-from nemik.blocks import inbound
+from nemik.blocks import inbound, inbound_with_letters
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -84,7 +84,15 @@ def test_inbound_carries_the_letters_only_when_asked() -> None:
     g.add((waiter, OSLC_CM.state, STATE["blocked"]))
     g.add((waiter, NEMIK.waitsFor, workstream_uri("b")))
     g.add((waiter, NEMIK.letter, Literal("b/inbox/2026-10-10-ask.md")))
-    (plain,) = inbound(g)
-    (with_letters,) = inbound(g, letters=True)
-    assert "letters" not in plain
-    assert with_letters["letters"] == ["b/inbox/2026-10-10-ask.md"]
+    g.add((waiter, NEMIK.letter, Literal("b/inbox/2026-10-09-ask.md")))
+    silent = waypoint_uri("a", "W10")
+    g.add((silent, OSLC_CM.state, STATE["blocked"]))
+    g.add((silent, NEMIK.waitsFor, workstream_uri("b")))
+    plain, lettered = inbound(g), inbound_with_letters(g)
+    assert [row["blocked"] for row in plain] == ["a:W10", "a:W9"]
+    assert all("letters" not in row for row in plain)
+    two = ["b/inbox/2026-10-09-ask.md", "b/inbox/2026-10-10-ask.md"]
+    assert [row["letters"] for row in lettered] == [[], two]
+    assert [{**row, "letters": []} for row in plain] == [
+        {**row, "letters": []} for row in lettered
+    ]
