@@ -169,6 +169,72 @@ def critical_cards(by_cite: dict[str, Card], scope: set[str] | None = None) -> C
     )
 
 
+def repo_chain(by_cite: dict[str, Card], repo: str) -> dict[str, object]:
+    """Give one repo's critical chain and its ready cards, nearest the chain first (nemik:W3206).
+
+    Only the repo's own open cards count, so a card that waits for another repo is a first card
+    here; `outside` names what the chain's first cards wait for elsewhere, one step away.
+
+    Returns:
+        length: how many cards deep the chain is. chain: its cards, every one of slack 0. outside:
+        the open cards of other repos that its first cards wait for. ready: each ready card with
+        its slack, by slack, then rank, then cite.
+
+    """
+    scope = {c for c, card in by_cite.items() if card.repo == repo and not card.done}
+    found = critical_cards(by_cite, scope)
+    first = [by_cite[c] for c in found.chain if found.rank[c] == 1]
+    outside = {
+        name
+        for card in first
+        for name in (*card.waits_for, *card.enabled_by)
+        if name in by_cite and not by_cite[name].done and by_cite[name].repo != repo
+    }
+
+    def nearest(cite: str) -> tuple[int, int, str]:
+        return (found.slack[cite], found.rank[cite], cite)
+
+    ready = sorted((c for c in scope if by_cite[c].state == "ready"), key=nearest)
+    return {
+        "length": found.length,
+        "chain": found.chain,
+        "outside": sorted(outside),
+        "ready": [[c, found.slack[c]] for c in ready],
+    }
+
+
+def chain_reading(g: Graph) -> dict[str, object]:
+    """Read every repo's chain and the fleet's cycles, for `nemik-check --critical-out`.
+
+    Args:
+        g: The merged queue graph, annotated.
+
+    Returns:
+        repos: by repo, repo_chain for each queue that was read, one with no cards too, and only
+        `unreadable`, the reason, for each that was not; so a repo with no entry is not in the
+        fleet. cycles: cards that wait for each other, each group with whether the operator can
+        break it.
+
+    """
+    plain = cards(g)
+    read = {card.repo for card in plain.values()}
+    read |= {_workstream(n) for n in g.subjects(NEMIK.pathsforwardAdoption, None)}
+    repos = {repo: repo_chain(plain, repo) for repo in sorted(read)}
+    for node, _, why in g.triples((None, NEMIK.queueUnreadable, None)):
+        repos[_workstream(node)] = {"unreadable": str(why)}
+    return {"repos": repos, "cycles": cycles(g)}
+
+
+def _workstream(node: Node) -> str:
+    """Give the repo a workstream's node stands for.
+
+    Returns:
+        Its name.
+
+    """
+    return str(node).removeprefix(BASE)
+
+
 def _pop_group(stack: list[Node], on_stack: set[Node], root: Node) -> list[Node]:
     """Pop the cards of one strongly connected component off Tarjan's stack, down to its root.
 

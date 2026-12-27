@@ -86,8 +86,9 @@ def test_an_unchanged_fleet_is_surveyed_once(
     monkeypatch.setenv("NEMIK_CACHE_DIR", str(tmp_path / "cache"))
     monkeypatch.setattr(check, "default_root", lambda: root)
     monkeypatch.setattr(check, "survey_lines", survey)
-    assert check.cached_survey(root, digest=True) == (["OK        a"], 0)
-    assert check.cached_survey(root, digest=True) == (["OK        a"], 0)
+    empty: dict[str, object] = {"repos": {}, "cycles": []}
+    assert check.cached_survey(root, digest=True) == (["OK        a"], 0, empty)
+    assert check.cached_survey(root, digest=True) == (["OK        a"], 0, empty)
     assert len(calls) == 1
     queue = root / "a" / ".claude" / queuefiles.QUEUE
     queue.write_text(QUEUE.replace("[]", "[ ]", 1), encoding="utf-8")

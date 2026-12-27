@@ -53,7 +53,7 @@ from nemik.blocks import (
 )
 from nemik.collapse import disagreements
 from nemik.collapse import lines as collapse_lines
-from nemik.critical import cycles
+from nemik.critical import chain_reading, cycles
 from nemik.critical import parse_args as critical_args
 from nemik.critical import report as critical_report
 from nemik.digest import collapse, delta
@@ -98,7 +98,7 @@ from nemik.rolling import counts as landing_counts
 from nemik.rolling import message as rolling_message
 from nemik.rolls import idle_run, stalled
 from nemik.roundfile import no_fill_findings, round_sizes
-from nemik.say import say
+from nemik.say import say, write_whole
 from nemik.shaclinc import identified as shacl_identified
 from nemik.shims.work_cli import in_gate
 from nemik.tomlreader import loads as loads_toml
@@ -1872,7 +1872,8 @@ def survey_lines(
     """Run the fleet survey and print-ready lines for it.
 
     Returns:
-        (lines, how many queues violate or are unreadable, the merged graph).
+        (lines, how many queues violate or are unreadable, the merged graph). In the graph the
+        workstream of a queue that could not be read says why (nemik:W3206).
 
     """
     lines: list[str] = []
@@ -1883,12 +1884,15 @@ def survey_lines(
         failed += bad
         if g is not None:
             merged += g
+            continue
+        for _, _, why in findings:
+            merged.add((workstream_uri(repo), NEMIK.queueUnreadable, Literal(why)))
     return lines, failed, merged
 
 
 def cached_survey(
     root: Path, *, digest: bool, round_text: str = ""
-) -> tuple[list[str], int]:
+) -> tuple[list[str], int, dict[str, object]]:
     """Answer the fleet survey from the last run when none of its inputs changed (nemik:W763).
 
     Only the real fleet root is kept, as survey does for its caches. The answer is held with the
@@ -1897,12 +1901,13 @@ def cached_survey(
     The hook that runs this on every prompt then costs a hash.
 
     Returns:
-        (lines, failed) as survey_lines gives them.
+        (lines, failed) as survey_lines gives them, and the chains of the same graph (nemik:W3206).
+        Those take a second beside a survey, so they are always read, and kept with the answer.
 
     """
     if root.resolve() != default_root().resolve():
-        lines, failed, _ = survey_lines(root, digest=digest, round_text=round_text)
-        return lines, failed
+        lines, failed, merged = survey_lines(root, digest=digest, round_text=round_text)
+        return lines, failed, chain_reading(merged)
     key = cachestore.content_key(
         survey_inputs(root, digest=digest, round_text=round_text)
     )
@@ -1913,20 +1918,23 @@ def cached_survey(
         held = None
     doc = table(held)
     if doc.get("key") == key:
-        said, bad = doc.get("lines"), doc.get("failed")
-        if isinstance(said, list) and isinstance(bad, int):
-            return [str(line) for line in said], bad
-    lines, failed, _ = survey_lines(root, digest=digest, round_text=round_text)
-    payload: dict[str, object] = {"key": key, "lines": lines, "failed": failed}
-    body = json.dumps(payload)
+        said, bad, read = doc.get("lines"), doc.get("failed"), table(doc.get("chains"))
+        if isinstance(said, list) and isinstance(bad, int) and read:
+            return [str(line) for line in said], bad, read
+    lines, failed, merged = survey_lines(root, digest=digest, round_text=round_text)
+    chains = chain_reading(merged)
+    payload: dict[str, object] = {
+        "key": key,
+        "lines": lines,
+        "failed": failed,
+        "chains": chains,
+    }
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
-        tmp = path.with_name(f".{DIGEST_FILE}.{os.getpid()}")
-        tmp.write_text(body, encoding="utf-8")
-        tmp.replace(path)
+        write_whole(str(path), json.dumps(payload))
     except OSError:
-        return lines, failed
-    return lines, failed
+        return lines, failed, chains
+    return lines, failed, chains
 
 
 def warning_rows(root: Path) -> dict[str, tuple[list[str], int]]:
@@ -2014,39 +2022,6 @@ def summary_line(found: list[str], failed: int) -> str:
     )
 
 
-def run_survey(
-    root: Path,
-    *,
-    digest: bool,
-    dump: Path | None,
-    since: str | None = None,
-    round_text: str = "",
-) -> int:
-    """Print the provenance and the fleet survey, and give the failure count (nemik:W763, W766).
-
-    An unchanged fleet answers from the last run; a `dump` needs the merged graph, so it always
-    surveys. With `since`, only what changed since the digest saved in that file is printed, then
-    a count of the rest (the file is kept current, one per reader).
-
-    Returns:
-        How many queues violate or are unreadable; main turns it into the exit code.
-
-    """
-    lines = list(provenance(root))
-    if dump:
-        found, failed, merged = survey_lines(root, digest=digest, round_text=round_text)
-        merged.serialize(destination=dump, format="turtle")
-    else:
-        found, failed = cached_survey(root, digest=digest, round_text=round_text)
-    lines.extend(found)
-    if since:
-        lines = unseen(lines, Path(since))
-    for line in lines:
-        say(line)
-    sys.stdout.write(summary_line(found, failed) + "\n")
-    return failed
-
-
 class Options(argparse.Namespace):
     """The parsed command line of nemik-check, typed so no read of it is an Any (nemik:W1187)."""
 
@@ -2063,6 +2038,60 @@ class Options(argparse.Namespace):
     round_file: Path | None
     digest: bool
     since: str | None
+    critical_out: list[Path]
+
+
+def write_chains(path: Path, read: dict[str, object], as_of: str) -> None:
+    """Write the chains of a survey to a file, whole or not at all (nemik:W3206).
+
+    Args:
+        path: The file; its directory exists.
+        read: What nemik.critical.chain_reading gave.
+        as_of: When the run that writes it began to read the queues.
+
+    """
+    doc: dict[str, object] = {"version": 1, "as_of": as_of}
+    doc.update(read)
+    write_whole(str(path), json.dumps(doc))
+
+
+def answer_survey(args: Options, round_text: str) -> int:
+    """Print the provenance and the fleet survey, and give the failure count (nemik:W763, W766).
+
+    An unchanged fleet answers from the last run; `--dump` needs the merged graph, so it always
+    surveys. With `--since`, only what changed since the digest saved in that file is printed, then
+    a count of the rest (the file is kept current, one per reader).
+
+    Args:
+        args: The command line.
+        round_text: What the round file holds, "" with none.
+
+    Returns:
+        How many queues violate or are unreadable; main turns it into the exit code.
+
+    """
+    as_of = stamp(datetime.now(UTC))
+    digest = args.digest
+    lines = list(provenance(args.root))
+    if args.dump:
+        found, failed, merged = survey_lines(
+            args.root, digest=digest, round_text=round_text
+        )
+        merged.serialize(destination=args.dump, format="turtle")
+        chains = chain_reading(merged) if args.critical_out else {}
+    else:
+        found, failed, chains = cached_survey(
+            args.root, digest=digest, round_text=round_text
+        )
+    for path in args.critical_out:
+        write_chains(path, chains, as_of)
+    lines.extend(found)
+    if args.since:
+        lines = unseen(lines, Path(args.since))
+    for line in lines:
+        say(line)
+    sys.stdout.write(summary_line(found, failed) + "\n")
+    return failed
 
 
 def wake_main(argv: list[str] | None = None, g: Graph | None = None) -> None:
@@ -2245,6 +2274,24 @@ def main(argv: list[str] | None = None) -> None:
         help="the round file nemik-rank wrote; a repo whose working cards meet or exceed its "
         "round's width is warned (nemik:W2636). Without it, no such warning",
     )
+    ap.add_argument(
+        "--critical-out",
+        type=Path,
+        action="append",
+        default=list[Path](),
+        metavar="FILE",
+        help="with the survey, also write each repo's critical chain to FILE as JSON, whole or not "
+        "at all (nemik:W3206): version, as_of (when this run began to read), repos and cycles. A "
+        "repo has length, chain (every card of slack 0), outside (the open cards of other repos "
+        "that the chain's first cards wait for) and ready: [cite, slack] pairs, least slack first, "
+        "then lowest rank, then cite. Slack is how many cards longer the card's own path could "
+        "grow before the repo's chain does: 0 is on the critical chain, 1 or 2 is near it. TWO "
+        "TRAPS: a chain counts its own repo's cards only, so its first card may wait on another "
+        "repo, the operator or a condition, and only the first of these is in outside; and a cycle "
+        "([cards, true when the operator can break it]) never clears by working one of its cards. "
+        "A queue that could not be read has only unreadable, the reason; a repo with no entry has "
+        "no queue under the root",
+    )
     args = ap.parse_args(argv, namespace=Options())
     if args.realizability:
         sys.exit(_realizability(args.root))
@@ -2264,16 +2311,9 @@ def main(argv: list[str] | None = None) -> None:
     if dry is not None:
         sys.exit(dry)
 
-    digest: bool = args.digest
     try:
         drawn = args.round_file.read_text(encoding="utf-8") if args.round_file else ""
-        failed = run_survey(
-            args.root,
-            digest=digest,
-            dump=args.dump,
-            since=args.since,
-            round_text=drawn,
-        )
+        failed = answer_survey(args, drawn)
     except (OSError, ValueError, TypeError, KeyError, RuntimeError) as error:
         # nemik:W1031: a crash is a cause too; name it on stdout, where the parser reads
         sys.stdout.write(f"NEMIK-CHECK error: {type(error).__name__}: {error}\n")
