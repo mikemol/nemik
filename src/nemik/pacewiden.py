@@ -9,6 +9,8 @@ the pace reads in a few days; a quiet one needs the long window, and one quiet f
 sample in the short window at all, so the ratchets that exist come from the store's series list,
 not from the short export.
 
+    fleet_selector(selector, fleet)          the selector narrowed to the fleet's repos
+    strays(known, fleet)                     the repos of the store that are no workstream
     known_from(text)                         the (repo, ratchet) pairs of a series-list answer
     short_by_repo(text, window, known)       the ratchets short of what the pace reads, by repo
     widened_selector(selector, repo, names)  the selector narrowed to those ratchets of one repo
@@ -22,6 +24,39 @@ from nemik.tracker import DICT, LIST, parse_tree
 
 # characters that mean something in a PromQL regular expression, escaped to match themselves
 REGEX_META = ".+*?()|[]{}^$\\"
+
+
+def fleet_selector(selector: str, fleet: list[str]) -> str:
+    """Narrow a selector to the repos of the fleet (nemik:W3201).
+
+    A gate run in a git worktree labels its counts with that directory's name, so the store holds
+    repos that are no workstream. The query names those that are, and a stray one cannot come back
+    whatever it is called.
+
+    Args:
+        selector: A selector ending in a closing brace.
+        fleet: The workstreams, by name.
+
+    Returns:
+        The selector with a repo matcher added.
+
+    """
+    names = "|".join(_escaped(name) for name in sorted(fleet))
+    return f'{selector[:-1]},repo=~"{names}"}}'
+
+
+def strays(known: list[tuple[str, str]], fleet: list[str]) -> list[str]:
+    """Name the repos of the store's ratchets that are no workstream.
+
+    Args:
+        known: Every (repo, ratchet) the store holds in the long window.
+        fleet: The workstreams, by name.
+
+    Returns:
+        The names, sorted, each once.
+
+    """
+    return sorted({repo for repo, _ in known} - set(fleet))
 
 
 def known_from(text: str) -> list[tuple[str, str]]:

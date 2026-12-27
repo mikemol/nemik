@@ -4,8 +4,11 @@
 
 from pathlib import Path
 
-from nemik.hostroot_cli import NARROW_SINCE, RATCHET_SELECTOR, ratchet_export
-from nemik.pacewiden import known_from, short_by_repo, widened_selector
+import pytest
+
+from nemik.hostroot_cli import NARROW_SINCE, RATCHET_SELECTOR, fleet_of, ratchet_export
+from nemik.pacewiden import fleet_selector, known_from, short_by_repo, widened_selector
+from nemik.queuefiles import QUEUE
 from nemik.ratchetpace import MIN_WINDOWS, WINDOW
 
 # samples enough for the observed fall and for the seed of what the ratchet owes
@@ -15,6 +18,45 @@ WIDE = "30d"
 TWICE = 2  # the quiet ratchet's line from the long answer and from the short one
 ROOT = Path("store-root")
 STEP_MS = 1000
+FLEET = ["a", "b.c"]
+OF_FLEET = '{__name__="mikemol.ratchet.value",repo=~"a|b\\\\.c"}'
+
+
+def test_the_selector_is_narrowed_to_the_fleet() -> None:
+    """nemik:W3201: every workstream by name, a dot in one matching itself."""
+    assert fleet_selector(RATCHET_SELECTOR, ["b.c", "a"]) == OF_FLEET
+
+
+def test_a_repo_that_is_no_workstream_is_not_asked_for_and_is_named(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """nemik:W3201: a gate run in a worktree labels its counts with that directory's name.
+
+    resumes-gfs-wt has no leading dot, so it is the fleet that says what a repo is, not the name.
+    """
+    left = [(".nemik-w2602-wt", "x"), ("resumes-gfs-wt", "x"), ("resumes-gfs-wt", "y")]
+    pairs = [("a", "busy.json"), *left]
+    store = _Store(pairs, {"ratchet.value": _line("a", "busy.json", LONG)})
+    assert ratchet_export(ROOT, FLEET, store.export, store.series)
+    assert store.calls == [(OF_FLEET, NARROW_SINCE)]
+    said = capsys.readouterr().err
+    assert "2 repo(s) in the store" in said
+    assert said.endswith(": .nemik-w2602-wt, resumes-gfs-wt\n")
+    store.pairs = [("a", "busy.json")]
+    ratchet_export(ROOT, FLEET, store.export, store.series)
+    assert not capsys.readouterr().err
+
+
+def test_the_fleet_is_the_directories_with_a_queue(tmp_path: Path) -> None:
+    """A directory without one is no workstream, and no fleet at all is refused."""
+    refused = pytest.raises(OSError, match="no workstream under")
+    with refused:
+        fleet_of(tmp_path)
+    for name in ("b", "a", ".a-wt"):
+        (tmp_path / name / ".claude").mkdir(parents=True)
+        (tmp_path / name / ".claude" / QUEUE).write_text("{}", encoding="utf-8")
+    (tmp_path / "a-gfs-wt").mkdir()
+    assert fleet_of(tmp_path) == ["a", "b"]
 
 
 def _line(repo: str, ratchet: str, samples: int) -> str:
@@ -127,8 +169,8 @@ def test_enough_samples_in_three_days_make_one_call() -> None:
     store = _Store(
         [("a", "busy.json")], {"ratchet.value": _line("a", "busy.json", LONG)}
     )
-    assert ratchet_export(ROOT, store.export, store.series)
-    assert store.calls == [(RATCHET_SELECTOR, NARROW_SINCE)]
+    assert ratchet_export(ROOT, ["a"], store.export, store.series)
+    assert [since for _, since in store.calls] == [NARROW_SINCE]
 
 
 def test_a_quiet_ratchet_is_asked_again_over_the_long_window_alone() -> None:
@@ -136,7 +178,7 @@ def test_a_quiet_ratchet_is_asked_again_over_the_long_window_alone() -> None:
     both = "\n".join([_line("a", "busy.json", LONG), _line("a", "quiet.json", SHORT)])
     answers = {'repo="a"': _line("a", "quiet.json", LONG), "ratchet.value": both}
     store = _Store([("a", "busy.json"), ("a", "quiet.json")], answers)
-    text = ratchet_export(ROOT, store.export, store.series)
+    text = ratchet_export(ROOT, ["a"], store.export, store.series)
     assert [since for _, since in store.calls] == [NARROW_SINCE, WIDE]
     assert 'ratchet=~"quiet\\\\.json"' in store.calls[1][0]
     assert "busy" in text
@@ -147,7 +189,7 @@ def test_a_ratchet_quiet_for_days_is_widened_not_dropped() -> None:
     """A ratchet with no sample in the short window is asked for over the long one."""
     answers = {'repo="aeternum"': _line("aeternum", "*.py", LONG)}
     store = _Store([("aeternum", "*.py")], answers)
-    text = ratchet_export(ROOT, store.export, store.series)
+    text = ratchet_export(ROOT, ["aeternum"], store.export, store.series)
     assert "aeternum" in text
     assert [since for _, since in store.calls] == [NARROW_SINCE, WIDE]
 
@@ -165,7 +207,7 @@ def test_a_widen_that_fails_raises_so_the_run_keeps_the_old_file() -> None:
     store = _Store([("a", "quiet.json")], {})
     caught = ""
     try:
-        ratchet_export(ROOT, failing, store.series)
+        ratchet_export(ROOT, ["a"], failing, store.series)
     except OSError as error:
         caught = str(error)
     assert "500" in caught

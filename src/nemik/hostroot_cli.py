@@ -41,7 +41,14 @@ from nemik.pacerun import (
     tombstones_of,
     with_memory,
 )
-from nemik.pacewiden import known_from, short_by_repo, widened_selector
+from nemik.pacewiden import (
+    fleet_selector,
+    known_from,
+    short_by_repo,
+    strays,
+    widened_selector,
+)
+from nemik.queuefiles import QUEUE, workstream_files
 from nemik.ratchetpace import WINDOW
 from nemik.say import write_whole
 
@@ -252,15 +259,36 @@ def pace_file(source: Path, target: Path | None, stamp: str) -> int:
 NARROW_SINCE = "3d"
 
 
+def fleet_of(root: Path) -> list[str]:
+    """Name the workstreams under the root, the repos whose ratchets have a pace (nemik:W3201).
+
+    Returns:
+        The names, sorted.
+
+    Raises:
+        OSError: when there is none: the pace of no repo would replace a good file.
+
+    """
+    fleet = [repo for repo, _ in workstream_files(root, QUEUE)]
+    if not fleet:
+        message = f"no workstream under {root}, so no repo to ask the store for"
+        raise OSError(message)
+    return fleet
+
+
 def ratchet_export(
     root: Path,
+    fleet: list[str],
     export: Callable[[str, Path, str], str],
     series: Callable[[str, Path], str],
 ) -> str:
-    """Read the ratchet values: a short window, and the long one only for ratchets short of it.
+    """Read the fleet's ratchet values: a short window, and the long one for those short of it.
+
+    The repos the store holds that are no workstream are not asked for, and are named on stderr.
 
     Args:
         root: The directory holding the luthen-observability checkout, which names the store.
+        fleet: The workstreams, by name (fleet_of).
         export: Reads the store's raw export of a selector over a relative window (vm_export).
         series: Reads the store's series list of a selector (vm_series).
 
@@ -269,8 +297,15 @@ def ratchet_export(
         Their samples repeat, and the series reader merges them by sample time.
 
     """
-    short = export(RATCHET_SELECTOR, root, NARROW_SINCE)
-    known = known_from(series(RATCHET_SELECTOR, root))
+    short = export(fleet_selector(RATCHET_SELECTOR, fleet), root, NARROW_SINCE)
+    held = known_from(series(RATCHET_SELECTOR, root))
+    left = strays(held, fleet)
+    if left:
+        sys.stderr.write(
+            f"nemik-hostroot: {len(left)} repo(s) in the store are no workstream and have no "
+            f"pace: {', '.join(left)}\n"
+        )
+    known = [(repo, ratchet) for repo, ratchet in held if repo in fleet]
     wide = ""
     for repo, names in short_by_repo(short, WINDOW, known).items():
         selector = widened_selector(RATCHET_SELECTOR, repo, names)
@@ -314,12 +349,12 @@ def pace_fetch(root: Path, target: Path | None, stamp: str) -> int:
         stamp: When this run reads the store, a UTC stamp.
 
     Returns:
-        0 when written; 1 when the store cannot be reached or holds no ratchet series, the old
-        file kept.
+        0 when written; 1 when the store cannot be reached or holds no ratchet series of the fleet,
+        or there is no fleet under the root, the old file kept.
 
     """
     try:
-        answer = ratchet_export(root, vm_export, vm_series)
+        answer = ratchet_export(root, fleet_of(root), vm_export, vm_series)
         stones = tombstones_of(vm_export(RETIRED_SELECTOR, root, NARROW_SINCE))
         floors = required_floors(root, vm_export, stones.renames)
     except OSError as error:
