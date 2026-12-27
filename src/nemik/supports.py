@@ -87,6 +87,49 @@ def goals(cards: dict[str, Card], repo: str) -> list[str]:
     ]
 
 
+def supporters_under(cards: dict[str, Card], goal: str, finding: str) -> list[str]:
+    """Name a finding's supporters as they stand under a goal, so without the goal itself.
+
+    Args:
+        cards: Every card, by cite.
+        goal: The goal's cite.
+        finding: The finding's cite.
+
+    Returns:
+        The cites in order.
+
+    """
+    return [name for name in supporters(cards, finding) if name != goal]
+
+
+def finding_counts(
+    cards: dict[str, Card], goal: str
+) -> dict[tuple[str, str], tuple[int, int]]:
+    """Count the cards that support each finding of a goal, by their repo (nemik:W3204).
+
+    A finding is counted under its own repo even when no card of that repo supports it, so a
+    finding that nothing supports reads as zero and not as absent.
+
+    Args:
+        cards: Every card, by cite.
+        goal: The goal's cite; one that is not among the cards has no counts.
+
+    Returns:
+        For each finding and repo, how many supporters are open and how many are done.
+
+    """
+    counts: dict[tuple[str, str], tuple[int, int]] = {}
+    if goal not in cards:
+        return counts
+    for finding in findings(cards, goal):
+        counts[finding, cards[finding].repo] = (0, 0)
+        for name in supporters_under(cards, goal, finding):
+            key = (finding, cards[name].repo)
+            still, done = counts.get(key, (0, 0))
+            counts[key] = (still, done + 1) if cards[name].done else (still + 1, done)
+    return counts
+
+
 def goal_row(card: Card) -> dict[str, str]:
     """Write a goal's row, which stands under nothing.
 
@@ -150,7 +193,6 @@ def support_rows(cards: dict[str, Card], repo: str) -> list[dict[str, str]]:
             rows.append(finding_row(cards[finding], goal))
             rows.extend(
                 supporter_row(cards[name], goal, finding)
-                for name in supporters(cards, finding)
-                if name != goal
+                for name in supporters_under(cards, goal, finding)
             )
     return rows

@@ -64,6 +64,14 @@ def test_a_wrong_type_or_value_is_refused() -> None:
     assert _errors({**_weights(), "health": {**health, "asks_owed": [5]}})
 
 
+def test_a_counted_goal_is_cited_with_its_repo_and_once() -> None:
+    """nemik:W3204: a bare W484 names no card of the fleet, so its panel would stay empty."""
+    for cards in (["W484"], ["github"], [484], ["github:W484", "github:W484"]):
+        assert _errors({**_weights(), "finding_goals": {"cards": cards}}), cards
+    assert _errors({**_weights(), "finding_goals": {"cards": ["mtools:W1"]}}) == []
+    assert _errors({**_weights(), "finding_goals": {}})
+
+
 def test_a_key_the_schema_does_not_name_is_allowed() -> None:
     """A new section lands in the file before the schema learns it."""
     assert _errors({**_weights(), "forecast": {"days": 7}}) == []

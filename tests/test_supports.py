@@ -6,9 +6,13 @@ import json
 
 import jsonschema
 import pytest
+from rdflib import RDF, Graph
 
+from nemik.adapter import NEMIK, OSLC_CM, STATE, waypoint_uri
 from nemik.apischema import schemas_text, unmanifested
 from nemik.cards import Card
+from nemik.metrics import counted_goals, finding_lines
+from nemik.packaged import text
 from nemik.supports import findings, goals, support_rows, supporters
 
 HOST = "host"
@@ -25,6 +29,72 @@ FLEET: list[Planted] = [
     ("b:W1", "done", [], []),
 ]
 PAGE = "supports/host.json"
+GOAL_LINE = "# TYPE nemik_finding_goal_unresolved gauge"
+TYPE_LINE = "# TYPE nemik_finding_cards gauge"
+
+
+def _graph(planted: list[Planted]) -> Graph:
+    """Plant the cards as a graph, and a dropped card, host:W8.
+
+    Returns:
+        The graph.
+
+    """
+    g = Graph()
+    g.add((waypoint_uri(HOST, "W8"), RDF.type, NEMIK.Dropped))
+    node = {cite: waypoint_uri(*cite.split(":")) for cite, _, _, _ in planted}
+    for cite, state, waits, enabled in planted:
+        g.add((node[cite], OSLC_CM.state, STATE[state]))
+        for blocker in waits:
+            g.add((node[cite], NEMIK.waitsFor, node[blocker]))
+        for source in enabled:
+            g.add((node[source], NEMIK.enables, node[cite]))
+    return g
+
+
+def test_the_gauge_counts_each_findings_open_and_done_cards_by_repo() -> None:
+    """nemik:W3204: a finished card still counts; a finding nothing supports is two zeros."""
+    bare: Planted = ("host:W4", "ready", [], [])
+    goal: Planted = (GOAL, "blocked", [FAST, SLOW, "host:W4"], [])
+    lines = finding_lines(_graph([goal, *FLEET[1:], bare]), [GOAL])
+    assert lines == [
+        GOAL_LINE,
+        'nemik_finding_goal_unresolved{goal="host:W1"} 0',
+        TYPE_LINE,
+        'nemik_finding_cards{finding="host:W2",repo="a",state="open"} 1',
+        'nemik_finding_cards{finding="host:W2",repo="a",state="done"} 0',
+        'nemik_finding_cards{finding="host:W2",repo="b",state="open"} 0',
+        'nemik_finding_cards{finding="host:W2",repo="b",state="done"} 1',
+        'nemik_finding_cards{finding="host:W2",repo="host",state="open"} 0',
+        'nemik_finding_cards{finding="host:W2",repo="host",state="done"} 0',
+        'nemik_finding_cards{finding="host:W3",repo="a",state="open"} 1',
+        'nemik_finding_cards{finding="host:W3",repo="a",state="done"} 0',
+        'nemik_finding_cards{finding="host:W3",repo="host",state="open"} 0',
+        'nemik_finding_cards{finding="host:W3",repo="host",state="done"} 0',
+        'nemik_finding_cards{finding="host:W4",repo="host",state="open"} 0',
+        'nemik_finding_cards{finding="host:W4",repo="host",state="done"} 0',
+    ]
+
+
+def test_a_goal_that_is_no_card_is_told_and_has_no_counts() -> None:
+    """A zero would say that nothing supports it, and silence would not say why it is empty.
+
+    W9 is mistyped, and W8 was dropped: a dropped card has no state, so it is no card here.
+    """
+    assert finding_lines(_graph(FLEET), ["host:W9", "host:W8"]) == [
+        GOAL_LINE,
+        'nemik_finding_goal_unresolved{goal="host:W9"} 1',
+        'nemik_finding_goal_unresolved{goal="host:W8"} 1',
+        TYPE_LINE,
+    ]
+
+
+def test_the_counted_goals_are_the_declared_ones() -> None:
+    """No list declares none; the one that ships names github's goal and nothing else."""
+    declared = '[finding_goals]\ncards = ["x:W2", "x:W1"]\n'
+    assert counted_goals(declared) == ["x:W2", "x:W1"]
+    assert counted_goals("local = 1\n") == []
+    assert counted_goals(text("rank-weights.toml")) == ["github:W484"]
 
 
 def _cards(planted: list[Planted]) -> dict[str, Card]:

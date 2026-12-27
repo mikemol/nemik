@@ -366,10 +366,18 @@ def hub_modules_depend_on_everything_below() -> None:
     # reaches both already, and stalled itself does not import the shim.
     # nemik:W3203: serve publishes a goal's findings and what supports each through supports, a leaf
     # over the plain cards.
+    # nemik:W3204: metrics counts the cards behind a declared goal's findings through supports too,
+    # over index's plain cards, and reads which goals from the packaged TOML: packaged, tomlreader
+    # and tomlview, leaves all three.
     expected = {
         "metrics": lower
         | {
             "_typing",
+            "index",
+            "packaged",
+            "supports",
+            "tomlreader",
+            "tomlview",
             "cachestore",
             "flags",
             "forecast",

@@ -207,6 +207,12 @@ rosettapkg = 0
 substrate = 0
 summit = 0
 
+# nemik:W3204: the goals whose findings nemik-metrics counts the supporting cards of, as nemik_finding_cards.
+# A short list on purpose: every goal of the fleet would be 5058 series (measured 2026-12-26). A goal joins it
+# when the operator or the github host names it, each with its own card.
+[finding_goals]
+cards = ["github:W484"]
+
 # nemik:W699: the demand one loop tick of a card's ticks_blocked adds, so the cards it waits on rank
 # higher the longer the wait. Zero is the ranking without it; raising it re-baselines the rank tests.
 # nemik:W712: measured, not typed (docs/wait-weight.md, W753/W756): the median repo's ready card waits

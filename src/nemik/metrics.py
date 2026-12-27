@@ -44,6 +44,11 @@
     nemik_waypoint_age_seconds{repo,state,quantile}
                                              age of the open waypoints per state, from issued_at:
                                              quantile 0.5 is the median, 1 the oldest (W270)
+    nemik_finding_cards{finding,repo,state}  cards that support a finding of a declared goal
+                                             (rank-weights.toml [finding_goals]), by the supporting
+                                             card's repo, state open or done (W3204)
+    nemik_finding_goal_unresolved{goal}      1 for a declared goal that is no card read, so its
+                                             panel is empty for a reason; else 0
 
 Pushing is not nemik's job: luthen hosts the push path, which admits metric names only when
 its policy entails them. This command prints, and the host decides what to import.
@@ -77,7 +82,9 @@ from nemik.blocks import inbound, operator_asks, ref, with_salience
 from nemik.check import Finding, ready_neither, survey
 from nemik.flags import command_line, parse_flags
 from nemik.health import STATUSES, health, thresholds
+from nemik.index import cards
 from nemik.ledgersummary import summarize
+from nemik.packaged import text as packaged_text
 from nemik.queuefiles import LEDGER, QUEUE, default_root, workstream_files
 from nemik.rank import TIERS, rank
 from nemik.realize import judged, verdicts
@@ -87,11 +94,15 @@ from nemik.score import load_weights
 from nemik.shims.work_cli import in_gate
 from nemik.stackable import stackable_count
 from nemik.stackable_cli import drifted, history_cited
+from nemik.supports import finding_counts
+from nemik.tomlreader import loads as loads_toml
+from nemik.tomlview import table
 from nemik.wake import read_liveness, roster
 from nemik.workrows import open_leaf_stamps, tick_kinds, working_rows
 
 if TYPE_CHECKING:
     from collections.abc import Callable
+
 
 VALUED = ["--root", "--spool", "--runs", "--family"]
 USAGE = (
@@ -285,6 +296,10 @@ HELP = {
     "nemik_realizability_unjudged": "1 for a repo whose queue could not be judged.",
     "nemik_operator_salience": "Flow salience the repo's needs-you operator asks hold back.",
     "nemik_operator_asks": "Needs-you operator asks the repo has open.",
+    "nemik_finding_cards": "Cards that support a declared goal's finding, by repo, open or done.",
+    "nemik_finding_goal_unresolved": (
+        "1 for a declared goal that no card read is: mistyped, dropped or its queue unread."
+    ),
     "nemik_repo_health": "Repo health: 0 green, 1 amber, 2 red.",
     "nemik_warrant_debt": "Open cards claiming an operator ruling in prose with no warrant.",
     "nemik_repo_tier": "The repo's burn-down tier as its place in the order, 0 first.",
@@ -405,6 +420,50 @@ def operator_lines(g: Graph) -> list[str]:
                 f"nemik_operator_asks{label(repo=repo)} {count[repo]}",
             )
         )
+    return out
+
+
+def counted_goals(text: str) -> list[str]:
+    """Read the goals whose findings are counted, `[finding_goals]` in rank-weights.toml.
+
+    Args:
+        text: The rank-weights TOML.
+
+    Returns:
+        Their cites, in the order declared.
+
+    """
+    declared = table(loads_toml(text).get("finding_goals")).get("cards")
+    return [str(cite) for cite in declared] if isinstance(declared, list) else []
+
+
+def finding_lines(g: Graph, goals: list[str]) -> list[str]:
+    """nemik:W3204: per finding of each goal, the open and the done cards that support it.
+
+    Args:
+        g: The merged queue graph, annotated.
+        goals: The goals' cites; one whose queue was not read has no sample, never a zero.
+
+    Returns:
+        Two gauges. First, for each goal, whether it is unresolved: 1 when no card of the graph is
+        that goal, as its cite is mistyped, it was dropped or its queue was not read; else 0. Then
+        for each finding and supporting repo an open and a done sample, zeros too, so that the
+        first card to finish moves a line that was there before.
+
+    """
+    plain = cards(g)
+    counts: dict[tuple[str, str], tuple[int, int]] = {}
+    out = ["# TYPE nemik_finding_goal_unresolved gauge"]
+    for goal in goals:
+        missing = int(goal not in plain)
+        out.append(f"nemik_finding_goal_unresolved{label(goal=goal)} {missing}")
+        # a finding of two goals: its counts differ at most by the goals themselves
+        counts.update(finding_counts(plain, goal))
+    out.append("# TYPE nemik_finding_cards gauge")
+    for (finding, repo), (still, done) in sorted(counts.items()):
+        for state, n in (("open", still), ("done", done)):
+            tags = label(finding=finding, repo=repo, state=state)
+            out.append(f"nemik_finding_cards{tags} {n}")
     return out
 
 
@@ -1273,6 +1332,12 @@ def main(argv: list[str] | None = None) -> None:
         (
             ("nemik_operator_salience", "nemik_operator_asks"),
             lambda: operator_lines(merged),
+        ),
+        (
+            ("nemik_finding_cards", "nemik_finding_goal_unresolved"),
+            lambda: finding_lines(
+                merged, counted_goals(packaged_text("rank-weights.toml"))
+            ),
         ),
         (("nemik_repo_health",), lambda: health_lines(merged)),
         (("nemik_warrant_debt",), lambda: warrant_lines(merged)),
