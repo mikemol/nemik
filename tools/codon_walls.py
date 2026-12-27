@@ -59,11 +59,16 @@ Measured = dict[str, list[str]]
 
 
 class Facts(NamedTuple):
-    """What one module's text says: its external import lines, nemik references and constructs."""
+    """What one module's text says: its external import lines, nemik references and constructs.
+
+    `guarded` holds the nemik references under `if TYPE_CHECKING:`, which no measurement of walls
+    reads. Codon does read them, so the files of them have to be there (nemik:W3200).
+    """
 
     imports: frozenset[str]
     nemik: frozenset[Ref]
     constructs: frozenset[str]
+    guarded: frozenset[Ref]
 
 
 class Options(argparse.Namespace):
@@ -189,21 +194,29 @@ def read_facts(path: Path, pkg: tuple[str, ...] = ()) -> Facts:
         pkg: The module's package, as a path under src/nemik; `()` for the root.
 
     Returns:
-        Its facts. Code under `if TYPE_CHECKING:` is skipped, and the guard itself is a wall.
+        Its facts. Of the code under `if TYPE_CHECKING:` only the nemik references are kept, apart
+        from the others, and the guard itself is a wall.
 
     """
     tree = ast.parse(path.read_text(encoding="utf-8"))
     skipped, constructs = _guarded(tree)
     external: set[str] = set()
     inside: set[Ref] = set()
+    guarded: set[Ref] = set()
     for node in ast.walk(tree):
-        if id(node) in skipped:
-            continue
         found_external, found_inside = _imports(node, pkg)
+        if id(node) in skipped:
+            guarded |= found_inside
+            continue
         external |= found_external
         inside |= found_inside
         constructs |= _constructs(node)
-    return Facts(frozenset(external), frozenset(inside), frozenset(constructs))
+    return Facts(
+        frozenset(external),
+        frozenset(inside),
+        frozenset(constructs),
+        frozenset(guarded),
+    )
 
 
 def module_name(rel: Path) -> str:

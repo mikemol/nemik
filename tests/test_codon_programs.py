@@ -68,6 +68,22 @@ def test_a_cone_is_what_the_module_imports_and_no_more(tmp_path: Path) -> None:
     assert found["top"] == [*own, "src/nemik/mid.py", *num, "src/nemik/top.py"]
 
 
+def test_a_cone_holds_what_is_imported_for_its_types_alone(tmp_path: Path) -> None:
+    """nemik:W3200: Codon reads the guard's body, and failed on nemik.cards, which was not staged.
+
+    What the guarded module itself imports comes with it.
+    """
+    tree = _tree(tmp_path)
+    base = tree / "src" / "nemik"
+    guard = "from nemik._typing import TYPE_CHECKING\n\nif TYPE_CHECKING:\n"
+    guard += "    from collections.abc import Callable\n    from nemik.mid import mid\n"
+    (base / "bare.py").write_text(f"{guard}\nLIMIT = 3\n", encoding="utf-8")
+    (base / "_typing.py").write_text("TYPE_CHECKING = False\n", encoding="utf-8")
+    names = ["__init__.py", "_typing.py", "bare.py", "low.py", "mid.py"]
+    names += ["num.codon", "num.py"]
+    assert cones(tree, ["bare"])["bare"] == [f"src/nemik/{name}" for name in names]
+
+
 def test_another_modules_entry_leaves_a_program_as_it_was(tmp_path: Path) -> None:
     """codon-runs.json changes for one module, and only that module's program does."""
     tree = _tree(tmp_path)

@@ -9,8 +9,7 @@ from rdflib import Graph
 
 from nemik.adapter import queue_graph
 from nemik.blocks import annotate
-from nemik.mspdi import parse, read, write
-from nemik.projection import project
+from nemik.mspdi import parse, project, read, write
 from nemik.queuefiles import QUEUE, workstream_files
 
 FLEET = Path(__file__).parent / "fixtures" / "fleet"
@@ -41,7 +40,11 @@ def test_one_repo_round_trips_with_its_cross_project_links() -> None:
     """One repo round trips with its cross project links."""
     g = _fleet()
     tasks = project(g)
-    repo = next(t.repo for t in tasks if any(link.cross_repo for link in t.preds))
+    repo = next(
+        t.repo
+        for t in tasks
+        if any(pred.partition(":")[0] != t.repo for pred in t.preds)
+    )
     mine = project(g, {repo})
     text = write(mine)
     assert read(text) == mine
@@ -67,11 +70,5 @@ def test_text_with_markup_characters_survives_a_round_trip() -> None:
     """A name holding & < and > is escaped on write and read back unchanged (W1633)."""
     tasks = project(_fleet())
     first = tasks[0]
-    odd = type(first)(
-        uid=first.uid,
-        cite=first.cite,
-        name="a & b < c > d",
-        done=first.done,
-        preds=(),
-    )
+    odd = type(first)(first.uid, first.cite, "a & b < c > d", first.state, [])
     assert read(write([odd])) == [odd]

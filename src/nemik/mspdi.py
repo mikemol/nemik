@@ -30,9 +30,25 @@ from nemik import issues
 from nemik.adapter import queue_graph
 from nemik.blocks import annotate
 from nemik.flags import command_line, parse_flags
-from nemik.projection import Link, Task, project
+from nemik.index import cards
+from nemik.projection import Task, project_cards, state_of
 from nemik.queuefiles import QUEUE, default_root, workstream_files
 from nemik.say import say, warn
+
+
+def project(g: Graph, repos: set[str] | None = None) -> list[Task]:
+    """Give the cards of `repos` (every repo when None) as tasks, in cite order.
+
+    Here and not in nemik.projection, which the pinned Codon compiles and which reads no graph.
+
+    Returns:
+        One Task per card of the chosen repos, in cite order.
+
+    """
+    by_cite = cards(g)
+    every = {card.repo for card in by_cite.values()}
+    return project_cards(by_cite, every if repos is None else repos)
+
 
 VALUED = ["--root", "--repo", "--format", "--against"]
 FORMATS = ["mspdi", "issues"]
@@ -243,15 +259,13 @@ def write(tasks: list[Task], name: str = "nemik") -> str:
         task.add("ID", str(t.uid))
         task.add("Name", t.name)
         task.add("PercentComplete", "100" if t.done else "0")
-        for link in t.preds:
+        for cite in t.preds:
             pl = task.add("PredecessorLink")
-            if link.cite in uid:
-                pl.add("PredecessorUID", str(uid[link.cite]))
+            if cite in uid:
+                pl.add("PredecessorUID", str(uid[cite]))
             else:
                 pl.add("CrossProject", "1")
-                pl.add(
-                    "CrossProjectName", f"{link.cite.partition(':')[0]}\\{link.cite}"
-                )
+                pl.add("CrossProjectName", f"{cite.partition(':')[0]}\\{cite}")
             pl.add("Type", FS)
         ext = task.add("ExtendedAttribute")
         ext.add("FieldID", CITE_FIELD)
@@ -280,36 +294,36 @@ def main(argv: list[str] | None = None) -> None:
     sys.stdout.write(write(tasks, ",".join(args.repo) if args.repo else "nemik"))
 
 
+def _predecessor(link: Node, cite_of: dict[str, str]) -> str:
+    """Read the cite a predecessor link names.
+
+    Returns:
+        The cite after the project name for a link to another project, else the cite of the task
+        with the UID it gives.
+
+    """
+    if link.text_at("CrossProject", "0") == "1":
+        return link.text_at("CrossProjectName").partition("\\")[2]
+    return cite_of[link.text_at("PredecessorUID")]
+
+
 def read(text: str) -> list[Task]:
     """Read the tasks an MSPDI document written by `write` holds (for the round-trip test).
 
     Returns:
         One Task per Task element: uid, cite, name, done when PercentComplete is 100, and its
-        predecessor links, cross-project ones marked as such.
+        predecessors.
 
     """
     rows = parse(text).under("Tasks/Task")
     cite_of = {r.text_at("UID"): r.text_at("ExtendedAttribute/Value") for r in rows}
-    tasks = []
-    for r in rows:
-        cite = r.text_at("ExtendedAttribute/Value")
-        links = []
-        for pl in r.under("PredecessorLink"):
-            if pl.text_at("CrossProject", "0") == "1":
-                other = pl.text_at("CrossProjectName").partition("\\")[2]
-                links.append(Link(other, cross_repo=True))
-            else:
-                other = cite_of[pl.text_at("PredecessorUID")]
-                links.append(
-                    Link(other, other.partition(":")[0] != cite.partition(":")[0])
-                )
-        tasks.append(
-            Task(
-                uid=int(r.text_at("UID", "0")),
-                cite=cite,
-                name=r.text_at("Name"),
-                done=r.text_at("PercentComplete", "0") == "100",
-                preds=tuple(links),
-            )
+    return [
+        Task(
+            int(r.text_at("UID", "0")),
+            r.text_at("ExtendedAttribute/Value"),
+            r.text_at("Name"),
+            state_of(r.text_at("PercentComplete", "0"), "100"),
+            [_predecessor(link, cite_of) for link in r.under("PredecessorLink")],
         )
-    return tasks
+        for r in rows
+    ]

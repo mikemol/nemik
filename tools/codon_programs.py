@@ -57,11 +57,15 @@ def cones(root: Path, names: list[str]) -> dict[str, list[str]]:
 
     Returns:
         {module: paths from the root, sorted}. A `.codon` file is named beside the module it
-        stands for, and the package's own __init__.py is in every cone.
+        stands for, and the package's own __init__.py is in every cone. An import under
+        `if TYPE_CHECKING:` counts: Codon reads it and refuses a file that is not there.
 
     """
     src = root / "src"
-    package = read_package(src)
+    package = {
+        name: facts._replace(nemik=facts.nemik | facts.guarded)
+        for name, facts in read_package(src).items()
+    }
     files: dict[str, list[str]] = {}
     for path in sorted((src / "nemik").rglob("*.py")):
         module = module_name(path.relative_to(src / "nemik"))

@@ -6,7 +6,7 @@ from pathlib import Path
 
 from nemik.issues import plan_text
 from nemik.mirror import changes
-from nemik.projection import Task
+from nemik.projection import Finished, Task, Unfinished
 
 TRACKERS = Path(__file__).parent / "fixtures" / "trackers"
 MIRRORED = (
@@ -20,9 +20,9 @@ MIRRORED = (
     ' "body": "nemik card alpha:W9", "labels": [], "pull_request": {"url": "p"}}]'
 )
 TASKS = [
-    Task(uid=1, cite="alpha:W1", name="new title", done=False),
-    Task(uid=2, cite="alpha:W2", name="second", done=True),
-    Task(uid=3, cite="alpha:W3", name="third", done=False),
+    Task(1, "alpha:W1", "new title", Unfinished(), []),
+    Task(2, "alpha:W2", "second", Finished(), []),
+    Task(3, "alpha:W3", "third", Unfinished(), []),
 ]
 
 
@@ -40,7 +40,7 @@ def test_update_close_create_and_leave_alone() -> None:
 
 def test_a_pull_request_naming_a_card_is_not_a_mirror_of_it() -> None:
     """The pull request that says `nemik card alpha:W9` is skipped, so W9 would be created."""
-    nine = [Task(uid=9, cite="alpha:W9", name="nine", done=False)]
+    nine = [Task(9, "alpha:W9", "nine", Unfinished(), [])]
     first = plan_text(nine, MIRRORED).splitlines()[0]
     assert first.startswith("create alpha:W9 ")
 
@@ -49,7 +49,7 @@ def test_the_recorded_real_issues_are_left_alone() -> None:
     """A real GitHub and a real Forgejo issue were not mirrored by nemik: nothing is changed."""
     github = (TRACKERS / "github_issue.json").read_text(encoding="utf-8")
     forgejo = (TRACKERS / "forgejo_issue.json").read_text(encoding="utf-8")
-    one = [Task(uid=1, cite="alpha:W1", name="a card", done=False)]
+    one = [Task(1, "alpha:W1", "a card", Unfinished(), [])]
     lines = plan_text(one, f"[{github}, {forgejo}]").splitlines()
     assert lines[0].startswith("create alpha:W1 ")
     assert lines[-1] == "1 call(s) against 2 issue(s) of the tracker"

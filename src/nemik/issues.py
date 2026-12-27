@@ -16,25 +16,16 @@ than a lossy file.
 
 nemik:W958: given a tracker's recorded issues, `plan_text` prints the calls a mirror would make
 (nemik.mirror.plan), reading them with nemik.tracker; it sends nothing.
+
+nemik:W3200: `read` uses nemik.tracker's JSON reader too, since the pinned Codon cannot narrow what
+json.loads gives.
 """
 
-from __future__ import annotations
-
 import json
-from typing import TypedDict
 
 from nemik.mirror import plan
-from nemik.projection import Link, Task
-from nemik.tracker import read_issues, row_of
-
-
-class _Row(TypedDict):
-    """The fields of one issue row that `read` takes back."""
-
-    cite: str
-    title: str
-    state: str
-    blocked_by: list[str]
+from nemik.projection import Task, state_of
+from nemik.tracker import LIST, STR, Tree, parse_tree, read_issues, row_of
 
 
 def to_issues(tasks: list[Task]) -> list[dict[str, object]]:
@@ -51,7 +42,7 @@ def to_issues(tasks: list[Task]) -> list[dict[str, object]]:
             "body": f"nemik card {t.cite}",
             "state": "closed" if t.done else "open",
             "labels": [t.repo],
-            "blocked_by": [link.cite for link in t.preds],
+            "blocked_by": list(t.preds),
         }
         for t in tasks
     ]
@@ -91,24 +82,57 @@ def plan_text(tasks: list[Task], tracker_text: str) -> str:
     return "\n".join(lines) + "\n"
 
 
+def _text(tree: Tree, at: int, what: str) -> str:
+    """Read a value that must be a string.
+
+    Returns:
+        The string.
+
+    Raises:
+        ValueError: when it is absent or anything else.
+
+    """
+    if tree.kinds[at] != STR:
+        message = f"{what} is not a string"
+        raise ValueError(message)
+    return tree.texts[at]
+
+
+def _items(tree: Tree, at: int, what: str) -> list[int]:
+    """Read a value that must be a list.
+
+    Returns:
+        The handles of its items.
+
+    Raises:
+        ValueError: when it is absent or anything else.
+
+    """
+    if tree.kinds[at] != LIST:
+        message = f"{what} is not a list"
+        raise ValueError(message)
+    return tree.kids[at]
+
+
 def read(text: str) -> list[Task]:
-    """Read the tasks an issues document written by `write` holds (for the round-trip test).
+    """Read the tasks an issues document written by `write` holds, for nemik-import.
+
+    A document of another shape raises ValueError with the issue and the field, so that no task
+    comes home without its cite or its blockers.
 
     Returns:
         The tasks, numbered from 1, each with its blocked-by links.
 
     """
-    rows: list[_Row] = json.loads(text)
-    return [
-        Task(
-            uid=i,
-            cite=str(r["cite"]),
-            name=str(r["title"]),
-            done=r["state"] == "closed",
-            preds=tuple(
-                Link(c, c.partition(":")[0] != str(r["cite"]).partition(":")[0])
-                for c in r["blocked_by"]
-            ),
-        )
-        for i, r in enumerate(rows, start=1)
-    ]
+    tree = parse_tree(text)
+    tasks: list[Task] = []
+    for issue in _items(tree, tree.root, "the document"):
+        uid = len(tasks) + 1
+        name = f"issue {uid}'s"
+        cite = _text(tree, tree.get(issue, "cite"), f"{name} cite")
+        title = _text(tree, tree.get(issue, "title"), f"{name} title")
+        state = _text(tree, tree.get(issue, "state"), f"{name} state")
+        links = _items(tree, tree.get(issue, "blocked_by"), f"{name} blocked_by")
+        preds = [_text(tree, link, f"{name} blocker") for link in links]
+        tasks.append(Task(uid, cite, title, state_of(state, "closed"), preds))
+    return tasks

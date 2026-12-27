@@ -19,8 +19,7 @@ from rdflib import Graph
 
 from nemik.adapter import queue_graph
 from nemik.blocks import annotate
-from nemik.mspdi import write
-from nemik.projection import project
+from nemik.mspdi import project, write
 from nemik.queuefiles import QUEUE, workstream_files
 
 FLEET = Path(__file__).parent / "fixtures" / "fleet"
@@ -46,10 +45,7 @@ def test_mpxj_reads_every_in_file_link(tmp_path: Path) -> None:
     tasks = project(_fleet())
     cite = {t.uid: t.cite for t in tasks}
     expected = {
-        (t.cite, link.cite)
-        for t in tasks
-        for link in t.preds
-        if link.cite in cite.values()
+        (t.cite, pred) for t in tasks for pred in t.preds if pred in cite.values()
     }
     assert expected, "the fixture has in-file links, so the comparison is not vacuous"
     doc = tmp_path / "fleet.xml"

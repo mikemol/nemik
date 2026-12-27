@@ -495,6 +495,26 @@ def audit(
     return result
 
 
+class Reaching:
+    """The cone of a card whose demand lands on a ready card."""
+
+    stranded: bool
+
+    def __init__(self) -> None:
+        """Answer that the demand is not stranded."""
+        self.stranded = False
+
+
+class Stranded:
+    """The cone of a card that has no ready card in it."""
+
+    stranded: bool
+
+    def __init__(self) -> None:
+        """Answer that the demand is stranded."""
+        self.stranded = True
+
+
 class AskEffect:
     """What one waiting card (an operator ask is one) needs and what it displaces.
 
@@ -502,29 +522,43 @@ class AskEffect:
     largest first (its path to the frontier). `displaced` lists the ready cards of the ranked repo
     that sit lower with this source's demand than without it: (card, position without, position
     with). Nothing here is a policy: the ask is already a demand source in the model.
-    `stranded` starts false; `strand` says that no ready card is in its cone.
+    `cone` is one of two classes, each holding its answer, as nemik.projection's states are.
     """
 
     ref: str
     needs: list[tuple[str, Rat]]
     displaced: list[tuple[str, int, int]]
-    stranded: bool
+    cone: Reaching | Stranded
 
     def __init__(
         self,
         ref: str,
         needs: list[tuple[str, Rat]],
         displaced: list[tuple[str, int, int]],
+        cone: Reaching | Stranded,
     ) -> None:
-        """Hold what the card needs and what it displaces."""
+        """Hold what the card needs, what it displaces and whether its demand lands."""
         self.ref = ref
         self.needs = needs
         self.displaced = displaced
-        self.stranded = False
+        self.cone = cone
 
-    def strand(self) -> None:
-        """Say that no ready card is in the card's cone."""
-        self.stranded = True
+    @property
+    def stranded(self) -> bool:
+        """Whether no ready card is in the card's cone."""
+        return self.cone.stranded
+
+
+def cone_of(ref: str, flow: Flow) -> Reaching | Stranded:
+    """Say whether a card's demand lands, from the solve.
+
+    Returns:
+        Stranded when the solve found no ready card for it.
+
+    """
+    if ref in flow.stranded:
+        return Stranded()
+    return Reaching()
 
 
 def ask_effect(
@@ -546,8 +580,8 @@ def ask_effect(
         for card, by_source in full.flow.fibre.items()
         if ref in by_source
     ]
-    stranded = ref in full.flow.stranded
-    if not absorbed and not stranded:
+    cone = cone_of(ref, full.flow)
+    if not absorbed and not cone.stranded:
         msg = f"{ref} injects no demand into {repo}'s ranking"
         raise ValueError(msg)
     bare = audit(g, repo, weights, options=AuditOptions(without=ref))
@@ -556,10 +590,7 @@ def ask_effect(
     displaced = [
         (c, before[c] + 1, after[c] + 1) for c in sorted(after) if after[c] > before[c]
     ]
-    effect = AskEffect(ref, sorted(absorbed, key=_need_key), displaced)
-    if stranded:
-        effect.strand()
-    return effect
+    return AskEffect(ref, sorted(absorbed, key=_need_key), displaced, cone)
 
 
 def table_weights(name: str, text: str | None = None) -> dict[str, Rat]:

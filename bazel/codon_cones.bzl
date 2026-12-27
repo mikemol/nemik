@@ -184,6 +184,15 @@ CODON_CONES = {
         "src/nemik/inbound_issues.py",
         "src/nemik/tracker.py",
     ],
+    "issues": [
+        "src/nemik/__init__.py",
+        "src/nemik/_typing.py",
+        "src/nemik/cards.py",
+        "src/nemik/issues.py",
+        "src/nemik/mirror.py",
+        "src/nemik/projection.py",
+        "src/nemik/tracker.py",
+    ],
     "jsonarena": [
         "src/nemik/__init__.py",
         "src/nemik/jsonarena.py",
@@ -329,6 +338,12 @@ CODON_CONES = {
     "preview": [
         "src/nemik/__init__.py",
         "src/nemik/preview.py",
+    ],
+    "projection": [
+        "src/nemik/__init__.py",
+        "src/nemik/_typing.py",
+        "src/nemik/cards.py",
+        "src/nemik/projection.py",
     ],
     "queuefiles": [
         "src/nemik/__init__.py",

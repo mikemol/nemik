@@ -149,8 +149,6 @@
  },
  "importer": {
   "bare '*,' keyword-only marker": "reached",
-  "class decorator with arguments": "reached",
-  "dataclasses.dataclass": "reached",
   "hashlib": "reached",
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
@@ -160,12 +158,6 @@
  },
  "index": {
   "rdflib": "reached"
- },
- "issues": {
-  "class decorator with arguments": "reached",
-  "dataclasses.dataclass": "reached",
-  "rdflib": "reached",
-  "typing.TypedDict": "reached"
  },
  "metrics": {
   "argparse": "reached",
@@ -183,8 +175,6 @@
  },
  "mspdi": {
   "bare '*,' keyword-only marker": "reached",
-  "class decorator with arguments": "reached",
-  "dataclasses.dataclass": "reached",
   "hashlib": "reached",
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
@@ -237,11 +227,6 @@
   "tempfile": "reached",
   "typing.TypedDict": "reached",
   "urllib.parse": "reached"
- },
- "projection": {
-  "class decorator with arguments": "reached",
-  "dataclasses.dataclass": "reached",
-  "rdflib": "reached"
  },
  "queuerows": {
   "argparse": "reached",

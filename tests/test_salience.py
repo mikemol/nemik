@@ -13,11 +13,19 @@ from rdflib import Graph
 
 from nemik.check import survey
 from nemik.exact import Rat
-from nemik.salience import AuditOptions, ask_effect, audit, show
+from nemik.flow import Flow
+from nemik.salience import AskEffect, AuditOptions, ask_effect, audit, cone_of, show
 from nemik.score import load_weights
 
 if TYPE_CHECKING:
     from pathlib import Path
+
+
+def test_an_effect_is_stranded_when_the_solve_found_no_ready_card() -> None:
+    """nemik:W3200: whether the demand lands is given when the effect is made."""
+    flow = Flow({}, {}, {"a:W1": Rat(1)}, {}, {})
+    assert AskEffect("a:W1", [], [], cone_of("a:W1", flow)).stranded
+    assert not AskEffect("a:W2", [], [], cone_of("a:W2", flow)).stranded
 
 
 def _pf(state: Path, *args: str) -> None:
@@ -179,8 +187,6 @@ def test_an_ask_shows_what_it_needs_and_whom_it_displaces(tmp_path: Path) -> Non
     assert effect.needs == [("a:W2", local)]
     assert effect.displaced == [("a:W1", 1, 2)]
     assert not effect.stranded
-    effect.strand()
-    assert effect.stranded
 
 
 def test_an_ask_outside_the_ranking_is_refused(tmp_path: Path) -> None:

@@ -12,7 +12,7 @@ import pytest
 from mikemol.procrun.proc import capture
 
 from nemik.importer import commands, main
-from nemik.projection import Link, Task
+from nemik.projection import Finished, Task, Unfinished
 from nemik.shellquote import quote
 
 
@@ -64,22 +64,10 @@ class _Queue(TypedDict):
 
 def _tasks() -> list[Task]:
     return [
-        Task(1, "x:W1", "design the thing", done=False),
-        Task(
-            2,
-            "x:W2",
-            "build the thing",
-            done=False,
-            preds=(Link("x:W1", cross_repo=False),),
-        ),
-        Task(
-            3,
-            "x:W3",
-            "ship it",
-            done=False,
-            preds=(Link("x:W2", cross_repo=False), Link("y:W9", cross_repo=True)),
-        ),
-        Task(4, "x:W4", "an old step", done=True),
+        Task(1, "x:W1", "design the thing", Unfinished(), []),
+        Task(2, "x:W2", "build the thing", Unfinished(), ["x:W1"]),
+        Task(3, "x:W3", "ship it", Unfinished(), ["x:W2", "y:W9"]),
+        Task(4, "x:W4", "an old step", Finished(), []),
     ]
 
 

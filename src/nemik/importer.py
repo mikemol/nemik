@@ -89,8 +89,8 @@ def commands(
         if t.done:
             updates.append([*base, "--update", me, "--status", "done"])
             continue
-        blockers = [symbol[link.cite] for link in t.preds if link.cite in symbol]
-        outside = [link.cite for link in t.preds if link.cite not in symbol]
+        blockers = [symbol[cite] for cite in t.preds if cite in symbol]
+        outside = [cite for cite in t.preds if cite not in symbol]
         if blockers or outside:
             updates.append(
                 [
