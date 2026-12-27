@@ -110,7 +110,9 @@ def triples(retro: dict[str, object]) -> list[Triple]:
         out.extend(_child(subject, f"finding/{number}", "RetroFinding", "finding"))
         out.extend(_texts(f"{subject}/finding/{number}", finding, FINDING_FIELDS))
     handoff = table(retro.get("handoff"))
-    if handoff:
+    # nemik:W3236: one written as a text, or as a list of them, names no slot and is not absent: it
+    # is a node with no field, which the G8 shape refuses
+    if handoff or _items(retro.get("handoff")):
         out.extend(_child(subject, "handoff", "RetroHandoff", "handoff"))
         out.extend(_texts(f"{subject}/handoff", handoff, HANDOFF_FIELDS))
     return out
