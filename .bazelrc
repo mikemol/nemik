@@ -7,8 +7,10 @@ test --test_output=errors --test_summary=terse
 # nemik:W3185 (mtools:W4596, bd5de01d5): a test's sandbox stages its own inputs, so the runfiles tree bazel
 # links on disk for each target is a second copy that nothing reads. A tree here is some 8,600 links, and a
 # change of the venv's file list relinks them all: 636 trees took a repin's gate about 48 minutes on
-# 2026-12-25 (nemik:W2884). Only the `test` command: `bazel run //:pycheck_file` needs its tree.
-test --nobuild_runfile_links
+# 2026-12-25 (nemik:W2884). nemik:W3218: for `build` and so for every command. With it for `test` alone, a
+# build and a test after it differed in the option, and each threw the other's analysis away: twice in a gate,
+# on calls of 14 to 17 s and 5 s. bazel makes the tree that `bazel run //:pycheck_file` needs all the same.
+build --nobuild_runfile_links
 # nemik:W3214: an action's PATH is bazel's own (/bin:/usr/bin:/usr/local/bin), not its caller's. Without this
 # bazel 8.7.0 inherits PATH, and reuses a result only for the caller's PATH it was made with: a run from a
 # session's shell and the gate under git's hook each ran every test again (2026-12-26: 642 of 645 tests, 1261 s,
