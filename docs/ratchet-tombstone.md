@@ -51,6 +51,25 @@ In the repo's own `ratchets.json` (`mikemol.ratchet.declaration`), beside its li
 So retiring a ratchet takes two things together: the series stops, and the tombstone is written. Stop
 the series alone and the row reads `unknown` until someone writes the tombstone.
 
+## What a renamed ratchet owed (nemik:W3227)
+
+A rename pays nothing down. When the tombstone's series carries the label `to` (mtools:W2385, only
+with the reason `renamed-to`), the successor's requirement is the sum of what the ratchets renamed
+to it owed, or its own when that is larger, and never more than its value. A chain of renames is
+followed. The successor gets no history of values: its trend starts at its own first sample.
+
+What was owed is known, which may be 0, or it is not remembered, and the second never reads as the
+first:
+
+- The store's memory of a renamed ratchet's requirement is read over 30 days, and nemik's own copy
+  of the pace file keeps it from then on, so a debt once taken over is not forgotten later.
+- When nothing remembers it, a successor that would read `ok` reads `unknown`. One that is `behind`
+  on what is known stays `behind`, as a forgotten debt can only add to it, and one at zero owes
+  nothing.
+- A tombstone that cannot be read, a `renamed-to` with no label `to`, and a requirement nothing
+  remembers are each told by `nemik-hostroot --pace` on stderr, counted and named: `rename 1 of 2
+  not followed: ...`.
+
 ## A worked example
 
 nemik retires `old-baseline.json` after paying it to zero:

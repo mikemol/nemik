@@ -9,9 +9,12 @@ last file stated, which only rises, and the result is the file text pacepublish 
 that is missing or unreadable seeds nothing, except the floors the store itself remembers: the
 required fall is published as nemik_ratchet_fall_required, and its highest sample per ratchet is a
 prior no local file loss can take away (nemik:W1126).
+
+A renamed ratchet's requirement goes to its successor (nemik:W3227). What it owed is either known,
+which may be 0, or not remembered, and the second is never read as the first.
 """
 
-from nemik.pacepublish import Row, read_pace
+from nemik.pacepublish import OK, UNKNOWN, Row, read_pace
 from nemik.pacewrite import (
     contradictions,
     extras_of,
@@ -20,16 +23,33 @@ from nemik.pacewrite import (
     priors_of,
 )
 from nemik.ratchetpace import WINDOW
-from nemik.ratchetseries import ended_series, export_series, series_of
+from nemik.ratchetseries import (
+    ended_series,
+    export_series,
+    renamed_series,
+    series_of,
+)
 from nemik.rebaselines import DECLARED, RESETS, reset_table, since
 
 ANSWER_HEAD = '{"status"'
 # the two metric names a required-fall export may hold, told apart by their __name__ label
 REQUIRED_NAME = '"__name__":"nemik_ratchet_fall_required"'
 VALUE_NAME = '"__name__":"mikemol.ratchet.value"'
-# no tombstones: the default of a parameter the pinned Codon reads as a list (it has no name for
-# frozenset and cannot read a tuple[str, ...] annotation); never appended to
-NO_RETIRED: list[str] = []
+
+
+class Tombstones:
+    """What the store says of the retired ratchets, each named by its repo and path."""
+
+    def __init__(
+        self, retired: list[str], renames: dict[str, str], faults: list[str]
+    ) -> None:
+        """Hold the retired ones, what the renamed ones became, and what could not be followed."""
+        self.retired = retired
+        self.renames = renames
+        self.faults = faults
+
+
+NO_TOMBSTONES = Tombstones([], {}, [])
 
 
 def floors_of(export: str) -> dict[str, int]:
@@ -69,6 +89,107 @@ def retired_of(export: str) -> list[str]:
         for repo, ratchet, values in export_series(export)
         if values and values[-1] >= 1
     )
+
+
+def tombstones_of(export: str) -> Tombstones:
+    """Read the retired ratchets, and what the renamed ones became.
+
+    Args:
+        export: The store's raw export of mikemol.ratchet.retired, one series per line.
+
+    Returns:
+        retired_of's list, with ratchetseries.renamed_series' two answers.
+
+    """
+    renames, faults = renamed_series(export)
+    return Tombstones(retired_of(export), renames, faults)
+
+
+def _before(renames: dict[str, str]) -> dict[str, list[str]]:
+    """Turn the renames around.
+
+    Returns:
+        {a successor: the ratchets renamed to it, sorted}.
+
+    """
+    before: dict[str, list[str]] = {}
+    for old, new in sorted(renames.items()):
+        before.setdefault(new, []).append(old)
+    return before
+
+
+def _owed(
+    key: str, priors: dict[str, int], before: dict[str, list[str]], seen: list[str]
+) -> int:
+    """Add up what a ratchet owes with what the ones renamed to it owed.
+
+    Args:
+        key: The ratchet.
+        priors: The requirements that are remembered, by ratchet.
+        before: The ratchets renamed to each one.
+        seen: The ratchets on the way here, so that a loop of renames ends.
+
+    Returns:
+        Its own requirement, or the sum of its predecessors' when that is larger: once the
+        successor has inherited, its own holds theirs, and they are not added a second time. One
+        that is not remembered adds nothing here: forgotten names it.
+
+    """
+    if key in seen:
+        return 0
+    way = [*seen, key]
+    given = [_owed(old, priors, before, way) for old in before.get(key, [])]
+    return max(priors.get(key, 0), sum(given))
+
+
+def inherited(priors: dict[str, int], renames: dict[str, str]) -> dict[str, int]:
+    """Give each renamed ratchet's successor the requirement it owed (nemik:W3227).
+
+    A rename pays nothing down, and the pace looks a requirement up by the ratchet's name, so the
+    successor of one that owed more than the floor started at the floor. The sum of several, and
+    not the largest: two files made one each owed their fall. ratchetpace caps it at the value.
+
+    Args:
+        priors: The requirements that are remembered, by ratchet.
+        renames: {the retired ratchet: its successor}.
+
+    Returns:
+        The requirements with those of the successors raised; the rest as they were.
+
+    """
+    before = _before(renames)
+    out = dict(priors)
+    for new in before:
+        out[new] = _owed(new, priors, before, [])
+    return out
+
+
+def forgotten(priors: dict[str, int], renames: dict[str, str]) -> dict[str, list[str]]:
+    """Name the renamed ratchets whose requirement nothing remembers (nemik:W3227).
+
+    Args:
+        priors: The requirements that are remembered, by ratchet; one of 0 is remembered.
+        renames: {the retired ratchet: its successor}.
+
+    Returns:
+        {a successor: such ratchets among those renamed to it, straight or by a chain, sorted}; a
+        successor with none is left out.
+
+    """
+    before = _before(renames)
+    out: dict[str, list[str]] = {}
+    for new in before:
+        found: list[str] = []
+        todo = list(before[new])
+        while todo:
+            old = todo.pop()
+            if old not in found and old != new:
+                found.append(old)
+                todo += before.get(old, [])
+        lacking = sorted(old for old in found if old not in priors)
+        if lacking:
+            out[new] = lacking
+    return out
 
 
 def resets_of(export: str) -> list[str]:
@@ -118,7 +239,7 @@ def pace_document_floored(
     previous: str,
     stamp: str,
     floors: dict[str, int],
-    retired: list[str] = NO_RETIRED,
+    stones: Tombstones = NO_TOMBSTONES,
 ) -> str:
     """Judge every ratchet series of an answer and write the pace file.
 
@@ -128,7 +249,7 @@ def pace_document_floored(
         previous: The pace file the last run wrote, empty when there is none.
         stamp: When this run reads the store, a UTC stamp.
         floors: The requirements the store remembers (floors_of); each only raises the prior.
-        retired: The ratchets with a tombstone in the store (retired_of).
+        stones: The ratchets with a tombstone in the store (tombstones_of).
 
     Returns:
         The pace file's text, one row per ratchet series. A series of the export that ended while
@@ -138,12 +259,14 @@ def pace_document_floored(
         with a declared re-baseline (nemik:W1046) is judged from the declared step on, so the
         step earns no paydown credit. A stated requirement that a declared reset names (nemik:W1165)
         is read as the declared new one, from the previous file and from the store's floor alike.
+        A renamed ratchet's successor owes what it did (nemik:W3227), and reads unknown where it
+        would read ok while what a predecessor owed is not remembered.
         Each row also states the ratchet's value and its horizon,
         the landings to zero at the pace it last fell (nemik:W1114). An answer that holds no
         series raises ValueError, so no empty file replaces a good one.
 
     """
-    series, rows = _judged(answer, previous, floors, retired)
+    series, rows = _judged(answer, previous, floors, stones)
     return pace_text(rows, stamp, WINDOW, extras_of(series, WINDOW))
 
 
@@ -151,7 +274,7 @@ def pace_contradictions(
     answer: str,
     previous: str,
     floors: dict[str, int],
-    retired: list[str] = NO_RETIRED,
+    stones: Tombstones = NO_TOMBSTONES,
 ) -> list[str]:
     """Name the rows of a pace run that read behind though their series fell what they owed.
 
@@ -163,12 +286,78 @@ def pace_contradictions(
         One line per contradicting row; none when the verdicts agree with their series.
 
     """
-    series, rows = _judged(answer, previous, floors, retired)
+    series, rows = _judged(answer, previous, floors, stones)
     return contradictions(series, WINDOW, rows)
 
 
+def rename_faults(
+    previous: str, floors: dict[str, int], stones: Tombstones
+) -> list[str]:
+    """Say which renames cannot be followed to what was owed (nemik:W3227).
+
+    Returns:
+        One line per tombstone that names no successor or cannot be read, and one per ratchet
+        whose predecessor's requirement is not remembered; none when every debt is known.
+
+    """
+    lacking = forgotten(_priors(previous, floors), stones.renames)
+    named = [
+        f"{new} was {old.partition(chr(10))[2]}, whose requirement is not remembered"
+        for new, olds in lacking.items()
+        for old in olds
+    ]
+    return [*stones.faults, *[line.replace("\n", " ") for line in named]]
+
+
+def with_memory(
+    text: str, previous: str, floors: dict[str, int], stones: Tombstones
+) -> str:
+    """Add what the renamed ratchets owed to the copy of the pace file that the next run reads.
+
+    A retired ratchet leaves the file and is not sent again, so the store forgets it in time and
+    its successor would read unknown one day, its debt long since taken over (nemik:W3227).
+
+    Args:
+        text: The pace file's text.
+        previous: The copy that this run read.
+        floors: The requirements the store remembers.
+        stones: The ratchets with a tombstone in the store.
+
+    Returns:
+        The text with one row, of state unknown, for each renamed ratchet whose requirement is
+        remembered and that has no row of its own. For nemik's own copy, never the published one.
+
+    """
+    priors = _priors(previous, floors)
+    have = priors_of(read_pace(text)[2])
+    rows: list[Row] = []
+    for old in sorted(stones.renames):
+        if old in priors and old not in have:
+            repo, _, ratchet = old.partition("\n")
+            rows.append((repo, ratchet, UNKNOWN, 0, priors[old]))
+    more = pace_text(rows, "", WINDOW, {}).splitlines()[1:]
+    return text + "".join(f"{line}\n" for line in more)
+
+
+def _priors(previous: str, floors: dict[str, int]) -> dict[str, int]:
+    """Read the requirements that are remembered, after the declared resets.
+
+    Returns:
+        The larger of the last file's and the store's for each ratchet; the store's alone when the
+        last file cannot be read.
+
+    """
+    try:
+        priors = reset_table(priors_of(read_pace(previous)[2]), RESETS)
+    except ValueError:
+        priors = {}
+    for key, floor in reset_table(floors, RESETS).items():
+        priors[key] = max(priors.get(key, 0), floor)
+    return priors
+
+
 def _judged(
-    answer: str, previous: str, floors: dict[str, int], retired: list[str]
+    answer: str, previous: str, floors: dict[str, int], stones: Tombstones
 ) -> tuple[list[tuple[str, str, list[int]]], list[Row]]:
     """Judge every ratchet series of an answer.
 
@@ -179,16 +368,11 @@ def _judged(
         ValueError: When the answer holds no series, so no empty file replaces a good one.
 
     """
-    try:
-        priors = reset_table(priors_of(read_pace(previous)[2]), RESETS)
-    except ValueError:
-        priors = {}
-    for key, floor in reset_table(floors, RESETS).items():
-        priors[key] = max(priors.get(key, 0), floor)
+    priors = _priors(previous, floors)
     is_answer = answer.lstrip().startswith(ANSWER_HEAD)
     read = series_of(answer) if is_answer else export_series(answer)
     ended = [] if is_answer else ended_series(answer)
-    gone = {f"{repo}\n{ratchet}" for repo, ratchet in ended} & set(retired)
+    gone = {f"{repo}\n{ratchet}" for repo, ratchet in ended} & set(stones.retired)
     series = [
         (repo, ratchet, since(values, repo, ratchet, DECLARED))
         for repo, ratchet, values in read
@@ -198,4 +382,34 @@ def _judged(
     if not series:
         message = "the answer holds no ratchet series"
         raise ValueError(message)
-    return series, pace_rows(series, WINDOW, priors, ended)
+    rows = pace_rows(series, WINDOW, inherited(priors, stones.renames), ended)
+    return series, _doubted(series, rows, forgotten(priors, stones.renames))
+
+
+def _doubted(
+    series: list[tuple[str, str, list[int]]],
+    rows: list[Row],
+    lacking: dict[str, list[str]],
+) -> list[Row]:
+    """Read unknown where a verdict of ok rests on a requirement nothing remembers (nemik:W3227).
+
+    Args:
+        series: The series, in the order of the rows.
+        rows: The verdicts.
+        lacking: The ratchets with a forgotten predecessor (forgotten).
+
+    Returns:
+        The rows. One that is behind on what is known stays behind, since a forgotten debt can
+        only add to what it owes; one at zero owes nothing whatever it was.
+
+    """
+    out: list[Row] = []
+    for at, row in enumerate(rows):
+        repo, ratchet, state, seen, owed = row
+        values = series[at][2]
+        unsure = f"{repo}\n{ratchet}" in lacking and values and values[-1] > 0
+        if state == OK and unsure:
+            out.append((repo, ratchet, UNKNOWN, seen, owed))
+        else:
+            out.append(row)
+    return out

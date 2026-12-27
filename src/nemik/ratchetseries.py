@@ -18,6 +18,7 @@ PAIR = 2  # a sample is [unix seconds, "value"]
 END_SLACK_MS = 60_000  # a repo's series from one gate run end within this of each other
 LANDED = "landed"  # the `stage` label of a sample sent after its commit landed (mtools:W2171)
 NO_END = -1  # a series with no gate-time sample has no end and is never judged ended
+RENAMED = "renamed-to"  # the reason of a tombstone that names a successor
 
 
 def series_of(answer: str) -> list[tuple[str, str, list[int]]]:
@@ -100,6 +101,47 @@ def ended_series(text: str) -> list[tuple[str, str]]:
         for repo, ratchet, _, end in rows
         if end != NO_END and end < newest[repo] - END_SLACK_MS
     )
+
+
+def renamed_series(text: str) -> tuple[dict[str, str], list[str]]:
+    """Read which ratchet each renamed one became, from its tombstone (nemik:W3227).
+
+    Args:
+        text: The export's lines of mikemol.ratchet.retired, whose label `to` holds the successor's
+            path when the reason is renamed-to (mtools:W2385).
+
+    Returns:
+        {the retired ratchet: its successor}, each the repo and the name joined by a newline, for
+        the tombstones whose newest sample is 1 or more; and one text for each tombstone that
+        cannot be followed: a line that cannot be read, or a rename that does not say of what or
+        to what. A debt behind such a one is not known to be nothing, so it is told.
+
+    """
+    found: dict[str, str] = {}
+    faults: list[str] = []
+    for at, line in enumerate(text.splitlines()):
+        if not line.strip():
+            continue
+        try:
+            tree = parse_tree(line)
+        except ValueError:
+            faults.append(f"line {at + 1} of the tombstones cannot be read")
+            continue
+        metric = tree.get(tree.root, "metric")
+        if tree.string(metric, "reason") != RENAMED:
+            continue
+        held: dict[int, tuple[int, int]] = {}
+        stamps = tree.get(tree.root, "timestamps")
+        _hold(held, tree, stamps, tree.get(tree.root, "values"), 0)
+        if not held or held[max(held)][1] < 1:
+            continue
+        repo, ratchet = tree.string(metric, "repo"), tree.string(metric, "ratchet")
+        successor = tree.string(metric, "to")
+        if repo and ratchet and successor:
+            found[f"{repo}\n{ratchet}"] = f"{repo}\n{successor}"
+        else:
+            faults.append(f"{repo} {ratchet} is renamed and its tombstone lacks a name")
+    return found, faults
 
 
 def _number(tree: Tree, at: int) -> bool:

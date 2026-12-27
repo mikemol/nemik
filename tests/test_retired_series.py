@@ -1,8 +1,26 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2026 Mike Mol
-"""nemik:W1040: a tombstoned ratchet leaves the pace, a silent one stays unknown."""
+"""nemik:W1040: a tombstoned ratchet leaves the pace, a silent one stays unknown.
 
-from nemik.pacerun import pace_document_floored, retired_of
+nemik:W3227: what a renamed one owed goes to its successor, which would else start at the floor. A
+debt that nothing remembers, or a tombstone that cannot be read, is told and never read as paid.
+"""
+
+from pathlib import Path
+
+import pytest
+
+from nemik import hostroot_cli
+from nemik.pacepublish import read_pace
+from nemik.pacerun import (
+    forgotten,
+    inherited,
+    pace_document_floored,
+    rename_faults,
+    retired_of,
+    tombstones_of,
+)
+from nemik.ratchetseries import renamed_series
 
 ENDED = (
     '{"metric":{"repo":"r","ratchet":"x.json","guessed":"false"},'
@@ -19,6 +37,20 @@ LISTED = (
 LAPSED = LISTED.replace("[1,1]", "[1,0]")
 STAMP = "2026-10-27T02:00:00Z"
 KEY = "r\nx.json"
+NEW = "r\ny.json"
+RENAME = LISTED.replace("paid-to-zero-and-removed", 'renamed-to","to":"y.json')
+NO_LABEL = RENAME.replace(',"to":"y.json"', "")
+LACKS = "r x.json is renamed and its tombstone lacks a name"
+NOT_REMEMBERED = "r y.json was x.json, whose requirement is not remembered"
+OWED = (
+    '{"metric":{"repo":"r","ratchet":"x.json"},'
+    '"values":[2,5],"timestamps":[1000,2000]}\n'
+)
+
+
+def _at(*values: int) -> str:
+    # y.json's series with these values, beside x.json's, which ended
+    return ENDED + GOING.replace("[2,2,2,2]", str(list(values)))
 
 
 def test_a_tombstone_names_the_ratchet_while_its_newest_sample_is_set() -> None:
@@ -30,7 +62,8 @@ def test_a_tombstone_names_the_ratchet_while_its_newest_sample_is_set() -> None:
 
 def test_an_ended_series_with_a_tombstone_leaves_the_pace() -> None:
     """The ratchet that ended and is listed retired has no row; the one still written keeps its."""
-    text = pace_document_floored(ENDED + GOING, "", STAMP, {}, retired_of(LISTED))
+    stones = tombstones_of(LISTED)
+    text = pace_document_floored(ENDED + GOING, "", STAMP, {}, stones)
     assert "x.json" not in text
     assert "y.json" in text
 
@@ -44,5 +77,136 @@ def test_an_ended_series_without_a_tombstone_stays_unknown() -> None:
 
 def test_a_tombstone_does_not_drop_a_series_that_is_still_written() -> None:
     """A path that reappears after its tombstone is a new ratchet, judged again."""
-    text = pace_document_floored(GOING, "", STAMP, {}, ["r\ny.json"])
-    assert "y.json" in text
+    stones = tombstones_of(LISTED.replace("x.json", "y.json"))
+    assert stones.retired == [NEW]
+    assert "y.json" in pace_document_floored(GOING, "", STAMP, {}, stones)
+
+
+@pytest.mark.parametrize(
+    ("text", "want", "faults"),
+    [
+        (RENAME, {KEY: NEW}, []),
+        (RENAME.replace("[1,1]", "[1,0]"), {}, []),
+        (LISTED, {}, []),
+        (NO_LABEL, {}, [LACKS]),
+        (RENAME.replace('"to":"y.json"', '"to":""'), {}, [LACKS]),
+        (
+            "\nnot JSON\n" + RENAME,
+            {KEY: NEW},
+            ["line 2 of the tombstones cannot be read"],
+        ),
+    ],
+)
+def test_a_rename_is_followed_or_told(
+    text: str, want: dict[str, str], faults: list[str]
+) -> None:
+    """Only a tombstone of another reason has no successor to name; a blank line is no line."""
+    assert renamed_series(text) == (want, faults)
+
+
+@pytest.mark.parametrize(
+    ("priors", "renames", "want"),
+    [
+        ({"a": 5}, {"a": "b"}, 5),
+        ({"a": 5, "b": 7}, {"a": "b"}, 7),
+        ({"a": 5, "b": 5}, {"a": "b"}, 5),
+        ({"a": 5, "c": 3}, {"a": "b", "c": "b"}, 8),
+    ],
+)
+def test_the_successor_owes_what_its_predecessors_did(
+    priors: dict[str, int], renames: dict[str, str], want: int
+) -> None:
+    """The sum of several, and once it has inherited they are not added a second time."""
+    assert inherited(priors, renames)["b"] == want
+
+
+@pytest.mark.parametrize("priors", [{"a": 5}, {"a": 5, "b": 5}])
+def test_a_chain_of_renames_is_followed_once(priors: dict[str, int]) -> None:
+    """Before b has inherited and after: c owes a's 5, and not 10."""
+    out = inherited(priors, {"a": "b", "b": "c"})
+    assert out == {"a": 5, "b": 5, "c": 5}
+
+
+def test_a_loop_of_renames_ends() -> None:
+    """Two tombstones that name each other are a mistake, not a hang."""
+    loop = {"a": "b", "b": "a"}
+    assert inherited({"a": 5}, loop) == {"a": 5, "b": 5}
+    assert forgotten({"a": 5}, loop) == {"a": ["b"]}
+
+
+def test_a_requirement_of_nothing_is_remembered_and_a_missing_one_is_not() -> None:
+    """Down a chain too: c rests on b and on a, and only what is missing is named."""
+    chain = {"a": "b", "b": "c"}
+    assert forgotten({"a": 0, "b": 0}, chain) == {}
+    assert forgotten({"b": 0}, chain) == {"b": ["a"], "c": ["a"]}
+    assert forgotten({}, {"a": "c", "b": "c"}) == {"c": ["a", "b"]}
+
+
+@pytest.mark.parametrize(
+    ("values", "floors", "want"),
+    [
+        ((8, 8, 8, 8), {KEY: 5}, ("behind", 0, 5)),
+        ((8, 8, 8, 3), {KEY: 5}, ("ok", 5, 3)),
+        ((8, 8, 8, 3), {}, ("unknown", 5, 1)),
+        ((8, 8, 8, 3), {KEY: 0}, ("ok", 5, 1)),
+        ((8, 8, 8, 8), {}, ("behind", 0, 1)),
+        ((3, 3, 3, 0), {}, ("ok", 3, 0)),
+    ],
+)
+def test_a_forgotten_debt_never_reads_as_a_paid_one(
+    values: tuple[int, ...], floors: dict[str, int], want: tuple[str, int, int]
+) -> None:
+    """x.json became y.json. Ok on what is known is unknown while x.json's debt is not.
+
+    Behind on what is known stays behind, as a forgotten debt can only add to it, and at zero
+    nothing is owed whatever it was.
+    """
+    stones = tombstones_of(RENAME)
+    text = pace_document_floored(_at(*values), "", STAMP, floors, stones)
+    assert read_pace(text)[2] == [("r", "y.json", *want)]
+    told = [] if KEY in floors else [NOT_REMEMBERED]
+    assert rename_faults("", floors, stones) == told
+
+
+def _exported(selector: str, _root: Path, since: str) -> str:
+    # The store: x.json's requirement is older than the short window
+    asked = selector.partition("ratchet=~")[2]
+    return OWED if since == "30d" and asked.startswith('"x') else ""
+
+
+def test_a_renamed_ratchet_is_asked_of_the_store_over_the_long_window() -> None:
+    """Without a rename it is not asked, and what the store lacks is left out, not put at 0."""
+    ask = hostroot_cli.required_floors
+    assert ask(Path(), _exported, {KEY: NEW}) == {KEY: 5}
+    assert ask(Path(), _exported, {}) == {}
+
+
+def test_the_debt_is_kept_when_the_store_has_forgotten_it(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """The second run has nemik's own copy alone. The published file has no row of x.json."""
+    monkeypatch.setattr(hostroot_cli, "PRIOR_DIR", tmp_path / "own")
+    out, stones = tmp_path / "pace.json", tombstones_of(RENAME)
+    known: dict[str, int] = {KEY: 5}
+    for at in (8, 3):
+        judged = hostroot_cli.judge_pace(_at(8, 8, 8, at), out, STAMP, known, stones)
+        assert judged == 0
+        assert "x.json" not in out.read_text(encoding="utf-8")
+        known = {}
+    row = ("r", "y.json", "ok", 5, 3)
+    assert read_pace(out.read_text(encoding="utf-8"))[2] == [row]
+    assert "not followed" not in capsys.readouterr().err
+
+
+def test_what_cannot_be_followed_is_counted_and_named(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """A tombstone that cannot be read, and a debt that nothing remembers, in one run."""
+    monkeypatch.setattr(hostroot_cli, "PRIOR_DIR", tmp_path / "own")
+    stones = tombstones_of("not JSON\n" + RENAME)
+    out = tmp_path / "pace.json"
+    assert hostroot_cli.judge_pace(_at(8, 8, 8, 3), out, STAMP, {}, stones) == 0
+    told = capsys.readouterr().err
+    unread = "line 1 of the tombstones cannot be read"
+    assert f"rename 1 of 2 not followed: {unread}" in told
+    assert f"rename 2 of 2 not followed: {NOT_REMEMBERED}" in told

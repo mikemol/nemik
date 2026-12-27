@@ -32,10 +32,14 @@ from nemik.landings import document as landings_document
 from nemik.landings import records as landings_records
 from nemik.logactivities import activities, repos
 from nemik.pacerun import (
+    NO_TOMBSTONES,
+    Tombstones,
     floors_of,
     pace_contradictions,
     pace_document_floored,
-    retired_of,
+    rename_faults,
+    tombstones_of,
+    with_memory,
 )
 from nemik.pacewiden import known_from, short_by_repo, widened_selector
 from nemik.ratchetpace import WINDOW
@@ -239,7 +243,7 @@ def pace_file(source: Path, target: Path | None, stamp: str) -> int:
     except OSError as error:
         sys.stderr.write(f"nemik-hostroot: {error}\n")
         return 1
-    return _judge(answer, target or PACE_OUT, stamp)
+    return judge_pace(answer, target or PACE_OUT, stamp)
 
 
 # nemik:W2042: the first ask. Three raw exports over 30 days took the pace unit's whole 120 s of
@@ -274,6 +278,33 @@ def ratchet_export(
     return wide + short
 
 
+def required_floors(
+    root: Path, export: Callable[[str, Path, str], str], renames: dict[str, str]
+) -> dict[str, int]:
+    """Read the requirements the store remembers.
+
+    Args:
+        root: The directory holding the luthen-observability checkout, which names the store.
+        export: Reads the store's raw export of a selector over a relative window (vm_export).
+        renames: {a retired ratchet: its successor}, each the repo and the path.
+
+    Returns:
+        The largest requirement of each ratchet over the short window, and of a renamed one over
+        the long window (nemik:W3227): it is no longer sent, so the short one forgets it in days.
+        One the store does not hold is left out, which is not a requirement of 0.
+
+    """
+    text = export(REQUIRED_SELECTOR, root, NARROW_SINCE)
+    names: dict[str, list[str]] = {}
+    for key in sorted(renames):
+        repo, _, ratchet = key.partition("\n")
+        names.setdefault(repo, []).append(ratchet)
+    for repo, ratchets in names.items():
+        selector = widened_selector(REQUIRED_SELECTOR, repo, ratchets)
+        text += "\n" + export(selector, root, EXPORT_SINCE)
+    return floors_of(text)
+
+
 def pace_fetch(root: Path, target: Path | None, stamp: str) -> int:
     """Read the ratchet series from the metric store and write the pace file (nemik:W1032).
 
@@ -289,12 +320,12 @@ def pace_fetch(root: Path, target: Path | None, stamp: str) -> int:
     """
     try:
         answer = ratchet_export(root, vm_export, vm_series)
-        floors = floors_of(vm_export(REQUIRED_SELECTOR, root, NARROW_SINCE))
-        retired = retired_of(vm_export(RETIRED_SELECTOR, root, NARROW_SINCE))
+        stones = tombstones_of(vm_export(RETIRED_SELECTOR, root, NARROW_SINCE))
+        floors = required_floors(root, vm_export, stones.renames)
     except OSError as error:
         sys.stderr.write(f"nemik-hostroot: {error}\n")
         return 1
-    return _judge(answer, target or PACE_OUT, stamp, floors, retired)
+    return judge_pace(answer, target or PACE_OUT, stamp, floors, stones)
 
 
 def pace_run(options: _Options, stamp: str) -> int:
@@ -309,12 +340,28 @@ def pace_run(options: _Options, stamp: str) -> int:
     return pace_fetch(options.root, options.out, stamp)
 
 
-def _judge(
+def _last(kept: Path, out: Path) -> str:
+    """Read the last pace file.
+
+    The requirement only rises, so its prior is nemik's own copy first: the export can be deleted
+    by the egress gate downstream, and a missing prior re-seeds (nemik:W1126).
+
+    Returns:
+        The text of nemik's own copy, else of the file it publishes, else nothing.
+
+    """
+    for path in (kept, out):
+        if path.is_file():
+            return path.read_text(encoding="utf-8")
+    return ""
+
+
+def judge_pace(
     answer: str,
     out: Path,
     stamp: str,
     floors: dict[str, int] | None = None,
-    retired: list[str] | None = None,
+    stones: Tombstones = NO_TOMBSTONES,
 ) -> int:
     """Judge an answer against the last pace file and replace it whole.
 
@@ -323,31 +370,30 @@ def _judge(
         out: Where the pace file goes.
         stamp: When this run reads the store, a UTC stamp.
         floors: The requirements the store remembers, or None when it was not asked.
-        retired: The ratchets with a tombstone in the store (nemik:W1040), or None for none.
+        stones: The ratchets with a tombstone in the store (nemik:W1040).
 
     Returns:
         0 when written; 1 when the answer is not a readable set of series.
 
     """
-    kept = PRIOR_DIR / out.name
+    kept, known = PRIOR_DIR / out.name, floors or {}
     try:
-        # the requirement only rises, so its prior is nemik's own copy first: the export can be
-        # deleted by the egress gate downstream, and a missing prior re-seeds (nemik:W1126)
-        if kept.is_file():
-            previous = kept.read_text(encoding="utf-8")
-        else:
-            previous = out.read_text(encoding="utf-8") if out.is_file() else ""
-        text = with_build(
-            pace_document_floored(answer, previous, stamp, floors or {}, retired or []),
-            build_sha(),
-        )
+        previous = _last(kept, out)
+        judged = pace_document_floored(answer, previous, stamp, known, stones)
+        text = with_build(judged, build_sha())
+        memory = with_memory(text, previous, known, stones)
     except (OSError, TypeError, ValueError) as error:
         sys.stderr.write(f"nemik-hostroot: {error}\n")
         return 1
     # nemik:W1155: an alert and never a gate, for a row that reads behind though its series fell
-    for line in pace_contradictions(answer, previous, floors or {}, retired or []):
+    for line in pace_contradictions(answer, previous, known, stones):
         sys.stderr.write(f"nemik-hostroot: pace self-check: {line}\n")
-    _write(kept, text)
+    # nemik:W3227: a rename whose debt cannot be followed is told, with how many there are
+    faults = rename_faults(previous, known, stones)
+    for at, line in enumerate(faults):
+        told = f"rename {at + 1} of {len(faults)} not followed: {line}"
+        sys.stderr.write(f"nemik-hostroot: {told}\n")
+    _write(kept, memory)
     _write(out, text)
     return 0
 
