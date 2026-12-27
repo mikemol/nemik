@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project_root": "/home/mikemol/github/nemik",
-  "counter": 3217,
+  "counter": 3224,
   "waypoints": [
     {
       "symbol": "W1",
@@ -77539,7 +77539,6 @@
       "touches": [],
       "blocked_on": [
         "W3193",
-        "W3194",
         "W3195"
       ],
       "blocked_kind": "agent",
@@ -77584,7 +77583,7 @@
     {
       "symbol": "W3194",
       "title": ".githooks and tools/gate_staged.sh start their tools from the pinned install, mikemol-bazel-admit first",
-      "status": "working",
+      "status": "done",
       "enables": [
         "W3192",
         "github:W488",
@@ -77592,13 +77591,13 @@
       ],
       "touches": [],
       "blocked_on": [],
-      "blocked_kind": "agent",
-      "next_bounded_step": "Land refs/review/w3194-r7 third, after w3181-r8 and w3177-r7, on the host's slot word; its run 1 is the first under bazel",
-      "evidence": "2026-12-26T15:25:42Z: 2026-12-26, read in the source: (1) .githooks/post-commit, nemik:W819, starts 'bazel build //:.venv' in the checkout, detached, without mikemol-bazel-admit, after any commit that adds, removes or renames a file of src/nemik. No slot word, no guard, and its output goes to /dev/null. W3191 adds landpace.py, so its landing would start one. (2) tools/gate_wasm.sh runs its cquery in the real checkout, so every gate also uses base 2a99d7ed: its newest profile is of 2026-12-26 09:42 local, during w1226-r10's gate. | 2026-12-26T15:26:18Z: 2026-12-26, host: two known holes, both this card's. (1) post-commit's detached build stays until W3193 is live; it is covered by the host's guard, which gives no slot word while a bazel client runs. When w3177-w3191 lands, send its build's pid, or say that none started. (2) every gate reaches base 2a99d7ed through gate_wasm.sh: that base's newest profile is of 14:42Z, in w1226-r10's gate. | 2026-12-26T15:37:22Z: 2026-12-26: why gate_wasm asks the checkout's base: core.wasm holds 8 absolute paths of Codon's stdlib, so its hash depends on the base. MEASURED with a scratch build: from the two bases 1e47734e (the committed one) and b0d64193; with CODON_PATH through a fixed link, the same two, since Codon resolves the link; with Codon copied into the build's fixed work directory, d255b0e7 from both. So build_wasm.sh copies Codon there, gate_wasm.sh asks bazel in the gate's worktree, and core.wasm is committed once more with its hash. | 2026-12-26T15:42:17Z: 2026-12-26: first slice built: refs/review/w3194-wasm fd576d54c1d91147e996890b54a47a422edfb645, tree 90ba364d, on w3177-r5. core.wasm is d8f7e059 from either base. 11 cases of test_gate_wasm pass outside bazel, two mutants fail. | 2026-12-26T15:48:15Z: 2026-12-26: host REVISE on fd576d54 (the path followed TMPDIR; a 268 MB copy each gate). refs/review/w3194-wasm-r2 e42ab491fa7444196bcc2d29e75c9bd80c1f24fc: one kept Codon under ~/.cache/nemik/codon/<pin>, compared each build in 0.3 s; the module is 824c0d70 from both bases and two TMPDIRs. 14 cases of test_gate_wasm pass, 5 mutants fail. | 2026-12-26T15:59:58Z: 2026-12-26: r2 would have put a home path in the published module, so it was withdrawn. refs/review/w3194-wasm-r3 b2cbd911a89bf83c1fd92e2e49946c373f19434d, on w3177-r6: one constant path beside the bazel bases, no TMPDIR, no HOME; 32a21d9f from both bases. 19 cases pass, 7 mutants fail. | 2026-12-26T16:11:21Z: 2026-12-26: the host passed r3's design on one condition, a lock for the whole build. refs/review/w3194-wasm-r4 e53e14ef02abfe582349c59584490cc49e4028df holds an exclusive flock through copy, compare and build, and takes it again if the directory was removed while it waited. 17 cases pass outside bazel, 10 mutants fail, 32a21d9f again. Not yet run under bazel. | 2026-12-26T16:20:20Z: 2026-12-26: the host asked what ends r4's wait on /proc/locks; nothing did. refs/review/w3194-wasm-r5 f96479b7e3ada7afcf85ea15d47681fef3073369 replaces it with a case that waits for nothing, and the script no longer compares its lock through /proc. 17 cases pass outside bazel, 10 mutants fail, 32a21d9f again. | 2026-12-26T16:48:38Z: 2026-12-26: refs/review/w3194-r7 8418a3389a61c3f2c09a3f215591536162fdfd10 carries this commit with W3199 as its fall. The host says its verdict on the r4-to-r5 change is waiting on the operator and that nothing here needs to change. | 2026-12-26T17:38:46Z: 2026-12-26: the host passed W3194 8418a338 in refs/review/w3194-r7, so the whole stack is accepted. Run 1 under bazel is the last check.",
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-12-26T15:25:42Z: 2026-12-26, read in the source: (1) .githooks/post-commit, nemik:W819, starts 'bazel build //:.venv' in the checkout, detached, without mikemol-bazel-admit, after any commit that adds, removes or renames a file of src/nemik. No slot word, no guard, and its output goes to /dev/null. W3191 adds landpace.py, so its landing would start one. (2) tools/gate_wasm.sh runs its cquery in the real checkout, so every gate also uses base 2a99d7ed: its newest profile is of 2026-12-26 09:42 local, during w1226-r10's gate. | 2026-12-26T15:26:18Z: 2026-12-26, host: two known holes, both this card's. (1) post-commit's detached build stays until W3193 is live; it is covered by the host's guard, which gives no slot word while a bazel client runs. When w3177-w3191 lands, send its build's pid, or say that none started. (2) every gate reaches base 2a99d7ed through gate_wasm.sh: that base's newest profile is of 14:42Z, in w1226-r10's gate. | 2026-12-26T15:37:22Z: 2026-12-26: why gate_wasm asks the checkout's base: core.wasm holds 8 absolute paths of Codon's stdlib, so its hash depends on the base. MEASURED with a scratch build: from the two bases 1e47734e (the committed one) and b0d64193; with CODON_PATH through a fixed link, the same two, since Codon resolves the link; with Codon copied into the build's fixed work directory, d255b0e7 from both. So build_wasm.sh copies Codon there, gate_wasm.sh asks bazel in the gate's worktree, and core.wasm is committed once more with its hash. | 2026-12-26T15:42:17Z: 2026-12-26: first slice built: refs/review/w3194-wasm fd576d54c1d91147e996890b54a47a422edfb645, tree 90ba364d, on w3177-r5. core.wasm is d8f7e059 from either base. 11 cases of test_gate_wasm pass outside bazel, two mutants fail. | 2026-12-26T15:48:15Z: 2026-12-26: host REVISE on fd576d54 (the path followed TMPDIR; a 268 MB copy each gate). refs/review/w3194-wasm-r2 e42ab491fa7444196bcc2d29e75c9bd80c1f24fc: one kept Codon under ~/.cache/nemik/codon/<pin>, compared each build in 0.3 s; the module is 824c0d70 from both bases and two TMPDIRs. 14 cases of test_gate_wasm pass, 5 mutants fail. | 2026-12-26T15:59:58Z: 2026-12-26: r2 would have put a home path in the published module, so it was withdrawn. refs/review/w3194-wasm-r3 b2cbd911a89bf83c1fd92e2e49946c373f19434d, on w3177-r6: one constant path beside the bazel bases, no TMPDIR, no HOME; 32a21d9f from both bases. 19 cases pass, 7 mutants fail. | 2026-12-26T16:11:21Z: 2026-12-26: the host passed r3's design on one condition, a lock for the whole build. refs/review/w3194-wasm-r4 e53e14ef02abfe582349c59584490cc49e4028df holds an exclusive flock through copy, compare and build, and takes it again if the directory was removed while it waited. 17 cases pass outside bazel, 10 mutants fail, 32a21d9f again. Not yet run under bazel. | 2026-12-26T16:20:20Z: 2026-12-26: the host asked what ends r4's wait on /proc/locks; nothing did. refs/review/w3194-wasm-r5 f96479b7e3ada7afcf85ea15d47681fef3073369 replaces it with a case that waits for nothing, and the script no longer compares its lock through /proc. 17 cases pass outside bazel, 10 mutants fail, 32a21d9f again. | 2026-12-26T16:48:38Z: 2026-12-26: refs/review/w3194-r7 8418a3389a61c3f2c09a3f215591536162fdfd10 carries this commit with W3199 as its fall. The host says its verdict on the r4-to-r5 change is waiting on the operator and that nothing here needs to change. | 2026-12-26T17:38:46Z: 2026-12-26: the host passed W3194 8418a338 in refs/review/w3194-r7, so the whole stack is accepted. Run 1 under bazel is the last check. | 2026-12-26T23:40:45Z: 2026-12-26: landed 2c520f9062357369b0f7aa6bd17b90044cc9352b on origin/main, gate 745 of 745 pass, 0 executed, invocation d042715b-69f0-4ec2-a3c9-bd37080326f5",
       "issued_at": "2026-12-26T15:24:59Z",
       "minted_during": "interrupt",
       "caused_by": "W3192",
-      "last_worked": "2026-12-26T23:09:15Z",
+      "last_worked": "2026-12-26T23:40:45Z",
       "ticks_blocked": 0,
       "manifest": [
         ".githooks/commit-msg",
@@ -77609,7 +77608,7 @@
         "tools/gate_wasm.sh"
       ],
       "size_class": "medium",
-      "completed": null
+      "completed": "20261226T234045Z"
     },
     {
       "symbol": "W3195",
@@ -77650,13 +77649,11 @@
     {
       "symbol": "W3197",
       "title": "Reap the kept copies of a Codon that MODULE.bazel no longer pins, under ns/nemik/wasm/codon beside the bazel bases: a rehearsed delete after the next Codon repin",
-      "status": "blocked",
+      "status": "ready",
       "enables": [],
       "touches": [],
-      "blocked_on": [
-        "W3194"
-      ],
-      "blocked_kind": "agent",
+      "blocked_on": [],
+      "blocked_kind": null,
       "next_bounded_step": "After W3194 lands and Codon is repinned: list the copies, keep the pinned one, delete the others by exact name",
       "evidence": "",
       "issued_at": "2026-12-26T15:46:38Z",
@@ -77691,19 +77688,19 @@
     {
       "symbol": "W3199",
       "title": "witnesses.wait drops its keyword-only marker, a Codon wall 4 modules reach through it",
-      "status": "working",
+      "status": "done",
       "enables": [],
       "touches": [],
       "blocked_on": [],
-      "blocked_kind": "agent",
-      "next_bounded_step": "Host reads refs/review/w3194-r8's diff from r7 (codon-baseline.json); then land it third",
-      "evidence": "2026-12-26T16:48:06Z: 2026-12-26: refs/review/w3194-r7 8418a3389a61c3f2c09a3f215591536162fdfd10 = this card 85ec4446 and W3194 unchanged. codon-walls.json 420 to 416. test_witwait 10 of 10 and the wall, runs and programs tests pass outside bazel. | 2026-12-26T16:48:34Z: 2026-12-26: the host passed 85ec4446 (this card's commit). | 2026-12-26T18:34:44Z: 2026-12-26 CORRECTION: the passed commit 85ec4446 left codon-baseline.json stale for witnesses and wcagjudge, which test_codon_wall_calibration refuses. refs/review/w3194-r8 533621f62055667ac4c483ccf61c6e9b17519866 records http.client for both. That test now runs before every review.",
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-12-26T16:48:06Z: 2026-12-26: refs/review/w3194-r7 8418a3389a61c3f2c09a3f215591536162fdfd10 = this card 85ec4446 and W3194 unchanged. codon-walls.json 420 to 416. test_witwait 10 of 10 and the wall, runs and programs tests pass outside bazel. | 2026-12-26T16:48:34Z: 2026-12-26: the host passed 85ec4446 (this card's commit). | 2026-12-26T18:34:44Z: 2026-12-26 CORRECTION: the passed commit 85ec4446 left codon-baseline.json stale for witnesses and wcagjudge, which test_codon_wall_calibration refuses. refs/review/w3194-r8 533621f62055667ac4c483ccf61c6e9b17519866 records http.client for both. That test now runs before every review. | 2026-12-26T23:40:44Z: 2026-12-26: landed 6d68346f2383f56ccee9f2d1fb450950080a89e5 on origin/main, gate 745 of 745 pass, 0 executed, invocation d042715b-69f0-4ec2-a3c9-bd37080326f5",
       "issued_at": "2026-12-26T16:43:45Z",
       "minted_during": "interrupt",
       "caused_by": "W3194",
-      "last_worked": "2026-12-26T23:09:11Z",
+      "last_worked": "2026-12-26T23:40:44Z",
       "ticks_blocked": 0,
-      "completed": null
+      "completed": "20261226T234044Z"
     },
     {
       "symbol": "W3200",
@@ -77783,19 +77780,17 @@
     {
       "symbol": "W3203",
       "title": "The web view shows a goal as a tree: the goal, each finding under it, and under each finding its supporting cards of every repo, open and done, with their state",
-      "status": "blocked",
+      "status": "working",
       "enables": [],
       "touches": [],
-      "blocked_on": [
-        "github:W120"
-      ],
+      "blocked_on": [],
       "blocked_kind": "agent",
       "next_bounded_step": "Land refs/review/w3203-r7 fourth, after w3194-r8, on the host's slot word; its run 1 is the first under bazel. It is live only once an image ships",
       "evidence": "2026-12-26T17:53:44Z: 2026-12-26 READ, not seen in a browser (no nemik-serve on the host's port 8765): rank.goals gives github:W484 one flat list of what its path waits on, 59 cards of three repos, and drops the findings between them and the goal; the Goals panel prints that list; it is the last of github's goals, which sort by weight, and its weight is 0. The roll-up gathers a card's own repo only (its label in index.html). So which card supports which finding is nowhere on the page but in the canvas edges and each card's own panel. | 2026-12-26T18:23:18Z: 2026-12-26: refs/review/w3203-r2 0928c2df04e80dfa55697c82a4468b2d625f838b on w3194-r7. nemik.supports gives the rows, supports/<repo>.json publishes them, goal.html draws a goal, its findings and each one's supporters by repo and state. github:W484: 20 findings, 74 distinct supporting cards. 10 mutants fail. Not run under bazel. | 2026-12-26T18:34:57Z: 2026-12-26: refs/review/w3203-r3 1489eba15dcc9f2d445fd5226c9a453acb091faf carries this commit unchanged, on w3194-r8, with W3205. | 2026-12-26T18:56:27Z: 2026-12-26: refs/review/w3203-r6 d65d9eab325215fb48265a7cb6a24520b01a4469: each row is tagged goal, finding or supporter and has that kind's fields only; the publish check and the published schema both refuse a mismatch. 18 mutants fail. | 2026-12-26T19:02:20Z: 2026-12-26: refs/review/w3203-r7 79bbd23b449d6a6b9ba6a1fb3b333f9b4117e809: two mutants had been killed by the test file not loading; all 18 are now killed by an assertion, and the runner tells the two apart. | 2026-12-26T19:03:05Z: 2026-12-26: the host's full PASS on refs/review/w3203-r7 79bbd23b449d6a6b9ba6a1fb3b333f9b4117e809, read across the 17 files, with W3205 ab145402.",
       "issued_at": "2026-12-26T17:53:25Z",
       "minted_during": "interrupt",
       "caused_by": "github:W484",
-      "last_worked": "2026-12-26T19:03:05Z",
+      "last_worked": "2026-12-26T23:46:57Z",
       "ticks_blocked": 0,
       "completed": null
     },
@@ -77821,19 +77816,17 @@
     {
       "symbol": "W3205",
       "title": "No module of nemik imports tomllib: check, calendars, health, pacing, rank, starved and vtodo read TOML with nemik.tomlreader, a Codon wall of 16 pairs",
-      "status": "blocked",
+      "status": "working",
       "enables": [],
       "touches": [],
-      "blocked_on": [
-        "github:W120"
-      ],
+      "blocked_on": [],
       "blocked_kind": "agent",
       "next_bounded_step": "Land refs/review/w3203-r6 fourth, with W3203, once the host has passed that",
       "evidence": "2026-12-26T18:34:49Z: 2026-12-26: 6575f0c0 in refs/review/w3203-r3 1489eba15dcc9f2d445fd5226c9a453acb091faf. codon-walls.json 416 to 400. Both readers gave the same for 82 committed pyproject.toml of the fleet and two operator files. Not run under bazel. | 2026-12-26T18:46:25Z: 2026-12-26: revised on the host's word, d5e2d9e2 in refs/review/w3203-r4 0c6475a312d41fbd35364cef80654dc3cd7dc65d: a pyproject that is there and cannot be read is told as unreadable with the file and the reason, never as missing. 6 mutants fail. | 2026-12-26T18:48:34Z: 2026-12-26: bb8e9b542422b1fa07b6c4f66d24023e69b3b8d4 in refs/review/w3203-r5: the refusals are a list, no empty string stands for none (house rule). 8 mutants fail. | 2026-12-26T18:56:30Z: 2026-12-26: the host passed this card's commit, bb8e9b54; the same content is c59177bd in refs/review/w3203-r6.",
       "issued_at": "2026-12-26T18:27:55Z",
       "minted_during": "interrupt",
       "caused_by": "W2625",
-      "last_worked": "2026-12-26T18:56:30Z",
+      "last_worked": "2026-12-26T23:46:54Z",
       "ticks_blocked": 0,
       "completed": null
     },
@@ -78006,21 +77999,21 @@
     {
       "symbol": "W3214",
       "title": "A gate reuses the test results of the run before it: 642 of 645 tests ran again on the files run 1 had just passed",
-      "status": "working",
+      "status": "done",
       "enables": [
         "github:W490"
       ],
       "touches": [],
       "blocked_on": [],
-      "blocked_kind": "agent",
-      "next_bounded_step": "The host reads refs/review/w3194-r10, W3199 and W3194 as passed plus this; then run 1 over every test, the skip counts against skips-before.json, and the gate, whose executed count is the result",
-      "evidence": "2026-12-26T22:39:00Z: 2026-12-26: w3181-r8: run 1 executed 7 of 645 (16938a0e), the gate two minutes later 642 of 645 in 1261.8 s (6b13e7c1), the trees differing in the queue files only. aquery of //:test_exact under two PATHs: one ActionKey, so not proven; PATH is not listed in the environment without the flag, so it is inherited, and the key holds only names of inherited variables. The BES redacts PATH; GIT_EXEC_PATH is in the gate's client environment alone. | 2026-12-26T22:39:54Z: 2026-12-26 READ IN BAZEL'S SOURCE by tag: BazelRuleClassProvider.java has incompatible_strict_action_env defaultValue false at 8.7.0 (line 81) and true at 9.3.0 (line 76), so luthen-observability (9.3.0) is not a candidate; nemik, mtools and linux-sources (8.7.0) are. At 8.7.0 PATH is put in the action environment with no value, so inherited (line 177). ActionCacheChecker.java 8.7.0 lines 643 to 646: the VALUES of the inherited client variables are compared with the cached entry, and a difference reruns the action whatever its key. The five runs are approved, after w3177-r8 lands and before w3194. | 2026-12-26T23:08:04Z: 2026-12-26 PROVEN in the gate worktree on //:test_exact, by bazel's --explain: my PATH, executed 1 of 1; my PATH again, 0 of 1; the hook's PATH, 1 of 1, client environment has changed; the hook's PATH with --incompatible_strict_action_env, 1 of 1, command has changed; my PATH with it, 0 of 1. BUILT: refs/review/w3194-r10 2e58ab8e0565fdfa39226e9a3da02c6e07ba0ee9, one line in .bazelrc. WATCH: seven test files skip when opa is not found; bazel names it by NEMIK_OPA, not PATH. Baseline of the gate d39b61ee: 4046 passed, 1 skipped.",
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-12-26T22:39:00Z: 2026-12-26: w3181-r8: run 1 executed 7 of 645 (16938a0e), the gate two minutes later 642 of 645 in 1261.8 s (6b13e7c1), the trees differing in the queue files only. aquery of //:test_exact under two PATHs: one ActionKey, so not proven; PATH is not listed in the environment without the flag, so it is inherited, and the key holds only names of inherited variables. The BES redacts PATH; GIT_EXEC_PATH is in the gate's client environment alone. | 2026-12-26T22:39:54Z: 2026-12-26 READ IN BAZEL'S SOURCE by tag: BazelRuleClassProvider.java has incompatible_strict_action_env defaultValue false at 8.7.0 (line 81) and true at 9.3.0 (line 76), so luthen-observability (9.3.0) is not a candidate; nemik, mtools and linux-sources (8.7.0) are. At 8.7.0 PATH is put in the action environment with no value, so inherited (line 177). ActionCacheChecker.java 8.7.0 lines 643 to 646: the VALUES of the inherited client variables are compared with the cached entry, and a difference reruns the action whatever its key. The five runs are approved, after w3177-r8 lands and before w3194. | 2026-12-26T23:08:04Z: 2026-12-26 PROVEN in the gate worktree on //:test_exact, by bazel's --explain: my PATH, executed 1 of 1; my PATH again, 0 of 1; the hook's PATH, 1 of 1, client environment has changed; the hook's PATH with --incompatible_strict_action_env, 1 of 1, command has changed; my PATH with it, 0 of 1. BUILT: refs/review/w3194-r10 2e58ab8e0565fdfa39226e9a3da02c6e07ba0ee9, one line in .bazelrc. WATCH: seven test files skip when opa is not found; bazel names it by NEMIK_OPA, not PATH. Baseline of the gate d39b61ee: 4046 passed, 1 skipped. | 2026-12-26T23:40:40Z: 2026-12-26 THE EFFECT, on this stack's own gate, whose tree differs from run 1's in the queue files only: executed 0 of 745, 9.1 s, invocation d042715b-69f0-4ec2-a3c9-bd37080326f5, against 742 of 745 in 1299.7 s for the landing before (d39b61ee) and 642 of 645 in 1261.8 s for the one before that. Run 1 was every test: 745 executed, 1524 s, invocation 4503cfe5-a77c-43e8-9f11-578d460f7735. Per target against d39b61ee: 850 logs, skipped 1 and 1, passed 4046 and 4055, the 9 more being cases this stack adds. A run 1 of fewer tests leaves the rest to the gate, as long as every test takes the venv (W3186). | 2026-12-26T23:40:46Z: 2026-12-26: landed c755fed53a0231721840de1e865da94d5ced79f6 on origin/main, gate 745 of 745 pass, 0 executed, invocation d042715b-69f0-4ec2-a3c9-bd37080326f5",
       "issued_at": "2026-12-26T22:20:37Z",
       "minted_during": "interrupt",
       "caused_by": "W3185",
-      "last_worked": "2026-12-26T23:09:18Z",
+      "last_worked": "2026-12-26T23:40:46Z",
       "ticks_blocked": 0,
-      "completed": null,
+      "completed": "20261226T234046Z",
       "manifest": [
         ".bazelrc"
       ],
@@ -78029,19 +78022,17 @@
     {
       "symbol": "W3215",
       "title": "A landing that adds or removes a module rebuilds the venv of the real checkout: post-commit builds in the lander's snapshot, so nemik's own tools fail on import until someone builds by hand",
-      "status": "blocked",
+      "status": "working",
       "enables": [],
       "touches": [],
-      "blocked_on": [
-        "github:W120"
-      ],
+      "blocked_on": [],
       "blocked_kind": "agent",
       "next_bounded_step": "Land it with the next stack after w3194-r10; until then a landing whose stack adds or removes a module is followed by a hand build",
       "evidence": "2026-12-26T23:09:49Z: 2026-12-26: first case, w3177-r8 (f4f6a954 added src/nemik/landpace.py): nemik.stalled failed on import from the venv, so nemik-check and every nemik tool of the checkout did; no build was running. Built by hand in the real checkout: 0bd4ffe0-92ec-431f-a0d6-62a76a05b24d, 12.9 s, exit 0, and nemik-check ran again. Until this lands, each landing that adds or removes a module is followed by a hand build, noted here. | 2026-12-26T23:17:58Z: 2026-12-26 CAUSE, correcting the title's guess about the snapshot: the lander runs the hook in the real checkout, once, after moving HEAD over the whole stack (stacklanding.py _land, _hook), and the hook asked git diff-tree HEAD, the last commit only. For 1ba063f4 that answers nothing; for 93732f4b..1ba063f4 it answers A src/nemik/landpace.py. FIX: compare with the reflog's HEAD@1. | 2026-12-26T23:22:02Z: 2026-12-26 BUILT: refs/review/w3215-r1 6fb4d053bd824c0d44c25f7ffbc2795b2dad92e4 on refs/review/w3194-r10; 6 of 6 tests, 3 mutants killed by assertion. Waits on the host's review. | 2026-12-26T23:25:19Z: 2026-12-26 r2 ff45a7abb65152bb849772b652d0c87f9a00cf4b, comment only against r1. The host passes it if HEAD moves in one step and the test moves it alike: both hold (one update-ref in _land, the same command in the test, one reflog entry for 93732f4b to 1ba063f4). To land first in the stack after w3194-r10.",
       "issued_at": "2026-12-26T23:07:59Z",
       "minted_during": "interrupt",
       "caused_by": "W3191",
-      "last_worked": "2026-12-26T23:25:19Z",
+      "last_worked": "2026-12-26T23:46:48Z",
       "ticks_blocked": 0,
       "manifest": [
         ".githooks/post-commit",
@@ -78053,21 +78044,19 @@
     {
       "symbol": "W3216",
       "title": "tools/affected_tests.py takes a change of a file bazel reads for every target, such as .bazelrc, as reaching every test",
-      "status": "blocked",
+      "status": "working",
       "enables": [
         "github:W490"
       ],
       "touches": [],
-      "blocked_on": [
-        "github:W120"
-      ],
+      "blocked_on": [],
       "blocked_kind": "agent",
       "next_bounded_step": "Today it lists 158 of 645 tests for .bazelrc. Read first what it answers for .bazelversion, MODULE.bazel and its lock; name such files as tests/conftest.py is named and print every test for a change of one, with a case for each and a mutant that drops the list",
-      "evidence": "2026-12-26T23:33:58Z: 2026-12-26 BUILT: refs/review/w3216-r1 on refs/review/w3215-r2. 30 of 30 tests; 2 mutants killed by assertion; for main..w3194-r10 it names every test, where it named 158. BUILD.bazel left out on purpose, named NOT SEEN. Waits on the host's review.",
+      "evidence": "2026-12-26T23:33:58Z: 2026-12-26 BUILT: refs/review/w3216-r1 on refs/review/w3215-r2. 30 of 30 tests; 2 mutants killed by assertion; for main..w3194-r10 it names every test, where it named 158. BUILD.bazel left out on purpose, named NOT SEEN. Waits on the host's review. | 2026-12-26T23:42:32Z: 2026-12-26 REVISED after the host's review: refs/review/w3216-r2 de7b9cdd19439f7ef166fea3aa729fa65167729a, any *.bzl by shape except the list of test names; 37 of 37, 3 mutants killed by assertion. In refs/review/w3203-r8 with W3215, W3205, W3203.",
       "issued_at": "2026-12-26T23:08:32Z",
       "minted_during": "interrupt",
       "caused_by": "W3214",
-      "last_worked": "2026-12-26T23:33:58Z",
+      "last_worked": "2026-12-26T23:46:51Z",
       "ticks_blocked": 0,
       "completed": null,
       "manifest": [
@@ -78085,17 +78074,184 @@
       ],
       "touches": [],
       "blocked_on": [
-        "W3214"
+        "W3219",
+        "W3220",
+        "W3224",
+        "luthen-observability:W4528"
       ],
       "blocked_kind": "agent",
-      "next_bounded_step": "Decide between two shapes by measuring each on a throwaway workspace first: every caller names the gate's base with --output_base (read what bazel 8.7.0 does when a second workspace path takes a base: a server restart, a lost analysis or a refusal), or nothing builds in the real checkout and its .venv is made from the gate worktree's build; the .venv links to src by path, so the second must say where those links point",
-      "evidence": "2026-12-26T23:26:55Z: 2026-12-26 READ, by DO_NOT_BUILD_HERE under the ephemeral bazel root: nemik has 3 bases. 2a99d7ed is the real checkout, 8b442e1a the gate worktree, 912d0fdf the review worktree .nemik-w3090-wt. WHY: no --output_base is set anywhere; bazel names a base from the workspace path, and tools/gate_staged.sh:2-7 (W374) gates in a second worktree at a fixed path. WHO STILL USES 2a99d7ed: .githooks/post-commit (bazel build //:.venv), a build by hand, and on main tools/gate_wasm.sh, which W3194 moves to the gate's base. The ruling cited by the host is one base per repo for every run, 2026-11-30. NOT MEASURED: disk and inodes of each. | 2026-12-26T23:34:09Z: 2026-12-26 the host's order for the measurement: on a throwaway workspace, fenced, in the slot after w3194-r10 lands and before the next stack. Run two workspace paths with one --output_base alternately and quote --explain or the server log for the second's first build: restart, execroot rebuilt, action cache warm or not, or refused. Also the cost of a .venv by path for the second shape; and the size of 912d0fdf, with whether .nemik-w3090-wt is live (a ref on a merge path, a process in it). Nothing is deleted without the operator's word.",
+      "next_bounded_step": "Nothing builds in the real checkout: list who runs its .venv by path (hooks, tools, units, the operator's commands), say for each whether the pinned install serves it, and mint a card for each that needs a change; then the post-commit build goes",
+      "evidence": "2026-12-26T23:26:55Z: 2026-12-26 READ, by DO_NOT_BUILD_HERE under the ephemeral bazel root: nemik has 3 bases. 2a99d7ed is the real checkout, 8b442e1a the gate worktree, 912d0fdf the review worktree .nemik-w3090-wt. WHY: no --output_base is set anywhere; bazel names a base from the workspace path, and tools/gate_staged.sh:2-7 (W374) gates in a second worktree at a fixed path. WHO STILL USES 2a99d7ed: .githooks/post-commit (bazel build //:.venv), a build by hand, and on main tools/gate_wasm.sh, which W3194 moves to the gate's base. The ruling cited by the host is one base per repo for every run, 2026-11-30. NOT MEASURED: disk and inodes of each. | 2026-12-26T23:34:09Z: 2026-12-26 the host's order for the measurement: on a throwaway workspace, fenced, in the slot after w3194-r10 lands and before the next stack. Run two workspace paths with one --output_base alternately and quote --explain or the server log for the second's first build: restart, execroot rebuilt, action cache warm or not, or refused. Also the cost of a .venv by path for the second shape; and the size of 912d0fdf, with whether .nemik-w3090-wt is live (a ref on a merge path, a process in it). Nothing is deleted without the operator's word. | 2026-12-26T23:42:28Z: 2026-12-26: the measurement is written (six builds, two throwaway workspaces, one base of their own) and waits for the host's word for the slot. | 2026-12-26T23:47:38Z: 2026-12-26 MEASURED, bazel 8.7.0, two throwaway workspaces on one --output_base: not refused; each switch kills the server (different --workspace_directory), the action cache stays warm (1 action cache hit, the genrule not run again); wall 17.6 s first, 0.3 s again, 8.7 s the second workspace, 7.4 s back, 4.8 s back. REFUTED as the fix: a .venv lies in the base and its modules are links to the sources of the workspace that built it, so with one base the checkout's tools would run the gate worktree's files. 912d0fdf, .nemik-w3090-wt: no process in it, staged tree ce06859e landed as a47b4787, a candidate for removal on the operator's word. 2a99d7ed is 2.3 GB and 193345 inodes; the other two not measured. | 2026-12-26T23:48:42Z: 2026-12-26 CENSUS of what runs the real checkout's .venv by path, at c755fed5. IN THE REPO: .claude/settings.json, 12 hook lines (rendered by luthen, luthen-observability:W4528); .githooks/commit-msg:19, pre-commit:92, pre-push:19, post-commit:31 and :34; tools/gate_staged.sh:62 (admission), :193 (shell checker), :217 (gate targets, a fallback); setup.sh:26; tools/render-check.sh:24. OUTSIDE: the units luthen-nemik-wait and luthen-nemik-pending-deliver (python3 -m nemik.waitemit and nemik.pendingdeliver), the nemik skill's text, and sessions that call nemik-* and mikemol-paths-forward by that path. NOT READ: other repos' files. THE COPY EXISTS: the pinned install luthen-tools/live/nemik resolves to by-sha/c755fed5, the main of minutes before, has every tool named above, and nemik-stale finds no module of it that differs from src/nemik. HOLD: the host asks the operator about removing .nemik-w3090-wt and 912d0fdf; nothing is deleted. | 2026-12-26T23:51:16Z: 2026-12-26 .nemik-w3090-wt READ: git holds its staged tree ce06859e (cat-file -e exits 0) under refs/wip/w3090; no untracked file, ignored ones are caches only (.mypy_cache, __pycache__, bazel links, .venv link); no process of this user has its cwd there, read twice, and no bazel server is on 912d0fdf. Its removal waits for the operator's own words in this session. | 2026-12-26T23:58:48Z: 2026-12-26 CORRECTION to the census: the pinned install does not serve every user yet. Of its 192 nemik modules 190 import; nemik.waitemit and nemik.pdf do not, their libraries being in nemik's dev group only. luthen was told to leave luthen-nemik-wait on the checkout. The checkout's .venv also holds the dist-info folders of ten or more older versions of each mikemol package, which bazel's output keeps, so package versions read there are not to be trusted. | 2026-12-27T00:53:10Z: 2026-12-26 the host: the consumer moves wait until the reported slowness of the pinned tool is explained (W3224). The stale installed skill is github:W506, lettered to skills; the letters to el-openglo, life, summit and mtools go from there.",
       "issued_at": "2026-12-26T23:26:46Z",
       "minted_during": "interrupt",
       "caused_by": "W3215",
-      "last_worked": "2026-12-26T23:34:09Z",
+      "last_worked": "2026-12-27T00:53:10Z",
       "ticks_blocked": 0,
       "completed": null
+    },
+    {
+      "symbol": "W3218",
+      "title": "The gate's bazel build and bazel test calls agree on runfile links, so neither discards the other's analysis",
+      "status": "ready",
+      "enables": [
+        "github:W490"
+      ],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "W3185 set --nobuild_runfile_links for test only. The gate of w3194-r10 printed twice: Build option --build_runfile_links has changed, discarding analysis cache. Read whether //:.venv or any build in the gate needs the links; if none does, move the line to build; then compare the elapsed time of the gate's first three calls (17.3, 4.5 and 0.5 s on 2026-12-26)",
+      "evidence": "",
+      "issued_at": "2026-12-26T23:40:49Z",
+      "minted_during": "interrupt",
+      "caused_by": "W3185",
+      "last_worked": null,
+      "ticks_blocked": 0
+    },
+    {
+      "symbol": "W3219",
+      "title": "nemik's git hooks and tools/gate_staged.sh run the pinned install's tools, not the checkout's .venv",
+      "status": "ready",
+      "enables": [
+        "W3217"
+      ],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "Name the pinned bin in one place that the four hooks and gate_staged.sh:62,193,217 read, with an environment variable for the tests; say what happens on a machine with no such install, where today the .venv answers; run each hook in a throwaway repo with a stand-in bin",
+      "evidence": "",
+      "issued_at": "2026-12-26T23:48:50Z",
+      "minted_during": "interrupt",
+      "caused_by": "W3217",
+      "last_worked": null,
+      "ticks_blocked": 0
+    },
+    {
+      "symbol": "W3220",
+      "title": "Nobody is told to run nemik's commands from the checkout's .venv",
+      "status": "blocked",
+      "enables": [
+        "W3217"
+      ],
+      "touches": [],
+      "blocked_on": [
+        "W3203"
+      ],
+      "blocked_kind": "agent",
+      "next_bounded_step": "Land docs/adopting.md; send each owner its lines; the installed skill is refreshed by its installer",
+      "evidence": "2026-12-27T00:50:48Z: 2026-12-26 READ, git grep for nemik/.venv at each repo's published main, records left out. TO CHANGE: nemik docs/adopting.md (mine); luthen-observability's two units (its W4574, W4576); el-openglo scripts/typing_edges.py (NEMIK_CHECK); life CLAUDE.md, 2 lines; mtools hooks/README.md and docs/adopting-a-hook.md, which say the hook falls back to that path; summit registries/capabilities/nemik-queue-shapes.md, 2 lines, and its published.json. THE SKILL: nemik's main names the pinned install since before this; the installed ~/.claude/skills/nemik/SKILL.md is of 2026-11-23 and still names the checkout's .venv, so every session reads the old path. LEFT: docs/sources.md:75 is a dated record; setup.sh and tools/render-check.sh are for building and testing the checkout itself. UNKNOWN: 15 folders with no main or master, sdr and storychaos among them. | 2026-12-27T00:51:28Z: 2026-12-26 BUILT: refs/review/w3220-r1 on w3223-r1, docs/adopting.md only. The list went to the host to route.",
+      "issued_at": "2026-12-26T23:48:58Z",
+      "minted_during": "interrupt",
+      "caused_by": "W3217",
+      "last_worked": "2026-12-27T00:51:28Z",
+      "ticks_blocked": 0,
+      "completed": null,
+      "manifest": [
+        "docs/adopting.md"
+      ],
+      "size_class": "small"
+    },
+    {
+      "symbol": "W3221",
+      "title": "Every module of nemik loads from an install of nemik: what waitemit and pdf import is declared outside the dev group",
+      "status": "working",
+      "enables": [
+        "W3217"
+      ],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": "agent",
+      "next_bounded_step": "Add an extra named host to pyproject.toml with mikemol-otlp, mikemol-endpoints, mikemol-webpage and playwright, so the pod's image stays without them; lock it; a test that reads each module's imports and refuses one that neither the dependencies nor an extra declares, with waitemit's import planted undeclared; then luthen's installer asks for nemik[host]",
+      "evidence": "2026-12-27T00:12:39Z: 2026-12-27 luthen agrees to the extra (its W4577 lets the installer ask for nemik[host]; its W4576 is the wait unit). Order: this lands, the sha goes to luthen, its row asks for host, then waitemit --help from live/nemik. | 2026-12-27T00:17:41Z: 2026-12-26 BUILT: refs/review/w3203-r10 entry ef6745b1. Two real installs: with the extra 193 of 193 modules import and waitemit --help runs, 259 MB; without it 111 MB and none of the four libraries. The test names exactly waitemit and pdf when the extra is taken out. After landing: the sha to luthen (W4577), then waitemit --help from live/nemik. | 2026-12-27T00:23:25Z: 2026-12-26 REHEARSED on the host's order, as nemik[host] is an edge between dists: 19 of 19 rungs exit 0 over a full extract of fa259fe0, the installs from the extract and from git at the sha among them. The first run had rebaselines 7 and claims 2, both wrong calls of mine; all 19 were run again. Not rehearsed: gate_wasm.sh and the verdict action, bazel clients.",
+      "issued_at": "2026-12-26T23:58:37Z",
+      "minted_during": "interrupt",
+      "caused_by": "luthen-observability:W4574",
+      "last_worked": "2026-12-27T00:49:13Z",
+      "ticks_blocked": 0,
+      "completed": null,
+      "manifest": [
+        "pyproject.toml",
+        "uv.lock",
+        "tests/test_declared_imports.py",
+        "bazel/nemik_tests.bzl"
+      ],
+      "size_class": "small"
+    },
+    {
+      "symbol": "W3222",
+      "title": "The page tests' retry loads the page again when its address has a hash",
+      "status": "working",
+      "enables": [
+        "github:W490"
+      ],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": "agent",
+      "next_bounded_step": "tests/webpage.py:209 calls page.goto(location.href), which loads nothing under a hash; use page.reload(), and look at nemik.pdf's retry for the same; a test that loses a script once under an address with a hash, and a mutant that puts goto back",
+      "evidence": "2026-12-27T00:12:24Z: 2026-12-26 FOUND by run 1 of w3203-r8, bazel exit 3, 746 of 747 (9615a340-7dcc-4375-bac0-da8eb0baecdd). PROVEN by a probe in the pinned Chromium: under a hash a goto of the page's own address asks for the lost script once and never loads it, a reload asks twice and loads. BUILT: refs/review/w3203-r9, entry 3b589c0a: a reload, and each failed request's own reason in the error. 14 of 14 tests, 2 mutants killed by assertion. NOT KNOWN: why six files were lost at once; W846's network change is the reading, and the next failure will say. | 2026-12-27T00:17:44Z: 2026-12-26 REVISED on the host's review: refs/review/w3203-r10 entry 424dd180 also tells each lost try as a pytest warning, so a passing test's log counts it. After run 1, read a test.log for such a line.",
+      "issued_at": "2026-12-27T00:03:15Z",
+      "minted_during": "interrupt",
+      "caused_by": "W3203",
+      "last_worked": "2026-12-27T00:49:10Z",
+      "ticks_blocked": 0,
+      "completed": null,
+      "manifest": [
+        "tests/webpage.py",
+        "tests/test_webpage_hangs.py",
+        "tests/test_webpage_unbounded.py"
+      ],
+      "size_class": "small"
+    },
+    {
+      "symbol": "W3223",
+      "title": "The run before the gate is a tool of the repo, tools/gate_run1.sh, and its status is bazel's",
+      "status": "blocked",
+      "enables": [
+        "github:W490"
+      ],
+      "touches": [],
+      "blocked_on": [
+        "W3203"
+      ],
+      "blocked_kind": "agent",
+      "next_bounded_step": "The script lives in a session's scratch folder and ended with 0 on a red run (w3203-r8, bazel exit 3). Bring it into tools/ with its choice of tests from affected_tests.py, its lock and its worktree put back; a test runs it with a stand-in bazel that exits 3 and wants 3, one that exits 0 and wants 0, and one where the gate holds the lock and wants 7",
+      "evidence": "2026-12-27T00:25:08Z: 2026-12-26 BUILT: refs/review/w3223-r1 on w3203-r10; 8 of 8 cases outside bazel, 2 mutants killed by assertion (the status swallowed, the lock ignored). Goes to the host after w3203-r10 lands, replanted.",
+      "issued_at": "2026-12-27T00:16:51Z",
+      "minted_during": "interrupt",
+      "caused_by": "W3222",
+      "last_worked": "2026-12-27T00:25:08Z",
+      "ticks_blocked": 0,
+      "completed": null,
+      "manifest": [
+        "tools/gate_run1.sh",
+        "tests/test_gate_run1.py",
+        "bazel/nemik_tests.bzl",
+        "bazel/nemik_shell.bzl",
+        "BUILD.bazel"
+      ],
+      "size_class": "medium"
+    },
+    {
+      "symbol": "W3224",
+      "title": "nemik-stackable takes as long from the pinned install as from the checkout's .venv",
+      "status": "working",
+      "enables": [
+        "W3217"
+      ],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "mtools has on a card that linux-sources measured 421 and 475 s for the pinned nemik-stackable against 27 and 30 s for the checkout's. Read the date and versions of that first; then time both on one repo, twice each, CPU seconds and wall; if it still holds, compare what each reads and caches (the parse cache's folder, bytecode the pinned install may not be able to write)",
+      "evidence": "",
+      "issued_at": "2026-12-27T00:51:16Z",
+      "minted_during": "interrupt",
+      "caused_by": "W3220",
+      "last_worked": "2026-12-27T00:53:32Z",
+      "ticks_blocked": 0,
+      "completed": null,
+      "manifest": [
+        "src/nemik/stackable_cli.py"
+      ],
+      "size_class": "small"
     }
   ],
   "residue": [

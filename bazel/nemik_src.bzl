@@ -168,6 +168,7 @@ NEMIK_PY = [
     "src/nemik/stalled.py",
     "src/nemik/starved.py",
     "src/nemik/staticserve.py",
+    "src/nemik/supports.py",
     "src/nemik/tiers.py",
     "src/nemik/tomlreader.py",
     "src/nemik/tomlview.py",

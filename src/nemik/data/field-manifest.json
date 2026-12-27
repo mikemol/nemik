@@ -25,6 +25,11 @@
     "umbrellas.json": {
       "umbrellas": {"id": "ref", "blockers": "list-ref", "enables": "list-ref", "card": "ref", "address": "text"}
     },
+    "supports/<repo>.json": {
+      "goal": {"kind": "enum", "card": "ref", "repo": "enum", "state": "enum", "title": "text"},
+      "finding": {"kind": "enum", "goal": "ref", "card": "ref", "repo": "enum", "state": "enum", "title": "text"},
+      "supporter": {"kind": "enum", "goal": "ref", "finding": "ref", "card": "ref", "repo": "enum", "state": "enum", "title": "text"}
+    },
     "wake.json": {
       "top": {"liveness": "text", "roster": "records", "operator": "record", "series": "record"},
       "roster": {"repo": "enum", "state": "enum", "last_tick": "time", "last_tick_age_s": "count", "waiting": "records"},

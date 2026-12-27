@@ -46,6 +46,18 @@ PACKAGED = (
 )
 
 
+@pytest.mark.parametrize(
+    "sections", ["{}", '{"a": {"kind": "enum"}, "b": {"x": "enum"}}', "[]"]
+)
+def test_a_list_of_rows_says_what_kinds_of_row_it_holds(sections: str) -> None:
+    """nemik:W3203: a file with no shape of its own has one section, or each declares `kind`."""
+    text = PACKAGED.read_text(encoding="utf-8").replace(
+        '"files": {', f'"files": {{"planted.json": {sections},', 1
+    )
+    with pytest.raises(ValueError, match=r"planted\.json does not say what kind"):
+        render(text)
+
+
 def test_a_section_that_is_not_an_object_is_refused() -> None:
     """nemik:W2043 D1: a ruler section set to a list was an AttributeError, never a schema."""
     doc = cast(

@@ -12180,3 +12180,32 @@
 2026-12-26T23:26:46Z  interrupt W3217 minted    -         "Every bazel run of nemik, the post-commit hook's included, uses one output base"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3215
 2026-12-26T23:33:58Z  status W3216 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
 2026-12-26T23:34:09Z  status W3217 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T23:40:44Z  status W3199 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T23:40:45Z  status W3194 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T23:40:45Z  status W3197 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T23:40:46Z  status W3214 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T23:40:46Z  status W3217 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T23:40:49Z  interrupt W3218 minted    -         "The gate's bazel build and bazel test calls agree on runfile links, so neither discards the other's analysis"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3185
+2026-12-26T23:42:28Z  status W3217 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T23:46:48Z  status W3215 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T23:46:51Z  status W3216 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T23:46:54Z  status W3205 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T23:46:57Z  status W3203 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T23:47:38Z  status W3217 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T23:48:50Z  interrupt W3219 minted    -         "nemik's git hooks and tools/gate_staged.sh run the pinned install's tools, not the checkout's .venv"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3217
+2026-12-26T23:48:58Z  interrupt W3220 minted    -         "The nemik skill, setup.sh and tools/render-check.sh name the pinned install for nemik's commands, not the checkout's .venv"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3217
+2026-12-26T23:51:16Z  status W3217 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-26T23:58:37Z  interrupt W3221 minted    -         "Every module of nemik loads from an install of nemik: what waitemit and pdf import is declared outside the dev group"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=luthen-observability:W4574
+2026-12-27T00:03:15Z  interrupt W3222 minted    -         "The page tests' retry loads the page again when its address has a hash"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3203
+2026-12-27T00:12:24Z  status W3222 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T00:12:39Z  status W3221 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T00:16:51Z  interrupt W3223 minted    -         "The run before the gate is a tool of the repo, tools/gate_run1.sh, and its status is bazel's"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3222
+2026-12-27T00:17:41Z  status W3221 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T00:20:02Z  status W3223 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T00:25:08Z  status W3223 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T00:49:10Z  status W3222 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T00:49:13Z  status W3221 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T00:49:43Z  status W3220 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T00:51:16Z  interrupt W3224 minted    -         "nemik-stackable takes as long from the pinned install as from the checkout's .venv"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3220
+2026-12-27T00:51:28Z  status W3220 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T00:53:32Z  status W3224 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465

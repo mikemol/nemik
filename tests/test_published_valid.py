@@ -49,8 +49,9 @@ def _schema_for(name: str) -> str:
         The path under schema/.
 
     """
-    if name.startswith("goals/"):
-        return "schema/goals/repo.json.schema.json"
+    folder = name.partition("/")[0]
+    if folder in {"goals", "supports"}:
+        return f"schema/{folder}/repo.json.schema.json"
     return f"schema/{name}.schema.json"
 
 

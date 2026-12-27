@@ -70,6 +70,7 @@ from nemik.health import health, thresholds
 from nemik.histdocs import STALE_HOURS, decode, file_name, wrap
 from nemik.history import oldest_rows, snapshots, weekly
 from nemik.hostroot import HostRow, read_document, stale
+from nemik.index import cards as cards_of
 from nemik.index import indexed
 from nemik.landings import read_document as read_landings
 from nemik.landings import series as landing_series
@@ -96,6 +97,7 @@ from nemik.say import say, warn
 from nemik.score import load_weights
 from nemik.stackable import manifest
 from nemik.starved import days_limit, starved_fleet
+from nemik.supports import support_rows
 from nemik.tomlview import tables
 from nemik.trs import turtle
 from nemik.wake import operator_row, read_liveness, roster
@@ -107,6 +109,24 @@ from nemik.withheldage import require_fresh
 # mikemol-commit which cards a commit stack names (a spawn, for the CLIs beside the committer).
 survey = partial(checked_survey, gate="")
 COUNTS_FILE = "passes"  # nemik:W2517: the publish pass counts, beside the snapshots
+
+
+def support_doc(
+    graph: Graph, withheld: frozenset[str], repo: str
+) -> list[dict[str, str]]:
+    """List a repo's goals, their findings and what supports each, for goal.html (nemik:W3203).
+
+    Args:
+        graph: The merged queue graph.
+        withheld: The refs luthen withholds, which are on no level and leave no stub.
+        repo: The goals' repo.
+
+    Returns:
+        The rows nemik.supports gives.
+
+    """
+    open_g = without(graph, withheld) if withheld else graph
+    return support_rows(cards_of(open_g), repo)
 
 
 def _replace(path: Path, text: str) -> None:
@@ -235,6 +255,9 @@ PAGE_FILES = {
     "pieces.js": "text/javascript; charset=utf-8",
     "viewstate.js": "text/javascript; charset=utf-8",
     "render.js": "text/javascript; charset=utf-8",
+    # nemik:W3203: a page of its own, a goal with its findings and what supports each
+    "goal.html": "text/html; charset=utf-8",
+    "goal.js": "text/javascript; charset=utf-8",
     # nemik:W820: the Python core compiled to wasm64 (docs/wasm-pipeline.md) and the loader that
     # supplies its runtime; core.wasm is built by tools/build_wasm.sh and committed with its hash
     "wasm.js": "text/javascript; charset=utf-8",
@@ -1451,11 +1474,16 @@ def _live_reply(model: Model, path: str) -> tuple[int, str, bytes] | None:
         doc = model.doc["inbound"]
         rows = [b for b in doc if not inbound_repo or b["blocker"] == inbound_repo]
         return 200, "application/json", json.dumps(rows, indent=1).encode()
-    if path.startswith("/goals/"):
-        # nemik:W80: the W79 goal view, computed on the cached graph.
-        goals_repo = path.removeprefix("/goals/").strip("/").removesuffix(".json")
-        goals_body = goals(model.graph, goals_repo, load_weights())
-        return 200, "application/json", json.dumps(goals_body, indent=1).encode()
+    if path.startswith(("/goals/", "/supports/")):
+        # nemik:W80: the W79 goal view, computed on the cached graph; nemik:W3203: the goals' trees
+        _, kind, name = path.split("/", 2)
+        repo = name.strip("/").removesuffix(".json")
+        goals_text = (
+            json.dumps(support_doc(model.graph, model.withheld, repo), indent=1)
+            if kind == "supports"
+            else json.dumps(goals(model.graph, repo, load_weights()), indent=1)
+        )
+        return 200, "application/json", goals_text.encode()
     if path == "/metrics":
         return 200, "text/plain; version=0.0.4", model.metrics()
     return None
@@ -1581,12 +1609,15 @@ def static_data(model: Model) -> dict[str, object]:
         },
     }
     weights = load_weights()
+    open_g = without(g, model.withheld) if model.withheld else g
+    open_cards = cards_of(open_g)
     for repo in sorted(
         {n["repo"] for n in model.doc["nodes"] if n["id"].startswith(BASE)}
     ):
         docs[f"goals/{repo}.json"] = goals(g, repo, weights)
+        # nemik:W3203: a withheld card is on no level here and leaves no stub
+        docs[f"supports/{repo}.json"] = support_rows(open_cards, repo)
     docs["history.json"] = history_doc(model.root, model.withheld)
-    open_g = without(g, model.withheld) if model.withheld else g
     docs["umbrellas.json"] = umbrella_docs(open_g)
     return docs
 

@@ -60,6 +60,31 @@ def _fields(rows: object) -> set[str]:
     return {k for r in _list(rows) for k in _dict(r)}
 
 
+def _mistagged(name: str, doc: object, spec: dict[str, dict[str, str]]) -> list[str]:
+    """Judge a list of tagged rows: each says in `kind` which section it is, and has its fields.
+
+    Args:
+        name: The published path of the file.
+        doc: The parsed published file.
+        spec: The file's sections, one for each kind of row.
+
+    Returns:
+        One entry for each kind the manifest does not have, each field a kind does not have and
+        each that a row of it lacks.
+
+    """
+    bad: set[str] = set()
+    for row in _list(doc):
+        fields = _dict(row)
+        kind = str(fields.get("kind"))
+        if kind not in spec:
+            bad.add(f"{name}: no kind of row is {kind}")
+            continue
+        bad |= {f"{name} {kind}.{k}" for k in fields if k not in spec[kind]}
+        bad |= {f"{name} {kind} lacks {k}" for k in spec[kind] if k not in fields}
+    return sorted(bad)
+
+
 def unmanifested(name: str, doc: object, m: Manifest) -> list[str]:
     """`path.field` for every field of `doc` (the parsed published file `name`) not in `m`.
 
@@ -73,7 +98,8 @@ def unmanifested(name: str, doc: object, m: Manifest) -> list[str]:
         entry when the file is not in the manifest.
 
     """
-    key = "goals/<repo>.json" if name.startswith("goals/") else name
+    folder = name.partition("/")[0]
+    key = folder + "/<repo>.json" if folder in {"goals", "supports"} else name
     if key not in m:
         return [f"{name}: file is not in the manifest"]
     spec = m[key]
@@ -122,6 +148,10 @@ def unmanifested(name: str, doc: object, m: Manifest) -> list[str]:
         ]
     elif key == "history.json":
         check("weeks", [row for rows in top.values() for row in _list(rows)])
+    elif all("kind" in fields for fields in spec.values()):
+        bad += _mistagged(name, doc, spec)
     else:
-        check("umbrellas" if key == "umbrellas.json" else "goals", doc)
+        # a flat document has one section, which names its rows
+        for section in spec:
+            check(section, doc)
     return bad

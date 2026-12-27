@@ -243,7 +243,7 @@ async function goals() {
   for (const repo of repos) {
     let gs;
     try { gs = await (await fetch("goals/" + encodeURIComponent(repo) + ".json")).json(); } catch (e) { parts.push(`<p>${esc(repo)}: unavailable</p>`); continue; }
-    parts.push((repos.length > 1 ? `<h2>${esc(repo)}</h2>` : "") + (gs.length ? "<dl>" + gs.map(g => `<dt>${citeLink(repo + ":" + g.goal)} ${esc(g.title.slice(0, 60))}</dt>
+    parts.push((repos.length > 1 ? `<h2>${esc(repo)}</h2>` : "") + (gs.length ? `<a href="goal.html#${encodeURIComponent(repo)}">each goal with its findings and what supports them</a><dl>` + gs.map(g => `<dt>${citeLink(repo + ":" + g.goal)} ${esc(g.title.slice(0, 60))}</dt>
     <dd>on deck ${g.on_deck ? citeLink(g.on_deck) : "none"}; path ${g.clear
       ? '<span style="color:var(--ready)">clear</span>'
       : '<span style="color:var(--blocked)">waits on</span> ' + weatherOnce(g.outside).map(o => linked(o)).join(", ")}</dd>`).join("") + "</dl>"

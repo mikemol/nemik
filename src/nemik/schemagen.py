@@ -27,8 +27,8 @@ PLAIN = {"enum": "string", "text": "string", "flag": "boolean"}
 LIST_PREFIX = "list-"
 SCHEMA_DIR = "schema/"
 SCHEMA_SUFFIX = ".schema.json"
+# the documents with a shape of their own; every other file of the manifest is a flat list of rows
 PUBLISHED = ["graph.json", "wake.json", "history.json"]
-FLAT = {"goals/<repo>.json": "goals", "umbrellas.json": "umbrellas"}
 
 
 def kind(t: Tree, name: str) -> int:
@@ -300,6 +300,53 @@ def version_text(t: Tree, doc: int) -> str:
     return t.nodes[member(t, doc, "version")].text
 
 
+def tagged(t: Tree, at: int, name: str) -> int:
+    """Add the schema of one kind of tagged row: `kind` is the section's name, no field is optional.
+
+    Returns:
+        The node's index.
+
+    """
+    names, classes = fields_of(t, at)
+    keys, sorted_classes = sorted_fields(names, classes)
+    kids = [field(t, c) for c in sorted_classes]
+    kids[keys.index("kind")] = t.obj(["const"], [t.string(name)])
+    required = t.array([t.string(k) for k in keys])
+    return t.obj(
+        ["type", "properties", "required", "additionalProperties"],
+        [t.string("object"), t.obj(keys, kids), required, t.false()],
+    )
+
+
+def rows_of(t: Tree, at: int, path: str) -> int:
+    """Add the schema of a file whose body is a list of rows.
+
+    With one section every row is of that one kind. With more, each section declares `kind`, and a
+    row says in it which section it is (nemik:W3203).
+
+    Returns:
+        The node's index.
+
+    Raises:
+        ValueError: the file has no section, or several that do not all declare `kind`, so what a
+            row is is not said.
+
+    """
+    v = t.nodes[at]
+    sections: list[int] = []
+    if v.kind == "object":
+        sections = list(v.kids)
+    names = list(v.keys)
+    told = ["kind" in t.nodes[s].keys for s in sections]
+    if len(sections) == 1 and not told[0]:
+        return list_of(t, sections[0])
+    if len(sections) == 0 or not all(told):
+        msg = "manifest: " + path + " does not say what kind of row it holds"
+        raise ValueError(msg)
+    shapes = [tagged(t, sections[i], names[i]) for i in range(len(sections))]
+    return array_of(t, t.obj(["oneOf"], [t.array(shapes)]))
+
+
 def schemas(t: Tree, doc: int) -> tuple[list[str], list[int]]:
     """Build every published schema from the manifest document.
 
@@ -318,9 +365,10 @@ def schemas(t: Tree, doc: int) -> tuple[list[str], list[int]]:
         history,
     ]
     paths = list(PUBLISHED)
-    for path, section in FLAT.items():
-        paths.append(path)
-        bodies.append(list_of(t, member(t, member(t, files, path), section)))
+    for path in sorted(t.nodes[files].keys):
+        if path not in PUBLISHED:
+            paths.append(path)
+            bodies.append(rows_of(t, member(t, files, path), path))
     heads = [with_head(t, paths[i], version, bodies[i]) for i in range(len(paths))]
     return paths, heads
 

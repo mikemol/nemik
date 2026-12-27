@@ -364,6 +364,8 @@ def hub_modules_depend_on_everything_below() -> None:
     # nemik:W3037: metrics counts the stale working cards through stalled, the rule check warns by,
     # and hands it shims.work_cli's in_gate, which asks the committer what is in the gate: check
     # reaches both already, and stalled itself does not import the shim.
+    # nemik:W3203: serve publishes a goal's findings and what supports each through supports, a leaf
+    # over the plain cards.
     expected = {
         "metrics": lower
         | {
@@ -390,6 +392,7 @@ def hub_modules_depend_on_everything_below() -> None:
         "serve": lower
         | {
             "_typing",
+            "supports",
             "outbox",
             "packaged",
             "passcount",
