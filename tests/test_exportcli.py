@@ -113,6 +113,27 @@ def test_a_bad_command_line_is_refused_by_name_before_the_list_is_read(
     assert not out.exists()
 
 
+@pytest.mark.parametrize("word", ["--help", "-h"])
+def test_help_names_every_flag_and_writes_nothing(
+    word: str, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """It is asked for beside good flags, and it still only prints."""
+    out = tmp_path / "out"
+    with pytest.raises(SystemExit) as left:
+        export(["--withheld", "list.json", "--out", str(out), word])
+    assert not left.value.code
+    said = capsys.readouterr().out
+    assert [flag for flag in exportcli.VALUED if flag not in said] == []
+    assert not out.exists()
+
+
+def test_the_last_value_of_a_repeated_flag_counts(tmp_path: Path) -> None:
+    """As argparse had it, and with the value after an equals sign."""
+    words = ["--withheld", "a", "--withheld=b", f"--root={tmp_path}", "--out", "o"]
+    read = exportcli.read_options(words)
+    assert (read.withheld, read.out, read.root) == ("b", "o", tmp_path)
+
+
 @pytest.mark.parametrize("text", ["", "{not json", "[]", '{"version": 2, "items": []}'])
 def test_a_list_nobody_can_read_is_one_line_and_cannot_run(
     text: str, tmp_path: Path, capsys: pytest.CaptureFixture[str]
@@ -129,7 +150,18 @@ def test_a_list_nobody_can_read_is_one_line_and_cannot_run(
     assert not (tmp_path / "e").exists()
 
 
-def test_a_list_that_cannot_be_opened_cannot_run(tmp_path: Path) -> None:
-    """The path is a directory: an OSError, not a refusal of its content."""
-    assert _derive(tmp_path, tmp_path / "e") == CANNOT_RUN
+def test_a_list_that_cannot_be_opened_cannot_run(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """The path is a directory: an OSError, told in one line as a refusal of the content is."""
+    try:
+        status = _derive(tmp_path, tmp_path / "e")
+    except OSError as escaped:
+        pytest.fail(f"a traceback in place of a line and exit 7: {escaped}")
+    assert status == CANNOT_RUN
+    said = capsys.readouterr()
+    assert not said.out
+    [line] = said.err.splitlines()
+    assert line.startswith("ERROR: ")
+    assert str(tmp_path) in line
     assert not (tmp_path / "e").exists()

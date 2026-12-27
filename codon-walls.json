@@ -96,9 +96,6 @@
   "mikemol.* (third-party)": "reached",
   "urllib.parse": "reached"
  },
- "exportcli": {
-  "argparse": "reached"
- },
  "forecast": {
   "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",

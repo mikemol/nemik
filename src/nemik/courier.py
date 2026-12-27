@@ -25,9 +25,17 @@ FLAG = "courier_send"
 class SendDisabledError(Exception):
     """The send was asked for while the operator's config does not enable it."""
 
+    def __init__(self, repo: str) -> None:
+        """Hold the repo that was to be sent to; the pinned Codon needs it spelled out."""
+        super().__init__(repo)
+
 
 class BadRepoError(Exception):
     """A repo that is not `owner/name`."""
+
+    def __init__(self, repo: str) -> None:
+        """Hold what was given as the repo."""
+        super().__init__(repo)
 
 
 def enabled(config: str) -> bool:

@@ -128,6 +128,19 @@ CODON_CONES = {
         "src/nemik/num.codon",
         "src/nemik/num.py",
     ],
+    "exportcli": [
+        "src/nemik/__init__.py",
+        "src/nemik/_typing.py",
+        "src/nemik/exportcli.py",
+        "src/nemik/exportcompat.py",
+        "src/nemik/exportv2.py",
+        "src/nemik/exportwire.py",
+        "src/nemik/flags.py",
+        "src/nemik/queuefiles.py",
+        "src/nemik/say.py",
+        "src/nemik/urnbase.py",
+        "src/nemik/withheld.py",
+    ],
     "exportwire": [
         "src/nemik/__init__.py",
         "src/nemik/_typing.py",
@@ -503,6 +516,10 @@ CODON_CONES = {
     "where": [
         "src/nemik/__init__.py",
         "src/nemik/where.py",
+    ],
+    "witnessreads": [
+        "src/nemik/__init__.py",
+        "src/nemik/witnessreads.py",
     ],
     "work": [
         "src/nemik/__init__.py",

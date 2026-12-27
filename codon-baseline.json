@@ -43,10 +43,6 @@
   "as_written": "no module named '__future__'",
   "stripped": "no module named 'http.client'"
  },
- "exportcli": {
-  "as_written": "no module named 'argparse'",
-  "stripped": "no module named 'argparse'"
- },
  "forecast": {
   "as_written": "no module named '__future__'",
   "stripped": "no module named 'hashlib'"

@@ -12316,3 +12316,73 @@
 2026-12-27T16:13:40Z  status W3234 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
 2026-12-27T16:21:54Z  status W3179 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
 2026-12-27T16:27:19Z  interrupt W3235 minted    -         "Retro: off-round stack W3227, W3228, W3230 left the published round"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3227
+2026-12-27T16:32:42Z  status W2690 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T16:32:42Z  status W3200 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T16:32:44Z  status W3227 blocked>done writer    "blocked -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T16:32:45Z  status W3228 blocked>done writer    "blocked -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T16:32:46Z  status W3230 blocked>done writer    "blocked -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T16:33:17Z  status W2796 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T16:33:19Z  status W3232 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T16:33:22Z  status W3201 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T16:33:25Z  status W3234 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T16:33:55Z  status W2771 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T16:36:43Z  status W2771 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T16:36:46Z  interrupt W3236 minted    -         "A retro whose handoff is a text and not a block draws no finding: nemik-check says so by name"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=nemik:W2771
+2026-12-27T16:38:55Z  status W3236 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T16:44:51Z  interrupt W3237 minted    -         "The incremental check watches every predicate a shape's query names, those inside FILTER(NOT EXISTS ... or ...) too"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=nemik:W3236
+2026-12-27T16:45:51Z  status W3236 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T16:46:24Z  status W3236 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T16:46:52Z  interrupt W3238 minted    -         "retroingest reads a parsed retro, a class with typed fields, and not a dict of str to object"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=github:W120
+2026-12-27T16:46:55Z  status W3237 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T16:59:00Z  status W3237 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T17:28:54Z  status W3237 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T17:29:51Z  interrupt W3239 minted    -         "Codon instance wake, its second half: nemik.wake starts its one process without mikemol.procrun"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=nemik:W1958
+2026-12-27T17:29:55Z  interrupt W3240 minted    -         "Codon instance stalled: nemik.stalled reads git's log without mikemol.procrun"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=nemik:W1914
+2026-12-27T17:30:03Z  status W1914 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T18:32:06Z  status W3179 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T18:32:33Z  status W2243 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T18:34:42Z  status W2243 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T18:35:06Z  status W2243 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T18:36:37Z  status W2248 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T18:43:27Z  status W2248 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T18:46:24Z  status W2248 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T18:47:39Z  interrupt W3241 minted    -         "codon_runs calls the functions that take a type alias or a class of nemik's own: 142 of the 188 unmeasured ones"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W2248
+2026-12-27T18:48:08Z  status W2355 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T18:53:34Z  status W2355 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T18:54:24Z  status W2355 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T18:54:29Z  status W3241 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T19:02:20Z  status W2356 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T19:04:37Z  status W2384 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T19:06:58Z  status W2384 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T19:16:49Z  status W3241 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T19:16:54Z  status W3179 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T19:17:43Z  status W3241 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T19:22:28Z  interrupt W3242 minted    -         "Something says when a function that codon-runs.json lists has come to compile: today nobody sees it until --write is run"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3241
+2026-12-27T19:23:05Z  status W2690 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T19:38:27Z  status W2692 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T19:41:13Z  status W2692 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T19:42:57Z  status W2384 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T19:43:51Z  status W2699 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T19:50:52Z  status W2701 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T19:50:57Z  status W2699 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T19:51:07Z  interrupt W3243 minted    -         "luthenseries.Series, Repo and Token declare their fields, so that Codon accepts board and stranded: codon-runs.json falls by two"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3241
+2026-12-27T20:17:39Z  status W3241 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T20:17:42Z  status W2690 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T20:18:25Z  status W3241 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T20:18:28Z  status W3179 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T20:18:31Z  status W2690 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T20:19:55Z  status W2704 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T20:23:22Z  status W2705 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T20:23:37Z  status W2040 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T20:23:37Z  status W2705 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T20:23:40Z  status W2040 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T20:26:24Z  status W2709 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T20:26:27Z  status W2199 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T20:26:31Z  status W2200 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T20:27:08Z  status W2200 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T20:30:20Z  interrupt W3244 minted    -         "graph.ttl and the change feed get the ledger's activities from its lines, so that a rebuild need not hold them: 1286 to 646 MiB"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W2200
+2026-12-27T20:30:39Z  status W2200 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T20:34:11Z  status W2710 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T20:34:47Z  status W2711 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T20:34:55Z  status W2201 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T20:35:01Z  status W2201 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465

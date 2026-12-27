@@ -21,6 +21,10 @@ RAW = "`"
 class UnclosedKeyError(Exception):
     """A key whose closing quote is not in the text."""
 
+    def __init__(self, rest: str) -> None:
+        """Hold the text from the key on; the pinned Codon needs it spelled out."""
+        super().__init__(rest)
+
 
 def _word(text: str, at: int) -> str:
     """Read the identifier that starts at `at`.

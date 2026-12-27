@@ -8,15 +8,15 @@
  "cones": {
   "load": "'JSON' does not match expected type 'object'"
  },
- "courier": {
-  "dry_run": "__init__() missing 1 required positional argument: 'func'",
-  "send_argv": "__init__() missing 1 required positional argument: 'func'"
- },
  "endpointurl": {
   "base_url": "expected type expression"
  },
  "events": {
   "lines": "'JSON' does not match expected type 'object'"
+ },
+ "exportcli": {
+  "export": "__init__() missing 1 required positional argument: 'func'",
+  "main": "__init__() missing 1 required positional argument: 'func'"
  },
  "exportcompat": {
   "derive": "'str' does not match expected type 'int'"
@@ -109,10 +109,6 @@
  "withheldage": {
   "problem": "'JSON' does not match expected type 'object'",
   "require_fresh": "'JSON' does not match expected type 'object'"
- },
- "witnessreads": {
-  "refs": "__init__() missing 1 required positional argument: 'func'",
-  "unknown": "__init__() missing 1 required positional argument: 'func'"
  },
  "workrows": {
   "cards_of": "'JSON' does not match expected type 'object'",
