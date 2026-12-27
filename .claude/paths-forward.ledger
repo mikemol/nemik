@@ -12306,3 +12306,13 @@
 2026-12-27T13:31:34Z  status W2830 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
 2026-12-27T13:31:34Z  status W2988 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
 2026-12-27T13:31:34Z  status W3049 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T15:39:16Z  status W3223 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T15:39:17Z  status W3218 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T15:39:18Z  status W3220 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T15:39:20Z  status W3209 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T15:39:21Z  status W3206 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T15:39:22Z  status W3204 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T16:09:38Z  interrupt W3234 minted    -         "exportcli leaves codon-baseline.json: nemik-exports reads its command line with nemik.flags, not argparse"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=nemik:W1400
+2026-12-27T16:13:40Z  status W3234 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T16:21:54Z  status W3179 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T16:27:19Z  interrupt W3235 minted    -         "Retro: off-round stack W3227, W3228, W3230 left the published round"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3227

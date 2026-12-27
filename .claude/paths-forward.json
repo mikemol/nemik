@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project_root": "/home/mikemol/github/nemik",
-  "counter": 3233,
+  "counter": 3235,
   "waypoints": [
     {
       "symbol": "W1",
@@ -77135,19 +77135,21 @@
     {
       "symbol": "W3179",
       "title": "codon-runs.json is registered as a ratchet, with its birth entry in rebaselines.json",
-      "status": "ready",
+      "status": "blocked",
       "enables": [
         "W3166"
       ],
       "touches": [],
-      "blocked_on": [],
-      "blocked_kind": null,
+      "blocked_on": [
+        "operator: decide whether codon-runs.json, the list of nemik functions that Codon refuses, may only fall from now on, starting at 61 once W3234 lands: yes means a module leaves codon-baseline.json only when its functions compile too or as many others are mended with it, no leaves the list free to grow"
+      ],
+      "blocked_kind": "human",
       "next_bounded_step": "After W3177 lands: operator: decide whether codon-runs.json is registered as a ratchet at the count it lands at (63 on 2026-12-26). The consequence to state: a module then leaves codon-baseline.json only when its callable functions compile too, or its stack carries as many falls elsewhere",
-      "evidence": "2026-12-26T14:42:03Z: 2026-12-26: against the operator's ruling on github:W482 (a paydown owed that cannot be made is a design problem). Of the 232 entries, 63 are refused: 39 are a type that does not match, about 20 of those a JSON value held as object, which W1713 already replaced in hostapply; 10 are 'expected type expression', 9 an exception built with no __init__ (W3180), 5 others. Each is a construct in this repo's own code. The other 169 are unmeasured: the probe cannot write a value of the parameter's type. A new function with such a parameter raises that number with nothing wrong in it, so 232 is the wrong count to register. | 2026-12-26T14:49:01Z: 2026-12-26: settled with the host: the file holds refused functions only, and an entry leaves it only by compiling (refs/review/w3177-r4). | 2026-12-26T14:50:07Z: 2026-12-26: codon-runs.json does not supersede codon-baseline.json: the baseline holds the 52 modules Codon cannot import, the runs file refused functions of the 134 it can, and no module is in both. So a paydown of the baseline can raise the runs count: the 52 modules hold 252 callable public functions. Ways out: (a) keep the plain ratchet, so a module leaves the baseline only when its callable functions compile, or its stack brings as many falls; recommended. (b) count the callable functions of modules on the baseline as refused, 315 now, which a new correct function in rank.py would raise. | 2026-12-26T14:50:55Z: 2026-12-26: settled with the host: the question asks only for the registration and states its consequence; (b) is not offered. THE COST, callable public functions of each of the 52 modules on the baseline, 252 in all; how many Codon refuses is known only once a module can be imported (of the 374 callable functions in modules it can import, 63 are refused, 17 percent): check 35, history 29, adapter 20, witnesses 16, metrics 14, vtodo 11, serve 10, blocks 8, cachestore 8, calendars 8, staticserve 6, endpoint 5, hostroot_cli 5, pdf 5, score 5, idle 4, overlaps 4, realize 4, salience 4, stackable 4, blocks_cli 3, calwrite 3, mspdi 3, outbox 3, rank 3, wake 3, exportcli 2, importer 2, pacing 2, runlogs 2, runrows 2, shaclinc 2, stackable_cli 2, stalled 2, starved 2, and 1 each in alarm, catalog, forecast, health, issues, pendingdeliver, shaclcache, waitemit, warrantdebt, wcagjudge, witnesses_cli; none in critical, index, projection, queuerows, trs, waitrows.",
+      "evidence": "2026-12-26T14:42:03Z: 2026-12-26: against the operator's ruling on github:W482 (a paydown owed that cannot be made is a design problem). Of the 232 entries, 63 are refused: 39 are a type that does not match, about 20 of those a JSON value held as object, which W1713 already replaced in hostapply; 10 are 'expected type expression', 9 an exception built with no __init__ (W3180), 5 others. Each is a construct in this repo's own code. The other 169 are unmeasured: the probe cannot write a value of the parameter's type. A new function with such a parameter raises that number with nothing wrong in it, so 232 is the wrong count to register. | 2026-12-26T14:49:01Z: 2026-12-26: settled with the host: the file holds refused functions only, and an entry leaves it only by compiling (refs/review/w3177-r4). | 2026-12-26T14:50:07Z: 2026-12-26: codon-runs.json does not supersede codon-baseline.json: the baseline holds the 52 modules Codon cannot import, the runs file refused functions of the 134 it can, and no module is in both. So a paydown of the baseline can raise the runs count: the 52 modules hold 252 callable public functions. Ways out: (a) keep the plain ratchet, so a module leaves the baseline only when its callable functions compile, or its stack brings as many falls; recommended. (b) count the callable functions of modules on the baseline as refused, 315 now, which a new correct function in rank.py would raise. | 2026-12-26T14:50:55Z: 2026-12-26: settled with the host: the question asks only for the registration and states its consequence; (b) is not offered. THE COST, callable public functions of each of the 52 modules on the baseline, 252 in all; how many Codon refuses is known only once a module can be imported (of the 374 callable functions in modules it can import, 63 are refused, 17 percent): check 35, history 29, adapter 20, witnesses 16, metrics 14, vtodo 11, serve 10, blocks 8, cachestore 8, calendars 8, staticserve 6, endpoint 5, hostroot_cli 5, pdf 5, score 5, idle 4, overlaps 4, realize 4, salience 4, stackable 4, blocks_cli 3, calwrite 3, mspdi 3, outbox 3, rank 3, wake 3, exportcli 2, importer 2, pacing 2, runlogs 2, runrows 2, shaclinc 2, stackable_cli 2, stalled 2, starved 2, and 1 each in alarm, catalog, forecast, health, issues, pendingdeliver, shaclcache, waitemit, warrantdebt, wcagjudge, witnesses_cli; none in critical, index, projection, queuerows, trs, waitrows. | 2026-12-27T16:21:54Z: 2026-12-27: a case of it: the first cut of W3234 took exportcli off the baseline and put two functions on this list, debt moved and not paid. The host's review caught it, no gate would have. The second cut mends four others, 63 to 61.",
       "issued_at": "2026-12-26T11:21:22Z",
       "minted_during": "interrupt",
       "caused_by": "W3166",
-      "last_worked": "2026-12-26T14:50:55Z",
+      "last_worked": "2026-12-27T16:21:54Z",
       "ticks_blocked": 0,
       "completed": null
     },
@@ -77163,12 +77165,12 @@
         "W3179"
       ],
       "blocked_kind": "agent",
-      "next_bounded_step": "withheld.WithheldError, courier.BadRepoError, tomlreader.TomlError and witnessreads.UnclosedKeyError each get an __init__ that passes the message on; then rewrite codon-runs.json and read what each of the 9 functions stops at next",
-      "evidence": "",
+      "next_bounded_step": "tomlreader.TomlError and withheld.WithheldError still have no constructor; each function behind them stops at another error next (an OrderedDict that is no object, a JSON value that is no object), so mend those with it. courier and witnessreads are done in W3234.",
+      "evidence": "2026-12-27T16:21:57Z: 2026-12-27: courier.BadRepoError, courier.SendDisabledError and witnessreads.UnclosedKeyError got theirs in refs/review/w3234-r2, 4 functions accepted. Tried and taken out again: the other two, which pay nothing alone.",
       "issued_at": "2026-12-26T11:21:22Z",
       "minted_during": "interrupt",
       "caused_by": "W3166",
-      "last_worked": "2026-12-26T11:21:50Z",
+      "last_worked": "2026-12-27T16:21:57Z",
       "ticks_blocked": 0,
       "completed": null
     },
@@ -77599,11 +77601,11 @@
       "blocked_on": [],
       "blocked_kind": null,
       "next_bounded_step": "Land it in refs/review/w3201-r1 as the fall for W3201; that stack's gate runs test_mpxj with the pinned Java",
-      "evidence": "2026-12-26T20:12:10Z: 2026-12-26: the host on refs/review/w3204-r5: AskEffect is made and then told strand(), a step in time that the frozen dataclass did not have; the same two rules stand in the way there. | 2026-12-26T20:15:15Z: 2026-12-26: the host proposed the shape. PROBED with the pinned Codon: such a field, and the union under a name of its own, compile and answer right when read with isinstance; match with class patterns does not compile ('NoneType' object has no attribute '__call__'). | 2026-12-26T20:39:32Z: 2026-12-26: refs/review/w3200-r1 e1ae3388cfde3d9a03ae22175a49faaa64bee429: projection and issues compile under the pinned Codon, codon-walls.json 350 to 339. A union of two classes that each hold the answer in a field; typing.assert_never does not import there, and mypy refuses a third class without the field. 13 mutants killed by an assertion. Not run under bazel. | 2026-12-26T20:40:55Z: 2026-12-26: the host's PASS on refs/review/w3200-r1 e1ae3388cfde3d9a03ae22175a49faaa64bee429; not sixth in the line, as a stack of only a fall spends a gate run. | 2026-12-26T20:47:13Z: 2026-12-26: in refs/review/w3201-r1 as 65dd404a, equal to the commit the host passed but for bazel/codon_cones.bzl, which is generated and goes with the last entry.",
+      "evidence": "2026-12-26T20:12:10Z: 2026-12-26: the host on refs/review/w3204-r5: AskEffect is made and then told strand(), a step in time that the frozen dataclass did not have; the same two rules stand in the way there. | 2026-12-26T20:15:15Z: 2026-12-26: the host proposed the shape. PROBED with the pinned Codon: such a field, and the union under a name of its own, compile and answer right when read with isinstance; match with class patterns does not compile ('NoneType' object has no attribute '__call__'). | 2026-12-26T20:39:32Z: 2026-12-26: refs/review/w3200-r1 e1ae3388cfde3d9a03ae22175a49faaa64bee429: projection and issues compile under the pinned Codon, codon-walls.json 350 to 339. A union of two classes that each hold the answer in a field; typing.assert_never does not import there, and mypy refuses a third class without the field. 13 mutants killed by an assertion. Not run under bazel. | 2026-12-26T20:40:55Z: 2026-12-26: the host's PASS on refs/review/w3200-r1 e1ae3388cfde3d9a03ae22175a49faaa64bee429; not sixth in the line, as a stack of only a fall spends a gate run. | 2026-12-26T20:47:13Z: 2026-12-26: in refs/review/w3201-r1 as 65dd404a, equal to the commit the host passed but for bazel/codon_cones.bzl, which is generated and goes with the last entry. | 2026-12-27T15:41:16Z: 2026-12-27: refs/review/w3230-r2 207b38ba2d0f208ad28b7889ef667a2567d78187 on main ac329991, W3200 as 52671bed, first of four with W3227, W3228 and W3230; range-diff equal on all four. Waits for the host's word for run 1. | 2026-12-27T16:09:35Z: 2026-12-27: run 1 of w3230-r2 RED, 29122c2e-7953-486b-ab9e-35f8508e9237: //:codon_runs_projection and //:codon_runs_issues, no module named nemik.cards: the cone left out an import under TYPE_CHECKING, which Codon reads. My hand check had compiled over all of src. MENDED in refs/review/w3230-r3 e4790b30f6ab97d75f3df9f7a6ef3f90f1da9846: cones follow guarded imports; of all cones only these two changed; both compile over their cone alone.",
       "issued_at": "2026-12-26T16:47:58Z",
       "minted_during": "interrupt",
       "caused_by": "W3199",
-      "last_worked": "2026-12-26T20:47:13Z",
+      "last_worked": "2026-12-27T16:09:35Z",
       "ticks_blocked": 0,
       "completed": null
     },
@@ -77619,12 +77621,12 @@
         "github:W120"
       ],
       "blocked_kind": "agent",
-      "next_bounded_step": "Land refs/review/w3201-r4 seventh, after the w2979 measurement, on the host's slot word; after it is installed on the host, read nemik_ratchet_behind for repos that are not workstreams again",
-      "evidence": "2026-12-26T17:48:42Z: 2026-12-26 READ in the store: nemik_ratchet_behind held two dot-named repos, 8 samples each over 60 days, the last 51 minutes before 17:48Z; mikemol.ratchet.value, which the pace run reads, holds the same two, last sent 15.5 days ago. So the names come from the readings' own repo label, not from a directory: queuefiles.workstream_files already leaves dot-named directories out. NOT KNOWN: why the gauge shows them only briefly. | 2026-12-26T20:47:09Z: 2026-12-26: refs/review/w3201-r1 b060914ec50a16e5154914ea920f34bd01fe01d6, with W3200 as its fall: one is_workstream rule for queues and readings; the pace job names the repos it leaves out. 6 mutants killed by an assertion. Not run under bazel nor against the live store. STILL NOT KNOWN: why the gauge showed them only briefly. | 2026-12-26T20:49:47Z: 2026-12-26: the host's PASS on refs/review/w3201-r1; r2 795f3c42c57e00076ddd451a55051f3fbd4c1605 adds one sentence to W3200's body, same trees. READ IN THE STORE, by stage: no dot-named series is stage=landed, so the filter loses no landing. Each worktree sent ONE gate run: .nemik-w2839-wt 2026-12-10T22:43Z, .nemik-w2602-wt 2026-12-11T06:24Z, 8 ratchets each. CORRECTION: the gauge did not show them briefly but every scrape from then until 2026-12-26T16:56Z, when three rows left it while the others went on. The third is resumes-gfs-wt, one gate run on 2026-11-27: a worktree with no leading dot, which this filter does NOT catch. NOT KNOWN: what took the three rows out at 16:56Z. | 2026-12-26T20:57:39Z: 2026-12-26: refs/review/w3201-r4 5307dcbe2593d9ca75f6bbe880a798d652eb7fe2: the job asks the store for the fleet's repos by name. On the live store, read only: the three strays are named and left out, six repos read. 8 mutants killed by an assertion. pace_fetch as a whole not run, as it writes the file. | 2026-12-26T20:58:12Z: 2026-12-26: the host's PASS on refs/review/w3201-r4 5307dcbe2593d9ca75f6bbe880a798d652eb7fe2, seventh in the line, with W3200 e25e88ff as its fall.",
+      "next_bounded_step": "Land refs/review/w3201-r5 (W2796, W3232, W3201) after w3230-r2, once it has a fourth entry that lowers codon-baseline.json: the door refuses it without one, paydown cards W1179 and W1400. After the install on the host, read nemik_ratchet_behind for repos that are not workstreams again.",
+      "evidence": "2026-12-26T17:48:42Z: 2026-12-26 READ in the store: nemik_ratchet_behind held two dot-named repos, 8 samples each over 60 days, the last 51 minutes before 17:48Z; mikemol.ratchet.value, which the pace run reads, holds the same two, last sent 15.5 days ago. So the names come from the readings' own repo label, not from a directory: queuefiles.workstream_files already leaves dot-named directories out. NOT KNOWN: why the gauge shows them only briefly. | 2026-12-26T20:47:09Z: 2026-12-26: refs/review/w3201-r1 b060914ec50a16e5154914ea920f34bd01fe01d6, with W3200 as its fall: one is_workstream rule for queues and readings; the pace job names the repos it leaves out. 6 mutants killed by an assertion. Not run under bazel nor against the live store. STILL NOT KNOWN: why the gauge showed them only briefly. | 2026-12-26T20:49:47Z: 2026-12-26: the host's PASS on refs/review/w3201-r1; r2 795f3c42c57e00076ddd451a55051f3fbd4c1605 adds one sentence to W3200's body, same trees. READ IN THE STORE, by stage: no dot-named series is stage=landed, so the filter loses no landing. Each worktree sent ONE gate run: .nemik-w2839-wt 2026-12-10T22:43Z, .nemik-w2602-wt 2026-12-11T06:24Z, 8 ratchets each. CORRECTION: the gauge did not show them briefly but every scrape from then until 2026-12-26T16:56Z, when three rows left it while the others went on. The third is resumes-gfs-wt, one gate run on 2026-11-27: a worktree with no leading dot, which this filter does NOT catch. NOT KNOWN: what took the three rows out at 16:56Z. | 2026-12-26T20:57:39Z: 2026-12-26: refs/review/w3201-r4 5307dcbe2593d9ca75f6bbe880a798d652eb7fe2: the job asks the store for the fleet's repos by name. On the live store, read only: the three strays are named and left out, six repos read. 8 mutants killed by an assertion. pace_fetch as a whole not run, as it writes the file. | 2026-12-26T20:58:12Z: 2026-12-26: the host's PASS on refs/review/w3201-r4 5307dcbe2593d9ca75f6bbe880a798d652eb7fe2, seventh in the line, with W3200 e25e88ff as its fall. | 2026-12-27T15:53:24Z: 2026-12-27: refs/review/w3201-r5 a7934617dbaff8583152c028e16499905268bf58, replanted by hand on W3227, whose change of hostroot_cli.py it met in the import list and in pace_fetch. The range-diff shows those context lines alone. 73 tests of both changes pass by script, admission 0 refused. NOT RUN: any bazel target.",
       "issued_at": "2026-12-26T17:48:18Z",
       "minted_during": "interrupt",
       "caused_by": "github:W483",
-      "last_worked": "2026-12-26T20:58:12Z",
+      "last_worked": "2026-12-27T15:53:24Z",
       "ticks_blocked": 0,
       "completed": null,
       "manifest": [
@@ -77683,19 +77685,19 @@
     {
       "symbol": "W3204",
       "title": "nemik-metrics counts the open and the done supporting cards of each finding under a goal, labelled by finding, repo and state",
-      "status": "working",
+      "status": "done",
       "enables": [],
       "touches": [],
       "blocked_on": [],
-      "blocked_kind": "agent",
-      "next_bounded_step": "Land refs/review/w3204-r5 fifth, after w3203-r7, on the host's slot word; then tell luthen-observability:W4550",
-      "evidence": "2026-12-26T17:53:47Z: 2026-12-26: DONE CARDS NEED CARE: the writer's --prune-landed takes a landed blocker out of blocked_on, so counting blocked_on alone would lose each card as it is finished and progress would never show. The supporter's own enables edge stays, so the count reads that side. A supporter linked from the finding's side only is lost once pruned. The same reading feeds nemik:W3203. | 2026-12-26T18:01:46Z: 2026-12-26: name confirmed to luthen (luthen-observability:W4550): nemik_finding_cards{finding,repo,state}, finding a full cite, repo the supporting card's, state open or done; a finding nothing supports sends 0 under its own repo. luthen adds the registry row. | 2026-12-26T19:07:38Z: 2026-12-26 MEASURED over the fleet: series of nemik_finding_cards if every goal of the goal page counts 5058; only goals titled Goal 144, but a title is no declaration; only goals that another repo supports 2530. Nothing in nemik declares a goal today. | 2026-12-26T19:27:13Z: 2026-12-26: the host: github:W484 alone, as W483 is the task of carding; a goal joins the list when the operator or the host names it, and each addition is a card. | 2026-12-26T19:35:06Z: 2026-12-26: refs/review/w3204-r2 8ade75f0da3b6edd1fa35d16709d4f92d45e3126: nemik_finding_cards for the goals of rank-weights.toml finding_goals, github:W484 alone: 108 series on the real queues. 3 cases, 8 mutants killed by an assertion. Not run under bazel; no fall yet. luthen told the size and how to read a finding with no cards. | 2026-12-26T20:11:07Z: 2026-12-26: refs/review/w3204-r5 ca7df304340a52c958e90b1e710e45cc15342d69: nemik_finding_goal_unresolved for each declared goal, on the host's word; 10 mutants killed by an assertion; the fall is W3209. | 2026-12-26T20:14:06Z: 2026-12-26: the host's PASS on refs/review/w3204-r5 ca7df304340a52c958e90b1e710e45cc15342d69, for W3209, W3206 and W3204. | 2026-12-27T07:12:21Z: 2026-12-27 RUN 1 of w3204-r7 RED on //:test_rank_weights_schema (3cf62f45-c5f6-4ac9-ab50-cfc4bcd507b4): the table finding_goals was not in rank-weights.schema.json's required ones. MENDED for r8: required, with its type, and a case for a goal cited without its repo or twice. BESIDE IT, a slip of mine between 02:02 and 02:04 local: I ended one sleep that was not mine, pid 2839237, in this session's scope. WHOSE: no record of an ended process is kept; the scope then held one sleep 10 for each running test, from the watch loop of bazel's own test-setup.sh:363-365, which asks every 10 s whether the test was abandoned, and the two tests of nemik that start a sleep of their own had ended at 01:47 and 01:54. So most likely one of those, and ending it makes that loop ask once early.",
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-12-26T17:53:47Z: 2026-12-26: DONE CARDS NEED CARE: the writer's --prune-landed takes a landed blocker out of blocked_on, so counting blocked_on alone would lose each card as it is finished and progress would never show. The supporter's own enables edge stays, so the count reads that side. A supporter linked from the finding's side only is lost once pruned. The same reading feeds nemik:W3203. | 2026-12-26T18:01:46Z: 2026-12-26: name confirmed to luthen (luthen-observability:W4550): nemik_finding_cards{finding,repo,state}, finding a full cite, repo the supporting card's, state open or done; a finding nothing supports sends 0 under its own repo. luthen adds the registry row. | 2026-12-26T19:07:38Z: 2026-12-26 MEASURED over the fleet: series of nemik_finding_cards if every goal of the goal page counts 5058; only goals titled Goal 144, but a title is no declaration; only goals that another repo supports 2530. Nothing in nemik declares a goal today. | 2026-12-26T19:27:13Z: 2026-12-26: the host: github:W484 alone, as W483 is the task of carding; a goal joins the list when the operator or the host names it, and each addition is a card. | 2026-12-26T19:35:06Z: 2026-12-26: refs/review/w3204-r2 8ade75f0da3b6edd1fa35d16709d4f92d45e3126: nemik_finding_cards for the goals of rank-weights.toml finding_goals, github:W484 alone: 108 series on the real queues. 3 cases, 8 mutants killed by an assertion. Not run under bazel; no fall yet. luthen told the size and how to read a finding with no cards. | 2026-12-26T20:11:07Z: 2026-12-26: refs/review/w3204-r5 ca7df304340a52c958e90b1e710e45cc15342d69: nemik_finding_goal_unresolved for each declared goal, on the host's word; 10 mutants killed by an assertion; the fall is W3209. | 2026-12-26T20:14:06Z: 2026-12-26: the host's PASS on refs/review/w3204-r5 ca7df304340a52c958e90b1e710e45cc15342d69, for W3209, W3206 and W3204. | 2026-12-27T07:12:21Z: 2026-12-27 RUN 1 of w3204-r7 RED on //:test_rank_weights_schema (3cf62f45-c5f6-4ac9-ab50-cfc4bcd507b4): the table finding_goals was not in rank-weights.schema.json's required ones. MENDED for r8: required, with its type, and a case for a goal cited without its repo or twice. BESIDE IT, a slip of mine between 02:02 and 02:04 local: I ended one sleep that was not mine, pid 2839237, in this session's scope. WHOSE: no record of an ended process is kept; the scope then held one sleep 10 for each running test, from the watch loop of bazel's own test-setup.sh:363-365, which asks every 10 s whether the test was abandoned, and the two tests of nemik that start a sleep of their own had ended at 01:47 and 01:54. So most likely one of those, and ending it makes that loop ask once early. | 2026-12-27T15:39:22Z: 2026-12-27: landed ac32999102f9a880e9774dc794b871b9f343c98c on origin/main, gate 750 of 750, 0 executed, invocation d4fa75c9-4abe-45a7-9d64-25d78dc31495",
       "issued_at": "2026-12-26T17:53:28Z",
       "minted_during": "interrupt",
       "caused_by": "github:W504",
-      "last_worked": "2026-12-27T07:12:21Z",
+      "last_worked": "2026-12-27T15:39:22Z",
       "ticks_blocked": 0,
-      "completed": null
+      "completed": "20261227T153922Z"
     },
     {
       "symbol": "W3205",
@@ -77717,21 +77719,21 @@
     {
       "symbol": "W3206",
       "title": "nemik-check --critical-out FILE writes each repo's critical chain and the fleet's cycles from the graph the check has already read, whole or not at all",
-      "status": "working",
+      "status": "done",
       "enables": [
         "mtools:W3327"
       ],
       "touches": [],
       "blocked_on": [],
-      "blocked_kind": "agent",
-      "next_bounded_step": "Land it fifth in refs/review/w3204-r5, with W3209 as its fall; then tell mtools:W3327 the sha to pin",
-      "evidence": "2026-12-26T19:06:12Z: 2026-12-26 MEASURED in one fleet read, 19 queues, 17640 cards: reading 23.7 CPU s and 640 MiB; plain cards 0.6 s; the chains of all 19 repos 0.24 s together, the slowest mtools at 0.035 s; cycles 0.24 s, 35 of them; peak 658 MiB. 376 KB with every slack and rank. In 15 of 19 repos no card of the critical chain is ready, so zero-slack cards alone would seldom name work. Proposed to mtools-47: list the ready cards by slack. | 2026-12-26T19:07:42Z: 2026-12-26: mtools-47 agreed: ready cards by slack, ties by rank then cite, only cards stored ready; slack and rank maps dropped; length, chain and cycles kept. The host widened github:W264 requirement 3 to least slack, and asks that a head outside the repo be named; the hook falls back when the reading is absent or from an older check generation, not by clock age. | 2026-12-26T19:21:10Z: 2026-12-26: refs/review/w3206-r1 9704200907f8814558836901ff75820a32490ede: --critical-out writes length, chain, outside, ready by slack and cycles, kept with the survey's cached answer. 8 new cases, 11 mutants each killed by an assertion, the real fleet's file 49 KB for 19 repos. Not run under bazel; no fall yet. | 2026-12-26T19:27:09Z: 2026-12-26: refs/review/w3206-r2 7bfea7686e979dcc1f0823d82b33fd805010a337: an unreadable queue has only its reason, an empty one the usual shape; 14 mutants killed by an assertion. mtools-47 needs no generation id: it stores the file with its result under its own queue signature, and nemik's cache key is content. | 2026-12-26T19:35:11Z: 2026-12-26: the host's PASS on refs/review/w3206-r2 7bfea7686e979dcc1f0823d82b33fd805010a337. | 2026-12-26T20:11:10Z: 2026-12-26: in refs/review/w3204-r5 as 55472444, equal by range-diff to the commit the host passed.",
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-12-26T19:06:12Z: 2026-12-26 MEASURED in one fleet read, 19 queues, 17640 cards: reading 23.7 CPU s and 640 MiB; plain cards 0.6 s; the chains of all 19 repos 0.24 s together, the slowest mtools at 0.035 s; cycles 0.24 s, 35 of them; peak 658 MiB. 376 KB with every slack and rank. In 15 of 19 repos no card of the critical chain is ready, so zero-slack cards alone would seldom name work. Proposed to mtools-47: list the ready cards by slack. | 2026-12-26T19:07:42Z: 2026-12-26: mtools-47 agreed: ready cards by slack, ties by rank then cite, only cards stored ready; slack and rank maps dropped; length, chain and cycles kept. The host widened github:W264 requirement 3 to least slack, and asks that a head outside the repo be named; the hook falls back when the reading is absent or from an older check generation, not by clock age. | 2026-12-26T19:21:10Z: 2026-12-26: refs/review/w3206-r1 9704200907f8814558836901ff75820a32490ede: --critical-out writes length, chain, outside, ready by slack and cycles, kept with the survey's cached answer. 8 new cases, 11 mutants each killed by an assertion, the real fleet's file 49 KB for 19 repos. Not run under bazel; no fall yet. | 2026-12-26T19:27:09Z: 2026-12-26: refs/review/w3206-r2 7bfea7686e979dcc1f0823d82b33fd805010a337: an unreadable queue has only its reason, an empty one the usual shape; 14 mutants killed by an assertion. mtools-47 needs no generation id: it stores the file with its result under its own queue signature, and nemik's cache key is content. | 2026-12-26T19:35:11Z: 2026-12-26: the host's PASS on refs/review/w3206-r2 7bfea7686e979dcc1f0823d82b33fd805010a337. | 2026-12-26T20:11:10Z: 2026-12-26: in refs/review/w3204-r5 as 55472444, equal by range-diff to the commit the host passed. | 2026-12-27T15:39:21Z: 2026-12-27: landed 6b6a00629d66920711e792bd984cb8585890b8af on origin/main, gate 750 of 750, 0 executed, invocation d4fa75c9-4abe-45a7-9d64-25d78dc31495",
       "issued_at": "2026-12-26T18:39:01Z",
       "minted_during": "interrupt",
       "caused_by": "mtools:W3327",
-      "last_worked": "2026-12-27T06:43:03Z",
+      "last_worked": "2026-12-27T15:39:21Z",
       "ticks_blocked": 0,
-      "completed": null
+      "completed": "20261227T153921Z"
     },
     {
       "symbol": "W3207",
@@ -77788,21 +77790,21 @@
     {
       "symbol": "W3209",
       "title": "score, salience, rank and history hold their records as plain classes, not dataclasses: two Codon walls go from every module but projection's own",
-      "status": "working",
+      "status": "done",
       "enables": [
         "W2625"
       ],
       "touches": [],
       "blocked_on": [],
       "blocked_kind": null,
-      "next_bounded_step": "The host reads refs/review/w3204-r5; land it fifth, after w3203-r7",
-      "evidence": "2026-12-26T20:11:24Z: 2026-12-26: refs/review/w3204-r5, 59c03e12: ten records in four modules are plain classes; codon-walls.json 400 to 350; 14 mutants killed by an assertion. Not run under bazel.",
+      "next_bounded_step": null,
+      "evidence": "2026-12-26T20:11:24Z: 2026-12-26: refs/review/w3204-r5, 59c03e12: ten records in four modules are plain classes; codon-walls.json 400 to 350; 14 mutants killed by an assertion. Not run under bazel. | 2026-12-27T15:39:20Z: 2026-12-27: landed 628dcd3b6c2e375f67da746a968c7f2709d98e02 on origin/main, gate 750 of 750, 0 executed, invocation d4fa75c9-4abe-45a7-9d64-25d78dc31495",
       "issued_at": "2026-12-26T19:48:16Z",
       "minted_during": "interrupt",
       "caused_by": "W3208",
-      "last_worked": "2026-12-27T06:43:01Z",
+      "last_worked": "2026-12-27T15:39:20Z",
       "ticks_blocked": 0,
-      "completed": null
+      "completed": "20261227T153920Z"
     },
     {
       "symbol": "W3210",
@@ -77957,7 +77959,6 @@
       "touches": [],
       "blocked_on": [
         "W3219",
-        "W3220",
         "luthen-observability:W4528"
       ],
       "blocked_kind": "agent",
@@ -77973,21 +77974,21 @@
     {
       "symbol": "W3218",
       "title": "The gate's bazel build and bazel test calls agree on runfile links, so neither discards the other's analysis",
-      "status": "working",
+      "status": "done",
       "enables": [
         "github:W490"
       ],
       "touches": [],
       "blocked_on": [],
-      "blocked_kind": "agent",
-      "next_bounded_step": "W3185 set --nobuild_runfile_links for test only. The gate of w3194-r10 printed twice: Build option --build_runfile_links has changed, discarding analysis cache. Read whether //:.venv or any build in the gate needs the links; if none does, move the line to build; then compare the elapsed time of the gate's first three calls (17.3, 4.5 and 0.5 s on 2026-12-26)",
-      "evidence": "2026-12-27T01:24:24Z: 2026-12-26 SEEN AGAIN in the gate of da4db3f9: twice, on calls of 14.2 s and 4.6 s (invocations 941913cd and 30f11ce0). The host makes it the next velocity card after W3223. | 2026-12-27T01:29:33Z: 2026-12-26 BUILT: refs/review/w3204-r7 entry 16c53b3a, one line of .bazelrc. Read at bazel 8.7.0: the option's text and RunCommand.java say that bazel run makes its tree anyway. PROOF OWED in the slot, before the submit: a build and a test in turn that print no discarding analysis cache, and one bazel run of //:pycheck_file that works. | 2026-12-27T01:30:03Z: 2026-12-26 the host: PASS on condition of the two proofs, quoted from the slot before the submit; if either fails the entry comes out and the rest of w3204-r7 goes without it. The whole of w3204-r7 is reviewed and waits for its slot, after mtools' h1r-5 and luthen's control run and fold stack. | 2026-12-27T06:42:55Z: 2026-12-27 BOTH PROOFS, in the slot, on the files of w3204-r7 in the gate's worktree. (1) build, build, test, build, test in turn with the gate's own flags: no line discarding analysis cache in any; the second build 1.3 s and the third 0.8 s, the repeated test 0.9 s with 0 executed. (2) bazel run //:pycheck_file: no runfiles tree before it, there after it, tools/affected_tests.py admitted, exit 0 (9a3e0ebd-4827-474a-b438-2b8baacf481c); and on a file with two faults exit 4, both named.",
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-12-27T01:24:24Z: 2026-12-26 SEEN AGAIN in the gate of da4db3f9: twice, on calls of 14.2 s and 4.6 s (invocations 941913cd and 30f11ce0). The host makes it the next velocity card after W3223. | 2026-12-27T01:29:33Z: 2026-12-26 BUILT: refs/review/w3204-r7 entry 16c53b3a, one line of .bazelrc. Read at bazel 8.7.0: the option's text and RunCommand.java say that bazel run makes its tree anyway. PROOF OWED in the slot, before the submit: a build and a test in turn that print no discarding analysis cache, and one bazel run of //:pycheck_file that works. | 2026-12-27T01:30:03Z: 2026-12-26 the host: PASS on condition of the two proofs, quoted from the slot before the submit; if either fails the entry comes out and the rest of w3204-r7 goes without it. The whole of w3204-r7 is reviewed and waits for its slot, after mtools' h1r-5 and luthen's control run and fold stack. | 2026-12-27T06:42:55Z: 2026-12-27 BOTH PROOFS, in the slot, on the files of w3204-r7 in the gate's worktree. (1) build, build, test, build, test in turn with the gate's own flags: no line discarding analysis cache in any; the second build 1.3 s and the third 0.8 s, the repeated test 0.9 s with 0 executed. (2) bazel run //:pycheck_file: no runfiles tree before it, there after it, tools/affected_tests.py admitted, exit 0 (9a3e0ebd-4827-474a-b438-2b8baacf481c); and on a file with two faults exit 4, both named. | 2026-12-27T15:39:17Z: 2026-12-27: landed f121b6b18fd006c6bac829f6166df08cb398820b on origin/main, gate 750 of 750, 0 executed, invocation d4fa75c9-4abe-45a7-9d64-25d78dc31495",
       "issued_at": "2026-12-26T23:40:49Z",
       "minted_during": "interrupt",
       "caused_by": "W3185",
-      "last_worked": "2026-12-27T06:42:55Z",
+      "last_worked": "2026-12-27T15:39:17Z",
       "ticks_blocked": 0,
-      "completed": null,
+      "completed": "20261227T153917Z",
       "manifest": [
         ".bazelrc"
       ],
@@ -78014,21 +78015,21 @@
     {
       "symbol": "W3220",
       "title": "Nobody is told to run nemik's commands from the checkout's .venv",
-      "status": "working",
+      "status": "done",
       "enables": [
         "W3217"
       ],
       "touches": [],
       "blocked_on": [],
-      "blocked_kind": "agent",
-      "next_bounded_step": "Land docs/adopting.md; send each owner its lines; the installed skill is refreshed by its installer",
-      "evidence": "2026-12-27T00:50:48Z: 2026-12-26 READ, git grep for nemik/.venv at each repo's published main, records left out. TO CHANGE: nemik docs/adopting.md (mine); luthen-observability's two units (its W4574, W4576); el-openglo scripts/typing_edges.py (NEMIK_CHECK); life CLAUDE.md, 2 lines; mtools hooks/README.md and docs/adopting-a-hook.md, which say the hook falls back to that path; summit registries/capabilities/nemik-queue-shapes.md, 2 lines, and its published.json. THE SKILL: nemik's main names the pinned install since before this; the installed ~/.claude/skills/nemik/SKILL.md is of 2026-11-23 and still names the checkout's .venv, so every session reads the old path. LEFT: docs/sources.md:75 is a dated record; setup.sh and tools/render-check.sh are for building and testing the checkout itself. UNKNOWN: 15 folders with no main or master, sdr and storychaos among them. | 2026-12-27T00:51:28Z: 2026-12-26 BUILT: refs/review/w3220-r1 on w3223-r1, docs/adopting.md only. The list went to the host to route.",
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-12-27T00:50:48Z: 2026-12-26 READ, git grep for nemik/.venv at each repo's published main, records left out. TO CHANGE: nemik docs/adopting.md (mine); luthen-observability's two units (its W4574, W4576); el-openglo scripts/typing_edges.py (NEMIK_CHECK); life CLAUDE.md, 2 lines; mtools hooks/README.md and docs/adopting-a-hook.md, which say the hook falls back to that path; summit registries/capabilities/nemik-queue-shapes.md, 2 lines, and its published.json. THE SKILL: nemik's main names the pinned install since before this; the installed ~/.claude/skills/nemik/SKILL.md is of 2026-11-23 and still names the checkout's .venv, so every session reads the old path. LEFT: docs/sources.md:75 is a dated record; setup.sh and tools/render-check.sh are for building and testing the checkout itself. UNKNOWN: 15 folders with no main or master, sdr and storychaos among them. | 2026-12-27T00:51:28Z: 2026-12-26 BUILT: refs/review/w3220-r1 on w3223-r1, docs/adopting.md only. The list went to the host to route. | 2026-12-27T15:39:18Z: 2026-12-27: landed 88d1cc3625340be9da280c2c0cb4b677caf9964e on origin/main, gate 750 of 750, 0 executed, invocation d4fa75c9-4abe-45a7-9d64-25d78dc31495",
       "issued_at": "2026-12-26T23:48:58Z",
       "minted_during": "interrupt",
       "caused_by": "W3217",
-      "last_worked": "2026-12-27T06:42:58Z",
+      "last_worked": "2026-12-27T15:39:18Z",
       "ticks_blocked": 0,
-      "completed": null,
+      "completed": "20261227T153918Z",
       "manifest": [
         "docs/adopting.md"
       ],
@@ -78088,21 +78089,21 @@
     {
       "symbol": "W3223",
       "title": "The run before the gate is a tool of the repo, tools/gate_run1.sh, and its status is bazel's",
-      "status": "working",
+      "status": "done",
       "enables": [
         "github:W490"
       ],
       "touches": [],
       "blocked_on": [],
-      "blocked_kind": "agent",
-      "next_bounded_step": "The script lives in a session's scratch folder and ended with 0 on a red run (w3203-r8, bazel exit 3). Bring it into tools/ with its choice of tests from affected_tests.py, its lock and its worktree put back; a test runs it with a stand-in bazel that exits 3 and wants 3, one that exits 0 and wants 0, and one where the gate holds the lock and wants 7",
-      "evidence": "2026-12-27T00:25:08Z: 2026-12-26 BUILT: refs/review/w3223-r1 on w3203-r10; 8 of 8 cases outside bazel, 2 mutants killed by assertion (the status swallowed, the lock ignored). Goes to the host after w3203-r10 lands, replanted. | 2026-12-27T01:24:16Z: 2026-12-26 REPLANTED on da4db3f9: refs/review/w3204-r6 entry b9240ce3, with W3220, W3209, W3206, W3204. | 2026-12-27T01:29:30Z: 2026-12-26 REVISED on the host's four points: refs/review/w3204-r7 entry ef9349fe. Own codes 70, 71, 72, 75 and a last line that says which; nothing read from the checkout's disk; the verdict read as JSON; the worktree put back where it was. 14 of 14, 5 mutants killed by assertion.",
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-12-27T00:25:08Z: 2026-12-26 BUILT: refs/review/w3223-r1 on w3203-r10; 8 of 8 cases outside bazel, 2 mutants killed by assertion (the status swallowed, the lock ignored). Goes to the host after w3203-r10 lands, replanted. | 2026-12-27T01:24:16Z: 2026-12-26 REPLANTED on da4db3f9: refs/review/w3204-r6 entry b9240ce3, with W3220, W3209, W3206, W3204. | 2026-12-27T01:29:30Z: 2026-12-26 REVISED on the host's four points: refs/review/w3204-r7 entry ef9349fe. Own codes 70, 71, 72, 75 and a last line that says which; nothing read from the checkout's disk; the verdict read as JSON; the worktree put back where it was. 14 of 14, 5 mutants killed by assertion. | 2026-12-27T15:39:16Z: 2026-12-27: landed cdbd88d58f225f7745283aac7dc5ce5a29c55be8 on origin/main, gate 750 of 750, 0 executed, invocation d4fa75c9-4abe-45a7-9d64-25d78dc31495",
       "issued_at": "2026-12-27T00:16:51Z",
       "minted_during": "interrupt",
       "caused_by": "W3222",
-      "last_worked": "2026-12-27T06:42:52Z",
+      "last_worked": "2026-12-27T15:39:16Z",
       "ticks_blocked": 0,
-      "completed": null,
+      "completed": "20261227T153916Z",
       "manifest": [
         "tools/gate_run1.sh",
         "tests/test_gate_run1.py",
@@ -78331,6 +78332,44 @@
       "last_worked": "2026-12-27T12:24:13Z",
       "ticks_blocked": 0,
       "completed": null
+    },
+    {
+      "symbol": "W3234",
+      "title": "exportcli leaves codon-baseline.json: nemik-exports reads its command line with nemik.flags, not argparse",
+      "status": "blocked",
+      "enables": [],
+      "touches": [
+        "file:codon-baseline.json!w",
+        "file:src/nemik/exportcli.py!w"
+      ],
+      "blocked_on": [
+        "github:W120"
+      ],
+      "blocked_kind": "agent",
+      "next_bounded_step": "Built in the spare work tree on w3201-r5: replay on w3230-r3, make the cones again, compile over the cone, cut as the fourth entry of the stack with W2796, W3232 and W3201, and send for review.",
+      "evidence": "2026-12-27T16:13:40Z: 2026-12-27 for review: refs/review/w3234-r1 796ced6205097621aa781719ee65bd0f0d1af8c2 on w3230-r3, fourth of W2796, W3232, W3201. codon-baseline.json falls by exportcli, walls 339 to 338; codon-runs.json gains its export and main, which stop at json.loads. 169 tests pass by script; compiled over the cone's files alone. NOT RUN: any bazel target. | 2026-12-27T16:22:01Z: 2026-12-27 r2 for review: refs/review/w3234-r2 2b7d67f898fb85f8d635b83e34a497df75be1d23. The fall is net: codon-runs.json 63 refused to 61, with courier and witnessreads mended; r1 had only moved the debt. The unreadable list is tested by its line and exit 7. | 2026-12-27T16:23:05Z: 2026-12-27: the host's PASS on refs/review/w3234-r2 2b7d67f898fb85f8d635b83e34a497df75be1d23; it goes after B r3 and mtools' policy stack, replanted on the main of that time.",
+      "issued_at": "2026-12-27T16:09:38Z",
+      "minted_during": "interrupt",
+      "caused_by": "nemik:W1400",
+      "last_worked": "2026-12-27T16:23:05Z",
+      "ticks_blocked": 0,
+      "completed": null
+    },
+    {
+      "symbol": "W3235",
+      "title": "Retro: off-round stack W3227, W3228, W3230 left the published round",
+      "status": "ready",
+      "enables": [],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "Answer with a retro root: the graph defect that kept the card out of the round, or the reason for leaving the rank. off-round stack admitted. Outside the round: W3227: stored blocked, and only ready and working cards are ranked; W3228: stored blocked, and only ready and working cards are ranked; W3230: stored blocked, and only ready and working cards are ranked. Round cards passed over: W2771, W2957, W2696, W3120, W2625. Round file: round.json. Filed at submit, before the gate: the stack may not have landed.",
+      "evidence": "",
+      "issued_at": "2026-12-27T16:27:19Z",
+      "minted_during": "interrupt",
+      "caused_by": "W3227",
+      "last_worked": null,
+      "ticks_blocked": 0
     }
   ],
   "residue": [

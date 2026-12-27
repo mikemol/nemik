@@ -77,6 +77,26 @@ def test_a_key_the_schema_does_not_name_is_allowed() -> None:
     assert _errors({**_weights(), "forecast": {"days": 7}}) == []
 
 
+def test_a_key_that_nothing_reads_is_refused_inside_every_table() -> None:
+    """nemik:W3230: a misspelt key beside the good ones was merged, and read by nobody.
+
+    Every table of the file is tried, so one added later is closed too or is named here, with those
+    that are keyed by a repo, a tier or a floor of salience.
+    """
+    weights = _weights()
+    free = {"ask_priority", "tiers", "warrant_debt", "manifest_ratchet"}
+    assert free < weights.keys()
+    tables = [k for k, v in weights.items() if isinstance(v, dict) and k not in free]
+    assert "finding_goals" in tables
+    for name in tables:
+        table = cast("dict[str, object]", weights[name])
+        errors = _errors({**weights, name: {**table, "wieght": 1}})
+        assert ["'wieght' was unexpected" in error for error in errors] == [True], name
+    order = cast("dict[str, dict[str, object]]", weights["order"])
+    nested = {**order, "scalarize": {**order["scalarize"], "wieght": 1}}
+    assert _errors({**weights, "order": nested})
+
+
 def test_the_rules_a_schema_cannot_state() -> None:
     """A repo is in one burn-down tier at most; a health pair is [amber, red], red no lower."""
     tiers = cast("dict[str, list[str]]", _weights()["tiers"])
