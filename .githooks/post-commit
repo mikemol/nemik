@@ -14,7 +14,15 @@ fi
 # commit added, removed or renamed is not there until the venv is built again. Luthen's nemik_check gate
 # runs that venv's nemik-check: after W818 added nemik/core it crashed on import and paged unexpected_red
 # (2026-10-20). So such a commit rebuilds it, detached, whether or not there is anywhere to push.
-moved=$(git diff-tree --no-commit-id --name-only -r --diff-filter=ADR HEAD -- src/nemik)
+# nemik:W3215: mikemol-commit lands a STACK, moving HEAD over several commits and then running this hook
+# once. So the question is what moved since HEAD's last place (its reflog), not in the last commit: the
+# stack of 2026-12-26 added nemik/landpace.py in the first of its four, nothing was built, and every nemik
+# command failed on import. mikemol-commit moves HEAD in one update-ref, so its last place is the stack's
+# start. With no earlier place (a first commit, or a reflog that is off or expired) every file counts as
+# new, and the venv is built. The build uses this checkout's own output base, not the gate worktree's: a
+# gate that starts meanwhile shares the machine with it and not bazel's lock.
+before=$(git rev-parse --quiet --verify 'HEAD@{1}^{commit}' || git hash-object -t tree /dev/null)
+moved=$(git diff --name-only --diff-filter=ADR "$before" HEAD -- src/nemik)
 if [ -n "$moved" ] && command -v bazel >/dev/null 2>&1; then
 	setsid nohup bazel build //:.venv --show_result=0 --noshow_progress >/dev/null 2>&1 &
 fi
