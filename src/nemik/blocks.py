@@ -24,12 +24,12 @@ from rdflib import RDF, Graph, Literal, URIRef
 from rdflib.namespace import DCTERMS, PROV, XSD
 
 from nemik._typing import TYPE_CHECKING
-from nemik.adapter import BASE, NEMIK, OPERATOR, OSLC_CM
-from nemik.index import index
+from nemik.index import NEMIK, OPERATOR, OSLC_CM, index
 from nemik.packaged import files
 from nemik.salience import audit
 from nemik.tomlreader import loads as loads_toml
 from nemik.tomlview import strings, table
+from nemik.vocab import BASE
 
 if TYPE_CHECKING:
     from typing import NotRequired

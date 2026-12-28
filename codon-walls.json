@@ -11,8 +11,6 @@
   "mikemol.* (third-party)": "reached"
  },
  "blocks": {
-  "hashlib": "reached",
-  "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
   "rdflib": "reached",
   "typing.TypedDict": "reached"
@@ -32,7 +30,6 @@
  },
  "cachestore": {
   "hashlib": "reached",
-  "importlib.metadata": "reached",
   "pyshacl": "reached",
   "rdflib": "reached"
  },
@@ -63,9 +60,6 @@
   "typing.TypedDict": "reached"
  },
  "catalog": {
-  "hashlib": "reached",
-  "importlib.metadata": "reached",
-  "mikemol.* (third-party)": "reached",
   "rdflib": "reached"
  },
  "check": {
@@ -82,9 +76,6 @@
   "typing.TypedDict": "reached"
  },
  "critical": {
-  "argparse": "reached",
-  "hashlib": "reached",
-  "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
   "rdflib": "reached",
   "typing.TypedDict": "reached"
@@ -108,8 +99,6 @@
   "zlib": "reached"
  },
  "health": {
-  "hashlib": "reached",
-  "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
   "rdflib": "reached",
   "typing.TypedDict": "reached"
@@ -175,9 +164,6 @@
   "xml.parsers": "reached"
  },
  "outbox": {
-  "hashlib": "reached",
-  "importlib.metadata": "reached",
-  "mikemol.* (third-party)": "reached",
   "rdflib": "reached"
  },
  "overlaps": {
@@ -265,8 +251,6 @@
   "rdflib": "reached"
  },
  "salience": {
-  "hashlib": "reached",
-  "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
   "rdflib": "reached"
  },
@@ -302,9 +286,6 @@
   "tempfile": "reached"
  },
  "stackable": {
-  "hashlib": "reached",
-  "importlib.metadata": "reached",
-  "mikemol.* (third-party)": "reached",
   "rdflib": "reached"
  },
  "stackable_cli": {
@@ -322,8 +303,6 @@
   "zlib": "reached"
  },
  "stalled": {
-  "hashlib": "reached",
-  "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
   "rdflib": "reached",
   "typing.TypedDict": "reached"
@@ -346,9 +325,6 @@
   "urllib.parse": "reached"
  },
  "trs": {
-  "hashlib": "reached",
-  "importlib.metadata": "reached",
-  "mikemol.* (third-party)": "reached",
   "rdflib": "reached"
  },
  "vtodo": {
@@ -394,15 +370,11 @@
   "bare '*,' keyword-only marker": "reached",
   "datetime": "reached",
   "dateutil": "reached",
-  "hashlib": "reached",
-  "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
   "rdflib": "reached",
   "typing.TypedDict": "reached"
  },
  "warrantdebt": {
-  "hashlib": "reached",
-  "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
   "rdflib": "reached",
   "typing.TypedDict": "reached"

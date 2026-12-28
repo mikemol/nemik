@@ -32,14 +32,15 @@ from rdflib.namespace import DCTERMS
 
 from nemik import rewakeage
 from nemik._typing import TYPE_CHECKING
-from nemik.adapter import BASE, NEMIK, OSLC_CM
 from nemik.alarm import Schedule, fires_between
 from nemik.blocks import inbound, operator_asks, with_salience
 from nemik.flags import command_line, parse_flags
+from nemik.index import NEMIK, OSLC_CM
 from nemik.luthenseries import load
 from nemik.pacecli import export_dir
 from nemik.queuefiles import QUEUE, default_root, workstream_files
 from nemik.say import say, warn
+from nemik.vocab import BASE
 
 if TYPE_CHECKING:
     from typing import NotRequired

@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import re
 
+from pyshacl import __version__ as pyshacl_version
 from pyshacl import validate
 from rdflib import RDF, Graph
 from rdflib.namespace import SH
@@ -27,6 +28,9 @@ from rdflib.term import Node, URIRef
 
 from nemik.shaclcache import cached_sparql_parse
 from nemik.shapedepth import UNBOUNDED, predicates, radius
+
+# nemik:W1784: for the stamp of nemik.cachestore, as no other module imports pyshacl
+VALIDATOR = ("pyshacl", pyshacl_version)
 
 # (severity IRI, message, source shape IRI): nemik:W2357 keys on the shape, never the message
 Result = tuple[str, str, str]

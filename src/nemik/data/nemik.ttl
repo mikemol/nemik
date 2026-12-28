@@ -123,6 +123,7 @@ nemik:ticksBlocked a rdf:Property ; rdfs:comment "mtools' ticks_blocked counter.
 nemik:unresolvedBlocker a rdf:Property ; rdfs:comment "A blocked_on value on a blocked waypoint that resolves to no workstream, waypoint or operator." .
 nemik:pathsforwardAdoption a rdf:Property ; rdfs:comment "declared | owner | missing | no-pyproject | unobservable | unreadable (then the file and the reason): whether the workstream runs mikemol-paths-forward from its own environment (nemik.adoption)." .
 nemik:queueUnreadable a rdf:Property ; rdfs:comment "Why the workstream's queue file could not be read, as nemik-check words it; none of its cards are in the graph (nemik:W3206)." .
+nemik:ofUnreadQueue a rdf:Property ; rdfs:comment "On a card that an enables or caused_by edge names, the workstream whose queue file was tried and could not be read: whether the card exists is unknown, so no shape calls it absent (nemik:W3256)." .
 nemik:weather a rdf:Property ; rdfs:comment "nemik:W174: a hash of the waypoint's witness query; equal values wait on the same outage. The query text is not in the graph." .
 # nemik:W648 (retro node, gates G0 and G3): the vocabulary the Retro shapes judge. nemik:trigger above is shared with run rows.
 nemik:Retro a rdfs:Class ; rdfs:comment "A retrospective on a card or a failure: what was predicted, what started the review, and why it could happen (nemik:W492)." .

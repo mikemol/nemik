@@ -26,6 +26,8 @@ nemik:WaypointShape a sh:NodeShape ;
                 $this <https://github.com/mikemol/nemik/ns#enables> ?target .
                 FILTER NOT EXISTS { ?target a <http://open-services.net/ns/cm#ChangeRequest> }
                 FILTER NOT EXISTS { ?target a <https://github.com/mikemol/nemik/ns#Dropped> }
+                # nemik:W3256: a card of a queue that was not read is unknown, which is not absent
+                FILTER NOT EXISTS { ?target <https://github.com/mikemol/nemik/ns#ofUnreadQueue> ?unread }
                 BIND (REPLACE(STR(?target), "^urn:nemik:([^/]+)/", "$1:") AS ?value)
             }""" ] ;
     sh:property [ sh:path nemik:blockedKind ; sh:maxCount 1 ; sh:in ( "agent" "human" ) ;
@@ -60,6 +62,7 @@ nemik:CausedByResolvesShape a sh:NodeShape ;
                 FILTER (isIRI(?cause))
                 FILTER NOT EXISTS { ?cause a <http://open-services.net/ns/cm#ChangeRequest> }
                 FILTER NOT EXISTS { ?cause a <https://github.com/mikemol/nemik/ns#Dropped> }
+                FILTER NOT EXISTS { ?cause <https://github.com/mikemol/nemik/ns#ofUnreadQueue> ?unread }
                 BIND (REPLACE(STR(?cause), "^urn:nemik:([^/]+)/", "$1:") AS ?value)
             }""" ] .
 

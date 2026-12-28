@@ -13,7 +13,7 @@ how a stack is built by hand, it keeps the highest-ranked cards, and it is linea
 import json
 
 from nemik._typing import TYPE_CHECKING
-from nemik.adapter import NEMIK, waypoint_uri
+from nemik.index import NEMIK, waypoint_uri
 
 if TYPE_CHECKING:
     from rdflib import Graph

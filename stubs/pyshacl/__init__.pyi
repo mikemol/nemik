@@ -2,6 +2,8 @@
 
 from rdflib import Graph
 
+__version__: str
+
 def validate(
     data_graph: Graph,
     *,

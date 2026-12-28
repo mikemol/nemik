@@ -37,7 +37,7 @@
  },
  "critical": {
   "as_written": "no module named '__future__'",
-  "stripped": "no module named 'argparse'"
+  "stripped": "no module named 'rdflib'"
  },
  "endpoint": {
   "as_written": "no module named '__future__'",
@@ -141,15 +141,15 @@
  },
  "stackable": {
   "as_written": "no module named '__future__'",
-  "stripped": "no module named 'hashlib'"
+  "stripped": "no module named 'rdflib'"
  },
  "stackable_cli": {
   "as_written": "syntax error, unexpected ','",
   "stripped": "syntax error, unexpected ','"
  },
  "stalled": {
-  "as_written": "no module named '__future__'",
-  "stripped": "no module named 'hashlib'"
+  "as_written": "no module named 'mikemol.procrun.proc'",
+  "stripped": "no module named 'mikemol.procrun.proc'"
  },
  "starved": {
   "as_written": "no module named '__future__'",
@@ -181,7 +181,7 @@
  },
  "warrantdebt": {
   "as_written": "no module named '__future__'",
-  "stripped": "no module named 'hashlib'"
+  "stripped": "cannot import name 'TypedDict' from 'typing'"
  },
  "wcagjudge": {
   "as_written": "no module named '__future__'",

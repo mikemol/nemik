@@ -20,7 +20,7 @@ from rdflib import RDF, Graph, Literal, Namespace, URIRef
 from rdflib.namespace import PROV, XSD
 
 from nemik._typing import TYPE_CHECKING
-from nemik.adapter import NEMIK, OSLC_CM, workstream_uri
+from nemik.index import NEMIK, OSLC_CM, workstream_uri
 
 if TYPE_CHECKING:
     from rdflib.term import Node

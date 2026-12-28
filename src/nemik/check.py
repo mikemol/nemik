@@ -292,6 +292,7 @@ def sustain_violators(root: Path) -> list[str]:
 
     """
     graphs, _, merged = _read_queues(root, "")
+    _prove_root(root, merged, set(graphs))
     annotate(merged)
     _mark_unresolved(root, merged)
     rows = repo_rows(_identified(root, merged), list(graphs))
@@ -870,7 +871,98 @@ def _read_queues(
             merged += qg
         except UnreadableStateError as exc:
             graphs[repo], refused[repo] = None, str(exc)
+    _mark_unread(merged, set(refused))
     return graphs, refused, merged
+
+
+# nemik:W3256: the edges whose shapes ask that the card they name exists
+INFORMED_BY = URIRef("http://www.w3.org/ns/prov#wasInformedBy")
+REFERENCES = (NEMIK.enables, INFORMED_BY)
+
+
+class RootUnprovenError(RuntimeError):
+    """The root does not hold the workstreams that its own queues name, so nothing is judged."""
+
+    def __init__(self, message: str) -> None:
+        """Hold what was looked for under the root and not found."""
+        super().__init__(message)
+
+
+def _prove_root(root: Path, merged: Graph, tried: set[str]) -> None:
+    """Refuse to judge a root whose queues mostly name workstreams that have no queue there.
+
+    nemik:W3256: an edge that names nothing is a finding only once the reader is known to find what
+    is there. The control is the edges between workstreams: at least as many must lead to a queue
+    that was tried as lead to none. It names no repo that a root must hold, so an export, a small
+    fleet and a single repo whose cards name no other are all judged; and a few wrong prefixes in
+    a whole fleet do not stop the check.
+
+    Args:
+        root: The root, for the message.
+        merged: The merged queues.
+        tried: The repos that have a queue under the root, one that was refused among them.
+
+    Raises:
+        RootUnprovenError: more edges lead to workstreams with no queue here than to ones with.
+
+    """
+    landed = 0
+    missed: dict[str, int] = {}
+    for edge in REFERENCES:
+        for node, target in merged.subject_objects(edge):
+            repo, _, _ = str(target).removeprefix(BASE).partition("/")
+            if not str(target).startswith(BASE) or repo == ref(node).partition(":")[0]:
+                continue
+            if repo in tried:
+                landed += 1
+            else:
+                missed[repo] = missed.get(repo, 0) + 1
+    lost = sum(missed.values())
+    if lost > landed:
+        message = (
+            f"{root} is not the fleet's root, or not all of it is here, so nothing is judged: of "
+            f"the edges into other workstreams {lost} name one with no queue under it "
+            f"({', '.join(sorted(missed))}) and {landed} one that has. The queues here are of "
+            f"{', '.join(sorted(tried))}"
+        )
+        raise RootUnprovenError(message)
+
+
+def _mark_unread(merged: Graph, refused: set[str]) -> None:
+    """Mark each card that an edge names in a workstream whose queue was tried and refused.
+
+    Nothing in the graph says whether such a card exists, so the two shapes that ask leave it out
+    and `_unread_references` says that it is unknown. A workstream with no queue here is not
+    marked: under a root that `_prove_root` lets pass, its name is a wrong prefix.
+
+    Args:
+        merged: The merged queues; the marks are added to it.
+        refused: The repos whose queue could not be read.
+
+    """
+    for edge in REFERENCES:
+        for target in set(merged.objects(None, edge)):
+            repo, _, _ = str(target).removeprefix(BASE).partition("/")
+            if str(target).startswith(BASE) and repo in refused:
+                merged.add((target, NEMIK.ofUnreadQueue, Literal(repo)))
+
+
+def _unread_references(merged: Graph, by_repo: dict[str, list[Finding]]) -> None:
+    """Warn each repo of its edges into a workstream whose queue could not be read."""
+    edges: dict[tuple[str, str], list[str]] = {}
+    for edge in REFERENCES:
+        for node, target in merged.subject_objects(edge):
+            unread = merged.value(target, NEMIK.ofUnreadQueue)
+            if unread is not None:
+                repo, _, symbol = ref(node).partition(":")
+                named = f"{symbol} names {ref(target)}"
+                edges.setdefault((repo, str(unread)), []).append(named)
+    for (repo, unread_repo), found in sorted(edges.items()):
+        said = (
+            f"{len(found)} enables or caused_by edge(s) here name cards of {unread_repo} "
+            f"({min(found)}), whose queue could not be read: whether the cards exist is unknown"
+        )
+        by_repo.setdefault(repo, []).append(("Warning", "--", said))
 
 
 class Unread:
@@ -1105,6 +1197,7 @@ def probe_violators(root: Path) -> list[str]:
 
     """
     graphs, _, merged = _read_queues(root, "")
+    _prove_root(root, merged, set(graphs))
     annotate(merged)
     _mark_unresolved(root, merged)
     rows = repo_rows(_identified(root, merged), list(graphs))
@@ -1412,6 +1505,7 @@ def _fleet_checks(
     _add_notes(by_repo, idle_notes(root, merged, repos, weights_toml))
     # nemik:W3163: a host:<row> citation nobody could hold against luthen's export.
     _unchecked_citations(root, merged, by_repo)
+    _unread_references(merged, by_repo)
     # nemik:W1997: a card waiting on a blocker that keeps landing, from the landings document.
     _rolling_findings(
         root, merged, by_repo, _declared_int(weights_toml, "rolling", "percentile", 90)
@@ -1483,6 +1577,7 @@ def survey(
     if not check:
         yield from unchecked(graphs, refused)
         return
+    _prove_root(root, merged, set(graphs))
     by_repo = _shacl_by_repo(root, merged, graphs)
     lap("shacl")
     _fleet_checks(root, merged, by_repo, list(graphs), round_text)

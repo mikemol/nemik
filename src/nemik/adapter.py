@@ -16,14 +16,14 @@ from datetime import datetime
 from importlib.metadata import PackageNotFoundError, distribution
 
 from mikemol.pathsforward import attach, ledger, model, store
-from rdflib import RDF, Graph, Literal, Namespace, URIRef
+from rdflib import RDF, Graph, Literal, URIRef
 from rdflib.namespace import DCTERMS, PROV, RDFS, XSD
 
-from nemik import editverbs, retroingest, urnbase, warrants, witnessreads
+from nemik import editverbs, index, retroingest, urnbase, warrants, witnessreads
 from nemik._typing import TYPE_CHECKING
 
-# nemik:W2526: the IRIs live in nemik.vocab as plain strings; the terms are built here
-from nemik.vocab import NEMIK_BASE, OSLC_BASE, OSLC_CM_BASE, STATE_NAMES
+# nemik:W2526: the IRIs live in nemik.vocab as plain strings; nemik.index builds the terms
+from nemik.vocab import STATE_NAMES
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -68,23 +68,12 @@ if editable_install():
     )
 
 
-class _Terms(Namespace):
-    """A Namespace that keeps each term once made (nemik:W411).
-
-    rdflib builds a fresh URIRef on every `NEMIK.x`; the hot loops asked 1.48 M times in one rebuild
-    (5.2 s of 36). The term lands in the instance dict, so the next lookup never reaches
-    __getattr__.
-    """
-
-    def __getattr__(self, name: str) -> URIRef:
-        term = super().__getattr__(name)
-        setattr(self, name, term)
-        return term
-
-
-OSLC_CM = _Terms(OSLC_CM_BASE)
-OSLC = _Terms(OSLC_BASE)
-NEMIK = _Terms(NEMIK_BASE)
+# nemik:W3263: made in nemik.index, which needs rdflib alone, and kept here by name
+OSLC_CM = index.OSLC_CM
+OSLC = index.OSLC
+NEMIK = index.NEMIK
+workstream_uri = index.workstream_uri
+waypoint_uri = index.waypoint_uri
 
 STATE = {status: NEMIK[name] for status, name in STATE_NAMES.items()}
 
@@ -101,26 +90,6 @@ def bind(g: Graph) -> Graph:
     g.bind("nemik", NEMIK)
     g.bind("dcterms", DCTERMS)
     return g
-
-
-def workstream_uri(repo: str) -> URIRef:
-    """Name a repo's workstream.
-
-    Returns:
-        The workstream's IRI.
-
-    """
-    return URIRef(f"{BASE}{repo}")
-
-
-def waypoint_uri(repo: str, symbol: str) -> URIRef:
-    """Name a card.
-
-    Returns:
-        The card's IRI under its repo's workstream.
-
-    """
-    return URIRef(f"{BASE}{repo}/{symbol}")
 
 
 def resource_uri(repo: str, address: str) -> URIRef:
@@ -201,7 +170,7 @@ def reference_uri(repo: str, ref: str) -> URIRef:
     return waypoint_uri(repo, ref)
 
 
-OPERATOR = URIRef(f"{BASE}operator")
+OPERATOR = index.OPERATOR
 _SESSION = re.compile(
     r"^(?P<repo>.+)-[0-9a-f]{2}$"
 )  # a ListAgents session name: <repo>-<2 hex>

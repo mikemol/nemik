@@ -11,7 +11,6 @@ longest chain. A cycle is cut where the walk meets itself, as the rest of nemik 
 
 from __future__ import annotations
 
-import argparse
 import json
 from pathlib import Path
 from typing import NamedTuple
@@ -19,11 +18,12 @@ from typing import NamedTuple
 from rdflib import Graph, Literal
 
 from nemik._typing import TYPE_CHECKING
-from nemik.adapter import BASE, NEMIK, OSLC_CM
 from nemik.blocks import bare_wait_edges, ref
 from nemik.core.chains import longest_chains
-from nemik.index import cards, index, successors
-from nemik.say import say
+from nemik.flags import command_line, parse_flags, spread
+from nemik.index import NEMIK, OSLC_CM, cards, index, successors
+from nemik.say import say, warn
+from nemik.vocab import BASE
 
 if TYPE_CHECKING:
     from rdflib.term import Node
@@ -34,6 +34,22 @@ if TYPE_CHECKING:
 # Cards to it and back (the page runs the same core, compiled to wasm)
 CHAINS = longest_chains
 PLANNED_SHOWN = 8
+ASSUME_DONE = "--assume-done"
+VALUED = ["--root", "--repo", "--card", ASSUME_DONE]
+SWITCHES = ["--json", "--fires"]
+BAD_USAGE = 2  # argparse's exit status for a command line it could not read
+USAGE = (
+    "usage: nemik-critical [--root ROOT] [--json] [--repo REPO] [--card REPO:W<n>]\n"
+    "                      [--assume-done REPO:W<n> [REPO:W<n> ...]] [--fires]\n"
+    "The longest chain of open work, and what has slack.\n"
+    "  --root         the folder that holds the repos (~/github)\n"
+    "  --repo         the longest chain within this repo only (W333)\n"
+    "  --card         the longest chain through this card's cone\n"
+    "  --assume-done  what-if: the path and slack as if these cards were closed (W351)\n"
+    "  --fires        each open interrupt card that holds up planned work, and how much longer\n"
+    "                 the critical path is while it stays open (W347)\n"
+    "  --json         the answer as JSON"
+)
 
 
 class Critical(NamedTuple):
@@ -436,48 +452,62 @@ def critical_doc(g: Graph, scope: set[str] | None = None) -> dict[str, object]:
     return _extended(critical(g, scope)._asdict(), "cycles", cycles(g))
 
 
-class Options(argparse.Namespace):
-    """nemik-critical's parsed command line, typed so each option reads as its own type."""
+class Options:
+    """nemik-critical's command line (nemik:W1809: read with nemik.flags, not argparse)."""
 
     root: Path
     json: bool
-    repo: str | None
-    card: str | None
+    repo: str  # "" for the whole fleet
+    card: str  # "" for every card
     assume_done: list[str]
     fires: bool
+    help: bool
+    errors: list[str]
+
+    def __init__(self, words: list[str], root: Path) -> None:
+        """Read the options out of the words after the program name.
+
+        Args:
+            words: the command line.
+            root: the folder --root names when it is not given.
+
+        """
+        flags = parse_flags(spread(words, ASSUME_DONE), VALUED, [*SWITCHES, "--help"])
+        self.help = flags.has("--help") or "-h" in flags.rest
+        self.errors = list(flags.errors)
+        self.errors.extend(f"unrecognized arguments: {word}" for word in flags.rest)
+        self.root = Path(flags.first("--root", str(root)))
+        self.json = flags.has("--json")
+        self.repo = flags.first("--repo", "")
+        self.card = flags.first("--card", "")
+        self.assume_done = flags.every(ASSUME_DONE)
+        self.fires = flags.has("--fires")
 
 
 def parse_args(argv: list[str] | None, root: Path) -> Options:
-    """Parse nemik-critical's command line, `root` being the default of --root.
+    """Parse nemik-critical's command line, exiting 2 as argparse did when it cannot be read.
+
+    Args:
+        argv: the command line, or None for sys.argv.
+        root: the folder --root names when it is not given.
 
     Returns:
         The parsed options.
 
+    Raises:
+        SystemExit: 0, after printing the usage, for --help or -h; 2, after naming each error, when
+            the command line could not be read.
+
     """
-    ap = argparse.ArgumentParser(
-        prog="nemik-critical",
-        description="nemik-critical: the longest chain of open work, and what has slack.",
-    )
-    ap.add_argument("--root", type=Path, default=root, help="~/github")
-    ap.add_argument("--json", action="store_true")
-    ap.add_argument("--repo", help="the longest chain within this repo only (W333)")
-    ap.add_argument(
-        "--card", help="the longest chain through this card's cone, <repo>:W<n>"
-    )
-    ap.add_argument(
-        "--assume-done",
-        nargs="+",
-        metavar="REPO:W<n>",
-        default=list[str](),
-        help="what-if: the path and slack as if these cards were closed, against today's (W351)",
-    )
-    ap.add_argument(
-        "--fires",
-        action="store_true",
-        help="each open interrupt card that holds up planned (tick-minted) work, and how much "
-        "longer the critical path is while it stays open (W347)",
-    )
-    return ap.parse_args(argv, namespace=Options())
+    options = Options(command_line() if argv is None else argv, root)
+    if options.help:
+        say(USAGE)
+        raise SystemExit(0)
+    if options.errors:
+        warn(USAGE)
+        warn("nemik-critical: error: " + "; ".join(options.errors))
+        raise SystemExit(BAD_USAGE)
+    return options
 
 
 def _scope(g: Graph, args: Options) -> set[str] | None:

@@ -22,8 +22,8 @@ from datetime import datetime
 from mikemol.procrun.proc import capture_bytes
 
 from nemik._typing import TYPE_CHECKING
-from nemik.adapter import NEMIK, OSLC_CM
 from nemik.blocks import ref
+from nemik.index import NEMIK, OSLC_CM
 from nemik.landpace import CITES, LOG_FORMAT, Cited, NoPace, epochs_in, land_pace
 
 if TYPE_CHECKING:

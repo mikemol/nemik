@@ -12575,3 +12575,63 @@
 2026-12-27T23:50:07Z  interrupt W3253 minted    -         "codon-runs.json falls 64 to 54: six except clauses that name a tuple are split in endpointurl, pacecli and roundcli"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=github:W510
 2026-12-27T23:50:15Z  interrupt W3254 minted    -         "Modules that compile under Codon may still answer wrongly: an or of two lists or texts is a bool there, and in CPython one of the two values"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=github:W510
 2026-12-27T23:50:43Z  status W3253 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T23:58:27Z  status W2215 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T23:58:27Z  status W2355 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T23:58:27Z  status W2656 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T23:58:29Z  status W2356 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T23:58:29Z  status W2657 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T23:58:30Z  status W2384 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T23:58:32Z  status W1257 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T23:58:32Z  status W2236 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T23:58:32Z  status W2358 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T23:58:32Z  status W2690 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T23:58:32Z  status W2701 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T23:58:32Z  status W2714 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T23:58:32Z  status W2720 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T23:58:32Z  status W3244 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T23:58:32Z  status W3253 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T23:58:33Z  status W3243 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T23:58:35Z  status W3249 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T23:59:10Z  status W3253 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-27T23:59:24Z  interrupt W3255 minted    -         "nemik's dev group installs mikemol-pycodemod, so that mtools' except-split runs here and no second one is written"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=github:W510
+2026-12-28T00:04:02Z  interrupt W3256 minted    -         "nemik-check says UNKNOWN, and not a Violation, of a reference into a workstream whose queue it did not read"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=github:W510
+2026-12-28T00:04:06Z  interrupt W3257 minted    -         "nemik repins mtools' hooks past mtools:W4609, so the host session's nemik-check hook reads the fleet and not a root one level too high"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=github:W510
+2026-12-28T00:18:31Z  interrupt W3258 minted    -         "nemik's nemik-check hook finds its fence, so that two sessions stop overwriting one stored result"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=github:W510
+2026-12-28T00:18:50Z  status W3258 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T00:19:04Z  status W3256 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T00:25:24Z  status W1257 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T00:25:32Z  interrupt W3259 minted    -         "A test refuses a union of two of nemik's classes when one sets a field that it does not declare: Codon compiles it and then dies when run"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W1257
+2026-12-28T00:45:13Z  status W1677 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T00:45:15Z  status W1680 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T00:45:17Z  status W1689 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T00:45:20Z  status W1690 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T00:45:22Z  status W1692 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T00:54:04Z  interrupt W3260 minted    -         "staticserve reads a request's path without urllib.parse: a pure split at ? and #, and a percent decoder"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W1744
+2026-12-28T00:54:08Z  interrupt W3261 minted    -         "Decide what a server is in a compiled nemik: http.server has no Codon form, and it stands in staticserve and serve"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W1744
+2026-12-28T00:54:25Z  status W1744 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T00:55:31Z  interrupt W3262 minted    -         "Run 1 checks the generated file lists as the lander does: gate_run1.sh runs tools/nemik_src.py on the ref before it starts bazel"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3256
+2026-12-28T00:57:26Z  interrupt W3263 minted    -         "codon-walls.json falls by about 28: the graph's names and addresses (NEMIK, OSLC_CM, STATE, OPERATOR, the uri functions) move from adapter to index"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W1767
+2026-12-28T00:57:29Z  interrupt W3264 minted    -         "realize reads a queue without adapter: load_state and the plain text readers of adapter stand in a module with no rdflib, hashlib or importlib"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W1767
+2026-12-28T00:57:46Z  status W1767 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T00:58:16Z  status W3263 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T01:08:30Z  interrupt W3265 minted    -         "wake no longer imports alarm: what fires and prints alarms stands above wake, so 17 modules lose the dateutil wall"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W1769
+2026-12-28T01:08:34Z  status W1769 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T01:12:04Z  status W1770 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T01:14:36Z  interrupt W3266 minted    -         "The census test compares codon-baseline.json's recorded first errors with the compiler's, as stalled's was stale for a day and nothing said so"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3263
+2026-12-28T01:14:40Z  status W3265 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T01:18:11Z  status W1776 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T03:06:34Z  status W1800 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T03:06:37Z  status W1780 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T03:06:40Z  status W1786 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T03:06:43Z  status W1791 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T03:07:37Z  status W1809 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T06:33:47Z  status W1809 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T06:45:20Z  interrupt W3267 minted    -         "Every pre-review run includes the tests that read the tree as text, derived from BUILD.bazel and the tests' own text"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3256
+2026-12-28T06:55:17Z  status W1783 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T07:43:25Z  status W1784 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T07:43:41Z  interrupt W3268 minted    -         "adapter does not ask importlib.metadata whether the install is editable: 24 modules reach that wall through it"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W1784
+2026-12-28T08:27:41Z  status W1764 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T08:28:40Z  status W1764 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T08:44:03Z  status W1802 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T08:58:53Z  interrupt W3269 minted    -         "nemik.clock: one module that writes now as a Z stamp and reads one as epoch seconds, moved out of pacecli, compiled and run under Codon"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W1834
+2026-12-28T08:59:13Z  status W1834 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465

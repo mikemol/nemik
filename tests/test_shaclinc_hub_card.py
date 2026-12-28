@@ -92,6 +92,26 @@ def test_a_card_hub_keeps_the_types_of_the_cards_it_enables() -> None:
     assert not any(m.startswith("enables names") for _, _, m in inc)
 
 
+def test_a_card_hub_keeps_the_mark_of_a_card_whose_queue_was_not_read() -> None:
+    """nemik:W3256: the mark is no type, and without it the card reads as absent again."""
+    g, sh = _fleet(), shapes()
+    hub = _umbrella(g)
+    unread = URIRef("urn:nemik:unread-peer/W7")
+    g.add((hub, NEMIK.enables, unread))
+    findings("test-hub-unread", g, sh)
+    g.add((unread, NEMIK.ofUnreadQueue, Literal("unread-peer")))
+    for state in (NEMIK.Done, NEMIK.Working):
+        kid = _kid(hub, 0)
+        g.remove((kid, OSLC_CM.state, None))
+        g.add((kid, OSLC_CM.state, state))
+        inc = sorted(findings("test-hub-unread", g, sh))
+        full = sorted(
+            (f, s, m) for f, rows in shacl_results(g, sh).items() for s, m, _ in rows
+        )
+        assert inc == full
+        assert not any(m.startswith("enables names") for _, _, m in inc)
+
+
 FOREIGN = URIRef("http://example.org/other#Workstream")
 
 

@@ -266,18 +266,20 @@ def shacl_is_the_one_validator() -> None:
 
 
 def adapter_is_the_foundation_layer() -> None:
-    """adapter.py imports exactly six leaf modules of nemik, and no module above it.
+    """adapter.py imports exactly seven modules of nemik that stand below it, and none above.
 
     nemik:W2026: read from the syntax tree, so the no-dot form (`from nemik import a, b`) is seen:
     editverbs (the verbs of a next step, re only), retroingest (a retro as triples, nemik.tomlview
     only), urnbase (the urn base), vocab (the IRI bases and status words as strings, nemik:W2526),
-    warrants (a card's warrants as triples) and witnessreads (the witness field readers). Each is
-    a leaf of the layering below adapter (acyclicity checks none imports it back); a new import
+    warrants (a card's warrants as triples), witnessreads (the witness field readers) and index
+    (the terms and addresses of the graph, over rdflib alone, nemik:W3263; it rests on the pure
+    cards and vocab). Each is below adapter (acyclicity checks none imports it back); a new import
     must be declared here. nemik._typing, the TYPE_CHECKING shim that Codon compiles (nemik:W2932),
     is not a layer and is not counted: it holds one constant and imports nothing of nemik.
     """
     base = {
         "editverbs",
+        "index",
         "retroingest",
         "urnbase",
         "vocab",

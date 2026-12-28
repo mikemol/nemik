@@ -94,6 +94,37 @@ def _split(word: str) -> tuple[str, str, bool]:
     return word, "", False
 
 
+def spread(argv: list[str], name: str) -> list[str]:
+    """Write a flag that takes several words as one flag per word, for parse_flags (nemik:W1809).
+
+    `--name a b` becomes `--name a --name b`, as argparse's `nargs="+"` reads it; the words end at
+    the next one that starts with a dash. A glued value (`--name=a`) takes that value alone. Given
+    twice, the flag keeps the words of both, where argparse kept the last's: the third deliberate
+    difference.
+
+    Args:
+        argv: The words after the program name.
+        name: The flag, spelled with its dashes.
+
+    Returns:
+        The same command line, each of the flag's words after its own flag.
+
+    """
+    out: list[str] = []
+    taking = False
+    first = False
+    for word in argv:
+        if word.startswith("-") and len(word) > 1:
+            taking = word == name
+            first = taking
+        elif taking and not first:
+            out.append(name)
+        else:
+            first = False
+        out.append(word)
+    return out
+
+
 def parse_flags(argv: list[str], valued: list[str], switches: list[str]) -> Flags:
     """Read a command line against the flags a CLI declares.
 

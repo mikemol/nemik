@@ -15,8 +15,8 @@ from __future__ import annotations
 from collections import Counter
 
 from nemik._typing import TYPE_CHECKING
-from nemik.adapter import NEMIK
 from nemik.blocks import ref
+from nemik.index import NEMIK
 from nemik.packaged import text as packaged_text
 from nemik.tomlreader import loads as loads_toml
 

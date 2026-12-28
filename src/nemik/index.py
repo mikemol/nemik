@@ -28,12 +28,12 @@ tests/test_index_retention.py pins the limit (nemik:W2995).
 
 from __future__ import annotations
 
-from rdflib import URIRef
+from rdflib import Namespace, URIRef
 from rdflib.namespace import DCTERMS
 
 from nemik._typing import TYPE_CHECKING
 from nemik.cards import Card
-from nemik.vocab import BASE, NEMIK_BASE, OSLC_CM_BASE
+from nemik.vocab import BASE, NEMIK_BASE, OSLC_BASE, OSLC_CM_BASE
 
 if TYPE_CHECKING:
     from rdflib import Graph
@@ -41,6 +41,50 @@ if TYPE_CHECKING:
 
     from nemik.blocks import AskRow
     from nemik.score import Weights
+
+
+class _Terms(Namespace):
+    """A Namespace that keeps each term once made (nemik:W411).
+
+    rdflib builds a fresh URIRef on every `NEMIK.x`; the hot loops asked 1.48 M times in one rebuild
+    (5.2 s of 36). The term lands in the instance dict, so the next lookup never reaches
+    __getattr__.
+    """
+
+    def __getattr__(self, name: str) -> URIRef:
+        term = super().__getattr__(name)
+        setattr(self, name, term)
+        return term
+
+
+# nemik:W3263: the terms and addresses that a reader of the graph names. They stand here and not in
+# nemik.adapter, whose hashlib, importlib.metadata and mikemol.pathsforward every module that took
+# only these from it had to load. This module needs rdflib alone. The adapter offers them still.
+OSLC_CM = _Terms(OSLC_CM_BASE)
+OSLC = _Terms(OSLC_BASE)
+NEMIK = _Terms(NEMIK_BASE)
+OPERATOR = URIRef(f"{BASE}operator")
+
+
+def workstream_uri(repo: str) -> URIRef:
+    """Name a repo's workstream.
+
+    Returns:
+        The workstream's IRI.
+
+    """
+    return URIRef(f"{BASE}{repo}")
+
+
+def waypoint_uri(repo: str, symbol: str) -> URIRef:
+    """Name a card.
+
+    Returns:
+        The card's IRI under its repo's workstream.
+
+    """
+    return URIRef(f"{BASE}{repo}/{symbol}")
+
 
 STATE = URIRef(OSLC_CM_BASE + "state")
 ENABLES = URIRef(NEMIK_BASE + "enables")

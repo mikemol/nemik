@@ -18,10 +18,17 @@ from typing import NamedTuple
 from rdflib.namespace import PROV
 
 from nemik._typing import TYPE_CHECKING
-from nemik.adapter import NEMIK, OSLC_CM
 from nemik.exact import Rat, read
 from nemik.flow import Flow, solve
-from nemik.index import downstream_weight, open_card, ref_of, repo_of, successors
+from nemik.index import (
+    NEMIK,
+    OSLC_CM,
+    downstream_weight,
+    open_card,
+    ref_of,
+    repo_of,
+    successors,
+)
 from nemik.packaged import files
 from nemik.score import Weights, load_weights
 from nemik.tomlreader import loads as loads_toml

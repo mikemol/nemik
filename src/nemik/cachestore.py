@@ -21,9 +21,9 @@ import hashlib
 import json
 import os
 import time
-from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
+import rdflib
 from rdflib.term import Node
 from rdflib.util import from_n3
 
@@ -31,6 +31,8 @@ from nemik import flow, shaclinc
 from nemik.exact import Rat
 from nemik.packaged import files
 
+# nemik:W1784: each engine says its own version, so nothing here asks importlib.metadata
+ENGINES = [shaclinc.VALIDATOR, ("rdflib", rdflib.__version__)]
 FORMAT = 3  # nemik:W2357: each result carries its source shape
 NAME = "build-caches.json"
 WATCHED = (
@@ -61,11 +63,8 @@ def stamp() -> str:
     digest = hashlib.sha256(f"format {FORMAT}".encode())
     for name in WATCHED:
         digest.update(files("nemik").joinpath(name).read_bytes())
-    for dist in ("pyshacl", "rdflib"):
-        try:
-            digest.update(f"{dist} {version(dist)}".encode())
-        except PackageNotFoundError:
-            digest.update(f"{dist} none".encode())
+    for name, version in ENGINES:
+        digest.update(f"{name} {version}".encode())
     return digest.hexdigest()
 
 
