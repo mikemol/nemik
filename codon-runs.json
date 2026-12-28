@@ -9,9 +9,6 @@
   "load": "'JSON' does not match expected type 'object'",
   "parallel": "'strict' is an invalid keyword argument for zip()"
  },
- "endpointurl": {
-  "base_url": "expected type expression"
- },
  "events": {
   "lines": "'JSON' does not match expected type 'object'"
  },
@@ -52,14 +49,6 @@
   "load": "'object' does not match expected type 'JSON'",
   "parse": "'object' does not match expected type 'JSON'"
  },
- "pacecli": {
-  "behind_files": "expected type expression",
-  "newest_landing": "expected type expression",
-  "pace_exit": "expected type expression",
-  "pace_gap": "expected type expression",
-  "pace_process": "expected type expression",
-  "show_pace": "expected type expression"
- },
  "pending": {
   "closed_since": "'JSON' does not match expected type 'object'"
  },
@@ -74,10 +63,6 @@
  },
  "rewakeage": {
   "parse": "'datetime' object has no attribute 'tzinfo'"
- },
- "roundcli": {
-  "round_lines": "expected type expression",
-  "sizes_of": "expected type expression"
  },
  "rounddigest": {
   "card_lines": "'JSON' does not match expected type 'object'",
@@ -95,9 +80,6 @@
  },
  "tracker": {
   "row_of": "'List[str]' does not match expected type 'str'"
- },
- "waitlog": {
-  "logs_url": "expected type expression"
  },
  "waypoint": {
   "waypoints_of": "'List[Waypoint]' does not match expected type 'List[TreeWaypoint[int,Tree]]'"

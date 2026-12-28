@@ -147,7 +147,9 @@ def sizes_of(repo: str, landings: Path) -> list[int]:
         return []
     try:
         _, rows = read_document(landings.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
+    except OSError:
+        return []
+    except ValueError:
         return []
     mine = [str(row.gate_s) for row in rows if row.repo == repo]
     return stack_sizes(mine)[-RECENT:]

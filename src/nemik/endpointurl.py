@@ -60,7 +60,9 @@ def base_url(name: str, environ: dict[str, str]) -> str:
         return ""
     try:
         doc = fields(Path(path).read_text(encoding="utf-8"))
-    except (OSError, ValueError):
+    except OSError:
+        return ""
+    except ValueError:
         return ""
     items = doc.get(name, [])
     if len(items) != 1:

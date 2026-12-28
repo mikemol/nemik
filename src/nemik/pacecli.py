@@ -117,7 +117,9 @@ def newest_landing(repo_dir: Path) -> int:
     words = lines[-1].split("\t")[0].split()
     try:
         return int(words[-2])
-    except (IndexError, ValueError):
+    except IndexError:
+        return 0
+    except ValueError:
         return 0
 
 
@@ -210,7 +212,9 @@ def behind_files(repo: str) -> list[str]:
     """
     try:
         _, _, rows = read_pace((EXPORT_TREE / PACE_FILE).read_text(encoding="utf-8"))
-    except (OSError, ValueError):
+    except OSError:
+        return []
+    except ValueError:
         return []
     return [
         f"file:{ratchet}"
@@ -229,10 +233,13 @@ def pace_gap(path: Path) -> str:
         "" when the file reads and no row is unknown; else what cannot be judged.
 
     """
+    unread = f"the pace file {path} could not be read: no ratchet impasse is judged"
     try:
         _, _, rows = read_pace(path.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return f"the pace file {path} could not be read: no ratchet impasse is judged"
+    except OSError:
+        return unread
+    except ValueError:
+        return unread
     unknown = [
         f"{repo} {ratchet}" for repo, ratchet, state, _, _ in rows if state == UNKNOWN
     ]
@@ -327,15 +334,21 @@ def show_pace(root: Path, landed: int = 0, repo: str = "") -> int:
         lines = pace_lines(text)
         slow = horizon_lines(text)
         as_of = read_pace(text)[0]
-    except (OSError, ValueError) as e:
+    except OSError as e:
         sys.stdout.write(f"pace unreadable: {e}\n")
         return UNREADABLE_EXIT
-    shown = (lines or ["no ratchet is behind"]) + slow
+    except ValueError as e:
+        sys.stdout.write(f"pace unreadable: {e}\n")
+        return UNREADABLE_EXIT
+    # not `(lines or [...]) + slow`: the pinned Codon cannot type it when a branch binds it again
+    shown = lines + slow
+    if not lines:
+        shown.insert(0, "no ratchet is behind")
     if landed:
         pending = epoch_of(as_of) < landed
         head = f"pace of {as_of}; newest landing of {repo} {iso_of(landed)}"
-        shown = [head + (": PENDING" if pending else ": current"), *shown]
         if pending:
-            shown = [shown[0], *[_marked(line, repo) for line in shown[1:]]]
+            shown = [_marked(line, repo) for line in shown]
+        shown.insert(0, head + (": PENDING" if pending else ": current"))
     sys.stdout.write("\n".join(shown) + "\n")
     return BEHIND_EXIT if lines else 0
