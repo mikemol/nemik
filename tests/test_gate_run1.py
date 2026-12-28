@@ -59,6 +59,8 @@ class Fleet:
         self.repo = tmp / "repo"
         self.gate = tmp / "gate"
         self.calls = tmp / "calls"
+        self.only = ""  # what ONLY says
+        self.labels = ["//:more"]
         self.repo.mkdir()
         _git(self.repo, "init", "-q", "-b", "main")
         (self.repo / ".gitignore").write_text("/bazel-bin\n", encoding="utf-8")
@@ -114,8 +116,8 @@ class Fleet:
         told = {"QUERY": str(query), "TEST": str(test), "SOLVE": str(solve)}
         where = {"GATE_WT": str(self.gate), "GATE_PIN": str(self.tmp / "pin")}
         env = {**os.environ, **told, **where, "VERDICT": verdict}
-        env["CALLS"] = str(self.calls)
-        argv = ["bash", str(SCRIPT), self.target, str(self.tmp / "log"), "//:more"]
+        env |= {"CALLS": str(self.calls), "ONLY": self.only}
+        argv = ["bash", str(SCRIPT), self.target, str(self.tmp / "log"), *self.labels]
         done = capture(argv, cwd=self.repo, env=env)
         last = done.stdout.splitlines()[-1].removeprefix("gate_run1: ")
         return done.returncode, last.partition(" (")[0]
@@ -184,10 +186,39 @@ def test_the_tests_and_their_choice_are_the_commit_s(tmp_path: Path) -> None:
     assert [seen, seen_again] == ["the commit's"] * 2
 
 
+def test_the_named_targets_run_alone_and_give_no_verdict(tmp_path: Path) -> None:
+    """nemik:W3276: no choice of tests, no suite, and neither the inputs nor the image is judged."""
+    fleet = Fleet(tmp_path)
+    fleet.only = "1"
+    fleet.labels = ["//:one", "//:two"]
+    said = "BAZEL rc=0 for the named targets ALONE, no verdict on the commit"
+    assert fleet.run(verdict="", solve=1) == (0, said)
+    query, seen, test, _ = fleet.asked()
+    assert "set(//:one //:two)" in query
+    assert " //:one //:two --keep_going" in test
+    assert "//:pre_gate" not in test
+    assert "//:test_one" not in test
+    assert seen == "the commit's"
+    assert fleet.run(test=3) == (3, "BAZEL rc=3")
+
+
+def test_the_named_mode_without_a_name_is_refused(tmp_path: Path) -> None:
+    """An empty list would be a pass of nothing."""
+    fleet = Fleet(tmp_path)
+    fleet.only, fleet.labels = "1", []
+    status, last = fleet.run()
+    assert (status, last.partition(" ")[0]) == (NO_TARGETS, "NO-TARGETS")
+    assert fleet.asked() == []
+
+
+@pytest.mark.parametrize("only", ["", "1"])
 @pytest.mark.parametrize("status", [0, 3])
-def test_the_worktree_goes_back_to_where_it_was(tmp_path: Path, status: int) -> None:
+def test_the_worktree_goes_back_to_where_it_was(
+    tmp_path: Path, status: int, only: str
+) -> None:
     """That is the first commit here, and neither the checkout's HEAD nor the commit judged."""
     fleet = Fleet(tmp_path)
+    fleet.only = only
     fleet.run(test=status)
     assert _git(fleet.gate, "rev-parse", "HEAD") == fleet.first
     assert not _git(fleet.gate, "status", "--porcelain", "--untracked-files=no")

@@ -5,6 +5,8 @@
 #
 #   tools/gate_run1.sh COMMIT LOG [LABEL..]    LABEL is one more bazel target, such as //:precommit for them all
 #   DRY=1 tools/gate_run1.sh COMMIT LOG        print the targets and run nothing
+#   ONLY=1 tools/gate_run1.sh COMMIT LOG LABEL..   run these targets alone (nemik:W3276), to ask one cheap question
+#                                              before a whole run. It is NO VERDICT on the commit, and says so
 #
 # THE STATUS IS BAZEL'S WHEN BAZEL RAN THE TESTS. The copy of this that lived in a session's scratch folder ended
 # with 0 on a red run (2026-12-26, bazel exit 3), as its last line was an echo. What this script finds by itself
@@ -36,11 +38,17 @@ shift 2
 for tool in python3 mikemol-bazel-admit; do
     [ -x "$pin/$tool" ] || verdict 75 "CANNOT-RUN $pin/$tool is missing"
 done
-targets=(//:pre_gate //:gate_verdict_named_inputs "$@")
-
-chooser="$log.affected_tests.py"
-git -C "$root" show "$commit:tools/affected_tests.py" >"$chooser" || verdict 72 "NO-TARGETS the commit has no tools/affected_tests.py"
-picked="$("$pin/python3" "$chooser" --root "$root" "$base" "$commit")" || verdict 72 "NO-TARGETS no list of the affected tests"
+only="${ONLY:-}"
+picked=""
+if [ "$only" = 1 ]; then
+    [ "$#" -ge 1 ] || verdict 72 "NO-TARGETS ONLY=1 needs a LABEL"
+    targets=("$@")
+else
+    targets=(//:pre_gate //:gate_verdict_named_inputs "$@")
+    chooser="$log.affected_tests.py"
+    git -C "$root" show "$commit:tools/affected_tests.py" >"$chooser" || verdict 72 "NO-TARGETS the commit has no tools/affected_tests.py"
+    picked="$("$pin/python3" "$chooser" --root "$root" "$base" "$commit")" || verdict 72 "NO-TARGETS no list of the affected tests"
+fi
 while IFS=$'\t' read -r name _; do
     case "$name" in
     "") ;;
@@ -82,6 +90,7 @@ bazel_rc=0
 "$pin/mikemol-bazel-admit" -- /usr/bin/bazel test "--inject_repository=gate_facts=$wt/.gate-facts" "${targets[@]}" --keep_going --noshow_progress >"$log" 2>&1 9>&- || bazel_rc=$?
 grep -E "tests? pass|fails? locally|FAILED|TIMEOUT|Streaming" "$log" | sort -u
 [ "$bazel_rc" -eq 0 ] || verdict "$bazel_rc" "BAZEL rc=$bazel_rc"
+[ "$only" != 1 ] || verdict 0 "BAZEL rc=0 for the named targets ALONE, no verdict on the commit"
 
 # This action ends with 0 whatever it finds; what it found is in its file
 "$pin/python3" -c 'import json, sys; sys.exit(json.load(open(sys.argv[1], encoding="utf-8"))["state"] != "ok")' "$wt/bazel-bin/gate_verdicts/named_inputs.json" ||
