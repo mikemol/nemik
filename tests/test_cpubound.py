@@ -151,13 +151,24 @@ def test_each_test_of_a_long_session_has_its_own_budget(tmp_path: Path) -> None:
     assert "CpuBudgetError: the test spent its CPU budget (2 CPU seconds)" in out
 
 
+def children_cpu() -> float:
+    """Read the CPU seconds of the finished children, as RLIMIT_CPU counts them.
+
+    Returns:
+        User and system seconds: a third of what the swallowing test spends is system time.
+
+    """
+    used = resource.getrusage(resource.RUSAGE_CHILDREN)
+    return used.ru_utime + used.ru_stime
+
+
 def test_a_test_that_swallows_its_stop_ends_near_its_sessions_size(
     tmp_path: Path,
 ) -> None:
     """The kernel ends the process: the hard limit follows the size, not the longest session."""
-    before = resource.getrusage(resource.RUSAGE_CHILDREN).ru_utime
+    before = children_cpu()
     code, out = suite(tmp_path, SWALLOWS, "small")
-    spent = resource.getrusage(resource.RUSAGE_CHILDREN).ru_utime - before
+    spent = children_cpu() - before
     assert code == -signal.SIGKILL, out
     assert SMALL < spent < SMALL + KILL_AFTER + START_UP
 
