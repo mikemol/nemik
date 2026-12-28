@@ -21,7 +21,6 @@ from __future__ import annotations
 import json
 import sys
 import time
-from importlib.metadata import PackageNotFoundError, distribution
 from pathlib import Path
 
 from nemik._typing import TYPE_CHECKING
@@ -96,6 +95,7 @@ RETIRED_SELECTOR = '{__name__="mikemol.ratchet.retired"}'
 UNKNOWN_BUILD = "unknown"
 SHA_LENGTH = 40
 HEX_DIGITS = frozenset("0123456789abcdef")
+SITE = Path(__file__).parent.parent  # what holds this package: site-packages, or src
 
 
 def _quoted(text: str) -> str:
@@ -108,20 +108,31 @@ def _quoted(text: str) -> str:
     return json.dumps(text)
 
 
-def build_sha() -> str:
+def build_sha(site: Path = SITE) -> str:
     """Read the commit the installed nemik was built from (nemik:W1197).
 
     The install's direct_url.json (PEP 610) records it under vcs_info for a git install; an
-    editable or a directory install records none, and nothing is guessed.
+    editable or a directory install records none, and nothing is guessed. The file is read by its
+    path, beside the package, and not by importlib.metadata, which Codon lacks (nemik:W1835). So a
+    tree that runs before an install of nemik on sys.path no longer takes that install's commit.
+
+    Args:
+        site: The directory that holds the nemik package.
 
     Returns:
         The 40-hex lower-case commit sha, or UNKNOWN_BUILD when the install records none.
 
     """
+    found = list(site.glob("nemik-*.dist-info"))
+    # none, or the remains of another install, where which one is ours would be a guess
+    if len(found) != 1:
+        return UNKNOWN_BUILD
     try:
-        text = distribution("nemik").read_text("direct_url.json")
-        loaded: object = json.loads(text or "")
-    except (PackageNotFoundError, ValueError):
+        text = (found[0] / "direct_url.json").read_text(encoding="utf-8")
+        loaded: object = json.loads(text)
+    except OSError:
+        return UNKNOWN_BUILD
+    except ValueError:
         return UNKNOWN_BUILD
     info = loaded.get("vcs_info") if isinstance(loaded, dict) else None
     commit = info.get("commit_id") if isinstance(info, dict) else None

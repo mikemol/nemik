@@ -121,7 +121,6 @@
  },
  "hostroot_cli": {
   "http.client": "reached",
-  "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
   "urllib.parse": "reached"
  },

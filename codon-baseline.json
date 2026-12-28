@@ -57,7 +57,7 @@
  },
  "hostroot_cli": {
   "as_written": "no module named '__future__'",
-  "stripped": "no module named 'importlib.metadata'"
+  "stripped": "no module named 'http.client'"
  },
  "idle": {
   "as_written": "no module named '__future__'",
