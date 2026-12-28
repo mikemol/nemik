@@ -462,29 +462,28 @@ def _worth_parsing(path: Path) -> bool:
     being read. A 193 MB file kept the pod's builder OOM-killed on every start, because the stamp
     was only compared after the whole file was parsed.
 
+    save writes the stamp first, always. So a file with another head (a byte-order mark, a space,
+    another key first) is not this code's, and is a cold start too, however small (nemik:W2083).
+
     Returns:
-        False for a file that is too large or carries another stamp; True otherwise, including a
-        file whose head has no stamp, which the full parse then judges.
+        True for a file of at most MAX_BYTES that begins with this code's stamp, else False.
 
     """
     if path.stat().st_size > MAX_BYTES:
         return False
     with path.open("rb") as handle:
         head = handle.read(len(STAMP_HEAD) + STAMP_LEN)
-    if not head.startswith(STAMP_HEAD):
-        return True
-    return head[len(STAMP_HEAD) :].decode("ascii", "replace") == stamp()
+    return head == STAMP_HEAD + stamp().encode("ascii")
 
 
 def load(directory: Path, name: str = NAME) -> bool:
     """Restore both caches from `directory`; False (a cold start) for anything not this code's.
 
     A file of this build's stamp whose shape is wrong (a value of another type, an array of
-    another length, an unknown tag) is a cold start. Two malformed values are NOT. A Fraction
-    with a zero denominator raises ZeroDivisionError, which needs a matching stamp because the
-    decode raises it. A very deep nesting raises RecursionError from json.loads, which runs before
-    the stamp is compared, so it needs no stamp: any file under MAX_BYTES whose head is not the
-    stamp head reaches it. Neither is caught here or by the callers (check.py and vtodo.py through
+    another length, an unknown tag) is a cold start. Two malformed values are NOT: a Fraction with
+    a zero denominator raises ZeroDivisionError from the decode, and a very deep nesting raises
+    RecursionError from json.loads. Both need a file that begins with this build's stamp
+    (nemik:W2083). Neither is caught here or by the callers (check.py and vtodo.py through
     restore_user, serve.py through load), so a build can die at start (nemik:W3034).
 
     Returns:

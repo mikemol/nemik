@@ -27,6 +27,7 @@ ONE_SOLVE = 1
 TWO_SOLVES = 2
 PAST_THE_LIMIT = 14620  # bits, about 4400 decimal digits, over CPython's default 4300
 WIDE_BITS = 14300  # 4300 decimal digits are about 14285 bits
+DEEP = 200_000  # lists, one in the next
 
 
 def _refuse_to_parse(directory: Path, name: str) -> dict[str, object]:
@@ -58,6 +59,32 @@ def test_a_file_with_another_stamp_is_a_cold_start_and_is_not_parsed(
     monkeypatch.setattr(cachestore, "_blob", _refuse_to_parse)
     body = {"stamp": OTHER_STAMP, "shaclinc": {}, "flow": ["D", []], "terms": []}
     (tmp_path / cachestore.NAME).write_text(json.dumps(body, separators=(",", ":")))
+    assert not cachestore.load(tmp_path)
+
+
+@pytest.mark.parametrize("before", [b"\xef\xbb\xbf", b" ", b"\n"])
+def test_a_good_cache_after_other_bytes_is_not_parsed(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, before: bytes
+) -> None:
+    """nemik:W2083: JSON's reader takes each of them, and save writes none of them."""
+    flow.reset_solves()
+    cachestore.save(tmp_path)
+    saved = tmp_path / cachestore.NAME
+    saved.write_bytes(before + saved.read_bytes())
+    monkeypatch.setattr(cachestore, "_blob", _refuse_to_parse)
+    assert not cachestore.load(tmp_path)
+
+
+def test_a_file_whose_stamp_is_not_first_is_not_parsed(tmp_path: Path) -> None:
+    """nemik:W2083: the right stamp stands second, after a nesting too deep for the JSON reader.
+
+    That raised RecursionError out of load, which its callers do not catch.
+    """
+    deep = "[" * DEEP + "]" * DEEP
+    text = f'{{"deep":{deep},"stamp":"{cachestore.stamp()}"}}'
+    with pytest.raises(RecursionError):
+        json.loads(text)
+    (tmp_path / cachestore.NAME).write_text(text, encoding="utf-8")
     assert not cachestore.load(tmp_path)
 
 

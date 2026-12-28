@@ -99,10 +99,16 @@ WRONG: dict[str, dict[str, object]] = {
 
 
 def _write(directory: Path, **parts: object) -> None:
-    """Write a cache file with this build's stamp, the stamp first, the parts as given."""
+    """Write a cache file with this build's stamp, the stamp first, the parts as given.
+
+    With no spaces, as save writes it: a file with another head is refused before its shape is read
+    (nemik:W2083), and each wrong shape would pass for that reason.
+    """
     blob: dict[str, object] = {"stamp": cachestore.stamp()}
     blob.update(parts)
-    (directory / cachestore.NAME).write_text(json.dumps(blob))
+    text = json.dumps(blob, separators=(",", ":"))
+    assert text.encode().startswith(cachestore.STAMP_HEAD)
+    (directory / cachestore.NAME).write_text(text)
 
 
 def _whole(**over: object) -> dict[str, object]:
@@ -169,8 +175,13 @@ def test_a_zero_denominator_fraction_raises_from_a_stamped_file(tmp_path: Path) 
         cachestore.load(tmp_path)
 
 
-def test_a_deeply_nested_file_with_no_stamp_raises_from_load(tmp_path: Path) -> None:
-    """Known hole (nemik:W3034): json.loads runs before the stamp is compared."""
-    (tmp_path / cachestore.NAME).write_text("[" * DEPTH)
+def test_a_deeply_nested_file_raises_from_load_when_it_is_stamped(
+    tmp_path: Path,
+) -> None:
+    """Known hole (nemik:W3034), for a stamped file alone: any other is not parsed (W2083)."""
+    held = tmp_path / cachestore.NAME
+    held.write_text("[" * DEPTH)
+    assert cachestore.load(tmp_path) is False
+    held.write_text(f'{{"stamp":"{cachestore.stamp()}","terms":' + "[" * DEPTH)
     with pytest.raises(RecursionError):
         cachestore.load(tmp_path)
