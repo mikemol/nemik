@@ -12732,3 +12732,26 @@
 2026-12-28T12:58:25Z  status W3271 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
 2026-12-28T13:16:12Z  status W2862 blocked>done writer    "blocked -> done"
 2026-12-28T13:35:23Z  status W3271 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T13:41:03Z  status W2089 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T13:42:53Z  status W1835 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T13:42:53Z  status W2083 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T13:42:53Z  status W2089 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T13:42:53Z  status W3271 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T13:42:54Z  status W1769 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T13:42:54Z  status W1833 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T13:42:54Z  status W3225 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T13:42:54Z  status W3265 blocked>done writer    "blocked -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T13:42:54Z  status W3272 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T13:42:56Z  status W3225 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T13:42:56Z  status W3276 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T13:42:58Z  status W1833 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T13:46:40Z  status W3276 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T13:46:43Z  status W1835 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T13:46:47Z  status W2083 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T13:46:51Z  status W2089 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T14:04:23Z  status W3276 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T14:08:02Z  status W3267 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T14:28:09Z  interrupt W3277 minted    -         "A review send carries each test that affected_tests names for the stack, with its result, and is refused without that list"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=github:W520
+2026-12-28T14:28:13Z  status W3276 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T14:29:29Z  status W3276 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T14:32:43Z  interrupt W3278 minted    -         "Retro: off-round stack W1835, W2083, W2089 left the published round"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W1835

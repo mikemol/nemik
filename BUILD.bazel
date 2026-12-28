@@ -145,15 +145,15 @@ TARGETS = [(src, "") for src in glob(["tests/test_*.py"]) if src != "tests/test_
             # (minus what every test already has, and tests/fixtures, a package of its own)
             + ([f for f in TESTS_PY if f not in (src, "tests/installed.py", "tests/webpage.py", "tests/pagetext.py", "tests/conftest.py") and not f.startswith("tests/fixtures/")] if src == "tests/test_no_plain_threading_server.py" else [])
             # nemik:W543: the mypy ratchet measures every Python file of the four trees against its baseline
-            + (["mypy-baseline.json"] + glob(["src/**/*.py", "tests/*.py", "tools/*.py", "checks/*.py"], exclude = [src, "tests/installed.py", "tests/webpage.py", "tests/pagetext.py", "tests/conftest.py", "tools/cpuline.py", "tools/nemik_client.py", "checks/claims.py"], allow_empty = True) if src == "tests/test_mypy_ratchet.py" else [])
+            + (["mypy-baseline.json"] + NEMIK_PY + glob(["tests/*.py", "tools/*.py", "checks/*.py"], exclude = [src, "tests/installed.py", "tests/webpage.py", "tests/pagetext.py", "tests/conftest.py", "tools/cpuline.py", "tools/nemik_client.py", "checks/claims.py"], allow_empty = True) if src == "tests/test_mypy_ratchet.py" else [])
             # nemik:W566: the Codon pin test runs the staged compiler
             + (["@codon//:files", "@codon//:bin/codon"] if src == "tests/test_codon_pin.py" else [])
             # nemik:W566: the Codon census compiles every module of the package with the pinned compiler
-            + (["@codon//:files", "@codon//:bin/codon", "tools/codon_census.py", "tools/core_smoke.py", "codon-baseline.json"] + glob(["src/nemik/*.py", "src/nemik/*.codon", "src/nemik/core/*.py"]) if src == "tests/test_codon_census.py" else [])
+            + (["@codon//:files", "@codon//:bin/codon", "tools/codon_census.py", "tools/core_smoke.py", "codon-baseline.json", "src/nemik/num.codon"] + NEMIK_PY if src == "tests/test_codon_census.py" else [])
             # nemik:W2804: a Codon build of the flow solve is run against CPython's on problems each makes
-            + (["@codon//:files", "@codon//:bin/codon", "tools/codon_census.py", "tools/flow_replay.py", "tools/flow_smoke.py"] + glob(["src/nemik/*.py", "src/nemik/*.codon", "src/nemik/core/*.py"]) if src == "tests/test_flow_codon.py" else [])
+            + (["@codon//:files", "@codon//:bin/codon", "tools/codon_census.py", "tools/flow_replay.py", "tools/flow_smoke.py", "src/nemik/num.codon"] + NEMIK_PY if src == "tests/test_flow_codon.py" else [])
             # nemik:W2803: the Codon bigint is run against CPython's int on numbers each builds
-            + (["@codon//:files", "@codon//:bin/codon", "tools/codon_census.py", "tools/num_smoke.py"] + glob(["src/nemik/*.py", "src/nemik/*.codon", "src/nemik/core/*.py"]) if src == "tests/test_num.py" else [])
+            + (["@codon//:files", "@codon//:bin/codon", "tools/codon_census.py", "tools/num_smoke.py", "src/nemik/num.codon"] + NEMIK_PY if src == "tests/test_num.py" else [])
             # nemik:W2077: the wall incidence is measured over every module, against the recorded files
             + (["tools/codon_walls.py", "codon-walls.json", "codon-wall-table.json", "ratchets.json"] + NEMIK_PY if src == "tests/test_codon_wall_incidence.py" else [])
             # nemik:W2125: the per-file ignore pin reads the house lint config
@@ -190,7 +190,9 @@ TARGETS = [(src, "") for src in glob(["tests/test_*.py"]) if src != "tests/test_
             + ([".githooks/pre-commit", "tools/gate_staged.sh"] if src == "tests/test_precommit_gate.py" else [])
             # nemik:W589: the replica script's buildctl command line is held to the Containerfile's stage
             # nemik:W529: the vocabulary test reads every module for the NEMIK terms it uses
-            + (glob(["src/nemik/*.py"]) if src == "tests/test_vocabulary_declared.py" else [])
+            + (NEMIK_PY if src == "tests/test_vocabulary_declared.py" else [])
+            # nemik:W2089: the parity test reads the routes that serve.py answers
+            + (["src/nemik/serve.py"] if src == "tests/test_parity.py" else [])
             # nemik:W593: the flow cases as corpus data, read by the one test that checks them
             + (["tests/flow_cases.py"] if src == "tests/test_flow_corpus.py" else [])
             # nemik:W529: the umbrella-block test reads the shape's findings through a shared helper
@@ -220,7 +222,7 @@ TARGETS = [(src, "") for src in glob(["tests/test_*.py"]) if src != "tests/test_
             + (["//tests/fixtures/apischema:apischema-errors.json", "//tests/fixtures/apischema:apischema-manifest.json"] if src == "tests/test_schemagen_errors.py" else [])
             # nemik:W2052: the registry's modules are read from the declared source, not through a resolved path
             # nemik:W2880: with the manifest apischema reads, or CPython cannot answer the calls Codon is known to fail
-            + (["//tests/fixtures/apischema:codon-calls.txt", "src/nemik/data/field-manifest.json"] + glob(["src/nemik/*.py", "src/nemik/*.codon"]) if src == "tests/test_codon_calls.py" else [])
+            + (["//tests/fixtures/apischema:codon-calls.txt", "src/nemik/data/field-manifest.json", "src/nemik/num.codon"] + NEMIK_PY if src == "tests/test_codon_calls.py" else [])
             + (["tools/codon_call.py", "tools/codon_census.py"] if src in ("tests/test_codon_call.py", "tests/test_codon_calls.py") else [])
             + (["tools/hookcheck.py"] if src == "tests/test_hookcheck.py" else [])
             + (["@codon//:files", "@codon//:bin/codon"] if src == "tests/test_codon_calls.py" else [])
@@ -238,10 +240,10 @@ TARGETS = [(src, "") for src in glob(["tests/test_*.py"]) if src != "tests/test_
             # nemik:W3228: the choice to keep or shut down the worktree's bazel server
             + (["tools/own_server.py"] if src == "tests/test_own_server.py" else [])
             + (["tools/image_solve.sh", "tools/gate_staged.sh"] if src == "tests/test_image_solve.py" else [])
-            + (glob(["src/nemik/*.py"]) if src == "tests/test_import_closure.py" else [])
+            + (NEMIK_PY if src == "tests/test_import_closure.py" else [])
             # nemik:W522: the ruff ratchet measures every Python file of the four trees against its baseline
             # nemik:W536: the shared ratchet runs ruff and mypy both, so this target also carries mypy's inputs
-            + (["ruff-house.toml", "ruff-baseline.json", "mypy-house.ini", "mypy-baseline.json"] + glob(["src/**/*.py", "tests/*.py", "tools/*.py", "checks/*.py", "stubs/**"], exclude = [src, "tests/installed.py", "tests/webpage.py", "tests/pagetext.py", "tests/conftest.py", "tools/cpuline.py", "tools/nemik_client.py", "checks/claims.py"], allow_empty = True) if src == "tests/test_ruff_ratchet.py" else [])
+            + (["ruff-house.toml", "ruff-baseline.json", "mypy-house.ini", "mypy-baseline.json"] + NEMIK_PY + glob(["tests/*.py", "tools/*.py", "checks/*.py", "stubs/**"], exclude = [src, "tests/installed.py", "tests/webpage.py", "tests/pagetext.py", "tests/conftest.py", "tools/cpuline.py", "tools/nemik_client.py", "checks/claims.py"], allow_empty = True) if src == "tests/test_ruff_ratchet.py" else [])
             # nemik:W475: the input guard reads every test's source to check what each one opens
             + (glob(["tests/test_*.py"], exclude = [src]) if src == "tests/test_test_inputs.py" else []),
         env = {
