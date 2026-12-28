@@ -239,6 +239,7 @@ TESTS_PY = [
     "tests/test_hostroot_landings.py",
     "tests/test_hostroot_log.py",
     "tests/test_hostroot_records.py",
+    "tests/test_hostroot_stamp.py",
     "tests/test_hub_reads.py",
     "tests/test_ics_reader.py",
     "tests/test_ics_roundtrip.py",

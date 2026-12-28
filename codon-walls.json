@@ -118,7 +118,6 @@
  },
  "hostroot_cli": {
   "argparse": "reached",
-  "datetime": "reached",
   "http.client": "reached",
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",

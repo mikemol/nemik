@@ -21,7 +21,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from datetime import UTC, datetime
+import time
 from importlib.metadata import PackageNotFoundError, distribution
 from pathlib import Path
 
@@ -31,6 +31,7 @@ from nemik.hostroot import HostRow, latest, records
 from nemik.landings import document as landings_document
 from nemik.landings import records as landings_records
 from nemik.logactivities import activities, repos
+from nemik.pacecli import iso_of
 from nemik.pacerun import (
     NO_TOMBSTONES,
     Tombstones,
@@ -54,6 +55,20 @@ from nemik.say import write_whole
 
 if TYPE_CHECKING:
     from collections.abc import Callable
+
+
+def utc_stamp() -> str:
+    """Write the current time as this run's stamp (nemik:W1834).
+
+    pacecli.iso_of and not datetime or time.strftime: the pinned Codon has neither datetime.UTC nor
+    strftime.
+
+    Returns:
+        The UTC time to the second, YYYY-MM-DDTHH:MM:SSZ.
+
+    """
+    return iso_of(int(time.time()))
+
 
 QUERY = "stream:host_root_frontier"
 LANDINGS_QUERY = "service.name:mikemol-commit"
@@ -484,7 +499,7 @@ def main(argv: list[str] | None = None) -> int:
         help="read the ratchet series from the metric store and write the pace file instead",
     )
     options = parser.parse_args(argv, namespace=_Options())
-    stamp = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+    stamp = utc_stamp()
     if options.pace or options.answer is not None:
         return pace_run(options, stamp)
     if options.landings:
