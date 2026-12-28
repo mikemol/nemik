@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING
 import pytest
 
 from nemik.adapter import queue_graph
-from nemik.check import wake_main as main
+from nemik.alarm import main
 from nemik.luthenseries import parse
 from nemik.wake import series_lines
 

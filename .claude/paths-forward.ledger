@@ -12710,3 +12710,25 @@
 2026-12-28T10:12:06Z  status W1825 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
 2026-12-28T10:21:27Z  status W3272 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
 2026-12-28T10:45:15Z  interrupt W3273 minted    -         "Retro: off-round stack W1834, W3257, W3270 left the published round"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W1834
+2026-12-28T10:49:36Z  status W3270 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T10:49:37Z  status W1834 blocked>done writer    "blocked -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T10:49:38Z  status W3255 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T10:49:38Z  status W3257 blocked>done writer    "blocked -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T11:00:08Z  interrupt W3274 minted    -         "Three retro rules get a counted baseline of their own over old records, as RetroHandoffShape does: enforcement layer, trigger and root, delta"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W2771
+2026-12-28T11:02:49Z  status W3265 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T11:06:19Z  status W3225 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T11:09:18Z  status W1827 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T11:20:10Z  status W3265 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T11:20:15Z  status W3271 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T11:20:46Z  interrupt W3275 minted    -         "nemik-check says on stderr too why it judged nothing, so that the hook's prompt gives the reason and not only exit 3"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3271
+2026-12-28T11:28:51Z  status W1833 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T11:30:30Z  status W3225 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T11:31:59Z  interrupt W3276 minted    -         "tools/gate_run1.sh runs the named targets alone with ONLY=1, under the same lock, checks, admission, server and base"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3225
+2026-12-28T11:34:36Z  status W3276 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T12:18:43Z  status W3269 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T12:25:40Z  status W1835 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T12:30:20Z  status W3271 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T12:43:19Z  status W2083 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T12:58:25Z  status W3271 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T13:16:12Z  status W2862 blocked>done writer    "blocked -> done"
+2026-12-28T13:35:23Z  status W3271 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465

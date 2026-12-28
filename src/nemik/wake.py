@@ -20,7 +20,6 @@ through its venv, when that tree exists beside the root.
 from __future__ import annotations
 
 import json
-import operator
 import os
 import sys
 from datetime import UTC, datetime, timedelta
@@ -28,14 +27,12 @@ from pathlib import Path
 from typing import TypedDict
 
 from mikemol.procrun.proc import capture
-from rdflib.namespace import DCTERMS
 
 from nemik import rewakeage
 from nemik._typing import TYPE_CHECKING
-from nemik.alarm import Schedule, fires_between
 from nemik.blocks import inbound, operator_asks, with_salience
 from nemik.flags import command_line, parse_flags
-from nemik.index import NEMIK, OSLC_CM
+from nemik.index import NEMIK
 from nemik.luthenseries import load
 from nemik.pacecli import export_dir
 from nemik.queuefiles import QUEUE, default_root, workstream_files
@@ -43,10 +40,10 @@ from nemik.say import say, warn
 from nemik.vocab import BASE
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
     from typing import NotRequired
 
     from rdflib import Graph
-    from rdflib.term import Node
 
     from nemik.luthenseries import Series
 
@@ -70,7 +67,7 @@ Liveness = dict[str, LivenessRecord]
 
 
 class Alarm(TypedDict):
-    """One fired alarm as fired_alarms builds it; an error row has no message."""
+    """One fired alarm as nemik.alarm.fired_alarms builds it; an error row has no message."""
 
     ref: NotRequired[str]
     repo: NotRequired[str]
@@ -82,6 +79,12 @@ class Alarm(TypedDict):
     key: NotRequired[str]
     title: NotRequired[str]
     message: NotRequired[str]
+
+
+if TYPE_CHECKING:
+    # nemik:W3265: what finds the alarms that fired in a window. nemik.alarm hands it over, so that
+    # the roster's other readers do not load the calendar libraries with it
+    Fired = Callable[[Graph, datetime, datetime, Liveness], list[Alarm]]
 
 
 class Waiter(TypedDict):
@@ -255,87 +258,6 @@ def roster(
             }
         )
     return sorted(rows.values(), key=_roster_key)
-
-
-def fired_alarms(
-    g: Graph, start: datetime, end: datetime, liveness: Liveness
-) -> list[Alarm]:
-    """Every alarm that fired in [start, end) on an open waypoint, oldest first (nemik:W149).
-
-    Alarms live on waypoints (mtools:W279), with their anchors (W300) and recurrence (W309/W310);
-    nemik.alarm resolves each to its instants. The owner's liveness says who can act on it now.
-
-    Returns:
-        The fired alarms, oldest first; a bad alarm is an error row.
-
-    """
-
-    def val(n: Node, p: Node) -> str:
-        return str(g.value(n, p) or "")
-
-    out: list[Alarm] = []
-    for n in sorted(set(g.subjects(NEMIK.alarm, None)), key=str):
-        if (n, OSLC_CM.state, NEMIK.Done) in g:
-            continue
-        repo, _, sym = str(n).removeprefix(BASE).partition("/")
-        rec = liveness.get(repo)
-        state = "unknown" if rec is None else AWAKE.get(rec.get("verdict", ""), "idle")
-        for trig in sorted(str(t) for t in g.objects(n, NEMIK.alarm)):
-            try:
-                hits = fires_between(
-                    trig,
-                    start,
-                    end,
-                    schedule=Schedule(
-                        dtstart=val(n, NEMIK.dtstart),
-                        due=val(n, NEMIK.due),
-                        rrule=val(n, NEMIK.rrule),
-                        exdates=tuple(
-                            sorted(str(x) for x in g.objects(n, NEMIK.exdate))
-                        ),
-                    ),
-                    done={str(r): "" for r in g.objects(n, NEMIK.occurrenceDone)},
-                )
-            # One bad alarm (a hand-edited queue) must not hide the rest. What a bad one raises: the
-            # RFC 5545 and RRULE parsers' ValueError, a naive-versus-aware TypeError, a year out of
-            # range.
-            except (ValueError, TypeError, OverflowError) as e:
-                out.append(
-                    {
-                        "ref": f"{repo}:{sym}",
-                        "repo": repo,
-                        "trigger": trig,
-                        "error": str(e),
-                        "state": state,
-                        "at": "",
-                        "recurrence_id": "",
-                        "title": val(n, DCTERMS.title),
-                    }
-                )
-                continue
-            out += [
-                {
-                    "ref": f"{repo}:{sym}",
-                    "repo": repo,
-                    "trigger": trig,
-                    "at": at.strftime("%Y-%m-%dT%H:%M:%SZ"),
-                    "recurrence_id": rid,
-                    "state": state,
-                    "title": val(n, DCTERMS.title),
-                }
-                for at, rid in hits
-            ]
-    # nemik:W168: an owner with a live session (awake or idle) gets a line ready to send as is: the
-    # first line stands alone (the recipient previews only it) and cites the waypoint. An asleep or
-    # unknown owner gets none; waking it is the roster's job (nemik:W151).
-    for a in out:
-        if a["state"] in {"awake", "idle"} and not a.get("error"):
-            occ = f" (occurrence {a['recurrence_id']})" if a["recurrence_id"] else ""
-            a["message"] = (
-                f"nemik → {a['repo']}: alarm on {a['ref']} fired at {a['at']}{occ}: {a['title']}\n"
-                f"Trigger {a['trigger']}, as stored on the waypoint. Act on it, or move the alarm."
-            )
-    return sorted(out, key=operator.itemgetter("at", "ref", "trigger"))
 
 
 def operator_row(g: Graph) -> WakeRow:
@@ -696,7 +618,13 @@ def parse_args(argv: list[str] | None) -> Options:
     return options
 
 
-def _report_alarms(g: Graph, args: Options, live: Liveness, source: str) -> None:
+def _report_alarms(
+    g: Graph,
+    args: Options,
+    live: Liveness,
+    source: str,
+    fired_in: Fired,
+) -> None:
     """Print the alarms that fired in [--since, --until), as JSON or one line each."""
     until = datetime.fromisoformat(args.until) if args.until else datetime.now(UTC)
     since = (
@@ -704,7 +632,7 @@ def _report_alarms(g: Graph, args: Options, live: Liveness, source: str) -> None
         if args.since
         else until - timedelta(minutes=15)
     )
-    fired = fired_alarms(g, since.astimezone(UTC), until.astimezone(UTC), live)
+    fired = fired_in(g, since.astimezone(UTC), until.astimezone(UTC), live)
     if args.nudge:
         # nemik:W167: alarms go out through the nudge path, so each firing is delivered once
         # (W166's key) in the same state file the repo nudges use.
@@ -737,15 +665,18 @@ def _report_alarms(g: Graph, args: Options, live: Liveness, source: str) -> None
             say(f"      once sent: nemik-wake --sent '{a['key']}'")
 
 
-def _report_roster(g: Graph, args: Options, live: Liveness, source: str) -> None:
+def _report_roster(
+    g: Graph,
+    args: Options,
+    live: Liveness,
+    source: str,
+    fired_in: Fired,
+) -> None:
     """Print the roster of workstreams that are not awake, then the operator row."""
     end = datetime.now(UTC)
+    fired = fired_in(g, end - timedelta(minutes=15), end, live)
     rows = [
-        r
-        for r in roster(
-            g, live, alarms=fired_alarms(g, end - timedelta(minutes=15), end, live)
-        )
-        if args.all or r["state"] != "awake"
+        r for r in roster(g, live, alarms=fired) if args.all or r["state"] != "awake"
     ]
     if args.nudge:
         rows = due_nudges(rows, _read_seen(args.nudges_state))
@@ -790,7 +721,7 @@ def _report_sent(args: Options) -> None:
     say(f"recorded as sent: {', '.join(args.sent)}")
 
 
-def report(args: Options, g: Graph) -> None:
+def report(args: Options, g: Graph, fired_in: Fired) -> None:
     """Print the roster of workstreams, or with --alarms the alarms that fired.
 
     The roster lists the workstreams that are not awake (all with --all) plus the operator row.
@@ -801,6 +732,7 @@ def report(args: Options, g: Graph) -> None:
     Args:
         args: the parsed command line.
         g: the fleet's merged graph.
+        fired_in: what finds the alarms that fired in a window, nemik.alarm.fired_alarms.
 
     """
     if args.sent:
@@ -818,6 +750,6 @@ def report(args: Options, g: Graph) -> None:
         return
     live, source = read_liveness(args.root, args.liveness)
     if args.alarms:
-        _report_alarms(g, args, live, source)
+        _report_alarms(g, args, live, source, fired_in)
         return
-    _report_roster(g, args, live, source)
+    _report_roster(g, args, live, source, fired_in)

@@ -103,50 +103,31 @@ def test_a_failed_request_names_the_network_error_text() -> None:
         webpage.launched_page(p, "data:text/html," + quote(lost))
 
 
-def test_only_requests_that_died_of_a_network_change_count_as_lost_to_one() -> None:
-    """W846: a load is retried only when every failed request says the network changed."""
-    changed = f"failed http://h/a.js ({webpage.NETWORK_CHANGED})"
-    assert webpage.lost_to_a_network_change([changed, changed])
-    assert not webpage.lost_to_a_network_change([])
-    assert not webpage.lost_to_a_network_change([changed, "404 http://h/b.js"])
-    assert not webpage.lost_to_a_network_change(
-        ["failed http://h/c.js (net::ERR_ABORTED)"]
-    )
-
-
-def test_a_load_lost_to_a_network_change_is_opened_again(
+def test_a_load_lost_to_a_network_change_fails_and_says_so(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """W846: the first load reports a network change, so launched_page opens a fresh page."""
+    """nemik:W3225: one lost load ends the test with Chromium's reason; no fresh page is opened."""
     real = webpage.first_load
     calls: list[str] = []
 
-    def flaky(
+    def lossy(
         browser: Browser, url: str, wait: str, viewport: tuple[int, int]
     ) -> tuple[Page, list[str], webpage.PageBrokenError | None]:
-        page, refused, broke = real(browser, url, wait, viewport)
+        page, _, _ = real(browser, url, wait, viewport)
         calls.append(url)
-        if len(calls) == 1:
-            lost = f"failed {url} ({webpage.NETWORK_CHANGED})"
-            return page, [lost], webpage.PageBrokenError("the network changed")
-        return page, refused, broke
+        lost = f"failed {url} (net::ERR_NETWORK_CHANGED)"
+        return page, [lost], webpage.PageBrokenError("a script was lost")
 
-    monkeypatch.setattr(webpage, "first_load", flaky)
+    monkeypatch.setattr(webpage, "first_load", lossy)
     url = "data:text/html," + quote(READIES)
-    told = f"page load lost, try 1: .*{webpage.NETWORK_CHANGED}"
-    with sync_playwright() as p:
-        with pytest.warns(UserWarning, match=told):
-            browser, _ = webpage.launched_page(p, url, wait=READY)
-        browser.close()
-    assert calls == [url] * 2
+    named = r"a script was lost; .*net::ERR_NETWORK_CHANGED"
+    with sync_playwright() as p, pytest.raises(webpage.PageBrokenError, match=named):
+        webpage.launched_page(p, url, wait=READY)
+    assert calls == [url]
 
 
-@pytest.mark.parametrize("fragment", ["", "#/repo/W1"])
-def test_a_script_lost_once_is_loaded_again_by_the_wait(fragment: str) -> None:
-    """W846: the first request for the script fails, the second succeeds, and the wait returns.
-
-    nemik:W3222: under a hash too, where a goto of the page's own address loads nothing.
-    """
+def test_a_script_lost_once_fails_the_wait_and_is_named() -> None:
+    """nemik:W3225: a second request would succeed, and none is made: the loss is a finding."""
     asked: list[str] = []
 
     def lose_the_first(route: Route) -> None:
@@ -173,12 +154,12 @@ def test_a_script_lost_once_is_loaded_again_by_the_wait(fragment: str) -> None:
         page = browser.new_page()
         page.route("**/ready.js", lose_the_first)
         webpage.watch(page)
-        page.goto("data:text/html," + quote(html) + fragment)
-        told = r"page load lost, try 1: .*ready\.js \(net::ERR_FAILED\)"
-        with pytest.warns(UserWarning, match=told):
+        page.goto("data:text/html," + quote(html))
+        named = r"and why: .*ready\.js \(net::ERR_FAILED\)"
+        with pytest.raises(webpage.PageBrokenError, match=named):
             webpage.until(page, READY)
         browser.close()
-    assert len(asked) > 1
+    assert len(asked) == 1
 
 
 def test_an_unwatched_page_rests_on_its_predicate_alone() -> None:
@@ -204,7 +185,7 @@ class _EventedPage:
 
 
 def test_the_errors_of_an_abandoned_load_are_forgotten_and_a_later_one_stays() -> None:
-    """nemik:W846: the load `until` tried again leaves no error behind; one after it stays."""
+    """nemik:W846: a page that is loaded anew leaves no error behind; one after it stays."""
     page = _EventedPage()
     errors = webpage.page_errors(cast("Page", page))
     page.fire("framenavigated", page.main_frame)

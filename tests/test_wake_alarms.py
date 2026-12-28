@@ -10,8 +10,8 @@ import pytest
 from rdflib import Graph, Literal
 
 from nemik.adapter import NEMIK, queue_graph, waypoint_uri
-from nemik.check import wake_main as main
-from nemik.wake import Liveness, due_nudges, fired_alarms, read_liveness, roster
+from nemik.alarm import fired_alarms, main
+from nemik.wake import Liveness, due_nudges, read_liveness, roster
 
 if TYPE_CHECKING:
     from pathlib import Path

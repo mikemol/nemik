@@ -18,7 +18,6 @@ server never spawns, so the log is read here, on the host.
 
 from __future__ import annotations
 
-import argparse
 import json
 import sys
 import time
@@ -27,6 +26,7 @@ from pathlib import Path
 
 from nemik._typing import TYPE_CHECKING
 from nemik.endpoint import EXPORT_SINCE, vlogs_lines, vm_export, vm_series
+from nemik.flags import command_line, parse_flags
 from nemik.hostroot import HostRow, latest, records
 from nemik.landings import document as landings_document
 from nemik.landings import records as landings_records
@@ -51,7 +51,7 @@ from nemik.pacewiden import (
 )
 from nemik.queuefiles import QUEUE, workstream_files
 from nemik.ratchetpace import WINDOW
-from nemik.say import write_whole
+from nemik.say import say, warn, write_whole
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -151,8 +151,8 @@ def with_build(text: str, build: str) -> str:
     return f'{shorter}, "build": "{build}"}}{newline}{rest}'
 
 
-class _Options(argparse.Namespace):
-    """The command line, typed."""
+class _Options:
+    """The command line, typed; parse_args fills it."""
 
     root: Path
     out: Path | None
@@ -467,6 +467,57 @@ def log_activities(options: _Options, stamp: str) -> int:
     return 0
 
 
+VALUED = ["--root", "--out", "--answer"]
+SWITCHES = ["--landings", "--log-activities", "--pace"]
+BAD_USAGE = 2  # argparse's exit status for a command line it could not read
+USAGE = (
+    "usage: nemik-hostroot [--root ROOT] [--out OUT] [--landings] [--log-activities]\n"
+    "                      [--answer ANSWER] [--pace]\n"
+    "Write the newest row of each host-root resource, from luthen's log.\n"
+    "  --root            the folder that holds the repos (~/github)\n"
+    "  --out             the file to write, in place of the mode's own under ~/.cache/nemik\n"
+    "  --landings        write mikemol-commit's landing records (landings.json) instead\n"
+    "  --log-activities  write nemik's wait activities from the log (log-activities.json)\n"
+    "  --answer          write the ratchet pace file from this stored range-query answer\n"
+    "  --pace            read the ratchet series from the metric store, and write that file"
+)
+
+
+def parse_args(argv: list[str] | None) -> _Options:
+    """Read the command line with nemik.flags, exiting 2 as argparse did when it cannot (W1833).
+
+    Args:
+        argv: the command line, or None for sys.argv.
+
+    Returns:
+        The options.
+
+    Raises:
+        SystemExit: 0, after printing the usage, for --help or -h; 2, after naming each error, when
+            the command line could not be read.
+
+    """
+    words = command_line() if argv is None else argv
+    flags = parse_flags(words, VALUED, [*SWITCHES, "--help"])
+    if flags.has("--help") or "-h" in flags.rest:
+        say(USAGE)
+        raise SystemExit(0)
+    errors = [*flags.errors, *(f"unrecognized arguments: {w}" for w in flags.rest)]
+    if errors:
+        warn(USAGE)
+        warn("nemik-hostroot: error: " + "; ".join(errors))
+        raise SystemExit(BAD_USAGE)
+    options = _Options()
+    options.root = Path(flags.first("--root", str(Path.home() / "github")))
+    out, answer = flags.every("--out"), flags.every("--answer")
+    options.out = Path(out[-1]) if out else None
+    options.answer = Path(answer[-1]) if answer else None
+    options.landings = flags.has("--landings")
+    options.log_activities = flags.has("--log-activities")
+    options.pace = flags.has("--pace")
+    return options
+
+
 def main(argv: list[str] | None = None) -> int:
     """Read the stream and write the document.
 
@@ -474,31 +525,7 @@ def main(argv: list[str] | None = None) -> int:
         0 when written; 1 when luthen's tool could not answer or the answer held no row.
 
     """
-    parser = argparse.ArgumentParser(prog="nemik-hostroot", description=__doc__)
-    parser.add_argument("--root", type=Path, default=Path.home() / "github")
-    parser.add_argument("--out", type=Path, default=None)
-    parser.add_argument(
-        "--landings",
-        action="store_true",
-        help="write mikemol-commit's landing records (landings.json) instead of the frontier",
-    )
-    parser.add_argument(
-        "--log-activities",
-        action="store_true",
-        help="write nemik's wait activities from the log (log-activities.json) instead",
-    )
-    parser.add_argument(
-        "--answer",
-        type=Path,
-        default=None,
-        help="write the ratchet pace file (ratchet-pace.json) from this stored range-query answer",
-    )
-    parser.add_argument(
-        "--pace",
-        action="store_true",
-        help="read the ratchet series from the metric store and write the pace file instead",
-    )
-    options = parser.parse_args(argv, namespace=_Options())
+    options = parse_args(argv)
     stamp = utc_stamp()
     if options.pace or options.answer is not None:
         return pace_run(options, stamp)

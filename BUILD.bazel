@@ -42,7 +42,10 @@ TARGETS = [(src, "") for src in glob(["tests/test_*.py"]) if src != "tests/test_
         # test is the CPU it spends (tools/cpuline.py, set in tests/conftest.py by this size), so the
         # wall timeout is only the outermost guard: an hour.
         timeout = "eternal",
-        tags = ["manual"] if src in LIVE else [],
+        # nemik:W3225: each test has a network namespace of its own with loopback alone (linux-sandbox -N). Chromium
+        # drops the loads that wait for a socket when any interface it can see changes, a page from 127.0.0.1 too,
+        # and pods come and go on this host. tools/netchange_probe.py shows it; tests/test_own_network.py holds the tag
+        tags = ["manual"] if src in LIVE else ["block-network"],
         # nemik:W1044: six browser PDF prints; run alone it passed, in the full gate it timed out at 300 s
         # nemik:W1061: test_modes alone takes 190 s of its 300 s timeout, and test_layout 296 s of 900 s
         # but timed out at 900 s in a loaded gate, so both run in three as well
@@ -377,7 +380,7 @@ venv_from_hub(
         "nemik-static": "nemik.staticserve:main",
         "nemik-inbound": "nemik.blocks_cli:main",
         "nemik-operator": "nemik.blocks_cli:operator_main",
-        "nemik-wake": "nemik.check:wake_main",
+        "nemik-wake": "nemik.alarm:main",
         "nemik-rank": "nemik.rank:main",
         "nemik-stackable": "nemik.stackable_cli:main",
         "nemik-floor-asks": "nemik.check:floorasks_main",

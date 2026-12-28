@@ -103,8 +103,6 @@ from nemik.shaclinc import identified as shacl_identified
 from nemik.shims.work_cli import in_gate
 from nemik.tomlreader import loads as loads_toml
 from nemik.tomlview import table
-from nemik.wake import parse_args as wake_args
-from nemik.wake import report as wake_report
 from nemik.workrows import NO_BOUND, ready_stamps, small_done_stamps, upper_quantile
 
 if TYPE_CHECKING:
@@ -2189,24 +2187,6 @@ def answer_survey(args: Options, round_text: str) -> int:
     return failed
 
 
-def wake_main(argv: list[str] | None = None, g: Graph | None = None) -> None:
-    """Run nemik-wake: print the roster of workstreams, or with --alarms the alarms that fired.
-
-    Args:
-        argv: the command line, or None for sys.argv.
-        g: a graph to read instead of surveying the root.
-
-    """
-    args = wake_args(argv)
-    if g is None:
-        g = Graph()
-        if not args.series_only and not args.sent:
-            for _, qg, _ in survey(args.root, check=False):
-                if qg is not None:
-                    g += qg
-    wake_report(args, g)
-
-
 def floorasks_main(argv: list[str] | None = None) -> None:
     """Report the floor asks that point at nothing.
 
@@ -2402,6 +2382,13 @@ def main(argv: list[str] | None = None) -> None:
         sys.exit(code)
     if args.committed is not None:
         sys.exit(committed_verdict(args.root, set(args.committed)))
+    if not workstream_files(args.root, QUEUE):
+        # nemik:W3271: no queue is no verdict. It passed as clean, and a hook started in a worktree
+        # kept that for the fleet's result. The view and the gauges read an empty root as they did.
+        sys.stdout.write(
+            f"NEMIK-CHECK error: {args.root} holds no workstream's queue, so nothing is judged\n"
+        )
+        sys.exit(3)
     dry = report_mode(args.report, args.root, args.repo)
     if dry is not None:
         sys.exit(dry)

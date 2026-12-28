@@ -135,6 +135,22 @@ def test_the_command_says_why_it_did_not_judge_and_prints_no_row(
     assert "Warning" not in out
 
 
+@pytest.mark.parametrize("words", [[], ["--digest"], ["--warnings"], ["--integrity"]])
+def test_a_root_with_no_queue_is_not_clean(
+    tmp_path: Path, words: list[str], capsys: pytest.CaptureFixture[str]
+) -> None:
+    """nemik:W3271: nothing to judge is no pass, and one line says so in each mode that judges."""
+    (tmp_path / "a" / "src").mkdir(parents=True)
+    with pytest.raises(SystemExit) as stopped:
+        main(["--root", str(tmp_path), *words])
+    assert stopped.value.code == NOT_RUN
+    out = capsys.readouterr().out
+    assert out.startswith("NEMIK-CHECK error: ")
+    assert "holds no workstream's queue, so nothing is judged" in out
+    assert len(out.splitlines()) == 1
+    assert list(survey(tmp_path)) == []
+
+
 @pytest.mark.parametrize("enables", [[], ["W2"], ["b:W1", "c:W1"]])
 def test_a_root_is_judged_when_its_edges_do_not_speak_against_it(
     tmp_path: Path, enables: list[str]
