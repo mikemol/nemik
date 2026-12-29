@@ -218,35 +218,24 @@ def _repo_in(words: list[str]) -> str:
 def pace_exit(words: list[str]) -> int:
     """Answer a command line that asks for --pace, before any survey is built.
 
-    Read from the plain words, not the parsed namespace, so the check costs nothing and adds no
-    untyped attribute to the ranking command.
+    Read from the plain words, not the parsed namespace, so it costs nothing and adds no untyped
+    attribute to the ranking command.
 
     Args:
-        words: The command line's arguments (not the program name). Without --root the pace file
-            is read from luthen's export tree, where it is published. A repo named among them
-            adds the newest-landing header and the PENDING marks (nemik:W1284).
+        words: The arguments (not the program name) of a command line that holds --pace, which is
+            its caller's to ask (nemik:W3280). Without --root the pace file is read from luthen's
+            export tree, where it is published. A repo named among them adds the newest-landing
+            header and the PENDING marks (nemik:W1284).
 
     Returns:
-        show_pace's exit code when --pace is among the arguments, else -1.
+        show_pace's exit code.
 
     """
-    if "--pace" not in words:
-        return -1
     at = words.index("--root") + 1 if "--root" in words else 0
     root = Path(words[at]) if 0 < at < len(words) else EXPORT_TREE
     repo = _repo_in(words)
     landed = newest_landing(Path.home() / "github" / repo) if repo else 0
     return show_pace(root, landed, repo)
-
-
-def pace_process() -> int:
-    """Answer the process's own command line when it asks for --pace.
-
-    Returns:
-        pace_exit's answer over the arguments the process was started with.
-
-    """
-    return pace_exit(sys.argv[1:])
 
 
 def _marked(line: str, repo: str) -> str:

@@ -101,11 +101,11 @@ def test_a_slow_ok_ratchet_is_printed_but_does_not_change_the_exit_code(
     assert "2705 left, 27000 landings to zero" in out
 
 
-def test_only_a_command_line_that_asks_for_pace_is_answered(tmp_path: Path) -> None:
-    """Without --pace nothing is answered (-1); with it, --root names the tree to read."""
+def test_root_names_the_tree_that_the_pace_is_read_from(tmp_path: Path) -> None:
+    """The word after --root, wherever it stands."""
     (tmp_path / "ratchet-pace.json").write_text(HEAD + BEHIND_ROW, encoding="utf-8")
-    assert pace_exit(["nemik", "--round"]) == -1
     assert pace_exit(["--pace", "--root", str(tmp_path)]) == BEHIND_EXIT
+    assert pace_exit(["--root", str(tmp_path / "absent"), "--pace"]) == UNREADABLE_EXIT
 
 
 def test_without_root_the_pace_file_is_read_where_luthen_publishes_it(
@@ -128,3 +128,19 @@ def test_the_ranking_command_answers_pace_before_it_builds_anything(
         main(["--pace", "--root", str(tmp_path)])
     assert stopped.value.code == BEHIND_EXIT
     assert BEHIND_LINE in capsys.readouterr().out
+
+
+def test_the_ranking_command_reads_pace_from_the_words_of_the_process(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """As installed it is called with no list; and without --pace the pace says nothing."""
+    (tmp_path / "ratchet-pace.json").write_text(HEAD + BEHIND_ROW, encoding="utf-8")
+    monkeypatch.setattr("sys.argv", ["nemik-rank", "--pace", "--root", str(tmp_path)])
+    with pytest.raises(SystemExit) as stopped:
+        main()
+    assert stopped.value.code == BEHIND_EXIT
+    assert BEHIND_LINE in capsys.readouterr().out
+    monkeypatch.setattr("sys.argv", ["nemik-rank", "--band", "no vector"])
+    with pytest.raises(SystemExit):
+        main()
+    assert "invalid" in capsys.readouterr().out

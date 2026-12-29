@@ -29,7 +29,7 @@ from nemik.check import survey
 from nemik.critical import assume_done
 from nemik.exact import Rat
 from nemik.index import downstream_weight, open_card, ref_of, repo_of, successors
-from nemik.pacecli import behind_files, pace_exit, pace_process
+from nemik.pacecli import behind_files, pace_exit
 from nemik.packaged import files
 from nemik.queuefiles import QUEUE, default_root, workstream_files
 from nemik.realize import residue_gaps
@@ -1334,9 +1334,9 @@ def main(argv: list[str] | None = None, g: Graph | None = None) -> None:
 
     """
     # --pace is read-only and fast: no survey, only the pace file (nemik:W1107)
-    answered = pace_process() if argv is None else pace_exit(argv)
-    if answered >= 0:
-        raise SystemExit(answered)
+    words = sys.argv[1:] if argv is None else argv
+    if "--pace" in words:
+        raise SystemExit(pace_exit(words))
     args = _parse(argv, default_root())
     if (
         args.band
