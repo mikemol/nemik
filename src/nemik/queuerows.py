@@ -11,13 +11,13 @@ of it. A card ranked first with no newer card ahead is the head of an honest que
 wait and a long list of newer cards ahead is what the operator described.
 """
 
-from datetime import UTC, datetime
 from typing import NamedTuple
 
 from rdflib.namespace import DCTERMS
 
 from nemik._typing import TYPE_CHECKING
 from nemik.adapter import waypoint_uri
+from nemik.clock import UnreadableInstantError, epoch_seconds
 from nemik.rank import fleet_repos, load_composition, rank
 from nemik.score import load_weights
 
@@ -40,53 +40,51 @@ class QueueRow(NamedTuple):
     overtaken_by: int
 
 
-def _issued(g: Graph, repo: str, symbols: list[str]) -> dict[str, datetime]:
+def issued(g: Graph, repo: str, symbols: list[str]) -> dict[str, int]:
     """Read when each card was issued.
 
     Returns:
-        symbol -> its `dcterms:created` instant; a card with none is left out.
+        symbol -> its `dcterms:created` instant, in epoch seconds. A card with none, or with one
+        that nemik.clock cannot read, is left out: how long it waited is not known.
 
     """
-    born: dict[str, datetime] = {}
+    born: dict[str, int] = {}
     for symbol in symbols:
         stamp = g.value(waypoint_uri(repo, symbol), DCTERMS.created)
-        if stamp is not None:
-            born[symbol] = datetime.fromisoformat(str(stamp))
+        try:
+            born[symbol] = epoch_seconds(str(stamp or ""))
+        except UnreadableInstantError:
+            continue
     return born
 
 
-def queue_rows(g: Graph, repo: str, now: datetime) -> list[QueueRow]:
+def queue_rows(g: Graph, repo: str, now: int) -> list[QueueRow]:
     """List a repo's ready cards in work order, with how long each waited and who passed it.
 
     Args:
         g: The merged queue graph.
         repo: The repo.
-        now: The instant waits are measured to.
+        now: The instant waits are measured to, in epoch seconds.
 
     Returns:
         One row per ranked card, place 1 first; `waited_days` is UNKNOWN (-1) for a card with no
-        issue stamp, and `overtaken_by` counts the cards above it that were issued after it.
+        issue stamp that can be read, and `overtaken_by` counts the cards above it that were
+        issued after it.
 
     """
     order: list[dict[str, object]] = [
         dict(r) for r in rank(g, repo, load_weights(), load_composition())
     ]
     symbols = [str(row["symbol"]) for row in order]
-    born = _issued(g, repo, symbols)
+    born = issued(g, repo, symbols)
     rows: list[QueueRow] = []
     for index, row in enumerate(order):
         symbol = symbols[index]
-        when = born.get(symbol)
-        ahead = (
-            sum(1 for above in symbols[:index] if above in born and born[above] > when)
-            if when is not None
-            else 0
-        )
-        waited = (
-            round((now - when).total_seconds() / SECONDS_A_DAY, 1)
-            if when is not None
-            else UNKNOWN
-        )
+        waited, ahead = UNKNOWN, 0
+        if symbol in born:
+            when = born[symbol]
+            waited = round((now - when) / SECONDS_A_DAY, 1)
+            ahead = sum(1 for s in symbols[:index] if s in born and born[s] > when)
         rows.append(
             QueueRow(
                 index + 1,
@@ -101,14 +99,11 @@ def queue_rows(g: Graph, repo: str, now: datetime) -> list[QueueRow]:
     return rows
 
 
-def fleet_queues(
-    g: Graph, repos: list[str], now: datetime | None = None
-) -> dict[str, list[QueueRow]]:
-    """Build every named repo's queue, or every repo's when none is named.
+def fleet_queues(g: Graph, repos: list[str], now: int) -> dict[str, list[QueueRow]]:
+    """Build every named repo's queue as of `now`, or every repo's when none is named.
 
     Returns:
         repo -> its queue rows, in work order.
 
     """
-    stamp = now or datetime.now(UTC)
-    return {repo: queue_rows(g, repo, stamp) for repo in repos or fleet_repos(g)}
+    return {repo: queue_rows(g, repo, now) for repo in repos or fleet_repos(g)}

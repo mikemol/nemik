@@ -100,8 +100,8 @@
   "stripped": "no module named 'argparse'"
  },
  "queuerows": {
-  "as_written": "cannot import name 'UTC' from 'datetime'",
-  "stripped": "cannot import name 'UTC' from 'datetime'"
+  "as_written": "no module named 'rdflib.namespace'",
+  "stripped": "no module named 'rdflib.namespace'"
  },
  "rank": {
   "as_written": "syntax error, unexpected ','",

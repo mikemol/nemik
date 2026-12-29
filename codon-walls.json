@@ -53,8 +53,6 @@
  "calwrite": {
   "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
-  "datetime": "reached",
-  "dateutil": "reached",
   "hashlib": "reached",
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
@@ -176,7 +174,6 @@
  "pacing": {
   "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
-  "datetime": "reached",
   "hashlib": "reached",
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
@@ -202,7 +199,6 @@
  "queuerows": {
   "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
-  "datetime": "reached",
   "hashlib": "reached",
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
@@ -298,7 +294,6 @@
  "starved": {
   "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
-  "datetime": "reached",
   "hashlib": "reached",
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",

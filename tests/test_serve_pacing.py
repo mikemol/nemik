@@ -2,7 +2,7 @@
 # Copyright (c) 2026 Mike Mol
 """nemik:W786: nemik-serve answers /pacing.json with the rows nemik-pacing prints."""
 
-from datetime import UTC, datetime
+import time
 from pathlib import Path
 
 from nemik.pacing import limits, paces
@@ -18,7 +18,7 @@ def test_the_route_is_listed_and_answers_the_commands_rows() -> None:
     assert "/pacing.json" in DOC_ROUTES
     doc = model.doc_for("/pacing.json")
     rate, burst, days = limits()
-    want = paces(model.graph, datetime.now(UTC), rate, burst, days)
+    want = paces(model.graph, int(time.time()), rate, burst, days)
     assert doc == {
         "rate": rate,
         "burst": burst,

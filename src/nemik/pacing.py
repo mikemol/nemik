@@ -13,7 +13,7 @@ enforce a pace is a separate decision (the doc's "advisory first").
 from __future__ import annotations
 
 import argparse
-from datetime import UTC, datetime, timedelta
+import time
 from pathlib import Path
 from typing import NamedTuple
 
@@ -23,6 +23,7 @@ from rdflib.namespace import DCTERMS
 from nemik import packaged
 from nemik.blocks import ref
 from nemik.check import survey
+from nemik.clock import SECONDS_PER_DAY, UnreadableInstantError, epoch_seconds
 from nemik.queuefiles import default_root
 from nemik.say import say
 from nemik.tomlreader import loads as loads_toml
@@ -68,9 +69,9 @@ def limits(text: str | None = None) -> tuple[float, float, int]:
 
 
 def bucket(
-    stamps: list[datetime], rate: float, burst: float, start: datetime, now: datetime
+    stamps: list[int], rate: float, burst: float, start: int, now: int
 ) -> tuple[float, float]:
-    """(overdraft, level now) for arrivals `stamps` from `start` to `now`.
+    """(overdraft, level now) for arrivals `stamps` from `start` to `now`, all epoch seconds.
 
     Returns:
         The overdraft (how far below zero the bucket went, 0 when it never did)
@@ -79,27 +80,27 @@ def bucket(
     """
     level, worst, at = burst, 0.0, start
     for t in sorted(s for s in stamps if start <= s <= now):
-        level = min(burst, level + rate * (t - at).total_seconds() / 86400)
+        level = min(burst, level + rate * (t - at) / SECONDS_PER_DAY)
         at = t
         level -= 1
         worst = min(worst, level)
-    level = min(burst, level + rate * (now - at).total_seconds() / 86400)
+    level = min(burst, level + rate * (now - at) / SECONDS_PER_DAY)
     return round(max(0.0, -worst), 1), round(level, 1)
 
 
-def paces(g: Graph, now: datetime, rate: float, burst: float, days: int) -> list[Pace]:
-    """Every repo's pace over the last `days` days, the most over first.
+def paces(g: Graph, now: int, rate: float, burst: float, days: int) -> list[Pace]:
+    """Every repo's pace over the last `days` days to `now` (epoch seconds), the most over first.
 
     Returns:
         One Pace per repo that has a created card, sorted by overdraft descending, then repo.
 
     """
-    start = now - timedelta(days=days)
-    stamps: dict[str, list[datetime]] = {}
+    start = now - days * SECONDS_PER_DAY
+    stamps: dict[str, list[int]] = {}
     for node, _, stamp in g.triples((None, DCTERMS.created, None)):
         try:
-            at = datetime.fromisoformat(str(stamp))
-        except ValueError:
+            at = epoch_seconds(str(stamp))
+        except UnreadableInstantError:
             continue
         stamps.setdefault(ref(node).partition(":")[0], []).append(at)
     out: list[Pace] = []
@@ -130,7 +131,7 @@ def main(argv: list[str] | None = None, g: Graph | None = None) -> None:
                 g += qg
     rate, burst, days = limits()
     say(f"pace: {rate:g} new cards a day, burst {burst:g}, over the last {days} days")
-    for p in paces(g, datetime.now(UTC), rate, burst, days):
+    for p in paces(g, int(time.time()), rate, burst, days):
         flag = "  OVER PACE NOW" if p.level < 0 else ""
         say(
             f"  {p.repo:22} {p.arrivals:4} new, went {p.overdraft:g} over, "

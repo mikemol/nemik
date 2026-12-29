@@ -7,7 +7,8 @@ from datetime import UTC, datetime
 from typing import TYPE_CHECKING
 
 from nemik.adapter import NEMIK, queue_graph, waypoint_uri
-from nemik.alarm import Schedule, duration, fires_at, fires_between
+from nemik.alarm import duration, fires_at, fires_between
+from nemik.schedule import Schedule
 from nemik.vtodo import vtodos
 
 if TYPE_CHECKING:
@@ -95,7 +96,7 @@ def test_recurring_alarms_fire_per_occurrence_skipping_exdates_and_completed() -
         schedule=Schedule(
             dtstart="TZID=America/Detroit:20261005T180000",
             rrule="FREQ=WEEKLY;BYDAY=MO",
-            exdates=("TZID=America/Detroit:20261012T180000",),
+            exdates=["TZID=America/Detroit:20261012T180000"],
         ),
         done={"TZID=America/Detroit:20261019T180000": "20261019T230000Z"},
     )

@@ -5,28 +5,54 @@
 from __future__ import annotations
 
 import json
-import tempfile
 from datetime import UTC, datetime
-from pathlib import Path
+from typing import TYPE_CHECKING
 
-from rdflib import Graph
+from nemik.adapter import queue_graph
+from nemik.starved import Starved, days_limit, starved
 
-from nemik.check import survey
-from nemik.starved import days_limit, starved
+if TYPE_CHECKING:
+    from pathlib import Path
 
-NOW = datetime(2026, 10, 11, tzinfo=UTC)
+    from rdflib import Graph
+
+BORN = "2026-10-01T00:00:00Z"
+DAY_15 = int(datetime(2026, 10, 16, tzinfo=UTC).timestamp())  # 15 whole days after BORN
 DECLARED_DAYS = 3  # the days a test's [starvation] table declares
 DEFAULT_DAYS = 14  # the days the age limit takes when none is declared
 
 
-def _card(symbol: str, issued: str, next_step: str) -> dict[str, object]:
+def _card(
+    symbol: str, issued: str, enables: list[str], blocked_on: list[str]
+) -> dict[str, object]:
     return {
         "symbol": symbol,
         "title": symbol,
-        "status": "ready",
-        "next_bounded_step": next_step,
+        "status": "blocked" if blocked_on else "ready",
+        "enables": enables,
+        "blocked_on": blocked_on,
+        "blocked_kind": "agent" if blocked_on else None,
+        "next_bounded_step": "x",
         "issued_at": issued,
     }
+
+
+def _fleet(root: Path, old: str, new: str) -> Graph:
+    # W1 is bare; W2 has work behind it, so W2 ranks above W1 whatever their ages
+    path = root / "a.json"
+    body: dict[str, object] = {
+        "version": 1,
+        "project_root": "/x",
+        "counter": 3,
+        "residue": [],
+        "waypoints": [
+            _card("W1", old, [], []),
+            _card("W2", new, ["W3"], []),
+            _card("W3", new, [], ["W2"]),
+        ],
+    }
+    path.write_text(json.dumps(body), encoding="utf-8")
+    return queue_graph("a", path, frozenset({"a"}))
 
 
 def test_declared_age_is_read() -> None:
@@ -35,28 +61,27 @@ def test_declared_age_is_read() -> None:
     assert days_limit("") == DEFAULT_DAYS
 
 
-def test_an_old_card_under_newer_ones_is_starved() -> None:
-    """An old card under newer ones is starved."""
-    with tempfile.TemporaryDirectory() as tmp:
-        queue = Path(tmp) / "a" / ".claude" / "paths-forward.json"
-        queue.parent.mkdir(parents=True)
-        payload: dict[str, object] = {
-            "version": 1,
-            "project_root": "/x",
-            "counter": 2,
-            "residue": [],
-            "waypoints": [
-                _card("W1", "2026-08-01T00:00:00Z", "x"),
-                _card("W2", "2026-10-10T00:00:00Z", "x"),
-            ],
-        }
-        queue.write_text(json.dumps(payload))
+def test_an_old_card_under_a_newer_one_is_starved(tmp_path: Path) -> None:
+    """MUTANT: a reader that finds no card at all passed the test that stood here before."""
+    g = _fleet(tmp_path, BORN, "2026-10-10T00:00:00Z")
+    assert starved(g, "a", DAY_15, DEFAULT_DAYS) == [Starved("a:W1", 15.0, 1)]
 
-        g = Graph()
-        for _, qg, _ in survey(Path(tmp)):
-            if qg is not None:
-                g += qg
-        found = starved(g, "a", NOW, 14)
-    # Whichever ranks lower, only an older card with a newer one ahead can be reported.
-    assert all(s.overtaken_by >= 1 and s.waited_days > DEFAULT_DAYS for s in found)
-    assert {s.cite for s in found} <= {"a:W1"}
+
+def test_the_limit_is_of_whole_days(tmp_path: Path) -> None:
+    """A second short of 15 days shows as 15.0, and is still not over 14."""
+    g = _fleet(tmp_path, BORN, "2026-10-10T00:00:00Z")
+    assert starved(g, "a", DAY_15 - 1, DEFAULT_DAYS) == []
+
+
+def test_an_older_card_ahead_overtakes_nobody(tmp_path: Path) -> None:
+    """The card ranked first was issued first, or in the same second: nobody was passed."""
+    for first in ("2026-09-01T00:00:00Z", BORN):
+        g = _fleet(tmp_path, BORN, first)
+        assert starved(g, "a", DAY_15, DEFAULT_DAYS) == []
+
+
+def test_a_stamp_that_cannot_be_read_is_no_wait_and_no_crash(tmp_path: Path) -> None:
+    """Real queues hold stamps such as 21:4x: such a card is neither starved nor passes one."""
+    unread = "2026-09-22T21:4xZ"
+    assert starved(_fleet(tmp_path, unread, BORN), "a", DAY_15, DEFAULT_DAYS) == []
+    assert starved(_fleet(tmp_path, BORN, unread), "a", DAY_15, DEFAULT_DAYS) == []

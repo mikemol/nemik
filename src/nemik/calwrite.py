@@ -27,11 +27,11 @@ from rdflib.namespace import DCTERMS, RDF
 
 from nemik._typing import TYPE_CHECKING
 from nemik.adapter import BASE, NEMIK, OSLC_CM
-from nemik.alarm import Schedule
 from nemik.calendars import DEFAULT_CONFIG, load_calendars
 from nemik.check import survey
 from nemik.queuefiles import default_root
 from nemik.say import say, say_raw
+from nemik.schedule import Schedule
 from nemik.vtodo import DEFAULT_HELPER, time_property, timezones
 
 if TYPE_CHECKING:
@@ -147,11 +147,10 @@ def event_lines(
         The VEVENT's property lines, BEGIN:VEVENT through END:VEVENT.
 
     """
-    dtstart, due, rrule, exdates = schedule
     triggers = sorted(alarms)
     start, end = event_times(
-        dtstart,
-        due,
+        schedule.dtstart,
+        schedule.due,
         needs_end=any(t.startswith("RELATED=END") for t in triggers),
     )
     summary = escape(title)
@@ -167,9 +166,10 @@ def event_lines(
         lines.append(f"LOCATION:{escape(location)}")
     if end:
         lines.append(time_property("DTEND", end))
-    if rrule:
-        lines.append(f"RRULE:{rrule}")
-        lines += [time_property("EXDATE", x) for x in sorted(set(exdates))]
+    if schedule.rrule:
+        lines.append(f"RRULE:{schedule.rrule}")
+        dates = sorted(set(schedule.exdates))
+        lines += [time_property("EXDATE", x) for x in dates]
     for trigger in triggers:
         lines += _alarm_lines(trigger, summary)
     lines.append("END:VEVENT")
@@ -229,7 +229,7 @@ def events(g: Graph, repos: Iterable[str], label: str | None = None) -> list[lis
         lines = event_lines(
             f"{repo}:{symbol}",
             str(g.value(n, DCTERMS.title) or symbol),
-            Schedule(dtstart, due, rrule, tuple(gone)),
+            Schedule(dtstart, due, rrule, sorted(gone)),
             alarms=(str(a) for a in g.objects(n, NEMIK.alarm)),
             location=str(g.value(n, NEMIK.location) or ""),
         )

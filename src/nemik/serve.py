@@ -196,10 +196,10 @@ def queue_doc(graph: Graph) -> dict[str, object]:
         band, waited_days, overtaken_by}, ...]}}.
 
     """
-    now = datetime.now(UTC)
+    now = int(time.time())
     queues = fleet_queues(graph, [], now)
     return {
-        "as_of": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "as_of": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now)),
         "queues": {
             repo: [row._asdict() for row in rows] for repo, rows in queues.items()
         },
@@ -685,7 +685,7 @@ class Model:
         """
         g = without(self.graph, self.withheld) if self.withheld else self.graph
         days = days_limit()
-        found = starved_fleet(g, [], datetime.now(UTC), days)
+        found = starved_fleet(g, [], int(time.time()), days)
         return {"days": days, "starved": [s._asdict() for s in found]}
 
     def queue_json(self) -> dict[str, object]:
@@ -722,7 +722,7 @@ class Model:
         """
         g = without(self.graph, self.withheld) if self.withheld else self.graph
         rate, burst, days = limits()
-        found = paces(g, datetime.now(UTC), rate, burst, days)
+        found = paces(g, int(time.time()), rate, burst, days)
         return {
             "rate": rate,
             "burst": burst,

@@ -19,7 +19,6 @@ from __future__ import annotations
 import operator
 import re
 from datetime import UTC, date, datetime, time, timedelta
-from typing import NamedTuple
 
 from dateutil.rrule import rrulestr
 from mikemol.pathsforward.timevalue import duration, parse
@@ -30,6 +29,7 @@ from rdflib.namespace import DCTERMS
 from nemik._typing import TYPE_CHECKING
 from nemik.check import survey
 from nemik.index import NEMIK, OSLC_CM
+from nemik.schedule import Schedule
 from nemik.vocab import BASE
 from nemik.wake import AWAKE, parse_args, report
 
@@ -85,15 +85,6 @@ def recurrence_id(when: datetime | date, dtstart: str) -> str:
     return _datetime(when).astimezone(UTC).strftime("%Y%m%dT%H%M%SZ")
 
 
-class Schedule(NamedTuple):
-    """The fields that place an alarm's card in time: when it starts, is due and repeats."""
-
-    dtstart: str = ""
-    due: str = ""
-    rrule: str = ""
-    exdates: tuple[str, ...] = ()
-
-
 def fires_between(
     trigger: str,
     start: datetime,
@@ -113,8 +104,9 @@ def fires_between(
         anchor to count from.
 
     """
-    dtstart, due, rrule, exdates = schedule or Schedule()
-    base = fires_at(trigger, dtstart, due)
+    plan = schedule or Schedule()
+    dtstart, rrule = plan.dtstart, plan.rrule
+    base = fires_at(trigger, dtstart, plan.due)
     if base is None:
         return []
     if not rrule or trigger.startswith("VALUE=DATE-TIME:"):
@@ -133,7 +125,7 @@ def fires_between(
             if isinstance(w := parse(x).when, datetime)
             else datetime.combine(w, time(0)).astimezone()
         )
-        for x in exdates
+        for x in plan.exdates
     }
     out = []
     # Occurrences whose firing can fall in the window: shift the window back by the offset.
@@ -182,9 +174,7 @@ def fired_alarms(
                         dtstart=val(n, NEMIK.dtstart),
                         due=val(n, NEMIK.due),
                         rrule=val(n, NEMIK.rrule),
-                        exdates=tuple(
-                            sorted(str(x) for x in g.objects(n, NEMIK.exdate))
-                        ),
+                        exdates=sorted(str(x) for x in g.objects(n, NEMIK.exdate)),
                     ),
                     done={str(r): "" for r in g.objects(n, NEMIK.occurrenceDone)},
                 )

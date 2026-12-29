@@ -4,7 +4,8 @@
 
 from datetime import UTC, datetime
 
-from nemik.alarm import Schedule, fires_between
+from nemik.alarm import fires_between
+from nemik.schedule import Schedule
 
 START = datetime(2026, 1, 1, tzinfo=UTC)
 END = datetime(2026, 1, 8, tzinfo=UTC)

@@ -14,17 +14,16 @@ from __future__ import annotations
 
 import argparse
 import json
-from datetime import UTC, datetime
+import time
 from pathlib import Path
 from typing import NamedTuple
 
 from rdflib import Graph
-from rdflib.namespace import DCTERMS
 
-from nemik.adapter import waypoint_uri
 from nemik.check import survey
 from nemik.packaged import files
 from nemik.queuefiles import default_root
+from nemik.queuerows import SECONDS_A_DAY, issued
 from nemik.rank import fleet_repos, load_composition, rank
 from nemik.say import say
 from nemik.score import load_weights
@@ -66,10 +65,10 @@ def days_limit(text: str | None = None) -> int:
     return int(str(section.get("days", DEFAULT_DAYS)))
 
 
-def starved(
-    g: Graph, repo: str, now: datetime, days: int = DEFAULT_DAYS
-) -> list[Starved]:
+def starved(g: Graph, repo: str, now: int, days: int = DEFAULT_DAYS) -> list[Starved]:
     """`repo`'s ready cards that waited over `days` while later-issued cards ranked above them.
+
+    `now` is in epoch seconds. The limit is of whole days: 14.9 days is not over 14.
 
     Returns:
         The starved cards, longest wait first.
@@ -77,30 +76,26 @@ def starved(
     """
     order = rank(g, repo, load_weights(), load_composition())
     symbols = [str(row["symbol"]) for row in order]
-    issued: dict[str, datetime] = {}
-    for symbol in symbols:
-        stamp = g.value(waypoint_uri(repo, symbol), DCTERMS.created)
-        if stamp is not None:
-            issued[symbol] = datetime.fromisoformat(str(stamp))
+    born = issued(g, repo, symbols)
     found: list[Starved] = []
     for i, symbol in enumerate(symbols):
-        born = issued.get(symbol)
-        if born is None or (now - born).days <= days:
+        if symbol not in born:
             continue
-        ahead = [s for s in symbols[:i] if issued.get(s, born) > born]
+        waited = now - born[symbol]
+        if waited // SECONDS_A_DAY <= days:
+            continue
+        ahead = [s for s in symbols[:i] if s in born and born[s] > born[symbol]]
         if ahead:
             found.append(
                 Starved(
-                    f"{repo}:{symbol}",
-                    round((now - born).total_seconds() / 86400, 1),
-                    len(ahead),
+                    f"{repo}:{symbol}", round(waited / SECONDS_A_DAY, 1), len(ahead)
                 )
             )
     return sorted(found, key=_longest_waiting)
 
 
 def starved_fleet(
-    g: Graph, repos: list[str], now: datetime, days: int = DEFAULT_DAYS
+    g: Graph, repos: list[str], now: int, days: int = DEFAULT_DAYS
 ) -> list[Starved]:
     """`starved` over the given repos, or every repo of the graph when none is given.
 
@@ -141,8 +136,7 @@ def main(argv: list[str] | None = None, g: Graph | None = None) -> None:
             if qg is not None:
                 g += qg
     days = args.days if args.days is not None else days_limit()
-    now = datetime.now(UTC)
-    found = starved_fleet(g, args.repos, now, days)
+    found = starved_fleet(g, args.repos, int(time.time()), days)
     if args.json:
         rows: list[dict[str, object]] = [
             dict(zip(s._fields, s, strict=True)) for s in found

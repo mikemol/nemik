@@ -14,7 +14,7 @@ if TYPE_CHECKING:
 
     from rdflib import Graph
 
-NOW = datetime(2026, 10, 10, 0, 0, tzinfo=UTC)
+NOW = int(datetime(2026, 10, 10, 0, 0, tzinfo=UTC).timestamp())
 WAITED_A = 9.0
 WAITED_B = 7.0
 
@@ -76,11 +76,12 @@ def test_a_newer_card_with_work_behind_it_passes_an_older_one(tmp_path: Path) ->
 
 
 def test_a_card_with_no_issue_stamp_has_an_unknown_wait(tmp_path: Path) -> None:
-    """No stamp is -1 and passed by no one, never a guessed age."""
-    g = _repo(tmp_path, [_card("W1", "ready", None)])
-    (row,) = queue_rows(g, "alpha", NOW)
-    assert row.waited_days == UNKNOWN
-    assert row.overtaken_by == 0
+    """No stamp is -1 and passed by no one, never a guessed age; nor is a stamp like 21:4x."""
+    for stamp in (None, "2026-09-22T21:4xZ"):
+        g = _repo(tmp_path, [_card("W1", "ready", stamp)])
+        (row,) = queue_rows(g, "alpha", NOW)
+        assert row.waited_days == UNKNOWN
+        assert row.overtaken_by == 0
 
 
 def test_the_fleet_names_each_repo(tmp_path: Path) -> None:

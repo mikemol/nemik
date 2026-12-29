@@ -151,6 +151,7 @@ NEMIK_PY = [
     "src/nemik/runrows.py",
     "src/nemik/salience.py",
     "src/nemik/say.py",
+    "src/nemik/schedule.py",
     "src/nemik/schemagen.py",
     "src/nemik/score.py",
     "src/nemik/serve.py",

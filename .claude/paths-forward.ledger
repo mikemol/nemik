@@ -12770,3 +12770,73 @@
 2026-12-28T23:54:48Z  status W3269 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
 2026-12-29T00:11:01Z  status W1769 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
 2026-12-29T00:19:45Z  interrupt W3282 minted    -         "Retro: off-round stack W1802, W3267 left the published round"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W1802
+2026-12-29T00:23:51Z  status W3267 blocked>done writer    "blocked -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T00:23:52Z  status W1769 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T00:23:52Z  status W1802 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T00:23:52Z  status W1957 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T00:23:52Z  status W3269 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T00:23:52Z  status W3280 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T00:23:53Z  status W1802 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T00:23:53Z  status W1853 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T00:23:53Z  status W1865 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T00:23:53Z  status W1880 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T00:24:12Z  status W1769 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T00:25:22Z  interrupt W3283 minted    -         "The post-commit hook builds //:.venv by a bare bazel that no admission and no in-gate reading shows, after the lander has left the gate"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=github:W510
+2026-12-29T00:25:25Z  interrupt W3284 minted    -         "Two records of when a repo last landed disagree on which repos they cover: landings.json and the reflog"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3281
+2026-12-29T00:26:19Z  status W1972 blocked>ready writer    "blocked -> ready"
+2026-12-29T00:26:19Z  status W2575 blocked>done writer    "blocked -> done"
+2026-12-29T00:29:35Z  status W3283 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T00:34:52Z  status W3283 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T00:36:05Z  interrupt W3285 minted    -         "Tombstone: 108 records of the queue's writer in the log store under namespace life are nemik's test runs and no act of life"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3284
+2026-12-29T00:36:28Z  status W1853 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T00:52:16Z  status W1865 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T00:52:22Z  status W1880 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T00:52:27Z  status W1932 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T01:14:18Z  status W1957 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T01:20:13Z  status W1972 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T01:33:14Z  interrupt W3286 minted    -         "test_cache_user compares a survey of the host's fleet with one of a copy, and so depends on luthen's live pace file in the home directory"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3225
+2026-12-29T02:22:25Z  status W1865 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T02:22:31Z  status W1880 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T02:22:37Z  status W1932 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T02:22:44Z  status W3280 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T02:22:49Z  status W1769 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T02:23:32Z  interrupt W3287 minted    -         "queuerows' waited_days is -1 for a card whose wait is not known, a number that stands for none, in a row that nemik-serve publishes"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3280
+2026-12-29T02:40:45Z  status W3286 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T02:47:32Z  interrupt W3288 minted    -         "nemik-check warns of a card stored blocked whose evidence names a refs/review ref: a cut review ref makes its card working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=luthen-observability:W4761
+2026-12-29T02:48:02Z  status W1865 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T02:48:07Z  status W1880 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T02:48:12Z  status W1932 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T02:48:18Z  status W3280 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T02:48:24Z  status W1769 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T02:49:04Z  status W3288 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T02:51:16Z  status W2239 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T02:51:18Z  status W2242 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T02:51:20Z  status W2309 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T02:51:21Z  status W2332 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T02:51:23Z  status W2334 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T02:51:24Z  status W2342 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T02:51:26Z  status W2346 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T02:51:27Z  status W2347 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T02:51:29Z  status W2348 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T02:51:31Z  status W2353 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T02:51:33Z  status W2419 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T02:55:19Z  interrupt W3289 minted    -         "Triage the refs that wait for the host's verdict since 11-27: say which work is still wanted, replant what is, drop what is not, and send the live list oldest first"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=github:W120
+2026-12-29T02:57:52Z  status W2034 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T02:58:10Z  status W2222 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T02:58:20Z  status W2675 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T02:58:26Z  status W2680 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T02:58:35Z  status W2748 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T02:58:43Z  status W2764 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T02:58:56Z  status W2767 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T02:59:01Z  status W2806 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T02:59:13Z  status W2670 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T02:59:22Z  status W2210 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T02:59:29Z  status W2082 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T02:59:32Z  status W2979 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T02:59:41Z  status W2360 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T02:59:45Z  status W2661 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T02:59:55Z  status W2604 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T03:00:00Z  status W2605 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T03:00:19Z  status W2606 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T03:00:26Z  status W2607 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T03:03:04Z  status W3289 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
