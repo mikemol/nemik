@@ -93,7 +93,7 @@ TARGETS = [(src, "") for src in glob(["tests/test_*.py"]) if src != "tests/test_
             # nemik:W1532: the standing-17 probe is imported by name from tools/
             + (["tools/working_unnamed.py"] if src == "tests/test_working_unnamed.py" else [])
             # nemik:W1678: the wall atomizer is imported by name from tools/ with the closure map it reads
-            + (["tools/atomize_walls.py", "tools/codon_closure.py"] if src == "tests/test_atomize_walls.py" else [])
+            + (["tools/atomize_walls.py", "tools/codon_walls.py"] if src == "tests/test_atomize_walls.py" else [])
             # nemik:W1083: the landing classifier is imported by name from tools/
             + (["tools/landing_kind.py"] if src == "tests/test_landing_kind.py" else [])
             # nemik:W2032: the pace replay is imported by name from tools/

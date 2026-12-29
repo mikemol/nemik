@@ -1,6 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2026 Mike Mol
-"""nemik:W1678: tools/atomize_walls.py turns a blocker closure into wall cards and row cards."""
+"""nemik:W1678: tools/atomize_walls.py turns a blocker closure into wall cards and row cards.
+
+nemik:W2590: the walls are the ones tools/codon_walls.py measures, so the tests build facts and
+measures as codon_walls gives them and no longer parse source text of their own.
+"""
 
 from atomize_walls import (
     minted,
@@ -14,48 +18,73 @@ from atomize_walls import (
     wave_note,
     waves,
 )
-from codon_closure import Row, own_row
+from codon_walls import Facts, measure, walls_of
 
-ROWS: dict[str, Row] = {
-    "leaf": own_row("import json\n"),
-    "cli": own_row("import argparse\nfrom nemik import leaf\n"),
-    "data": own_row(
-        "from dataclasses import dataclass\n\n\n@dataclass(frozen=True)\nclass P:\n    x: int\n"
-    ),
-    "top": own_row(
-        "import argparse\nfrom nemik import data\nfrom nemik.cli import main\n"
-    ),
+DATACLASS = "dataclasses.dataclass"
+OWN: dict[str, set[str]] = {
+    "leaf": set(),
+    "cli": {"argparse"},
+    "data": {DATACLASS},
+    "top": {"argparse"},
+}
+MEASURED: dict[str, list[str]] = {
+    "leaf": [],
+    "cli": ["argparse"],
+    "data": [DATACLASS],
+    "top": ["argparse", DATACLASS],
 }
 LISTED = ["cli", "data", "top"]
 
 
-def test_the_decorator_and_the_import_of_dataclasses_are_one_wall() -> None:
-    """A module carrying both is listed once under one kind, and sites repeat no module."""
-    assert sites_of(ROWS)["dataclass"] == ["data"]
-    assert sites_of(ROWS)["argparse"] == ["cli", "top"]
+def test_a_wall_lists_each_module_that_carries_it_once() -> None:
+    """The sites of a wall are the modules whose own text carries it, sorted."""
+    assert sites_of(OWN)[DATACLASS] == ["data"]
+    assert sites_of(OWN)["argparse"] == ["cli", "top"]
 
 
 def test_a_row_needs_the_walls_of_its_whole_closure() -> None:
-    """`top` reaches dataclass through `data` and argparse through itself and `cli`."""
-    assert needs_of(ROWS, LISTED) == {
+    """`top` reaches the dataclass wall through `data` and argparse through itself and `cli`."""
+    assert needs_of(MEASURED, LISTED) == {
         "cli": ["argparse"],
-        "data": ["dataclass"],
-        "top": ["argparse", "dataclass"],
+        "data": [DATACLASS],
+        "top": ["argparse", DATACLASS],
     }
+
+
+def test_a_module_the_measure_does_not_know_needs_nothing() -> None:
+    """A listed module with no row in the measure has no walls, not a crash."""
+    assert needs_of(MEASURED, ["absent"]) == {"absent": []}
 
 
 def test_the_plan_has_one_wall_per_kind_and_one_row_per_module() -> None:
     """Walls carry the modules that use the kind as manifest and wait on nothing."""
-    walls, rows = plan(ROWS, LISTED)
+    needs = needs_of(MEASURED, LISTED)
+    walls, rows = plan(needs, sites_of(OWN), LISTED)
     assert [w.title for w in walls] == [
         wall_title("argparse"),
-        wall_title("dataclass"),
+        wall_title(DATACLASS),
     ]
     assert walls[0].manifest == ("src/nemik/cli.py", "src/nemik/top.py")
     assert walls[0].size == "small"
     assert all(w.waits_on == () for w in walls)
     assert [r.title for r in rows] == [row_title(n) for n in LISTED]
-    assert rows[2].waits_on == ("argparse", "dataclass")
+    assert rows[2].waits_on == ("argparse", DATACLASS)
+
+
+def test_a_wall_title_names_the_table_label_it_has_no_phrase_for() -> None:
+    """An unlisted label stands for itself, so a new wall never needs a table edit to be carded."""
+    assert wall_title("tomllib") == (
+        "Codon wall: make the modules that use tomllib compile without it"
+    )
+
+
+def test_the_walls_follow_the_compiler_table() -> None:
+    """An import line the table accepts is no wall; one it does not list is."""
+    none: frozenset[str] = frozenset()
+    facts = Facts(frozenset({"import argparse"}), frozenset(), none, frozenset())
+    assert measure({"cli": facts}, frozenset()) == {"cli": ["argparse"]}
+    assert measure({"cli": facts}, frozenset({"import argparse"})) == {"cli": []}
+    assert walls_of(facts, frozenset()) == {"argparse"}
 
 
 def test_the_sizes_follow_the_number_of_modules() -> None:

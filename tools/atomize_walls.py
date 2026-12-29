@@ -2,9 +2,11 @@
 # Copyright (c) 2026 Mike Mol
 """atomize_walls: card the Codon walls so the graph ranks the levers (nemik:W1678, W1411).
 
-One wall card per blocker kind found in any baseline module's import closure, one row card per
-baseline module blocked on the wall cards of its closure (tools/codon_closure.py). The graph's
-downstream weight then ranks each wall by the rows under it, so no table has to be read by hand.
+One wall card per wall found in any baseline module's import closure, one row card per baseline
+module blocked on the wall cards of its closure. The walls are read the way tools/codon_walls.py
+reads them (read_package, load_table and measure over the compiler-probed table), so the two
+tools name the same wall by the same label (nemik:W2590). The graph's downstream weight then ranks
+each wall by the rows under it, so no table has to be read by hand.
 
 Idempotent by title: a card whose exact title already exists is reused and its manifest and blockers
 are written again, so a partial run is finished by running it again. Without `--apply` it prints the
@@ -21,21 +23,21 @@ from fractions import Fraction
 from pathlib import Path
 from typing import NamedTuple
 
-from codon_closure import Row, closure, own_row
+from codon_walls import load_table, measure, read_package, walls_of
 from mikemol.procrun.proc import capture
 
 ZERO = Fraction(0)
 STATE = ".claude/paths-forward.json"
-MERGE = {"@dataclass": "dataclass", "dataclasses": "dataclass"}
 WHAT = {
-    "mikemol": "the mikemol libraries",
-    "typing.TYPE_CHECKING": "TYPE_CHECKING blocks",
+    "mikemol.* (third-party)": "the mikemol libraries",
+    "TYPE_CHECKING": "TYPE_CHECKING blocks",
     "collections.abc": "collections.abc imports",
-    "importlib": "importlib.resources and importlib.metadata",
-    "dataclass": "the dataclass decorator and import",
+    "importlib.resources": "importlib.resources",
+    "importlib.metadata": "importlib.metadata",
+    "dataclasses.dataclass": "the dataclass decorator and import",
     "datetime.UTC": "datetime.UTC",
-    "http": "http.client",
-    "xml": "xml.etree",
+    "http.client": "http.client",
+    "xml.etree": "xml.etree",
     "google": "the protobuf message import",
 }
 SMALL, MEDIUM = 3, 12
@@ -43,22 +45,12 @@ QUEUE_LINE = re.compile(r"^\s*\d+\.\s+(W\d+)\s+\S+\s+(.*?)(?:\s+—\s.*)?$")
 
 
 class Spec(NamedTuple):
-    """One card to write: its title, manifest and size, and the wall kinds it waits on."""
+    """One card to write: its title, manifest and size, and the walls it waits on."""
 
     title: str
     manifest: tuple[str, ...]
     size: str
     waits_on: tuple[str, ...]
-
-
-def kind_of(raw: str) -> str:
-    """Name a blocker kind, the decorator and the import of dataclasses being one.
-
-    Returns:
-        The merged kind name.
-
-    """
-    return MERGE.get(raw, raw)
 
 
 def wall_title(kind: str) -> str:
@@ -95,39 +87,46 @@ def size_of(count: int) -> str:
     return "medium" if count <= MEDIUM else "large"
 
 
-def sites_of(rows: dict[str, Row]) -> dict[str, list[str]]:
-    """Map each blocker kind to the modules that carry it in their own source.
+def sites_of(own: dict[str, set[str]]) -> dict[str, list[str]]:
+    """Map each wall to the modules that carry it in their own source.
+
+    Args:
+        own: The walls of each module's own text, as codon_walls.walls_of names them.
 
     Returns:
-        {kind: sorted module names}, each module once.
+        {wall: sorted module names}, each module once.
 
     """
     sites: dict[str, set[str]] = {}
-    for name, (own, _deps) in rows.items():
-        for raw in own:
-            sites.setdefault(kind_of(raw), set()).add(name)
-    return {kind: sorted(names) for kind, names in sites.items()}
+    for name, walls in own.items():
+        for wall in walls:
+            sites.setdefault(wall, set()).add(name)
+    return {wall: sorted(names) for wall, names in sites.items()}
 
 
-def needs_of(rows: dict[str, Row], listed: list[str]) -> dict[str, list[str]]:
-    """Map each listed module to the blocker kinds anywhere in its closure.
+def needs_of(measured: dict[str, list[str]], listed: list[str]) -> dict[str, list[str]]:
+    """Map each listed module to the walls anywhere in its closure.
+
+    Args:
+        measured: The walls reached through each module's closure, as codon_walls.measure gives.
+        listed: The baseline modules.
 
     Returns:
-        {module: sorted kinds}.
+        {module: sorted walls}; a module the measure does not know has none.
 
     """
-    return {name: sorted({kind_of(k) for k in closure(rows, name)}) for name in listed}
+    return {name: sorted(measured.get(name, [])) for name in listed}
 
 
-def plan(rows: dict[str, Row], listed: list[str]) -> tuple[list[Spec], list[Spec]]:
+def plan(
+    needs: dict[str, list[str]], sites: dict[str, list[str]], listed: list[str]
+) -> tuple[list[Spec], list[Spec]]:
     """Build the wall cards and the row cards.
 
     Returns:
         (the wall specs, the row specs); a wall waits on nothing, a row on its closure's walls.
 
     """
-    needs = needs_of(rows, listed)
-    sites = sites_of(rows)
     kinds = sorted({kind for found in needs.values() for kind in found})
     walls = []
     for kind in kinds:
@@ -147,14 +146,14 @@ def plan(rows: dict[str, Row], listed: list[str]) -> tuple[list[Spec], list[Spec
 def waves(
     needs: dict[str, list[str]], sites: dict[str, list[str]]
 ) -> list[tuple[str, int, int]]:
-    """Order the wall kinds greedily by how close each makes the rows to free, per module to change.
+    """Order the walls greedily by how close each makes the rows to free, per module to change.
 
-    A kind scores, over the rows still blocked that carry it, one over each row's remaining kinds,
-    divided by the number of modules that carry it themselves (at least one). The best kind is
-    taken, the rows are re-counted, and so on; ties go to the kind name.
+    A wall scores, over the rows still blocked that carry it, one over each row's remaining walls,
+    divided by the number of modules that carry it themselves (at least one). The best wall is
+    taken, the rows are re-counted, and so on; ties go to the wall's name.
 
     Returns:
-        (kind, the rows free once it and every earlier kind are fixed, its module count), in order.
+        (wall, the rows free once it and every earlier wall are fixed, its module count), in order.
 
     """
     remaining = {name: set(kinds) for name, kinds in needs.items()}
@@ -268,8 +267,8 @@ def apply(
     Args:
         walls: The wall specs, in the order of `kinds`.
         rows_out: The row specs.
-        kinds: The kind name of each wall spec.
-        notes: Each kind's wave note, written as the card's next step.
+        kinds: The wall of each wall spec.
+        notes: Each wall's wave note, written as the card's next step.
 
     """
     existing = parse_queue(writer("--queue"))
@@ -297,6 +296,20 @@ def apply(
     sys.stdout.write(f"cards created: {len(existing) - made}\n")
 
 
+BASELINE = Path("codon-baseline.json")
+
+
+def baseline_modules() -> list[str]:
+    """Name the modules codon-baseline.json lists.
+
+    Returns:
+        The module names, sorted; empty when the file is not an object.
+
+    """
+    parsed: object = json.loads(BASELINE.read_text(encoding="utf-8"))
+    return sorted(str(name) for name in parsed) if isinstance(parsed, dict) else []
+
+
 def main() -> int:
     """Print the plan, and with --apply write it.
 
@@ -304,22 +317,18 @@ def main() -> int:
         0, or 2 when run outside the repo root.
 
     """
-    src, baseline = Path("src/nemik"), Path("codon-baseline.json")
-    if not src.is_dir() or not baseline.is_file():
+    if not (Path("src") / "nemik").is_dir() or not BASELINE.is_file():
         sys.stderr.write("atomize_walls: run from the repo root\n")
         return 2
-    rows = {
-        p.stem: own_row(p.read_text(encoding="utf-8"))
-        for p in src.glob("*.py")
-        if p.stem != "__init__"
-    }
-    parsed: object = json.loads(baseline.read_text(encoding="utf-8"))
-    listed = sorted(str(name) for name in parsed) if isinstance(parsed, dict) else []
-    walls, rows_out = plan(rows, listed)
-    needs = needs_of(rows, listed)
-    kinds = sorted({kind for found in needs.values() for kind in found})
+    package = read_package(Path("src"))
+    accepted = load_table(Path())
+    own = {name: walls_of(facts, accepted) for name, facts in package.items()}
+    listed = baseline_modules()
+    needs = needs_of(measure(package, accepted), listed)
+    sites = sites_of(own)
+    walls, rows_out = plan(needs, sites, listed)
     under = Counter(kind for found in needs.values() for kind in found)
-    order = waves(needs, sites_of(rows))
+    order = waves(needs, sites)
     notes = {
         kind: wave_note(i + 1, len(order), free, cost)
         for i, (kind, free, cost) in enumerate(order)
@@ -333,7 +342,7 @@ def main() -> int:
             f"{free} free after)\n"
         )
     if "--apply" in sys.argv:
-        apply(walls, rows_out, kinds, notes)
+        apply(walls, rows_out, sorted(under), notes)
     return 0
 
 
