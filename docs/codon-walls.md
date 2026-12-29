@@ -46,6 +46,27 @@ cost: the baseline loses two entries (one per mode) and gains none. W1672 is the
 instance (`floorasks`). A new hub module would add two entries of its own, so it pays only when it
 frees three or more rows.
 
+## When a feature needs a walled module (nemik:W2759, W1978)
+
+The closure rule runs forward too: a NEW module that imports a walled one reaches every wall in that
+module's closure, and brings a row to `codon-baseline.json` and its walls to `codon-walls.json`. Both
+are ratchets whose target is zero, so that is a rise, and a rise is refused.
+
+What an author does, in this order:
+
+1. Split the feature. Its pure part (the rule, the arithmetic, the rows) goes in a module whose
+   imports all compile, and the call into the walled module in a thin shell.
+2. Put the shell in a module that has the wall already: the rise is then none.
+3. Take the stand-in before the walled name: `nemik._typing` for `TYPE_CHECKING`, `nemik.jsonarena`
+   and `nemik.jsonparse` for JSON, `nemik.tomlreader.read` for TOML, `nemik.clock` for UTC time.
+4. Only if none of those fits is it a new row: the card says so and names each wall.
+
+**Compiling is not running.** The census compiles `import nemik.<module>`, and Codon looks into a
+function's body only when something calls it. So call it: `codon-runs.json` counts the public functions
+that Codon refuses once they are called, and a line in `tests/fixtures/apischema/codon-calls.txt` holds
+one call to the same answer in both runtimes. `nemik.tomlreader.loads` took `tomllib` off sixteen rows
+here while each call of it failed (nemik:W2034).
+
 ## Rows that remain, by cost
 
 1. Single-wall rows with a mechanical fix: none are left that sit outside `adapter` and the
@@ -168,7 +189,6 @@ plus its own four single-file edits plus the cross-file `frozenset` change, then
 The first negative finding no longer holds: `nemik.warrants` compiles under the pinned Codon by
 nemik-only work (nemik:W2871; `codon-baseline.json` 116 to 114 cells, `codon-walls.json` 697 to 683).
 The `tomllib` step in the score and pins chains has a nemik-only spelling in `nemik.tomlreader`
-(nemik:W2872), a pure TOML 1.0 reader held equal to `tomllib.loads` over the four packaged files
-(bands, connectors, rank-weights, workflows) and a table of cases, not over pyproject.toml,
-ruff-house.toml, paper.toml or the files calendars, pins, vtodo and check read; it is not yet
-probe-compiled under Codon, and its twelve importers in src still read `tomllib`. The other chains stand as measured on 2026-11-28.
+(nemik:W2872), and since 2026-12-26 no module of nemik imports `tomllib` (nemik:W3205). On 2026-12-29
+`read` was added to it, which runs under Codon (nemik:W2034). Its callers still take `loads`, a dict
+of mixed values, which does not (nemik:W2035). The other chains stand as measured on 2026-11-28.

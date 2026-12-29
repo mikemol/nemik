@@ -55,9 +55,12 @@ transcript). A repo painted into a corner by ratchets is weather:
   That is an incident: an A-card for the occurrence, the stuck work blocked on it, and the upstream
   paydown card cited.
 
-Detection, still to design (nemik:W2177): the forecast's explicit impasse (nemik:W1665) combined with
-the blocked_on graph. An impasse whose clearing cards all belong to another repo mints or proposes
-the A-card.
+Detection is built (nemik:W2177, W2851, W2852). `nemik.impasse` takes the ratchets that a repo is
+behind on, by the pace file, and the open cards that touch them, and follows what each card waits for.
+When every one ends at a card of another repo, nemik-check warns the repo and names those cards. One
+paydown card that the repo can clear by itself makes the impasse local, and nothing is said; a behind
+ratchet with no paydown card is another finding (`BehindWithoutPaydownShape`). The warning proposes:
+no A-card is minted.
 
 ## Points of the second review that are nemik's
 
