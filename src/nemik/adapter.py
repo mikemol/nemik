@@ -13,7 +13,7 @@ import json
 import re
 import sys
 from datetime import datetime
-from importlib.metadata import PackageNotFoundError, distribution
+from pathlib import Path
 
 from mikemol.pathsforward import attach, ledger, model, store
 from rdflib import RDF, Graph, Literal, URIRef
@@ -27,32 +27,40 @@ from nemik.vocab import STATE_NAMES
 
 if TYPE_CHECKING:
     from collections.abc import Callable
-    from pathlib import Path
 
 BASE = urnbase.BASE  # nemik:W2147: from nemik.urnbase, a pure module; kept here by name
 
 
-def editable_install() -> bool:
+def editable_install(places: list[str]) -> bool:
     """Say whether the installed `nemik` distribution records itself as editable.
 
     An editable install runs the working tree, not what was installed: a CLI then behaves as
     whatever is checked out at the moment, and Bazel's sandbox cannot see it (nemik:W94, operator
-    ruling nemik:W93).
+    ruling nemik:W93). Its record is not beside the package, so it is looked for along `places`:
+    the first of them that holds an install of nemik answers, whatever a later one says, as it does
+    for importlib.metadata, which Codon lacks (nemik:W3298).
+
+    Args:
+        places: The directories packages are looked for in, sys.path of a running nemik.
 
     Returns:
-        True when PEP 610's direct_url.json marks the install editable, else False (including
-        when the distribution is not installed).
+        True when PEP 610's direct_url.json marks that install editable, else False (including
+        when it has no such file, or nemik is not installed).
 
     """
-    try:
-        text = distribution("nemik").read_text("direct_url.json")
-    except PackageNotFoundError:
-        return False
-    if not text:
-        return False
+    for place in places:
+        for found in Path(place or ".").glob("nemik-*.dist-info"):
+            return _marked_editable(found / "direct_url.json")
+    return False
+
+
+def _marked_editable(record: Path) -> bool:
     # PEP 610: a JSON object whose `dir_info` object carries the `editable` flag; anything else is
-    # not an editable install, and each step is narrowed from what the next one reads.
-    loaded: object = json.loads(text)
+    # not an editable install, and each step is narrowed from what the next one reads. An install
+    # from an index has no such file.
+    if not record.is_file():
+        return False
+    loaded: object = json.loads(record.read_text(encoding="utf-8"))
     if not isinstance(loaded, dict):
         return False
     info = loaded.get("dir_info")
@@ -61,7 +69,7 @@ def editable_install() -> bool:
     return bool(info.get("editable"))
 
 
-if editable_install():
+if editable_install(sys.path):
     sys.stderr.write(
         "nemik: WARNING running from an editable install; "
         "use the built venv: ./setup.sh (bazel build //:.venv)\n"
