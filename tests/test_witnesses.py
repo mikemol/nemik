@@ -9,7 +9,6 @@ import os
 import re
 import shutil
 import threading
-from datetime import UTC, datetime
 from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -19,6 +18,7 @@ import installed
 import pytest
 from mikemol.procrun.proc import capture
 
+from nemik.clock import epoch_seconds
 from nemik.serve import PageServer
 from nemik.witnesses import witness
 
@@ -74,11 +74,25 @@ def test_unobservable_fact_is_undefined_not_false() -> None:
     assert witness('input.nosuch["x"].ok')[0] == "undefined"
 
 
-def test_time_witness_uses_input_now() -> None:
-    """Time witness uses input now."""
-    q = 'time.parse_rfc3339_ns(input.now) >= time.parse_rfc3339_ns("2026-10-01T00:00:00Z")'
-    assert witness(q, now=datetime(2026, 9, 30, tzinfo=UTC))[0] == "false"
-    assert witness(q, now=datetime(2026, 10, 2, tzinfo=UTC))[0] == "true"
+@pytest.mark.parametrize(
+    "query",
+    [
+        'time.parse_rfc3339_ns(input.now) >= time.parse_rfc3339_ns("2026-10-01T00:00:00Z")',
+        'input.now >= "2026-10-01T00:00:00Z"',
+        'input.now >= "2026-10-01T00:00:00"',
+    ],
+)
+def test_time_witness_holds_from_its_own_second_on(query: str) -> None:
+    """The three forms cards use: a fraction in the text read as before the Z of its second."""
+    assert witness(query, clock=lambda: "2026-09-30T23:59:59Z")[0] == "false"
+    assert witness(query, clock=lambda: "2026-10-01T00:00:00Z")[0] == "true"
+
+
+def test_the_real_now_is_a_stamp_that_nemik_reads() -> None:
+    """With no clock given, a witness says when it was judged, as nemik.clock writes it."""
+    verdict, doc, _ = witness('input.now >= "2026"')
+    assert verdict == "true"
+    assert epoch_seconds(str(doc["now"])) > 0
 
 
 def _git(*args: str) -> None:

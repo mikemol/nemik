@@ -148,6 +148,35 @@ def test_a_firing_is_listed_until_it_is_recorded_as_sent(
     assert _recorded(state) == sorted(["life", key])
 
 
+def test_the_window_holds_its_first_second_and_not_its_last(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """life:W9 fires at 20:00:00Z, and a window given at another offset is the same instant."""
+    g = _graph(tmp_path)
+    words = ["--alarms", "--json", "--liveness", str(tmp_path / "none")]
+    for since, until, count in (
+        ("2026-10-01T20:00:00+00:00", "2026-10-01T20:00:01+00:00", 1),
+        ("2026-10-01T19:59:00+00:00", "2026-10-01T20:00:00+00:00", 0),
+        ("2026-10-01T16:00:00-04:00", "2026-10-01T16:00:01-04:00", 1),
+    ):
+        main([*words, "--since", since, "--until", until], g)
+        printed = capsys.readouterr().out
+        assert len(_alarms(printed)) == count
+    assert '"since": "2026-10-01T20:00:00Z"' in printed
+    assert '"until": "2026-10-01T20:00:01Z"' in printed
+
+
+def test_without_since_the_window_is_the_fifteen_minutes_before_until(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """The firing at 20:00:00Z is in the window that ends at 20:15, and not a second later."""
+    g = _graph(tmp_path)
+    words = ["--alarms", "--json", "--liveness", str(tmp_path / "none"), "--until"]
+    for until, count in (("20:15:00", 1), ("20:15:01", 0)):
+        main([*words, f"2026-10-01T{until}+00:00"], g)
+        assert len(_alarms(capsys.readouterr().out)) == count
+
+
 @pytest.mark.parametrize(
     "wrong",
     [
@@ -201,8 +230,9 @@ def test_a_sleeping_owner_of_a_fired_alarm_joins_the_wake_roster(
     (life,) = [r for r in rows if r["repo"] == "life"]
     assert life["state"] == "asleep"
     assert life["waiting"][0]["blocked"] == "life:W9"
-    assert due_nudges(rows, {})
-    assert due_nudges(rows, {"life": 9e18}) == []  # backoff applies as for blockers
+    now = window[1].timestamp()
+    assert due_nudges(rows, {}, now)
+    assert due_nudges(rows, {"life": now}, now) == []  # backoff applies as for blockers
     awake: Liveness = {"life": {"verdict": "ok"}}
     assert not [
         r

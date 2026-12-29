@@ -6,18 +6,18 @@ They answer "is it time to nudge, and have I already nudged recently", so a call
 reinvent the backoff's bookkeeping; nemik.rewakeage holds the rule itself.
 """
 
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime
 
 import pytest
 
 from nemik.wake import WakeRow, age_seconds, due_nudges
 
-NOW = datetime(2026, 9, 26, 12, 0, 0, tzinfo=UTC)
+NOW = datetime(2026, 9, 26, 12, 0, 0, tzinfo=UTC).timestamp()
 
 
 def test_age_seconds_computes_from_iso_last_tick() -> None:
     """Age seconds computes from iso last tick."""
-    then = (NOW - timedelta(hours=1)).isoformat()
+    then = "2026-09-26T11:00:00+00:00"
     assert age_seconds(then, NOW) == pytest.approx(3600.0, rel=0, abs=0)
 
 
@@ -32,8 +32,8 @@ def test_due_nudges_backs_off_for_thirty_minutes() -> None:
     rows: list[WakeRow] = [
         {"repo": "alpha", "state": "asleep", "waiting": [{"blocked": "x"}]}
     ]
-    assert due_nudges(rows, {"alpha": NOW.timestamp() - 10 * 60}, NOW) == []
-    assert due_nudges(rows, {"alpha": NOW.timestamp() - 31 * 60}, NOW) == rows
+    assert due_nudges(rows, {"alpha": NOW - 10 * 60}, NOW) == []
+    assert due_nudges(rows, {"alpha": NOW - 31 * 60}, NOW) == rows
 
 
 def test_due_nudges_filters_state_waiting_and_backoff_and_records_nothing() -> None:
@@ -52,7 +52,7 @@ def test_due_nudges_filters_state_waiting_and_backoff_and_records_nothing() -> N
             "waiting": [{"blocked": "z"}],
         },  # recently nudged
     ]
-    seen = {"delta": NOW.timestamp() - 60}
+    seen = {"delta": NOW - 60}
     due = due_nudges(rows, seen, NOW)
     assert [r["repo"] for r in due] == ["alpha"]
-    assert seen == {"delta": NOW.timestamp() - 60}
+    assert seen == {"delta": NOW - 60}

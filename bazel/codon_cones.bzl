@@ -447,6 +447,11 @@ CODON_CONES = {
         "src/nemik/__init__.py",
         "src/nemik/retrostub.py",
     ],
+    "rewakeage": [
+        "src/nemik/__init__.py",
+        "src/nemik/clock.py",
+        "src/nemik/rewakeage.py",
+    ],
     "rmtree": [
         "src/nemik/__init__.py",
         "src/nemik/rmtree.py",

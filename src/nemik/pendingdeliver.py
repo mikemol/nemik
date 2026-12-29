@@ -12,13 +12,15 @@ and not a flag of nemik-witnesses because it imports witnesses, which would make
 
 import argparse
 import sys
-from datetime import UTC, date, datetime, timedelta
+import time
 from pathlib import Path
 
+from nemik.clock import SECONDS_PER_DAY, iso_of
 from nemik.pending import closed_since
 from nemik.witnesses import deliver, queue_texts
 
 DEFAULT_DAYS = 3
+DAY = len("YYYY-MM-DD")
 
 
 class _Options(argparse.Namespace):
@@ -28,26 +30,26 @@ class _Options(argparse.Namespace):
     days: int
 
 
-def since_day(today: date, days: int) -> str:
+def since_day(now: int, days: int) -> str:
     """Name the first day that counts as lately.
 
     Args:
-        today: The current date.
+        now: The current moment, in unix seconds.
         days: How many days back a closed card is still announced.
 
     Returns:
-        `YYYYMMDD` of today minus `days`.
+        `YYYYMMDD` of the UTC day of `now` minus `days`.
 
     """
-    return (today - timedelta(days=days)).strftime("%Y%m%d")
+    return iso_of(now - days * SECONDS_PER_DAY)[:DAY].replace("-", "")
 
 
-def sweep(root: Path, today: date, days: int = DEFAULT_DAYS) -> list[Path]:
+def sweep(root: Path, now: int, days: int = DEFAULT_DAYS) -> list[Path]:
     """Write the letters owed for every card closed in the last few days.
 
     Args:
         root: The fleet root, holding each repo's directory.
-        today: The current date.
+        now: The current moment, in unix seconds.
         days: How many days back a closed card is still announced.
 
     Returns:
@@ -55,11 +57,10 @@ def sweep(root: Path, today: date, days: int = DEFAULT_DAYS) -> list[Path]:
 
     """
     queues = queue_texts(root)
+    today = iso_of(now)[:DAY]
     written: list[Path] = []
-    for repo, symbol, outcome in closed_since(queues, since_day(today, days)):
-        written.extend(
-            deliver(root, queues, (repo, symbol), outcome, today.isoformat())
-        )
+    for repo, symbol, outcome in closed_since(queues, since_day(now, days)):
+        written.extend(deliver(root, queues, (repo, symbol), outcome, today))
     return written
 
 
@@ -76,8 +77,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--root", type=Path, default=Path.home() / "github")
     parser.add_argument("--days", type=int, default=DEFAULT_DAYS)
     options = parser.parse_args(argv, namespace=_Options())
-    today = datetime.now(UTC).date()
-    for letter in sweep(options.root, today, options.days):
+    for letter in sweep(options.root, int(time.time()), options.days):
         sys.stdout.write(f"LETTER {letter}\n")
     return 0
 

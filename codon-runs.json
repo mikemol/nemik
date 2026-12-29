@@ -61,9 +61,6 @@
  "preview": {
   "compact": "'OrderedDict[str,object]' does not match expected type 'OrderedDict[str,str]'"
  },
- "rewakeage": {
-  "parse": "'datetime' object has no attribute 'tzinfo'"
- },
  "rounddigest": {
   "card_lines": "'JSON' does not match expected type 'object'",
   "digest": "'JSON' does not match expected type 'object'",

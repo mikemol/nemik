@@ -12840,3 +12840,50 @@
 2026-12-29T03:00:19Z  status W2606 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
 2026-12-29T03:00:26Z  status W2607 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
 2026-12-29T03:03:04Z  status W3289 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T03:31:20Z  status W3280 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T03:31:22Z  status W1865 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T03:31:24Z  status W1880 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T03:31:26Z  status W1932 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T03:31:30Z  status W1769 working>ready writer    "working -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T03:31:34Z  status W2034 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T03:40:31Z  interrupt W3290 minted    -         "The functions that tools/codon_runs.py cannot call become a registered ratchet in the pace, born at the count of that day"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W2034
+2026-12-29T03:41:24Z  status W1769 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T04:15:05Z  status W1957 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T04:15:09Z  status W1972 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T04:15:13Z  status W3286 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T04:16:19Z  status W1957 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T04:16:22Z  status W1972 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T04:16:25Z  status W3286 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T04:16:38Z  status W1873 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T04:17:47Z  status W2177 blocked>done writer    "blocked -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T04:18:44Z  status W2800 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T04:18:44Z  status W2804 blocked>done writer    "blocked -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T04:18:47Z  status W3084 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T04:18:47Z  status W3086 blocked>done writer    "blocked -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T04:18:50Z  status W3053 blocked>done writer    "blocked -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T04:18:55Z  status W2759 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T04:19:05Z  status W2204 blocked>done writer    "blocked -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T05:56:10Z  interrupt W3291 minted    -         "Gate slots 1: replay one week of the store's pressure through a pure slot_capacity against the fixed 1, counting slot-reads admitted and held"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W2484
+2026-12-29T05:56:31Z  interrupt W3292 minted    -         "Gate slots 2: bind by measurement which pressure (CPU, IO or memory) each kind of gate run raises"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W2484
+2026-12-29T05:56:39Z  interrupt W3293 minted    -         "Gate slots 3: a pure slot_capacity(levels, history, declared) with thresholds, dwell and fallback, tested on a planted history"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W2484
+2026-12-29T05:56:45Z  interrupt W3294 minted    -         "Gate slots 4: gauges of the derived number, its learned thresholds and whether it is the fallback"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W2484
+2026-12-29T05:57:11Z  status W3292 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T05:57:16Z  status W3293 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T05:57:21Z  status W3294 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T05:57:28Z  status W3075 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T05:59:15Z  status W3291 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T06:00:11Z  interrupt W3295 minted    -         "Gate slots 0: a record of the wait: when a stack was ready to go and what held it, a gate, the host's word, or a review"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3291
+2026-12-29T06:00:15Z  status W3291 blocked>done writer    "blocked -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T06:00:15Z  status W3292 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T06:00:34Z  status W3292 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T06:14:25Z  status W2082 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T06:21:05Z  status W1957 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T06:21:11Z  status W2210 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T06:21:26Z  status W2764 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T06:23:38Z  interrupt W3296 minted    -         "rewakeage.instant, which reads a stamp with an offset or a fraction, moves into nemik.clock, so that the package has one reader of an instant"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W1957
+2026-12-29T06:24:14Z  status W1957 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T06:24:58Z  status W2213 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T06:24:58Z  status W2215 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T06:28:41Z  status W1957 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T06:32:05Z  status W3168 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T06:32:24Z  status W1957 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465

@@ -220,6 +220,17 @@ def fired_alarms(
     return sorted(out, key=operator.itemgetter("at", "ref", "trigger"))
 
 
+def fired_within(g: Graph, start: float, end: float, liveness: Liveness) -> list[Alarm]:
+    """Find what fired_alarms finds, for a window in unix seconds, as nemik.wake gives it.
+
+    Returns:
+        The alarms that fired in [start, end), oldest first.
+
+    """
+    since, until = (datetime.fromtimestamp(at, UTC) for at in (start, end))
+    return fired_alarms(g, since, until, liveness)
+
+
 def main(argv: list[str] | None = None, g: Graph | None = None) -> None:
     """Run nemik-wake: print the roster of workstreams, or with --alarms the alarms that fired.
 
@@ -235,4 +246,4 @@ def main(argv: list[str] | None = None, g: Graph | None = None) -> None:
             for _, qg, _ in survey(args.root, check=False):
                 if qg is not None:
                     g += qg
-    report(args, g, fired_alarms)
+    report(args, g, fired_within)

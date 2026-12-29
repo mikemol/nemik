@@ -23,7 +23,6 @@ import re
 import sys
 import time
 import urllib.parse
-from datetime import UTC, datetime
 from pathlib import Path
 from typing import TypedDict
 
@@ -32,6 +31,7 @@ from mikemol.procrun.proc import capture
 
 from nemik import edgeletters, hostapply
 from nemik._typing import TYPE_CHECKING
+from nemik.clock import utc_stamp
 from nemik.delivery import owed, stamp
 from nemik.flags import command_line, parse_flags
 from nemik.pacecli import export_dir
@@ -371,8 +371,7 @@ def _apply(key: str) -> Fact | None:
         return None
     if isinstance(export, hostapply.NoExport):
         return None
-    now = datetime.now(UTC).isoformat(timespec="seconds")
-    seen = hostapply.fact(export, key, now)
+    seen = hostapply.fact(export, key, utc_stamp())
     if isinstance(seen, hostapply.NoSuchRow):
         return None
     mark = seen.row.applied
@@ -405,8 +404,10 @@ OBSERVERS: dict[str, Callable[[str], Fact | None]] = {
 }
 
 
-def facts(query: str, now: datetime | None = None) -> tuple[Fact, list[str]]:
+def facts(query: str, clock: Callable[[], str] = utc_stamp) -> tuple[Fact, list[str]]:
     """(input document, unobservable refs) for exactly the facts `query` references.
+
+    `clock` gives the document's `now`, in the form nemik.clock writes.
 
     Returns:
         The input document, and the refs that could not be observed.
@@ -423,7 +424,7 @@ def facts(query: str, now: datetime | None = None) -> tuple[Fact, list[str]]:
             missing.append(f'{obs}["{key}"]')
         else:
             observed.setdefault(obs, {})[key] = fact
-    doc: Fact = {"now": (now or datetime.now(UTC)).isoformat()}
+    doc: Fact = {"now": clock()}
     doc.update(observed)
     return doc, missing
 
@@ -565,7 +566,7 @@ def is_rego(query: str, lang: str = "") -> bool:
 
 
 def witness(
-    query: str, now: datetime | None = None, lang: str = ""
+    query: str, lang: str = "", clock: Callable[[], str] = utc_stamp
 ) -> tuple[str, dict[str, object], list[str]]:
     """Give 'true', 'false' or 'undefined' for a waypoint's witness, with the facts that decided it.
 
@@ -579,13 +580,13 @@ def witness(
 
     """
     if not is_rego(query, lang):
-        stamp = (now or datetime.now(UTC)).isoformat()
+        now = clock()
         fact = _promql(query)
         if fact is None:
-            return "undefined", {"now": stamp}, [f'promql["{query}"]']
+            return "undefined", {"now": now}, [f'promql["{query}"]']
         verdict = "false" if fact["empty"] else "true"
-        return verdict, {"now": stamp, "promql": {query: fact}}, []
-    doc, missing = facts(query, now)
+        return verdict, {"now": now, "promql": {query: fact}}, []
+    doc, missing = facts(query, clock=clock)
     return evaluate(query, doc, missing), doc, missing
 
 
@@ -829,7 +830,7 @@ def wait(
     window: tuple[float, float],
     sleep: Callable[[float], None] = time.sleep,
     clock: Callable[[], float] = time.monotonic,
-    stamp: Callable[[], str] = lambda: datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    stamp: Callable[[], str] = utc_stamp,
 ) -> tuple[int, str]:
     """Poll until the witness holds, the timeout passes, or it cannot be evaluated.
 

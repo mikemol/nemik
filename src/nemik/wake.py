@@ -22,7 +22,8 @@ from __future__ import annotations
 import json
 import os
 import sys
-from datetime import UTC, datetime, timedelta
+import time
+from datetime import datetime
 from pathlib import Path
 from typing import TypedDict
 
@@ -31,6 +32,7 @@ from mikemol.procrun.proc import capture
 from nemik import rewakeage
 from nemik._typing import TYPE_CHECKING
 from nemik.blocks import inbound, operator_asks, with_salience
+from nemik.clock import iso_of
 from nemik.flags import command_line, parse_flags
 from nemik.index import NEMIK
 from nemik.luthenseries import load
@@ -48,6 +50,7 @@ if TYPE_CHECKING:
     from nemik.luthenseries import Series
 
 SERIES = "luthen-series.json"  # luthen's loop and token snapshot
+ALARM_WINDOW_S = 15 * 60  # how far back the alarms are looked for without --since
 
 AWAKE = {"ok": "awake", "dormant": "asleep"}
 ROSTER_ORDER = {"asleep": 0, "idle": 1, "unknown": 2, "awake": 3}
@@ -84,7 +87,8 @@ class Alarm(TypedDict):
 if TYPE_CHECKING:
     # nemik:W3265: what finds the alarms that fired in a window. nemik.alarm hands it over, so that
     # the roster's other readers do not load the calendar libraries with it
-    Fired = Callable[[Graph, datetime, datetime, Liveness], list[Alarm]]
+    # The window is [start, end), in unix seconds
+    Fired = Callable[[Graph, float, float, Liveness], list[Alarm]]
 
 
 class Waiter(TypedDict):
@@ -167,8 +171,8 @@ def read_liveness(root: Path, source: str | None) -> tuple[Liveness, str]:
         return {}, f"unreadable: {exc}"
 
 
-def age_seconds(last_tick: str, now: datetime | None = None) -> float | None:
-    """Seconds between an ISO-8601 `last_tick` and `now` (default: real now).
+def age_seconds(last_tick: str, now: float) -> float | None:
+    """Seconds between an ISO-8601 `last_tick` and `now`, in epoch seconds.
 
     A caller gets an age, not a raw timestamp it has to subtract itself -- the gap luthen's W117
     named (nemik:W18). It goes into a row that is published as JSON, where no age is a null.
@@ -177,7 +181,7 @@ def age_seconds(last_tick: str, now: datetime | None = None) -> float | None:
         The age in seconds, or None when the stamp is unusable.
 
     """
-    seen = rewakeage.age_of(last_tick, now or datetime.now(UTC))
+    seen = rewakeage.age_of(last_tick, now)
     return seen.seconds if isinstance(seen, rewakeage.Age) else None
 
 
@@ -192,11 +196,7 @@ def _roster_key(row: WakeRow) -> tuple[int, int, str]:
 
 
 def roster(
-    g: Graph,
-    liveness: Liveness,
-    *,
-    now: datetime | None = None,
-    alarms: list[Alarm] | None = None,
+    g: Graph, liveness: Liveness, *, alarms: list[Alarm] | None = None
 ) -> list[WakeRow]:
     """One row per workstream something is waiting on, sleepers with waiters first.
 
@@ -205,9 +205,10 @@ def roster(
     owner gets W168's send-ready line instead and no row.
 
     Returns:
-        The roster rows, sleepers with waiters first.
+        The roster rows, sleepers with waiters first; each tick's age is as of this call.
 
     """
+    now = time.time()
     rows: dict[str, WakeRow] = {}
     for a in alarms or []:
         if (
@@ -303,20 +304,19 @@ def nudges_path() -> Path:
 
 
 def due_nudges(
-    rows: list[WakeRow], seen: dict[str, float], now: datetime | None = None
+    rows: list[WakeRow], seen: dict[str, float], now: float
 ) -> list[WakeRow]:
-    """Rows worth nudging now (asleep or idle, something waiting, backoff not active).
+    """Rows worth nudging at `now` (asleep or idle, something waiting, backoff not active).
 
     Args:
         rows: The roster.
         seen: {repo: unix seconds of its last nudge}, as record_sent keeps it; not changed.
-        now: The moment to judge at; the real now by default.
+        now: The moment to judge at, in unix seconds.
 
     Returns:
         The rows to nudge.
 
     """
-    now = now or datetime.now(UTC)
     due = []
     for r in rows:
         if r["state"] not in {"asleep", "idle"} or not r["waiting"]:
@@ -374,7 +374,7 @@ def _is_alarm_key(text: str, known: set[str]) -> bool:
     parts = text.split("|")
     if len(parts) != len(("alarm", "ref", "recurrence", "instant")):
         return False
-    at = rewakeage.age_of(parts[3], datetime.now(UTC))
+    at = rewakeage.age_of(parts[3], time.time())
     known_repo = parts[1].partition(":")[0] in known
     return text.startswith(ALARM) and known_repo and isinstance(at, rewakeage.Age)
 
@@ -397,9 +397,7 @@ def undelivered(fired: list[Alarm], seen: dict[str, float]) -> list[Alarm]:
     return [a for a in fired if a.get("error") or alarm_key(a) not in seen]
 
 
-def record_sent(
-    path: Path, names: list[str], known: set[str], now: datetime
-) -> list[str]:
+def record_sent(path: Path, names: list[str], known: set[str], now: float) -> list[str]:
     """Record that a nudge or an alarm was sent, which starts its backoff (nemik:W1226).
 
     Only this writes the state file. Printing a due row used to, so a look at the list silenced
@@ -409,7 +407,7 @@ def record_sent(
         path: The nudges state file.
         names: The repos nudged, and the keys of the alarms sent, as the due lines print them.
         known: The fleet's repos.
-        now: When they were sent.
+        now: When they were sent, in unix seconds.
 
     Returns:
         The names that are neither; with any, nothing is recorded.
@@ -418,7 +416,7 @@ def record_sent(
     wrong = [n for n in names if n not in known and not _is_alarm_key(n, known)]
     if not wrong:
         seen = _read_seen(path)
-        seen.update(dict.fromkeys(names, now.timestamp()))
+        seen.update(dict.fromkeys(names, now))
         _write_seen(path, seen)
     return wrong
 
@@ -439,7 +437,7 @@ def series_lines(series: Series, repos: list[str], *, only: bool = False) -> lis
         The lines, sorted by repo.
 
     """
-    as_of = datetime.fromtimestamp(series.as_of, UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+    as_of = iso_of(series.as_of)
     out: list[str] = []
     names = set(repos) if only else set(repos) | set(series.repos)
     for repo in sorted(names):
@@ -483,7 +481,7 @@ def series_report(
     if only and not repos:
         sys.stderr.write("series: --only needs at least one --repo\n")
         raise SystemExit(1)
-    now = int(datetime.now(UTC).timestamp())
+    now = int(time.time())
     try:
         series = load(series_file, now, max_age)
     except (OSError, ValueError, TypeError) as exc:
@@ -618,6 +616,11 @@ def parse_args(argv: list[str] | None) -> Options:
     return options
 
 
+def _given(text: str) -> float:
+    # A --since or --until as unix seconds. One with no offset is in the host's zone
+    return datetime.fromisoformat(text).timestamp()
+
+
 def _report_alarms(
     g: Graph,
     args: Options,
@@ -626,13 +629,10 @@ def _report_alarms(
     fired_in: Fired,
 ) -> None:
     """Print the alarms that fired in [--since, --until), as JSON or one line each."""
-    until = datetime.fromisoformat(args.until) if args.until else datetime.now(UTC)
-    since = (
-        datetime.fromisoformat(args.since)
-        if args.since
-        else until - timedelta(minutes=15)
-    )
-    fired = fired_in(g, since.astimezone(UTC), until.astimezone(UTC), live)
+    until = _given(args.until) if args.until else time.time()
+    since = _given(args.since) if args.since else until - ALARM_WINDOW_S
+    start, end = iso_of(int(since)), iso_of(int(until))
+    fired = fired_in(g, since, until, live)
     if args.nudge:
         # nemik:W167: alarms go out through the nudge path, so each firing is delivered once
         # (W166's key) in the same state file the repo nudges use.
@@ -643,16 +643,11 @@ def _report_alarms(
     if args.json:
         say(
             _dump_doc(
-                {
-                    "liveness": source,
-                    "since": since.isoformat(),
-                    "until": until.isoformat(),
-                    "alarms": fired,
-                }
+                {"liveness": source, "since": start, "until": end, "alarms": fired}
             )
         )
         return
-    say(f"alarms fired {since.isoformat()} .. {until.isoformat()} (liveness: {source})")
+    say(f"alarms fired {start} .. {end} (liveness: {source})")
     for a in fired:
         occ = f" [{a['recurrence_id']}]" if a["recurrence_id"] else ""
         what = f"ERROR {a['error']}" if a.get("error") else a["title"][:60]
@@ -673,13 +668,13 @@ def _report_roster(
     fired_in: Fired,
 ) -> None:
     """Print the roster of workstreams that are not awake, then the operator row."""
-    end = datetime.now(UTC)
-    fired = fired_in(g, end - timedelta(minutes=15), end, live)
+    now = time.time()
+    fired = fired_in(g, now - ALARM_WINDOW_S, now, live)
     rows = [
         r for r in roster(g, live, alarms=fired) if args.all or r["state"] != "awake"
     ]
     if args.nudge:
-        rows = due_nudges(rows, _read_seen(args.nudges_state))
+        rows = due_nudges(rows, _read_seen(args.nudges_state), now)
     if args.json:
         say(
             _dump_doc({"liveness": source, "roster": rows, "operator": operator_row(g)})
@@ -714,7 +709,7 @@ def _report_sent(args: Options) -> None:
 
     """
     known = {repo for repo, _ in workstream_files(args.root, QUEUE)}
-    wrong = record_sent(args.nudges_state, args.sent, known, datetime.now(UTC))
+    wrong = record_sent(args.nudges_state, args.sent, known, time.time())
     if wrong:
         warn(f"nemik-wake: error: --sent: no such repo or alarm: {', '.join(wrong)}")
         raise SystemExit(BAD_USAGE)

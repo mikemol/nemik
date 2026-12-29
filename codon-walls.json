@@ -189,7 +189,6 @@
  },
  "pendingdeliver": {
   "argparse": "reached",
-  "datetime": "reached",
   "http.client": "reached",
   "mikemol.* (third-party)": "reached",
   "tempfile": "reached",
@@ -323,7 +322,6 @@
  "waitemit": {
   "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
-  "datetime": "reached",
   "hashlib": "reached",
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
@@ -345,7 +343,6 @@
  },
  "wake": {
   "bare '*,' keyword-only marker": "reached",
-  "datetime": "reached",
   "mikemol.* (third-party)": "reached",
   "rdflib": "reached",
   "typing.TypedDict": "reached"
@@ -356,7 +353,6 @@
   "typing.TypedDict": "reached"
  },
  "wcagjudge": {
-  "datetime": "reached",
   "http.client": "reached",
   "mikemol.* (third-party)": "reached",
   "tempfile": "reached",
@@ -364,7 +360,6 @@
   "urllib.parse": "reached"
  },
  "witnesses": {
-  "datetime": "reached",
   "http.client": "reached",
   "mikemol.* (third-party)": "reached",
   "tempfile": "reached",
@@ -372,7 +367,6 @@
   "urllib.parse": "reached"
  },
  "witnesses_cli": {
-  "datetime": "reached",
   "http.client": "reached",
   "mikemol.* (third-party)": "reached",
   "tempfile": "reached",

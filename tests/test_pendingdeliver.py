@@ -3,7 +3,7 @@
 """Tests for pendingdeliver: letters for cards the writer closed (nemik:W889)."""
 
 import json
-from datetime import date
+from datetime import UTC, datetime
 from typing import TYPE_CHECKING
 
 from nemik.pendingdeliver import since_day, sweep
@@ -12,7 +12,8 @@ from nemik.witnesses import RECORD
 if TYPE_CHECKING:
     from pathlib import Path
 
-TODAY = date(2026, 10, 23)
+TODAY = int(datetime(2026, 10, 23, tzinfo=UTC).timestamp())
+LAST_SECOND = 86399  # of a day, from its midnight
 
 
 def _queue(root: Path, repo: str, waypoints: list[dict[str, object]]) -> None:
@@ -51,8 +52,10 @@ def _fleet(root: Path, completed: str) -> None:
 
 
 def test_since_day_counts_back_from_today() -> None:
-    """Three days before the 23rd is the 20th."""
+    """Three days before the 23rd is the 20th, from its first second to its last."""
     assert since_day(TODAY, 3) == "20261020"
+    assert since_day(TODAY + LAST_SECOND, 3) == "20261020"
+    assert since_day(TODAY, 23) == "20260930"
 
 
 def test_a_recently_closed_card_writes_one_letter_once(tmp_path: Path) -> None:
@@ -61,6 +64,7 @@ def test_a_recently_closed_card_writes_one_letter_once(tmp_path: Path) -> None:
     first = sweep(tmp_path, TODAY)
     assert len(first) == 1
     assert first[0].parent == tmp_path / "b" / "inbox"
+    assert first[0].name.startswith("2026-10-23-")
     assert "a:W1" in (tmp_path / RECORD).read_text(encoding="utf-8")
     assert sweep(tmp_path, TODAY) == []
 
