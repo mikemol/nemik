@@ -19,10 +19,8 @@ import json
 import os
 import sys
 import time
-from datetime import UTC, datetime
 from pathlib import Path
 
-from mikemol.pathsforward.lock import stamp
 from mikemol.pathsforward.opa_eval import OpaUnavailableError
 from mikemol.pathsforward.store import UnreadableStateError
 from mikemol.procrun.proc import capture
@@ -51,6 +49,7 @@ from nemik.blocks import (
     ref,
     unmanifested_by_repo,
 )
+from nemik.clock import utc_stamp
 from nemik.collapse import disagreements
 from nemik.collapse import lines as collapse_lines
 from nemik.critical import chain_reading, cycles
@@ -408,7 +407,7 @@ def add_ready_neither_infos(root: Path, by_repo: dict[str, list[Finding]]) -> No
         by_repo: The findings per repo, added to in place.
 
     """
-    now = dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+    now = utc_stamp()
     bound, late = ready_neither(root, now)
     for repo, rows in sorted(late.items()):
         age, symbol = rows[0]
@@ -562,7 +561,7 @@ def ready_neither_report(root: Path, repo: str | None) -> int:
         0.
 
     """
-    now = dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+    now = utc_stamp()
     sys.stdout.write(ready_neither_text(root, repo, now))
     return 0
 
@@ -991,7 +990,7 @@ def host_export(root: Path) -> HostApply | Unread:
 
 
 def _is_old(export: HostApply) -> bool:
-    return is_stale(export, dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ"))
+    return is_stale(export, utc_stamp())
 
 
 def _host_citations(merged: Graph) -> list[tuple[Node, Node, str]]:
@@ -1679,7 +1678,7 @@ def _realizability(root: Path) -> int:
         queue could not be judged.
 
     """
-    now, residue, unjudged = stamp(datetime.now(UTC)), 0, 0
+    now, residue, unjudged = utc_stamp(), 0, 0
     version = policy_version()
     # nemik:W236: the clock is the policy's input, so the verdicts below are a function of it;
     # say which.
@@ -2163,7 +2162,7 @@ def answer_survey(args: Options, round_text: str) -> int:
         How many queues violate or are unreadable; main turns it into the exit code.
 
     """
-    as_of = stamp(datetime.now(UTC))
+    as_of = utc_stamp()
     digest = args.digest
     lines = list(provenance(args.root))
     if args.dump:

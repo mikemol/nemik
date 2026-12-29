@@ -26,7 +26,6 @@
  "blocks_cli": {
   "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
-  "datetime": "reached",
   "hashlib": "reached",
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
@@ -43,7 +42,6 @@
  "calendars": {
   "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
-  "datetime": "reached",
   "hashlib": "reached",
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
@@ -71,7 +69,6 @@
  "check": {
   "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
-  "datetime": "reached",
   "hashlib": "reached",
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
@@ -168,7 +165,6 @@
  "overlaps": {
   "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
-  "datetime": "reached",
   "hashlib": "reached",
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
@@ -218,7 +214,6 @@
  "rank": {
   "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
-  "datetime": "reached",
   "hashlib": "reached",
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
@@ -322,7 +317,6 @@
  "vtodo": {
   "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
-  "datetime": "reached",
   "hashlib": "reached",
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",
@@ -346,7 +340,6 @@
  "waitrows": {
   "argparse": "reached",
   "bare '*,' keyword-only marker": "reached",
-  "datetime": "reached",
   "hashlib": "reached",
   "importlib.metadata": "reached",
   "mikemol.* (third-party)": "reached",

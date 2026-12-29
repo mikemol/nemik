@@ -12755,3 +12755,18 @@
 2026-12-28T14:28:13Z  status W3276 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
 2026-12-28T14:29:29Z  status W3276 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
 2026-12-28T14:32:43Z  interrupt W3278 minted    -         "Retro: off-round stack W1835, W2083, W2089 left the published round"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W1835
+2026-12-28T14:36:13Z  status W3267 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T14:36:13Z  status W3276 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T14:36:14Z  status W1835 blocked>done writer    "blocked -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T14:36:16Z  status W2083 blocked>done writer    "blocked -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T14:36:17Z  status W2089 blocked>done writer    "blocked -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T14:36:38Z  status W3267 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T16:40:35Z  interrupt W3279 minted    -         "Repin nemik's fifteen vendored mtools wheels past 9d0e5343, once, when mtools:W4871 has landed, then fill the witness ids"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=mtools:W4868
+2026-12-28T16:40:53Z  status W3279 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T19:44:56Z  status W3269 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T21:26:53Z  interrupt W3280 minted    -         "nemik.pacecli.pace_exit answers -1 for a command line without --pace: a sentinel among exit codes"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3269
+2026-12-28T21:26:58Z  interrupt W3281 minted    -         "nemik-rank --pace reads a repo's newest landing from the reflog of its checkout, a sibling path written in the code"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3269
+2026-12-28T21:30:49Z  status W3280 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-28T23:54:48Z  status W3269 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T00:11:01Z  status W1769 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T00:19:45Z  interrupt W3282 minted    -         "Retro: off-round stack W1802, W3267 left the published round"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W1802
