@@ -3,16 +3,14 @@
 """nemik:W234/W236: marks are read from the writer's file, and a stale one is never current."""
 
 import json
-from datetime import UTC, datetime
 
 from nemik.marks import (
     DERIVED,
     EMPTY,
     MARK,
     STALE,
-    UNREADABLE,
     Mark,
-    epoch_seconds,
+    bad_instants,
     mark_source,
     marks_from_text,
     parse_mark,
@@ -64,6 +62,14 @@ def test_an_unreadable_as_of_is_stale_never_current() -> None:
     """An unreadable as of is stale never current."""
     assert _source("yesterday") == STALE
     assert _source("2026-10-08T11:59:00") == STALE
+    assert _source(NOW, now="2026-10-08T12:00:00") == STALE
+
+
+def test_the_marks_with_an_unreadable_as_of_are_counted() -> None:
+    """A writer that began to stamp another offset is a finding, and no quiet row of stale cards."""
+    stamps = [NOW, "2026-10-08T12:00:00+02:00", ""]
+    marks = {f"W{at}": Mark("W", VERSION, stamp) for at, stamp in enumerate(stamps)}
+    assert bad_instants(marks) == len(stamps) - 1
 
 
 def test_the_latest_mark_per_symbol_wins_and_bad_lines_are_counted() -> None:
@@ -144,56 +150,3 @@ def test_a_line_that_is_no_mark_is_empty() -> None:
     """MUTANT: reading a bad line as a mark would count it as read."""
     assert parse_mark("not json") is EMPTY
     assert not parse_mark('{"as_of": "x"}').symbol
-
-
-INSTANTS = [
-    "1970-01-01T00:00:00",
-    "1999-12-31T23:59:59",
-    "2000-02-29T00:00:00",
-    "2023-02-28T23:59:59",
-    "2024-02-29T12:30:45",
-    "2026-10-08T12:00:00",
-    "2026-12-31T23:59:59",
-    "2100-03-01T00:00:00",
-    "2400-02-29T06:07:08",
-]
-FULLWIDTH_YEAR = (
-    "".join(chr(0xFF10 + digit) for digit in (2, 0, 2, 6)) + "-10-08T12:00:00Z"
-)
-
-
-def _python_epoch(naive: str) -> int:
-    return int(datetime.fromisoformat(naive).replace(tzinfo=UTC).timestamp())
-
-
-def test_the_hand_read_instant_agrees_with_datetime_for_every_utc_spelling() -> None:
-    """Both suffixes the writer may use read as datetime reads them."""
-    for naive in INSTANTS:
-        want = _python_epoch(naive)
-        assert epoch_seconds(naive + "Z") == want, naive
-        assert epoch_seconds(naive + "+00:00") == want, naive
-
-
-def test_an_instant_nemik_does_not_read_is_unreadable_never_a_guess() -> None:
-    """Another offset, no offset, a fraction, an impossible date, a time before 1970."""
-    for text in [
-        "",
-        "yesterday",
-        "2026-10-08T12:00:00",
-        "2026-10-08T12:00:00+01:00",
-        "2026-10-08T12:00:00.5Z",
-        "2026-10-08 12:00:00Z",
-        "2026-10-08T12:00Z",
-        "2026-13-08T12:00:00Z",
-        "2026-00-08T12:00:00Z",
-        "2026-10-00T12:00:00Z",
-        "2026-02-29T12:00:00Z",
-        "2026-04-31T12:00:00Z",
-        "2026-10-08T24:00:00Z",
-        "2026-10-08T12:60:00Z",
-        "2026-10-08T12:00:60Z",
-        "1969-12-31T23:59:59Z",
-        "2026-1x-08T12:00:00Z",
-        FULLWIDTH_YEAR,
-    ]:
-        assert epoch_seconds(text) == UNREADABLE, text

@@ -332,7 +332,7 @@ def hub_modules_depend_on_everything_below() -> None:
     # over pacepublish's timestamp, roundfile's gauge lines and roundof's drift), and names the file
     # by roundfile's ROUND_FILE.
     # nemik:W1138: and publishes one series per open card, through cardseries, a leaf that rests on
-    # pacepublish's timestamp reader alone.
+    # clock's reader of a stamp alone (nemik:W3269).
     # nemik:W1167: and names each repo's round binding term, through roundcli.bindings_of (the
     # round's width over the supply and the landed stacks) and stackable's manifest reader.
     # nemik:W1179: and reads each repo's burn-down tier from rank.TIERS, since tiers.py no longer

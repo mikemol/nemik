@@ -11,6 +11,7 @@ state as the 0/1 value (1 is behind), beside `nemik_ratchet_fall_observed` and
 `nemik_ratchet_fall_required`. The lines are read with hostroot's flat-JSON reader.
 """
 
+from nemik.clock import epoch_seconds
 from nemik.hostroot import fields
 from nemik.rebaselines import RESET_DATES, RESET_GAUGE_SECONDS, RESETS
 
@@ -25,10 +26,6 @@ PACE_FILE = "ratchet-pace.json"
 GAUGE_UNKNOWN = "nemik_ratchet_unknown"
 GAUGE_READABLE = "nemik_ratchet_pace_readable"
 GAUGE_AS_OF = "nemik_ratchet_pace_as_of"
-STAMP_LENGTH = 20  # YYYY-MM-DDTHH:MM:SSZ
-MARCH = 3
-DAYS_PER_ERA = 146097  # days in 400 Gregorian years
-DAYS_TO_1970 = 719468  # days from 0000-03-01 to 1970-01-01
 GAUGE_BEHIND = "nemik_ratchet_behind"
 GAUGE_OBSERVED = "nemik_ratchet_fall_observed"
 GAUGE_REQUIRED = "nemik_ratchet_fall_required"
@@ -107,8 +104,9 @@ def read_pace(text: str) -> tuple[str, int, list[Row]]:
         (when it was computed, the window in landed commits, the rows in the order written).
 
     Raises:
-        ValueError: When the first line carries no as_of, or a row line misses a key or holds a
-            state other than behind or ok.
+        ValueError: When the first line carries no as_of, or one that nemik.clock does not read
+            (UnreadableInstantError), or a row line misses a key or holds a state other than
+            behind or ok.
 
     """
     lines = text.splitlines()
@@ -155,34 +153,6 @@ def read_extras(text: str) -> dict[str, tuple[int, int]]:
                 key = f"{_first(got, 'repo')}\n{_first(got, 'ratchet')}"
                 extras[key] = (int(_first(got, "value")), int(_first(got, "horizon")))
     return extras
-
-
-def epoch_seconds(stamp: str) -> int:
-    """Convert an ISO stamp like 2026-10-24T19:00:00Z to unix seconds, by integer arithmetic.
-
-    Args:
-        stamp: A UTC stamp, YYYY-MM-DDTHH:MM:SSZ.
-
-    Returns:
-        Seconds since 1970-01-01T00:00:00Z.
-
-    Raises:
-        ValueError: When the stamp is not that shape.
-
-    """
-    if len(stamp) < STAMP_LENGTH or stamp[4] != "-" or stamp[10] != "T":
-        message = f"not a UTC stamp: {stamp}"
-        raise ValueError(message)
-    year, month, day = int(stamp[0:4]), int(stamp[5:7]), int(stamp[8:10])
-    hour, minute, second = int(stamp[11:13]), int(stamp[14:16]), int(stamp[17:19])
-    shifted = year - 1 if month < MARCH else year
-    era = shifted // 400
-    in_era = shifted - era * 400
-    from_march = (month + 9) % 12
-    in_year = (153 * from_march + 2) // 5 + day - 1
-    in_era_days = in_era * 365 + in_era // 4 - in_era // 100 + in_year
-    days = era * DAYS_PER_ERA + in_era_days - DAYS_TO_1970
-    return days * 86400 + hour * 3600 + minute * 60 + second
 
 
 def as_of_lines(stamp: str) -> list[str]:

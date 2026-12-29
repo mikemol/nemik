@@ -14,6 +14,7 @@ printed as such and never read as current. An unreadable line is counted, not sk
 This module reads text and touches no path: the caller reads the file (nemik:W1719).
 """
 
+from nemik.clock import UnreadableInstantError, epoch_seconds
 from nemik.jsonparse import Parser
 
 MARKS = "paths-forward.marks.jsonl"
@@ -23,22 +24,24 @@ MAX_AGE_SECONDS = 3600
 MARK, DERIVED, STALE = "mark", "derived", "stale"
 OBJECT = "object"
 STRING = "str"
-UNREADABLE = -1
-EPOCH_YEAR = 1970
-DAYS_PER_400_YEARS = 146097
-DAYS_0000_TO_EPOCH = 719468
-MONTHS = 12
-MARCH = 3
-FEBRUARY = 2
-DAYS_IN_MONTH = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
-INSTANT_LENGTH = 19
-# (start, end) of year, month, day, hour, minute, second in `YYYY-MM-DDTHH:MM:SS`
-FIELD_SPANS = [(0, 4), (5, 7), (8, 10), (11, 13), (14, 16), (17, 19)]
-SEPARATORS = [(4, "-"), (7, "-"), (10, "T"), (13, ":"), (16, ":")]
-HOURS = 24
-MINUTES = 60
-SECONDS = 60
-SECONDS_PER_DAY = 86400
+
+
+def lapsed(as_of: str, now: str) -> bool:
+    """Say whether what was read at one instant is too old to prove anything at another.
+
+    Args:
+        as_of: When it was read.
+        now: The current instant.
+
+    Returns:
+        True when it is older than MAX_AGE_SECONDS, and when either instant cannot be read: an age
+        that is not known proves nothing.
+
+    """
+    try:
+        return epoch_seconds(now) - epoch_seconds(as_of) > MAX_AGE_SECONDS
+    except UnreadableInstantError:
+        return True
 
 
 class Mark:
@@ -113,72 +116,6 @@ def marks_from_text(text: str) -> tuple[dict[str, Mark], int]:
     return latest, unreadable
 
 
-def _is_leap(year: int) -> bool:
-    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)
-
-
-def _fields(body: str) -> list[int]:
-    """Cut `YYYY-MM-DDTHH:MM:SS` into its six numbers.
-
-    Returns:
-        year, month, day, hour, minute, second; empty when the text is not that shape.
-
-    """
-    if len(body) != INSTANT_LENGTH:
-        return []
-    for at, sep in SEPARATORS:
-        if body[at] != sep:
-            return []
-    numbers: list[int] = []
-    for start, end in FIELD_SPANS:
-        value = 0
-        for char in body[start:end]:
-            if char < "0" or char > "9":
-                return []
-            value = value * 10 + (ord(char) - ord("0"))
-        numbers.append(value)
-    return numbers
-
-
-def epoch_seconds(text: str) -> int:
-    """Read a UTC instant `YYYY-MM-DDTHH:MM:SS` ending in `Z` or `+00:00` as epoch seconds.
-
-    Codon's datetime.fromisoformat rejects any offset, so the writer's instants are read here, by
-    hand and the same under CPython and Codon (nemik:W1719). Anything else, another offset, a
-    fraction, a naive time, an impossible date or one before 1970, is unreadable.
-
-    Returns:
-        Seconds since 1970-01-01T00:00:00Z, or -1 when the text is not such an instant.
-
-    """
-    body = text
-    if body.endswith("Z"):
-        body = body[:-1]
-    elif body.endswith("+00:00"):
-        body = body[:-6]
-    else:
-        return UNREADABLE
-    numbers = _fields(body)
-    if not numbers:
-        return UNREADABLE
-    year, month, day, hour, minute, second = numbers
-    if year < EPOCH_YEAR or month < 1 or month > MONTHS or day < 1:
-        return UNREADABLE
-    longest = DAYS_IN_MONTH[month - 1] + (
-        1 if month == FEBRUARY and _is_leap(year) else 0
-    )
-    if day > longest or hour >= HOURS or minute >= MINUTES or second >= SECONDS:
-        return UNREADABLE
-    # days from civil (Howard Hinnant), the year starting in March
-    shifted = year - (1 if month < MARCH else 0)
-    era = shifted // 400
-    year_of_era = shifted - era * 400
-    day_of_year = (153 * (month + (-3 if month >= MARCH else 9)) + 2) // 5 + day - 1
-    day_of_era = year_of_era * 365 + year_of_era // 4 - year_of_era // 100 + day_of_year
-    days = era * DAYS_PER_400_YEARS + day_of_era - DAYS_0000_TO_EPOCH
-    return days * SECONDS_PER_DAY + hour * 3600 + minute * 60 + second
-
-
 def bad_instants(marks: dict[str, Mark]) -> int:
     """Count the marks whose `as_of` is not an instant nemik reads.
 
@@ -192,7 +129,9 @@ def bad_instants(marks: dict[str, Mark]) -> int:
     """
     count = 0
     for mark in marks.values():
-        if epoch_seconds(mark.as_of) == UNREADABLE:
+        try:
+            epoch_seconds(mark.as_of)
+        except UnreadableInstantError:
             count += 1
     return count
 
@@ -215,8 +154,4 @@ def mark_source(marks: dict[str, Mark], symbol: str, now: str, version: str) -> 
         return DERIVED
     if mark.policy_version != version:
         return STALE
-    then = epoch_seconds(mark.as_of)
-    current = epoch_seconds(now)
-    if UNREADABLE in {then, current}:
-        return STALE
-    return STALE if current - then > MAX_AGE_SECONDS else MARK
+    return STALE if lapsed(mark.as_of, now) else MARK

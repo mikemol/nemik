@@ -6,13 +6,8 @@ from datetime import UTC, datetime
 
 import pytest
 
-from nemik.pacepublish import (
-    as_of_lines,
-    behind_ratchets,
-    epoch_seconds,
-    metric_lines,
-    read_pace,
-)
+from nemik.clock import epoch_seconds
+from nemik.pacepublish import as_of_lines, behind_ratchets, metric_lines, read_pace
 
 PACE = (
     '{"as_of": "2026-10-24T19:00:00Z", "window": "10", "rows": [\n'
@@ -71,5 +66,12 @@ def test_a_file_without_a_stamp_or_with_a_wrong_state_is_refused() -> None:
     bad = PACE.replace('"state": "ok"', '"state": "fine"')
     with pytest.raises(ValueError, match="none of behind, ok or unknown"):
         read_pace(bad)
-    with pytest.raises(ValueError, match="not a UTC stamp"):
-        read_pace(PACE.replace("2026-10-24T19:00:00Z", "yesterday"))
+    # nemik:W3269: the last three gave a number before, the first of them two hours off
+    for stamp in [
+        "yesterday",
+        "2026-10-24T19:00:00+02:00",
+        "2026-02-30T19:00:00Z",
+        "2026-10-24T25:00:00Z",
+    ]:
+        with pytest.raises(ValueError, match="not a UTC stamp"):
+            read_pace(PACE.replace("2026-10-24T19:00:00Z", stamp))

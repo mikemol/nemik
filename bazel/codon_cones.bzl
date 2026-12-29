@@ -65,10 +65,7 @@ CODON_CONES = {
     "cardseries": [
         "src/nemik/__init__.py",
         "src/nemik/cardseries.py",
-        "src/nemik/climate.py",
-        "src/nemik/hostroot.py",
-        "src/nemik/pacepublish.py",
-        "src/nemik/rebaselines.py",
+        "src/nemik/clock.py",
     ],
     "cardweather": [
         "src/nemik/__init__.py",
@@ -77,6 +74,10 @@ CODON_CONES = {
     "climate": [
         "src/nemik/__init__.py",
         "src/nemik/climate.py",
+    ],
+    "clock": [
+        "src/nemik/__init__.py",
+        "src/nemik/clock.py",
     ],
     "collapse": [
         "src/nemik/__init__.py",
@@ -194,6 +195,7 @@ CODON_CONES = {
     "hostapply": [
         "src/nemik/__init__.py",
         "src/nemik/_typing.py",
+        "src/nemik/clock.py",
         "src/nemik/hostapply.py",
         "src/nemik/jsonarena.py",
         "src/nemik/jsonparse.py",
@@ -277,6 +279,7 @@ CODON_CONES = {
     ],
     "marks": [
         "src/nemik/__init__.py",
+        "src/nemik/clock.py",
         "src/nemik/jsonarena.py",
         "src/nemik/jsonparse.py",
         "src/nemik/marks.py",
@@ -303,6 +306,7 @@ CODON_CONES = {
     "pacecli": [
         "src/nemik/__init__.py",
         "src/nemik/climate.py",
+        "src/nemik/clock.py",
         "src/nemik/hostroot.py",
         "src/nemik/pacecli.py",
         "src/nemik/pacepublish.py",
@@ -312,6 +316,7 @@ CODON_CONES = {
     "pacepublish": [
         "src/nemik/__init__.py",
         "src/nemik/climate.py",
+        "src/nemik/clock.py",
         "src/nemik/hostroot.py",
         "src/nemik/pacepublish.py",
         "src/nemik/rebaselines.py",
@@ -319,6 +324,7 @@ CODON_CONES = {
     "pacerun": [
         "src/nemik/__init__.py",
         "src/nemik/climate.py",
+        "src/nemik/clock.py",
         "src/nemik/hostroot.py",
         "src/nemik/pacepublish.py",
         "src/nemik/pacerun.py",
@@ -338,6 +344,7 @@ CODON_CONES = {
     "pacewrite": [
         "src/nemik/__init__.py",
         "src/nemik/climate.py",
+        "src/nemik/clock.py",
         "src/nemik/hostroot.py",
         "src/nemik/pacepublish.py",
         "src/nemik/pacewrite.py",
@@ -474,10 +481,7 @@ CODON_CONES = {
     ],
     "roundgauges": [
         "src/nemik/__init__.py",
-        "src/nemik/climate.py",
-        "src/nemik/hostroot.py",
-        "src/nemik/pacepublish.py",
-        "src/nemik/rebaselines.py",
+        "src/nemik/clock.py",
         "src/nemik/roundfile.py",
         "src/nemik/roundgauges.py",
         "src/nemik/roundof.py",

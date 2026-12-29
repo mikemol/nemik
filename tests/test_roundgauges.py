@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from nemik.pacepublish import epoch_seconds
+from nemik.clock import epoch_seconds
 from nemik.roundgauges import gauge_lines, read_round, ready_lines, round_board
 from nemik.serve import ready_cards, working_cards
 

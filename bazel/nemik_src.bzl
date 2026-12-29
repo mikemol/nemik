@@ -35,6 +35,7 @@ NEMIK_PY = [
     "src/nemik/catalog.py",
     "src/nemik/check.py",
     "src/nemik/climate.py",
+    "src/nemik/clock.py",
     "src/nemik/collapse.py",
     "src/nemik/commitmentpace.py",
     "src/nemik/cones.py",

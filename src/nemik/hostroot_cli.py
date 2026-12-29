@@ -20,17 +20,16 @@ from __future__ import annotations
 
 import json
 import sys
-import time
 from pathlib import Path
 
 from nemik._typing import TYPE_CHECKING
+from nemik.clock import utc_stamp
 from nemik.endpoint import EXPORT_SINCE, vlogs_lines, vm_export, vm_series
 from nemik.flags import command_line, parse_flags
 from nemik.hostroot import HostRow, latest, records
 from nemik.landings import document as landings_document
 from nemik.landings import records as landings_records
 from nemik.logactivities import activities, repos
-from nemik.pacecli import iso_of
 from nemik.pacerun import (
     NO_TOMBSTONES,
     Tombstones,
@@ -54,20 +53,6 @@ from nemik.say import say, warn, write_whole
 
 if TYPE_CHECKING:
     from collections.abc import Callable
-
-
-def utc_stamp() -> str:
-    """Write the current time as this run's stamp (nemik:W1834).
-
-    pacecli.iso_of and not datetime or time.strftime: the pinned Codon has neither datetime.UTC nor
-    strftime.
-
-    Returns:
-        The UTC time to the second, YYYY-MM-DDTHH:MM:SSZ.
-
-    """
-    return iso_of(int(time.time()))
-
 
 QUERY = "stream:host_root_frontier"
 LANDINGS_QUERY = "service.name:mikemol-commit"

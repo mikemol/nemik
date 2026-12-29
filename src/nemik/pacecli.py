@@ -18,6 +18,7 @@ the work it judges does not classify it (host standing 12).
 import sys
 from pathlib import Path
 
+from nemik.clock import epoch_seconds, iso_of
 from nemik.pacepublish import BEHIND, OK, PACE_FILE, UNKNOWN, read_extras, read_pace
 from nemik.queuefiles import host_fleet
 
@@ -26,12 +27,6 @@ BEHIND_EXIT = 1
 UNREADABLE_EXIT = 2
 NEVER = 1 << 62  # sorts a ratchet that is not falling after every finite horizon
 REFLOG = ".git/logs/refs/heads/main"  # one line per ref update
-DAY = 86400
-EPOCH_DAYS = 719468  # days from 0000-03-01 to 1970-01-01, the civil-calendar offset
-ERA_DAYS = 146097  # days in a 400-year era
-STAMP_LENGTH = 20  # YYYY-MM-DDTHH:MM:SSZ
-MARCH = 3
-WRAP = 10  # the March-based month index (Jan, Feb) that belongs to the next civil year
 
 
 def export_dir(root: Path, name: str) -> Path:
@@ -51,51 +46,6 @@ def export_dir(root: Path, name: str) -> Path:
     if (root / name).exists() or str(root.resolve()) != str(host_fleet().resolve()):
         return root
     return EXPORT_TREE
-
-
-def epoch_of(stamp: str) -> int:
-    """Read an ISO UTC stamp (`YYYY-MM-DDTHH:MM:SSZ`) as epoch seconds.
-
-    Returns:
-        The epoch seconds, or 0 when the text is not such a stamp.
-
-    """
-    if len(stamp) != STAMP_LENGTH or stamp[10] != "T" or not stamp.endswith("Z"):
-        return 0
-    try:
-        year, month, day = int(stamp[0:4]), int(stamp[5:7]), int(stamp[8:10])
-        hour, minute, second = int(stamp[11:13]), int(stamp[14:16]), int(stamp[17:19])
-    except ValueError:
-        return 0
-    year -= 1 if month < MARCH else 0
-    era = year // 400
-    yoe = year - era * 400
-    doy = (153 * (month + (-3 if month >= MARCH else 9)) + 2) // 5 + day - 1
-    doe = yoe * 365 + yoe // 4 - yoe // 100 + doy
-    days = era * ERA_DAYS + doe - EPOCH_DAYS
-    return days * DAY + hour * 3600 + minute * 60 + second
-
-
-def iso_of(epoch: int) -> str:
-    """Write epoch seconds as an ISO UTC stamp (`YYYY-MM-DDTHH:MM:SSZ`).
-
-    Returns:
-        The stamp.
-
-    """
-    days, rest = divmod(epoch, DAY)
-    z = days + EPOCH_DAYS
-    era = z // ERA_DAYS
-    doe = z - era * ERA_DAYS
-    yoe = (doe - doe // 1460 + doe // 36524 - doe // 146096) // 365
-    doy = doe - (365 * yoe + yoe // 4 - yoe // 100)
-    mp = (5 * doy + 2) // 153
-    day = doy - (153 * mp + 2) // 5 + 1
-    month = mp + (3 if mp < WRAP else -9)
-    year = yoe + era * 400 + (1 if month < MARCH else 0)
-    hour, rest = divmod(rest, 3600)
-    minute, second = divmod(rest, 60)
-    return f"{year:04d}-{month:02d}-{day:02d}T{hour:02d}:{minute:02d}:{second:02d}Z"
 
 
 def newest_landing(repo_dir: Path) -> int:
@@ -334,6 +284,8 @@ def show_pace(root: Path, landed: int = 0, repo: str = "") -> int:
         lines = pace_lines(text)
         slow = horizon_lines(text)
         as_of = read_pace(text)[0]
+        # read here, so that a stamp that is none is said, and never compared with the landing
+        judged = epoch_seconds(as_of)
     except OSError as e:
         sys.stdout.write(f"pace unreadable: {e}\n")
         return UNREADABLE_EXIT
@@ -345,7 +297,7 @@ def show_pace(root: Path, landed: int = 0, repo: str = "") -> int:
     if not lines:
         shown.insert(0, "no ratchet is behind")
     if landed:
-        pending = epoch_of(as_of) < landed
+        pending = judged < landed
         head = f"pace of {as_of}; newest landing of {repo} {iso_of(landed)}"
         if pending:
             shown = [_marked(line, repo) for line in shown]

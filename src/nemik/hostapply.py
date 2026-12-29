@@ -20,14 +20,14 @@ checks.host_apply_export`); nemik READS it and never writes or executes anything
 A malformed export is reported in `problems`, not repaired and not silently partial.
 
 nemik:W1713: this module compiles under the pinned Codon, so it reads JSON through nemik.tracker
-and instants through nemik.marks. It runs nothing: luthen publishes the file, and
+and says by nemik.marks what is too old. It runs nothing: luthen publishes the file, and
 nemik.pacecli.export_dir says where it is for a root (nemik:W3162).
 """
 
 import re
 
 from nemik._typing import TYPE_CHECKING
-from nemik.marks import MAX_AGE_SECONDS, UNREADABLE, epoch_seconds
+from nemik.marks import lapsed
 from nemik.tracker import DICT, INT, LIST, STR, Tree, parse_tree
 
 if TYPE_CHECKING:
@@ -316,6 +316,4 @@ def is_stale(export: HostApply, now: str) -> bool:
         True when it is older than MAX_AGE_SECONDS, or when either instant is unreadable.
 
     """
-    then = epoch_seconds(export.as_of)
-    current = epoch_seconds(now)
-    return UNREADABLE in {then, current} or current - then > MAX_AGE_SECONDS
+    return lapsed(export.as_of, now)

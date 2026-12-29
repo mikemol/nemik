@@ -2,18 +2,12 @@
 # Copyright (c) 2026 Mike Mol
 """nemik:W1284: a pace older than the repo's newest landing is printed PENDING, with both times."""
 
-
 from typing import TYPE_CHECKING
 
 import pytest
 
-from nemik.pacecli import (
-    epoch_of,
-    iso_of,
-    newest_landing,
-    pace_exit,
-    show_pace,
-)
+from nemik.clock import epoch_seconds, iso_of
+from nemik.pacecli import newest_landing, pace_exit, show_pace
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -37,6 +31,7 @@ UNKNOWN_ROW = (
     '"observed": "0", "required": "0"}\n'
 )
 BEHIND_EXIT = 1
+UNREADABLE_EXIT = 2
 
 
 def _tree(tmp_path: Path, as_of: str) -> Path:
@@ -64,12 +59,10 @@ def _line(epoch: int) -> str:
 
 def test_a_stamp_and_its_epoch_round_trip() -> None:
     """The reflog's own epoch and the stamp the pace prints name the same instant."""
-    assert epoch_of(LANDED_ISO) == LANDED
+    assert epoch_seconds(LANDED_ISO) == LANDED
     assert iso_of(LANDED) == LANDED_ISO
     for epoch in (0, 951_782_400, LANDED, 4_102_444_799):
-        assert epoch_of(iso_of(epoch)) == epoch
-    assert epoch_of("not a stamp") == 0
-    assert epoch_of("2026-10-30 04:57:32") == 0
+        assert epoch_seconds(iso_of(epoch)) == epoch
 
 
 def test_the_newest_landing_is_the_last_reflog_line(tmp_path: Path) -> None:
@@ -100,6 +93,17 @@ def test_a_pace_older_than_the_landing_marks_every_line_pending(
     assert all(line.startswith("PENDING ") for line in own)
     assert other
     assert not any(line.startswith("PENDING") for line in other)
+
+
+def test_a_pace_whose_stamp_cannot_be_read_is_said_and_is_not_pending(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """nemik:W3269: an unreadable stamp is no old one, so it is not compared with the landing."""
+    code = show_pace(_tree(tmp_path, "2026-02-30T04:25:12Z"), LANDED, "nemik")
+    out = capsys.readouterr().out
+    assert code == UNREADABLE_EXIT
+    assert out.startswith("pace unreadable: not a UTC stamp: 2026-02-30T04:25:12Z")
+    assert "PENDING" not in out
 
 
 def test_a_pace_newer_than_the_landing_is_current_and_unmarked(

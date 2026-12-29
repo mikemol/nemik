@@ -9,7 +9,7 @@ returns the Prometheus text. A repo with a round but nothing worked has drift 0;
 absent from the round has a round of size 0 and every working card outside it.
 """
 
-from nemik.pacepublish import epoch_seconds
+from nemik.clock import epoch_seconds
 from nemik.roundfile import metric_lines
 from nemik.roundof import outside
 from nemik.tracker import DICT, parse_tree
