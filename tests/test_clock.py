@@ -7,7 +7,47 @@ from datetime import UTC, datetime
 
 import pytest
 
-from nemik.clock import UnreadableInstantError, epoch_seconds, iso_of, utc_stamp
+from nemik.clock import (
+    UnreadableInstantError,
+    epoch_seconds,
+    instant,
+    iso_of,
+    utc_stamp,
+)
+
+
+@pytest.mark.parametrize("ending", ["Z", "+00:00", "-04:00", "+05:30", "+23:59"])
+@pytest.mark.parametrize("fraction", ["", ".5", ".250000", ".999999"])
+def test_any_offset_is_read_as_datetime_reads_it(fraction: str, ending: str) -> None:
+    """nemik:W3296: git writes the zone of its author, and isoformat a fraction."""
+    text = f"2026-12-13T15:00:01{fraction}{ending}"
+    assert instant(text) == pytest.approx(datetime.fromisoformat(text).timestamp())
+
+
+def test_a_stamp_that_names_no_offset_is_in_utc() -> None:
+    """It is what each caller did by hand to a naive datetime."""
+    assert instant("2026-10-08T12:00:00") == epoch_seconds("2026-10-08T12:00:00Z")
+
+
+@pytest.mark.parametrize(
+    ("text", "why"),
+    [
+        ("2026-10-08T12:00:00+24:00", "no such offset"),
+        ("2026-10-08T12:00:00+01:60", "no such offset"),
+        ("2026-10-08T12:00:00+0x:00", "not all digits 0 to 9"),
+        ("2026-10-08T12:00:00.Z", "not all digits 0 to 9"),
+        ("2026-02-30T12:00:00-04:00", "no such day"),
+        ("2026-10-08", "not YYYY-MM-DDTHH:MM:SS"),
+        ("", "not YYYY-MM-DDTHH:MM:SS"),
+    ],
+)
+def test_a_text_that_is_no_instant_is_refused_by_instant_too(
+    text: str, why: str
+) -> None:
+    """A date alone names a day, and which of its instants is the caller's to say."""
+    with pytest.raises(UnreadableInstantError, match=why):
+        instant(text)
+
 
 FORM = "%Y-%m-%dT%H:%M:%SZ"
 # the epoch, the last second of a year, a leap day, a century that is no leap year, and a fraction

@@ -10,19 +10,15 @@ to the library on a table.
 nemik:W3165: where the library gives or takes None, a class of its own says what is absent: a text
 that is no stamp is NoStamp, and a repo nobody nudged is NeverNudged.
 
-nemik:W1957: a stamp is read by nemik.clock. The pinned Codon's datetime has no zone and refuses a
-text with an offset, so a reader made of it compiled there and failed when it was called. This one
-takes YYYY-MM-DDTHH:MM:SS, with a fraction or none, and Z, an offset or neither, which is UTC. The
-library takes every form that datetime.fromisoformat does, such as a date alone: that is NoStamp
+nemik:W1957: a stamp is read by nemik.clock.instant. The pinned Codon's datetime has no zone and
+refuses a text with an offset, so a reader made of it compiled there and failed when it was called.
+The library takes every form that datetime.fromisoformat does, such as a date alone: that is NoStamp
 here. No tick has it: each is a datetime's isoformat, by luthen's loop_liveness.
 """
 
-from nemik.clock import UnreadableInstantError, epoch_seconds
+from nemik.clock import UnreadableInstantError, instant
 
 REWAKE_S = 30 * 60
-OFFSET = len("+HH:MM")
-HOURS = 24
-MINUTES = 60
 
 
 class Age:
@@ -63,44 +59,6 @@ class NeverNudged:
     def __init__(self, repo: str) -> None:
         """Hold the repo's name."""
         self.repo = repo
-
-
-def _number(text: str, digits: str) -> int:
-    # The whole number that `digits`, a part of the stamp `text`, writes
-    if len(digits) == 0 or any(char < "0" or char > "9" for char in digits):
-        raise UnreadableInstantError(text, "not all digits 0 to 9")
-    return int(digits)
-
-
-def _offset_seconds(text: str, offset: str) -> int:
-    # The seconds that `offset`, the end +HH:MM or -HH:MM of the stamp `text`, is east of UTC
-    hours, minutes = _number(text, offset[1:3]), _number(text, offset[4:])
-    if hours >= HOURS or minutes >= MINUTES:
-        raise UnreadableInstantError(text, "no such offset")
-    seconds = hours * 3600 + minutes * 60
-    return -seconds if offset[0] == "-" else seconds
-
-
-def instant(text: str) -> float:
-    """Read a stamp as unix seconds; one that names no offset is in UTC.
-
-    A text that is no such stamp raises nemik.clock's UnreadableInstantError.
-
-    Returns:
-        The seconds.
-
-    """
-    body, east = text, 0
-    end = text[-OFFSET:]
-    if text.endswith("Z"):
-        body = text[:-1]
-    elif len(end) == OFFSET and end[0] in "+-" and end[3] == ":":
-        body, east = text[:-OFFSET], _offset_seconds(text, end)
-    whole, point, fraction = body.partition(".")
-    seconds = float(epoch_seconds(whole + "Z") - east)
-    if point:
-        seconds += _number(text, fraction) / 10.0 ** len(fraction)
-    return seconds
 
 
 def age_of(last_tick: str, now: float) -> Age | NoStamp:

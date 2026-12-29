@@ -29,6 +29,7 @@ HOURS = 24
 MINUTES = 60
 SECONDS = 60
 SECONDS_PER_DAY = 86400
+OFFSET = len("+HH:MM")
 
 
 class UnreadableInstantError(ValueError):
@@ -99,6 +100,46 @@ def epoch_seconds(text: str) -> int:
         raise UnreadableInstantError(text, "no such time of day")
     days = _days(text, year, month, day)
     return days * SECONDS_PER_DAY + hour * 3600 + minute * 60 + second
+
+
+def _number(text: str, digits: str) -> int:
+    # The whole number that `digits`, a part of the stamp `text`, writes
+    if len(digits) == 0 or any(char < "0" or char > "9" for char in digits):
+        raise UnreadableInstantError(text, "not all digits 0 to 9")
+    return int(digits)
+
+
+def _offset_seconds(text: str, offset: str) -> int:
+    # The seconds that `offset`, the end +HH:MM or -HH:MM of the stamp `text`, is east of UTC
+    hours, minutes = _number(text, offset[1:3]), _number(text, offset[4:])
+    if hours >= HOURS or minutes >= MINUTES:
+        raise UnreadableInstantError(text, "no such offset")
+    seconds = hours * 3600 + minutes * 60
+    return -seconds if offset[0] == "-" else seconds
+
+
+def instant(text: str) -> float:
+    """Read a stamp of any offset as epoch seconds; one that names no offset is in UTC.
+
+    It takes YYYY-MM-DDTHH:MM:SS, with a fraction or none, and `Z`, an offset or neither: what git
+    and datetime.isoformat write. `epoch_seconds` is the strict reader, for a stamp of nemik's own.
+    A text that is no such stamp raises UnreadableInstantError.
+
+    Returns:
+        Seconds since 1970-01-01T00:00:00Z, with the fraction.
+
+    """
+    body, east = text, 0
+    end = text[-OFFSET:]
+    if text.endswith("Z"):
+        body = text[:-1]
+    elif len(end) == OFFSET and end[0] in "+-" and end[3] == ":":
+        body, east = text[:-OFFSET], _offset_seconds(text, end)
+    whole, point, fraction = body.partition(".")
+    seconds = float(epoch_seconds(whole + "Z") - east)
+    if point:
+        seconds += _number(text, fraction) / 10.0 ** len(fraction)
+    return seconds
 
 
 def iso_of(epoch: int) -> str:
