@@ -16,8 +16,11 @@ anything in it does, and a statement outside every definition changes its whole 
 A call that loads a module by a computed name uses every name there is.
 
 A test is picked when it changed; when it uses a changed name; when it runs a command that ends in
-one (pyproject.toml's scripts) or starts a module that has one; or when it writes the name of a
-changed data file or tool. tests/conftest.py is part of every test, so a change that reaches it
+one (pyproject.toml's scripts) or starts a module that has one; when it writes the name of a
+changed data file or tool; or when BUILD.bazel gives it a changed file by a clause of its own
+(nemik:W3267), as it does for the tests that read a whole tree as text.
+
+tests/conftest.py is part of every test, so a change that reaches it
 picks them all. A changed class of src/nemik changes its whole module (nemik:W3184): a test can be
 handed an object of it and name neither the class nor what made the object. A change of a file that
 sets up every bazel run picks them all (nemik:W3216). NOT SEEN: a test that is handed
@@ -381,6 +384,181 @@ def _starts(reached: dict[Use, str]) -> list[Hint]:
     ]
 
 
+class FormError(ValueError):
+    """BUILD.bazel holds a form that is not read here, so what a test is given is not known."""
+
+    def __init__(self, node: ast.AST) -> None:
+        """Say which form it is."""
+        super().__init__(f"BUILD.bazel: a form that is not read: {ast.unparse(node)}")
+
+
+def _pattern(glob: str) -> re.Pattern[str]:
+    # A glob of bazel: ** stands for any folders, * for a part of one name. The NUL holds the place
+    # of a star of the pattern, so that the last replacement does not take it for one of the glob
+    text = re.escape(glob).replace(r"\*\*/", "(?:.\0/)?").replace(r"\*\*", ".\0")
+    return re.compile(text.replace(r"\*", "[^/]\0").replace("\0", "*"))
+
+
+class Clauses:
+    """Reads the data expression of BUILD.bazel's test targets for one test (nemik:W3267).
+
+    It knows the forms that stand there and raises on any other, so that a clause of a new form is
+    not passed over in silence. A text is a list of one.
+    """
+
+    names: dict[str, list[str]]
+    files: list[str]
+
+    def __init__(self, names: dict[str, list[str]], files: list[str]) -> None:
+        """Hold what each name means, `src` included, and the files there are."""
+        self.names = names
+        self.files = files
+
+    def texts(self, node: ast.expr) -> list[str]:
+        """Evaluate an expression that gives a list, or one text; FormError for another form.
+
+        Returns:
+            The texts.
+
+        """
+        if isinstance(node, ast.Constant) and isinstance(node.value, str):
+            return [node.value]
+        if isinstance(node, ast.List | ast.Tuple):
+            return [text for part in node.elts for text in self.texts(part)]
+        if isinstance(node, ast.Name) and node.id in self.names:
+            return self.names[node.id]
+        if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add):
+            return self.texts(node.left) + self.texts(node.right)
+        if isinstance(node, ast.IfExp):
+            return self.texts(node.body if self.holds(node.test) else node.orelse)
+        return self._picked(node)
+
+    def _picked(self, node: ast.expr) -> list[str]:
+        # The two forms that choose from a longer list
+        if isinstance(node, ast.ListComp):
+            return self._kept(node)
+        if isinstance(node, ast.Call) and _chain(node.func) == ["glob"]:
+            return self._found(node)
+        raise FormError(node)
+
+    def _kept(self, node: ast.ListComp) -> list[str]:
+        # [f for f in A_LIST if ..]
+        rule = node.generators[0]
+        name = ast.unparse(rule.target)
+        if len(node.generators) > 1 or ast.unparse(node.elt) != name:
+            raise FormError(node)
+        out: list[str] = []
+        for text in self.texts(rule.iter):
+            each = Clauses({**self.names, name: [text]}, self.files)
+            if all(each.holds(test) for test in rule.ifs):
+                out.append(text)
+        return out
+
+    def _found(self, node: ast.Call) -> list[str]:
+        # glob([..], exclude = [..]); allow_empty says nothing of what is found
+        words = {word.arg: word.value for word in node.keywords}
+        if len(node.args) != 1 or not {*words} <= {"exclude", "allow_empty"}:
+            raise FormError(node)
+        out = self._matching(self.texts(node.args[0]))
+        if "exclude" in words:
+            left_out = {*self._matching(self.texts(words["exclude"]))}
+            out = [path for path in out if path not in left_out]
+        return out
+
+    def _matching(self, globs: list[str]) -> list[str]:
+        patterns = [_pattern(glob) for glob in globs]
+        return [f for f in self.files if any(p.fullmatch(f) for p in patterns)]
+
+    def holds(self, node: ast.expr) -> bool:
+        """Evaluate a condition.
+
+        Returns:
+            Whether it holds.
+
+        Raises:
+            FormError: For a form that is not read here.
+
+        """
+        if isinstance(node, ast.BoolOp) and isinstance(node.op, ast.And):
+            return all(self.holds(part) for part in node.values)
+        if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.Not):
+            return not self.holds(node.operand)
+        if isinstance(node, ast.Compare) and len(node.ops) == 1:
+            return self._compares(node)
+        if isinstance(node, ast.Call) and _chain(node.func)[1:] == ["startswith"]:
+            whole = self.names[_chain(node.func)[0]][0]
+            return whole.startswith(self.texts(node.args[0])[0])
+        raise FormError(node)
+
+    def _compares(self, node: ast.Compare) -> bool:
+        left, right = self.texts(node.left), self.texts(node.comparators[0])
+        if isinstance(node.ops[0], ast.Eq):
+            return left == right
+        if isinstance(node.ops[0], ast.In):
+            return left[0] in right
+        if isinstance(node.ops[0], ast.NotIn):
+            return left[0] not in right
+        raise FormError(node)
+
+
+def _terms(node: ast.expr) -> list[ast.expr]:
+    # The parts of `a + b + c`
+    if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add):
+        return [*_terms(node.left), *_terms(node.right)]
+    return [node]
+
+
+def _lists(text: str) -> dict[str, list[str]]:
+    # The names that a file sets to a plain list of texts at its top; no other is one here
+    out: dict[str, list[str]] = {}
+    for node in ast.parse(text).body:
+        if isinstance(node, ast.Assign) and isinstance(node.value, ast.List):
+            texts = [n.value for n in node.value.elts if isinstance(n, ast.Constant)]
+            plain = [value for value in texts if isinstance(value, str)]
+            if len(plain) == len(node.value.elts):
+                out.update(dict.fromkeys(_defined(node), plain))
+    return out
+
+
+def _names_src(node: ast.expr) -> bool:
+    return any(isinstance(n, ast.Name) and n.id == "src" for n in ast.walk(node))
+
+
+def owned(build: str, lists: list[str], files: list[str]) -> dict[str, list[str]]:
+    """Read which files BUILD.bazel gives a test of its own (nemik:W3267).
+
+    Those are the clauses that stand under a condition. What every test is given stays out: it is
+    BUILD.bazel itself among others, and a change of it would pick every test.
+
+    Args:
+        build: The text of BUILD.bazel.
+        lists: The texts of the *.bzl files that it loads lists of files from.
+        files: Every file of the commit.
+
+    Returns:
+        {the file of a test: the files and labels}, for each tests/test_*.py.
+
+    Raises:
+        ValueError: When there is not one data expression by the test's own file.
+
+    """
+    named: dict[str, list[str]] = {}
+    for text in [*lists, build]:
+        named.update(_lists(text))
+    words = [n for n in ast.walk(ast.parse(build)) if isinstance(n, ast.keyword)]
+    given = [n.value for n in words if n.arg == "data" and _names_src(n.value)]
+    if len(given) != 1:
+        message = f"BUILD.bazel: {len(given)} data expressions name src, not one"
+        raise ValueError(message)
+    clauses = [term for term in _terms(given[0]) if isinstance(term, ast.IfExp)]
+    out: dict[str, list[str]] = {}
+    for src in files:
+        if re.fullmatch(r"tests/test_\w+\.py", src):
+            reader = Clauses({**named, "src": [src]}, files)
+            out[src] = [text for clause in clauses for text in reader.texts(clause)]
+    return out
+
+
 def _strings(text: str) -> str:
     # The string constants of a file, one after another
     nodes = [n for n in ast.walk(ast.parse(text)) if isinstance(n, ast.Constant)]
@@ -388,7 +566,11 @@ def _strings(text: str) -> str:
 
 
 def affected(
-    changed: list[str], old: dict[str, str], new: dict[str, str], pyproject: str
+    changed: list[str],
+    old: dict[str, str],
+    new: dict[str, str],
+    pyproject: str,
+    *own: dict[str, list[str]],
 ) -> dict[str, str]:
     """Find the files of tests/ that a change reaches.
 
@@ -397,6 +579,8 @@ def affected(
         old: The python files before, by path.
         new: The python files after.
         pyproject: The text of pyproject.toml after.
+        own: The files that BUILD.bazel gives each test of its own (`owned`), before and after: a
+            file that goes is given to its tests before the change alone.
 
     Returns:
         {the file of tests/: the changed path it follows}, helpers included.
@@ -416,6 +600,8 @@ def affected(
             whys += sorted(reached[u] for u in used | file.rest_uses if u in reached)
             whys += [hint.why for hint in ties if hint.text.search(new[path])]
             whys += [hint.why for hint in starts if hint.text.search(held)]
+            given = {text for each in own for text in each.get(path, [])}
+            whys += [text for text in changed if text in given]
             if whys:
                 out[path] = whys[0]
     whole = [out[CONFTEST]] if CONFTEST in out else []
@@ -457,6 +643,23 @@ def tree_of(root: Path, ref: str) -> dict[str, str]:
     return out
 
 
+def owned_at(root: Path, ref: str) -> dict[str, list[str]]:
+    """Read which files the BUILD.bazel of a commit gives each test of its own.
+
+    Args:
+        root: The repository.
+        ref: The commit.
+
+    Returns:
+        What `owned` finds.
+
+    """
+    files = _git(root, "ls-tree", "-r", "--name-only", ref).decode().splitlines()
+    lists = [f for f in files if f.startswith("bazel/") and f.endswith(".bzl")]
+    texts = [_git(root, "show", f"{ref}:{path}").decode() for path in lists]
+    return owned(_git(root, "show", f"{ref}:BUILD.bazel").decode(), texts, files)
+
+
 class Options(argparse.Namespace):
     """The parsed command line of tools/affected_tests.py."""
 
@@ -484,7 +687,8 @@ def main(argv: list[str] | None = None) -> int:
     old, new = tree_of(args.root, args.base), tree_of(args.root, args.ref)
     del old[PYPROJECT]
     changed, pyproject = diff.decode().splitlines(), new.pop(PYPROJECT)
-    found = affected(changed, old, new, pyproject)
+    own = [owned_at(args.root, ref) for ref in (args.base, args.ref)]
+    found = affected(changed, old, new, pyproject, *own)
     if CONFTEST in found:
         sys.stderr.write(
             f"every test: {CONFTEST} is part of each, and {found[CONFTEST]} reaches it\n"

@@ -7,8 +7,116 @@ out of the run before the gate. A change is followed through other modules, sinc
 picked reads as one that the change does not touch.
 """
 
+from pathlib import Path
+
 import pytest
-from affected_tests import affected
+from affected_tests import FormError, affected, owned
+
+ROOT = Path(__file__).resolve().parents[1]
+WHOLE = "tests/test_own_network.py"
+# the tests that are given all of tests/, which any test's change is to pick
+READS_TESTS = [
+    "tests/test_mypy_ratchet.py",
+    "tests/test_no_plain_threading_server.py",
+    "tests/test_no_waivers.py",
+    "tests/test_order_sensitive_picks.py",
+    "tests/test_ruff_ratchet.py",
+    "tests/test_test_inputs.py",
+]
+
+
+def test_build_bazel_as_it_stands_is_read() -> None:
+    """A form that the tool does not know shows here, and not in the middle of a landing."""
+    lists = [
+        (ROOT / "bazel" / f"nemik_{name}.bzl").read_text(encoding="utf-8")
+        for name in ("src", "tests", "shell")
+    ]
+    files = [name for text in lists for name in text.split('"') if name.endswith(".py")]
+    own = owned((ROOT / "BUILD.bazel").read_text(encoding="utf-8"), lists, files)
+    assert sorted(test for test, given in own.items() if WHOLE in given) == READS_TESTS
+
+
+BUILD = """
+SOME = ["tests/test_a.py"]
+OTHER = [f"{x}" for x in SOME]
+[
+    sh_test(
+        name = src,
+        data = [src, "BUILD.bazel"] + glob(["corpus/**"])
+            + (["one.txt"] + SRC if src == "tests/test_a.py" else [])
+            + (glob(["src/*.py", "stubs/**"], exclude = ["src/b.py"], allow_empty = True)
+               if src in ("tests/test_a.py", "tests/test_b.py") else [])
+            + ([f for f in ALL if f not in (src, "x") and not f.startswith("tests/fixtures/")]
+               if src == "tests/test_c.py" else [])
+            + (["live.txt"] if src not in SOME else []),
+    )
+    for src in glob(["tests/test_*.py"])
+]
+sh_test(name = "one", data = ["other.txt"])
+"""
+LISTS = [
+    'SRC = ["src/n.py"]\n',
+    'ALL = ["x", "y", "tests/test_c.py", "tests/fixtures/f"]\n',
+]
+FILES = [
+    "corpus/deep/c.txt",
+    "src/a.py",
+    "src/b.py",
+    "src/in/d.py",
+    "stubs/s/t.pyi",
+    "tests/test_a.py",
+    "tests/test_b.py",
+    "tests/test_c.py",
+]
+
+
+def test_the_own_clauses_of_a_test_are_evaluated() -> None:
+    """nemik:W3267: each form that BUILD.bazel's data uses, and what every test gets left out."""
+    assert owned(BUILD, LISTS, FILES) == {
+        "tests/test_a.py": ["one.txt", "src/n.py", "src/a.py", "stubs/s/t.pyi"],
+        "tests/test_b.py": ["src/a.py", "stubs/s/t.pyi", "live.txt"],
+        "tests/test_c.py": ["y", "live.txt"],
+    }
+
+
+@pytest.mark.parametrize(
+    ("was", "now"),
+    [
+        ('["one.txt"] + SRC', '["one.txt"] + UNKNOWN'),
+        ('["one.txt"] + SRC', "OTHER"),
+        ('["one.txt"] + SRC', "select({})"),
+        ('["one.txt"] + SRC', "[f + f for f in SRC]"),
+        ("allow_empty = True", "exclude_directories = 0"),
+        ('src == "tests/test_a.py"', 'src.endswith("a.py")'),
+        ('src == "tests/test_a.py"', 'src == "a" or src == "tests/test_a.py"'),
+        ('src == "tests/test_a.py"', 'src > "a"'),
+    ],
+)
+def test_a_form_that_is_not_read_is_refused(was: str, now: str) -> None:
+    """A clause that is passed over would be a test that is not picked, and nobody told."""
+    assert was in BUILD
+    with pytest.raises(FormError):
+        owned(BUILD.replace(was, now), LISTS, FILES)
+
+
+def test_a_second_data_expression_by_src_is_refused() -> None:
+    """There is one macro of tests here; which of two is a test's is not known."""
+    with pytest.raises(ValueError, match="2 data expressions"):
+        owned(BUILD + BUILD, LISTS, FILES)
+
+
+def test_a_test_is_picked_by_the_data_it_is_given() -> None:
+    """The run c1486da8 of 2026-12-28 was red on a test that reads tests/ and names no file of it.
+
+    A file that goes is in the data from before the change, and in no other.
+    """
+    texts = {f"tests/test_{x}.py": "import pathlib\n" for x in "ab"}
+    before = {"tests/test_a.py": ["tests/gone.py"]}
+    after = {"tests/test_b.py": ["docs/x.md"]}
+    for changed, picked in [("tests/gone.py", "a"), ("docs/x.md", "b")]:
+        found = affected([changed], texts, texts, PYPROJECT, before, after)
+        assert found == {f"tests/test_{picked}.py": changed}
+
 
 PYPROJECT = """
 [project]
