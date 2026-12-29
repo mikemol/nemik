@@ -458,6 +458,21 @@ def _pair_order(pair: tuple[str, str, str, list[str]]) -> tuple[int, int, str]:
     return (int(pair[0].lstrip("W")), int(pair[1].lstrip("W")), pair[2])
 
 
+def names_own_card(n: Node, blocker: str) -> bool:
+    """Say whether a blocker names a card of the waiting card's own repo.
+
+    Args:
+        n: The waiting card.
+        blocker: One entry of its blocked_on.
+
+    Returns:
+        True for `W5`, and for `nemik:W5` on a card of nemik.
+
+    """
+    name = blocker.strip().removeprefix(f"{repo_of(n)}:")
+    return re.fullmatch(r"W\d+", name) is not None
+
+
 def frontier(g: Graph, goal: Node) -> tuple[set[Node], set[str]]:
     """(dG, ddG) for a goal (nemik:W71, W73).
 
@@ -505,7 +520,7 @@ def frontier(g: Graph, goal: Node) -> tuple[set[Node], set[str]]:
     leaves: set[Node] = {URIRef(s) for s in verdict.ready}
     for n in leaves:
         for lit in g.objects(n, NEMIK.blockedOn):
-            if not re.fullmatch(r"W\d+", str(lit).strip()):
+            if not names_own_card(n, str(lit)):
                 outside.add(str(lit))
     return leaves, outside
 
@@ -575,14 +590,53 @@ def children(g: Graph, n: Node) -> set[Node]:
     return {f for f in feeders if repo_of(f) == repo_of(n) and open_card(g, f)}
 
 
+def stuck(g: Graph, c: Node) -> bool:
+    """Say whether an open card cannot move without someone else (nemik:W2574).
+
+    Returns:
+        True when `c` is blocked on a human, or on anything but a card of its own repo (a card of
+        another repo, an outside condition).
+
+    """
+    if str(g.value(c, NEMIK.blockedKind) or "") == "human":
+        return True
+    return any(not names_own_card(c, str(lit)) for lit in g.objects(c, NEMIK.blockedOn))
+
+
 def is_umbrella(g: Graph, n: Node) -> bool:
     """Find a ready item with open work under it (nemik:W74): its frontier is not itself.
 
+    nemik:W2574: an item whose open children are all stuck has no work under it that anyone here
+    can do, so it ranks as itself, and `stuck_umbrellas` names it.
+
     Returns:
-        True when the frontier of `n` is anything but `n` itself.
+        True when the frontier of `n` is anything but `n` itself and some child is not stuck.
 
     """
+    kids = children(g, n)
+    if kids and all(stuck(g, c) for c in kids):
+        return False
     return frontier(g, n)[0] != {n}
+
+
+def stuck_umbrellas(g: Graph, repo: str) -> list[tuple[Node, list[Node]]]:
+    """Find a repo's ready items whose open children are all stuck (nemik:W2574).
+
+    Returns:
+        Each such item with its children, items in symbol order.
+
+    """
+    ws = workstream_uri(repo)
+    found: list[tuple[Node, list[Node]]] = []
+    for n in sorted(g.subjects(NEMIK.workstream, ws), key=str):
+        kids = children(g, n)
+        if (
+            (n, OSLC_CM.state, NEMIK.Ready) in g
+            and kids
+            and all(stuck(g, c) for c in kids)
+        ):
+            found.append((n, sorted(kids, key=str)))
+    return found
 
 
 def umbrellas(g: Graph, repo: str) -> list[Node]:
@@ -974,6 +1028,12 @@ def _report_check(g: Graph, args: Options, weights: Weights) -> None:
             f"rank: UMBRELLA {ref_of(u)} is ready with open work under it: "
             f"children {', '.join(sorted(ref_of(x) for x in children(g, u)))}; "
             f"leaves {', '.join(sorted(ref_of(x) for x in frontier(g, u)[0]))}"
+        )
+        failed = True
+    for u, kids in stuck_umbrellas(g, args.repo):
+        say(
+            f"rank: STUCK {ref_of(u)} is ready but every open child is blocked on a human "
+            f"or on another repo: {', '.join(ref_of(x) for x in kids)}"
         )
         failed = True
     rows = rank(g, args.repo, weights)
