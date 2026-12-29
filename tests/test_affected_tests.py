@@ -20,6 +20,7 @@ READS_TESTS = [
     "tests/test_no_plain_threading_server.py",
     "tests/test_no_waivers.py",
     "tests/test_order_sensitive_picks.py",
+    "tests/test_pages_are_watched.py",
     "tests/test_ruff_ratchet.py",
     "tests/test_test_inputs.py",
 ]
@@ -48,6 +49,8 @@ OTHER = [f"{x}" for x in SOME]
                if src in ("tests/test_a.py", "tests/test_b.py") else [])
             + ([f for f in ALL if f not in (src, "x") and not f.startswith("tests/fixtures/")]
                if src == "tests/test_c.py" else [])
+            + ([f for f in ALL if f.startswith("tests/test_") and f != src]
+               if src == "tests/test_b.py" else [])
             + (["live.txt"] if src not in SOME else []),
     )
     for src in glob(["tests/test_*.py"])
@@ -56,7 +59,7 @@ sh_test(name = "one", data = ["other.txt"])
 """
 LISTS = [
     'SRC = ["src/n.py"]\n',
-    'ALL = ["x", "y", "tests/test_c.py", "tests/fixtures/f"]\n',
+    'ALL = ["x", "y", "tests/test_b.py", "tests/test_c.py", "tests/fixtures/f"]\n',
 ]
 FILES = [
     "corpus/deep/c.txt",
@@ -74,8 +77,8 @@ def test_the_own_clauses_of_a_test_are_evaluated() -> None:
     """nemik:W3267: each form that BUILD.bazel's data uses, and what every test gets left out."""
     assert owned(BUILD, LISTS, FILES) == {
         "tests/test_a.py": ["one.txt", "src/n.py", "src/a.py", "stubs/s/t.pyi"],
-        "tests/test_b.py": ["src/a.py", "stubs/s/t.pyi", "live.txt"],
-        "tests/test_c.py": ["y", "live.txt"],
+        "tests/test_b.py": ["src/a.py", "stubs/s/t.pyi", "tests/test_c.py", "live.txt"],
+        "tests/test_c.py": ["y", "tests/test_b.py", "live.txt"],
     }
 
 

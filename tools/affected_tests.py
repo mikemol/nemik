@@ -494,6 +494,8 @@ class Clauses:
         left, right = self.texts(node.left), self.texts(node.comparators[0])
         if isinstance(node.ops[0], ast.Eq):
             return left == right
+        if isinstance(node.ops[0], ast.NotEq):
+            return left != right
         if isinstance(node.ops[0], ast.In):
             return left[0] in right
         if isinstance(node.ops[0], ast.NotIn):

@@ -11,4 +11,6 @@ venv="${RUNFILES_DIR:-$TEST_SRCDIR}/_main/.venv"
 [ -x "$venv/bin/python3" ] || { echo "venv_pytest: $venv/bin/python3 not staged" >&2; exit 1; }
 PYTHONHOME="${RUNFILES_DIR:-$TEST_SRCDIR}/$(cat "$venv/pythonhome.runfiles")"
 export PYTHONHOME
+# nemik:W3297: nemik takes its scratch directory from TMPDIR and guesses none; TEST_TMPDIR is bazel's own
+export TMPDIR="${TMPDIR:-$TEST_TMPDIR}"
 exec "$venv/bin/python3" -m pytest -p no:cacheprovider -q "$@"

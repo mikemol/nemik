@@ -13,7 +13,6 @@ import argparse
 import json
 import re
 import sys
-import tempfile
 from pathlib import Path
 from typing import NamedTuple, TypedDict
 
@@ -53,6 +52,7 @@ from nemik.score import (
     load_weights,
     tagged_band,
 )
+from nemik.spawn import private_directory, temp_root
 from nemik.stackable import manifest
 from nemik.tomlreader import loads as loads_toml
 
@@ -985,8 +985,46 @@ def _report_all(g: Graph, args: Options, weights: Weights) -> None:
         )
 
 
+CONTRIBUTORS = 3  # of a card's salience, told by --item
+
+
+def _largest_first(part: tuple[str, Rat]) -> tuple[Rat, str]:
+    return Rat() - part[1], part[0]
+
+
+def salience_lines(g: Graph, card: str, weights: Weights) -> list[str]:
+    """Say a card's salience and the cards whose demand makes the most of it (nemik:W2222).
+
+    It is the solve that the ranking weighs a card by (`salience.salience_of`), on the cards that a
+    worker can pick up now. So a blocked card absorbs nothing, and is told so.
+
+    Args:
+        g: The merged queue graph.
+        card: The card, as `repo:W<n>`.
+        weights: The class weights of rank-weights.toml.
+
+    Returns:
+        The lines: the salience, and then the largest contributors, or that there is none.
+
+    """
+    options = AuditOptions(workable=True)
+    flow = audit(g, card.partition(":")[0], weights, options).flow
+    parts = sorted(flow.fibre.get(card, {}).items(), key=_largest_first)
+    if not parts:
+        return [f"rank: {card} salience 0: no waiting card's demand reaches it"]
+    more = len(parts) - CONTRIBUTORS
+    return [
+        f"rank: {card} salience {show(flow.salience.get(card, Rat()))}, from {len(parts)} card(s)",
+        *[
+            f"rank:   {show(part)} from {'its own demand' if source == card else source}"
+            for source, part in parts[:CONTRIBUTORS]
+        ],
+        *([f"rank:   and {more} more"] if more > 0 else []),
+    ]
+
+
 def _report_item(g: Graph, args: Options) -> None:
-    """Print the band of one waypoint, whatever its status.
+    """Print the band and the salience of one waypoint, whatever its status.
 
     Raises:
         SystemExit: with code 2, when the card is not a waypoint of any workstream.
@@ -1010,6 +1048,8 @@ def _report_item(g: Graph, args: Options) -> None:
         say(f"rank: {args.item} is not in the ranked list: {gone}")
     else:
         say(f"rank: {args.item} is in the ranked list")
+    for line in salience_lines(g, args.item, load_weights()):
+        say(line)
 
 
 def _report_check(g: Graph, args: Options, weights: Weights) -> None:
@@ -1436,14 +1476,14 @@ def apply_weights(state: str, rows: list[RankRow]) -> None:
 
     """
     pf = Path(sys.executable).parent / "mikemol-paths-forward"
-    with tempfile.NamedTemporaryFile(
-        "w", encoding="utf-8", suffix=".json", delete=False
-    ) as f:
-        json.dump(rows, f)
+    scratch = private_directory(temp_root())
+    ranked = scratch / "rows.json"
     try:
-        done = capture([str(pf), "--state", str(state), "--weights-from", f.name])
+        ranked.write_text(json.dumps(rows), encoding="utf-8")
+        done = capture([str(pf), "--state", str(state), "--weights-from", str(ranked)])
     finally:
-        Path(f.name).unlink()
+        ranked.unlink(missing_ok=True)
+        scratch.rmdir()
     sys.stdout.write(done.stdout or "")
     sys.stderr.write(done.stderr or "")
     if done.returncode:

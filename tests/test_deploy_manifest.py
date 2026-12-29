@@ -20,8 +20,11 @@ from nemik import staticserve
 ROOT = Path(__file__).resolve().parents[1]
 DEPLOYMENT = ROOT / "deploy" / "deployment.yaml"
 TENANT_QUOTA_MI = 5 * 1024  # luthen's namespace quota on limits.memory (5Gi)
-SNAPSHOT_MI = 77  # one published snapshot, measured 2026-10-26 (W1087)
-SNAPSHOTS_AT_PEAK = 5  # the three kept, the one served, and the one being written
+# nemik:W3303: one published snapshot, measured 2026-12-29 (77 on 2026-10-26, W1087), and its growth
+SNAPSHOT_MI = 171
+SNAPSHOT_GROWTH_MI = 1.91  # a day: 3.62 bytes for each of the queues' 0.55 MB a day
+DAYS_TO_HOLD = 120
+SNAPSHOTS_AT_PEAK = 5  # the three kept, the one being written, and a stray one
 
 
 class Mount(TypedDict, total=False):
@@ -78,9 +81,17 @@ class SecurityContext(TypedDict, total=False):
     capabilities: Capabilities
 
 
+class Variable(TypedDict, total=False):
+    """An env entry of a container; one with a valueFrom has no value."""
+
+    name: str
+    value: str
+
+
 class Container(TypedDict, total=False):
     """A container of the pod, as far as these tests read it."""
 
+    env: list[Variable]
     name: str
     command: list[str]
     args: list[str]
@@ -188,10 +199,11 @@ def test_the_snapshot_volume_is_disk_backed_with_a_size_limit() -> None:
 
 
 def test_the_snapshot_volume_holds_every_snapshot_a_build_has_at_its_peak() -> None:
-    """The kept snapshots and the one being written fit: two evictions came of 256Mi."""
-    text = DEPLOYMENT.read_text()
-    declared = text.split("- name: snapshots\n          emptyDir: {sizeLimit: ")[1]
-    assert _mi(declared.split("}")[0]) >= SNAPSHOT_MI * SNAPSHOTS_AT_PEAK
+    """And holds them as they will be in some months: 512Mi fitted in October, and then evicted."""
+    volumes = {v["name"]: v for v in _pod()["volumes"]}
+    declared = _mi(volumes["snapshots"]["emptyDir"]["sizeLimit"])
+    grown = SNAPSHOT_MI + SNAPSHOT_GROWTH_MI * DAYS_TO_HOLD
+    assert declared >= grown * SNAPSHOTS_AT_PEAK
 
 
 def test_the_builder_has_a_cpu_limit_and_memory_bounds() -> None:
@@ -202,6 +214,14 @@ def test_the_builder_has_a_cpu_limit_and_memory_bounds() -> None:
     command = " ".join(_containers()["builder"]["args"])
     assert "--publish /srv" in command
     assert "nemik-serve" in command
+
+
+def test_the_builder_names_its_scratch_directory_on_a_volume_it_can_write() -> None:
+    """nemik:W3297: nemik guesses no temp directory, and the root file system is read only."""
+    builder = _containers()["builder"]
+    named = {v["name"]: v.get("value", "") for v in builder["env"]}
+    assert named["TMPDIR"] == _mounts(builder)["tmp"]["mountPath"]
+    assert not _mounts(builder)["tmp"].get("readOnly")
 
 
 def test_the_servers_probes_do_not_depend_on_the_builder() -> None:

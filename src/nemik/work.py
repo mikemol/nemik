@@ -14,7 +14,7 @@ from pathlib import Path
 
 from nemik._typing import TYPE_CHECKING
 from nemik.say import say, warn
-from nemik.spawn import FAILED, NO_LIMIT, Completed, capture
+from nemik.spawn import FAILED, NO_LIMIT, Completed, capture, temp_root
 from nemik.tracker import DICT, LIST, NULL, STR, parse_tree
 
 if TYPE_CHECKING:
@@ -164,19 +164,18 @@ def blockers(state: Path, symbol: str) -> tuple[list[str], list[str]]:
 
 
 class Env:
-    """Where nemik-work finds its tools and makes its scratch directories (nemik:W2125).
+    """Where nemik-work finds its tools (nemik:W2125).
 
-    Both are given, never defaulted: the pinned Codon has no sys.executable and no tempfile, so the
-    CPython shim builds this from the interpreter's directory and tempfile.gettempdir().
+    It is given, never defaulted: the pinned Codon has no sys.executable, so the CPython shim builds
+    this from the interpreter's directory. Where scratch goes is nemik.spawn's to read, when a tool
+    is started and not before: a pod without the tools needs none (nemik:W3297).
     """
 
     tool_dir: str
-    temp_root: str
 
-    def __init__(self, tool_dir: str, temp_root: str) -> None:
-        """Hold the directory the mikemol tools are installed in and the scratch root."""
+    def __init__(self, tool_dir: str) -> None:
+        """Hold the directory the mikemol tools are installed in."""
         self.tool_dir = tool_dir
-        self.temp_root = temp_root
 
 
 def run_writer(argv: list[str], env: Env) -> tuple[int, str]:
@@ -186,7 +185,7 @@ def run_writer(argv: list[str], env: Env) -> tuple[int, str]:
 
     Args:
         argv: The arguments after the writer's path, for example `--state PATH --update W1`.
-        env: Where the writer is installed and where scratch directories go.
+        env: Where the writer is installed.
 
     Returns:
         The writer's exit status and its output (stderr when it failed, else stdout).
@@ -205,12 +204,12 @@ NOT_INSTALLED = 127
 def _spawn(tool: str, argv: list[str], timeout: int, env: Env) -> Completed:
     """Run one of the tools installed in `env.tool_dir`, the only place nemik-work starts one.
 
-    The directories are parameters because the pinned Codon has no sys.executable and no
-    tempfile: the CLI shim (nemik.shims.work_cli) passes its interpreter's directory, as the code
-    always looked, and the system temp root.
+    The directory is a parameter because the pinned Codon has no sys.executable: the CLI shim
+    (nemik.shims.work_cli) passes its interpreter's directory, as the code always looked.
     A tool that is not installed, or that outlasts `timeout` seconds (NO_LIMIT, -1, waits as long as
     the tool takes), is a completed process with status 127 or 124 and no output. A tool that
-    cannot be started is FAILED (71) with the error on stderr, and is never read as a timeout.
+    cannot be started, for want of a scratch root too, is FAILED (71) with the error on stderr, and
+    is never read as a timeout.
 
     Returns:
         The completed process.
@@ -220,7 +219,7 @@ def _spawn(tool: str, argv: list[str], timeout: int, env: Env) -> Completed:
     if not path.is_file():
         return Completed([tool], NOT_INSTALLED, "", "")
     try:
-        return capture([str(path), *argv], timeout, env.temp_root)
+        return capture([str(path), *argv], timeout, temp_root())
     except OSError as err:
         message = "nemik-work: could not run " + tool + ": " + str(err)
         return Completed([tool], FAILED, "", message)
@@ -234,7 +233,7 @@ def run_committer(argv: list[str], env: Env) -> tuple[int, str]:
 
     Args:
         argv: The arguments after the tool's path.
-        env: Where the tool is installed and where scratch directories go.
+        env: Where the tool is installed.
 
     Returns:
         The exit status and the standard output; 127 and nothing when the tool is not installed,
@@ -272,7 +271,7 @@ def in_gate(repo_dir: Path, env: Env) -> set[str]:
 
     Args:
         repo_dir: The repository to ask about.
-        env: Where mikemol-commit is installed and where scratch directories go.
+        env: Where mikemol-commit is installed.
 
     Returns:
         The waypoint symbols of the live stacks.
@@ -418,7 +417,7 @@ def main(argv: list[str], env: Env) -> int:
 
     Args:
         argv: The command line after the program name.
-        env: Where the writer is installed and where scratch directories go.
+        env: Where the writer is installed.
 
     Returns:
         0 when done, 2 when the card is blocked, else the writer's nonzero code.

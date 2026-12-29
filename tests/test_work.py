@@ -17,7 +17,7 @@ if TYPE_CHECKING:
 
 EXIT_REFUSED = 2
 # A dry run never starts the writer, so neither directory is looked in.
-ENV = Env("/nonexistent", "/nonexistent")
+ENV = Env("/nonexistent")
 
 
 def _queue(tmp_path: Path) -> Path:

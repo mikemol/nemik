@@ -2,8 +2,9 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2026 Mike Mol
 #
-# nemik:W590: the single-flight runner for tools/image_replica.sh. One replay costs about 16 minutes
-# (nemik:W588), and commits arrive faster, so the runner holds a lock: a second start exits at once
+# nemik:W590: the single-flight runner for tools/image_replica.sh. It asks by the rules
+# of a push: gated trees alone, some 15 s each with a warm cache (nemik:W3168). A cold build is longer, and commits may arrive meanwhile,
+# so the runner holds a lock: a second start exits at once
 # (the running loop picks up the newer sha when it finishes), and a burst of commits is replayed as
 # the newest one, never one build per commit. Each result is one line in `.git/image-replica.last`:
 #   <sha> <exit status> <seconds>
@@ -25,6 +26,11 @@
 #   SHIPPER  the stdin-lines command, `{sha}` replaced by the 7-character sha; `none`: the cache
 #            file only; absent: luthen's OTLP log producer when its venv exists, else none
 set -uo pipefail
+
+# nemik:W3168: the lander runs the hook that starts this with git's own variables set (GIT_WORK_TREE,
+# GIT_DIR and the rest), and `git clone` obeys them: each replay since 2026-12-24 died in 2 s at
+# "working tree already exists". git names the variables itself.
+for name in $(git rev-parse --local-env-vars); do unset "$name"; done
 
 repo="$(git rev-parse --show-toplevel)"
 gitdir="$(git -C "$repo" rev-parse --absolute-git-dir)"
@@ -53,11 +59,11 @@ while :; do
 	start="$(date +%s)"
 	cache="$gitdir/image-replica-${sha:0:7}.log"
 	if [ "$shipper" = "none" ]; then
-		"$replica" "$sha" >"$cache" 2>&1
+		"$replica" "$sha" on-push >"$cache" 2>&1
 		status=$?
 	else
 		read -r -a ship <<<"${shipper//\{sha\}/${sha:0:7}}"
-		"$replica" "$sha" 2>&1 | tee "$cache" | "${ship[@]}" >/dev/null 2>&1
+		"$replica" "$sha" on-push 2>&1 | tee "$cache" | "${ship[@]}" >/dev/null 2>&1
 		stages=("${PIPESTATUS[@]}")
 		status="${stages[0]}"
 		printf '%s %s\n' "$sha" "${stages[2]}" >"$shipped"

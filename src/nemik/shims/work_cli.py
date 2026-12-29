@@ -2,30 +2,27 @@
 # Copyright (c) 2026 Mike Mol
 """The CPython entry of nemik-work, and the callers' view of its tool lookups (nemik:W2125).
 
-nemik.work compiles under the pinned Codon, which has no sys.executable and no tempfile, so it
-takes an Env: the directory the mikemol tools are installed in and the root scratch directories
-are made under. Here those are where they always were: beside the running interpreter (the
-venv's bin), never a PATH lookup, which could find a tool that is not the pinned one, and the
-system temp directory. `cli` is the nemik-work console script; `run_writer` and `in_gate` are the
-two calls that nemik-ask, nemik-witnesses, nemik-check and the stalled report make, with the Env
-filled in.
+nemik.work compiles under the pinned Codon, which has no sys.executable, so it takes an Env: the
+directory the mikemol tools are installed in. Here that is where it always was: beside the running
+interpreter (the venv's bin), never a PATH lookup, which could find a tool that is not the pinned
+one. `cli` is the nemik-work console script; `run_writer` and `in_gate` are the two calls that
+nemik-ask, nemik-witnesses, nemik-check and the stalled report make, with the Env filled in.
 """
 
 import sys
-import tempfile
 from pathlib import Path
 
 from nemik import work
 
 
 def env() -> work.Env:
-    """Build the Env of this process: its interpreter's directory and the system temp directory.
+    """Build the Env of this process: its interpreter's directory.
 
     Returns:
         The Env nemik.work takes.
 
     """
-    return work.Env(str(Path(sys.executable).parent), tempfile.gettempdir())
+    return work.Env(str(Path(sys.executable).parent))
 
 
 def run_writer(argv: list[str]) -> tuple[int, str]:

@@ -78,6 +78,8 @@ TARGETS = [(src, "") for src in glob(["tests/test_*.py"]) if src != "tests/test_
             + (["checks/claims.py"] if src == "tests/test_claims_boundary.py" else [])
             # nemik:W2026: the import finders are held to planted forms and to the real adapter.py
             + (["checks/claims.py", "src/nemik/adapter.py"] if src == "tests/test_claims_imports.py" else [])
+            # nemik:W2236: the page-watch test reads every test file that opens a browser page
+            + ([f for f in TESTS_PY if f.startswith("tests/test_") and f != src] if src == "tests/test_pages_are_watched.py" else [])
             # nemik:W527: the citation test reads the warrants and the witnesses they name
             + (["checks/claims.py", "warrants.bib"] if src == "tests/test_claims_cited.py" else [])
             # nemik:W523: the no-waivers test scans every Python file the repo keeps outside the package
@@ -234,7 +236,7 @@ TARGETS = [(src, "") for src in glob(["tests/test_*.py"]) if src != "tests/test_
             # nemik:W2087: the named-inputs guard in the hook runs the tool, which its test copies into a throwaway repo
             + (["tools/nemik_src.py"] if src == "tests/test_precommit_nemik_src.py" else [])
             + (["//tests/fixtures/precommit:pre-commit-before-w2053"] if src == "tests/test_precommit_queue_check.py" else [])
-            + (["tools/image_replica.sh", ".githooks/post-commit"] if src == "tests/test_image_replica.py" else [])
+            + (["tools/image_replica.sh", "tools/image_replica_runner.sh", ".githooks/post-commit"] if src == "tests/test_image_replica.py" else [])
             + (["tools/image_replica_runner.sh"] if src == "tests/test_image_replica_runner.py" else [])
             # nemik:W3223: the run before the gate runs for real in a throwaway repository
             + (["tools/gate_run1.sh"] if src == "tests/test_gate_run1.py" else [])

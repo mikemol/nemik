@@ -2213,6 +2213,18 @@ def kept_events(events: list[Event], expression: str) -> list[Event]:
     ]
 
 
+def _read_events(args: Opts, names: list[str], dirs: dict[str, Path]) -> list[Event]:
+    """Read the named repos' events, the --where filter applied when one is given (nemik:W2239).
+
+    Returns:
+        The events in order, narrowed by --where over EVENT_FIELDS when it is set; an expression
+        that is not well formed raises ValueError from nemik.where.
+
+    """
+    rows = [event for name in names for event in backfill(name, dirs[name], args.start)]
+    return kept_events(rows, args.where) if args.where else rows
+
+
 def _events(args: Opts, names: list[str], dirs: dict[str, Path]) -> int:
     """Print every change to a card in the repos' queue history, one event a line (nemik:W744).
 
@@ -2222,13 +2234,11 @@ def _events(args: Opts, names: list[str], dirs: dict[str, Path]) -> int:
         0; 2 when the --where expression is not well formed, the error on stderr.
 
     """
-    rows = [event for name in names for event in backfill(name, dirs[name], args.start)]
-    if args.where:
-        try:
-            rows = kept_events(rows, args.where)
-        except ValueError as error:
-            sys.stderr.write(f"nemik-history: --where: {error}\n")
-            return 2
+    try:
+        rows = _read_events(args, names, dirs)
+    except ValueError as error:
+        sys.stderr.write(f"nemik-history: --where: {error}\n")
+        return 2
     if emit(args, "events", rows):
         return 0
     for event in rows:
@@ -2253,12 +2263,18 @@ def _score(args: Opts, names: list[str], dirs: dict[str, Path]) -> int:
     skipped. Per lead: the count, the Brier score, the two references' Brier (nothing changes; the
     base rate) with the skill against each, and the reliability bins.
 
+    With --where EXPRESSION only the events it keeps are read (nemik:W2239).
+
     Returns:
-        0.
+        0; 2 when the --where expression is not well formed, the error on stderr.
 
     """
     rows = shingle_lines(Path(str(args.score)).read_text(encoding="utf-8"))
-    events = [e for name in names for e in backfill(name, dirs[name], args.start)]
+    try:
+        events = _read_events(args, names, dirs)
+    except ValueError as error:
+        sys.stderr.write(f"nemik-history: --where: {error}\n")
+        return 2
     got = score_report(
         rows, first_done(events), datetime.now(UTC).isoformat(), COMMIT_GRAIN_DAYS
     )
@@ -2283,12 +2299,18 @@ def _score(args: Opts, names: list[str], dirs: dict[str, Path]) -> int:
 def _forecast(args: Opts, names: list[str], dirs: dict[str, Path]) -> int:
     """Print the shingle rows for every open card, issued now, one tab-separated row a line.
 
+    With --where EXPRESSION only the events it keeps are read (nemik:W2239).
+
     Returns:
-        0.
+        0; 2 when the --where expression is not well formed, the error on stderr.
 
     """
     moment = datetime.now(UTC).isoformat()
-    events = [e for name in names for e in backfill(name, dirs[name], args.start)]
+    try:
+        events = _read_events(args, names, dirs)
+    except ValueError as error:
+        sys.stderr.write(f"nemik-history: --where: {error}\n")
+        return 2
     rows = forecast_rows(events, moment)
     if args.append_to:
         # the shingle is append-only: every issue is kept with its lead, none rewritten

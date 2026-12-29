@@ -23,5 +23,16 @@ def test_the_verdict_names_green_red_stale_and_none() -> None:
     red = verdict(parse(f"{HEAD} 1 600"), HEAD)
     assert red.startswith("RED aaaaaaa")
     assert "--gate-red" in red
+    unrun = verdict(parse(f"{HEAD} 2 3"), HEAD)
+    assert unrun.startswith("UNRUN aaaaaaa")
+    assert "--gate-red" not in unrun
+    assert "itself is broken" in unrun
+    by_rule = verdict(parse(f"{HEAD} 3 1"), HEAD)
+    assert by_rule.startswith("UNRUN aaaaaaa was not built, by rule")
+    assert "whole suite" in by_rule
+    assert "broken" not in by_rule
+    unbounded = verdict(parse(f"{HEAD} 4 1"), HEAD)
+    assert unbounded.startswith("UNRUN aaaaaaa was not built, by rule")
+    assert "memory limit" in unbounded
     assert verdict(parse(f"{OLD} 0 5"), HEAD).startswith("STALE")
     assert verdict(parse(""), HEAD).startswith("NONE")

@@ -30,7 +30,7 @@ OSError, never an empty Completed.
 
 The one os.system call is the point of the module, and the one place the house lint's shell rule
 (S605) is relieved, in ruff-house.toml's per-file-ignores with this reason (nemik:W2125; Codon has
-no subprocess). The scratch root is never defaulted here: the caller passes it.
+no subprocess). `capture` takes the scratch root from its caller, who may ask `temp_root` for it.
 """
 
 import os
@@ -80,6 +80,51 @@ def private_name(root: str) -> str:
     return f"{root}/nemik-spawn-{os.getpid()}-{stamp}-{COUNTER[0]}"
 
 
+def private_directory(root: str) -> Path:
+    """Make a new directory under `root` that no other user can read.
+
+    Args:
+        root: The directory it is made in.
+
+    Returns:
+        The directory, for the caller to remove.
+
+    """
+    here = Path(private_name(root))
+    here.mkdir(mode=PRIVATE)
+    return here
+
+
+# nemik:W3297 (the host's ruling, 2026-12-29): where scratch goes is named by who starts nemik, and
+# never guessed. The second is systemd's directory for the user, of mode 0700 and in memory.
+ROOTS = ["TMPDIR", "XDG_RUNTIME_DIR"]
+
+
+class NoTempRootError(OSError):
+    """No variable names a directory for scratch files."""
+
+    def __init__(self, asked: list[str]) -> None:
+        """Say which variables were asked."""
+        super().__init__(f"no temp directory is named: set {' or '.join(asked)}")
+
+
+def temp_root() -> str:
+    """Read where scratch files go, for a caller about to make one.
+
+    Returns:
+        The directory of the first of ROOTS that is set.
+
+    Raises:
+        NoTempRootError: None of them is set.
+
+    """
+    for name in ROOTS:
+        root = os.environ.get(name, "")
+        if root:
+            return root
+    raise NoTempRootError(ROOTS)
+
+
 def capture(argv: list[str], timeout: int, root: str) -> Completed:
     """Run `argv` to completion with its output captured as text.
 
@@ -92,8 +137,7 @@ def capture(argv: list[str], timeout: int, root: str) -> Completed:
         The completed program.
 
     """
-    here = Path(private_name(root))
-    here.mkdir(mode=PRIVATE)
+    here = private_directory(root)
     out, err, status = here / "out", here / "err", here / "status"
     try:
         words = " ".join([quote(a) for a in argv])

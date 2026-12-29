@@ -2,18 +2,16 @@
 # Copyright (c) 2026 Mike Mol
 """nemik:W2125: the CPython shim finds the mikemol tools where nemik-work always looked.
 
-nemik.work compiles under the pinned Codon, which has no sys.executable and no tempfile, so it
-takes an Env (github-14's ruling: not argv[0], which changes under -m and pytest, and not a PATH
-lookup, which could find a tool that is not the pinned one). nemik.shims.work_cli builds it from
-the directory of the running interpreter, the venv's bin where the console scripts and the
-mikemol tools live, and the system temp directory, and the callers (nemik-ask, nemik-witnesses,
-nemik-check, the stalled report) go through it. nemik.shims is outside the Codon census, which
-reads only the top-level modules and nemik.core.
+nemik.work compiles under the pinned Codon, which has no sys.executable, so it takes an Env
+(github-14's ruling: not argv[0], which changes under -m and pytest, and not a PATH lookup, which
+could find a tool that is not the pinned one). nemik.shims.work_cli builds it from the directory of
+the running interpreter, the venv's bin where the console scripts and the mikemol tools live, and
+the callers (nemik-ask, nemik-witnesses, nemik-check, the stalled report) go through it. nemik.shims
+is outside the Codon census, which reads only the top-level modules and nemik.core.
 """
 
 import shutil
 import sys
-import tempfile
 from pathlib import Path
 
 import pytest
@@ -24,11 +22,13 @@ from nemik.shims import work_cli
 FAKE_STATUS = 7
 
 
-def test_the_env_is_the_interpreters_directory_and_the_system_temp_root() -> None:
-    """Build the Env from the directory beside sys.executable and tempfile.gettempdir()."""
-    made = work_cli.env()
-    assert made.tool_dir == str(Path(sys.executable).parent)
-    assert made.temp_root == tempfile.gettempdir()
+def test_the_env_is_the_interpreters_directory_and_asks_for_no_scratch_root(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """nemik:W3297: a process with no temp directory named can still build it."""
+    monkeypatch.delenv("TMPDIR", raising=False)
+    monkeypatch.delenv("XDG_RUNTIME_DIR", raising=False)
+    assert work_cli.env().tool_dir == str(Path(sys.executable).parent)
 
 
 def test_the_cli_passes_its_own_arguments_and_its_env(
@@ -38,14 +38,13 @@ def test_the_cli_passes_its_own_arguments_and_its_env(
     seen: list[object] = []
 
     def fake_main(argv: list[str], env: work.Env) -> int:
-        seen.extend([argv, env.tool_dir, env.temp_root])
+        seen.extend([argv, env.tool_dir])
         return FAKE_STATUS
 
     monkeypatch.setattr(work, "main", fake_main)
     monkeypatch.setattr(sys, "argv", ["nemik-work", "W1", "--dry-run"])
     assert work_cli.cli() == FAKE_STATUS
-    made = work_cli.env()
-    assert seen == [["W1", "--dry-run"], made.tool_dir, made.temp_root]
+    assert seen == [["W1", "--dry-run"], work_cli.env().tool_dir]
 
 
 def test_the_callers_views_fill_in_the_env(

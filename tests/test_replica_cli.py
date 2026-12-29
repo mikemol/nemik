@@ -2,7 +2,6 @@
 # Copyright (c) 2026 Mike Mol
 """nemik:W594: nemik-replica reads the result line and the pushed sha from a .git directory."""
 
-
 from typing import TYPE_CHECKING
 
 from nemik.replica_cli import pushed_sha, report, run, shipped
@@ -51,9 +50,10 @@ def test_the_report_words_green_and_red_and_the_exit_follows(tmp_path: Path) -> 
     green = tmp_path / "g"
     assert report(_gitdir(green, f"{SHA} 0 900\n", "packed")).startswith("GREEN")
     assert run(["--repo", str(green)]) == 0
-    red = tmp_path / "r"
-    _gitdir(red, f"{SHA} 2 300\n", "loose")
-    assert run(["--repo", str(red)]) == 1
+    for name, status, word in (("r", 1, "RED"), ("u", 2, "UNRUN")):
+        gitdir = _gitdir(tmp_path / name, f"{SHA} {status} 300\n", "loose")
+        assert report(gitdir).startswith(word)
+        assert run(["--repo", str(tmp_path / name)]) == 1
     assert report(_gitdir(tmp_path / "n", "", "packed")).startswith("NONE")
 
 

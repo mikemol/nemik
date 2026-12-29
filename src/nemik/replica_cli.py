@@ -79,18 +79,18 @@ def run(words: list[str]) -> int:
         words: The command line's arguments, not the program name.
 
     Returns:
-        1 when the replay is RED, else 0.
+        1 when the replay is RED or UNRUN, else 0.
 
     """
     at = words.index("--repo") + 1 if "--repo" in words else 0
     repo = Path(words[at]) if 0 < at < len(words) else Path.cwd()
     line = report(repo / ".git")
     sys.stdout.write(line + "\n")
-    return 1 if line.startswith("RED") else 0
+    return 1 if line.partition(" ")[0] in {"RED", "UNRUN"} else 0
 
 
 def main() -> int:
-    """Print the verdict for the process's own command line; exit 1 when the replay is RED.
+    """Print the verdict for the process's own command line; exit 1 when it is RED or UNRUN.
 
     Returns:
         The exit status.

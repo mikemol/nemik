@@ -253,7 +253,7 @@ def _mint(args: Options, card_title: str, wait: str, env: Env) -> tuple[int, str
         args: The parsed command line (the queue file, --caused-by, --next).
         card_title: The waypoint's title.
         wait: What it waits on.
-        env: Where the writer is installed and where scratch directories go.
+        env: Where the writer is installed.
 
     Returns:
         (0, the new symbol) on success, else (a non-zero status, why).
@@ -281,7 +281,7 @@ def main(argv: list[str], env: Env) -> int:
 
     Args:
         argv: The arguments after the program name.
-        env: Where the writer is installed and where scratch directories go.
+        env: Where the writer is installed.
 
     Returns:
         0 on success (or a dry run), 2 on a refused request, the writer's status if it failed.

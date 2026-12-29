@@ -30,6 +30,40 @@ NONZERO = 3
 TRICKY = "$(echo INJECT) `echo BT` ; echo X\nline2 | cat > /dev/null 'q' \"d\" é"
 
 
+@pytest.mark.parametrize(
+    ("named", "root"),
+    [
+        ({"TMPDIR": "/a", "XDG_RUNTIME_DIR": "/b"}, "/a"),
+        ({"XDG_RUNTIME_DIR": "/b"}, "/b"),
+        ({"TMPDIR": "", "XDG_RUNTIME_DIR": "/b"}, "/b"),
+    ],
+)
+def test_the_scratch_root_is_the_one_that_is_named(
+    named: dict[str, str], root: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """nemik:W3297: TMPDIR, else the user's runtime directory; an empty one names nothing."""
+    for name in spawn.ROOTS:
+        monkeypatch.delenv(name, raising=False)
+    for name, value in named.items():
+        monkeypatch.setenv(name, value)
+    assert spawn.temp_root() == root
+
+
+def test_with_no_root_named_none_is_guessed(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The error names both variables, and it is the OSError that a caller of capture expects."""
+    for name in spawn.ROOTS:
+        monkeypatch.delenv(name, raising=False)
+    with pytest.raises(OSError, match="set TMPDIR or XDG_RUNTIME_DIR"):
+        spawn.temp_root()
+
+
+def test_a_private_directory_is_new_and_the_users_alone(tmp_path: Path) -> None:
+    """Two of one process differ, and nobody else can read one."""
+    one, two = (spawn.private_directory(str(tmp_path)) for _ in range(2))
+    assert one != two
+    assert {one.stat().st_mode & 0o777, two.stat().st_mode & 0o777} == {0o700}
+
+
 def test_a_program_that_succeeds_gives_its_output(tmp_path: Path) -> None:
     """Give status 0 with stdout and stderr kept apart."""
     done = spawn.capture(
@@ -69,7 +103,9 @@ def _alive(pid: int) -> bool:
     stat = Path(f"/proc/{pid}/stat")
     if not stat.exists():
         return False
-    return not stat.read_text(encoding="utf-8").rpartition(")")[2].strip().startswith("Z")
+    return (
+        not stat.read_text(encoding="utf-8").rpartition(")")[2].strip().startswith("Z")
+    )
 
 
 def test_a_program_that_ignores_term_is_still_stopped(tmp_path: Path) -> None:

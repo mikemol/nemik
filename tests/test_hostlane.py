@@ -76,6 +76,7 @@ def page() -> Iterator[Page]:
         except Error as error:
             pytest.skip(f"chromium unavailable: {error}")
         opened = browser.new_page()
+        webpage.watch(opened)
         opened.set_content("<html><body></body></html>")
         opened.add_script_tag(content=SCRIPT.read_text(encoding="utf-8"))
         yield opened

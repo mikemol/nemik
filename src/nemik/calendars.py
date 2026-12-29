@@ -16,7 +16,6 @@ import json
 import os
 import re
 import sys
-import tempfile
 from datetime import date, datetime
 from pathlib import Path
 from typing import NamedTuple, TypedDict
@@ -31,6 +30,7 @@ from nemik.blocks import ref
 from nemik.check import survey
 from nemik.queuefiles import default_root
 from nemik.say import say, warn
+from nemik.spawn import private_directory, temp_root
 from nemik.tomlreader import loads as loads_toml
 from nemik.tomlview import table
 from nemik.vtodo import DEFAULT_HELPER
@@ -269,7 +269,7 @@ def occurrences(
     if not Path(ics).exists() and not on_path(ics):
         msg = f"the calendar reader {ics} is missing: rebuild nemik's venv (bazel build //:.venv)"
         raise FileNotFoundError(msg)
-    tmp = Path(tempfile.mkdtemp(prefix="nemik-cal-"))  # mkdtemp is 0700
+    tmp = private_directory(temp_root())
     try:
         out: list[Occurrence] = []
         for label, name in sorted(collections.items()):

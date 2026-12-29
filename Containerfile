@@ -93,6 +93,8 @@ RUN date -u +"test stage: deps start %FT%TZ" && uv sync --frozen --extra docs \
 # test in it 1800 (cpuline.ONE_TEST), so one that spins is stopped and named and the rest still run. It is
 # an ENV instruction on its own line, so no shell parses it, and only tests/conftest.py reads it.
 ENV TEST_SIZE=enormous
+# nemik:W3297: nemik takes its scratch directory from TMPDIR and guesses none
+ENV TMPDIR=/tmp
 RUN date -u +"test stage: pytest start %FT%TZ" &&.venv/bin/pytest -q -rs --durations=15 tests \
     && date -u +"test stage: pytest end %FT%TZ" && touch /app/.tested
 

@@ -93,6 +93,9 @@ spec:
           env:
             # glibc arenas: one per thread, never returned; two bound the fragmentation (nemik:W260).
             - {name: MALLOC_ARENA_MAX, value: "2"}
+            # nemik:W3297: nemik guesses no temp directory; this is the `tmp` volume mounted below. An image
+            # from before that reads it too, by tempfile, which would have taken /tmp anyway
+            - {name: TMPDIR, value: /tmp}
             # nemik:W1074: the build's gauges carry the pod, so two builders behind one Service scrape
             # target read apart
             - name: NEMIK_POD
@@ -123,11 +126,16 @@ spec:
         # declared by luthen-observability (its W1643), not here, so a prune of this manifest never deletes it
         - name: cache
           persistentVolumeClaim: {claimName: nemik-cache}
-        # disk-backed: the published snapshots are not container memory. A snapshot of the fleet is 77 MiB
-        # measured (2026-10-26, nemik-serve --publish over the real root), and a build holds the three
-        # kept ones plus the one being written, five at the peak, 385 MiB: the old 256Mi limit evicted the
-        # pod twice (nemik:W1087). 512Mi is that peak with a third of headroom.
+        # disk-backed: the published snapshots are not container memory. A build holds the three kept ones
+        # plus the one being written, and a stray one: five at the peak. The kubelet evicts a pod that
+        # passes the limit, and the fleet's queues grow, so the limit is for a time and not for good:
+        #   one snapshot was 77 MiB on 2026-10-26 (nemik:W1087) and is 171 MiB on 2026-12-29 (W3303, of
+        #   that day's export), 3.6 bytes for each byte of the queues, which grew 0.55 MB a day from
+        #   11-08 to 12-29: so a snapshot grows 1.9 MiB a day.
+        # 512Mi held four of 128 MiB, which one reached between 12-09 and 12-13: 228 evictions followed.
+        # 2Gi holds five for some 125 days, to the start of May 2027. tests/test_deploy_manifest.py
+        # holds the figures.
         - name: snapshots
-          emptyDir: {sizeLimit: 512Mi}
+          emptyDir: {sizeLimit: 2Gi}
         - name: tmp
           emptyDir: {medium: Memory, sizeLimit: 64Mi}

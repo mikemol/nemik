@@ -12935,3 +12935,54 @@
 2026-12-29T10:34:14Z  status W2034 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
 2026-12-29T10:34:17Z  status W3075 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
 2026-12-29T10:34:20Z  status W2997 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T10:55:01Z  status W2239 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T10:57:11Z  status W3297 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T10:57:11Z  status W3298 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T10:57:12Z  status W2759 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T10:57:14Z  status W2082 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T10:57:15Z  status W2590 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T10:57:15Z  status W2591 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T10:57:16Z  status W2574 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T10:57:17Z  status W2997 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T10:57:19Z  status W2034 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T10:57:19Z  status W2035 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T10:57:20Z  status W3075 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T11:02:06Z  status W3297 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T11:07:35Z  interrupt W3303 minted    -         "The pod is evicted some 30 times a day again: the snapshots volume's 512Mi is outgrown by the fleet's queues, and W2064's fix did not end it"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=nemik:W2068
+2026-12-29T11:11:25Z  status W3303 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T11:12:06Z  interrupt W3304 minted    -         "nemik.pins reads its TOML by tomlreader.read's tree, and its functions leave codon-runs.json"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W2035
+2026-12-29T11:12:06Z  interrupt W3305 minted    -         "nemik.blocks, health, vtodo, calendars, check and warrantdebt take rank-weights.toml and pyproject.toml through tomlreader.read's tree"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W2035
+2026-12-29T11:12:06Z  interrupt W3306 minted    -         "nemik.score, salience, pacing, starved, rank and metrics take rank-weights.toml through tomlreader.read's tree"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W2035
+2026-12-29T11:12:35Z  interrupt W3307 minted    -         "A declared witness that is past its due and has not held names itself to its card's owner, and does not read as not yet"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=nemik:W2068
+2026-12-29T11:14:14Z  interrupt W3308 minted    -         "A snapshot is 60 percent graph.ttl, 103.6 of 171 MiB: publish it compressed, or not at all, and tell the snapshot's bytes as a gauge"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=nemik:W3303
+2026-12-29T11:16:56Z  interrupt W3309 minted    -         "nemik-check says to a card's owner that it waits on the host's review with no refs/review ref that names it"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=github:W525
+2026-12-29T11:17:02Z  interrupt W3310 minted    -         "The pod's builder is at 97 percent of its memory limit, 2228.7 of 2304Mi, and the tenant quota has no room for more"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=nemik:W3303
+2026-12-29T11:29:33Z  status W3304 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T11:29:59Z  status W2242 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T11:34:52Z  status W2332 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T11:34:55Z  status W2334 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T11:34:58Z  status W2342 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T11:35:01Z  status W2353 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T11:35:13Z  status W2309 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T11:45:05Z  status W2222 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T11:45:05Z  status W2236 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T11:45:05Z  status W2239 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T11:45:05Z  status W3168 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T11:45:05Z  status W3296 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T11:45:05Z  status W3297 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T11:45:05Z  status W3303 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T11:45:57Z  interrupt W3311 minted    -         "The priority band orders none of nemik's 1146 open cards: each vector, judged or not, comes out normal, so tags and flow alone rank them"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=nemik:W2309
+2026-12-29T11:47:52Z  interrupt W3312 minted    -         "bands.toml has a term for local work that speeds delivery, so such a card can outrank a normal one in a repo where no card leaves normal"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=github:W511
+2026-12-29T11:47:55Z  status W2346 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T11:56:15Z  status W2347 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T11:59:17Z  status W3296 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T11:59:20Z  status W3303 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T11:59:22Z  status W3297 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T11:59:25Z  status W3168 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T11:59:28Z  status W2222 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T11:59:30Z  status W2236 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T11:59:33Z  status W2239 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T11:59:47Z  status W3312 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T12:00:13Z  status W2348 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T12:02:15Z  interrupt W3313 minted    -         "No function of src/nemik takes a bare '*,' marker, so codon-walls.json falls by the 19 modules that reach one"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W2347
+2026-12-29T12:03:12Z  status W569 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465

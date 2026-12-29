@@ -13,7 +13,6 @@
   "mikemol.* (third-party)": "reached",
   "pyshacl": "reached",
   "rdflib": "reached",
-  "tempfile": "reached",
   "typing.TypedDict": "reached"
  },
  "blocks": {
@@ -28,7 +27,6 @@
   "mikemol.* (third-party)": "reached",
   "pyshacl": "reached",
   "rdflib": "reached",
-  "tempfile": "reached",
   "typing.TypedDict": "reached"
  },
  "cachestore": {
@@ -43,7 +41,6 @@
   "mikemol.* (third-party)": "reached",
   "pyshacl": "reached",
   "rdflib": "reached",
-  "tempfile": "reached",
   "typing.TypedDict": "reached"
  },
  "calwrite": {
@@ -53,7 +50,6 @@
   "mikemol.* (third-party)": "reached",
   "pyshacl": "reached",
   "rdflib": "reached",
-  "tempfile": "reached",
   "typing.TypedDict": "reached"
  },
  "catalog": {
@@ -66,7 +62,6 @@
   "mikemol.* (third-party)": "reached",
   "pyshacl": "reached",
   "rdflib": "reached",
-  "tempfile": "reached",
   "typing.TypedDict": "reached"
  },
  "critical": {
@@ -134,7 +129,6 @@
   "mikemol.* (third-party)": "reached",
   "pyshacl": "reached",
   "rdflib": "reached",
-  "tempfile": "reached",
   "typing.TypedDict": "reached",
   "zlib": "reached"
  },
@@ -155,7 +149,6 @@
   "mikemol.* (third-party)": "reached",
   "pyshacl": "reached",
   "rdflib": "reached",
-  "tempfile": "reached",
   "typing.TypedDict": "reached"
  },
  "pacing": {
@@ -165,7 +158,6 @@
   "mikemol.* (third-party)": "reached",
   "pyshacl": "reached",
   "rdflib": "reached",
-  "tempfile": "reached",
   "typing.TypedDict": "reached"
  },
  "pdf": {
@@ -177,7 +169,6 @@
   "argparse": "reached",
   "http.client": "reached",
   "mikemol.* (third-party)": "reached",
-  "tempfile": "reached",
   "typing.TypedDict": "reached",
   "urllib.parse": "reached"
  },
@@ -188,7 +179,6 @@
   "mikemol.* (third-party)": "reached",
   "pyshacl": "reached",
   "rdflib": "reached",
-  "tempfile": "reached",
   "typing.TypedDict": "reached"
  },
  "rank": {
@@ -198,7 +188,6 @@
   "mikemol.* (third-party)": "reached",
   "pyshacl": "reached",
   "rdflib": "reached",
-  "tempfile": "reached",
   "typing.TypedDict": "reached"
  },
  "realize": {
@@ -233,7 +222,6 @@
   "mikemol.* (third-party)": "reached",
   "pyshacl": "reached",
   "rdflib": "reached",
-  "tempfile": "reached",
   "typing.TypedDict": "reached",
   "zlib": "reached"
  },
@@ -243,12 +231,6 @@
  "shaclinc": {
   "pyshacl": "reached",
   "rdflib": "reached"
- },
- "shims.ask_cli": {
-  "tempfile": "reached"
- },
- "shims.work_cli": {
-  "tempfile": "reached"
  },
  "stackable": {
   "rdflib": "reached"
@@ -261,7 +243,6 @@
   "mikemol.* (third-party)": "reached",
   "pyshacl": "reached",
   "rdflib": "reached",
-  "tempfile": "reached",
   "typing.TypedDict": "reached",
   "zlib": "reached"
  },
@@ -277,7 +258,6 @@
   "mikemol.* (third-party)": "reached",
   "pyshacl": "reached",
   "rdflib": "reached",
-  "tempfile": "reached",
   "typing.TypedDict": "reached"
  },
  "staticserve": {
@@ -294,7 +274,6 @@
   "mikemol.* (third-party)": "reached",
   "pyshacl": "reached",
   "rdflib": "reached",
-  "tempfile": "reached",
   "typing.TypedDict": "reached"
  },
  "waitemit": {
@@ -304,7 +283,6 @@
   "mikemol.* (third-party)": "reached",
   "pyshacl": "reached",
   "rdflib": "reached",
-  "tempfile": "reached",
   "typing.TypedDict": "reached"
  },
  "waitrows": {
@@ -314,7 +292,6 @@
   "mikemol.* (third-party)": "reached",
   "pyshacl": "reached",
   "rdflib": "reached",
-  "tempfile": "reached",
   "typing.TypedDict": "reached"
  },
  "wake": {
@@ -331,21 +308,18 @@
  "wcagjudge": {
   "http.client": "reached",
   "mikemol.* (third-party)": "reached",
-  "tempfile": "reached",
   "typing.TypedDict": "reached",
   "urllib.parse": "reached"
  },
  "witnesses": {
   "http.client": "reached",
   "mikemol.* (third-party)": "reached",
-  "tempfile": "reached",
   "typing.TypedDict": "reached",
   "urllib.parse": "reached"
  },
  "witnesses_cli": {
   "http.client": "reached",
   "mikemol.* (third-party)": "reached",
-  "tempfile": "reached",
   "typing.TypedDict": "reached",
   "urllib.parse": "reached"
  }

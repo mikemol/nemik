@@ -153,6 +153,43 @@ def test_the_verdict_agrees_with_rank_for_every_card(
         assert said == (sym in listed), sym
 
 
+def test_item_names_the_waiting_cards_whose_demand_makes_the_salience(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """nemik:W2222: four cards wait on W20: three are named, the largest first, and one counted.
+
+    The salience is the one of the card's row in the ranked list, whose `weight` is a position.
+    """
+    g = Graph()
+    _card(g, "W20", "ready")
+    _card(g, "W21", "ready")
+    for symbol in ("W22", "W23", "W25"):
+        _card(g, symbol, "blocked", ("W20",))
+    _card(g, "W24", "blocked", ("W21",))
+    _card(g, "W26", "blocked", ("W20", "W21"))  # its demand is shared by the two
+    out = _item(g, "W20", capsys)
+    rows = rank.rank(g, REPO, load_weights())
+    listed = [r["salience"] or 0.0 for r in rows if r["symbol"] == "W20"]
+    assert f"rank: a:W20 salience {listed[0]:.4f}, from 4 card(s)" in out
+    named = [line.split()[-1] for line in out.splitlines() if " from a:" in line]
+    assert named == ["a:W22", "a:W23", "a:W25"]
+    assert "rank:   and 1 more" in out
+    assert "a:W24" not in out
+
+
+def test_a_card_that_absorbs_nothing_is_told_so(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """A blocked card is no ground of the flow, and one that nothing waits on has no source."""
+    g = Graph()
+    _card(g, "W20", "ready")
+    _card(g, "W22", "blocked", ("W20",))
+    _card(g, "W27", "ready")
+    for symbol in ("W22", "W27"):
+        said = f"rank: a:{symbol} salience 0: no waiting card's demand reaches it"
+        assert said in _item(g, symbol, capsys)
+
+
 def test_a_card_being_worked_is_in_the_round_whatever_is_open_under_it() -> None:
     """nemik:W3142 (luthen-observability:W4419): left out, its landing reads as off-round.
 

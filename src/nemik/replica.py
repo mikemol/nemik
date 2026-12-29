@@ -10,6 +10,9 @@ words the verdict: it does no I/O, so a caller reads the file and passes the tex
 """
 
 FIELDS = 3  # sha, exit status, seconds
+UNRUN = 2  # tools/image_replica.sh's status when it had no clone to build (nemik:W3168)
+UNGATED = 3  # and when a push asked and the gate did not judge the tree
+UNBOUNDED = 4  # and when a push asked and nothing limits the memory of a build
 
 
 class Replay:
@@ -60,7 +63,8 @@ def verdict(replay: Replay, head: str) -> str:
         head: The sha that was pushed last.
 
     Returns:
-        GREEN, RED, STALE (the result is for an older sha) or NONE, with the sha and the evidence.
+        GREEN, RED, UNRUN (nothing was built), STALE (the result is for an older sha) or NONE, with
+        the sha and the evidence.
 
     """
     if not replay.sha:
@@ -71,10 +75,28 @@ def verdict(replay: Replay, head: str) -> str:
             f"STALE the last replay is of {short}, not {head[:7]}: a newer one is due"
         )
     if replay.status == 0:
-        return f"GREEN {short} passed the image test stage in {replay.seconds} s"
-    return (
-        f"RED {short} failed the image test stage (exit {replay.status}, {replay.seconds} s): "
+        return f"GREEN {short} built as the forge builds it, in {replay.seconds} s"
+    where = (
         "query VictoriaLogs (luthen checks.vlogs_query) "
         f'\'_time:1d {{service.name="nemik.image-replica"}} sha:"{short}"\' '
-        f"(cache .git/image-replica-{short}.log), then file --gate-red with the failing test"
+        f"(cache .git/image-replica-{short}.log)"
+    )
+    if replay.status in {UNGATED, UNBOUNDED}:
+        why = (
+            "the gate did not judge its tree, so the build would run the whole suite"
+            if replay.status == UNGATED
+            else "buildkit.slice has no memory limit below the host's memory"
+        )
+        return (
+            f"UNRUN {short} was not built, by rule: {why}. "
+            f"By hand: tools/image_replica.sh {short}"
+        )
+    if replay.status == UNRUN:
+        return (
+            f"UNRUN {short} was not built at all, so nothing is known of its image: the replica "
+            f"itself is broken; {where}, and mend tools/image_replica.sh"
+        )
+    return (
+        f"RED {short} failed the image build (exit {replay.status}, {replay.seconds} s): "
+        f"{where}, then file --gate-red with the failing step"
     )
