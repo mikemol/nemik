@@ -10,10 +10,13 @@ here. The sequence is a table of numbers taken modulo the queue's size, so it is
 """
 
 import json
+import os
 import shutil
+import sys
 from pathlib import Path
 
 import pytest
+from mikemol.procrun.proc import capture
 
 from nemik import cachestore
 from nemik.check import survey
@@ -98,3 +101,73 @@ def test_a_warm_survey_equals_a_cold_one_after_each_edit(
         twin = tmp_path / f"twin{step}"
         shutil.copytree(fleet, twin)
         assert warm == _verdicts(twin), f"stale after: {done}"
+
+
+# nemik:W2082: what a fresh interpreter does with a cache file that another process saved. Each arm
+# says its own condition, measured in it: how many SHACL runs it holds before it surveys, and
+# whether the survey took a cache of the user's. So an arm that is not what its name says fails.
+CHILD = """
+import json, sys
+from pathlib import Path
+from nemik import cachestore, shaclinc
+from nemik.check import survey
+root, saved = Path(sys.argv[1]), sys.argv[2]
+loaded = cachestore.load(Path(saved)) if saved else False
+held = len(shaclinc.export_cache())
+rows = sorted([repo, *row] for repo, _, found in survey(root) for row in found)
+print(json.dumps([[loaded, held > 0, cachestore.RESTORED[0]], rows]))
+"""
+
+
+def _child(root: Path, saved: str, own: Path, seed: str) -> list[object]:
+    """Survey a tree in a fresh interpreter that shares nothing with another but the tree.
+
+    Args:
+        root: The tree.
+        saved: The directory of the cache file to load first, or "" for a cold start.
+        own: Its cache directory of the user's, new and empty, so the survey restores nothing.
+        seed: Its hash seed. Two interpreters order a set of strings by theirs, and a cache that
+            kept such an order would differ between them.
+
+    Returns:
+        [whether the file loaded, whether it holds runs, whether the user's cache was restored]
+        and the findings, sorted.
+
+    """
+    own.mkdir()
+    env = dict(
+        os.environ,
+        NEMIK_ROOT=str(root),
+        NEMIK_CACHE_DIR=str(own),
+        PYTHONHASHSEED=seed,
+        PYTHONPATH=os.pathsep.join(sys.path),
+    )
+    done = capture([sys.executable, "-c", CHILD, str(root), saved], env=env)
+    assert done.returncode == 0, done.stderr
+    said: list[object] = json.loads(done.stdout.splitlines()[-1])
+    return said
+
+
+def test_a_cache_saved_by_one_process_gives_another_the_cold_answer(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """nemik:W2082: save here, edit the fleet, and let two fresh interpreters survey it.
+
+    Every reader of nemik starts so. It does not say that the warm one is faster: that it holds
+    runs is measured, and no time is (nemik:W2764).
+    """
+    fleet = tmp_path / "fleet"
+    shutil.copytree(FLEET, fleet)
+    monkeypatch.setenv("NEMIK_ROOT", str(fleet))
+    monkeypatch.setenv("NEMIK_CACHE_DIR", str(tmp_path / "parent"))
+    cachestore.RESTORED[0] = False
+    _verdicts(fleet)
+    saved = tmp_path / "saved"
+    assert cachestore.save(saved) > 0
+    for row in TABLE:
+        _edit(fleet, row)
+    warm = _child(fleet, str(saved), tmp_path / "warm", "1")
+    cold = _child(fleet, "", tmp_path / "cold", "2")
+    assert (warm[0], cold[0]) == ([True, True, False], [False, False, False])
+    assert warm[1] == cold[1]
+    assert warm[1], "a fleet with no finding compares nothing"
