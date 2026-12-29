@@ -374,6 +374,7 @@ CODON_CONES = {
     "pins": [
         "src/nemik/__init__.py",
         "src/nemik/flags.py",
+        "src/nemik/jsonarena.py",
         "src/nemik/pins.py",
         "src/nemik/queuefiles.py",
         "src/nemik/say.py",
@@ -537,6 +538,11 @@ CODON_CONES = {
     "tiers": [
         "src/nemik/__init__.py",
         "src/nemik/tiers.py",
+    ],
+    "tomlreader": [
+        "src/nemik/__init__.py",
+        "src/nemik/jsonarena.py",
+        "src/nemik/tomlreader.py",
     ],
     "tracker": [
         "src/nemik/__init__.py",

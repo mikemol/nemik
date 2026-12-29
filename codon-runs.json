@@ -73,7 +73,7 @@
   "link_unchanged": "'Path' does not match expected type 'str'"
  },
  "tomlreader": {
-  "loads": "__init__() missing 1 required positional argument: 'func'"
+  "loads": "'object' does not match expected type 'OrderedDict[str,object]'"
  },
  "tracker": {
   "row_of": "'List[str]' does not match expected type 'str'"

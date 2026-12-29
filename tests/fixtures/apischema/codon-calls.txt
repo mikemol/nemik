@@ -17,6 +17,13 @@ rewakeage|instant("1970-01-01T20:00:00-04:00")|86400.0
 marks|lapsed("2026-12-28T11:28:56Z", "2026-12-28T12:28:56+00:00")|False
 marks|lapsed("2026-12-28T13:28:56+02:00", "2026-12-28T11:28:56Z")|True
 marks|lapsed("2026-02-30T11:28:56Z", "2026-02-28T11:28:56Z")|True
+tomlreader|read("b = 1\n[a.c]\nx = 2\n").keys(0)|['b', 'a']
+tomlreader|read("[t]\nn = 0x1F\n").whole(2)|31
+tomlreader|read("n = -1_000\n").real(1)|-1000.0
+tomlreader|read("s = \"q\\u0041\\\"\"\n").text(1)|qA"
+tomlreader|read("[[r]]\n[[r]]\nok = true\n").flag(4)|True
+tomlreader|loads("a = 1\n")|KNOWN
+editverbs|edited_paths("add a reader. docs/x.md says how; edit src/nemik/b.py")|['src/nemik/b.py']
 manifest|no_such_call()|DIFF
 apischema|load()|KNOWN
 apischema|unmanifested("x", 1)|KNOWN

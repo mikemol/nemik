@@ -12887,3 +12887,51 @@
 2026-12-29T06:28:41Z  status W1957 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
 2026-12-29T06:32:05Z  status W3168 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
 2026-12-29T06:32:24Z  status W1957 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T06:57:08Z  status W3286 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T06:57:09Z  status W1827 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T06:57:09Z  status W1957 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T06:57:10Z  status W1972 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T06:57:11Z  status W1873 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T06:58:37Z  status W3168 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T07:07:52Z  status W2590 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T07:07:55Z  status W2574 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T08:05:21Z  interrupt W3297 minted    -         "Codon wall tempfile: the shims, rank and calendars take their scratch directory from nemik.spawn, and 20 of 21 rows fall"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=nemik:W2590
+2026-12-29T08:07:53Z  interrupt W3298 minted    -         "Codon wall importlib.metadata: nemik.adapter finds its install record along sys.path itself, and 24 rows of codon-walls.json fall"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=nemik:W2991
+2026-12-29T08:11:47Z  status W3298 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T08:11:54Z  status W3297 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T08:14:29Z  status W3297 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T08:14:54Z  status W1827 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T08:15:27Z  interrupt W3299 minted    -         "nemik.history: a snapshot carries epoch seconds and no datetime: _when, stamp_snapshots, snapshots, time_in_state, weekly and churn, with serve's use of them"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W1827
+2026-12-29T08:15:27Z  interrupt W3300 minted    -         "nemik.history: windows and series (window_start, _stamp, burn and cause counts, sweep, replay) take epoch seconds"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W1827
+2026-12-29T08:15:27Z  interrupt W3301 minted    -         "nemik.history: every reading of the present comes from nemik.clock, and the import of datetime goes"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W1827
+2026-12-29T08:19:29Z  status W3299 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T08:19:34Z  status W3300 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T08:19:39Z  status W3301 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T08:20:46Z  status W3296 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T08:38:38Z  status W3168 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T08:39:44Z  status W3168 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T08:42:28Z  interrupt W3302 minted    -         "The image replica sends its CPU seconds and peak memory as a series with a freshness alert, and a cold build has a bound that holds buildkitd"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=nemik:W3168
+2026-12-29T08:45:52Z  status W3168 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T08:48:26Z  status W2213 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T08:50:00Z  status W2997 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T08:50:30Z  status W2222 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T09:26:06Z  status W2034 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T09:26:06Z  status W2082 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T09:26:06Z  status W2574 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T09:26:06Z  status W2590 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T09:26:06Z  status W2759 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T09:26:06Z  status W3075 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T09:26:06Z  status W3298 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T09:26:23Z  status W3297 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T09:30:08Z  status W2997 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T10:27:15Z  status W3299 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T10:31:12Z  status W2236 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T10:32:50Z  status W3297 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T10:33:59Z  status W3298 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T10:34:02Z  status W2759 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T10:34:05Z  status W2082 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T10:34:08Z  status W2590 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T10:34:11Z  status W2574 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T10:34:14Z  status W2034 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T10:34:17Z  status W3075 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T10:34:20Z  status W2997 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465

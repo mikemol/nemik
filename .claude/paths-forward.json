@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project_root": "/home/mikemol/github/nemik",
-  "counter": 3296,
+  "counter": 3302,
   "waypoints": [
     {
       "symbol": "W1",
@@ -41423,10 +41423,7 @@
         "W1769",
         "W1827",
         "W1853",
-        "W1873",
-        "W1910",
-        "W1957",
-        "W1972"
+        "W1910"
       ],
       "blocked_kind": "agent",
       "next_bounded_step": "Wave 14 of 19: change 13 module(s); 7 rows compile once the walls through this wave are fixed (docs/codon-walls.md).",
@@ -42762,7 +42759,6 @@
       "touches": [],
       "blocked_on": [
         "W1872",
-        "W1873",
         "W1756"
       ],
       "blocked_kind": "agent",
@@ -42772,7 +42768,7 @@
       "minted_during": "interrupt",
       "caused_by": null,
       "last_worked": "2026-12-17T15:33:40Z",
-      "ticks_blocked": 8,
+      "ticks_blocked": 0,
       "completed": null,
       "vector": "WV:1/R:L/E:N/C:N/I:N/A:L/X:N/S:U/F:K/W:N",
       "vector_source": "default"
@@ -43346,7 +43342,6 @@
       "touches": [],
       "blocked_on": [
         "W1956",
-        "W1957",
         "W1959",
         "W1960",
         "W1694",
@@ -43360,7 +43355,7 @@
       "minted_during": "interrupt",
       "caused_by": null,
       "last_worked": "2026-12-17T15:33:40Z",
-      "ticks_blocked": 8,
+      "ticks_blocked": 0,
       "completed": null,
       "vector": "WV:1/R:L/E:N/C:N/I:N/A:L/X:N/S:U/F:K/W:N",
       "vector_source": "default"
@@ -43473,7 +43468,6 @@
       "enables": [],
       "touches": [],
       "blocked_on": [
-        "W1972",
         "W1973",
         "W1974"
       ],
@@ -45453,7 +45447,9 @@
       ],
       "touches": [],
       "blocked_on": [
-        "W1957"
+        "W3299",
+        "W3300",
+        "W3301"
       ],
       "blocked_kind": "agent",
       "next_bounded_step": "After wake (W1957), by which history reaches the wall too: 32 lines name UTC. The now() that is written goes to nemik.clock. The rest parse a zoned time and subtract, and want epoch seconds; do those last, each run under both runtimes",
@@ -45461,7 +45457,7 @@
       "issued_at": "2026-11-05T21:53:08Z",
       "minted_during": "tick",
       "caused_by": null,
-      "last_worked": "2026-12-28T11:09:18Z",
+      "last_worked": "2026-12-29T08:15:27Z",
       "ticks_blocked": 0,
       "manifest": [
         "src/nemik/history.py"
@@ -46175,7 +46171,6 @@
       ],
       "touches": [],
       "blocked_on": [
-        "W1957",
         "W1827"
       ],
       "blocked_kind": "agent",
@@ -46738,20 +46733,20 @@
     {
       "symbol": "W1873",
       "title": "Codon instance pendingdeliver: nemik.pendingdeliver stops using datetime.UTC",
-      "status": "working",
+      "status": "done",
       "enables": [
         "W1679",
         "W1726"
       ],
       "touches": [],
       "blocked_on": [],
-      "blocked_kind": "agent",
-      "next_bounded_step": "After W1972: replace pendingdeliver's datetime.UTC use in the same stack and measure the pair.",
-      "evidence": "2026-11-26T06:56:07Z: 2026-11-26: same shape as W1853, W1865 and W1872: pendingdeliver imports nemik.witnesses, whose own datetime.UTC use (W1972) keeps the pair (pendingdeliver, datetime) through the closure whatever pendingdeliver's own import does. Blocked on W1972. | 2026-12-29T01:33:18Z: 2026-12-29 built with W1972 in b1d4f2e5 on refs/wip/w1972, and lands with it; its evidence is there. | 2026-12-29T04:16:38Z: 2026-12-29 it was never blocked by W1972, it lands in the same entry; passed, in .nemik-stacks/after-next.json.",
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-11-26T06:56:07Z: 2026-11-26: same shape as W1853, W1865 and W1872: pendingdeliver imports nemik.witnesses, whose own datetime.UTC use (W1972) keeps the pair (pendingdeliver, datetime) through the closure whatever pendingdeliver's own import does. Blocked on W1972. | 2026-12-29T01:33:18Z: 2026-12-29 built with W1972 in b1d4f2e5 on refs/wip/w1972, and lands with it; its evidence is there. | 2026-12-29T04:16:38Z: 2026-12-29 it was never blocked by W1972, it lands in the same entry; passed, in .nemik-stacks/after-next.json. | 2026-12-29T06:57:11Z: 2026-12-29: landed 9b9647d on origin/main, gate 780/780, invocation d53a86b8-78bc-422e-b9c3-09a62ae8597c",
       "issued_at": "2026-11-05T21:53:35Z",
       "minted_during": "tick",
       "caused_by": null,
-      "last_worked": "2026-12-29T04:16:38Z",
+      "last_worked": "2026-12-29T06:57:11Z",
       "ticks_blocked": 0,
       "manifest": [
         "src/nemik/pendingdeliver.py"
@@ -46760,7 +46755,7 @@
       "weight": 135,
       "vector": "WV:1/R:L/E:N/C:N/I:N/A:L/X:N/S:U/F:K/W:N",
       "vector_source": "default",
-      "completed": null
+      "completed": "20261229T065711Z"
     },
     {
       "symbol": "W1874",
@@ -49159,22 +49154,20 @@
     {
       "symbol": "W1957",
       "title": "Codon instance wake: nemik.wake stops using datetime.UTC",
-      "status": "working",
+      "status": "done",
       "enables": [
         "W1679",
         "W1750"
       ],
       "touches": [],
-      "blocked_on": [
-        "github:W524"
-      ],
-      "blocked_kind": "agent",
-      "next_bounded_step": "Mend rewakeage: age_of and should_nudge compile and are refused when called, 'datetime' object has no attribute 'tzinfo'. Read the stamp by nemik.clock and no datetime; probe the call programs of every changed module before the review; a new ref and the host's word",
-      "evidence": "2026-11-27T00:02:53Z: 2026-11-26: wake.py uses datetime.UTC (the nudge and alarm clocks); the Codon-safe UTC clock is one shared helper (W2538 behind mtools:W1344), blocking W1910 (serve) and W1932 (starved) for the same reason, so a wake-only form would be a third copy. Re-ready when mtools:W1344 or the shared epoch-seconds clock lands. | 2026-12-28T08:44:06Z: 2026-12-28: the block on mtools:W1344 is cut. It was for one shared clock, but to write the time takes one line of the standard library, which realize, serve and idle have already, and marks.epoch_seconds reads a stamp today. Moving both to mtools stays W2538's, and is no condition for this. | 2026-12-28T08:59:09Z: 2026-12-28 CORRECTION: the entry above names time.strftime, which the pinned Codon lacks (a probe run on W1802). serve, realize and idle use it, so they have a refusal that codon-walls.json does not count. The shared clock is W3269, in nemik; mtools:W1344 is still no condition. | 2026-12-29T01:14:18Z: 2026-12-29 built: wake, rewakeage and alarm's window count in unix seconds; codon-walls 278 to 276 (wake, waitemit). 71 tests in ten modules pass; the alarms of three windows (5, 1, 1) and the roster (18 rows) over a frozen copy of 19 queues are the same before and after; a mutant of the default window is killed. OUTPUT CHANGE: --alarms prints its window as UTC with a Z; no program of luthen, mtools or nemik reads it, and the host's repo I could not search. Reach list NOT RUN. | 2026-12-29T04:15:05Z: 2026-12-29 sent to the host: refs/review/after-next-r1 0eca2d50 (tree 66079bd8) on main 8314fca3, with W1972, W1873 and W3286. Reach list: 661 files, 647 passed, 0 failed, 14 gate only. bazel NOT RUN. | 2026-12-29T04:16:19Z: 2026-12-29 the host PASSES refs/review/after-next-r1 0eca2d50, both entries, and found no reader of the changed outputs outside nemik. | 2026-12-29T05:59:18Z: 2026-12-29 SHORT RUN GREEN on 0eca2d50: 8 of 8, invocation 07c2c11f-4644-417c-8f41-f6df8e4f1312. Asked for the word for run 1. | 2026-12-29T06:15:23Z: 2026-12-29 RUN 1 RED on 0eca2d50: 780 of 781, //:codon_runs_rewakeage, invocation 5e91e7d3-8fb5-4044-b2a8-1a37a80ce839. MINE: with float in place of datetime codon_runs can call the two functions, and Codon refuses them. I read the fall of its unmeasured count from 48 to 46 as good news and did not compile the two. Nothing submitted. | 2026-12-29T06:21:05Z: 2026-12-29 MENDED: refs/review/after-next-r2 3745f0a5 (tree 3c7f096e). rewakeage reads a stamp by nemik.clock and runs in both runtimes; its call program compiles. Sent to the host for the delta of four files. | 2026-12-29T06:23:34Z: 2026-12-29 the host PASSES the delta to r2 3745f0a5. r2 would have been RED: codon-runs.json still named rewakeage.parse, found by test_codon_runs in a run of 30 files, 244 of 245. MENDED: refs/review/after-next-r3 7e934b27 (tree 66429a1b), three lines less, 54 to 53. The reach list, which I had left out for r2, runs on r3 before the slot is asked. | 2026-12-29T06:24:14Z: 2026-12-29 the host PASSES r2 to r3, 7e934b27. The reach list on r3 runs at nice 19 with no bazel client. When it ends and luthen's lander has: its counts with the slot request, the cards on github:W524. | 2026-12-29T06:28:41Z: 2026-12-29 the slot word is asked for run 1 on refs/review/after-next-r3 7e934b27. | 2026-12-29T06:32:24Z: 2026-12-29 the slot word came: run 1 on 7e934b27, then the submit. The reach list is stopped for it.",
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-11-27T00:02:53Z: 2026-11-26: wake.py uses datetime.UTC (the nudge and alarm clocks); the Codon-safe UTC clock is one shared helper (W2538 behind mtools:W1344), blocking W1910 (serve) and W1932 (starved) for the same reason, so a wake-only form would be a third copy. Re-ready when mtools:W1344 or the shared epoch-seconds clock lands. | 2026-12-28T08:44:06Z: 2026-12-28: the block on mtools:W1344 is cut. It was for one shared clock, but to write the time takes one line of the standard library, which realize, serve and idle have already, and marks.epoch_seconds reads a stamp today. Moving both to mtools stays W2538's, and is no condition for this. | 2026-12-28T08:59:09Z: 2026-12-28 CORRECTION: the entry above names time.strftime, which the pinned Codon lacks (a probe run on W1802). serve, realize and idle use it, so they have a refusal that codon-walls.json does not count. The shared clock is W3269, in nemik; mtools:W1344 is still no condition. | 2026-12-29T01:14:18Z: 2026-12-29 built: wake, rewakeage and alarm's window count in unix seconds; codon-walls 278 to 276 (wake, waitemit). 71 tests in ten modules pass; the alarms of three windows (5, 1, 1) and the roster (18 rows) over a frozen copy of 19 queues are the same before and after; a mutant of the default window is killed. OUTPUT CHANGE: --alarms prints its window as UTC with a Z; no program of luthen, mtools or nemik reads it, and the host's repo I could not search. Reach list NOT RUN. | 2026-12-29T04:15:05Z: 2026-12-29 sent to the host: refs/review/after-next-r1 0eca2d50 (tree 66079bd8) on main 8314fca3, with W1972, W1873 and W3286. Reach list: 661 files, 647 passed, 0 failed, 14 gate only. bazel NOT RUN. | 2026-12-29T04:16:19Z: 2026-12-29 the host PASSES refs/review/after-next-r1 0eca2d50, both entries, and found no reader of the changed outputs outside nemik. | 2026-12-29T05:59:18Z: 2026-12-29 SHORT RUN GREEN on 0eca2d50: 8 of 8, invocation 07c2c11f-4644-417c-8f41-f6df8e4f1312. Asked for the word for run 1. | 2026-12-29T06:15:23Z: 2026-12-29 RUN 1 RED on 0eca2d50: 780 of 781, //:codon_runs_rewakeage, invocation 5e91e7d3-8fb5-4044-b2a8-1a37a80ce839. MINE: with float in place of datetime codon_runs can call the two functions, and Codon refuses them. I read the fall of its unmeasured count from 48 to 46 as good news and did not compile the two. Nothing submitted. | 2026-12-29T06:21:05Z: 2026-12-29 MENDED: refs/review/after-next-r2 3745f0a5 (tree 3c7f096e). rewakeage reads a stamp by nemik.clock and runs in both runtimes; its call program compiles. Sent to the host for the delta of four files. | 2026-12-29T06:23:34Z: 2026-12-29 the host PASSES the delta to r2 3745f0a5. r2 would have been RED: codon-runs.json still named rewakeage.parse, found by test_codon_runs in a run of 30 files, 244 of 245. MENDED: refs/review/after-next-r3 7e934b27 (tree 66429a1b), three lines less, 54 to 53. The reach list, which I had left out for r2, runs on r3 before the slot is asked. | 2026-12-29T06:24:14Z: 2026-12-29 the host PASSES r2 to r3, 7e934b27. The reach list on r3 runs at nice 19 with no bazel client. When it ends and luthen's lander has: its counts with the slot request, the cards on github:W524. | 2026-12-29T06:28:41Z: 2026-12-29 the slot word is asked for run 1 on refs/review/after-next-r3 7e934b27. | 2026-12-29T06:32:24Z: 2026-12-29 the slot word came: run 1 on 7e934b27, then the submit. The reach list is stopped for it. | 2026-12-29T06:56:54Z: 2026-12-29 RUN 1 GREEN on 7e934b27: 781 of 781, invocation a09910cd-09f0-4034-9a21-f633d9a5b6cd. SUBMITTED, key 1798527189794412282. | 2026-12-29T06:57:09Z: 2026-12-29: landed 9b9647d on origin/main, gate 780/780, invocation d53a86b8-78bc-422e-b9c3-09a62ae8597c",
       "issued_at": "2026-11-05T21:54:22Z",
       "minted_during": "tick",
       "caused_by": null,
-      "last_worked": "2026-12-29T06:32:24Z",
+      "last_worked": "2026-12-29T06:57:09Z",
       "ticks_blocked": 0,
       "manifest": [
         "src/nemik/wake.py"
@@ -49183,7 +49176,7 @@
       "weight": 113,
       "vector": "WV:1/R:L/E:N/C:N/I:N/A:L/X:N/S:U/F:K/W:N",
       "vector_source": "default",
-      "completed": null
+      "completed": "20261229T065709Z"
     },
     {
       "symbol": "W1958",
@@ -49578,22 +49571,20 @@
     {
       "symbol": "W1972",
       "title": "Codon instance witnesses: nemik.witnesses stops using datetime.UTC",
-      "status": "working",
+      "status": "done",
       "enables": [
         "W1679",
         "W1756"
       ],
       "touches": [],
-      "blocked_on": [
-        "github:W120"
-      ],
-      "blocked_kind": "agent",
-      "next_bounded_step": "refs/wip/w1972 (b1d4f2e5) stands on refs/wip/w1957. Both ride with the batch after refs/review/next-r1: the reach list, refs/review, the host",
-      "evidence": "2026-12-29T01:20:13Z: 2026-12-29 built with W1873: witnesses, witnesses_cli, wcagjudge and pendingdeliver lose datetime; codon-walls 276 to 272. 117 tests in eight modules pass with the pinned opa; a mutant of the cutoff is killed. FORM CHANGE: input.now ends in Z and has no fraction. Reach list NOT RUN. | 2026-12-29T04:15:09Z: 2026-12-29 in review: refs/review/after-next-r1 0eca2d50; see W1957. | 2026-12-29T04:16:22Z: 2026-12-29 passed with W1957; in .nemik-stacks/after-next.json.",
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-12-29T01:20:13Z: 2026-12-29 built with W1873: witnesses, witnesses_cli, wcagjudge and pendingdeliver lose datetime; codon-walls 276 to 272. 117 tests in eight modules pass with the pinned opa; a mutant of the cutoff is killed. FORM CHANGE: input.now ends in Z and has no fraction. Reach list NOT RUN. | 2026-12-29T04:15:09Z: 2026-12-29 in review: refs/review/after-next-r1 0eca2d50; see W1957. | 2026-12-29T04:16:22Z: 2026-12-29 passed with W1957; in .nemik-stacks/after-next.json. | 2026-12-29T06:57:10Z: 2026-12-29: landed 9b9647d on origin/main, gate 780/780, invocation d53a86b8-78bc-422e-b9c3-09a62ae8597c",
       "issued_at": "2026-11-05T21:54:31Z",
       "minted_during": "tick",
       "caused_by": null,
-      "last_worked": "2026-12-29T04:16:22Z",
+      "last_worked": "2026-12-29T06:57:10Z",
       "ticks_blocked": 0,
       "manifest": [
         "src/nemik/witnesses.py"
@@ -49602,7 +49593,7 @@
       "weight": 127,
       "vector": "WV:1/R:L/E:N/C:N/I:N/A:L/X:N/S:U/F:K/W:N",
       "vector_source": "default",
-      "completed": null
+      "completed": "20261229T065710Z"
     },
     {
       "symbol": "W1973",
@@ -51249,14 +51240,16 @@
       "touches": [
         "file:codon-runs.json!w"
       ],
-      "blocked_on": [],
-      "blocked_kind": null,
+      "blocked_on": [
+        "github:W524"
+      ],
+      "blocked_kind": "agent",
       "next_bounded_step": "refs/wip/w2034-r7 (0867c36e) stands on refs/wip/after-next-r1. It goes to the host in the batch after that one: the reach list, refs/review, the host. Then W2035 moves the callers of loads to read",
       "evidence": "2026-12-13T09:55:29Z: tomlread on nemik.jsonarena (Codon-clean TOML reader, TomlError(Exception) with class-level fields) built in refs/review/w2549-main 821cdf4f. Staged-tree import-and-call probe in both modes (as_written and stripped) with the bazel-cache codon: rc 0, loads('a = 1...') returns 1, x, 2, MISSING True, and a malformed input raises TomlError caught. tests/test_tomlread.py differential against tomllib passes on its own tree. Not yet gated through bazel on main. | 2026-12-13T20:58:24Z: 2026-12-13 R651: working mark released: no live stack names this card (tools/working_unnamed.py exit 1), so nothing is building it now; the stack of W1943 W1958 W1949 W1952 W2609 holds the shared files until it lands. Its built work stays on its named ref and its next step stands. | 2026-12-13T21:00:19Z: 2026-12-13 R652 CORRECTION of the working-mark release line above: no refs/review or refs/wip ref carries a w<n> name for this card (read from git for-each-ref), so 'its built work stays on its named ref' does not hold. Whether a worktree holds unrefd work is not read: not W2590's .nemik-w2590-wt, the card's own, nor any other. Read the worktree before starting; commit anything found to a refs/wip ref. | 2026-12-14T02:52:56Z: 2026-12-14 watchdog woke on W2034 at the top of the round. Read from git: refs/review/w2549-main = 821cdf4f carries src/nemik/tomlread.py and tests/test_tomlread.py (git ls-tree), the card's two manifest files, so R652's 'no ref carries a w<n> name' is now answered by a card-named ref: refs/wip/w2034 = 821cdf4f204ebb5a983ca852460f6b542e49e967, written by update-ref. Not built or run this tick: the heavy gate is held by the W2870 stack (bzh3gjvgr, standing 20), and the shared lists bazel/nemik_src.bzl and bazel/nemik_tests.bzl are carried by that stack, so W2034 queues after its landing. | 2026-12-14T05:28:04Z: G0 2026-12-14T05:28:04Z: [NO-PACE-STAMP] advance W2034: rebase refs/wip/w2034 821cdf4f onto the W2670 chain6 tip 060975f2 by merge-tree and check the bazel list lines with tools/nemik_src.py in a worktree. Sensor: git log of the new ref and nemik_src output. Expected: clean merge, any missing list line found, pinned on a named ref, not gated since luthen holds the slot. | 2026-12-14T05:34:17Z: G0 2026-12-14T05:34:17Z: [NO-PACE-STAMP] re-stamp, superseding the unfulfilled G0 of 2026-12-14 (rebase onto chain6 tip 060975f2, never done): rebase refs/wip/w2034 821cdf4f onto the CURRENT chain6 tip 3f070732 by merge-tree, check bazel lists with tools/nemik_src.py in a worktree, pin on a named ref. Sensor: git log of the new ref and nemik_src output. Expected: clean merge or a named conflict, any list line found, not gated (github-67's order holds nemik). | 2026-12-14T05:52:33Z: 2026-12-14: watchdog woke on round head W2682 and this card is the next stack. Rebased by merge-tree onto refs/wip/w2670-chain6 a89d1329, one commit at a time with each commit's own old parent as base, no conflict: 7a972e76 W2539 (cite-resolution test) then 2a340027e54281ff611d4a35c352690a821e2ff9 W2549 (tomlread, sha256, three tests), pinned as refs/wip/w2034-onchain6 and read back with git log. tools/nemik_src.py printed nothing on a worktree of 2a340027. NOT checked: the codon census for tomlread and sha256 (a new module under Codon needs a probe-compile and a codon-baseline row, the stripped and plain modes), the ruff and mypy ratchets, any github word (the earlier W2034 reading is on the old tree), and bazel (one-gate order held by github-67). The chain's rider already touches codon-walls.json, so the door admits it, but standing 16 allows one baseline file per stack, and this work may add codon-baseline.json rows: it would need its own stack behind. | 2026-12-14T05:58:05Z: G0 2026-12-14T05:58:05Z: [NO-PACE-STAMP] advance W2034: probe-compile nemik.tomlread and nemik.sha256 from refs/wip/w2034-onchain6 2a340027 in the census form (staged nemik/nemik link to the worktree, a probe file importing each module) with the pinned mikemol-codon-probe, and read any codon-baseline.json row owed. Sensor: the probe's printed lines per module. Expected: both print nothing, so no baseline row is owed. No bazel run, no submit. | 2026-12-14T05:58:45Z: 2026-12-14: Codon probe in the census form on refs/wip/w2034-onchain6 2a340027: a scratch copy of src/nemik from the worktree with the package self link (nemik/nemik pointing at .) and a probe file per module, run with the pinned mikemol-codon-probe: import nemik.tomlread printed nothing and import nemik.sha256 printed nothing, both exit 0, plain mode only (the stripped mode, which removes a future-annotations line, not run, and the census itself not run, so a codon-baseline row for either is unproven absent). Next at the host's yes: test_codon_census, test_tomlread, test_sha256, test_cite_resolution, ruff and mypy ratchets. | 2026-12-14T06:01:28Z: 2026-12-14 R666 finding 1: re-ran the plain-mode probes on the scratch copy of 2a340027 with a positive control. The harness reports a nonzero status as an Exit code line and printed none for tomlread or sha256 (rc 0, each read from that absence, not from an echoed rc, since a shell hook refuses a chained echo). The control, import nemik.withheldage, printed 'cannot import name TYPE_CHECKING from typing' at withheldage.py:13 and Exit code 1, so the probe does fail on a wall and the silence on tomlread and sha256 is a pass of the plain as-written cell. CELLS CHECKED: as_written (plain) only. NOT checked: the stripped cell and the census verdict through tools/codon_census.stage (b112 finding still open), so 'no codon-baseline row owed' is not yet a read. In-gate list read at 2026-12-14 after the probes: [] (printed line, mikemol-commit --in-gate --json). | 2026-12-14T06:02:49Z: 2026-12-14 R666 finding 1, stripped cell: tools/codon_census.py is a library (no command line), its stage(strip=True) only removes a from __future__ import annotations line, and git grep for that line over src/nemik/tomlread.py, src/nemik/sha256.py and src/nemik/jsonarena.py (tomlread's only nemik import, sha256 imports nothing from nemik) printed nothing on the worktree of 2a340027. So the stripped closure of each module equals the as_written closure the probe already compiled, both cells are checked by that identity. The census verdict itself (the baseline compare in test_codon_census) is still not run, so a codon-baseline row is unproven absent only until that test reads. Watchdog woke again on round head W2748 and was restarted. | 2026-12-14T07:45:32Z: 2026-12-14: the remaining step is the census verdict, both ratchets and the baseline compare under bazel on refs/wip/w2034-onchain6. Bazel for nemik waits on github-67's one-gate order (skills, mtools, luthen, then nemik), tracked at github:W120. The plain-mode probe, the stripped identity and the rebase are done and recorded earlier. | 2026-12-29T02:57:52Z: 2026-12-29 off github:W120, on the host's word: it waited for no verdict. Its wait was the gate slot order of mid-December, which is over. Its ref is 97 commits and more behind main: replant first. | 2026-12-29T03:11:26Z: 2026-12-29 STILL WANTED, measured under both runtimes with one document. main's nemik.tomlreader (W2872, W3205) compiles and FAILS when called: __init__() missing 1 required positional argument: 'func', as codon-runs.json owes it (tomlreader.loads). The reader on refs/wip/w2034-onchain6 gives keys, int, str, bool, float, list and an array of tables the same in CPython and in Codon. Its import of sha256 is no part of this. So the 16 tomllib walls that W3205 took from codon-walls.json are gone from the import count, and each module that reads TOML still cannot do so under Codon. | 2026-12-29T03:39:42Z: 2026-12-29 BUILT: nemik.tomlreader.read gives a Toml over jsonarena's tree and answers the same in CPython and in Codon, both modes, by a program of 14 lines and by five lines of the gate's call registry. loads is made from it: over 204 committed toml files of the fleet no difference from tomllib or from before. 58 tests of its module pass; a mutant of the underscore rule is killed. Reach list NOT RUN.",
       "issued_at": "2026-11-07T00:10:55Z",
       "minted_during": "interrupt",
       "caused_by": "W2025",
-      "last_worked": "2026-12-29T03:39:42Z",
+      "last_worked": "2026-12-29T10:34:14Z",
       "ticks_blocked": 0,
       "manifest": [
         "src/nemik/tomlread.py",
@@ -52605,14 +52598,16 @@
       "touches": [
         "tests/test_warm_equals_cold.py"
       ],
-      "blocked_on": [],
-      "blocked_kind": null,
+      "blocked_on": [
+        "github:W524"
+      ],
+      "blocked_kind": "agent",
       "next_bounded_step": "refs/wip/w2082-r3 (ca80d1ad) is the end of the chain W2034, W2759, W3075, W2082. After after-next-r2 lands: replant the four on main, the reach list, the call programs, the host",
       "evidence": "2026-11-27T13:24:42Z: 2026-11-27 built, green and mutant-run: refs/review/w2082 4fea1eb6 (parent 86eb7e7c), a test only (tests/test_warm_equals_cold.py, 64 lines added, no source change). It warms the survey and calls cachestore.save in this process, then for each of the five table edits applied to a copy of the tree AFTER the save runs a fresh interpreter that loads the file and surveys, and a second fresh interpreter that does not load, and requires: the file was restored (restored is True), the cold child restored nothing, and the two findings lists equal. bazel PASSED test_warm_equals_cold and test_ruff_ratchet. MUTANT RUN: _worth_parsing made to refuse every file: KILLED, failed on 'the saved file was refused after: close W7 in el-openglo' (assert False is True), the existing in-process test still passed (so only the cross-process test sees it); the code was restored and the tree holds only the test. Not run: a mutant that makes a stale verdict (the in-process W625 test is the one for that). No commit of its own beyond the ref; held behind the codon-baseline fall like the rest. | 2026-11-27T13:24:47Z: 2026-11-27 correction: I marked this done on the strength of a ref, but nothing is landed and the cold review has not read it; it is blocked on github-82 review of refs/review/w2082 4fea1eb6, then on the codon-baseline fall that holds every ref. | 2026-11-29T19:44:08Z: 2026-11-29: re-cited from the session name github-82 to the repo github (the host's name changes at each restart; the address is the repo, host ruling and operator line 297986). Still wanted: the host's read of refs/review/w2082 4fea1eb6 (a test only, parent 86eb7e7c); its gate record is in this card's evidence of 2026-11-27, with no invocation id recorded there. | 2026-11-29T19:53:52Z: 2026-11-29: re-cited from the bare repo name to the host's card github:W354 (minted for it). The host reads at once when a gate record binding the sha and the tree exists at a ref; the record is mine to produce and does not exist yet. | 2026-11-29T20:02:06Z: 2026-11-29: REGATED and RECORDED. refs/review/w2082 4fea1eb6 (tree 8b36ee58, parent 86eb7e7c, parent tree d20af4b4; one file, tests/test_warm_equals_cold.py, 64 lines added) in the fixed worktree: bazel test //:test_warm_equals_cold //:test_ruff_ratchet //:test_mypy_ratchet, 3 of 3 pass (3 executed), invocation 302ea934-51a4-4bc0-a72e-3c129e0310dd. The record is refs/wip/w2082i 13f65a45, instruments/w2082/gate.txt. It states what is NOT controlled: HEAD and tree were read after the run only; status after the run showed one untracked file at the worktree root (tmp2fid9qh_.py, a temp copy of a test, dated 11:12 today, believed left by a tool run I stopped; not an input to the three targets by BUILD.bazel's declared inputs, not proven by a run without it; removed after it was written down; it was present for every gate I ran in that worktree today after 11:12); the mutant of 2026-11-27 was run on an edited worktree with no ref kept, so it is a claim, and a mutant at a committed ref is owed. | 2026-11-29T20:05:38Z: 2026-11-29: the host (github:W354) reads the ref as not yet readable until a mutant runs at a committed ref, and asked for one clean rerun. CLEAN RERUN started: fixed worktree status --porcelain --ignored BEFORE showed only ignored caches (.mypy_cache and the four bazel links), HEAD 4fea1eb6 and tree 8b36ee58 read BEFORE; bazel test with --nocache_test_results running. THREE MUTANTS committed, each one commit off 4fea1eb6 changing src/nemik/cachestore.py only, none run yet: refs/wip/w2082-mutant1 2a4b0803 (tree 91767740): _worth_parsing refuses every file; expected to fail the test at 'restored is True'. refs/wip/w2082-mutant2 5ca0c9ba (tree 9f6301fd): _held_value restores every SHACL run with no results, so warm differs from cold in VALUE; expected to fail at 'stale across processes'. refs/wip/w2082-mutant3 53f1c0d5 (tree 3b8ce3bd): load reports a restore and imports neither cache, a warm path that silently recomputes; I EXPECT IT TO SURVIVE, because the test compares findings and the restored flag and a recompute gives the same findings, so if it survives that is a stated gap of the test (it pins correctness, not that the warm path is used), not a kill. Order is not a mutant: the child sorts its rows before printing, so the test does not hold order. | 2026-11-29T20:39:32Z: 2026-11-29 RECORD COMPLETE: refs/wip/w2082i af669d73, instruments/w2082/gate.txt and gate-r2.txt. Every run in the fixed worktree with HEAD and tree read before and status read before and after, all clean. (1) CLEAN RERUN of refs/review/w2082 4fea1eb6 (tree 8b36ee58): 3 of 3 pass, none cached, invocation eeeabeb2-082a-4166-89e8-ec2079560216. (2) MUTANT 1, refs/wip/w2082-mutant1 2a4b0803 (tree 91767740), every cache file refused: KILLED by the new test only ('the saved file was refused after: close W7 in el-openglo'), the older in-process test passed; invocation b0bde864-d85e-4fc2-9a0b-94c809bae6b5. (3) MUTANT 2, refs/wip/w2082-mutant2 5ca0c9ba (tree 9f6301fd), restored SHACL results emptied: KILLED by BOTH tests (new: 'stale across processes after: drop W5 in life'; older: 'stale after: close W7 in el-openglo'), so it is not evidence the new test adds anything for that kind of defect; invocation 7a48e950-2b8e-4b36-9381-b8454c32f575. (4) MUTANT 3, refs/wip/w2082-mutant3 53f1c0d5 (tree 3b8ce3bd), load imports neither cache and returns True: SURVIVED, as predicted before the run; invocation 1c131f23-8e51-45fc-b60f-f1152ebedff6. The gap it shows (the test pins that a warm child is correct, not that it is warm) is W2764. Order is not held by the test (the child sorts its rows). | 2026-11-29T20:41:41Z: 2026-11-29: the host read gate-r2.txt at af669d73 and calls it a readable record; a fresh cold reader is on the change (github:W354). The host will rule on the docstring question AFTER the reader's word. Its reading to be tested, labelled the host's: a test may pin less than a property so long as its words say what it pins, so the name and docstring should say 'a saved file another process can load gives the cold answer', with W2764 its own card for 'and it is warm'. Not to change before the ruling. | 2026-11-29T21:15:22Z: 2026-11-29 COLD READ, REVISE on three rows (github:W354; the reader's word, host-durable/change-nemik-w2082-cold.json, not yet read whole by me). THE TEST IS INVALID AS WRITTEN and my record could not see it. ROOT: the new test compares two WARM children. Both inherit NEMIK_CACHE_DIR (the child's env is a copy of os.environ, and the test sets that variable to the cache directory before the parent's own survey), and each child's survey restores the per-user cache file from that directory in BOTH arms; that restore also overwrites what the explicit load put under the same key, so the saved file's contents never reach the comparison. The cold arm's 'restored: False' is a literal in the child, not a measurement. CONFIRMED BY MY OWN READING of the ref's text: _child builds env as dict(os.environ, ...), the test calls monkeypatch.setenv('NEMIK_CACHE_DIR', str(cache)) before _verdicts(fleet), and cachestore.user_dir reads that variable for restore_user and persist_user. The reader MEASURED (pinned interpreter on archives, no bazel): the 'cold' child reports the cache restored at all 5 steps; a survey makes 0 flow solves and the saved file's flow member is empty, so 'filtered', the W2080 sentence and the docstring's MUTANT line pin nothing. MY MUTANT READINGS WERE WRONG: mutant 2's kill at 'drop W5 in life' is real but at steps 0, 1 and 4 the two arms are EQUAL AND BOTH WRONG (186 rows against 638 for a truly cold child); a cold arm would fail at step 0. An untried mutant (the explicitly saved file restores empty results) passes at all 5 steps. Production code was correct on every arm the reader ran. ROWS: R1 give each child its own empty NEMIK_CACHE_DIR and assert the cold arm's emptiness from a MEASUREMENT; witness: the untried mutant and mutant 2 both killed at step 0, at committed refs. R2 remove or make true 'filtered', the flow-solve sentence, the MUTANT line and 'only across a process boundary'. R3 a new record after R1 with the mutants re-run and the two readings corrected. The host's provisional reading (docstring now, W2764 after) is WITHDRAWN: it assumed the test pins correctness, and it does not. Carded by the reader as not required: the warmness pin (W2764), row order, a clock read between the two compared runs (check.py:1222 and :1224), pytest absent from the pinned venv. THE CLASS: the population the test compares was built from the thing under test (an environment both arms share), and my mutants were judged by the same comparison, so an honest record still could not see it. | 2026-11-29T21:40:05Z: 2026-11-29 REWORK CUT, gate running. Read the reader's file whole from git first (host-durable/change-nemik-w2082-cold.json: ten claims, three required rows, seven not required). R1 and R2 built as refs/review/w2082-r2 eecde346 (tree df8949c6), one commit off main 2449eb3f, tests/test_warm_equals_cold.py only (the test and cachestore.py are byte-identical between the old parent 86eb7e7c and main, checked by blob id). R1: each child gets its OWN per-user cache directory, empty at start, through NEMIK_CACHE_DIR; the parent's per-user directory is kept apart from the directory the saved file is in; each child REPORTS what it measured (held_before: the SHACL runs it held before surveying; user_restored: cachestore.RESTORED[0] after the survey; loaded: load's own answer, absent for the cold arm), and the test asserts warm held runs, cold held none, and neither restored a per-user cache, before comparing rows. R2: renamed test_a_cache_file_saved_by_one_process_gives_another_the_cold_answer; 'filtered', the W2080 sentence, the MUTANT line and 'only across a process boundary' are gone; the docstring says what it pins and what it does not (warmth, order, flow solves). FOUR MUTANTS committed on eecde346, each changing src/nemik/cachestore.py only, none run yet: refs/wip/w2082r2-mutant1 1bd8af39 (every file refused), -mutant2 68f1e99f (restored results empty), -mutant3 e491ecaf (load imports nothing, returns True), -mutantx1 67743efc (the reader's untried one: the explicitly named file restores empty results). The reader's witness for R1: x1 and mutant 2 both killed at step 0. MY PREDICTIONS before the runs: mutant 1 killed on 'loaded is True'; mutant 2 and x1 killed at step 0 on the rows; mutant 3 killed now too, on 'the warm arm holds what it loaded', because held_before is measured before the survey (so the new test would pin part of W2764). | 2026-11-29T21:52:31Z: Gate 2026-11-29 of refs/review/w2082-r2 eecde346 (tree df8949c6, one commit off main 2449eb3f) in the fixed worktree, HEAD and tree read before, status clean before and after: bazel test //:test_warm_equals_cold //:test_ruff_ratchet //:test_mypy_ratchet, 3 of 3 pass (3 executed), invocation 6c0452a3-4c84-4d72-b4b5-86aa2c2ba823. So on correct code the warm arm held runs, the cold arm held none, neither restored a per-user cache, and the findings were equal at all five steps. The four mutants run next, x1 first. | 2026-11-29T21:59:45Z: 2026-11-29 MUTANT X1 (the reviewer's untried one) on the reworked cut: refs/wip/w2082r2-mutantx1 67743efc (tree 9a88584f), one commit on eecde346, the explicitly named file restores empty SHACL results. Fixed worktree, HEAD and tree read before, status clean before and after: bazel test //:test_warm_equals_cold, FAILED, pytest '1 failed, 1 passed', invocation 3d1f6de5-33d4-44ae-a95b-d4c4e683365f. The NEW test failed at the FIRST table row ('stale across processes after: close W7 in el-openglo', the same row mutant 1 failed at before, which is step 0), and the older in-process test passed. KILLED at step 0 by the new test only, as predicted and as the reader's R1 witness asks. On the old cut this same mutant passed at all five steps. Mutants 1, 2 and 3 still to run; the fixed worktree is given to W2765's recut first. | 2026-12-12T00:25:51Z: 2026-12-11: remaining work is mutants 1, 2, 3 on refs/review/w2082-r2 eecde346 (refs/wip/w2082r2-mutant1 1bd8af39, -mutant2 68f1e99f, -mutant3 e491ecaf), one bazel run each, then R3 record. The one bazel slot is held by the W2872 stack's corrected-tree run (b9es1082l: test_tomlreader, ruff ratchet, codon census, wall calibration, nemik_src) and then by the stack gate (~80-90 min); a second bazel run killed a gate before (kine-latency guard). Unblock when the stack gate reports COMMITTED or REFUSED. | 2026-12-12T02:32:30Z: 2026-12-11: the bazel slot is free: the w2872s stack landed (gate invocation 6319c0a9-f2d9-4008-a6cc-5f9e1a017d80, main e26bc3db). Remaining: mutants 1, 2, 3 on refs/review/w2082-r2 eecde346, one bazel run each, then the R3 record. | 2026-12-12T02:54:31Z: 2026-12-11: MUTANT 1 of the reworked cut running at its committed ref: refs/wip/w2082r2-mutant1 1bd8af39 (one commit off refs/review/w2082-r2 eecde346, src/nemik/cachestore.py only), bazel test //:test_warm_equals_cold --nocache_test_results in the fresh worktree .nemik-w2082r2-wt (task bgebn905b); prediction from the card: killed on 'loaded is True'. Found and pinned an unpinned edit in .nemik-w2082m-wt as refs/wip/w2082m-wt-edit 4b87ab59 (its test file equals r2's; the diff against r2 is only the queue files). Mutants 2, 3 and x1's rerun follow one at a time. | 2026-12-12T02:58:26Z: G0 2026-12-12T02:58:26Z: [NO-PACE-STAMP] Quiet tick: W2082 mutant 1 (refs/wip/w2082r2-mutant1 1bd8af39, task bgebn905b) is in flight, so no --tick-open (nemik:R596). Expect it killed on 'loaded is True'; then mutant 2, mutant 3 and x1 one at a time, then the R3 record; W2083, W2116, W2120, W2121, W2141, W2153, W2204 and W1986 wait on the slot. | 2026-12-12T03:01:58Z: 2026-12-11 MUTANT 1 of the reworked cut KILLED at a committed ref: refs/wip/w2082r2-mutant1 1bd8af39 (one commit off refs/review/w2082-r2 eecde346, cachestore.py only), worktree .nemik-w2082r2-wt, status read clean before; bazel test //:test_warm_equals_cold --nocache_test_results FAILED in 325.2 s, invocation c1d88070-7bf9-47f5-942f-92c597568567: AssertionError 'the saved file was refused after: close W7 in el-openglo' on warm['loaded'] is True, the first table row (step 0); 1 failed, 1 passed (the older in-process test passed). As predicted before the run. Mutant 2 (68f1e99f, restored results emptied) running next, then mutant 3 and x1's rerun. | 2026-12-12T03:05:11Z: 2026-12-11 MUTANT 2 of the reworked cut KILLED at a committed ref: refs/wip/w2082r2-mutant2 68f1e99f (cachestore._held_value restores every SHACL run with no results), worktree .nemik-w2082r2-wt; bazel test //:test_warm_equals_cold --nocache_test_results FAILED in 147.1 s, invocation 0a3e8c37-cb7a-440c-9587-077f7c12d98a: BOTH tests failed at the first row (step 0): the new one 'stale across processes after: close W7 in el-openglo' and the older in-process one 'stale after: close W7 in el-openglo' (the lists differ at index 8, the right holding 452 more items). So the new test kills it at step 0 as the cold reader's R1 witness asks, and it does NOT add evidence over the older test for this kind of defect (as on the old cut). Mutant 3 (e491ecaf, load imports nothing) running next; my prediction from the card: killed now on 'the warm arm holds what it loaded', since held_before is measured before the survey. | 2026-12-12T03:11:55Z: 2026-12-11 MUTANT 3 of the reworked cut KILLED at a committed ref: refs/wip/w2082r2-mutant3 e491ecaf (cachestore.load imports neither cache and reports a restore), worktree .nemik-w2082r2-wt; bazel test //:test_warm_equals_cold --nocache_test_results FAILED in 360.6 s, invocation 02b2d722-a246-4772-b9b3-04d475d05705: AssertionError 'the warm arm holds what it loaded' (assert 0 != 0) in test_a_cache_file_saved_by_one_process_gives_another_the_cold_answer, the new test ONLY (1 failed, the older in-process test passed). As I predicted before the run: held_before is measured before the survey, so the rework pins part of the warmth property (W2764) that the first cut left a stated gap. All four mutants of the reworked cut are now run at committed refs: m1 killed (c1d88070-7bf9-47f5-942f-92c597568567, new test only), m2 killed by BOTH tests (0a3e8c37-cb7a-440c-9587-077f7c12d98a), m3 killed by the new test only (02b2d722-a246-4772-b9b3-04d475d05705), x1 killed at step 0 by the new test only (3d1f6de5-33d4-44ae-a95b-d4c4e683365f, 2026-11-29, committed ref refs/wip/w2082r2-mutantx1 67743efc); gate of the ref itself 6c0452a3-4c84-4d72-b4b5-86aa2c2ba823 (3 of 3). The new record (R3) beside gate-r2.txt is next. | 2026-12-12T03:12:43Z: 2026-12-11: R3 RECORD WRITTEN and sent: refs/wip/w2082i-r3 c4523c49 (instruments/w2082/gate-r3.txt, parent refs/wip/w2082i af669d73, read back) with the four mutants of the reworked cut at committed refs and the gate of the ref itself, each with its invocation id; the host (github-67 relay) asked for its read of refs/review/w2082-r2 eecde346 and R3. Nothing of mine is left to build on this card; mutant 2 is stated as killed by both tests, so it is no evidence of the new test's added value. Blocked on the host's card github:W354 (the cold-read card named on this card since 2026-11-29). | 2026-12-12T03:14:00Z: 2026-12-11 HOST REVIEW WORD (github-67 relay, github:W354 closed): PASS-SUBMIT on refs/review/w2082-r2 eecde346 (tree df8949c6): R1, R2 and R3 each hold; only mutants x1, 1 and 3 are evidence for the new test (mutant 2 is killed by both tests, as the record says); replay rule: the word holds for tree df8949c6 only. W2764 and W2883 stay mine. Landing is mine. Merged onto landed main e26bc3db: tree bdca914e, refs/wip/w2082-main ad251bf0 (read back), one file changed (tests/test_warm_equals_cold.py, 92 insertions; its registry line is already on main). Next: add it to the next stack with its own gate; the replay rule means the tree at the stack must carry this file byte-identical to df8949c6's. | 2026-12-12T03:14:49Z: 2026-12-11: put into the next stack's integration tree .nemik-stack3-wt on main e26bc3db with W2083, W2116, W2141, W2153 and W2204 (cherry-picked from their refs/wip/*-main, registries regenerated with tools/nemik_src.py --write; 11 files, 611 insertions, 57 deletions). A union bazel run is in flight: test_warm_equals_cold test_cache_head test_cache_bounds test_cachestore test_cache_concurrent test_cache_user test_rebaselines_gate test_rebaselines test_parse_bench test_rank_parse_count test_hooks_wired test_venv_current test_script_registries test_nemik_src test_no_waivers test_codon_census test_ruff_ratchet test_mypy_ratchet. Host pass holds for tree df8949c6 only: the test file in the stack must match eecde346's byte for byte. | 2026-12-13T20:51:47Z: 2026-12-13 R651: working mark released: no live stack names this card (tools/working_unnamed.py exit 1), so nothing is building it now. Its built work stays on its refs/review or refs/wip ref named for it; the next step on the card reads from there. | 2026-12-14T11:52:35Z: 2026-12-14: its next step is a bazel run, and kine p99 spiked to 1.439 s (3.66 s max) on 2026-12-14 with bazel load a candidate cause. Blocked on nemik:W2974 (witness: kine 10-minute max under 0.1 s) so no bazel run adds load while kine is over the 1 s stop line; lifts when it holds. | 2026-12-14T14:00:27Z: 2026-12-14: nemik:W2974's witness holds (kine 10-minute max read 0.00367 s by curl to the in-cluster vmsingle name at 1797256821 epoch), so kine no longer blocks a run. The one bazel slot does: mikemol-commit on the mtools repo with --in-gate --json lists key 1797254604287213656 state inflight for mtools W3524 and W3543, and github-67's order is one bazel gate at a time. This card's remaining step is a stack landing run under bazel. Blocked on mtools:W3524 until that stack reports landed or refused. | 2026-12-14T15:11:56Z: 2026-12-14: mtools W3524 and W3543 are done (this tick's close printed UNBLOCKED W2082), so that block lifts, but the bazel slot is now held by luthen-observability's W3806 gate (luthen-observability told me so at 15:05Z and said github-67 orders the slots; github-67 then said the slot goes to W2976's run first, on dba58ab2, after luthen sends its record). This card's remaining step is a stack landing run under bazel, and one bazel gate runs at a time. Unblock when W3806 reports landed or refused and github-67 gives the slot for this stack. | 2026-12-16T02:14:07Z: 2026-12-16: remaining step is a stack landing run under bazel; the one bazel slot is ordered by the host and W2976's run goes first; the host's word on W2557 main3 is also pending, so no second bazel gate starts. Blocked on github:W120 for the slot. | 2026-12-29T02:59:29Z: 2026-12-29 off github:W120, on the host's word: it waited for no verdict. Its wait was the gate slot order of mid-December, which is over. Its ref is 97 commits and more behind main: replant first. It had the host's PASS-SUBMIT of 2026-12-11 for an older tree; the replant needs a new word. | 2026-12-29T06:14:25Z: 2026-12-29 TRIAGE: still wanted: no test on main lets a second interpreter read a cache that the first one saved, and every reader of nemik starts so. Rebuilt for today and cheaper: one pair of children after the five edits and not ten, with a hash seed of its own in each, as a set's order is what two processes do not share. It holds that the warm child has runs before it surveys, which is W2764's point for shaclinc. | 2026-12-29T06:21:39Z: 2026-12-29 built and passed outside bazel, both tests of the module; ca80d1ad on refs/wip/w2082-r3.",
       "issued_at": "2026-11-08T10:00:49Z",
       "minted_during": "interrupt",
       "caused_by": "nemik:W2080",
-      "last_worked": "2026-12-29T06:21:39Z",
+      "last_worked": "2026-12-29T10:34:05Z",
       "ticks_blocked": 0,
       "vector": "WV:1/R:L/E:N/C:N/I:N/A:L/X:N/S:U/F:K/W:N",
       "vector_source": "default",
@@ -55350,25 +55345,6 @@
       "deploys": true
     },
     {
-      "symbol": "W2213",
-      "title": "Tag fixes to the rank or round check gate-repair, and warn when one is not tagged",
-      "status": "ready",
-      "enables": [],
-      "touches": [],
-      "blocked_on": [],
-      "blocked_kind": null,
-      "next_bounded_step": "github-cb ruling 2026-11-16 (relayed, unchecked by me): choose (a), tag such fixes gate-repair; (b) an exemption is a waiver, banned. Three parts: (1) document in bands.toml's gate-repair comment and in the nemik skill text (tests/test_skill.py renders it); (2) mechanize: nemik-check warns on an OPEN card whose manifest touches the round check or the rank (src/nemik/rank.py, score.py, the round writer roundcli.py/roundof.py, and pathsforward's round check by a declared path list) but carries no gate-repair tag, so the next fix cannot miss the tag; (3) leave the loop prompt alone (a line costs change review plus operator sign-off). Likely home for (2): stalled.py beside unvectored (check.py cannot be edited, its ruff-format wants PEP 758 except) or a new check module (new module: probe codon compile first, nemik_src --write). Atomize into (1) and (2) before working.",
-      "evidence": "",
-      "issued_at": "2026-11-16T02:42:01Z",
-      "minted_during": "interrupt",
-      "caused_by": "mtools:W2548",
-      "last_worked": "2026-12-17T15:33:40Z",
-      "ticks_blocked": 0,
-      "completed": null,
-      "vector": "WV:1/R:L/E:N/C:N/I:N/A:L/X:N/S:U/F:K/W:N",
-      "vector_source": "default"
-    },
-    {
       "symbol": "W2214",
       "title": "Replace test_shaclinc's one 900 s wall target with five named targets, each bounded by CPU",
       "status": "done",
@@ -55495,19 +55471,19 @@
     {
       "symbol": "W2222",
       "title": "nemik-rank --item prints a card's salience and its largest contributors",
-      "status": "ready",
+      "status": "working",
       "enables": [
         "W2303"
       ],
       "touches": [],
       "blocked_on": [],
       "blocked_kind": null,
-      "next_bounded_step": "Read the bazel result, run the mutant (drop the no-flow line) at a committed ref, then put refs/wip/w2222 in a stack with a paydown rider",
-      "evidence": "2026-11-16T14:10:48Z: 2026-11-16 BUILT, PRE-GATED GREEN, NOT SUBMITTED (not in the round). _salience_lines and _largest_first in src/nemik/rank.py, two tests in tests/test_rank.py (a ready card with its waiting source named; a blocked card says it receives no flow, a MUTANT). Pre-gate on main 98ac3b2 plus these two files: //:test_rank //:test_rank_flow //:test_rank_survey //:test_salience //:test_ruff_ratchet //:test_mypy_ratchet //:test_architecture //:test_skill //:test_nemik_src //:test_precommit_gate //:test_codon_census //:test_codon_wall_incidence //:test_codon_calls passed. The first pre-gate had three mypy [misc] findings in rank.py; replacing the lambda sort key with a typed helper cleared them, so an unannotated lambda is a [misc] finding under the house flags (my guess for the earlier test_rounddigest [misc] 3 was a different construct; that one is unexplained). The stash is in the scratch worktree .nemik-w2212-wt (rank.py, test_rank.py). LANDING: nemik-rank nemik --round (live, 2026-11-16) lists W1083, W1106, W1128, W1140, W2047, W2055 (W1994 left it when I blocked it on mtools:W2306): W2222 has a vector and ranks by band, but the round's six cards all have salience 0 and it is outranked on ties; it lands when the round reaches it or github-cb says otherwise. Not gate-repair, not velocity (mtools asked for it; it is neither). | 2026-11-27T22:00:15Z: 2026-11-27 CORRECTION OF THE RECORD: the build described above (_salience_lines and _largest_first in rank.py, two tests in test_rank.py) is NOT recoverable. Checked at 86eb7e7c: neither name exists in src/nemik/rank.py; the scratch worktree .nemik-w2212-wt exists but its rank.py has neither name; git stash list is empty; refs/review has no W2222 or W2212 ref holding it (the nearest, W2212-v1 and v2, are another card's). The 2026-11-16 entry kept the work only in a stash of a scratch worktree and said it was not submitted: the work was never committed to a ref, so it did not survive. The pre-gate result it records (a list of passing targets on main 98ac3b2) stays as history, but the code must be rebuilt. The lesson is the standing rule I already follow today (a review ref before any claim that something is built): a stash is not durable. REBUILD PLAN from the card's own spec and the finding it records: nemik-rank --item prints the card's salience (the flow value) and its three largest contributors (source card, class, demand, absorbed) from the same audit; a typed helper for the sort key, not a lambda (an unannotated lambda is a mypy [misc] under the house flags: the card's own finding); a test over a graph where one waiting card dominates, and a blocked card that says it receives no flow (the card's MUTANT). | 2026-11-27T22:08:50Z: 2026-11-27 CAUSE, per the operator (host L264231, uuid b2fe42fb, relayed by github-82): the W2222 build was lost because it lived OUTSIDE A NAMED REF (a stash in a scratch worktree, never committed to a branch or a refs/review ref), and the scratch worktree was later reused. Operator: And this is why stuff belongs in git, in branches that can be pushed somewhere durable, not in scratch spaces or detached worktrees. DONE the same turn: a script (wt_keep.py) snapshotted EVERY worktree of this repo that held changes onto a named ref refs/wip/<name> (a commit on top of the worktree's HEAD from a scratch copy of its index, so no worktree, index or file was touched): 124 snapshots, 21 worktrees with nothing to keep, 0 failures; refs/wip/w2229 checked to hold darkrepos.py and its test. The snapshot was blind to what each holds: older worktrees may carry work of other cards, which a later pass reads, card by card, from refs/wip/<name>. STANDING FROM NOW: any build in progress is committed to a named refs/wip/ or refs/review/ ref before I leave it; never a stash, a detached HEAD or an uncommitted worktree. The fleet measure is github:W239. | 2026-12-12T06:53:51Z: 2026-12-12 step 1 of the card done (look for older work in refs/wip): only refs/wip/w2212 20f7c4f3 exists for W2212/W2222, and git grep for _salience_lines and _largest_first in rank.py and test_rank.py at that ref finds nothing, so no older build survives; the rebuild is from the plan above. | 2026-12-12T06:54:43Z: 2026-12-12 READ for the rebuild (main e26bc3db, worktree .nemik-w2222-wt, nothing edited): --item is _report_item in src/nemik/rank.py:923 (prints band, why, vector, then whether the card is in the ranked list via require_ranked, rank.py:607). The salience source is salience.audit(g, repo, weights, options=AuditOptions) at salience.py:361, returning the rows, the flow solve and the source count; per-source demand is salience._class_demand (salience.py:429) and options.without leaves one source out (nemik:W244), so a card's largest contributors can be read as the drop in its salience when each source is left out, or from the flow solve's per-source parts if the solve keeps them. Open question for the rebuild: whether the flow solve exposes per-source contributions directly (read salience.py from line 429 on). | 2026-12-12T06:56:27Z: 2026-12-12 REBUILT and pinned: refs/wip/w2222 ca0afcc0 (tree eaf24353, parent main e26bc3db). src/nemik/rank.py: typed _largest_first sort key (no lambda) and _salience_lines(g, ref, top=3) reading salience.audit with the workable ground and flow.salience / flow.fibre (card -> source -> current), called from _report_item for every card; tests/test_rank_item.py: a ready card with two waiting cards names both and not a card waiting on another; a blocked card (the MUTANT) says it receives no flow. Note: my first append to the test file was by shell heredoc, which skips the edit hook's ruff and mypy check; I reverted it and re-did it through Edit. Bazel //:test_rank_item //:test_ruff_ratchet //:test_mypy_ratchet //:test_nemik_src //:test_architecture running (br48hd0jm); result not read. | 2026-12-12T07:00:47Z: 2026-12-12: refs/wip/w2222 = 711c3829 (tree 36f976d9, parent e26bc3db; the DOC201 on _largest_first fixed). bazel in the worktree: //:test_rank_item //:test_ruff_ratchet //:test_mypy_ratchet //:test_nemik_src //:test_architecture all pass (exit 0; the first run failed test_ruff_ratchet on DOC201 alone). Not done: the mutant (drop the no-flow line) at a committed ref, the paydown rider, github's review. | 2026-12-12T07:17:30Z: 2026-12-12 MUTANT CAUGHT: refs/wip/w2222-mutant = 992ee93a (tree 9904815c, parent 711c3829; the no-flow line dropped from _salience_lines). //:test_rank_item from a git archive of it: 1 failed, 8 passed; the failing arm is test_a_blocked_card_says_it_receives_no_flow (the output had 'salience 0' and no 'receives no flow' line). bazel invocation cb0c1393-5c78-412e-8f86-42dbe777d43a. Remaining: the paydown rider, github's review. | 2026-12-13T20:51:47Z: 2026-12-13 R651: working mark released: no live stack names this card (tools/working_unnamed.py exit 1), so nothing is building it now. Its built work stays on its refs/review or refs/wip ref named for it; the next step on the card reads from there. | 2026-12-14T11:54:37Z: 2026-12-14: the remaining step is a stack with a paydown rider, which means a full presubmit, and the one gate waits on nemik:W2974 (kine 10-minute max under 0.1 s, github-67's ruling that the 1 s iowatch line binds). Built and mutant-killed work stays on refs/wip/w2222 711c3829 and refs/wip/w2222-mutant 992ee93a. | 2026-12-14T16:03:49Z: 2026-12-14T16:15Z: W2974 is done and the kine 10-minute max read 0.0019 s, so the 0.1 s condition holds. The one bazel slot is in use by W2976's four-target run (b61wklszd) at github-67's word, one run at a time, so the full presubmit for W2222's stack waits on github-67's slot order. Work stays on refs/wip/w2222 711c3829 and refs/wip/w2222-mutant 992ee93a. | 2026-12-29T02:58:10Z: 2026-12-29 off github:W120, on the host's word: it waited for no verdict. Its wait was the gate slot order of mid-December, which is over. Its ref is 97 commits and more behind main: replant first.",
+      "next_bounded_step": "refs/wip/w2222-r2 fcc8ff99 stands in the chain after W2997: the reach list of that stack, then review",
+      "evidence": "2026-11-16T14:10:48Z: 2026-11-16 BUILT, PRE-GATED GREEN, NOT SUBMITTED (not in the round). _salience_lines and _largest_first in src/nemik/rank.py, two tests in tests/test_rank.py (a ready card with its waiting source named; a blocked card says it receives no flow, a MUTANT). Pre-gate on main 98ac3b2 plus these two files: //:test_rank //:test_rank_flow //:test_rank_survey //:test_salience //:test_ruff_ratchet //:test_mypy_ratchet //:test_architecture //:test_skill //:test_nemik_src //:test_precommit_gate //:test_codon_census //:test_codon_wall_incidence //:test_codon_calls passed. The first pre-gate had three mypy [misc] findings in rank.py; replacing the lambda sort key with a typed helper cleared them, so an unannotated lambda is a [misc] finding under the house flags (my guess for the earlier test_rounddigest [misc] 3 was a different construct; that one is unexplained). The stash is in the scratch worktree .nemik-w2212-wt (rank.py, test_rank.py). LANDING: nemik-rank nemik --round (live, 2026-11-16) lists W1083, W1106, W1128, W1140, W2047, W2055 (W1994 left it when I blocked it on mtools:W2306): W2222 has a vector and ranks by band, but the round's six cards all have salience 0 and it is outranked on ties; it lands when the round reaches it or github-cb says otherwise. Not gate-repair, not velocity (mtools asked for it; it is neither). | 2026-11-27T22:00:15Z: 2026-11-27 CORRECTION OF THE RECORD: the build described above (_salience_lines and _largest_first in rank.py, two tests in test_rank.py) is NOT recoverable. Checked at 86eb7e7c: neither name exists in src/nemik/rank.py; the scratch worktree .nemik-w2212-wt exists but its rank.py has neither name; git stash list is empty; refs/review has no W2222 or W2212 ref holding it (the nearest, W2212-v1 and v2, are another card's). The 2026-11-16 entry kept the work only in a stash of a scratch worktree and said it was not submitted: the work was never committed to a ref, so it did not survive. The pre-gate result it records (a list of passing targets on main 98ac3b2) stays as history, but the code must be rebuilt. The lesson is the standing rule I already follow today (a review ref before any claim that something is built): a stash is not durable. REBUILD PLAN from the card's own spec and the finding it records: nemik-rank --item prints the card's salience (the flow value) and its three largest contributors (source card, class, demand, absorbed) from the same audit; a typed helper for the sort key, not a lambda (an unannotated lambda is a mypy [misc] under the house flags: the card's own finding); a test over a graph where one waiting card dominates, and a blocked card that says it receives no flow (the card's MUTANT). | 2026-11-27T22:08:50Z: 2026-11-27 CAUSE, per the operator (host L264231, uuid b2fe42fb, relayed by github-82): the W2222 build was lost because it lived OUTSIDE A NAMED REF (a stash in a scratch worktree, never committed to a branch or a refs/review ref), and the scratch worktree was later reused. Operator: And this is why stuff belongs in git, in branches that can be pushed somewhere durable, not in scratch spaces or detached worktrees. DONE the same turn: a script (wt_keep.py) snapshotted EVERY worktree of this repo that held changes onto a named ref refs/wip/<name> (a commit on top of the worktree's HEAD from a scratch copy of its index, so no worktree, index or file was touched): 124 snapshots, 21 worktrees with nothing to keep, 0 failures; refs/wip/w2229 checked to hold darkrepos.py and its test. The snapshot was blind to what each holds: older worktrees may carry work of other cards, which a later pass reads, card by card, from refs/wip/<name>. STANDING FROM NOW: any build in progress is committed to a named refs/wip/ or refs/review/ ref before I leave it; never a stash, a detached HEAD or an uncommitted worktree. The fleet measure is github:W239. | 2026-12-12T06:53:51Z: 2026-12-12 step 1 of the card done (look for older work in refs/wip): only refs/wip/w2212 20f7c4f3 exists for W2212/W2222, and git grep for _salience_lines and _largest_first in rank.py and test_rank.py at that ref finds nothing, so no older build survives; the rebuild is from the plan above. | 2026-12-12T06:54:43Z: 2026-12-12 READ for the rebuild (main e26bc3db, worktree .nemik-w2222-wt, nothing edited): --item is _report_item in src/nemik/rank.py:923 (prints band, why, vector, then whether the card is in the ranked list via require_ranked, rank.py:607). The salience source is salience.audit(g, repo, weights, options=AuditOptions) at salience.py:361, returning the rows, the flow solve and the source count; per-source demand is salience._class_demand (salience.py:429) and options.without leaves one source out (nemik:W244), so a card's largest contributors can be read as the drop in its salience when each source is left out, or from the flow solve's per-source parts if the solve keeps them. Open question for the rebuild: whether the flow solve exposes per-source contributions directly (read salience.py from line 429 on). | 2026-12-12T06:56:27Z: 2026-12-12 REBUILT and pinned: refs/wip/w2222 ca0afcc0 (tree eaf24353, parent main e26bc3db). src/nemik/rank.py: typed _largest_first sort key (no lambda) and _salience_lines(g, ref, top=3) reading salience.audit with the workable ground and flow.salience / flow.fibre (card -> source -> current), called from _report_item for every card; tests/test_rank_item.py: a ready card with two waiting cards names both and not a card waiting on another; a blocked card (the MUTANT) says it receives no flow. Note: my first append to the test file was by shell heredoc, which skips the edit hook's ruff and mypy check; I reverted it and re-did it through Edit. Bazel //:test_rank_item //:test_ruff_ratchet //:test_mypy_ratchet //:test_nemik_src //:test_architecture running (br48hd0jm); result not read. | 2026-12-12T07:00:47Z: 2026-12-12: refs/wip/w2222 = 711c3829 (tree 36f976d9, parent e26bc3db; the DOC201 on _largest_first fixed). bazel in the worktree: //:test_rank_item //:test_ruff_ratchet //:test_mypy_ratchet //:test_nemik_src //:test_architecture all pass (exit 0; the first run failed test_ruff_ratchet on DOC201 alone). Not done: the mutant (drop the no-flow line) at a committed ref, the paydown rider, github's review. | 2026-12-12T07:17:30Z: 2026-12-12 MUTANT CAUGHT: refs/wip/w2222-mutant = 992ee93a (tree 9904815c, parent 711c3829; the no-flow line dropped from _salience_lines). //:test_rank_item from a git archive of it: 1 failed, 8 passed; the failing arm is test_a_blocked_card_says_it_receives_no_flow (the output had 'salience 0' and no 'receives no flow' line). bazel invocation cb0c1393-5c78-412e-8f86-42dbe777d43a. Remaining: the paydown rider, github's review. | 2026-12-13T20:51:47Z: 2026-12-13 R651: working mark released: no live stack names this card (tools/working_unnamed.py exit 1), so nothing is building it now. Its built work stays on its refs/review or refs/wip ref named for it; the next step on the card reads from there. | 2026-12-14T11:54:37Z: 2026-12-14: the remaining step is a stack with a paydown rider, which means a full presubmit, and the one gate waits on nemik:W2974 (kine 10-minute max under 0.1 s, github-67's ruling that the 1 s iowatch line binds). Built and mutant-killed work stays on refs/wip/w2222 711c3829 and refs/wip/w2222-mutant 992ee93a. | 2026-12-14T16:03:49Z: 2026-12-14T16:15Z: W2974 is done and the kine 10-minute max read 0.0019 s, so the 0.1 s condition holds. The one bazel slot is in use by W2976's four-target run (b61wklszd) at github-67's word, one run at a time, so the full presubmit for W2222's stack waits on github-67's slot order. Work stays on refs/wip/w2222 711c3829 and refs/wip/w2222-mutant 992ee93a. | 2026-12-29T02:58:10Z: 2026-12-29 off github:W120, on the host's word: it waited for no verdict. Its wait was the gate slot order of mid-December, which is over. Its ref is 97 commits and more behind main: replant first. | 2026-12-29T08:54:33Z: 2026-12-29 REPLANTED by hand on today's main, refs/wip/w2222-r2 fcc8ff99. The salience printed is the one of the card's row in the ranked list; the list's weight is a position. A mutant that names the smallest parts dies by assertion. Live: nemik:W3255 has 139.4235 from 51 cards, 16 each from W2308, W2631 and W561.",
       "issued_at": "2026-11-16T12:34:14Z",
       "minted_during": "interrupt",
       "caused_by": "mtools:W2573",
-      "last_worked": "2026-12-29T02:58:10Z",
+      "last_worked": "2026-12-29T08:54:33Z",
       "ticks_blocked": 0,
       "vector": "WV:1/R:L/E:N/C:N/I:L/A:N/X:N/S:U/F:K/W:Y",
       "vector_source": "agent",
@@ -55818,19 +55794,19 @@
     {
       "symbol": "W2236",
       "title": "tests/test_pdf_load_retry.py opens a page without watch and keeps Playwright's 30 s defaults",
-      "status": "ready",
+      "status": "working",
       "enables": [
         "W2289"
       ],
       "touches": [],
       "blocked_on": [],
       "blocked_kind": null,
-      "next_bounded_step": "After the third batch lands: replant refs/wip/w2236-r4 on main, run its test and admission, and send it to the host for the fourth batch",
-      "evidence": "2026-11-16T21:44:26Z: 2026-11-16 residue of W1140 (landed b64345e): the census found this the one browser test file with a new_page and no watch call, so it keeps Playwright's 30 s default deadlines. Not started. | 2026-11-27T22:27:37Z: 2026-11-27 READ AGAINST THE CARD'S PREMISE: tests/test_pdf_load_retry.py opens its page with no watch call, but its browser, page and request are small fakes (its own docstring: Playwright cannot produce net::ERR_NETWORK_CHANGED, so the browser, the page and the request are fakes); it never imports sync_playwright, so no real page exists in it for Playwright's 30 s default deadlines to apply to, and calling webpage.watch on a fake would only force the fake to grow add_init_script and set_default_timeout. The census found a pattern (new_page with no watch), not a defect. What WAS missing is a guard: of the 14 test files that call new_page, only this one lacks watch, and nothing held that. BUILT in a worktree (snapshot on refs/wip/w2236): tests/test_pages_are_watched.py (every file that calls .new_page( also calls watch(, with test_pdf_load_retry.py the one named exemption, and a second arm that the exempt file does not import the launcher, so a change that makes it launch a real browser fails), the registry entry in nemik_tests.bzl and the data glob in BUILD.bazel for that one target. Bazel in flight: the test, the ratchet and test_nemik_src. | 2026-11-27T22:31:19Z: 2026-11-27 CUT: refs/review/w2236 = 24af0e37aa54ad5f7d34c57d5fe5cb79c8b92cd2 (parent 86eb7e7c). The card's premise is corrected: tests/test_pdf_load_retry.py only DEFINES a fake new_page and never calls .new_page( or launches Playwright, so it needs no watch (my first guard had it as an exemption and failed on that fact; the guard now has none). tests/test_pages_are_watched.py: every test file that calls .new_page( also calls watch( (14 files, all do), and a second arm that the retry test defines new_page, never calls it and never imports sync_playwright. Registry entry in nemik_tests.bzl, a data glob in BUILD.bazel for that one target. bazel (worktree) //:test_pages_are_watched //:test_ruff_ratchet //:test_nemik_src: pass. Not run: a git-archive rerun. | 2026-11-28T00:49:43Z: 2026-11-27 GIT-ARCHIVE RERUN of refs/review/w2236 = 24af0e37, fresh tree and output base: //:test_pages_are_watched //:test_ruff_ratchet //:test_nemik_src: Executed 3 out of 3 tests, 3 pass (host github:W249). | 2026-12-09T03:15:02Z: 2026-12-08: working mark cleared (standing 17): it came back only through W2685's false close at 02:09:01Z and nothing is building it (nemik:R550). | 2026-12-09T03:15:15Z: 2026-12-08: held behind W2685 again (nemik:R550): its close at 02:09:01Z was false and lifted this card. This restores the edge it had before, not a new hold. | 2026-12-12T07:51:32Z: 2026-12-12 REBASED: refs/review/w2236-main = 190a5e16 (tree 460fc6de, parent main e26bc3db; merge-tree clean off 24af0e37). bazel //:test_pages_are_watched //:test_ruff_ratchet //:test_nemik_src running from a git archive of it; the invocation id follows. Then to github with the premise correction (the retry test is unchanged) and the gate record. | 2026-12-12T07:54:28Z: 2026-12-12 GATE RECORD: refs/review/w2236-main = 190a5e16 (tree 460fc6de, parent main e26bc3db). From a git archive of it: //:test_pages_are_watched //:test_ruff_ratchet //:test_nemik_src, Executed 3 out of 3 tests, 3 pass, bazel invocation 9693bb8f-2625-4759-8320-2b00c5ddab36. Premise correction stands (tests/test_pdf_load_retry.py is unchanged: it defines a fake new_page and never launches Playwright). Sent to github. Still held by the paydown guard for landing. | 2026-12-12T07:56:36Z: 2026-12-12 REVIEW WORD from github on refs/review/w2236-main 190a5e16: REVISE, because that ref carries the first cut (v1 of the test, the glob in BUILD.bazel, no planted-text test); invocation 9693bb8f is real but binds that tree. I rebased the wrong cut. The fixes are refs/review/w2236-r2 7a4e2a8a (pure unwatched(texts) held by planted texts, no glob) and r3 d7800cce (the named-set data line). Rebased r3: refs/review/w2236-r3-main = 5daccba3 (tree 4ec1889a, parent main e26bc3db; merge-tree clean). bazel //:test_pages_are_watched //:test_ruff_ratchet //:test_nemik_src running from a git archive of it (bmfcxeanu); the record goes to github after it. github's one open row on r2: filter TESTS_PY to tests/test_ names and run the target under bazel; r3's gate is that run. | 2026-12-12T07:58:34Z: 2026-12-12 GATE RECORD (rebased r3): refs/review/w2236-r3-main = 5daccba3 (tree 4ec1889a, parent main e26bc3db). From a git archive of it: //:test_pages_are_watched //:test_ruff_ratchet //:test_nemik_src, Executed 3 out of 3 tests, 3 pass, bazel invocation cb7b923c-2193-4cbf-b5d7-a78594e098be. Sent to github. | 2026-12-12T07:59:35Z: 2026-12-12 github REVIEW WORD PASS-SUBMIT on refs/review/w2236-r3-main 5daccba3, tree 4ec1889a only (parent main e26bc3db), invocation cb7b923c-2193-4cbf-b5d7-a78594e098be: the 2026-11-28 rows and the open r2 line are met (R1 planted texts, R2 docstring states the file grain, R3 named data line). Landing is ours, behind the paydown guard. | 2026-12-13T20:51:47Z: 2026-12-13 R651: working mark released: no live stack names this card (tools/working_unnamed.py exit 1), so nothing is building it now. Its built work stays on its refs/review or refs/wip ref named for it; the next step on the card reads from there. | 2026-12-14T16:06:50Z: 2026-12-14: blocked on the one bazel slot, which github-67 orders. The next step is a stack submit for refs/review/w2236-r3-main 5daccba3 (PASS-SUBMIT), a full gate, and the slot is in use by W2083/W2153's nine-target run (bqnkoxon6) and then W2976's rev2 run. Lifts when github-67 gives the slot. | 2026-12-27T23:25:01Z: 2026-12-27 REPLANTED: refs/wip/w2236-r4 4894ce3d on w3249-r1, clean, the change of refs/review/w2236-r3-main 5daccba3, which passed on 2026-12-12 and never got a slot. The host's review card W249 names an older cut, 24af0e37, so nothing waits on github any more. NOT RUN on this base.",
+      "next_bounded_step": "refs/wip/w2236-r6 d78bc86b stands after W3299's first piece: its stack's reach list, then a new review, as a file is added to what passed on 2026-12-12",
+      "evidence": "2026-11-16T21:44:26Z: 2026-11-16 residue of W1140 (landed b64345e): the census found this the one browser test file with a new_page and no watch call, so it keeps Playwright's 30 s default deadlines. Not started. | 2026-11-27T22:27:37Z: 2026-11-27 READ AGAINST THE CARD'S PREMISE: tests/test_pdf_load_retry.py opens its page with no watch call, but its browser, page and request are small fakes (its own docstring: Playwright cannot produce net::ERR_NETWORK_CHANGED, so the browser, the page and the request are fakes); it never imports sync_playwright, so no real page exists in it for Playwright's 30 s default deadlines to apply to, and calling webpage.watch on a fake would only force the fake to grow add_init_script and set_default_timeout. The census found a pattern (new_page with no watch), not a defect. What WAS missing is a guard: of the 14 test files that call new_page, only this one lacks watch, and nothing held that. BUILT in a worktree (snapshot on refs/wip/w2236): tests/test_pages_are_watched.py (every file that calls .new_page( also calls watch(, with test_pdf_load_retry.py the one named exemption, and a second arm that the exempt file does not import the launcher, so a change that makes it launch a real browser fails), the registry entry in nemik_tests.bzl and the data glob in BUILD.bazel for that one target. Bazel in flight: the test, the ratchet and test_nemik_src. | 2026-11-27T22:31:19Z: 2026-11-27 CUT: refs/review/w2236 = 24af0e37aa54ad5f7d34c57d5fe5cb79c8b92cd2 (parent 86eb7e7c). The card's premise is corrected: tests/test_pdf_load_retry.py only DEFINES a fake new_page and never calls .new_page( or launches Playwright, so it needs no watch (my first guard had it as an exemption and failed on that fact; the guard now has none). tests/test_pages_are_watched.py: every test file that calls .new_page( also calls watch( (14 files, all do), and a second arm that the retry test defines new_page, never calls it and never imports sync_playwright. Registry entry in nemik_tests.bzl, a data glob in BUILD.bazel for that one target. bazel (worktree) //:test_pages_are_watched //:test_ruff_ratchet //:test_nemik_src: pass. Not run: a git-archive rerun. | 2026-11-28T00:49:43Z: 2026-11-27 GIT-ARCHIVE RERUN of refs/review/w2236 = 24af0e37, fresh tree and output base: //:test_pages_are_watched //:test_ruff_ratchet //:test_nemik_src: Executed 3 out of 3 tests, 3 pass (host github:W249). | 2026-12-09T03:15:02Z: 2026-12-08: working mark cleared (standing 17): it came back only through W2685's false close at 02:09:01Z and nothing is building it (nemik:R550). | 2026-12-09T03:15:15Z: 2026-12-08: held behind W2685 again (nemik:R550): its close at 02:09:01Z was false and lifted this card. This restores the edge it had before, not a new hold. | 2026-12-12T07:51:32Z: 2026-12-12 REBASED: refs/review/w2236-main = 190a5e16 (tree 460fc6de, parent main e26bc3db; merge-tree clean off 24af0e37). bazel //:test_pages_are_watched //:test_ruff_ratchet //:test_nemik_src running from a git archive of it; the invocation id follows. Then to github with the premise correction (the retry test is unchanged) and the gate record. | 2026-12-12T07:54:28Z: 2026-12-12 GATE RECORD: refs/review/w2236-main = 190a5e16 (tree 460fc6de, parent main e26bc3db). From a git archive of it: //:test_pages_are_watched //:test_ruff_ratchet //:test_nemik_src, Executed 3 out of 3 tests, 3 pass, bazel invocation 9693bb8f-2625-4759-8320-2b00c5ddab36. Premise correction stands (tests/test_pdf_load_retry.py is unchanged: it defines a fake new_page and never launches Playwright). Sent to github. Still held by the paydown guard for landing. | 2026-12-12T07:56:36Z: 2026-12-12 REVIEW WORD from github on refs/review/w2236-main 190a5e16: REVISE, because that ref carries the first cut (v1 of the test, the glob in BUILD.bazel, no planted-text test); invocation 9693bb8f is real but binds that tree. I rebased the wrong cut. The fixes are refs/review/w2236-r2 7a4e2a8a (pure unwatched(texts) held by planted texts, no glob) and r3 d7800cce (the named-set data line). Rebased r3: refs/review/w2236-r3-main = 5daccba3 (tree 4ec1889a, parent main e26bc3db; merge-tree clean). bazel //:test_pages_are_watched //:test_ruff_ratchet //:test_nemik_src running from a git archive of it (bmfcxeanu); the record goes to github after it. github's one open row on r2: filter TESTS_PY to tests/test_ names and run the target under bazel; r3's gate is that run. | 2026-12-12T07:58:34Z: 2026-12-12 GATE RECORD (rebased r3): refs/review/w2236-r3-main = 5daccba3 (tree 4ec1889a, parent main e26bc3db). From a git archive of it: //:test_pages_are_watched //:test_ruff_ratchet //:test_nemik_src, Executed 3 out of 3 tests, 3 pass, bazel invocation cb7b923c-2193-4cbf-b5d7-a78594e098be. Sent to github. | 2026-12-12T07:59:35Z: 2026-12-12 github REVIEW WORD PASS-SUBMIT on refs/review/w2236-r3-main 5daccba3, tree 4ec1889a only (parent main e26bc3db), invocation cb7b923c-2193-4cbf-b5d7-a78594e098be: the 2026-11-28 rows and the open r2 line are met (R1 planted texts, R2 docstring states the file grain, R3 named data line). Landing is ours, behind the paydown guard. | 2026-12-13T20:51:47Z: 2026-12-13 R651: working mark released: no live stack names this card (tools/working_unnamed.py exit 1), so nothing is building it now. Its built work stays on its refs/review or refs/wip ref named for it; the next step on the card reads from there. | 2026-12-14T16:06:50Z: 2026-12-14: blocked on the one bazel slot, which github-67 orders. The next step is a stack submit for refs/review/w2236-r3-main 5daccba3 (PASS-SUBMIT), a full gate, and the slot is in use by W2083/W2153's nine-target run (bqnkoxon6) and then W2976's rev2 run. Lifts when github-67 gives the slot. | 2026-12-27T23:25:01Z: 2026-12-27 REPLANTED: refs/wip/w2236-r4 4894ce3d on w3249-r1, clean, the change of refs/review/w2236-r3-main 5daccba3, which passed on 2026-12-12 and never got a slot. The host's review card W249 names an older cut, 24af0e37, so nothing waits on github any more. NOT RUN on this base. | 2026-12-29T10:38:17Z: 2026-12-29 REPLANTED clean and RED on its first run, rightly: tests/test_hostlane.py came in on 2026-12-13 (0c6fa3a6) with a page that nothing watches. It watches it now; 18 of 18 pass, the browser tests of that file too.",
       "issued_at": "2026-11-16T21:44:15Z",
       "minted_during": "interrupt",
       "caused_by": "W1140",
-      "last_worked": "2026-12-27T23:25:01Z",
+      "last_worked": "2026-12-29T10:38:17Z",
       "ticks_blocked": 0,
       "manifest": [
         "tests/test_pdf_load_retry.py"
@@ -63969,21 +63945,21 @@
     },
     {
       "symbol": "W2574",
-      "title": "nemik-rank --check flags an umbrella whose open children are all held, blocked on a human, or blocked on another repo",
-      "status": "blocked",
+      "title": "nemik-rank --check flags an umbrella whose open children are all blocked on a human or on another repo",
+      "status": "working",
       "enables": [],
       "touches": [],
       "blocked_on": [
-        "github:W120"
+        "github:W524"
       ],
       "blocked_kind": "agent",
-      "next_bounded_step": "On the host's word on refs/wip/w2574 bf426a78, stack it behind an entry that lowers an owed ratchet",
-      "evidence": "2026-11-28T08:42:26Z: 2026-11-28: parked behind W2633 in one pass under the chain-only ruling (github-82, host L266799): only the cards luthen's world-update chain waits on, plus W2613, until luthen's cuts are out. Its next step is unchanged. Lifting is one --update-many pass over W2633's blocked-on list. | 2026-11-28T14:41:40Z: 2026-11-28: the chain-only pause is LIFTED by the operator (host transcript L273709, uuid 0e8f5751-bb78-4c62-9076-02cf5cf8f2fc, 14:37:07Z: 'get rid of that pause; the point behind the question was to understand and fix why the graph wasn't doing the right thing'): unparked from W2633 and ready again. | 2026-12-13T14:06:11Z: G0 2026-12-13T14:06:11Z: [NO-PACE-STAMP] this tick: read rank.frontier and the nemik-rank --check path to find where an umbrella whose open children are all held, blocked on a human or on another repo can be named; build the flag in a scratch worktree on a named ref; sensor: a test over a fixture where the umbrella's only child is blocked on the operator prints the umbrella and the blocking child; expected: new test fails on main, passes on the ref; no edit lands this tick, the stack gate holds the slot | 2026-12-13T14:06:32Z: 2026-12-13: read src/nemik/rank.py: is_umbrella (line 565) is frontier(g, n)[0] != {n}; children (554) are open feeders in the same repo; _report_check (950) prints one UMBRELLA line per umbrella with children and leaves. DESIGN: add stuck(g, c) true for an open child that is held, blocked_kind human, or blocked_on another repo (read from NEMIK.blockedKind and blockedOn); is_umbrella returns False when every child of n is stuck, so the card ranks as itself; _report_check prints a STUCK line naming the card and each blocking child. Touch: src/nemik/rank.py plus tests/test_rank_stuck_umbrella.py (fixture: W1 ready, enabled-by W2 blocked human; expect W1 ranked and the STUCK line). Not built: stack_w2567 holds the gate slot. | 2026-12-13T20:58:24Z: 2026-12-13 R651: working mark released: no live stack names this card (tools/working_unnamed.py exit 1), so nothing is building it now; the stack of W1943 W1958 W1949 W1952 W2609 holds the shared files until it lands. Its built work stays on its named ref and its next step stands. | 2026-12-13T21:00:19Z: 2026-12-13 R652 CORRECTION of the working-mark release line above: no refs/review or refs/wip ref carries a w<n> name for this card (read from git for-each-ref), so 'its built work stays on its named ref' does not hold. Whether a worktree holds unrefd work is not read: not W2590's .nemik-w2590-wt, the card's own, nor any other. Read the worktree before starting; commit anything found to a refs/wip ref. | 2026-12-14T23:50:54Z: G0 2026-12-14T23:50:53Z: [NO-PACE-STAMP] Build stuck() and the is_umbrella change in a scratch worktree off main on refs/wip/w2574, no bazel (the slot is luthen-observability's gate); sensor: mikemol-pycheck clean on rank.py and the new test file, the ref read back with sha and tree; expected: a ref carrying rank.py and tests/test_rank_stuck_umbrella.py, not run. | 2026-12-14T23:54:45Z: 2026-12-14 BUILT, not gated: refs/wip/w2574 da2ba30e (tree 431b3363, parent main 66dc89d9, read back): git diff --stat main is three files, 127 insertions and 1 deletion: src/nemik/rank.py (stuck(): a child blocked on a human or on a non-local symbol; is_umbrella false when every open child is stuck; stuck_umbrellas(); a STUCK line in _report_check that sets failed), tests/test_rank_stuck_umbrella.py (four cases: human, another repo, a local card keeps the umbrella, one workable child keeps it), one line in bazel/nemik_tests.bzl. pycheck (ruff, format, mypy) passed the edits. The four test functions were called directly as a read-only probe in the worktree: 4 of 4 pass (not pytest, not bazel). Not shown: that the new tests fail on main (they import names main lacks, so they fail there by import error, a weak reason; a mutant that makes stuck() always False is the plant to cut). Held out: the 'held' state of the title has no code concept in src/nemik (no NEMIK.Held), so held is not handled. Owed: test_rank, test_rank_item, test_rank_survey, test_ready_umbrella, test_rank_stuck_umbrella, both ratchets and test_architecture under bazel when the slot is free. | 2026-12-15T00:52:18Z: 2026-12-15: unit run bazel test //:test_rank_stuck_umbrella //:test_rank //:test_ruff_ratchet //:test_mypy_ratchet --nocache_test_results on refs/wip/w2574 (before the fix), invocation 384c3aec-fe0a-4c0f-80a4-6dd715ed50e9: 3 pass (test_rank_stuck_umbrella, test_rank, test_mypy_ratchet), test_ruff_ratchet FAIL tests/test_rank_stuck_umbrella.py TC002 1 > baseline 0 (Node used only in annotations). FIXED on refs/wip/w2574 bf426a78 (Node imported under TYPE_CHECKING, from __future__ import annotations). Rerun of test_ruff_ratchet owed. | 2026-12-15T00:53:44Z: 2026-12-15: rerun bazel test //:test_ruff_ratchet //:test_rank_stuck_umbrella --nocache_test_results on refs/wip/w2574 bf426a78: 2 of 2 PASS, invocation b68fd8bf-922e-4386-bdb7-4012d219c1f1. With 384c3aec (test_rank, test_mypy_ratchet pass on the parent) all four targets are green on the fix's tree. Next: stack W2574 (touches rank.py and a bzl list line: shared-file check first) once github words the carrier. | 2026-12-15T08:25:33Z: 2026-12-15 HOLD from the host (github-67 cross-session message, answered by my msg 19716701): review order, one reviewer at a time: W2990 held2 and W2995 together first, then W2555, then the carriers W2577, W2575, W2557, W2590, W2597, W2574. Keep this card's ref and tree unchanged until it has a word. A later tick does not touch a held ref. | 2026-12-17T11:28:25Z: 2026-12-17 blocked on the host: the 2026-12-15 hold above keeps refs/wip/w2574 unchanged until github has a word on it, last in the review order it gave (cold review nemik:R784 row 3, a ready card that only waits)",
+      "next_bounded_step": "In the chain refs/wip/fourth-r3 (2e9ecf7f) behind third-r1: the reach list, then the host's review",
+      "evidence": "2026-11-28T08:42:26Z: 2026-11-28: parked behind W2633 in one pass under the chain-only ruling (github-82, host L266799): only the cards luthen's world-update chain waits on, plus W2613, until luthen's cuts are out. Its next step is unchanged. Lifting is one --update-many pass over W2633's blocked-on list. | 2026-11-28T14:41:40Z: 2026-11-28: the chain-only pause is LIFTED by the operator (host transcript L273709, uuid 0e8f5751-bb78-4c62-9076-02cf5cf8f2fc, 14:37:07Z: 'get rid of that pause; the point behind the question was to understand and fix why the graph wasn't doing the right thing'): unparked from W2633 and ready again. | 2026-12-13T14:06:11Z: G0 2026-12-13T14:06:11Z: [NO-PACE-STAMP] this tick: read rank.frontier and the nemik-rank --check path to find where an umbrella whose open children are all held, blocked on a human or on another repo can be named; build the flag in a scratch worktree on a named ref; sensor: a test over a fixture where the umbrella's only child is blocked on the operator prints the umbrella and the blocking child; expected: new test fails on main, passes on the ref; no edit lands this tick, the stack gate holds the slot | 2026-12-13T14:06:32Z: 2026-12-13: read src/nemik/rank.py: is_umbrella (line 565) is frontier(g, n)[0] != {n}; children (554) are open feeders in the same repo; _report_check (950) prints one UMBRELLA line per umbrella with children and leaves. DESIGN: add stuck(g, c) true for an open child that is held, blocked_kind human, or blocked_on another repo (read from NEMIK.blockedKind and blockedOn); is_umbrella returns False when every child of n is stuck, so the card ranks as itself; _report_check prints a STUCK line naming the card and each blocking child. Touch: src/nemik/rank.py plus tests/test_rank_stuck_umbrella.py (fixture: W1 ready, enabled-by W2 blocked human; expect W1 ranked and the STUCK line). Not built: stack_w2567 holds the gate slot. | 2026-12-13T20:58:24Z: 2026-12-13 R651: working mark released: no live stack names this card (tools/working_unnamed.py exit 1), so nothing is building it now; the stack of W1943 W1958 W1949 W1952 W2609 holds the shared files until it lands. Its built work stays on its named ref and its next step stands. | 2026-12-13T21:00:19Z: 2026-12-13 R652 CORRECTION of the working-mark release line above: no refs/review or refs/wip ref carries a w<n> name for this card (read from git for-each-ref), so 'its built work stays on its named ref' does not hold. Whether a worktree holds unrefd work is not read: not W2590's .nemik-w2590-wt, the card's own, nor any other. Read the worktree before starting; commit anything found to a refs/wip ref. | 2026-12-14T23:50:54Z: G0 2026-12-14T23:50:53Z: [NO-PACE-STAMP] Build stuck() and the is_umbrella change in a scratch worktree off main on refs/wip/w2574, no bazel (the slot is luthen-observability's gate); sensor: mikemol-pycheck clean on rank.py and the new test file, the ref read back with sha and tree; expected: a ref carrying rank.py and tests/test_rank_stuck_umbrella.py, not run. | 2026-12-14T23:54:45Z: 2026-12-14 BUILT, not gated: refs/wip/w2574 da2ba30e (tree 431b3363, parent main 66dc89d9, read back): git diff --stat main is three files, 127 insertions and 1 deletion: src/nemik/rank.py (stuck(): a child blocked on a human or on a non-local symbol; is_umbrella false when every open child is stuck; stuck_umbrellas(); a STUCK line in _report_check that sets failed), tests/test_rank_stuck_umbrella.py (four cases: human, another repo, a local card keeps the umbrella, one workable child keeps it), one line in bazel/nemik_tests.bzl. pycheck (ruff, format, mypy) passed the edits. The four test functions were called directly as a read-only probe in the worktree: 4 of 4 pass (not pytest, not bazel). Not shown: that the new tests fail on main (they import names main lacks, so they fail there by import error, a weak reason; a mutant that makes stuck() always False is the plant to cut). Held out: the 'held' state of the title has no code concept in src/nemik (no NEMIK.Held), so held is not handled. Owed: test_rank, test_rank_item, test_rank_survey, test_ready_umbrella, test_rank_stuck_umbrella, both ratchets and test_architecture under bazel when the slot is free. | 2026-12-15T00:52:18Z: 2026-12-15: unit run bazel test //:test_rank_stuck_umbrella //:test_rank //:test_ruff_ratchet //:test_mypy_ratchet --nocache_test_results on refs/wip/w2574 (before the fix), invocation 384c3aec-fe0a-4c0f-80a4-6dd715ed50e9: 3 pass (test_rank_stuck_umbrella, test_rank, test_mypy_ratchet), test_ruff_ratchet FAIL tests/test_rank_stuck_umbrella.py TC002 1 > baseline 0 (Node used only in annotations). FIXED on refs/wip/w2574 bf426a78 (Node imported under TYPE_CHECKING, from __future__ import annotations). Rerun of test_ruff_ratchet owed. | 2026-12-15T00:53:44Z: 2026-12-15: rerun bazel test //:test_ruff_ratchet //:test_rank_stuck_umbrella --nocache_test_results on refs/wip/w2574 bf426a78: 2 of 2 PASS, invocation b68fd8bf-922e-4386-bdb7-4012d219c1f1. With 384c3aec (test_rank, test_mypy_ratchet pass on the parent) all four targets are green on the fix's tree. Next: stack W2574 (touches rank.py and a bzl list line: shared-file check first) once github words the carrier. | 2026-12-15T08:25:33Z: 2026-12-15 HOLD from the host (github-67 cross-session message, answered by my msg 19716701): review order, one reviewer at a time: W2990 held2 and W2995 together first, then W2555, then the carriers W2577, W2575, W2557, W2590, W2597, W2574. Keep this card's ref and tree unchanged until it has a word. A later tick does not touch a held ref. | 2026-12-17T11:28:25Z: 2026-12-17 blocked on the host: the 2026-12-15 hold above keeps refs/wip/w2574 unchanged until github has a word on it, last in the review order it gave (cold review nemik:R784 row 3, a ready card that only waits) | 2026-12-29T07:07:55Z: 2026-12-29 STILL OWED and put on today's main, 2e9ecf7f, with a fault of the draft mended: a blocker written nemik:W5 on nemik's own card read as another repo's, in stuck and in frontier alike. The mutant that puts it back dies by assertion. 93 of 93 ranking tests pass. On the live queue it names no STUCK card today.",
       "issued_at": "2026-11-27T03:01:22Z",
       "minted_during": "interrupt",
       "caused_by": "mtools:W2944",
-      "last_worked": "2026-12-17T15:33:40Z",
-      "ticks_blocked": 8,
+      "last_worked": "2026-12-29T10:34:11Z",
+      "ticks_blocked": 0,
       "completed": null,
       "manifest": [
         "src/nemik/rank.py",
@@ -64305,22 +64281,22 @@
     {
       "symbol": "W2590",
       "title": "tools/atomize_walls.py reads its walls through tools/codon_walls.py (read_package, load_table, measure over the compiler-probed table) and maps its kind names from the table labels, so it no longer imports codon_closure.own_row, closure and Row",
-      "status": "blocked",
+      "status": "working",
       "enables": [
         "W2085"
       ],
       "touches": [],
       "blocked_on": [
-        "github:W120"
+        "github:W524"
       ],
       "blocked_kind": "agent",
-      "next_bounded_step": "stack W2590 alone (it carries no bzl list): needs the carrier word from github-67 on refs/wip/w2590 4d436874, tree unchanged",
-      "evidence": "2026-11-28T08:42:27Z: 2026-11-28: parked behind W2633 in one pass under the chain-only ruling (github-82, host L266799): only the cards luthen's world-update chain waits on, plus W2613, until luthen's cuts are out. Its next step is unchanged. Lifting is one --update-many pass over W2633's blocked-on list. | 2026-11-28T14:44:29Z: 2026-11-28: the chain-only pause is LIFTED by the operator (host transcript L273709, uuid 0e8f5751-bb78-4c62-9076-02cf5cf8f2fc, 14:37:07Z: 'get rid of that pause; the point behind the question was to understand and fix why the graph wasn't doing the right thing'): unparked from W2633 and ready again. | 2026-12-13T14:10:07Z: G0 2026-12-13T14:10:06Z: [NO-PACE-STAMP] this tick: read tools/atomize_walls.py and tools/codon_walls.py and write the rewrite in a scratch worktree on refs/wip/w2590; sensor: test_atomize_walls and test_codon_wall tests pass through bazel and atomize_walls prints the same rows as before; expected: rows unchanged, atomize_walls imports no codon_closure name; if the output differs I read the diff and keep the old output as the reference | 2026-12-13T14:10:25Z: 2026-12-13: read tools/atomize_walls.py (342 lines) and tools/codon_walls.py. DESIGN: main() builds package = codon_walls.read_package(Path('src')), accepted = load_table(root), needs = {m: measure(package, accepted)[m] for m in listed}, own = {m: walls_of(facts, accepted)} for sites; plan, needs_of, sites_of, waves take needs and sites instead of rows (kind_of and MERGE go: the table labels are already merged, e.g. TYPE_CHECKING, 'mikemol.* (third-party)'); WHAT re-keyed to the table labels. Touch: tools/atomize_walls.py, tests/test_atomize_walls.py (reads rows/own_row now), and check tools/codon_closure.py stays used by its other readers. Reference for equality: run the current tools/atomize_walls.py once and keep its printed wave list; the new wave list will differ in kind names, so the test pins the structure (edges, free counts) not the old names. Not built this tick. | 2026-12-13T14:52:17Z: 2026-12-13: BUILT in .nemik-w2590-wt, refs/wip/w2590 daa00c5e (read back): tools/atomize_walls.py now imports load_table, measure, read_package and walls_of from codon_walls and no longer imports codon_closure (own_row, closure, Row); sites_of takes the own walls, needs_of the measure, plan takes needs and sites; MERGE and kind_of are gone; WHAT re-keyed to the table labels. tests/test_atomize_walls.py rebuilt on plain facts and measures, with a test that the walls follow the compiler table. Dry run of the tool from the worktree (no --apply): 27 wall cards, 57 row cards, 674 edges, wave list ends shutil at 57 free, matching codon-walls.json incidence 676 within the closure of the baseline modules. NOT yet run through bazel (the gate holds the heavy label). | 2026-12-13T20:58:24Z: 2026-12-13 R651: working mark released: no live stack names this card (tools/working_unnamed.py exit 1), so nothing is building it now; the stack of W1943 W1958 W1949 W1952 W2609 holds the shared files until it lands. Its built work stays on its named ref and its next step stands. | 2026-12-13T21:00:19Z: 2026-12-13 R652 CORRECTION of the working-mark release line above: no refs/review or refs/wip ref carries a w<n> name for this card (read from git for-each-ref), so 'its built work stays on its named ref' does not hold. Whether a worktree holds unrefd work is not read: not W2590's .nemik-w2590-wt, the card's own, nor any other. Read the worktree before starting; commit anything found to a refs/wip ref. | 2026-12-15T00:08:00Z: G0 2026-12-14: this tick advances W2590: read .nemik-w2590-wt and refs/wip/w2590 daa00c5e (git rev-parse --show-toplevel printed first), then bazel test //:test_atomize_walls //:test_codon_wall_closure once github-67 frees the slot; sensor: bazel verdict lines; expected: green, atomize_walls imports no codon_closure name; if red I read the log and fix on the named ref. | 2026-12-15T00:08:12Z: 2026-12-14: read .nemik-w2590-wt (toplevel printed): staged tree equals refs/wip/w2590 daa00c5e (git diff --cached --stat against the ref printed nothing), so no unrefd work there. The bazel run still waits on github-67 freeing the slot. | 2026-12-15T00:39:30Z: 2026-12-15: bazel run bo9bluxcg started on refs/wip/w2590 daa00c5e (//:test_atomize_walls //:test_codon_wall_closure //:test_ruff_ratchet //:test_mypy_ratchet), guards clear, github-67 told (msg 6ef9d168). | 2026-12-15T00:43:09Z: 2026-12-15: bazel run bo9bluxcg on daa00c5e, invocation 3bc06b39-8761-4778-bdfc-a999273d765c: test_codon_wall_closure and test_mypy_ratchet PASS; test_atomize_walls FAIL (ModuleNotFoundError codon_walls: BUILD.bazel line 90 shipped codon_closure.py, not codon_walls.py) and test_ruff_ratchet FAIL (tools/atomize_walls.py PLR0914 1 > baseline 0, main had 20 locals). FIXED on refs/wip/w2590 4d436874 (read back): BUILD.bazel ships tools/codon_walls.py, main keeps 16 fewer... see next: BASELINE and baseline_modules() factor out the baseline read, measured, kinds, baseline and root locals are gone. Rerun owed. | 2026-12-15T00:44:17Z: 2026-12-15 CORRECTION of the fix line above (it read 'main keeps 16 fewer'): the fix on refs/wip/w2590 4d436874 is BUILD.bazel shipping tools/codon_walls.py in place of codon_closure.py for test_atomize_walls, and atomize_walls.main losing the root, baseline, measured, parsed and kinds locals (BASELINE constant and baseline_modules() hold the baseline read). RERUN: bazel test //:test_atomize_walls //:test_codon_wall_closure //:test_ruff_ratchet //:test_mypy_ratchet --nocache_test_results on 4d436874: 4 of 4 PASS, invocation 89831c43-19ba-446e-a4f6-23aed1dc388d. Not yet the dry-run output compared (no --apply run of the tool after the edit); the tests pin its structure. | 2026-12-15T00:45:01Z: 2026-12-15: waiting on github's carrier word for refs/wip/w2590 4d436874 (tree unchanged, 4 of 4 green, invocation 89831c43-19ba-446e-a4f6-23aed1dc388d); github-67 said it words carriers after the W2990 review. Ask sent by msg 969ab14a. | 2026-12-15T08:25:33Z: 2026-12-15 HOLD from the host (github-67 cross-session message, answered by my msg 19716701): review order, one reviewer at a time: W2990 held2 and W2995 together first, then W2555, then the carriers W2577, W2575, W2557, W2590, W2597, W2574. Keep this card's ref and tree unchanged until it has a word. A later tick does not touch a held ref.",
+      "next_bounded_step": "In the chain refs/wip/fourth-r3 (3ac845c2) behind third-r1: the reach list, then the host's review",
+      "evidence": "2026-11-28T08:42:27Z: 2026-11-28: parked behind W2633 in one pass under the chain-only ruling (github-82, host L266799): only the cards luthen's world-update chain waits on, plus W2613, until luthen's cuts are out. Its next step is unchanged. Lifting is one --update-many pass over W2633's blocked-on list. | 2026-11-28T14:44:29Z: 2026-11-28: the chain-only pause is LIFTED by the operator (host transcript L273709, uuid 0e8f5751-bb78-4c62-9076-02cf5cf8f2fc, 14:37:07Z: 'get rid of that pause; the point behind the question was to understand and fix why the graph wasn't doing the right thing'): unparked from W2633 and ready again. | 2026-12-13T14:10:07Z: G0 2026-12-13T14:10:06Z: [NO-PACE-STAMP] this tick: read tools/atomize_walls.py and tools/codon_walls.py and write the rewrite in a scratch worktree on refs/wip/w2590; sensor: test_atomize_walls and test_codon_wall tests pass through bazel and atomize_walls prints the same rows as before; expected: rows unchanged, atomize_walls imports no codon_closure name; if the output differs I read the diff and keep the old output as the reference | 2026-12-13T14:10:25Z: 2026-12-13: read tools/atomize_walls.py (342 lines) and tools/codon_walls.py. DESIGN: main() builds package = codon_walls.read_package(Path('src')), accepted = load_table(root), needs = {m: measure(package, accepted)[m] for m in listed}, own = {m: walls_of(facts, accepted)} for sites; plan, needs_of, sites_of, waves take needs and sites instead of rows (kind_of and MERGE go: the table labels are already merged, e.g. TYPE_CHECKING, 'mikemol.* (third-party)'); WHAT re-keyed to the table labels. Touch: tools/atomize_walls.py, tests/test_atomize_walls.py (reads rows/own_row now), and check tools/codon_closure.py stays used by its other readers. Reference for equality: run the current tools/atomize_walls.py once and keep its printed wave list; the new wave list will differ in kind names, so the test pins the structure (edges, free counts) not the old names. Not built this tick. | 2026-12-13T14:52:17Z: 2026-12-13: BUILT in .nemik-w2590-wt, refs/wip/w2590 daa00c5e (read back): tools/atomize_walls.py now imports load_table, measure, read_package and walls_of from codon_walls and no longer imports codon_closure (own_row, closure, Row); sites_of takes the own walls, needs_of the measure, plan takes needs and sites; MERGE and kind_of are gone; WHAT re-keyed to the table labels. tests/test_atomize_walls.py rebuilt on plain facts and measures, with a test that the walls follow the compiler table. Dry run of the tool from the worktree (no --apply): 27 wall cards, 57 row cards, 674 edges, wave list ends shutil at 57 free, matching codon-walls.json incidence 676 within the closure of the baseline modules. NOT yet run through bazel (the gate holds the heavy label). | 2026-12-13T20:58:24Z: 2026-12-13 R651: working mark released: no live stack names this card (tools/working_unnamed.py exit 1), so nothing is building it now; the stack of W1943 W1958 W1949 W1952 W2609 holds the shared files until it lands. Its built work stays on its named ref and its next step stands. | 2026-12-13T21:00:19Z: 2026-12-13 R652 CORRECTION of the working-mark release line above: no refs/review or refs/wip ref carries a w<n> name for this card (read from git for-each-ref), so 'its built work stays on its named ref' does not hold. Whether a worktree holds unrefd work is not read: not W2590's .nemik-w2590-wt, the card's own, nor any other. Read the worktree before starting; commit anything found to a refs/wip ref. | 2026-12-15T00:08:00Z: G0 2026-12-14: this tick advances W2590: read .nemik-w2590-wt and refs/wip/w2590 daa00c5e (git rev-parse --show-toplevel printed first), then bazel test //:test_atomize_walls //:test_codon_wall_closure once github-67 frees the slot; sensor: bazel verdict lines; expected: green, atomize_walls imports no codon_closure name; if red I read the log and fix on the named ref. | 2026-12-15T00:08:12Z: 2026-12-14: read .nemik-w2590-wt (toplevel printed): staged tree equals refs/wip/w2590 daa00c5e (git diff --cached --stat against the ref printed nothing), so no unrefd work there. The bazel run still waits on github-67 freeing the slot. | 2026-12-15T00:39:30Z: 2026-12-15: bazel run bo9bluxcg started on refs/wip/w2590 daa00c5e (//:test_atomize_walls //:test_codon_wall_closure //:test_ruff_ratchet //:test_mypy_ratchet), guards clear, github-67 told (msg 6ef9d168). | 2026-12-15T00:43:09Z: 2026-12-15: bazel run bo9bluxcg on daa00c5e, invocation 3bc06b39-8761-4778-bdfc-a999273d765c: test_codon_wall_closure and test_mypy_ratchet PASS; test_atomize_walls FAIL (ModuleNotFoundError codon_walls: BUILD.bazel line 90 shipped codon_closure.py, not codon_walls.py) and test_ruff_ratchet FAIL (tools/atomize_walls.py PLR0914 1 > baseline 0, main had 20 locals). FIXED on refs/wip/w2590 4d436874 (read back): BUILD.bazel ships tools/codon_walls.py, main keeps 16 fewer... see next: BASELINE and baseline_modules() factor out the baseline read, measured, kinds, baseline and root locals are gone. Rerun owed. | 2026-12-15T00:44:17Z: 2026-12-15 CORRECTION of the fix line above (it read 'main keeps 16 fewer'): the fix on refs/wip/w2590 4d436874 is BUILD.bazel shipping tools/codon_walls.py in place of codon_closure.py for test_atomize_walls, and atomize_walls.main losing the root, baseline, measured, parsed and kinds locals (BASELINE constant and baseline_modules() hold the baseline read). RERUN: bazel test //:test_atomize_walls //:test_codon_wall_closure //:test_ruff_ratchet //:test_mypy_ratchet --nocache_test_results on 4d436874: 4 of 4 PASS, invocation 89831c43-19ba-446e-a4f6-23aed1dc388d. Not yet the dry-run output compared (no --apply run of the tool after the edit); the tests pin its structure. | 2026-12-15T00:45:01Z: 2026-12-15: waiting on github's carrier word for refs/wip/w2590 4d436874 (tree unchanged, 4 of 4 green, invocation 89831c43-19ba-446e-a4f6-23aed1dc388d); github-67 said it words carriers after the W2990 review. Ask sent by msg 969ab14a. | 2026-12-15T08:25:33Z: 2026-12-15 HOLD from the host (github-67 cross-session message, answered by my msg 19716701): review order, one reviewer at a time: W2990 held2 and W2995 together first, then W2555, then the carriers W2577, W2575, W2557, W2590, W2597, W2574. Keep this card's ref and tree unchanged until it has a word. A later tick does not touch a held ref. | 2026-12-29T07:07:52Z: 2026-12-29 STILL OWED and put on today's main, 3ac845c2. The merge was clean and a test was red: Facts has had a fourth field since W3200. Run for real, main's tool plans 10 walls and 232 edges, and this one 17 and 270; the old plan lacks 7 real walls, tempfile, urllib.parse and zlib among them.",
       "issued_at": "2026-11-27T13:17:17Z",
       "minted_during": "interrupt",
       "caused_by": "W2085",
-      "last_worked": "2026-12-17T15:33:40Z",
-      "ticks_blocked": 8,
+      "last_worked": "2026-12-29T10:34:08Z",
+      "ticks_blocked": 0,
       "completed": null,
       "manifest": [
         "tools/atomize_walls.py"
@@ -67833,14 +67809,16 @@
       "touches": [
         "file:docs/codon-walls.md!w"
       ],
-      "blocked_on": [],
+      "blocked_on": [
+        "github:W524"
+      ],
       "blocked_kind": "agent",
       "next_bounded_step": "refs/wip/w2759-r2 (ac750f71) stands on refs/wip/w2034-r7 and goes to the host with it",
       "evidence": "2026-12-14T07:44:59Z: 2026-12-14: docs/codon-walls.md gains a section 'When a feature needs a walled module' (split the feature, shell in a baseline module, use a stand-in such as nemik._typing or jsonarena, else a named new row), written in a new worktree off origin/main 66dc89d9 and pinned at refs/wip/w2759-walls-doc = c64db417 (tree 8cdf7116), read back. The section keeps to what the page and the code state: it drops a tuple-except claim the page contradicts. Docs only, no test reads the page. Not gated and no github word. | 2026-12-15T05:28:10Z: 2026-12-15 R701: working mark released to ready: no live stack names this card (standing 17) and nothing is building it. Its work stays on refs/wip/w2759-walls-doc c64db417, next step unchanged: ask github for a word, then stack it with a rider-bearing stack. | 2026-12-15T17:57:37Z: 2026-12-15: review wait. Ask for github: word on refs/wip/w2759-walls-doc c64db417 (tree 8cdf7116, docs/codon-walls.md only, parent main 66dc89d9), then it rides a rider-bearing stack. Direct sends to the host have returned delivery unconfirmed, so the card edge carries the ask. | 2026-12-29T04:18:55Z: 2026-12-29 TRIAGE W3289: still wanted, rewritten for today. The page has the order for an author, and that compiling is not running, with codon-runs.json as the measure; its stale paragraph on the TOML reader and the design page's 'to design' are mended. The old ref c64db417 is superseded.",
       "issued_at": "2026-11-29T20:07:51Z",
       "minted_during": "interrupt",
       "caused_by": "W1978",
-      "last_worked": "2026-12-29T04:18:55Z",
+      "last_worked": "2026-12-29T10:34:02Z",
       "ticks_blocked": 0,
       "manifest": [
         "docs/codon-walls.md"
@@ -72781,17 +72759,19 @@
     {
       "symbol": "W2997",
       "title": "Define a held card for src/nemik, or amend W2574's title, which names held children the code lacks",
-      "status": "ready",
+      "status": "working",
       "enables": [],
       "touches": [],
-      "blocked_on": [],
-      "blocked_kind": null,
-      "next_bounded_step": "Decide with the owner of W2574: define held (a card status or a flag the adapter reads) so stuck() can read it, or amend W2574's title to human and other-repo blocks only; the ref refs/wip/w2574 da2ba30e omits held",
-      "evidence": "2026-12-14T23:59:21Z: 2026-12-14 from R695: W2574's title says held, human and other-repo children; refs/wip/w2574 reads only blockedKind human and a non-local blockedOn, because no NEMIK.Held exists in src/nemik. Owner: nemik session. Due 2026-12-18.",
+      "blocked_on": [
+        "github:W524"
+      ],
+      "blocked_kind": "agent",
+      "next_bounded_step": "It is in refs/review/third-r3, folded into W2574's entry, and lands with it",
+      "evidence": "2026-12-14T23:59:21Z: 2026-12-14 from R695: W2574's title says held, human and other-repo children; refs/wip/w2574 reads only blockedKind human and a non-local blockedOn, because no NEMIK.Held exists in src/nemik. Owner: nemik session. Due 2026-12-18. | 2026-12-29T08:50:00Z: 2026-12-29 DECIDED: no held state is defined. W2574's title and the STUCK line name the two blocks that stuck() reads. 27 of 27 ranking tests pass. | 2026-12-29T09:30:08Z: 2026-12-29 folded into third-r3 on the host's word.",
       "issued_at": "2026-12-14T23:59:16Z",
       "minted_during": "interrupt",
       "caused_by": "nemik:W2574",
-      "last_worked": "2026-12-17T15:33:40Z",
+      "last_worked": "2026-12-29T10:34:20Z",
       "ticks_blocked": 0,
       "due": "20261218",
       "manifest": [
@@ -74296,14 +74276,16 @@
       "touches": [
         "file:src/nemik/editverbs.py"
       ],
-      "blocked_on": [],
+      "blocked_on": [
+        "github:W524"
+      ],
       "blocked_kind": "agent",
       "next_bounded_step": "On the host's word on nemik:W3076 run test_editverbs and the census under bazel on refs/wip/w3075, after adding a near-miss case for the clause split, then submit behind the W3073 entry",
       "evidence": "2026-12-17T10:20:54Z: 2026-12-17 mikemol-codon-probe run over editverbs at 77031364: 'invalid perl operator: (?=' in both modes. tests/test_codon_census.py _build runs 'codon build', so the census does not see it. Whether nemik-stackable is ever run as a Codon program was not checked | 2026-12-17T10:58:12Z: G0 2026-12-17T10:58:11Z: [NO-PACE-STAMP] No gate of nemik, mtools, luthen-observability or skills is in flight and no host session is listed. Actuator: --tick-open, claim inbound asks, then in a scratch worktree off 77031364 replace the lookahead in src/nemik/editverbs.py with a pattern RE2 accepts, commit it to refs/wip/w3075. Sensor: the edit hook, the pinned codon probe on editverbs, and old against new edited_paths output over every next step in the fleet's queues. Expected: probe goes from 2 failing verdicts to 0 or to a different first error, and 0 differences in output. No bazel, no submit | 2026-12-17T11:10:52Z: 2026-12-17 built refs/wip/w3075 = c17c3342 (tree 341423ee, parent 77031364): CLAUSE is now '[;:\\n]|\\.\\s'. Pinned codon probe on editverbs: 0 failing verdicts (2 before). Old and new edited_paths over every string of 336 committed queue files read through git objects at HEAD: 16209144 strings, 308523 with edited paths, 0 differ. Edit hook admitted the edit. No bazel, no gate, test_editverbs not run | 2026-12-17T11:19:51Z: 2026-12-17 correction (cold review nemik:R784): the '336 committed queue files' compare also walked hidden worktree directories under the fleet root, so it is mostly copies of the same queues and the count of distinct queues was not taken. The result of 0 differences stands | 2026-12-29T05:57:28Z: 2026-12-29 TRIAGE W3289: still wanted; rebuilt as e9d232ef on refs/wip/w3075-r2, on top of W2034 and W2759, with a line in the gate's call registry. 132034 texts of 19 queues, 0 differ. No count held this failure: a pattern is made when the module runs, and codon-baseline.json and codon-runs.json only compile.",
       "issued_at": "2026-12-17T10:20:50Z",
       "minted_during": "interrupt",
       "caused_by": "W3073",
-      "last_worked": "2026-12-29T05:57:28Z",
+      "last_worked": "2026-12-29T10:34:17Z",
       "ticks_blocked": 0,
       "manifest": [
         "src/nemik/editverbs.py",
@@ -76255,14 +76237,16 @@
         "file:tools/image_replica_runner.sh!w",
         "file:src/nemik/replica.py!w"
       ],
-      "blocked_on": [],
-      "blocked_kind": null,
-      "next_bounded_step": "MEASURE BEFORE IT LANDS, as a landing would start a build on every push. After after-next-r3 lands: ask the slot on github:W524 for one run of refs/wip/w3168's tools/image_replica.sh on a gated commit of main; send CPU seconds and peak memory. By the host, a build on each push waits for the slot as a gate does, until the slot is a lease that tools read (github:W479), unless the cost is small. So decide then whether post-commit starts it, or a tick does",
-      "evidence": "2026-12-26T08:52:06Z: 2026-12-26: read before fixing: repairing only the environment would restart a 45 minute suite run on this host after every push, for a stage the forge does not build. | 2026-12-29T06:32:05Z: 2026-12-29 BUILT, refs/wip/w3168 cc49ef3c: the runner drops git's local variables (git rev-parse --local-env-vars), the script builds all stages with the forge's choice of the test stage, and nemik-replica says UNRUN for status 2. The tests run both scripts for real with a buildctl that writes its words down; with GIT_WORK_TREE set the script alone still dies, and by the runner it builds. No image was built. It mends the rehearsal and not the pod, which waits on luthen-observability:W4498.",
+      "blocked_on": [
+        "github:W120"
+      ],
+      "blocked_kind": "agent",
+      "next_bounded_step": "refs/wip/w3168-r4 stands in the chain after W3296: the reach list of that stack, then review",
+      "evidence": "2026-12-26T08:52:06Z: 2026-12-26: read before fixing: repairing only the environment would restart a 45 minute suite run on this host after every push, for a stage the forge does not build. | 2026-12-29T06:32:05Z: 2026-12-29 BUILT, refs/wip/w3168 cc49ef3c: the runner drops git's local variables (git rev-parse --local-env-vars), the script builds all stages with the forge's choice of the test stage, and nemik-replica says UNRUN for status 2. The tests run both scripts for real with a buildctl that writes its words down; with GIT_WORK_TREE set the script alone still dies, and by the runner it builds. No image was built. It mends the rehearsal and not the pod, which waits on luthen-observability:W4498. | 2026-12-29T06:58:37Z: 2026-12-29 after-next-r3 has landed; the slot is asked for one measured run of the replica. | 2026-12-29T08:38:38Z: 2026-12-29 the slot word came for one measured run over 9b9647d9; the reach list is paused for it. | 2026-12-29T08:39:44Z: 2026-12-29 MEASURED over 9b9647d9, exit 0, so its image builds: 14.5 s wall, 7.1 CPU s (buildkitd 3.9, steps 3.3), anon 153 MB at most. The base layers were cached; a cold build is not measured, nor is containerd's part, in k3s's cgroup. Asked the host whether the gated build may run on each push without a slot. | 2026-12-29T08:43:20Z: 2026-12-29 RULED by the host: on a push build gated trees alone, without a slot. BUILT, refs/wip/w3168-r2, status 3 for a tree that the gate did not judge. The bounds that the ruling asked, on the client, would hold nothing: the build runs in buildkitd.service and buildkit.slice, whose memory has no limit. Asked the host whether it may land before that; the measuring is W3302. | 2026-12-29T08:45:52Z: 2026-12-29 RULED: it may land with the push trigger off until buildkit.slice has a memory limit. BUILT, refs/wip/w3168-r3 6b312eba: no flag, the replica reads MemoryMax from systemd at each push, status 4 without one. Tried on this host: not built, MemoryMax infinity. 29 of 29 tests pass. | 2026-12-29T08:47:38Z: 2026-12-29 refs/wip/w3168-r4 4179c546, by the host's word: a limit counts only below the host's MemTotal, read at the push. The tests hold a petabyte, a number that the shell cannot compare, and MemTotal itself.",
       "issued_at": "2026-12-26T08:08:48Z",
       "minted_during": "interrupt",
       "caused_by": "nemik:W2954",
-      "last_worked": "2026-12-29T06:32:05Z",
+      "last_worked": "2026-12-29T08:47:38Z",
       "ticks_blocked": 0,
       "completed": null
     },
@@ -77094,31 +77078,6 @@
         "tests/test_goal_page.py"
       ],
       "size_class": "medium"
-    },
-    {
-      "symbol": "W3208",
-      "title": "nemik drops tempfile where a module of the Codon census reaches it: shims.work_cli finds the temp directory itself and rank makes its file as nemik.spawn does, a wall of up to 22 pairs",
-      "status": "ready",
-      "enables": [],
-      "touches": [],
-      "blocked_on": [],
-      "blocked_kind": null,
-      "next_bounded_step": "Give nemik a scratch directory of its own under nemik.cachestore's user directory, made by nemik.spawn when it is first used and not by work_cli.env, as tests reach env where the home directory cannot be written; then rank's file goes there too, and codon-walls.json falls",
-      "evidence": "2026-12-26T20:11:17Z: 2026-12-26: a copy of tempfile.gettempdir was refused by the lint (hardcoded-temp-file), rightly; the fall for the W3206 stack is W3209 instead.",
-      "issued_at": "2026-12-26T19:41:59Z",
-      "minted_during": "interrupt",
-      "caused_by": "W2126",
-      "last_worked": "2026-12-26T20:11:17Z",
-      "ticks_blocked": 0,
-      "manifest": [
-        "src/nemik/spawn.py",
-        "src/nemik/shims/work_cli.py",
-        "src/nemik/rank.py",
-        "codon-walls.json",
-        "tests/test_work_cli.py",
-        "tests/test_rank_apply.py"
-      ],
-      "size_class": "small"
     },
     {
       "symbol": "W3209",
@@ -78513,11 +78472,11 @@
       "blocked_on": [],
       "blocked_kind": null,
       "next_bounded_step": "Design: tools/reach.py OLD NEW runs each test that affected_tests names on a clean tree at NEW and writes a record: the two trees, each name with passed N, FAILED or GATE ONLY and why. The refusal stands where a stack goes in: ask mtools whether --check-guards can read such a record by the freeze tree, and refuse when it is absent, for another tree, or holds a FAILED. Until then the host asks for the record. Scratch form: reach.py of the job, which ran for r2 of W2083. A GATE ONLY row must name what it lacks",
-      "evidence": "2026-12-29T06:21:08Z: 2026-12-29 TO TAKE IN: the call programs. The list names test files, and //:codon_runs_<module> has none: run 1 of after-next-r1 was red on one. tmp script call_programs.py TREE CODON --since REF compiles them for the changed modules in seconds, and showed that red outside bazel.",
+      "evidence": "2026-12-29T06:21:08Z: 2026-12-29 TO TAKE IN: the call programs. The list names test files, and //:codon_runs_<module> has none: run 1 of after-next-r1 was red on one. tmp script call_programs.py TREE CODON --since REF compiles them for the changed modules in seconds, and showed that red outside bazel. | 2026-12-29T09:15:15Z: 2026-12-29 ESCAPE 25, by the host after mtools' F4: the repo's cheap pre-suite check is run on the tip before the slot is asked, and quoted. Read from .githooks/pre-commit and tools/gate_staged.sh, ten steps need no bazel, and a session's script runs them: wheels, working card, named inputs, the three registries, collection without bazel's environment, the whole-tree ratchet, rebaselines, codon-runs, the shell checker, stray files. It held on third-r2. The tool of this card runs them with the reach list and the call programs, and names what it did not run.",
       "issued_at": "2026-12-28T14:28:09Z",
       "minted_during": "interrupt",
       "caused_by": "github:W520",
-      "last_worked": "2026-12-29T06:21:08Z",
+      "last_worked": "2026-12-29T09:15:15Z",
       "ticks_blocked": 0
     },
     {
@@ -78681,23 +78640,21 @@
     {
       "symbol": "W3286",
       "title": "test_cache_user compares a survey of the host's fleet with one of a copy, and so depends on luthen's live pace file in the home directory",
-      "status": "working",
+      "status": "done",
       "enables": [],
       "touches": [
         "file:tests/test_cache_user.py!w"
       ],
-      "blocked_on": [
-        "github:W120"
-      ],
-      "blocked_kind": "agent",
-      "next_bounded_step": "refs/wip/after-next-r1 (f03d83d8) holds it on top of W1957 and W1972. The reach list runs; then refs/review and the host, after next-r1 lands",
-      "evidence": "2026-12-29T02:40:45Z: 2026-12-29 CORRECTION of the card's first plan: a pace file at the fixture's root would not be read, as check's path is always luthen's export tree. So each of the two tests points EXPORT_TREE at its own file. Worse than carded: ONE unknown row in luthen's live file turns the old test_cache_user red too (shown), and none does now. With no home both tests pass. | 2026-12-29T04:15:13Z: 2026-12-29 in review: refs/review/after-next-r1, commit 55ffffaa; see W1957. | 2026-12-29T04:16:25Z: 2026-12-29 passed with W1957; in .nemik-stacks/after-next.json.",
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-12-29T02:40:45Z: 2026-12-29 CORRECTION of the card's first plan: a pace file at the fixture's root would not be read, as check's path is always luthen's export tree. So each of the two tests points EXPORT_TREE at its own file. Worse than carded: ONE unknown row in luthen's live file turns the old test_cache_user red too (shown), and none does now. With no home both tests pass. | 2026-12-29T04:15:13Z: 2026-12-29 in review: refs/review/after-next-r1, commit 55ffffaa; see W1957. | 2026-12-29T04:16:25Z: 2026-12-29 passed with W1957; in .nemik-stacks/after-next.json. | 2026-12-29T06:57:08Z: 2026-12-29: landed 2f5674e on origin/main, gate 780/780, invocation d53a86b8-78bc-422e-b9c3-09a62ae8597c",
       "issued_at": "2026-12-29T01:33:14Z",
       "minted_during": "interrupt",
       "caused_by": "W3225",
-      "last_worked": "2026-12-29T04:16:25Z",
+      "last_worked": "2026-12-29T06:57:08Z",
       "ticks_blocked": 0,
-      "completed": null
+      "completed": "20261229T065708Z"
     },
     {
       "symbol": "W3287",
@@ -78749,11 +78706,11 @@
       "blocked_on": [],
       "blocked_kind": null,
       "next_bounded_step": "LEFT to judge, by whether the thing is still wanted. Merge clean on main: W2279 W2590 W2574 W2594 W2632 W2976 W2600 W2229 W2196 W2219 W2896 W2889 W3075 W2994 W2918. With conflicts: W2597 W2599 and W2615, W2367, W2619, W2875. W3075 is three lines and still needed, so it goes with the W2034 batch. W2484 is a design that needs the host's yes or no: slots by pressure, where it gives them by hand now. Then the live list to the host",
-      "evidence": "2026-12-29T03:03:04Z: 2026-12-29 W3073 (refs/wip/w3073 3283c6d4) is NOT WANTED: it took 11 walls away from its base of 613, and main, at 283, has none of the 11. W3076 asked for its review with others: W2196, W2219, W2889, W2896 and W2875 are still to be judged. The 21 cards that waited for no verdict are off github:W120. | 2026-12-29T04:19:08Z: 2026-12-29 SECOND PASS, by merge-tree and by the names each ref adds. NOT OWED ANY MORE: W3073, W2177, W2804, W3086, W3053, W2204, each on main by another commit. REWRITTEN: W2759, refs/wip/w2759-r2.",
+      "evidence": "2026-12-29T03:03:04Z: 2026-12-29 W3073 (refs/wip/w3073 3283c6d4) is NOT WANTED: it took 11 walls away from its base of 613, and main, at 283, has none of the 11. W3076 asked for its review with others: W2196, W2219, W2889, W2896 and W2875 are still to be judged. The 21 cards that waited for no verdict are off github:W120. | 2026-12-29T04:19:08Z: 2026-12-29 SECOND PASS, by merge-tree and by the names each ref adds. NOT OWED ANY MORE: W3073, W2177, W2804, W3086, W3053, W2204, each on main by another commit. REWRITTEN: W2759, refs/wip/w2759-r2. | 2026-12-29T07:07:57Z: 2026-12-29 SIX MORE JUDGED: W2279, W2574, W2590, W2594, W2600 and W2632 are all still owed, and all merge clean on 9b9647d9. W2574 and W2590 are replanted in refs/wip/fourth-r3, each with one mend. A clean merge is no proof: one of two was red. W2279's letters hold card numbers and dates alone, so they may be published. W2594, W2600 and W2632 are next to replant and test.",
       "issued_at": "2026-12-29T02:55:19Z",
       "minted_during": "interrupt",
       "caused_by": "github:W120",
-      "last_worked": "2026-12-29T04:19:08Z",
+      "last_worked": "2026-12-29T07:07:57Z",
       "ticks_blocked": 0,
       "completed": null
     },
@@ -78879,7 +78836,7 @@
     {
       "symbol": "W3296",
       "title": "rewakeage.instant, which reads a stamp with an offset or a fraction, moves into nemik.clock, so that the package has one reader of an instant",
-      "status": "ready",
+      "status": "working",
       "enables": [],
       "touches": [
         "file:src/nemik/clock.py!w",
@@ -78887,13 +78844,158 @@
       ],
       "blocked_on": [],
       "blocked_kind": null,
-      "next_bounded_step": "The host's wish of 2026-12-29, with the next change of nemik.clock and not alone: clock's cone is wide, and each dependent runs again. epoch_seconds stays the strict one for UTC; the new one is named for what it takes",
-      "evidence": "",
+      "next_bounded_step": "In the chain after third-r2; W3299 is built on it, and the two go to review together",
+      "evidence": "2026-12-29T08:20:46Z: 2026-12-29 BUILT, refs/wip/w3296 c7c0743e on third-r2: instant stands in nemik.clock, equal to datetime over 5 offsets by 4 fractions, 7 refusals named, and both calls agree under both runtimes. climate and verify each keep a reader of their own made of datetime: they are the next to take it.",
       "issued_at": "2026-12-29T06:23:38Z",
       "minted_during": "interrupt",
       "caused_by": "W1957",
-      "last_worked": null,
-      "ticks_blocked": 0
+      "last_worked": "2026-12-29T08:20:46Z",
+      "ticks_blocked": 0,
+      "completed": null
+    },
+    {
+      "symbol": "W3297",
+      "title": "Codon wall tempfile: the shims, rank and calendars take their scratch directory from nemik.spawn, and 20 of 21 rows fall",
+      "status": "blocked",
+      "enables": [],
+      "touches": [
+        "file:src/nemik/spawn.py!w",
+        "file:src/nemik/shims/work_cli.py!w",
+        "file:src/nemik/rank.py!w",
+        "file:src/nemik/calendars.py!w",
+        "file:codon-walls.json!w"
+      ],
+      "blocked_on": [
+        "W3298"
+      ],
+      "blocked_kind": "agent",
+      "next_bounded_step": "refs/wip/next-r2 (77cf88f4), the top of W3296, W3168, W2222: after third-r3's reach list, this stack's own, then review",
+      "evidence": "2026-12-29T08:06:50Z: 2026-12-29 PROBED: the rule of tempfile.gettempdir runs alike under both runtimes. STOPPED at ruff's hardcoded-temp-file (S108): the default places must be named, and ruff-house.toml records the ruling of 2026-11-10 for spawn.py, that S108 was fixed and not ignored. So it is the host's choice: an S108 entry for spawn.py, whose directories are new and of mode 0700, or a root that is not the system's, the user's cache directory. | 2026-12-29T08:11:54Z: 2026-12-29 ASKED the host to choose between an S108 entry for spawn.py and the user's cache directory. | 2026-12-29T08:14:29Z: 2026-12-29 RULED by the host, option C: TMPDIR, else XDG_RUNTIME_DIR, else refuse; no exemption. MEASURED: three places make scratch, not 21; the largest writes are 129 bytes (in-gate), 136165 (rank rows) and 564691 (the largest writer listing), on a 12871 MB tmpfs. The calendar exports are not measured, being the operator's own data; one file stands at a time. FOUND by reading: the builder container has /tmp mounted and declares neither variable, and its survey calls in_gate, so an eager refusal would break the service. | 2026-12-29T08:15:22Z: 2026-12-29 PLAN ACCEPTED by the host. FOR ITS REVIEW, the pass form must say that TMPDIR is harmless to the image of 2026-11-20, which the pod still runs until luthen-observability:W4498, and who applies the deployment manifest and when. | 2026-12-29T08:49:27Z: 2026-12-29 W3208 is dropped into this card: tests reach work_cli.env where the home directory cannot be written, so nothing is made or refused there, only when a tool starts. tests/test_work_cli.py and tests/test_rank_apply.py hold the callers. | 2026-12-29T09:40:34Z: 2026-12-29 BUILT, 77cf88f4: codon-walls.json 248 to 226, and two modules carry no wall at all. FOR THE REVIEW: TMPDIR=/tmp is harmless to the image of 2026-11-20, as tempfile reads the variable and took /tmp before. deploy/ is applied by luthen's Flux Kustomization (path ./deploy, targetNamespace nemik), so the env comes with the landing's push, with whatever image runs. The bazel launcher sets TMPDIR itself. 172 tests near it pass. | 2026-12-29T10:32:50Z: 2026-12-29 it stands on third-r3, so it waits for that landing.",
+      "issued_at": "2026-12-29T08:05:21Z",
+      "minted_during": "interrupt",
+      "caused_by": "nemik:W2590",
+      "last_worked": "2026-12-29T10:32:50Z",
+      "ticks_blocked": 0,
+      "completed": null
+    },
+    {
+      "symbol": "W3298",
+      "title": "Codon wall importlib.metadata: nemik.adapter finds its install record along sys.path itself, and 24 rows of codon-walls.json fall",
+      "status": "working",
+      "enables": [],
+      "touches": [
+        "file:src/nemik/adapter.py!w",
+        "file:tests/test_editable.py!w",
+        "file:codon-walls.json!w"
+      ],
+      "blocked_on": [
+        "github:W524"
+      ],
+      "blocked_kind": "agent",
+      "next_bounded_step": "refs/review/third-r2 7efa1f6e: the reach list runs; at its end ask the host's review, then wait on github:W120",
+      "evidence": "2026-12-29T08:11:47Z: 2026-12-29 BUILT: codon-walls.json 272 to 248. Each answer is held to importlib.metadata's own over real dist-info directories and over this install; the mutant that turns the search order round dies by assertion. It was built as third-r1 lowered no owed ratchet and --check-guards refused it; third-r2 is not refused. | 2026-12-29T09:26:10Z: 2026-12-29 REVIEW ASKED for refs/review/third-r2 7efa1f6e with W2759, W2082, W2590, W2574, W2034 and W3075: reach list 648 passed, 0 failed, 14 gate only; cheap phase held; guards refuse nothing. | 2026-12-29T09:30:25Z: 2026-12-29 REVISE by the host: direct_url's empty text said two things. Done in refs/review/third-r3 df132c5c: editable_install answers True or False alone, two mutants on the no-record case die by assertion, and W2997 is folded in. The delta reaches 360 test files, and they run; the review ask is whole with their last line. | 2026-12-29T10:26:42Z: 2026-12-29 PASSED by the host on third-r3 df132c5c; its reach list ended with 349 passed, 0 failed, 11 gate only. The slot is asked, after mtools' gate. | 2026-12-29T10:33:59Z: 2026-12-29 the slot word came: run 1 on df132c5c, then the submit. The cheap phase held again right before.",
+      "issued_at": "2026-12-29T08:07:53Z",
+      "minted_during": "interrupt",
+      "caused_by": "nemik:W2991",
+      "last_worked": "2026-12-29T10:33:59Z",
+      "ticks_blocked": 0,
+      "completed": null
+    },
+    {
+      "symbol": "W3299",
+      "title": "nemik.history: a snapshot carries epoch seconds and no datetime: _when, stamp_snapshots, snapshots, time_in_state, weekly and churn, with serve's use of them",
+      "status": "working",
+      "enables": [
+        "W1827"
+      ],
+      "touches": [
+        "file:src/nemik/history.py!w",
+        "file:src/nemik/serve.py!w"
+      ],
+      "blocked_on": [],
+      "blocked_kind": "agent",
+      "next_bounded_step": "A snapshot is (epoch seconds, local date, queue): the date is the first ten letters of git's %cI, which has the author's zone, and _by_week takes clock.iso_week of it. Then time_in_state, _scan, weekly and churn subtract numbers; serve.history_doc and the tests of test_history, test_history_stamps, test_churn and test_operator_rate follow. toil can take iso_week too",
+      "evidence": "2026-12-29T10:30:21Z: 2026-12-29 FOUND before any edit of history: weekly groups by the commit's own zone, so a snapshot of epoch seconds alone would move 42 of nemik's 1452 commits to another week, 31 of aeternum's 165, 112 of luthen's 2128. The date is kept beside the seconds, and no row changes. BUILT: clock.iso_week, equal to datetime's on 11748 days, alike under both runtimes.",
+      "issued_at": "2026-12-29T08:15:27Z",
+      "minted_during": "interrupt",
+      "caused_by": "W1827",
+      "last_worked": "2026-12-29T10:30:21Z",
+      "ticks_blocked": 0,
+      "completed": null
+    },
+    {
+      "symbol": "W3300",
+      "title": "nemik.history: windows and series (window_start, _stamp, burn and cause counts, sweep, replay) take epoch seconds",
+      "status": "blocked",
+      "enables": [
+        "W1827"
+      ],
+      "touches": [
+        "file:src/nemik/history.py!w"
+      ],
+      "blocked_on": [
+        "W3299"
+      ],
+      "blocked_kind": "agent",
+      "next_bounded_step": "window_start, _stamp, stamp_counts, burn_counts, cause_counts, sweep_text and replay_text on epoch seconds, written back by clock.iso_of",
+      "evidence": "",
+      "issued_at": "2026-12-29T08:15:27Z",
+      "minted_during": "interrupt",
+      "caused_by": "W1827",
+      "last_worked": "2026-12-29T08:19:34Z",
+      "ticks_blocked": 0,
+      "completed": null
+    },
+    {
+      "symbol": "W3301",
+      "title": "nemik.history: every reading of the present comes from nemik.clock, and the import of datetime goes",
+      "status": "blocked",
+      "enables": [
+        "W1827"
+      ],
+      "touches": [
+        "file:src/nemik/history.py!w",
+        "file:codon-walls.json!w"
+      ],
+      "blocked_on": [
+        "W3300"
+      ],
+      "blocked_kind": "agent",
+      "next_bounded_step": "The now() readings go to nemik.clock, resolve's fromisoformat too, and the import goes: 3 rows of codon-walls.json fall, history, forecast and stackable_cli",
+      "evidence": "",
+      "issued_at": "2026-12-29T08:15:27Z",
+      "minted_during": "interrupt",
+      "caused_by": "W1827",
+      "last_worked": "2026-12-29T08:19:39Z",
+      "ticks_blocked": 0,
+      "completed": null
+    },
+    {
+      "symbol": "W3302",
+      "title": "The image replica sends its CPU seconds and peak memory as a series with a freshness alert, and a cold build has a bound that holds buildkitd",
+      "status": "ready",
+      "enables": [],
+      "touches": [
+        "file:tools/image_replica_runner.sh!w"
+      ],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "After W3168 in the chain. tools/replica_cost.py starts the replica as its child, passes its output and exit status on, reads cpu.stat of buildkitd.service and buildkit.slice before and after, samples their anon memory each half second, and sends by mikemol.otlp to vmsingle-http as nemik.waitemit does. A failed send warns and never changes the status. The runner calls it in place of the replica",
+      "evidence": "2026-12-29T08:45:56Z: 2026-12-29 the host: this goes ahead now, and the memory bound of buildkit.slice is passed to luthen. So this card is the series and its freshness alert alone. | 2026-12-29T08:47:54Z: 2026-12-29 DESIGN: nemik_replica_cpu_seconds and nemik_replica_peak_anon_bytes by cgroup, nemik_replica_wall_seconds, and nemik_replica_status on EVERY push, the unrun ones too. Pushes build nothing until buildkit.slice has a limit, so a series of real builds alone would be stale from its first day; the freshness alert reads the status series against the newest landing. The sums hold whatever else buildkit runs meanwhile, which the series must say.",
+      "issued_at": "2026-12-29T08:42:28Z",
+      "minted_during": "interrupt",
+      "caused_by": "nemik:W3168",
+      "last_worked": "2026-12-29T08:47:54Z",
+      "ticks_blocked": 0,
+      "completed": null,
+      "manifest": [
+        "tools/replica_cost.py",
+        "tools/image_replica_runner.sh",
+        "tests/test_replica_cost.py",
+        "BUILD.bazel",
+        "bazel/nemik_tests.bzl"
+      ],
+      "size_class": "medium"
     }
   ],
   "residue": [
@@ -79582,6 +79684,20 @@
       "dropped_at": "2026-12-29T03:03:19Z",
       "reason": "It asked the host to review refs/wip/w3073 3283c6d4. Main has none of the 11 walls that ref takes away, so there is nothing to review. The refs it carried besides (W2196, W2219, W2889, W2896, W2875) are judged on W3289",
       "recoverable": true
+    },
+    {
+      "symbol": "W2213",
+      "title": "Tag fixes to the rank or round check gate-repair, and warn when one is not tagged",
+      "dropped_at": "2026-12-29T08:49:03Z",
+      "reason": "Superseded by the rule of W2355 and W2356 (36e9b2b4, 2026-12-27), later than this card's ruling of 2026-11-16. Part 1, the document, landed there. Part 2, a warning on any open card that touches the rank or round files without the tag, would contradict it: the tag is for a gate that is red or blocked now, a repair of gate machinery with none red is ordinary work, and a false tag is a defect. Measured 2026-12-29: it would warn on 46 open cards, and none of them qualifies.",
+      "recoverable": true
+    },
+    {
+      "symbol": "W3208",
+      "title": "nemik drops tempfile where a module of the Codon census reaches it: shims.work_cli finds the temp directory itself and rank makes its file as nemik.spawn does, a wall of up to 22 pairs",
+      "dropped_at": "2026-12-29T08:49:24Z",
+      "reason": "The same work as W3297, which holds the host's ruling of 2026-12-29 (TMPDIR, else XDG_RUNTIME_DIR, else refuse) and the measured sizes. Its own finding is carried there: the directory is made when it is first used and not by work_cli.env.",
+      "recoverable": true
     }
   ],
   "job_id": "43433c0e",
@@ -79657,58 +79773,112 @@
       "expires_at": "2026-12-29T01:04:52Z"
     },
     {
-      "tag": "file:codon-runs.json!w",
+      "tag": "file:src/nemik/clock.py!w",
       "holder": "(unlocked)",
-      "waypoint": "W2034",
-      "base_sha": "8314fca377bf1b86374f8f9ca9da525e5552452a",
-      "taken_at": "2026-12-29T03:39:42Z",
-      "renewed_at": "2026-12-29T03:39:42Z",
-      "expires_at": "2026-12-29T04:09:42Z"
+      "waypoint": "W3296",
+      "base_sha": "9b9647d91425147086600f911a3bac7a2bdc9d92",
+      "taken_at": "2026-12-29T08:20:46Z",
+      "renewed_at": "2026-12-29T08:20:46Z",
+      "expires_at": "2026-12-29T08:50:46Z"
     },
     {
-      "tag": "file:tests/test_cache_user.py!w",
+      "tag": "file:src/nemik/rewakeage.py!w",
       "holder": "(unlocked)",
-      "waypoint": "W3286",
-      "base_sha": "8314fca377bf1b86374f8f9ca9da525e5552452a",
-      "taken_at": "2026-12-29T04:16:25Z",
-      "renewed_at": "2026-12-29T04:16:25Z",
-      "expires_at": "2026-12-29T04:46:25Z"
-    },
-    {
-      "tag": "file:docs/codon-walls.md!w",
-      "holder": "(unlocked)",
-      "waypoint": "W2759",
-      "base_sha": "8314fca377bf1b86374f8f9ca9da525e5552452a",
-      "taken_at": "2026-12-29T04:18:55Z",
-      "renewed_at": "2026-12-29T04:18:55Z",
-      "expires_at": "2026-12-29T04:48:55Z"
+      "waypoint": "W3296",
+      "base_sha": "9b9647d91425147086600f911a3bac7a2bdc9d92",
+      "taken_at": "2026-12-29T08:20:46Z",
+      "renewed_at": "2026-12-29T08:20:46Z",
+      "expires_at": "2026-12-29T08:50:46Z"
     },
     {
       "tag": "file:tools/image_replica.sh!w",
       "holder": "(unlocked)",
       "waypoint": "W3168",
-      "base_sha": "8314fca377bf1b86374f8f9ca9da525e5552452a",
-      "taken_at": "2026-12-29T06:32:05Z",
-      "renewed_at": "2026-12-29T06:32:05Z",
-      "expires_at": "2026-12-29T07:02:05Z"
+      "base_sha": "9b9647d91425147086600f911a3bac7a2bdc9d92",
+      "taken_at": "2026-12-29T08:45:52Z",
+      "renewed_at": "2026-12-29T08:45:52Z",
+      "expires_at": "2026-12-29T09:15:52Z"
     },
     {
       "tag": "file:tools/image_replica_runner.sh!w",
       "holder": "(unlocked)",
       "waypoint": "W3168",
-      "base_sha": "8314fca377bf1b86374f8f9ca9da525e5552452a",
-      "taken_at": "2026-12-29T06:32:05Z",
-      "renewed_at": "2026-12-29T06:32:05Z",
-      "expires_at": "2026-12-29T07:02:05Z"
+      "base_sha": "9b9647d91425147086600f911a3bac7a2bdc9d92",
+      "taken_at": "2026-12-29T08:45:52Z",
+      "renewed_at": "2026-12-29T08:45:52Z",
+      "expires_at": "2026-12-29T09:15:52Z"
     },
     {
       "tag": "file:src/nemik/replica.py!w",
       "holder": "(unlocked)",
       "waypoint": "W3168",
-      "base_sha": "8314fca377bf1b86374f8f9ca9da525e5552452a",
-      "taken_at": "2026-12-29T06:32:05Z",
-      "renewed_at": "2026-12-29T06:32:05Z",
-      "expires_at": "2026-12-29T07:02:05Z"
+      "base_sha": "9b9647d91425147086600f911a3bac7a2bdc9d92",
+      "taken_at": "2026-12-29T08:45:52Z",
+      "renewed_at": "2026-12-29T08:45:52Z",
+      "expires_at": "2026-12-29T09:15:52Z"
+    },
+    {
+      "tag": "file:src/nemik/history.py!w",
+      "holder": "(unlocked)",
+      "waypoint": "W3299",
+      "base_sha": "9b9647d91425147086600f911a3bac7a2bdc9d92",
+      "taken_at": "2026-12-29T10:27:15Z",
+      "renewed_at": "2026-12-29T10:27:15Z",
+      "expires_at": "2026-12-29T10:57:15Z"
+    },
+    {
+      "tag": "file:src/nemik/serve.py!w",
+      "holder": "(unlocked)",
+      "waypoint": "W3299",
+      "base_sha": "9b9647d91425147086600f911a3bac7a2bdc9d92",
+      "taken_at": "2026-12-29T10:27:15Z",
+      "renewed_at": "2026-12-29T10:27:15Z",
+      "expires_at": "2026-12-29T10:57:15Z"
+    },
+    {
+      "tag": "file:src/nemik/adapter.py!w",
+      "holder": "(unlocked)",
+      "waypoint": "W3298",
+      "base_sha": "9b9647d91425147086600f911a3bac7a2bdc9d92",
+      "taken_at": "2026-12-29T10:33:59Z",
+      "renewed_at": "2026-12-29T10:33:59Z",
+      "expires_at": "2026-12-29T11:03:59Z"
+    },
+    {
+      "tag": "file:tests/test_editable.py!w",
+      "holder": "(unlocked)",
+      "waypoint": "W3298",
+      "base_sha": "9b9647d91425147086600f911a3bac7a2bdc9d92",
+      "taken_at": "2026-12-29T10:33:59Z",
+      "renewed_at": "2026-12-29T10:33:59Z",
+      "expires_at": "2026-12-29T11:03:59Z"
+    },
+    {
+      "tag": "file:codon-walls.json!w",
+      "holder": "(unlocked)",
+      "waypoint": "W3298",
+      "base_sha": "9b9647d91425147086600f911a3bac7a2bdc9d92",
+      "taken_at": "2026-12-29T10:33:59Z",
+      "renewed_at": "2026-12-29T10:33:59Z",
+      "expires_at": "2026-12-29T11:03:59Z"
+    },
+    {
+      "tag": "file:docs/codon-walls.md!w",
+      "holder": "(unlocked)",
+      "waypoint": "W2759",
+      "base_sha": "9b9647d91425147086600f911a3bac7a2bdc9d92",
+      "taken_at": "2026-12-29T10:34:02Z",
+      "renewed_at": "2026-12-29T10:34:02Z",
+      "expires_at": "2026-12-29T11:04:02Z"
+    },
+    {
+      "tag": "file:codon-runs.json!w",
+      "holder": "(unlocked)",
+      "waypoint": "W2034",
+      "base_sha": "9b9647d91425147086600f911a3bac7a2bdc9d92",
+      "taken_at": "2026-12-29T10:34:14Z",
+      "renewed_at": "2026-12-29T10:34:14Z",
+      "expires_at": "2026-12-29T11:04:14Z"
     }
   ],
   "advice": [

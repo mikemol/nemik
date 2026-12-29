@@ -16,8 +16,9 @@ VERB = re.compile(
     r"fix|split|rename|mint|emit|declare|teach|wire|swap|drop|raise|lower)\w*\b",
     re.IGNORECASE,
 )
-# a period inside a file name does not end a clause, one followed by space does
-CLAUSE = re.compile(r"[;:\n]|\.(?=\s)")
+# a period inside a file name does not end a clause, one followed by space does; the space goes with
+# it and is not looked ahead at, as Codon's RE2 has no lookahead (nemik:W3075)
+CLAUSE = re.compile(r"[;:\n]|\.\s")
 REACH = 80  # characters before a path in which an editing verb counts
 
 

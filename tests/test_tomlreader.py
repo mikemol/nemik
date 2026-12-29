@@ -3,7 +3,10 @@
 """nemik:W2872: tomlreader.loads equals tomllib.loads on four packaged files and a table of cases.
 
 It refuses the INVALID documents below; it does not yet refuse a table redefinition after an inline
-table or dotted key, control characters in strings, or `0x_1`, which tomllib refuses.
+table or dotted key, or control characters in strings, which tomllib refuses.
+
+nemik:W2034: `read` is the form that runs under the pinned Codon, which fixtures/apischema/
+codon-calls.txt holds by calling it there. `loads` is made from it, so the table holds both.
 """
 
 import tomllib
@@ -11,6 +14,7 @@ import tomllib
 import pytest
 
 from nemik import packaged, tomlreader
+from nemik.tomlreader import EntryError, read
 
 PACKAGED = ["bands.toml", "connectors.toml", "rank-weights.toml", "workflows.toml"]
 TRIPLE = '"' * 3
@@ -52,6 +56,27 @@ INVALID = [
     "= 1\n",
     "a = .5\n",
     "a = 5.\n",
+    # an underscore stands between two digits, a base's digits are its own, a sign stands once
+    "a = 0x_1\n",
+    "a = 1_.5\n",
+    "a = 1_e5\n",
+    "a = _1\n",
+    "a = 1_\n",
+    "a = 0b2\n",
+    "a = 0x-1\n",
+    "a = +-1\n",
+    "a = +-inf\n",
+    "a = 1e\n",
+    "a = 1.e5\n",
+    # an escape has all of its digits, and names a character
+    'a = "\\u12"\n',
+    'a = "\\uD800"\n',
+    'a = "\\U00110000"\n',
+    'a = "\\u+123"\n',
+    # a header or a dotted key under something that is no table
+    "a = 1\n[a.b]\n",
+    "a = 1\na.b = 2\n",
+    "a = 1\n[[a]]\n",
 ]
 
 
@@ -100,6 +125,30 @@ def test_an_invalid_document_is_refused_by_both(text: str) -> None:
     assert _reference_refuses(text)
     with pytest.raises(tomlreader.TomlError):
         tomlreader.loads(text)
+
+
+def test_a_document_gives_its_values_by_kind() -> None:
+    """Keys keep the document's order, an integer reads as a float too, an array gives its items."""
+    doc = read('b = 1\n[a]\nlist = [1.5, "x", true]\n')
+    table = doc.child(doc.root, "a")
+    share, name, on = doc.items(doc.child(table, "list"))
+    assert doc.keys(doc.root) == ["b", "a"]
+    assert (doc.has(table, "list"), doc.has(table, "b")) == (True, False)
+    assert doc.whole(doc.child(doc.root, "b")) == 1
+    assert doc.real(doc.child(doc.root, "b")) == pytest.approx(1.0)
+    assert doc.real(share) == pytest.approx(1.5)
+    assert (doc.text(name), doc.flag(on)) == ("x", True)
+
+
+def test_an_entry_that_is_absent_or_of_another_kind_is_an_error_and_no_number() -> None:
+    """Neither is answered by a value that a caller can go on with, such as -1 or an empty text."""
+    doc = read('a = "3"\n')
+    with pytest.raises(EntryError, match="asked for b, and there is no such key"):
+        doc.child(doc.root, "b")
+    with pytest.raises(EntryError, match="asked for int, and there is str"):
+        doc.whole(doc.child(doc.root, "a"))
+    with pytest.raises(EntryError, match="asked for table, and there is str"):
+        doc.keys(doc.child(doc.root, "a"))
 
 
 def test_a_date_is_refused_with_a_named_error() -> None:
