@@ -89,9 +89,16 @@ def test_an_edit_between_two_runs_shows_in_the_second(
 
     After nemik's queue is replaced between two runs, the warm second run reports exactly what a
     cold full run of an identical copy of the edited tree reports, and differs from the first run.
+
+    nemik:W3286: only the fleet root is warned of a pace that cannot be judged, and the copy is no
+    fleet root. So the pace file is the test's, with no row, and not luthen's live one.
     """
     fleet = tmp_path / "fleet"
     shutil.copytree(FLEET, fleet)
+    pace = '{"as_of": "2026-10-24T19:00:00Z", "window": "10", "rows": [\n]}\n'
+    (tmp_path / "ratchet-pace.json").write_text(pace, encoding="utf-8")
+    for reader in ("check", "pacecli"):
+        monkeypatch.setattr(f"nemik.{reader}.EXPORT_TREE", tmp_path)
     monkeypatch.setenv("NEMIK_ROOT", str(fleet))
     monkeypatch.setenv("NEMIK_CACHE_DIR", str(tmp_path / "cache"))
     cachestore.RESTORED[0] = False

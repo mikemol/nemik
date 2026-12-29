@@ -76,9 +76,18 @@ def _edit(fleet: Path, row: tuple[int, int, int, int]) -> str:
 def test_a_warm_survey_equals_a_cold_one_after_each_edit(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
-    """Five edits in a row: the warm result must match a cold twin every time."""
+    """Five edits in a row: the warm result must match a cold twin every time.
+
+    nemik:W3286: only the fleet root is warned of a pace that cannot be judged, and its twin is no
+    fleet root. So the pace file is the test's, with no row: luthen's live one, if it was missing
+    or held one unknown row, made the two differ.
+    """
     fleet = tmp_path / "fleet"
     shutil.copytree(FLEET, fleet)
+    pace = '{"as_of": "2026-10-24T19:00:00Z", "window": "10", "rows": [\n]}\n'
+    (tmp_path / "ratchet-pace.json").write_text(pace, encoding="utf-8")
+    for reader in ("check", "pacecli"):
+        monkeypatch.setattr(f"nemik.{reader}.EXPORT_TREE", tmp_path)
     monkeypatch.setenv("NEMIK_ROOT", str(fleet))
     monkeypatch.setenv("NEMIK_CACHE_DIR", str(tmp_path / "cache"))
     cachestore.RESTORED[0] = False
