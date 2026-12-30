@@ -38,8 +38,9 @@ NARROWER = (
     "2026-12-13T15:00",
     "20261213T150000Z",
     "2026-12-13 15:00:00",
-    "2026-12-13T15:00:00.Z",
 )
+# a dot with no digit: CPython 3.14.4 reads it and 3.14.7 does not, so only our answer is held
+DOT_ALONE = "2026-12-13T15:00:00.Z"
 NUDGED = (0.0, 1.0, NOW, NOW - 1799.0)
 NUDGED_EDGE = (NOW - 1800.0, NOW - 1801.0)
 
@@ -71,6 +72,7 @@ def test_a_form_that_no_tick_has_is_no_stamp_here() -> None:
     for text in NARROWER:
         assert rewake.age_seconds(text, LIBRARY_NOW) is not None
         assert isinstance(rewakeage.age_of(text, NOW), NoStamp)
+    assert isinstance(rewakeage.age_of(DOT_ALONE, NOW), NoStamp)
 
 
 def test_should_nudge_equals_the_library_at_every_edge() -> None:
