@@ -21,6 +21,7 @@ from playwright.sync_api import sync_playwright
 from webpage import evaluate_text, launched_page, until
 
 from nemik.serve import PageServer, build_static
+from nemik.wcagjudge import judge_names, judge_order, judge_targets
 
 PLANTED = Path(__file__).parent / "fixtures" / "umbrellas"
 QUEUE = PLANTED / "umb" / "paths-forward.json"
@@ -39,6 +40,12 @@ BUTTONS = """() => [...document.querySelectorAll('#umbrellas button')].map(b => 
            state: b.getAttribute('aria-expanded'), side: Math.min(box.width, box.height),
            focused: b === document.activeElement,
            cards: [...b.parentElement.querySelectorAll('a')].map(a => a.textContent) }; })"""
+# the control that holds the focus, as the WCAG policy reads one (a list of one)
+STOP = """() => [document.activeElement].map(e => {
+  const box = e.getBoundingClientRect(), text = e.textContent.trim();
+  return { name: text, target: text, visible: text, state: e.getAttribute('aria-expanded'),
+           accessible: e.getAttribute('aria-label') || text,
+           x: box.left, y: box.top + window.scrollY, w: box.width, h: box.height }; })"""
 
 
 def _rows(text: str) -> list[dict[str, object]]:
@@ -93,6 +100,45 @@ def test_the_page_draws_a_button_an_umbrella_that_opens_and_closes(
         ("false", [], False),
     ]
     assert closed == first
+
+
+def test_tab_walks_an_open_umbrella_as_it_is_read(tmp_path: Path) -> None:
+    """nemik:W2421: from its button through its cards to the next button, by the Tab key itself.
+
+    Each stop is judged by the WCAG policy as it stands then: its name, its size and its place
+    after the one before. The judge answers nothing when opa is away, so it must refuse a control
+    that has no name first.
+    """
+    assert judge_names([{"target": "planted", "accessible": "", "visible": ""}])
+    build_static(PLANTED, tmp_path, None, private=True)
+    page_of = partial(SimpleHTTPRequestHandler, directory=str(tmp_path))
+    httpd = PageServer(("127.0.0.1", 0), page_of)
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    try:
+        with sync_playwright() as p:
+            url = f"http://127.0.0.1:{httpd.server_address[1]}/"
+            browser, page = launched_page(p, url, DRAWN)
+            page.focus("#umbrellas button")
+            page.keyboard.press("Enter")
+            until(page, OPEN)
+            stops = _rows(evaluate_text(page, STOP))
+            for _ in range(4):
+                page.keyboard.press("Tab")
+                stops += _rows(evaluate_text(page, STOP))
+            browser.close()
+    finally:
+        httpd.shutdown()
+        httpd.server_close()
+    assert [(s["visible"], s["state"]) for s in stops] == [
+        ("umb:W9 (3)", "true"),
+        ("umb:W1", None),
+        ("umb:W2", None),
+        ("umb:W3", None),
+        ("umb:W8 (2)", "false"),
+    ]
+    assert judge_names(stops) == []
+    assert judge_order(stops) == []
+    assert judge_targets(stops) == []
 
 
 def _umbrellas(out: Path) -> list[dict[str, object]]:
