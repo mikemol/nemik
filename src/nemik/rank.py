@@ -671,7 +671,7 @@ class NotRankedError(Exception):
     """A waypoint is not in `rank`'s list; the message says why (nemik:W2321)."""
 
 
-def require_ranked(g: Graph, n: Node, *, with_working: bool = False) -> None:
+def require_ranked(g: Graph, n: Node, options: RankOptions) -> None:
     """Return when `rank` lists the waypoint, and raise when it does not (nemik:W2321).
 
     It applies the tests `_rows` applies, so a reader of `--item` need not chase the weights: a card
@@ -683,7 +683,7 @@ def require_ranked(g: Graph, n: Node, *, with_working: bool = False) -> None:
             umbrella the open cards that feed it and the leaves ranked in its place.
 
     """
-    if with_working and (n, OSLC_CM.state, NEMIK.Working) in g:
+    if options.with_working and (n, OSLC_CM.state, NEMIK.Working) in g:
         return
     if (n, OSLC_CM.state, NEMIK.Ready) not in g:
         state = _state_name(g, n).lower() or "stateless"
@@ -703,9 +703,8 @@ def _rows(
     g: Graph,
     repo: str,
     weights: Weights,
-    *,
-    comp: Composition | None = None,
-    options: tuple[bool, str, bool] = (True, "", False),
+    comp: Composition | None,
+    options: RankOptions,
 ) -> list[RankRow]:
     """`repo`'s ready leaves as objective rows, before any ordering (for `rank`, `rank_fleet`).
 
@@ -839,13 +838,15 @@ class RankOptions(NamedTuple):
     with_working: bool = False
 
 
+PLAIN_RANK = RankOptions()
+
+
 def rank(
     g: Graph,
     repo: str,
     weights: Weights,
     comp: Composition | None = None,
-    *,
-    options: RankOptions | None = None,
+    options: RankOptions = PLAIN_RANK,
 ) -> list[RankRow]:
     """Every ready leaf in `repo`, in the declared composed order (nemik:W132; lower symbol first).
 
@@ -858,16 +859,7 @@ def rank(
         and `key`.
 
     """
-    return _position(
-        _rows(
-            g,
-            repo,
-            weights,
-            comp=comp,
-            options=options or RankOptions(),
-        ),
-        comp,
-    )
+    return _position(_rows(g, repo, weights, comp=comp, options=options), comp)
 
 
 def fleet_repos(g: Graph) -> list[str]:
@@ -913,7 +905,7 @@ def rank_fleet(
     """
     rows: list[RankRow] = []
     for repo in fleet_repos(g):
-        for r in _rows(g, repo, weights, comp=comp):
+        for r in _rows(g, repo, weights, comp=comp, options=PLAIN_RANK):
             r["repo"], r["cite"] = repo, f"{repo}:{r['symbol']}"
             rows.append(r)
     return _position(rows, _fleet_composition(comp))
@@ -1043,7 +1035,7 @@ def _report_item(g: Graph, args: Options) -> None:
     # nemik:W2321: the band says where a card would sit; whether it is in the list at all is a
     # separate question, so a reader does not chase the weights for a card the list leaves out.
     try:
-        require_ranked(g, n)
+        require_ranked(g, n, PLAIN_RANK)
     except NotRankedError as gone:
         say(f"rank: {args.item} is not in the ranked list: {gone}")
     else:
@@ -1600,8 +1592,27 @@ def policy_blocks(
     return sorted(out, key=_pair_order)
 
 
+# nemik:W2309: the writer's stamp on a vector nobody read the card to set
+DEFAULT_SOURCE = "default"
+
+
+def is_unscored(g: Graph, n: Node) -> bool:
+    """Say whether nobody scored a card: it has no vector, or the vector is the writer's default.
+
+    A default-stamped vector is a placeholder, not a reading (the operator, 2026-11-17: scoring
+    only the cards actually read is right), so the census counts it with the cards that have none.
+
+    Returns:
+        True when the card carries no vector or its vector_source is `default`.
+
+    """
+    if g.value(n, NEMIK.vector) is None:
+        return True
+    return str(g.value(n, NEMIK.vectorSource) or "") == DEFAULT_SOURCE
+
+
 def unscored(g: Graph, repo: str) -> int:
-    """How many open waypoints in `repo` carry no vector (they rank at bands.toml `unscored`).
+    """How many open waypoints in `repo` nobody scored: no vector, or a default-stamped one.
 
     Returns:
         The count.
@@ -1611,5 +1622,5 @@ def unscored(g: Graph, repo: str) -> int:
     return sum(
         1
         for n in g.subjects(NEMIK.workstream, ws)
-        if open_card(g, n) and g.value(n, NEMIK.vector) is None
+        if open_card(g, n) and is_unscored(g, n)
     )

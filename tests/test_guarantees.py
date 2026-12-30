@@ -125,6 +125,21 @@ def test_unscored_counts_open_waypoints_without_a_vector() -> None:
     assert unscored(g, "a") == UNSCORED
 
 
+def test_a_default_stamped_vector_counts_as_unscored_and_a_read_one_does_not() -> None:
+    """nemik:W2309: W1 default-stamped and W2 no vector are unscored; W3 agent-scored is not.
+
+    MUTANT: counting only a missing vector would read 1 here, the 725-cards-read-0 defect.
+    """
+    g = Graph()
+    vector = V.format(R="L", S="U")
+    stamps = {"W1": "default", "W3": "agent", "W4": "signal"}
+    _wp(g, "W2")
+    for sym, source in stamps.items():
+        n = _wp(g, sym, vector=vector)
+        g.add((n, NEMIK.vectorSource, Literal(source)))
+    assert unscored(g, "a") == UNSCORED
+
+
 def test_check_names_rule_and_pair_and_exits_one(
     capsys: pytest.CaptureFixture[str],
 ) -> None:

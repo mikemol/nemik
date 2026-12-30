@@ -56,7 +56,7 @@ def _item(g: Graph, sym: str, capsys: pytest.CaptureFixture[str]) -> str:
     return capsys.readouterr().out
 
 
-def _listed(g: Graph, sym: str, *, with_working: bool = False) -> bool:
+def _listed(g: Graph, sym: str, options: rank.RankOptions) -> bool:
     """Ask `require_ranked` about one card, as a yes or a no.
 
     Returns:
@@ -64,7 +64,7 @@ def _listed(g: Graph, sym: str, *, with_working: bool = False) -> bool:
 
     """
     try:
-        require_ranked(g, waypoint_uri(REPO, sym), with_working=with_working)
+        require_ranked(g, waypoint_uri(REPO, sym), options)
     except NotRankedError:
         return False
     return True
@@ -75,7 +75,7 @@ def test_a_ready_leaf_is_in_the_list_and_says_so(
 ) -> None:
     """Nothing is raised for a listed card, and --item prints that it is in the list."""
     g = _fixture()
-    require_ranked(g, waypoint_uri(REPO, "W2"))
+    require_ranked(g, waypoint_uri(REPO, "W2"), rank.PLAIN_RANK)
     out = _item(g, "W2", capsys)
     assert "a:W2 is in the ranked list" in out
     assert "not in the ranked list" not in out
@@ -87,7 +87,7 @@ def test_a_ready_umbrella_is_named_with_its_feeders_and_the_leaves_ranked_instea
     """The case the card was minted for: ready, yet not ranked, and the reason is the frontier."""
     g = _fixture()
     with pytest.raises(NotRankedError) as raised:
-        require_ranked(g, waypoint_uri(REPO, "W1"))
+        require_ranked(g, waypoint_uri(REPO, "W1"), rank.PLAIN_RANK)
     why = str(raised.value)
     assert "umbrella" in why
     assert "a:W2 feed it" in why
@@ -103,7 +103,7 @@ def test_a_done_and_a_blocked_card_are_not_ranked_because_only_ready_cards_are(
     """A card in another state is named by that state."""
     g = _fixture()
     with pytest.raises(NotRankedError, match=r"^it is done, and only ready cards are"):
-        require_ranked(g, waypoint_uri(REPO, "W3"))
+        require_ranked(g, waypoint_uri(REPO, "W3"), rank.PLAIN_RANK)
     assert "it is blocked, and only ready cards are ranked" in _item(g, "W4", capsys)
 
 
@@ -133,8 +133,8 @@ def test_a_working_card_is_listed_only_when_the_round_asks_for_the_working() -> 
     g = Graph()
     n = _card(g, "W9", "working")
     with pytest.raises(NotRankedError):
-        require_ranked(g, n)
-    require_ranked(g, n, with_working=True)
+        require_ranked(g, n, rank.PLAIN_RANK)
+    require_ranked(g, n, rank.RankOptions(with_working=True))
 
 
 @pytest.mark.parametrize(
@@ -149,7 +149,7 @@ def test_the_verdict_agrees_with_rank_for_every_card(
     _card(g, "W10", "working", ("W2",))
     listed = {r["symbol"] for r in rank.rank(g, REPO, load_weights(), options=options)}
     for sym in ("W1", "W2", "W3", "W4", "W8", "W10"):
-        said = _listed(g, sym, with_working=options.with_working)
+        said = _listed(g, sym, options)
         assert said == (sym in listed), sym
 
 
