@@ -163,7 +163,6 @@
   "tempfile": "reached"
  },
  "pendingdeliver": {
-  "argparse": "reached",
   "http.client": "reached",
   "mikemol.* (third-party)": "reached",
   "typing.TypedDict": "reached",

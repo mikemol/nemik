@@ -10,24 +10,67 @@ rerun from writing it again. This joins the two. Run it from a timer as
 and not a flag of nemik-witnesses because it imports witnesses, which would make the flag circular.
 """
 
-import argparse
 import sys
 import time
 from pathlib import Path
 
 from nemik.clock import SECONDS_PER_DAY, iso_of
+from nemik.flags import command_line, parse_flags
 from nemik.pending import closed_since
+from nemik.say import say, warn
 from nemik.witnesses import deliver, queue_texts
 
 DEFAULT_DAYS = 3
 DAY = len("YYYY-MM-DD")
+VALUED = ["--root", "--days"]
+USAGE = (
+    "usage: python -m nemik.pendingdeliver [--root ROOT] [--days DAYS]\n"
+    "Write the letters owed for every card closed lately, one for each waiter, once.\n"
+    "  --root ROOT  the folder that holds the repos (~/github)\n"
+    "  --days DAYS  how many days back a closed card is still announced (3)"
+)
+BAD_USAGE = 2  # argparse's exit status for a command line it could not read
 
 
-class _Options(argparse.Namespace):
-    """The command line, typed."""
+class Options:
+    """The parsed command line."""
 
     root: Path
     days: int
+
+    def __init__(self, root: Path, days: int) -> None:
+        """Hold the two."""
+        self.root = root
+        self.days = days
+
+
+def read_options(words: list[str]) -> Options:
+    """Read the command line, before any letter is written.
+
+    Args:
+        words: The words after the program name.
+
+    Returns:
+        The options.
+
+    Raises:
+        SystemExit: 0 after --help, 2 for a word or flag it does not know, a flag with no value, or
+            a number of days that is none.
+
+    """
+    flags = parse_flags(words, VALUED, ["--help"])
+    if flags.has("--help") or "-h" in flags.rest:
+        say(USAGE)
+        raise SystemExit(0)
+    errors = flags.errors + [f"unrecognized argument: {word}" for word in flags.rest]
+    days = flags.first("--days", str(DEFAULT_DAYS))
+    if not days.isdecimal():
+        errors.append(f"--days: not a whole number: {days}")
+    if errors:
+        warn(USAGE)
+        warn("nemik.pendingdeliver: error: " + "; ".join(errors))
+        raise SystemExit(BAD_USAGE)
+    return Options(Path(flags.first("--root", str(Path.home() / "github"))), int(days))
 
 
 def since_day(now: int, days: int) -> str:
@@ -64,23 +107,21 @@ def sweep(root: Path, now: int, days: int = DEFAULT_DAYS) -> list[Path]:
     return written
 
 
-def main(argv: list[str] | None = None) -> int:
+def announce(words: list[str]) -> int:
     """Announce the recently closed cards and print each letter written.
 
+    Args:
+        words: The words after the program name.
+
     Returns:
-        0.
+        0. --help and a bad command line leave through SystemExit, with 0 and 2.
 
     """
-    parser = argparse.ArgumentParser(
-        prog="python -m nemik.pendingdeliver", description=__doc__
-    )
-    parser.add_argument("--root", type=Path, default=Path.home() / "github")
-    parser.add_argument("--days", type=int, default=DEFAULT_DAYS)
-    options = parser.parse_args(argv, namespace=_Options())
+    options = read_options(words)
     for letter in sweep(options.root, int(time.time()), options.days):
-        sys.stdout.write(f"LETTER {letter}\n")
+        say(f"LETTER {letter}")
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(announce(command_line()))

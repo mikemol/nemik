@@ -4,16 +4,64 @@
 
 import json
 from datetime import UTC, datetime
-from typing import TYPE_CHECKING
+from pathlib import Path
 
-from nemik.pendingdeliver import since_day, sweep
+import pytest
+
+from nemik.pendingdeliver import BAD_USAGE, announce, read_options, since_day, sweep
 from nemik.witnesses import RECORD
-
-if TYPE_CHECKING:
-    from pathlib import Path
 
 TODAY = int(datetime(2026, 10, 23, tzinfo=UTC).timestamp())
 LAST_SECOND = 86399  # of a day, from its midnight
+
+
+def test_the_timer_names_no_option_and_gets_the_fleet_and_three_days() -> None:
+    """The unit of luthen runs it bare. The last of a repeated flag counts, as in argparse."""
+    bare = read_options([])
+    assert (bare.root, bare.days) == (Path.home() / "github", 3)
+    given = read_options(["--root", "/a", "--days", "7", "--root=/b", "--days=0"])
+    assert (given.root, given.days) == (Path("/b"), 0)
+
+
+@pytest.mark.parametrize(
+    ("words", "named"),
+    [
+        (["--days", "three"], "three"),
+        (["--days", "-1"], "-1"),
+        (["--days", "\u00b3"], "\u00b3"),
+        (["--days"], "--days: expected one argument"),
+        (["--dyas", "3"], "--dyas"),
+        (["stray"], "stray"),
+    ],
+)
+def test_a_bad_command_line_is_refused_and_writes_no_letter(
+    words: list[str],
+    named: str,
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """A letter cannot be called back, so the whole line is read before the first is written."""
+    _fleet(tmp_path, "20991231T010101Z")
+    with pytest.raises(SystemExit) as left:
+        announce(["--root", str(tmp_path), *words])
+    assert left.value.code == BAD_USAGE
+    assert named in capsys.readouterr().err
+    assert not (tmp_path / RECORD).exists()
+    assert list((tmp_path / "b/inbox").iterdir()) == []
+
+
+def test_each_letter_is_printed_and_help_writes_none(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """The unit's journal is where a letter that went out is seen."""
+    _fleet(tmp_path, "20991231T010101Z")
+    with pytest.raises(SystemExit) as left:
+        announce(["--root", str(tmp_path), "--help"])
+    assert not left.value.code
+    assert "--days DAYS" in capsys.readouterr().out
+    assert announce(["--root", str(tmp_path)]) == 0
+    [letter] = list((tmp_path / "b/inbox").iterdir())
+    assert capsys.readouterr().out == f"LETTER {letter}\n"
 
 
 def _queue(root: Path, repo: str, waypoints: list[dict[str, object]]) -> None:

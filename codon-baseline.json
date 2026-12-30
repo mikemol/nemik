@@ -96,8 +96,8 @@
   "stripped": "no module named 'tempfile'"
  },
  "pendingdeliver": {
-  "as_written": "no module named 'argparse'",
-  "stripped": "no module named 'argparse'"
+  "as_written": "no module named '__future__'",
+  "stripped": "no module named 'http.client'"
  },
  "queuerows": {
   "as_written": "no module named 'rdflib.namespace'",
