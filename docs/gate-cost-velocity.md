@@ -22,12 +22,18 @@ The commit gate (mtools) records its cost as OTLP series, stored with dotted nam
 | `mikemol.gate.target.wall.seconds` | the same, `kind` also `other` | wall seconds, from the build events |
 | `mikemol.gate.target.children`, `.failed` | the same | per uncached target |
 | `mikemol.gate.run.emitted` | `repo` | how many uncached targets the last run measured (0 when all were cached) |
-| `mikemol.gate.run.seconds`, `mikemol.gate.run_seconds` | `repo` | two spellings of what looks like one measure |
+| `mikemol.gate.run.seconds` | `repo` | the bazel invocation's wall time, finished minus started build event (hooks `gatetargets.py` RUN_SECONDS) |
+| `mikemol.gate.run_seconds` | `repo` | lease to verdict of the whole gate, pre-bazel steps included (hooks `commit_span.py` RUN_NAME): a DIFFERENT quantity from `run.seconds`, not a second spelling of it |
 | `mikemol.gate.admission_wait_seconds` | `repo` | time waiting for the gate's admission |
 
 What is NOT there, as luthen states it:
-- **No user plus sys split.** `target.cpu.seconds` is a number taken from a log line; mtools owns what
-  it means, so whether it is user plus sys is unknown.
+- **`target.cpu.seconds` is user plus sys** (mtools' answer, mtools:W2753, read by me from its queue at
+  origin/main, answered from its code on 2026-11-19; mtools did NOT read the store back). It comes from
+  the `shard cpu=S children=K idle_wall=W` line the mutation runner prints (`check_mutants/
+  mutate_runner.py` `cpu_line`): `RUSAGE_CHILDREN` `ru_utime + ru_stime`, the CPU of the runner's
+  reaped children summed, never wall; `children` is the worker count and `idle_wall` is cpu over
+  children. A target whose test.log has no such line gets NO cpu or children row (only wall), so a
+  plain pytest target that does not print it has no cpu row, and `kind` `other` is never read.
 - **No total.** A cached target is not re-emitted, so a target that did not run is absent from the
   store. `run.emitted` is the fresh count, and the M of the gate's printed line "N fresh of M" is not
   a series. M and the fresh set per landing live in the BuildBuddy invocation record (the bes-logs
@@ -48,7 +54,12 @@ What is NOT there, as luthen states it:
 - **Retention** is one month (`-retentionPeriod=1`, and VictoriaMetrics reads a bare number as
   months), and collection began 2026-10-20.
 - **Producer defects** luthen names: a literal `repo="repo"` in two families, and `repo="tree"` for
-  the first gate until mtools:W1793.
+  the first gate until mtools:W1793. mtools' reading of `repo="repo"` (mtools:W2753, from its code):
+  the label is the basename of `MIKEMOL_REAL_ROOT` (or the root), so a repository directory literally
+  named `repo`, which the hook's own test fixtures and the stackrun tests create, labels itself `repo`.
+  NOT PROVED by mtools: that the stored `repo` rows come from those fixtures (it needs a store query
+  for the nonce or time), nor the twelve `repo` values of `run_seconds`, nor whether any consumer reads
+  the two run names as one. Until proved, a reader filters on the named repo and never trusts `repo`.
 
 The store is reached by NAME (`vmsingle-http`, resolved by luthen's `checks.vm_loaded.node_port`),
 never by a port copied from a skill's text. The telemetry skill states two literal ports (30828 and
@@ -104,10 +115,12 @@ figures exported, not re-read; that is a request to luthen, not something to ass
 
 ## Open, and whose
 
-- mtools: the commit label on `mikemol.gate.*` (mtools:W2684, open, blocked on mtools:W2573); state
-  what `run`, `admission` and `failed` measure, whether `target.cpu.seconds` is user plus sys, and
-  which of `run.seconds` and `run_seconds` is the family (luthen's registry says these wait on
-  mtools).
+- mtools: the commit label on `mikemol.gate.*` (mtools:W2684, open, blocked on mtools:W2573).
+  ANSWERED from mtools' code (mtools:W2753, 2026-11-19, no store read-back): `target.cpu.seconds` is
+  user plus sys of reaped children; `run.emitted` counts the targets that RAN in the invocation,
+  `target.failed` is 1 when a target's final attempt did not pass, `admission_wait_seconds` is the
+  commit's submit to its lease; `run.seconds` and `run_seconds` are two quantities from two emitters,
+  not one family. STILL OPEN with mtools: the store read-back of the `repo` label values.
 - luthen-observability: its own gate emits no per-target series (luthen-observability:W2749); the
   telemetry skill's literal ports (luthen-observability:W2689, draft diff W2403).
 - nemik: whether the BuildBuddy record or the store is the source of M and the fresh set per landing
