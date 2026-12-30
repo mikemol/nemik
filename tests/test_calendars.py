@@ -2,6 +2,7 @@
 # Copyright (c) 2026 Mike Mol
 """nemik:W157: calendars exported by the helper, read through mikemol-ics, temp files removed."""
 
+import json
 import os
 import stat
 from datetime import date
@@ -79,9 +80,7 @@ def test_occurrences_are_read_and_the_export_is_deleted(
             ics=ics,
         ),
     )
-    assert [(r["label"], r["uid"], r["summary"]) for r in got] == [
-        ("home", "a@t", "dentist")
-    ]
+    assert [(r.label, r.uid, r.summary) for r in got] == [("home", "a@t", "dentist")]
     exported = Path((tmp_path / "seen").read_text().strip())
     assert not exported.exists()
     assert not exported.parent.exists()
@@ -113,37 +112,45 @@ def test_config_opts_calendars_in(tmp_path: Path) -> None:
         load_collections(p)
 
 
+def _row(
+    label: str, start: str, summary: str, waiting: tuple[str, ...] | list[str] = ()
+) -> Occurrence:
+    """Make the row of an event that has no end.
+
+    Returns:
+        The row, its waiters in the order given.
+
+    """
+    row = Occurrence(label, start, summary)
+    row.uid = "u"
+    row.all_day = False
+    row.recurrence_id = start
+    row.waiting = list(waiting)
+    return row
+
+
 def test_events_become_nodes_and_cal_refs_wait_on_the_next_occurrence() -> None:
     """Each occurrence becomes an event node, and a cal: reference waits on the next one."""
-    occs: list[Occurrence] = [
-        {
-            "label": "home",
-            "uid": "a@t",
-            "start": "2026-10-03T15:00:00+00:00",
-            "end": None,
-            "all_day": False,
-            "summary": "dentist",
-            "recurrence_id": "2026-10-03T15:00:00+00:00",
-        },
-        {
-            "label": "home",
-            "uid": "a@t",
-            "start": "2026-10-10T15:00:00+00:00",
-            "end": None,
-            "all_day": False,
-            "summary": "dentist",
-            "recurrence_id": "2026-10-10T15:00:00+00:00",
-        },
+    occs = [
+        _row("home", "2026-10-03T15:00:00+00:00", "dentist"),
+        _row("home", "2026-10-10T15:00:00+00:00", "dentist"),
     ]
     q = Graph()
     w = waypoint_uri("life", "W9")
     q.add((w, OSLC_CM.state, STATE["blocked"]))
-    q.add((w, NEMIK.blockedOn, Literal("cal:home/a@t")))
+    q.add((w, NEMIK.blockedOn, Literal("cal:home/u")))
     g = event_graph(occs, q)
     assert len(set(g.subjects(None, NEMIK.Event))) == TWO_EVENTS
     assert [str(t) for t in g.objects(w, NEMIK.waitsFor)] == [
-        "urn:nemik:cal:home/a@t/2026-10-03T15:00:00+00:00"
+        "urn:nemik:cal:home/u/2026-10-03T15:00:00+00:00"
     ]
+
+
+def test_an_event_with_no_recurrence_id_is_named_by_its_start() -> None:
+    """The reader leaves the id out of an event that does not recur."""
+    row = Occurrence("home", "2026-10-03", None)
+    row.uid = "a@t"
+    assert row.event() == "urn:nemik:cal:home/a@t/2026-10-03"
 
 
 @pytest.mark.usefixtures("ics")
@@ -187,7 +194,7 @@ def test_the_reader_is_found_in_nemiks_own_venv_not_on_path(
             helper=_helper(tmp_path),
         ),
     )
-    assert [r["uid"] for r in got] == ["a@t"]
+    assert [r.uid for r in got] == ["a@t"]
     assert venv_ics().endswith("/mikemol-ics")
     with pytest.raises(FileNotFoundError, match="calendar reader"):
         occurrences(
@@ -300,7 +307,7 @@ def test_include_keeps_case_sensitive_substring_matches_and_counts_both_ways(
             stats=stats,
         ),
     )
-    assert [r["summary"] for r in got] == [
+    assert [r.summary for r in got] == [
         "Trash: Mike",
         "Supper: Pascal",
     ]
@@ -347,21 +354,6 @@ def test_a_filter_that_matches_nothing_is_reported_not_read_as_a_free_day(
     assert "not a free day" in out
 
 
-def _row(
-    label: str, start: str, summary: str, waiting: tuple[str, ...] | list[str] = ()
-) -> Occurrence:
-    return {
-        "label": label,
-        "uid": "u",
-        "start": start,
-        "end": None,
-        "all_day": False,
-        "summary": summary,
-        "recurrence_id": start,
-        "waiting": list(waiting),
-    }
-
-
 def test_dedupe_merges_across_calendars_never_within_one() -> None:
     """nemik:W191: the same entry in two calendars is one row naming the other.
 
@@ -379,15 +371,16 @@ def test_dedupe_merges_across_calendars_never_within_one() -> None:
         _row("chores", "2026-10-06T09:00", "Dishes: Pascal"),
     ]  # two real events in ONE calendar
     got = dedupe(rows)
-    assert [(r["label"], r["summary"], r.get("also")) for r in got] == [
+    assert [(r.label, r.summary, r.also) for r in got] == [
         ("household", "Trash: Mike", ["main"]),
-        ("main", "Trash: Mike", None),
-        ("main", "Dishes: Pascal", None),
+        ("main", "Trash: Mike", []),
+        ("main", "Dishes: Pascal", []),
         ("main", "Dishes: Pascal", ["chores"]),
-        ("chores", "Dishes: Pascal", None),
+        ("chores", "Dishes: Pascal", []),
     ]
-    assert got[0]["waiting"] == ["life:W10", "life:W9"]  # both copies' waiters
-    assert "also" not in rows[0]  # the input is not mutated
+    assert got[0].waiting == ["life:W10", "life:W9"]  # both copies' waiters
+    assert rows[0].also == []  # the input is not mutated
+    assert rows[0].waiting == ["life:W9"]
 
 
 @pytest.mark.usefixtures("ics")
@@ -416,6 +409,40 @@ def test_days_dedupes_across_calendars_and_no_dedupe_shows_all(
     assert "[also: main]" in out
     days_main([*base, "--no-dedupe"], g)
     assert "next 14 days (8)" in capsys.readouterr().out
+
+
+@pytest.mark.usefixtures("ics")
+def test_the_json_rows_keep_their_keys_and_their_order(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """nemik:W3352: a field that the event leaves out is null, and `also` is there only when set."""
+    monkeypatch.setattr("nemik.calendars.today", lambda: date(2026, 10, 1))
+    cfg = tmp_path / "calendars.toml"
+    cfg.write_text('[calendars]\nhousehold = "A"\nmain = "B"\n')
+    untitled = ICS.replace("SUMMARY:dentist\r\n", "")
+    helper = str(_helper(tmp_path, text=untitled))
+    base = ["14", "--json", "--calendars", str(cfg), "--helper", helper]
+    row: dict[str, str | bool | list[str] | None] = {
+        "label": "household",
+        "uid": "a@t",
+        "start": "2026-10-03T15:00:00+00:00",
+        "end": "2026-10-03T16:00:00+00:00",
+        "all_day": False,
+        "summary": None,
+        "recurrence_id": "2026-10-03T15:00:00+00:00",
+        "waiting": [],
+    }
+    other = row.copy()
+    other["label"] = "main"
+    both = [row, other]
+    days_main([*base, "--no-dedupe"], Graph())
+    assert capsys.readouterr().out == json.dumps(both, indent=2) + "\n"
+    row["also"] = ["main"]
+    merged = [row]
+    days_main(base, Graph())
+    assert capsys.readouterr().out == json.dumps(merged, indent=2) + "\n"
 
 
 def test_writing_is_opt_in_twice_and_a_calendar_is_read_only_by_default(
@@ -472,5 +499,5 @@ def test_events_nemik_mirrored_are_not_read_back_as_the_operators_own(
             stats=stats,
         ),
     )
-    assert [r["uid"] for r in got] == ["a@t"]
+    assert [r.uid for r in got] == ["a@t"]
     assert stats == {"home": (1, 1)}

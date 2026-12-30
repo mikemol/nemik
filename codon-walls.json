@@ -39,8 +39,7 @@
   "hashlib": "reached",
   "mikemol.* (third-party)": "reached",
   "pyshacl": "reached",
-  "rdflib": "reached",
-  "typing.TypedDict": "reached"
+  "rdflib": "reached"
  },
  "calwrite": {
   "argparse": "reached",
@@ -48,8 +47,7 @@
   "hashlib": "reached",
   "mikemol.* (third-party)": "reached",
   "pyshacl": "reached",
-  "rdflib": "reached",
-  "typing.TypedDict": "reached"
+  "rdflib": "reached"
  },
  "catalog": {
   "rdflib": "reached"

@@ -18,13 +18,12 @@ import re
 import sys
 from datetime import date, datetime
 from pathlib import Path
-from typing import NamedTuple, TypedDict
+from typing import NamedTuple
 
 from mikemol.procrun.proc import capture
 from rdflib import Graph, Literal, URIRef
 from rdflib.namespace import DCTERMS, RDF
 
-from nemik._typing import TYPE_CHECKING
 from nemik.adapter import NEMIK, OSLC_CM
 from nemik.blocks import ref
 from nemik.check import survey
@@ -34,9 +33,6 @@ from nemik.spawn import private_directory, temp_root
 from nemik.tomlreader import loads as loads_toml
 from nemik.tomlview import table
 from nemik.vtodo import DEFAULT_HELPER
-
-if TYPE_CHECKING:
-    from typing import NotRequired
 
 DEFAULT_CONFIG = Path.home() / ".config" / "nemik" / "calendars.toml"
 _LABEL = re.compile(r"[a-z][a-z0-9-]{0,31}")
@@ -168,20 +164,82 @@ def load_collections(path: Path = DEFAULT_CONFIG) -> dict[str, str]:
     return {label: c.name for label, c in load_calendars(path).items()}
 
 
-# nemik:W3100: a key that may be absent is NotRequired, not `total=False` on the class: the pinned
-# Codon cannot parse a class keyword argument.
-class Occurrence(TypedDict):
-    """One calendar row: an event occurrence, then what days_main and dedupe add to it."""
+class Occurrence:
+    """One calendar row: an event occurrence, then what days_main and dedupe add to it.
 
-    label: NotRequired[str]
-    uid: NotRequired[str | None]
-    start: NotRequired[str | None]
-    end: NotRequired[str | None]
-    all_day: NotRequired[bool | None]
-    summary: NotRequired[str | None]
-    recurrence_id: NotRequired[str | None]
-    also: NotRequired[list[str]]
-    waiting: NotRequired[list[str]]
+    nemik:W3352: a plain class and no TypedDict, which the pinned Codon does not have. What the
+    reader's line leaves out is None, as it is published.
+    """
+
+    label: str
+    uid: str | None
+    start: str | None
+    end: str | None
+    all_day: bool | None
+    summary: str | None
+    recurrence_id: str | None
+    waiting: list[str]
+    also: list[str]
+
+    def __init__(self, label: str, start: str | None, summary: str | None) -> None:
+        """Hold the calendar's label, when it starts and what it is called."""
+        self.label = label
+        self.uid = None
+        self.start = start
+        self.end = None
+        self.all_day = None
+        self.summary = summary
+        self.recurrence_id = None
+        self.waiting = []
+        self.also = []
+
+    def copy(self) -> Occurrence:
+        """Make a row of its own, so that a change to it leaves this one as it is.
+
+        Returns:
+            The copy, its lists copied too.
+
+        """
+        made = Occurrence(self.label, self.start, self.summary)
+        made.uid = self.uid
+        made.end = self.end
+        made.all_day = self.all_day
+        made.recurrence_id = self.recurrence_id
+        made.waiting = list(self.waiting)
+        made.also = list(self.also)
+        return made
+
+    def event(self) -> str:
+        """Name the occurrence as a node of the event graph.
+
+        Returns:
+            Its IRI: the calendar, the event and which occurrence of it.
+
+        """
+        which = self.recurrence_id or self.start
+        return f"urn:nemik:cal:{self.label}/{self.uid}/{which}"
+
+    def fields(self) -> dict[str, str | bool | list[str] | None]:
+        """Write the row as nemik-days --json publishes it.
+
+        Returns:
+            Each field by its name, in the published order; `also` only when another calendar has
+            the entry too.
+
+        """
+        said: dict[str, str | bool | list[str] | None] = {
+            "label": self.label,
+            "uid": self.uid,
+            "start": self.start,
+            "end": self.end,
+            "all_day": self.all_day,
+            "summary": self.summary,
+            "recurrence_id": self.recurrence_id,
+            "waiting": self.waiting,
+        }
+        if self.also:
+            said["also"] = self.also
+        return said
 
 
 def _text(value: object) -> str | None:
@@ -248,7 +306,7 @@ def occurrences(
     window: str = "14d",
     reading: Reading | None = None,
 ) -> list[Occurrence]:
-    """[{label, uid, start, end, all_day, summary, recurrence_id}] for every collection, by start.
+    """Read every collection's occurrences in the window, by start.
 
     `collections` maps a short label (what waypoints cite as cal:<label>/<uid>) to the Akonadi
     collection name. A collection that fails to export or parse raises: a silent gap would read as
@@ -290,17 +348,12 @@ def occurrences(
                 if pats and not any(p in (summary or "") for p in pats):
                     continue
                 matched += 1
-                out.append(
-                    Occurrence(
-                        label=label,
-                        uid=_text(rec.get("uid")),
-                        start=_text(rec.get("start")),
-                        end=_text(rec.get("end")),
-                        all_day=_flag(rec.get("all_day")),
-                        summary=summary,
-                        recurrence_id=_text(rec.get("recurrence_id")),
-                    )
-                )
+                row = Occurrence(label, _text(rec.get("start")), summary)
+                row.uid = _text(rec.get("uid"))
+                row.end = _text(rec.get("end"))
+                row.all_day = _flag(rec.get("all_day"))
+                row.recurrence_id = _text(rec.get("recurrence_id"))
+                out.append(row)
             if stats is not None:
                 stats[label] = (matched, total)
             f.unlink()
@@ -349,7 +402,7 @@ def remove_scratch(tmp: Path) -> None:
 
 
 def _by_start(r: Occurrence) -> tuple[str, str, str]:
-    return (r["start"] or "", r["label"], r["uid"] or "")
+    return (r.start or "", r.label, r.uid or "")
 
 
 def dedupe(rows: list[Occurrence]) -> list[Occurrence]:
@@ -368,15 +421,15 @@ def dedupe(rows: list[Occurrence]) -> list[Occurrence]:
     out: list[Occurrence] = []
     first: dict[tuple[str | None, str | None], Occurrence] = {}
     for r in rows:
-        k = (r["start"], r["summary"])
+        k = (r.start, r.summary)
         p = first.get(k)
         if p is None:
             fresh = r.copy()
             first[k] = fresh
             out.append(fresh)
-        elif r["label"] != p["label"] and r["label"] not in p.get("also", []):
-            p["also"] = [*p.get("also", []), r["label"]]
-            p["waiting"] = sorted({*p.get("waiting", []), *r.get("waiting", [])})
+        elif r.label != p.label and r.label not in p.also:
+            p.also.append(r.label)
+            p.waiting = sorted({*p.waiting, *r.waiting})
         else:
             out.append(
                 r.copy()
@@ -405,13 +458,11 @@ def event_graph(occs: list[Occurrence], queues: Graph) -> Graph:
     for o in (
         occs
     ):  # sorted by start, so the first seen per (label, uid) is the next occurrence
-        ev = URIRef(
-            f"urn:nemik:cal:{o['label']}/{o['uid']}/{o['recurrence_id'] or o['start']}"
-        )
+        ev = URIRef(o.event())
         g.add((ev, RDF.type, NEMIK.Event))
-        g.add((ev, DCTERMS.title, Literal(o["summary"] or "")))
-        g.add((ev, NEMIK.dtstart, Literal(o["start"] or "")))
-        nxt.setdefault((o["label"], o["uid"]), ev)
+        g.add((ev, DCTERMS.title, Literal(o.summary or "")))
+        g.add((ev, NEMIK.dtstart, Literal(o.start or "")))
+        nxt.setdefault((o.label, o.uid), ev)
     for n, _, text in queues.triples((None, NEMIK.blockedOn, None)):
         if (n, OSLC_CM.state, NEMIK.Done) in queues:
             continue
@@ -459,17 +510,17 @@ def _export(
 
 
 def _with_waiters(occs: list[Occurrence], eg: Graph) -> list[Occurrence]:
-    """Each occurrence with the cards waiting on it, as sorted refs under "waiting".
+    """Each occurrence with the cards waiting on it, as sorted refs in `waiting`.
 
     Returns:
-        The occurrences in order, each carrying its "waiting" list.
+        The occurrences in order, each a copy that carries its waiters.
 
     """
     rows: list[Occurrence] = []
     for o in occs:
-        ev = f"urn:nemik:cal:{o['label']}/{o['uid']}/{o['recurrence_id'] or o['start']}"
-        row = o.copy()  # nemik:W3345: the pinned Codon aborts on a dict spread
-        row["waiting"] = sorted(
+        ev = o.event()
+        row = o.copy()
+        row.waiting = sorted(
             ref(n)
             for n, _, t in eg.triples((None, NEMIK.waitsFor, None))
             if str(t) == ev
@@ -549,17 +600,18 @@ def days_main(argv: list[str] | None = None, g: Graph | None = None) -> None:
         if c.include and label in stats
     ]
     if args.json:
-        say(json.dumps(rows, indent=2))  # the row list, unchanged for existing readers
+        published = [d.fields() for d in rows]
+        say(json.dumps(published, indent=2))  # unchanged for existing readers
         for line in report:
             warn(line)
         return
     say(f"next {args.days} days ({len(rows)})")
     for d in rows:
-        waits = f"  <- {', '.join(d['waiting'])}" if d["waiting"] else ""
-        also = f"  [also: {', '.join(d['also'])}]" if d.get("also") else ""
+        waits = f"  <- {', '.join(d.waiting)}" if d.waiting else ""
+        also = f"  [also: {', '.join(d.also)}]" if d.also else ""
         say(
-            f"  {(d['start'] or '')[:16]:16} {d['label']:10} "
-            f"{(d['summary'] or '')[:60]}{also}{waits}"
+            f"  {(d.start or '')[:16]:16} {d.label:10} "
+            f"{(d.summary or '')[:60]}{also}{waits}"
         )
     for line in report:
         say(f"  {line}")
