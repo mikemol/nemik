@@ -244,7 +244,6 @@ class Reading(NamedTuple):
 
 def occurrences(
     collections: dict[str, str],
-    *,
     start: str,
     window: str = "14d",
     reading: Reading | None = None,

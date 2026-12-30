@@ -47,25 +47,46 @@ class Holder(NamedTuple):
     age: str
 
 
-def overlaps(g: Graph, *, cross: bool = False) -> dict[str, list[str]]:
-    """Find the touched surfaces that more than one live card names.
+def _touching(g: Graph) -> dict[str, set[Node]]:
+    """Group the live cards by the surfaces they touch.
 
     Returns:
-        Each such surface tag with the cards that touch it.
+        Each surface tag, in order, with the cards that touch it.
 
     """
     by_tag: dict[str, set[Node]] = {}
     for node, tag in g.subject_objects(NEMIK.touches):
         if g.value(node, OSLC_CM.state) in LIVE:
             by_tag.setdefault(str(tag), set()).add(node)
-    out: dict[str, list[str]] = {}
-    for name, nodes in sorted(by_tag.items()):
-        if len(nodes) < MIN_SHARING or (
-            cross and len({_repo(n) for n in nodes}) < MIN_SHARING
-        ):
-            continue
-        out[name] = sorted(ref(n) for n in nodes)
-    return out
+    return dict(sorted(by_tag.items()))
+
+
+def cross_overlaps(g: Graph) -> dict[str, list[str]]:
+    """Find the touched surfaces that live cards of more than one repo name.
+
+    Returns:
+        Each such surface tag with the cards that touch it.
+
+    """
+    return {
+        tag: sorted(ref(n) for n in nodes)
+        for tag, nodes in _touching(g).items()
+        if len({_repo(n) for n in nodes}) >= MIN_SHARING
+    }
+
+
+def overlaps(g: Graph) -> dict[str, list[str]]:
+    """Find the touched surfaces that more than one live card names.
+
+    Returns:
+        Each such surface tag with the cards that touch it.
+
+    """
+    return {
+        tag: sorted(ref(n) for n in nodes)
+        for tag, nodes in _touching(g).items()
+        if len(nodes) >= MIN_SHARING
+    }
 
 
 def parse_claims(text: str) -> dict[tuple[str, str], Holder]:
@@ -157,7 +178,7 @@ def main(argv: list[str] | None = None, g: Graph | None = None) -> None:
         for _, qg, _ in survey(args.root, check=False):
             if qg is not None:
                 g += qg
-    found = overlaps(g, cross=args.cross)
+    found = cross_overlaps(g) if args.cross else overlaps(g)
     held = read_claims() if found else None
     if found and held is None:
         say("(no claim holders: mikemol-membudget is not available)")

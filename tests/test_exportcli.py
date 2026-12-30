@@ -48,6 +48,92 @@ def _derive(withheld: Path, out: Path) -> int:
     )
 
 
+ENTRY = '{"ref": "a:W1", "field": "title", "rule": "\\u00e9 \\"q\\""}'
+SPACED = '{\n "version": 1,\n "as_of": "T1",\n "items": [\n  ' + ENTRY + "\n ]\n}\n"
+LINE = (
+    '{"items":[{"field":"title","ref":"a:W1","rule":"\\u00e9 \\"q\\""}],"version":1}\n'
+)
+
+
+def _unstamped(tmp_path: Path, text: str, capsys: pytest.CaptureFixture[str]) -> str:
+    """Give the line that --unstamped prints for a list of this text.
+
+    Returns:
+        Its stdout.
+
+    """
+    withheld = tmp_path / "withheld.json"
+    withheld.write_text(text, encoding="utf-8")
+    assert export(["--withheld", str(withheld), "--unstamped"]) == 0
+    return capsys.readouterr().out
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        SPACED,
+        SPACED.replace("T1", "T2"),
+        SPACED.replace('"as_of": "T1"', '"as_of" : "T1"'),
+        '{"items":[' + ENTRY.replace('": "', '":"') + '],"as_of":"T3","version":1}',
+        '{"version": 1, "items": [' + ENTRY + "]}",
+    ],
+    ids=["spaced", "stamped again", "a space before the colon", "compact", "no stamp"],
+)
+def test_a_list_of_the_same_entries_prints_the_same_line(
+    text: str, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """nemik:W3316: a stamp, spaces and the order of members are no change of what is withheld."""
+    assert _unstamped(tmp_path, text, capsys) == LINE
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        SPACED.replace("a:W1", "a:W2"),
+        SPACED.replace("title", "body"),
+        SPACED.replace("\\u00e9", "e"),
+        SPACED.replace(ENTRY, f"{ENTRY}, {ENTRY.replace('a:W1', 'b:W1')}"),
+        SPACED.replace(ENTRY, ""),
+        SPACED.replace('"ref"', '"as_of": "T1", "ref"'),
+    ],
+    ids=["ref", "field", "rule", "one more", "none", "a stamp in an entry"],
+)
+def test_a_changed_entry_prints_another_line(
+    text: str, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """nemik:W3316: the pod builds at once on it. Only the stamp of the whole list is left out."""
+    assert text != SPACED
+    assert _unstamped(tmp_path, text, capsys) != LINE
+
+
+@pytest.mark.parametrize("text", ["", " ", "{not json", '["a:W1"]'])
+def test_unstamped_prints_nothing_of_a_text_that_is_no_list(
+    text: str, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """An empty text here is no file at all. The loop then takes the reading for a change."""
+    withheld = tmp_path / "withheld.json"
+    if text:
+        withheld.write_text(text, encoding="utf-8")
+    assert export(["--withheld", str(withheld), "--unstamped"]) == CANNOT_RUN
+    said = capsys.readouterr()
+    assert not said.out
+    assert said.err.startswith("ERROR: withheld list")
+
+
+@pytest.mark.parametrize(
+    ("words", "named"),
+    [([], "--withheld is required"), (["--withheld", "l", "--out", "o"], "--out")],
+)
+def test_unstamped_takes_the_list_and_nothing_else(
+    words: list[str], named: str, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """It writes no export, so a directory to write them in is a mistake."""
+    with pytest.raises(SystemExit) as left:
+        export([*words, "--unstamped"])
+    assert left.value.code == BAD_USAGE
+    assert named in capsys.readouterr().err
+
+
 def test_derived_exports_publish_what_the_v1_list_publishes(tmp_path: Path) -> None:
     """One withheld ref: a build from the derived exports equals a build from the v1 list."""
     repo, symbols = next(

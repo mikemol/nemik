@@ -321,11 +321,11 @@ def calendar(todos: list[list[str]]) -> str:
     return serialize(lines)
 
 
-def feed(root: Path, opt_in: Path, link: str = "", *, group: bool = False) -> str:
-    """Build the iCalendar text nemik-ics prints, in-process.
+def _todos(root: Path, opt_in: Path, link: str) -> list[list[str]]:
+    """Read the asks that wait on the operator, of the repos that opted in.
 
     Returns:
-        The iCalendar text.
+        One VTODO for each ask, as property lines.
 
     """
     # nemik:W1647: the feed keeps only the graphs, so it asks survey for no SHACL run, no fleet
@@ -344,8 +344,27 @@ def feed(root: Path, opt_in: Path, link: str = "", *, group: bool = False) -> st
     if kept:
         # nemik:W1646: survey persisted the caches before the flow solves existed
         cachestore.persist_user()
-    todos = vtodos(asks, opted_in(opt_in), link)
-    return calendar(grouped(todos) if group else todos)
+    return vtodos(asks, opted_in(opt_in), link)
+
+
+def feed(root: Path, opt_in: Path, link: str = "") -> str:
+    """Build the iCalendar text nemik-ics prints, in-process: one task for each ask.
+
+    Returns:
+        The iCalendar text.
+
+    """
+    return calendar(_todos(root, opt_in, link))
+
+
+def grouped_feed(root: Path, opt_in: Path, link: str = "") -> str:
+    """Build the iCalendar text nemik-tasks syncs: each ask below the task of its repo.
+
+    Returns:
+        The iCalendar text.
+
+    """
+    return calendar(grouped(_todos(root, opt_in, link)))
 
 
 DEFAULT_HELPER = (
@@ -448,7 +467,8 @@ def tasks_main(argv: list[str] | None = None) -> None:
         say(f"ERROR: {args.helper} is missing; build it with ./setup.sh")
         raise SystemExit(2)
     try:
-        text = feed(args.root, args.opt_in, args.link, group=not args.flat)
+        build = feed if args.flat else grouped_feed
+        text = build(args.root, args.opt_in, args.link)
     except Exception as e:
         say(f"ERROR: feed: {e}")
         raise SystemExit(2) from e

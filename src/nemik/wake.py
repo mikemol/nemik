@@ -196,7 +196,7 @@ def _roster_key(row: WakeRow) -> tuple[int, int, str]:
 
 
 def roster(
-    g: Graph, liveness: Liveness, *, alarms: list[Alarm] | None = None
+    g: Graph, liveness: Liveness, alarms: list[Alarm] | None = None
 ) -> list[WakeRow]:
     """One row per workstream something is waiting on, sleepers with waiters first.
 

@@ -20,6 +20,7 @@ SHACLINC_ITEMS = {
     "bad_blocker": "test_incremental_equals_full_after_an_edit[_bad_blocker]",
     "untitled": "test_incremental_equals_full_after_an_edit[_untitled]",
     "sequence": "test_edits_in_sequence_stay_equal",
+    "items": "test_every_test_of_this_file_is_an_item_of_the_build",
 }
 # nemik:W2345: the gate-only aggregate test over the three git-fed verdict files (below). Named gate_*.py, not
 # test_*.py, so the glob does not find it and the image's plain pytest never collects it. Manual, so no wildcard
@@ -123,6 +124,8 @@ TARGETS = [(src, "") for src in glob(["tests/test_*.py"]) if src != "tests/test_
             + (["tools/gate_wasm.sh", "tools/build_wasm.sh", "tools/gate_staged.sh"] if src == "tests/test_gate_wasm.py" else [])
             # nemik:W2386: the wheel test builds a wheel from the real pyproject and the whole skill directory
             + (glob(["skills/nemik/**"], exclude = ["skills/nemik/SKILL.md"], allow_empty = True) if src == "tests/test_skill_in_wheel.py" else [])
+            # nemik:W2387: the README test reads the README and checks the adopting guide exists
+            + (["README.md", "docs/adopting.md"] if src == "tests/test_readme_commands.py" else [])
             # nemik:W2345: the aggregate test reads the three verdict files the build actions wrote, through the verdict tool's own parser
             + ([":gate_verdict_named_inputs", ":gate_verdict_wheels", ":gate_verdict_working_card", "tools/gate_verdict.py", "tools/hook_facts.py", "tools/nemik_src.py"] if src in LIVE else [])
             # nemik:W2357: the retro baseline's test reads the ratchet declaration and the declared rises
@@ -189,6 +192,8 @@ TARGETS = [(src, "") for src in glob(["tests/test_*.py"]) if src != "tests/test_
             + (["tools/pycheck_file.sh"] if src == "tests/test_pycheck_file.py" else [])
             # nemik:W2060: the pipe repro the pre-commit's Broken pipe (nemik:W2053) is reproduced with
             + (["tools/pipe_repro.sh"] if src == "tests/test_pipe_repro.py" else [])
+            # nemik:W2242: the shell and Codon file checks: their scripts, read and run, and the pinned Codon they run
+            + (["tools/shellcheck_file.sh", "tools/codon_probe_file.sh", "@codon//:files", "@codon//:bin/codon"] if src == "tests/test_house_file_checks.py" else [])
             # nemik:W521: the gate test reads the hook and the script that runs the //:precommit suite
             + ([".githooks/pre-commit", "tools/gate_staged.sh"] if src == "tests/test_precommit_gate.py" else [])
             # nemik:W589: the replica script's buildctl command line is held to the Containerfile's stage
@@ -220,6 +225,8 @@ TARGETS = [(src, "") for src in glob(["tests/test_*.py"]) if src != "tests/test_
             + (["//tests/fixtures:pace"] if src in ("tests/test_pace_floors.py", "tests/test_required_value.py") else [])
             # nemik:W1033: the round file contract test reads the recorded round file
             + (["//tests/fixtures:round"] if src in ("tests/test_round_contract.py", "tests/test_roundgauges.py") else [])
+            # nemik:W2419: the planted-umbrellas test publishes this fixture's queue as a static page
+            + (["//tests/fixtures:umbrellas"] if src == "tests/test_webpage_umbrellas.py" else [])
             # nemik:W2043: the apischema goldens, and the call census's registry, tool and codon
             + (["//tests/fixtures/apischema:apischema-golden.json", "//tests/fixtures/apischema:apischema-manifest.json", "//tests/fixtures/apischema:apischema-cases.json"] if src == "tests/test_schemagen.py" else [])
             + (["//tests/fixtures/apischema:apischema-errors.json", "//tests/fixtures/apischema:apischema-manifest.json"] if src == "tests/test_schemagen_errors.py" else [])
@@ -258,7 +265,7 @@ TARGETS = [(src, "") for src in glob(["tests/test_*.py"]) if src != "tests/test_
             "NEMIK_MPXJ_CLASSPATH": "$(rootpaths :mpxj_classpath)",
         } if src == "tests/test_mpxj.py" else {}) | ({
             "NEMIK_CODON": "$(rootpath @codon//:bin/codon)",
-        } if src in ("tests/test_codon_pin.py", "tests/test_codon_census.py", "tests/test_codon_calls.py", "tests/test_codon_wall_table.py", "tests/test_num.py", "tests/test_flow_codon.py") else {}),
+        } if src in ("tests/test_codon_pin.py", "tests/test_codon_census.py", "tests/test_codon_calls.py", "tests/test_codon_wall_table.py", "tests/test_num.py", "tests/test_flow_codon.py", "tests/test_house_file_checks.py") else {}),
     )
     for src, item in TARGETS
 ]
@@ -463,4 +470,20 @@ sh_binary(
     name = "pycheck_file",
     srcs = ["tools/pycheck_file.sh"],
     data = [":.venv", "pyproject.toml", "ruff-edit.toml", "ruff-house.toml", "mypy-house.ini"],
+)
+
+# nemik:W2242: the other house checks of one file, beside pycheck_file. `bazel run //:shellcheck_file -- PATH...`
+# runs the built venv's mikemol-shellcheck --check-file (0 clean, 1 findings, 2 could not look); `bazel run
+# //:codon_probe_file -- FILE...` compiles and runs each file with the pinned @codon, never fetching one.
+sh_binary(
+    name = "shellcheck_file",
+    srcs = ["tools/shellcheck_file.sh"],
+    data = [":.venv"],
+)
+
+sh_binary(
+    name = "codon_probe_file",
+    srcs = ["tools/codon_probe_file.sh"],
+    args = ["$(rlocationpath @codon//:bin/codon)"],
+    data = ["@codon//:files", "@codon//:bin/codon"],
 )

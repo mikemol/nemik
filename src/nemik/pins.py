@@ -19,8 +19,7 @@ from nemik.flags import command_line, parse_flags
 from nemik.queuefiles import default_root
 from nemik.say import say, warn
 from nemik.spawn import NO_LIMIT, capture
-from nemik.tomlreader import loads
-from nemik.tomlview import table, tables
+from nemik.tomlreader import ARRAY, STRING, TABLE, Toml, read
 
 VALUED = ["--root", "--max-behind", "--receipt", "--stuck-after"]
 SWITCHES = ["--help", "--no-cluster"]
@@ -244,6 +243,26 @@ RECEIPT = Path.home() / ".local/share/uv/tools/nemik/uv-receipt.toml"
 _REV = re.compile(r"[?&]rev=([0-9a-f]{7,40})")
 
 
+def _under(doc: Toml, at: int, key: str, kind: str) -> list[int]:
+    # The value of a table's key, when there is one and it is of that kind: a list of one or none
+    if doc.kind(at) != TABLE or not doc.has(at, key):
+        return []
+    child = doc.child(at, key)
+    return [child] if doc.kind(child) == kind else []
+
+
+def _nemik_sources(doc: Toml) -> list[str]:
+    # The `git` of each requirement of a uv receipt that is nemik's
+    out: list[str] = []
+    for tool in _under(doc, doc.root, "tool", TABLE):
+        for listed in _under(doc, tool, "requirements", ARRAY):
+            for req in doc.items(listed):
+                names = [doc.text(at) for at in _under(doc, req, "name", STRING)]
+                if names == ["nemik"]:
+                    out.extend([doc.text(at) for at in _under(doc, req, "git", STRING)])
+    return out
+
+
 def installed(receipt: Path) -> Named | Unnamed:
     """nemik:W379: the commit the host's `uv tool install` of nemik was made from.
 
@@ -256,10 +275,9 @@ def installed(receipt: Path) -> Named | Unnamed:
     """
     if not receipt.is_file():
         return Unnamed("no receipt")
-
-    tool = table(loads(receipt.read_text(encoding="utf-8")).get("tool"))
-    for req in tables(tool.get("requirements")):
-        if req.get("name") == "nemik" and (m := _REV.search(str(req.get("git", "")))):
+    for source in _nemik_sources(read(receipt.read_text(encoding="utf-8"))):
+        m = _REV.search(source)
+        if m:
             return Named(str(m[1]))
     return Unnamed("the receipt names no commit of nemik")
 
@@ -289,7 +307,9 @@ def deployed(scratch: Path, namespace: str = "nemik") -> Named | Unnamed:
     if run.returncode != 0:
         return Unnamed(f"kubectl exited {run.returncode}")
     m = _IMAGE_SHA.search(run.stdout.strip())
-    return Named(str(m[1])) if m else Unnamed("the image tag carries no commit")
+    if m:
+        return Named(str(m[1]))
+    return Unnamed("the image tag carries no commit")
 
 
 def _shown(distance: Counted | Uncounted, unknown: str) -> str:

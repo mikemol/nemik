@@ -6,13 +6,47 @@ from typing import TYPE_CHECKING
 
 from rdflib import RDF, Graph
 
+from nemik import shaclinc
 from nemik.adapter import NEMIK, OSLC_CM, waypoint_uri, workstream_uri
 from nemik.blocks import annotate
 from nemik.check import shapes
 from nemik.shaclinc import findings
 
 if TYPE_CHECKING:
+    import pytest
     from rdflib.term import Node
+
+
+def test_an_edit_of_a_neighbour_alone_flips_the_verdict_of_a_card_that_reads_it(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """nemik:W3320: the umbrella and the waiter are judged again, though no triple of theirs moved.
+
+    Only the kid's state is edited. The umbrella reads it through the kid's edge, and the waiter,
+    two hops off, through the umbrella; each loses a finding, as in a run that starts cold.
+    """
+    g, top, one, _, waiter = _world()
+    sh = shapes()
+    annotate(g)
+    before = findings("neighbour", g, sh)
+    old = set(g)
+    judged: list[set[Node]] = []
+    real = shaclinc.aimed
+
+    def seen(rules: Graph, data: Graph, live: set[Node]) -> Graph:
+        judged.append(live)
+        return real(rules, data, live)
+
+    monkeypatch.setattr(shaclinc, "aimed", seen)
+    _close(g, one)
+    after = findings("neighbour", g, sh)
+    assert {s for s, _, _ in old ^ set(g)} == {one}
+    [live] = judged
+    assert {top, waiter} <= live
+    for card in (top, waiter):
+        lost = {m for f, _, m in before if f == card}
+        assert lost > {m for f, _, m in after if f == card}
+    assert sorted(after) == sorted(findings("neighbour-cold", g, sh))
 
 
 def _card(g: Graph, repo: str, symbol: str, state: Node) -> Node:

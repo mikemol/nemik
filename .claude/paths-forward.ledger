@@ -12986,3 +12986,88 @@
 2026-12-29T12:00:13Z  status W2348 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
 2026-12-29T12:02:15Z  interrupt W3313 minted    -         "No function of src/nemik takes a bare '*,' marker, so codon-walls.json falls by the 19 modules that reach one"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W2347
 2026-12-29T12:03:12Z  status W569 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T12:23:14Z  status W569 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T12:27:12Z  status W3296 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T12:27:13Z  status W3168 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T12:27:14Z  status W2222 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T12:27:15Z  status W2236 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T12:27:16Z  status W2239 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T12:32:49Z  interrupt W3314 minted    -         "Each build of the pod has a CPU-time bound, a build that reaches it is counted as a series, and its partial snapshot is removed"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3303
+2026-12-29T12:32:51Z  interrupt W3315 minted    -         "Why a warm build of the pod costs 235 s of CPU and not the 16 s of October, and the two builders 1.7 cores all day"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3303
+2026-12-29T12:33:32Z  status W3315 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T12:33:35Z  status W3314 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T12:39:17Z  status W2358 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T12:53:06Z  status W3297 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T12:55:50Z  interrupt W3316 minted    -         "The pod's builders start builds no closer than a set interval, so that a cheap build costs fewer cores and not more builds"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3315
+2026-12-29T12:55:54Z  status W3314 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T12:55:54Z  status W3315 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T12:56:59Z  status W3316 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T13:01:41Z  status W2360 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T13:12:45Z  status W2376 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T13:13:56Z  status W2376 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T13:23:01Z  interrupt W3317 minted    -         "A publish costs what changed: each queue's parse, ledger and documents are reused by content, and only changed files are written"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=github:W511
+2026-12-29T13:27:51Z  interrupt W3318 minted    -         "One memo by input hash, kept beside the snapshots: a queue's and a ledger's triples, its TRS feed, outbox and goals are made again only when what they read changed"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3317
+2026-12-29T13:27:55Z  interrupt W3319 minted    -         "The fleet's rank and salience leave each repo's piece for one small fleet file, so a change in one repo rewrites its own piece and that file"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3317
+2026-12-29T13:27:59Z  interrupt W3320 minted    -         "After a change of 14 cards the rule check still takes 27 to 41 s on main: name the nodes it judges again and the rules that cost it"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3317
+2026-12-29T13:28:03Z  interrupt W3321 minted    -         "graph.json's document costs 23 s of CPU after a change of one queue: which of its parts read the whole fleet, and which can be kept"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3317
+2026-12-29T13:28:39Z  status W3317 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T13:28:43Z  status W3320 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T14:50:41Z  status W2387 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T14:52:49Z  status W2405 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T18:40:39Z  interrupt W3322 minted    -         "A witness that can never hold says so: nemik-witnesses' dry run names an empty join, a series with no sample and a bound outside its range"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=github:W530
+2026-12-29T18:40:43Z  interrupt W3323 minted    -         "The 60 image witnesses read the image that running containers were told to run, not a tag of any pod the store remembers"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=github:W530
+2026-12-29T18:40:47Z  interrupt W3324 minted    -         "The pace file and mtools' guard give one answer on a ratchet that the guard skips: retro-handoff-baseline reads behind and refuses nobody"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=github:W530
+2026-12-29T18:40:50Z  interrupt W3325 minted    -         "A long wait raises what it waits on in the live ranking, not only in the --flow audit"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=github:W531
+2026-12-29T18:40:54Z  interrupt W3326 minted    -         "A pace file older than mtools reads it for lifts no card's band either: behind_files refuses the age that the guard refuses"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=github:W531
+2026-12-29T18:40:58Z  interrupt W3327 minted    -         "A repo's stalled working cards and unmanifested ready cards are falling series on the pace board, not a warning that is always on"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=github:W531
+2026-12-29T18:41:49Z  status W2419 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T18:45:11Z  status W3189 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T18:59:57Z  status W2424 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T19:17:58Z  interrupt W3328 minted    -         "A hook whose program is not there or cannot run is a Violation of its repo: the harness lets every command through and nobody is told"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=github:W534
+2026-12-29T19:18:01Z  interrupt W3329 minted    -         "A guard that runs and refuses nothing is found: each repo's PreToolUse guards are asked about one input that each has to refuse"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=github:W534
+2026-12-29T19:18:54Z  status W2438 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T19:19:56Z  interrupt W3330 minted    -         "A session that cannot find the fence no longer replaces the whole fleet's nemik-check result by COULD NOT RUN"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=github:W534
+2026-12-29T19:28:55Z  status W3330 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T19:28:58Z  status W3329 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T20:18:05Z  interrupt W3331 minted    -         "Eleven re-baselines of luthen-observability are declared before it repins past mtools:W4930, so a recount earns no paydown"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=mtools:W4939
+2026-12-29T20:18:08Z  interrupt W3332 minted    -         "Each repo's declared JSON ratchets count what they list: the census value equals the entries, and an edit of an underscore key moves nothing"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=mtools:W4941
+2026-12-29T20:24:30Z  status W2454 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T20:25:53Z  status W2465 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T20:25:56Z  interrupt W3333 minted    -         "The pace computed at fff06b10 and at today's main over one set of series: each row that differs, with its old and new verdict and the change that moved it"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=github:W524
+2026-12-29T20:30:56Z  status W3333 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T21:34:41Z  status W2309 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T21:34:43Z  status W2332 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T21:34:44Z  status W2334 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T21:34:46Z  status W2342 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T21:34:47Z  status W2353 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T21:34:48Z  status W2242 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T21:34:49Z  status W3304 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T21:34:51Z  status W2347 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T21:34:52Z  status W2348 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T21:34:53Z  status W569 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T21:34:54Z  status W3320 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T21:34:55Z  status W3316 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T21:34:57Z  status W2387 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T21:34:58Z  status W2405 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T21:34:59Z  status W2419 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T21:35:00Z  status W3189 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T21:37:36Z  status W3316 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T21:37:39Z  status W3320 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T22:04:44Z  interrupt W3334 minted    -         "The pod's build loop asks a tested Python function whether to build now or wait, and its shell only calls it"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=github:W524
+2026-12-29T22:04:57Z  status W3334 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T22:15:06Z  status W3332 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T22:15:27Z  status W3316 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T22:15:29Z  status W3320 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T22:27:41Z  status W2477 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T22:27:41Z  status W2478 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T22:28:00Z  status W2477 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T23:15:39Z  status W3328 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T23:16:55Z  interrupt W3335 minted    -         "The hooks that run from a checkout's own .venv or a bare name are counted by repo, from today's number down: one more is refused the day it appears"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=github:W539
+2026-12-29T23:17:09Z  status W3335 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T23:29:43Z  interrupt W3336 minted    -         "test_modes' clock test failed once by an assertion in a loaded run and not in 61 more: find which step, or make a failure name it"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=github:W524
+2026-12-29T23:36:34Z  status W3336 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-29T23:54:20Z  status W3336 blocked>done writer    "blocked -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T01:26:50Z  interrupt W3337 minted    -         "Every test function of the suite is run by some bazel target: the number collected equals the number the gate ran, or the difference is named"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=github:W524
+2026-12-30T02:32:58Z  status W2482 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T02:32:58Z  status W2487 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T02:58:55Z  interrupt W3338 minted    -         "Retro: off-round stack W2309, W2332, W2334, W2342, W2347, W2353 left the published round"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W2309

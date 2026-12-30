@@ -52,12 +52,6 @@
  "pending": {
   "closed_since": "'JSON' does not match expected type 'object'"
  },
- "pins": {
-  "cli": "__init__() missing 1 required positional argument: 'func'",
-  "deployed": "'Named' does not match expected type 'Unnamed'",
-  "installed": "__init__() missing 1 required positional argument: 'func'",
-  "main": "__init__() missing 1 required positional argument: 'func'"
- },
  "preview": {
   "compact": "'OrderedDict[str,object]' does not match expected type 'OrderedDict[str,str]'"
  },

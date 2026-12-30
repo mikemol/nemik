@@ -902,7 +902,11 @@ def queue_dirty_lines(
             continue
         dirty = state == history.DIRTY
         mark = folder / f"{repo}.since"
-        held = history.dirty_for(mark, dirty=dirty, now=int(now.timestamp()))
+        held = (
+            history.dirty_for(mark, int(now.timestamp()))
+            if dirty
+            else history.clean_since_scrape(mark)
+        )
         flags.append(f"nemik_queue_dirty{tags} {int(dirty)}")
         seconds.append(f"nemik_queue_dirty_seconds{tags} {held}")
     return flags + seconds + unknown

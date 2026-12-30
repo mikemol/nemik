@@ -43,6 +43,8 @@ COPY skills ./skills
 # nemik:W122: test_architecture gates ARCHITECTURE.md against the source, so the image gate carries
 # the paper and its checks, and the docs extra (paperkit) that runs them. -rs names every skip.
 COPY ARCHITECTURE.md paper.toml warrants.bib rubric.tsv ./
+# nemik:W2387: test_readme_commands holds the README's command tables to pyproject.toml.
+COPY README.md ./
 COPY checks ./checks
 # nemik:W455: every path the Bazel test targets read as data must be here too (tests/test_containerfile.py
 # holds the two lists equal): docs/positioning.md (W361) and tools/nemik_client.py (W442) were missing,

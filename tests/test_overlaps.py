@@ -5,7 +5,7 @@
 from rdflib import Graph, Literal
 
 from nemik.adapter import NEMIK, OSLC_CM, STATE, waypoint_uri
-from nemik.overlaps import overlaps
+from nemik.overlaps import cross_overlaps, overlaps
 
 
 def _wp(g: Graph, repo: str, sym: str, status: str, *tags: str) -> None:
@@ -24,4 +24,4 @@ def test_live_shared_tags_grouped_and_cross_filters_local() -> None:
     _wp(g, "b", "W8", "done", "docs", "cli")  # not live
     _wp(g, "b", "W9", "blocked", "cli")  # not live
     assert overlaps(g) == {"cli": ["a:W1", "a:W2"], "docs": ["a:W1", "b:W7"]}
-    assert overlaps(g, cross=True) == {"docs": ["a:W1", "b:W7"]}
+    assert cross_overlaps(g) == {"docs": ["a:W1", "b:W7"]}

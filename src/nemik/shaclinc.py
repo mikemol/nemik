@@ -44,6 +44,10 @@ HUB = 40  # a node with more neighbours than this (a workstream) is judged, not 
 # nemik:W2255: the one type that makes a hub a workstream, by its whole IRI: a type from another
 # vocabulary that happens to be called Workstream must not put the hub restriction on an umbrella
 WORKSTREAM = URIRef("https://github.com/mikemol/nemik/ns#Workstream")
+# nemik:W3320: every way that SHACL Core lets a shape declare what it judges, but the implicit one
+# (a shape that is a class itself): no shape here uses it, and tests/test_shaclinc.py refuses one
+TARGETS = (SH.targetNode, SH.targetClass, SH.targetSubjectsOf, SH.targetObjectsOf)
+SUBCLASS = URIRef("http://www.w3.org/2000/01/rdf-schema#subClassOf")
 
 
 def export_cache() -> Held:
@@ -283,11 +287,70 @@ def _judged(
     reads = hub_reads(shapes)
     sub = Graph()
     for t in now:
-        if t[0] in near or (
-            t[0] in wide and ("?" in reads or _tail(str(t[1])) in reads)
+        if (
+            t[0] in near
+            # nemik:W3320: every one, as a full run sees them: a class is any number of these away
+            # from the one that a shape targets, and the neighbourhood is only `hops` deep
+            or t[1] == SUBCLASS
+            or (t[0] in wide and ("?" in reads or _tail(str(t[1])) in reads))
         ):
             sub.add(t)
     return sub
+
+
+def _targets(shapes: Graph, shape: Node, data: Graph) -> set[Node]:
+    """Find the nodes of `data` that a shape's own declarations aim it at.
+
+    Returns:
+        The nodes sh:targetNode names, the instances of each sh:targetClass and of its subclasses,
+        the subjects of each sh:targetSubjectsOf and the objects of each sh:targetObjectsOf.
+
+    """
+    found = set(shapes.objects(shape, SH.targetNode))
+    for declared in shapes.objects(shape, SH.targetClass):
+        for each in data.transitive_subjects(SUBCLASS, declared):
+            found |= set(data.subjects(RDF.type, each))
+    for p in shapes.objects(shape, SH.targetSubjectsOf):
+        found |= {s for s, _, _ in data.triples((None, p, None))}
+    for p in shapes.objects(shape, SH.targetObjectsOf):
+        found |= {o for _, _, o in data.triples((None, p, None))}
+    return found
+
+
+def aimed(shapes: Graph, data: Graph, live: set[Node]) -> Graph:
+    """Aim every shape at the live nodes it targets, by name, and at no other (nemik:W3320).
+
+    The graph the live nodes are judged in holds their neighbours too, which the shapes read. They
+    are nodes of the targeted classes themselves, so pyshacl judged each of them, 3837 for 581 live
+    ones after a change of 14 cards, and the answers were thrown away: 40 s where 7 do.
+
+    Not pyshacl's focus_nodes option: it cuts the value nodes that a nested shape is handed as well
+    as the targets, so a nested shape passes unread (23 rows too many for the same change).
+
+    The copy keeps the prefixes, by which pyshacl writes the names in a message. A shape that hands
+    a value to another shape (sh:node, sh:qualifiedValueShape, a property of a property) can have a
+    result on that value, and would lose it when only the value is live: no shape here is one, and
+    tests/test_shaclinc.py refuses the first.
+
+    Args:
+        shapes: The shapes graph.
+        data: The graph to be judged.
+        live: The nodes whose results are wanted.
+
+    Returns:
+        A copy of the shapes graph whose only target declarations are sh:targetNode.
+
+    """
+    out = Graph()
+    for prefix, namespace in shapes.namespaces():
+        out.bind(prefix, namespace)
+    for t in shapes:
+        if t[1] not in TARGETS:
+            out.add(t)
+    for shape in {s for p in TARGETS for s in shapes.subjects(p)}:
+        for node in _targets(shapes, shape, data) & live:
+            out.add((shape, SH.targetNode, node))
+    return out
 
 
 def findings(key: str, data: Graph, shapes: Graph) -> list[tuple[Node, str, str]]:
@@ -319,7 +382,10 @@ def identified(
     last = _LAST.get(key)
     texts = sorted(str(t) for t in shapes.objects(None, SH.select))
     hops = radius(texts)  # nemik:W626: derived from the shapes
-    if last is None or hops == UNBOUNDED:
+    # nemik:W3320: a class made a subclass, or no longer one, targets its instances however many
+    # and far they are, and no shape names the predicate, so the diff below would not see it
+    reclassed = last is not None and any(t[1] == SUBCLASS for t in last[0] ^ now)
+    if last is None or hops == UNBOUNDED or reclassed:
         by_focus = shacl_results(data, shapes)
     else:
         before, by_focus = last[0], dict(last[1])
@@ -340,13 +406,15 @@ def identified(
             by_focus.pop(n, None)
         live = focus & subjects
         if live:
-            # Not pyshacl's focus_nodes: it applies every shape to a named node whatever the shape
-            # targets. The focus nodes' own triples and their neighbours' make a subgraph validated
-            # whole, so targets select exactly as in a full run; only the focus nodes' results are
-            # kept. A hub judged here (a workstream) is judged against ALL its neighbours, or a
+            # The focus nodes' own triples and their neighbours' make a subgraph. Each shape finds
+            # its targets there exactly as in a full run, and judges those that are focus nodes
+            # (aimed). A hub judged here (a workstream) is judged against ALL its neighbours, or a
             # shape over the whole repo ("no working card") would see only part of it.
             sub = _judged(now, adjacent, live, hops, shapes)
-            for f, rows in shacl_results(sub, shapes).items():
+            # by these pyshacl writes a node's name in a message that a shape does not word itself
+            for prefix, namespace in data.namespaces():
+                sub.bind(prefix, namespace)
+            for f, rows in shacl_results(sub, aimed(shapes, sub, live)).items():
                 if f in live:
                     by_focus[f] = rows
     _LAST[key] = (now, by_focus)

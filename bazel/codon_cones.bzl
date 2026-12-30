@@ -158,8 +158,10 @@ CODON_CONES = {
         "src/nemik/exportv2.py",
         "src/nemik/exportwire.py",
         "src/nemik/flags.py",
+        "src/nemik/jsonarena.py",
         "src/nemik/queuefiles.py",
         "src/nemik/say.py",
+        "src/nemik/tracker.py",
         "src/nemik/urnbase.py",
         "src/nemik/withheld.py",
     ],
@@ -187,6 +189,11 @@ CODON_CONES = {
     "g0rows": [
         "src/nemik/__init__.py",
         "src/nemik/g0rows.py",
+    ],
+    "gatecost": [
+        "src/nemik/__init__.py",
+        "src/nemik/gatecost.py",
+        "src/nemik/tracker.py",
     ],
     "histdocs": [
         "src/nemik/__init__.py",
@@ -381,7 +388,6 @@ CODON_CONES = {
         "src/nemik/shellquote.py",
         "src/nemik/spawn.py",
         "src/nemik/tomlreader.py",
-        "src/nemik/tomlview.py",
     ],
     "pollevents": [
         "src/nemik/__init__.py",
@@ -585,6 +591,14 @@ CODON_CONES = {
     "where": [
         "src/nemik/__init__.py",
         "src/nemik/where.py",
+    ],
+    "withheld": [
+        "src/nemik/__init__.py",
+        "src/nemik/_typing.py",
+        "src/nemik/jsonarena.py",
+        "src/nemik/tracker.py",
+        "src/nemik/urnbase.py",
+        "src/nemik/withheld.py",
     ],
     "witnessreads": [
         "src/nemik/__init__.py",

@@ -1,0 +1,15 @@
+{
+ "counter": 9,
+ "project_root": "/fixture/umb",
+ "residue": [],
+ "version": 1,
+ "waypoints": [
+  {"blocked_kind": null, "blocked_on": [], "enables": ["W1", "W2", "W3"], "status": "ready", "symbol": "W9", "title": "umb W9"},
+  {"blocked_kind": null, "blocked_on": [], "enables": ["W4", "W5"], "status": "ready", "symbol": "W8", "title": "umb W8"},
+  {"blocked_kind": "agent", "blocked_on": ["W9"], "enables": [], "status": "blocked", "symbol": "W1", "title": "umb W1"},
+  {"blocked_kind": "agent", "blocked_on": ["W9"], "enables": [], "status": "blocked", "symbol": "W2", "title": "umb W2"},
+  {"blocked_kind": "agent", "blocked_on": ["W9"], "enables": [], "status": "blocked", "symbol": "W3", "title": "umb W3"},
+  {"blocked_kind": "agent", "blocked_on": ["W8"], "enables": [], "status": "blocked", "symbol": "W4", "title": "umb W4"},
+  {"blocked_kind": "agent", "blocked_on": ["W8"], "enables": [], "status": "blocked", "symbol": "W5", "title": "umb W5"}
+ ]
+}

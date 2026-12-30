@@ -13,7 +13,9 @@ from pathlib import Path
 from typing import TypedDict
 
 import installed
+import pytest
 import yaml
+from mikemol.procrun.proc import capture
 
 from nemik import staticserve
 
@@ -25,6 +27,98 @@ SNAPSHOT_MI = 171
 SNAPSHOT_GROWTH_MI = 1.91  # a day: 3.62 bytes for each of the queues' 0.55 MB a day
 DAYS_TO_HOLD = 120
 SNAPSHOTS_AT_PEAK = 5  # the three kept, the one being written, and a stray one
+
+
+def _put(path: Path, body: str) -> None:
+    """Write an executable shell file."""
+    path.write_text(f"#!/bin/sh\n{body}\n", encoding="utf-8")
+    path.chmod(0o755)
+
+
+def _next_pass(tmp: Path, publish: str, seconds: int, withheld: int) -> int:
+    """Run the real loop to the start of its second pass; its commands and clock are stand-ins.
+
+    What nemik-exports --unstamped prints is tested in tests/test_exportcli.py; here it is a line
+    that changes when a card is withheld. With a file `old-image` in `tmp` it knows no such flag.
+
+    Args:
+        tmp: An empty directory for the stand-ins and the snapshots.
+        publish: What the stand-in for nemik-serve does, in the snapshots directory.
+        seconds: How long the first pass takes by the stand-in clock.
+        withheld: The second at which the list withholds one more card.
+
+    Returns:
+        The seconds from the start of the first pass to that of the second.
+
+    """
+    builder = _containers()["builder"]
+    named = {v["name"]: v.get("value", "") for v in builder["env"]}
+    tools, srv = tmp / "bin", tmp / "srv"
+    tools.mkdir()
+    srv.mkdir()
+    (srv / "current").symlink_to("snap-1")
+    _put(tools / "date", f"cat '{tmp}/now'")
+    _put(tools / "step", f"now=$(($(cat '{tmp}/now') + $1))\necho $now >'{tmp}/now'")
+    _put(tools / "sleep", "exec step $1")
+    _put(tools / "nemik-serve", f"step {seconds}\ncd '{srv}' || exit 9\n{publish}")
+    _put(
+        tools / "nemik-exports",
+        "case $* in *--unstamped)\n"
+        f"  if [ -e '{tmp}/old-image' ]; then exit 2; fi\n"
+        f"  if [ $(cat '{tmp}/now') -ge {withheld} ]; then echo a:W1; else echo none; fi\n"
+        "  exit 0 ;;\nesac\n"
+        f"if [ -e '{tmp}/again' ]; then kill $PPID; fi\necho >'{tmp}/again'",
+    )
+    script = "\n".join(builder["args"])
+    script = script.replace("/app/.venv/bin", str(tools)).replace("/srv", str(srv))
+    env = {
+        "PATH": f"{tools}:/usr/bin:/bin",
+        "BUILD_INTERVAL_S": named["BUILD_INTERVAL_S"],
+    }
+    (tmp / "now").write_text("0", encoding="utf-8")
+    capture([str(tools / "step"), "0"], env=env)
+    capture(["sh", "-c", script], env=env)
+    return int((tmp / "now").read_text(encoding="utf-8"))
+
+
+FLIP = "ln -sfn snap-2 current"
+NEVER = 9999
+
+
+@pytest.mark.parametrize(
+    ("publish", "seconds", "withheld", "began"),
+    [
+        (":", 1, NEVER, 31),
+        (FLIP, 235, NEVER, 625),
+        (FLIP, 40, NEVER, 610),
+        (FLIP, 1036, NEVER, 1066),
+        ("exit 1", 2, NEVER, 32),
+        ("exit 1", 300, NEVER, 600),
+        (FLIP, 235, 100, 265),
+        (FLIP, 235, 300, 325),
+    ],
+)
+def test_a_build_starts_an_interval_after_the_one_before_it(
+    publish: str, seconds: int, withheld: int, began: int, tmp_path: Path
+) -> None:
+    """nemik:W3316: a build waits out the interval, unless the withheld list changes.
+
+    A pass that built nothing looks again in 30 s, and so does one that was refused at once (a
+    stopped producer's list). A build that failed after minutes of work waits, or it would be a
+    builder that never rests. A card withheld during the build or after it is not left on the page
+    for the rest of the interval, and a new as_of alone starts nothing.
+    """
+    assert _next_pass(tmp_path, publish, seconds, withheld) == began
+
+
+def test_a_list_that_cannot_be_read_holds_no_build_back(tmp_path: Path) -> None:
+    """nemik:W3316: the manifest can reach a pod before the image whose tool has --unstamped.
+
+    MUTANT: two failed readings that are alike read as no change, and a card withheld meanwhile
+    stays on the page for the rest of the interval.
+    """
+    (tmp_path / "old-image").touch()
+    assert _next_pass(tmp_path, FLIP, 235, NEVER) == 235 + 30
 
 
 class Mount(TypedDict, total=False):

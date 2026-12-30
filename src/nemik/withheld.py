@@ -16,14 +16,82 @@ content, not losing the dependency). An edge between two withheld items is dropp
 import json
 
 from nemik._typing import TYPE_CHECKING
+from nemik.jsonarena import escape
+from nemik.tracker import BOOL, DICT, INT, LIST, REAL, STR, Tree, parse_tree
 from nemik.urnbase import BASE
 
 if TYPE_CHECKING:
     from pathlib import Path
 
+STAMP = "as_of"  # when the list was written: luthen writes it again every minute
+
 
 class WithheldError(ValueError):
     """The withheld list is missing or unreadable: never publish ungated."""
+
+
+def _leaf(tree: Tree, at: int) -> str:
+    """Write a parsed value that holds no other as JSON.
+
+    Returns:
+        The JSON text.
+
+    """
+    kind = tree.kinds[at]
+    if kind == STR:
+        return '"' + escape(tree.texts[at]) + '"'
+    if kind == INT:
+        return str(tree.wholes[at])
+    if kind == REAL:
+        return str(tree.reals[at])
+    if kind == BOOL:
+        return "true" if tree.flags[at] else "false"
+    return "null"
+
+
+def _compact(tree: Tree, at: int) -> str:
+    """Write a parsed value as JSON with no space in it and an object's members by name.
+
+    Returns:
+        The JSON text; of two texts that hold the same value, the same.
+
+    """
+    if tree.kinds[at] == LIST:
+        return "[" + ",".join([_compact(tree, kid) for kid in tree.kids[at]]) + "]"
+    if tree.kinds[at] == DICT:
+        names, kids = tree.names[at], tree.kids[at]
+        named = sorted([(names[i], kids[i]) for i in range(len(names))])
+        pairs = ['"' + escape(n) + '":' + _compact(tree, kid) for n, kid in named]
+        return "{" + ",".join(pairs) + "}"
+    return _leaf(tree, at)
+
+
+def unstamped(text: str) -> str:
+    """Say what a withheld list holds, whenever it was written (nemik:W3316).
+
+    Two readings of the list are compared by this, to know that something is withheld or released:
+    its stamp moves every minute with nothing else.
+
+    Args:
+        text: The list, as JSON.
+
+    Returns:
+        The list in one line of JSON without its as_of, the same however the text was spaced and
+        whatever the order of an object's members. It is not judged: load does that for a build.
+
+    Raises:
+        ValueError: the text is not JSON (parse_tree's), or is not an object.
+
+    """
+    tree = parse_tree(text)
+    top = tree.root
+    if tree.kinds[top] != DICT:
+        message = "expected an object"
+        raise ValueError(message)
+    kept = [at for at in range(len(tree.names[top])) if tree.names[top][at] != STAMP]
+    tree.kids[top] = [tree.kids[top][at] for at in kept]
+    tree.names[top] = [tree.names[top][at] for at in kept]
+    return _compact(tree, top)
 
 
 def _ref(item: object) -> str:

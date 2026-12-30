@@ -42,6 +42,38 @@ of the format:
 | `nemik-floor-asks` | Exits 1 when a `summit/floor/*.bib` ask's `waypoint` field names a missing or dropped waypoint. |
 | `nemik-serve` | The web view: `/` (dependency graph), `/graph.json`, `/graph.ttl`, `/inbound/<repo>`, `/operator`, `/wake`, `/metrics`. |
 
+To put a repo's queue under nemik, start at [docs/adopting.md](docs/adopting.md): installing the
+writer, the ledger line grammar, what nemik reads from a queue, and the known writer gaps.
+
+The other console scripts, each named with the module that implements it (`nemik-<name>` runs
+`<module>:<function>` from `pyproject.toml`; the skill in `skills/nemik/SKILL.md` says when to use
+which; nemik:W2387 pins this list to `[project.scripts]` with `tests/test_readme_commands.py`):
+
+| Command | Module |
+|---|---|
+| `nemik-collapse` | `nemik.check` |
+| `nemik-static` | `nemik.staticserve` |
+| `nemik-days` | `nemik.calendars` |
+| `nemik-calendar-write` | `nemik.calwrite` |
+| `nemik-history` | `nemik.history` |
+| `nemik-pins` | `nemik.pins` |
+| `nemik-critical` | `nemik.check` |
+| `nemik-work` | `nemik.shims.work_cli` |
+| `nemik-starved` | `nemik.starved` |
+| `nemik-replica` | `nemik.replica_cli` |
+| `nemik-ask` | `nemik.shims.ask_cli` |
+| `nemik-pacing` | `nemik.pacing` |
+| `nemik-export` | `nemik.mspdi` |
+| `nemik-import` | `nemik.importer` |
+| `nemik-exports` | `nemik.exportcli` |
+| `nemik-stackable` | `nemik.stackable_cli` |
+| `nemik-overlaps` | `nemik.overlaps` |
+| `nemik-witnesses` | `nemik.witnesses_cli` |
+| `nemik-hostroot` | `nemik.hostroot_cli` |
+| `nemik-ics` | `nemik.vtodo` |
+| `nemik-tasks` | `nemik.vtodo` |
+| `nemik-stale` | `nemik.stale` |
+
 `.venv` is the venv Bazel builds (`bazel build //:.venv`), the same one every test runs under;
 rebuild it after a source or lock change, and never `uv sync` into it (nemik:W101).
 

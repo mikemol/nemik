@@ -78,7 +78,7 @@ from nemik.letters import FOLD, PLAIN
 from nemik.letters import report as letters_report
 from nemik.luthenseries import board, load
 from nemik.outbox import outbox
-from nemik.overlaps import overlaps
+from nemik.overlaps import cross_overlaps, overlaps
 from nemik.pacepublish import metric_lines, read_pace, readable_lines
 from nemik.pacing import limits, paces
 from nemik.packaged import files
@@ -710,7 +710,7 @@ class Model:
 
         """
         g = without(self.graph, self.withheld) if self.withheld else self.graph
-        return {"overlaps": overlaps(g), "cross": overlaps(g, cross=True)}
+        return {"overlaps": overlaps(g), "cross": cross_overlaps(g)}
 
     def pacing_json(self) -> dict[str, object]:
         """Build each repo's new cards against the declared rate and burst, as nemik-pacing does.

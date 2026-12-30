@@ -134,7 +134,6 @@ def event_lines(
     ref: str,
     title: str,
     schedule: Schedule,
-    *,
     alarms: Iterable[str] = (),
     location: str = "",
 ) -> list[str]:

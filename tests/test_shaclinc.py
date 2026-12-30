@@ -1,6 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2026 Mike Mol
-"""nemik:W400: validating only what a change touches gives exactly the full run's findings."""
+"""nemik:W400: validating only what a change touches gives exactly the full run's findings.
+
+This file has no target of its own: each test is one, by its name in BUILD.bazel's SHACLINC_ITEMS
+(nemik:W2214). A test that is not there runs in no gate, so the last test here names it.
+"""
 
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -86,3 +90,20 @@ def test_edits_in_sequence_stay_equal() -> None:
             (f, s, m) for f, rows in shacl_results(g, sh).items() for s, m, _ in rows
         )
         assert inc == full, edit.__name__
+
+
+def test_every_test_of_this_file_is_an_item_of_the_build() -> None:
+    """nemik:W3337: five tests were added here that no target ran, and a green gate did not say so.
+
+    It is an item itself. The edits are an item each; any other test is one by its bare name, which
+    runs every case that it has.
+    """
+    build = (Path(__file__).parents[1] / "BUILD.bazel").read_text(encoding="utf-8")
+    rest = build.partition("\nSHACLINC_ITEMS = {\n")[2].partition("\n}\n")[0]
+    held = [line.partition('": "')[2].removesuffix('",') for line in rest.splitlines()]
+    source = Path(__file__).read_text(encoding="utf-8").splitlines()
+    tests = [line for line in source if line.startswith("def test_")]
+    here = {line.removeprefix("def ").partition("(")[0] for line in tests}
+    by_case = "test_incremental_equals_full_after_an_edit"
+    here = (here - {by_case}) | {f"{by_case}[{edit.__name__}]" for edit in EDITS}
+    assert sorted(held) == sorted(here)

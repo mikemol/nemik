@@ -39,3 +39,11 @@ filegroup(
     srcs = glob(["queue/**"]),
     visibility = ["//visibility:public"],
 )
+
+# nemik:W2419 (W970b1): one repo whose blocked_on graph collapses into two umbrellas (W1 to W3 under
+# W9, W4 and W5 under W8), for the test that publishes them as a static page's umbrellas.json.
+filegroup(
+    name = "umbrellas",
+    srcs = ["umbrellas/umb/paths-forward.json"],
+    visibility = ["//visibility:public"],
+)

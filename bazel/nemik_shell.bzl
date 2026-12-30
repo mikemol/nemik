@@ -11,6 +11,7 @@ SHELL_FILES = [
     ".githooks/pre-commit",
     ".githooks/pre-push",
     "tools/build_wasm.sh",
+    "tools/codon_probe_file.sh",
     "tools/gate_facts.sh",
     "tools/gate_run1.sh",
     "tools/gate_staged.sh",
@@ -23,4 +24,5 @@ SHELL_FILES = [
     "tools/presubmit.sh",
     "tools/pycheck_file.sh",
     "tools/render-check.sh",
+    "tools/shellcheck_file.sh",
 ]

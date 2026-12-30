@@ -4,7 +4,7 @@
 
 from pathlib import Path
 
-from nemik.overlaps import overlaps
+from nemik.overlaps import cross_overlaps, overlaps
 from nemik.serve import DOC_ROUTES, Model
 
 FLEET = Path(__file__).parent / "fixtures" / "fleet"
@@ -18,7 +18,7 @@ def test_the_route_is_listed_and_answers_the_commands_tags() -> None:
     doc = model.doc_for("/overlaps.json")
     assert doc == {
         "overlaps": overlaps(model.graph),
-        "cross": overlaps(model.graph, cross=True),
+        "cross": cross_overlaps(model.graph),
     }
 
 

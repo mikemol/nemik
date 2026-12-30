@@ -82,8 +82,7 @@
   "mikemol.* (third-party)": "reached",
   "pyshacl": "reached",
   "rdflib": "reached",
-  "typing.TypedDict": "reached",
-  "zlib": "reached"
+  "typing.TypedDict": "reached"
  },
  "health": {
   "mikemol.* (third-party)": "reached",
@@ -98,8 +97,7 @@
   "mikemol.* (third-party)": "reached",
   "pyshacl": "reached",
   "rdflib": "reached",
-  "typing.TypedDict": "reached",
-  "zlib": "reached"
+  "typing.TypedDict": "reached"
  },
  "hostroot_cli": {
   "http.client": "reached",
@@ -129,8 +127,7 @@
   "mikemol.* (third-party)": "reached",
   "pyshacl": "reached",
   "rdflib": "reached",
-  "typing.TypedDict": "reached",
-  "zlib": "reached"
+  "typing.TypedDict": "reached"
  },
  "mspdi": {
   "hashlib": "reached",
@@ -222,8 +219,7 @@
   "mikemol.* (third-party)": "reached",
   "pyshacl": "reached",
   "rdflib": "reached",
-  "typing.TypedDict": "reached",
-  "zlib": "reached"
+  "typing.TypedDict": "reached"
  },
  "shaclcache": {
   "rdflib": "reached"
@@ -243,8 +239,7 @@
   "mikemol.* (third-party)": "reached",
   "pyshacl": "reached",
   "rdflib": "reached",
-  "typing.TypedDict": "reached",
-  "zlib": "reached"
+  "typing.TypedDict": "reached"
  },
  "stalled": {
   "mikemol.* (third-party)": "reached",

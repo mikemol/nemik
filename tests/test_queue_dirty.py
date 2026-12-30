@@ -7,7 +7,14 @@ from typing import TYPE_CHECKING
 
 from mikemol.procrun.proc import capture
 
-from nemik.history import CLEAN, DIRTY, UNKNOWN, dirty_for, queue_state
+from nemik.history import (
+    CLEAN,
+    DIRTY,
+    UNKNOWN,
+    clean_since_scrape,
+    dirty_for,
+    queue_state,
+)
 from nemik.metrics import label, queue_dirty_lines
 
 if TYPE_CHECKING:
@@ -24,6 +31,21 @@ ENV = {
 QUEUE = ".claude/paths-forward.json"
 LEDGER = ".claude/paths-forward.ledger"
 THIRTY = 30
+
+
+def test_the_clock_starts_at_the_first_dirty_scrape_and_a_clean_one_stops_it(
+    tmp_path: Path,
+) -> None:
+    """First sight is 0 seconds, later scrapes count from it, a clean scrape removes it."""
+    mark = tmp_path / "marks" / "demo.since"
+    assert clean_since_scrape(mark) == 0
+    assert dirty_for(mark, 1000) == 0
+    assert mark.read_text(encoding="utf-8") == "1000"
+    assert dirty_for(mark, 1000 + THIRTY) == THIRTY
+    assert mark.read_text(encoding="utf-8") == "1000"
+    assert clean_since_scrape(mark) == 0
+    assert not mark.exists()
+    assert dirty_for(mark, 1200) == 0
 
 
 def _git(repo: Path, *args: str) -> None:
@@ -88,25 +110,11 @@ def test_a_directory_with_no_git_is_unknown_never_clean(tmp_path: Path) -> None:
     assert UNKNOWN not in {CLEAN, DIRTY}
 
 
-def test_the_clock_starts_at_the_first_dirty_scrape_and_a_clean_one_stops_it(
-    tmp_path: Path,
-) -> None:
-    """First sight is 0 seconds, later scrapes count from it, a clean scrape removes it."""
-    mark = tmp_path / "marks" / "demo.since"
-    assert dirty_for(mark, dirty=True, now=1000) == 0
-    assert mark.read_text(encoding="utf-8") == "1000"
-    assert dirty_for(mark, dirty=True, now=1000 + THIRTY) == THIRTY
-    assert mark.read_text(encoding="utf-8") == "1000"
-    assert dirty_for(mark, dirty=False, now=1100) == 0
-    assert not mark.exists()
-    assert dirty_for(mark, dirty=True, now=1200) == 0
-
-
 def test_a_mark_that_is_not_a_number_restarts_the_clock(tmp_path: Path) -> None:
     """A damaged first-seen file is never read as an old clock."""
     mark = tmp_path / "demo.since"
     mark.write_text("not a time", encoding="utf-8")
-    assert dirty_for(mark, dirty=True, now=5000) == 0
+    assert dirty_for(mark, 5000) == 0
     assert mark.read_text(encoding="utf-8") == "5000"
 
 

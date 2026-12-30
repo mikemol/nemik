@@ -6,12 +6,38 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+import pytest
+
 from nemik.pins import Named, Unnamed, installed
 
 if TYPE_CHECKING:
     from pathlib import Path
 
 SHA = "697942ebd41dd2dbb17d77facef34c84f581f9ee"
+NEMIK = f'name = "nemik"\ngit = "f?a=1&rev={SHA}"\n'
+EACH = "[[tool.requirements]]\n"
+
+
+@pytest.mark.parametrize(
+    ("text", "named"),
+    [
+        ("", False),
+        ('tool = "x"\n', False),
+        ("[tool]\nrequirements = 3\n", False),
+        ('[tool]\nrequirements = ["nemik"]\n', False),
+        (f'{EACH}git = "f?rev={SHA}"\n', False),
+        (f'{EACH}name = "nemik"\ngit = 3\n', False),
+        (f"{EACH}{NEMIK}", True),
+        (f'{EACH}name = "nemik"\ngit = "f"\n{EACH}{NEMIK}', True),
+    ],
+)
+def test_a_receipt_of_another_form_names_no_commit_and_raises_nothing(
+    text: str, named: object, tmp_path: Path
+) -> None:
+    """nemik:W3304: each value is asked what it is first; a later requirement may name it."""
+    receipt = tmp_path / "uv-receipt.toml"
+    receipt.write_text(text)
+    assert isinstance(installed(receipt), Named) is named
 
 
 def test_the_receipt_names_the_installed_commit(tmp_path: Path) -> None:

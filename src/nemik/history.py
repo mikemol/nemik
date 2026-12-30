@@ -18,7 +18,6 @@ import os
 import re
 import statistics
 import sys
-import zlib
 from collections import Counter
 from datetime import UTC, date, datetime, timedelta
 from itertools import starmap
@@ -134,7 +133,7 @@ def score_rows(
     return score_shingle(rows, first_done(events), now, COMMIT_GRAIN_DAYS)
 
 
-def is_series(args: argparse.Namespace, *, extra: tuple[str, ...] = ()) -> bool:
+def is_series(args: argparse.Namespace, extra: tuple[str, ...] = ()) -> bool:
     """Say whether the options ask for a mode that reads a whole history.
 
     Returns:
@@ -276,9 +275,11 @@ else:
     QueueDoc = dict[str, list[Waypoint]]
 
 # nemik:W729: the slim queue of each git blob, by blob id. A blob never changes, so the answer is
-# kept for the process and, compressed, under the user cache directory: a later build reads and
-# parses only the blobs it has not seen. Best effort: a cache it cannot write is just a cold read.
+# kept for the process and under the user cache directory: a later build reads and parses only the
+# blobs it has not seen. Best effort: a cache it cannot write is just a cold read.
 _SLIM: dict[str, QueueDoc] = {}
+_SLIM_READ: set[str] = set()  # the cache's files that this process has read or written
+SLIM_FILES = 64  # each run with new blobs adds a file; at this many they become one
 # the two keys of a committed queue that the history readers use
 _QUEUE_KEYS = ("waypoints", "residue")
 # nemik:W3141: the last state seen of each entry, by queue key and symbol. A commit changes a few
@@ -344,35 +345,140 @@ def _queue_doc(raw: str | bytes) -> QueueDoc:
     return doc
 
 
-def _slim_path(oid: str) -> Path:
-    # slim2: the slim queue grew fields (W752), so a file of the older shape must not be read
-    return user_dir() / "slim2" / f"{oid}.z"
+def _slim_dir() -> Path:
+    # slim3: the slim queue grew fields (W752), then one file held many (W3189), so a file of an
+    # older shape must not be read
+    return user_dir() / "slim3"
 
 
-def _slim_known(oid: str) -> bool:
-    if oid in _SLIM:
-        return True
+def _slim_text(queues: dict[str, QueueDoc]) -> str:
+    """Write slim queues as one JSON document that holds each distinct entry once (nemik:W3189).
+
+    A commit changes a few cards of a thousand: of 366352 entries in 414 queues 29014 were
+    distinct.
+
+    Returns:
+        {"entries": [entry], "queues": {blob id: {queue key: [index of its entry]}}}.
+
+    """
+    entries: list[Waypoint] = []
+    by_text: dict[str, int] = {}
+    # the versions share an entry's object (_shared), so most of them are found by it
+    by_id: dict[int, int] = {}
+    packed: dict[str, dict[str, list[int]]] = {}
+    for oid, queue in queues.items():
+        rows: dict[str, list[int]] = {}
+        for key, held in queue.items():
+            row: list[int] = []
+            for entry in held:
+                at = by_id.get(id(entry))
+                if at is None:
+                    at = by_text.setdefault(json.dumps(entry), len(entries))
+                    if at == len(entries):
+                        entries.append(entry)
+                    by_id[id(entry)] = at
+                row.append(at)
+            rows[key] = row
+        packed[oid] = rows
+    whole: dict[str, object] = {"entries": entries, "queues": packed}
+    return json.dumps(whole, separators=(",", ":"))
+
+
+def _slim_queues(text: str) -> dict[str, QueueDoc]:
+    """Read back what _slim_text wrote.
+
+    Returns:
+        Each queue by its blob id. An entry that several hold is one object.
+
+    Raises:
+        TypeError: the document is not of that shape, an index past the entries included.
+
+    """
+    msg = "not a file of slim queues"
+    value: object = json.loads(text)
+    if not isinstance(value, dict):
+        raise TypeError(msg)
+    parts: dict[str, object] = value
+    held, packed = parts.get("entries"), parts.get("queues")
+    if not isinstance(held, list) or not isinstance(packed, dict):
+        raise TypeError(msg)
+    items: list[object] = held
+    if not all(isinstance(item, dict) for item in items):
+        raise TypeError(msg)
+    entries: list[Waypoint] = held
+    known = set(range(len(entries)))
+    out: dict[str, QueueDoc] = {}
+    rows: dict[str, object] = packed
+    for oid, queue in rows.items():
+        if not isinstance(queue, dict):
+            raise TypeError(msg)
+        keys: dict[str, object] = queue
+        doc: dict[str, list[Waypoint]] = {}
+        for key, row in keys.items():
+            if not isinstance(row, list) or not known.issuperset(row):
+                raise TypeError(msg)
+            at: list[int] = row
+            doc[key] = [entries[i] for i in at]
+        out[oid] = doc
+    return out
+
+
+def _slim_read(path: Path) -> dict[str, QueueDoc]:
+    """Read one file of slim queues; one that cannot be read is a miss, and holds none.
+
+    Returns:
+        The queues by blob id.
+
+    """
     try:
-        _SLIM[oid] = _shared(_queue_doc(zlib.decompress(_slim_path(oid).read_bytes())))
+        return _slim_queues(path.read_text(encoding="utf-8"))
     except OSError:
-        return False
-    except zlib.error:
-        return False
+        return {}
     except ValueError:
-        return False
+        return {}
     except TypeError:
-        return False
-    return True
+        return {}
 
 
-def _slim_keep(oid: str, queue: QueueDoc) -> None:
-    _SLIM[oid] = _shared(queue)
-    path = _slim_path(oid)
+def _slim_load() -> None:
+    """Take in the files of slim queues that this process has not read yet."""
+    for path in sorted(_slim_dir().glob("*.json")):
+        if str(path) in _SLIM_READ:
+            continue
+        _SLIM_READ.add(str(path))
+        found = _slim_read(path)
+        for oid, queue in found.items():
+            _SLIM.setdefault(oid, queue)
+        for queue in list(found.values())[-1:]:
+            _shared(queue)  # so a new version shares the entries that its last one had
+
+
+def _slim_save(new: list[str]) -> None:
+    """Keep the queues that this process read from git, for the next one.
+
+    Each run writes one file, whole or not at all, so two at once do not meet. When there are
+    SLIM_FILES of them the run writes all that it knows as one, and removes those that it had read.
+
+    Args:
+        new: The blob ids read from git, in commit order.
+
+    """
+    if not new:
+        return
+    home = _slim_dir()
+    old = sorted(home.glob("*.json"))
+    fold = len(old) >= SLIM_FILES
+    path = home / f"{'all-' if fold else ''}{new[-1]}.json"
     tmp = path.with_suffix(f".{os.getpid()}")
+    queues = dict(_SLIM) if fold else {oid: _SLIM[oid] for oid in new}
+    gone = [p for p in old if fold and str(p) in _SLIM_READ and p != path]
     try:
-        path.parent.mkdir(parents=True, exist_ok=True)
-        tmp.write_bytes(zlib.compress(json.dumps(queue).encode()))
+        home.mkdir(parents=True, exist_ok=True)
+        tmp.write_text(_slim_text(queues), encoding="utf-8")
         tmp.replace(path)
+        _SLIM_READ.add(str(path))
+        for each in gone:
+            each.unlink(missing_ok=True)
     except OSError:
         return
 
@@ -902,27 +1008,34 @@ def queue_state(repo: Path) -> str:
     return DIRTY if lines else CLEAN
 
 
-def dirty_for(mark: Path, *, dirty: bool, now: int) -> int:
+def clean_since_scrape(mark: Path) -> int:
+    """Stop a queue's clock: this scrape saw it equal to HEAD (nemik:W2252).
+
+    Returns:
+        0, the seconds that a clean queue has been dirty.
+
+    """
+    mark.unlink(missing_ok=True)
+    return 0
+
+
+def dirty_for(mark: Path, now: int) -> int:
     """Count how many seconds a queue has been dirty, from the time a scrape first saw it (W2252).
 
     The first scrape that sees the queue dirty writes `now` to `mark`; a clean scrape removes the
-    mark, so a queue committed and then modified again starts a new clock. The resolution is the
-    scrape interval. A mark that is not a number is replaced by `now`, so a damaged file restarts
-    the clock and is never read as an old one. A scrape that could not read the repo does not call
-    this at all, so it neither starts nor resets a clock.
+    mark (clean_since_scrape), so a queue committed and then modified again starts a new clock. The
+    resolution is the scrape interval. A mark that is not a number is replaced by `now`, so a
+    damaged file restarts the clock and is never read as an old one. A scrape that could not read
+    the repo calls neither, so it neither starts nor resets a clock.
 
     Args:
         mark: The repo's first-seen file.
-        dirty: Whether this scrape saw the queue differ from HEAD.
         now: This scrape's Unix time.
 
     Returns:
-        0 for a clean queue, else the seconds since the first scrape that saw it dirty.
+        The seconds since the first scrape that saw it dirty.
 
     """
-    if not dirty:
-        mark.unlink(missing_ok=True)
-        return 0
     since = now
     if mark.exists():
         text = mark.read_text(encoding="utf-8").strip()
@@ -1067,12 +1180,14 @@ def commit_snapshots(
         ]
     else:
         oids = _blob_ids(repo, shas)
+        _slim_load()
         # in commit order, so that each version meets the one before it (see _shared)
-        need = list({oid: "" for oid in oids if oid and not _slim_known(oid)})
+        need = list({oid: "" for oid in oids if oid and oid not in _SLIM})
         for at in range(0, len(need), BLOB_BATCH):
             batch = need[at : at + BLOB_BATCH]
             for oid, text in zip(batch, _read_blobs(repo, batch), strict=True):
-                _slim_keep(oid, slim(_queue_doc(text) if text else {}))
+                _SLIM[oid] = _shared(slim(_queue_doc(text) if text else {}))
+        _slim_save(need)
         queues = [_SLIM.get(oid, {}) for oid in oids]
     return [
         (sha, datetime.fromisoformat(stamp), queue)

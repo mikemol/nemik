@@ -76,11 +76,29 @@ spec:
         - name: builder
           image: nemik
           command: ["/bin/sh", "-c"]
-          # An unchanged fleet costs one hash pass (about a second); a changed one a build (~16 s CPU warm).
+          # An unchanged fleet costs one hash pass (about a second); a changed one a build: a median of 235 s of
+          # CPU and 1036 s at most, of 9826 warm ones from 2026-12-09 to 12-29 (nemik:W3315).
           # A failed build is reported and retried, never fatal: the last snapshot keeps being served.
+          # nemik:W3316: a build starts BUILD_INTERVAL_S after the one before it started, or later. Some queue
+          # has nearly always changed, so with 30 s between builds a builder was always building: 0.78 of a
+          # core on the days of cheap builds, 0.87 on those of dear ones. A pass that builds nothing sleeps
+          # 30 s as before, so a quiet fleet's next change is built at once. A pass that took over a minute
+          # was a build, whether or not it ended well.
+          # A change of the withheld list does not wait: the interval delays content and never a withholding.
+          # The list is stamped again every minute, so nemik-exports prints it without its as_of; and it is
+          # compared with the one read before the build, so that a change during the build counts. A reading
+          # that fails (an image from before --unstamped, a list nobody can read) is like no other, so the
+          # interval is not waited out: it costs builds, as before W3316, and never holds a withholding back.
           args:
             - |
+              held() {
+                /app/.venv/bin/nemik-exports --withheld /export/withheld.json --unstamped \
+                  || echo "not read at $(date +%s)"
+              }
               while true; do
+                began=$(date +%s)
+                live=$(readlink /srv/current)
+                list=$(held)
                 # nemik:W636: each repo's export is derived from the queue and luthen's withheld list
                 # (re-stamped every minute), and the build refuses a list older than 900 s, so a stopped
                 # producer fails closed: the last snapshot keeps being served.
@@ -88,9 +106,19 @@ spec:
                   && /app/.venv/bin/nemik-serve --root /export --publish /srv --exports /tmp/exports \
                        --withheld /export/withheld.json --withheld-max-age 900 \
                   || echo "publish failed: $?" >&2
+                next=0
+                if [ "$(readlink /srv/current)" != "$live" ] || [ "$(date +%s)" -gt "$((began + 60))" ]; then
+                  next=$((began + BUILD_INTERVAL_S))
+                fi
                 sleep 30
+                while [ "$(date +%s)" -lt "$next" ] && [ "$(held)" = "$list" ]; do
+                  sleep 30
+                done
               done
           env:
+            # nemik:W3316: the host's default of 2026-12-29, for the operator to change: how old the view may
+            # be, less the time of a build. The store has its age: time() - nemik_snapshot_published_seconds
+            - {name: BUILD_INTERVAL_S, value: "600"}
             # glibc arenas: one per thread, never returned; two bound the fragmentation (nemik:W260).
             - {name: MALLOC_ARENA_MAX, value: "2"}
             # nemik:W3297: nemik guesses no temp directory; this is the `tmp` volume mounted below. An image
