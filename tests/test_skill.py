@@ -18,6 +18,9 @@ SKILL = (ROOT / "skills/nemik/SKILL.md").read_text()
 # the three ways to write a path into a clone's tree: absolute, HOME, tilde; and a build/ directory
 CHECKOUT = re.compile(r"(?:/home/[\w.-]+|~|\$\{?HOME\}?)/github/[\w.-]+")
 BUILD = re.compile(r"(?<![\w./-])build/")
+OWN_TREE = re.compile(
+    r"(?<![\w./~-])(?:(?:src|tests|docs|tools|bazel|checks)/[\w./-]*\.\w+|src/nemik)"
+)
 SPANS = re.compile(r"```.*?```|`[^`\n]*`", re.DOTALL)
 LIVE_PIN = "/home/mikemol/.local/share/luthen-tools/live/nemik/bin/nemik-check"
 
@@ -34,6 +37,16 @@ def checkout_paths(text: str) -> list[str]:
     for pattern in (CHECKOUT, BUILD):
         found += [text[m.start() : m.end()] for m in pattern.finditer(text)]
     return found
+
+
+def repo_paths(text: str) -> list[str]:
+    """Find the paths into nemik's own tree in a text (nemik:W2389).
+
+    Returns:
+        Each file under one of its directories, and `src/nemik` itself.
+
+    """
+    return [text[m.start() : m.end()] for m in OWN_TREE.finditer(text)]
 
 
 def bare_tools(text: str, tools: list[str]) -> list[str]:
@@ -96,6 +109,20 @@ def test_every_check_shape_is_documented() -> None:
 def test_the_skill_names_no_checkout_path() -> None:
     """No `~/github/<repo>/...`, absolute or HOME form, and no build/ path, in the skill."""
     assert checkout_paths(SKILL) == []
+
+
+def test_the_skill_sends_nobody_to_a_file_of_nemiks_own_tree() -> None:
+    """nemik:W2389: it is read from an install, in another repo, where no such file is."""
+    assert repo_paths(SKILL) == []
+
+
+def test_a_path_of_the_tree_is_found_and_a_peers_or_a_hosts_is_not() -> None:
+    """MUTANT: a rule that wants backticks misses the ones in plain prose."""
+    held = "see docs/pdf-views.md, `src/nemik` and (tests/test_skill.py fails)"
+    found = ["docs/pdf-views.md", "src/nemik", "tests/test_skill.py"]
+    assert repo_paths(held) == found
+    others = "`<repo>/inbox/x.md` ~/.config/nemik/ics.toml docs and tools, a/docs/x.md"
+    assert repo_paths(others) == []
 
 
 def test_every_checkout_form_is_refused_and_the_root_alone_is_not() -> None:
