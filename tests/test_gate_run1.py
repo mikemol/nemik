@@ -26,9 +26,19 @@ shift 2
 echo "$*" >>"$CALLS"
 cat file >>"$CALLS"
 [ "$1" = query ] && exit "$QUERY"
+for word in "$@"; do
+	case "$word" in
+	--build_event_json_file=*) echo "$TEST" >"${word#*=}" ;;
+	esac
+done
 mkdir -p bazel-bin/gate_verdicts
 echo "$VERDICT" >bazel-bin/gate_verdicts/named_inputs.json
 exit "$TEST"
+"""
+# Plays the sender of what each test cost: it says what it was handed, and what the events file held
+SENDER = """#!/bin/sh
+echo "$1 $(cat "$2") $3" >>"$CALLS.sent"
+exit "${SENDS:-0}"
 """
 HELD = '{"problems": [], "state": "ok"}'
 
@@ -76,6 +86,7 @@ class Fleet:
         _git(self.repo, "worktree", "add", "-q", "--detach", str(self.gate), self.first)
         _script(self.repo / "tools/affected_tests.py", _picks("test_on_disk"))
         _script(tmp / "pin/mikemol-bazel-admit", ADMIT)
+        _script(tmp / "pin/mikemol-gate-targets", SENDER)
         (tmp / "pin/python3").symlink_to(sys.executable)
 
     def commit(self, text: str, picks: str, also: str = "") -> str:
@@ -132,6 +143,38 @@ class Fleet:
         if not self.calls.exists():
             return []
         return self.calls.read_text(encoding="utf-8").splitlines()
+
+
+@pytest.mark.parametrize("only", ["", "1"])
+@pytest.mark.parametrize("status", [0, 3])
+def test_what_the_tests_cost_is_sent_from_here(
+    tmp_path: Path, status: int, only: str
+) -> None:
+    """nemik:W3341: the gate after this finds them cached, and sends nothing for a cached test.
+
+    MUTANT: sending after a pass alone loses what a red run spent. 15 gates sent nothing, with
+    676 tests run here before the last of them.
+    """
+    fleet = Fleet(tmp_path)
+    fleet.only = only
+    assert fleet.run(test=status)[0] == status
+    sent = (tmp_path / "calls.sent").read_text(encoding="utf-8")
+    assert sent == f"nemik {status} {fleet.gate}/bazel-testlogs\n"
+    assert not (tmp_path / "log.events").exists()
+
+
+@pytest.mark.parametrize("sender", ["fails", "is missing"])
+def test_a_cost_that_is_not_sent_changes_no_status(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, sender: str
+) -> None:
+    """The measurement judges nothing; that it is missing is said in the output."""
+    fleet = Fleet(tmp_path)
+    if sender == "fails":
+        monkeypatch.setenv("SENDS", "2")
+    else:
+        (tmp_path / "pin/mikemol-gate-targets").unlink()
+    assert fleet.run() == (0, "BAZEL rc=0")
+    assert fleet.run(test=3) == (3, "BAZEL rc=3")
 
 
 @pytest.mark.parametrize("status", [0, 1, 2, 3])

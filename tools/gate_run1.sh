@@ -87,7 +87,12 @@ cd "$wt" || verdict 75 "CANNOT-RUN $wt cannot be entered"
 "$pin/mikemol-bazel-admit" -- /usr/bin/bazel query "--inject_repository=gate_facts=$wt/.gate-facts" --noshow_progress "set(${targets[*]})" >"$log.query" 2>&1 9>&- ||
     verdict 72 "NO-TARGETS bazel cannot resolve every target (see $log.query)"
 bazel_rc=0
-"$pin/mikemol-bazel-admit" -- /usr/bin/bazel test "--inject_repository=gate_facts=$wt/.gate-facts" "${targets[@]}" --keep_going --noshow_progress >"$log" 2>&1 9>&- || bazel_rc=$?
+"$pin/mikemol-bazel-admit" -- /usr/bin/bazel test "--inject_repository=gate_facts=$wt/.gate-facts" "${targets[@]}" --keep_going --noshow_progress "--build_event_json_file=$log.events" >"$log" 2>&1 9>&- || bazel_rc=$?
+# nemik:W3341: what each test cost is sent from here, green or red. The gate that follows finds them cached, and
+# mikemol-gate-targets sends no cached one: 15 gates sent nothing, and the shard guard and the pace read that
+# series. It judges nothing, so a send that fails is said and changes no status.
+"$pin/mikemol-gate-targets" nemik "$log.events" "$wt/bazel-testlogs" 9>&- || echo "gate_run1: the tests' cost was NOT SENT"
+rm -f "$log.events"
 grep -E "tests? pass|fails? locally|FAILED|TIMEOUT|Streaming" "$log" | sort -u
 [ "$bazel_rc" -eq 0 ] || verdict "$bazel_rc" "BAZEL rc=$bazel_rc"
 [ "$only" != 1 ] || verdict 0 "BAZEL rc=0 for the named targets ALONE, no verdict on the commit"
