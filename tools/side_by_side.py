@@ -9,10 +9,16 @@ documents already collected, so nothing in this file reads a repository. How a r
 reaches us is mtools:W2754 (each repo publishes `.claude/surfaces.export.json`); this tool takes
 the files as arguments.
 
+nemik:W2353: the document is read as `Json` (a recursive alias, `null` included, because JSON has
+it) and narrowed at the one place that knows the schema: mtools' schema 1 says each of the four
+fields is a sorted LIST OF STRINGS (hooks/surfaces.py, read at mtools origin/main), never null, so a
+null, a bare string or a list holding a non-string is refused with the source, surface and field
+named. After `parse` a cell is `dict[str, list[str]]` and nothing downstream holds `object`.
+
 A surface a repo does not list is ABSENT, and Absent is a type of its own (a cell is either a
 census entry or `ABSENT`), never None and never a made-up value, so a reader cannot mistake it
-for a declared False. The table prints it as `-`. A row is marked `*` when its cells are not all
-present and equal, so the differences are what the eye finds.
+for a declared empty list. The table prints it as `-`. A row is marked `*` when its cells are not
+all present and equal, so the differences are what the eye finds.
 """
 
 import argparse
@@ -25,6 +31,8 @@ SCHEMA = 1
 FIELDS = ("declared", "changed_by", "loaded_by", "reviewed_by")
 BAD_INPUT = 2
 
+type Json = str | int | float | bool | list[Json] | dict[str, Json] | None
+
 
 class Absent:
     """The cell of a repo that does not list the surface: a type, not a value."""
@@ -34,7 +42,7 @@ class Absent:
 
 ABSENT = Absent()
 
-type Cell = dict[str, object] | Absent
+type Cell = dict[str, list[str]] | Absent
 
 
 class CensusError(ValueError):
@@ -46,7 +54,7 @@ class Census(NamedTuple):
 
     repo: str
     order: list[str]
-    fields: dict[str, dict[str, object]]
+    fields: dict[str, dict[str, list[str]]]
 
 
 class Row(NamedTuple):
@@ -62,20 +70,38 @@ class Options(argparse.Namespace):
     files: list[Path]
 
 
-def _dict(value: object) -> dict[str, object]:
+def _dict(value: Json) -> dict[str, Json]:
     return {str(k): v for k, v in value.items()} if isinstance(value, dict) else {}
 
 
-def _list(value: object) -> list[object]:
+def _list(value: Json) -> list[Json]:
     return value if isinstance(value, list) else []
 
 
-def _loads(text: str) -> object:
-    value: object = json.loads(text)
+def _loads(text: str) -> Json:
+    value: Json = json.loads(text)
     return value
 
 
-def parse(doc: object, source: str) -> Census:
+def _strings(value: Json, where: str) -> list[str]:
+    """Narrow one field to a list of strings.
+
+    Returns:
+        The strings.
+
+    Raises:
+        CensusError: the value is null, a bare string or number, or a list holding a non-string;
+            `where` names the source, the surface and the field.
+
+    """
+    strings = [item for item in _list(value) if isinstance(item, str)]
+    if not isinstance(value, list) or len(strings) != len(value):
+        msg = f"{where} is not a list of strings"
+        raise CensusError(msg)
+    return strings
+
+
+def parse(doc: Json, source: str) -> Census:
     """Read one schema-1 document.
 
     Args:
@@ -87,7 +113,8 @@ def parse(doc: object, source: str) -> Census:
 
     Raises:
         CensusError: the document is not schema 1, names no repo, or has a surface that is
-            unnamed, repeated or lacks one of the four fields.
+            unnamed, repeated, lacks one of the four fields, or has a field that is not a list
+            of strings.
 
     """
     body = _dict(doc)
@@ -103,7 +130,7 @@ def parse(doc: object, source: str) -> Census:
         msg = f"{source}: no repo name, or no surfaces list"
         raise CensusError(msg)
     order: list[str] = []
-    fields: dict[str, dict[str, object]] = {}
+    fields: dict[str, dict[str, list[str]]] = {}
     for entry in _list(body.get("surfaces")):
         item = _dict(entry)
         name = item.get("surface")
@@ -118,7 +145,9 @@ def parse(doc: object, source: str) -> Census:
             msg = f"{source}: surface {name} lacks {', '.join(lacking)}"
             raise CensusError(msg)
         order.append(name)
-        fields[name] = {f: item[f] for f in FIELDS}
+        fields[name] = {
+            f: _strings(item[f], f"{source}: surface {name} field {f}") for f in FIELDS
+        }
     return Census(repo, order, fields)
 
 
@@ -180,7 +209,7 @@ def differs(row: Row) -> bool:
 def _cell(cell: Cell) -> str:
     if isinstance(cell, Absent):
         return "-"
-    values: list[object] = [cell[f] for f in FIELDS]
+    values: list[list[str]] = [cell[f] for f in FIELDS]
     return json.dumps(values, separators=(",", ":"))
 
 

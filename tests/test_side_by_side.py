@@ -1,6 +1,12 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2026 Mike Mol
-"""nemik:W2018: each repo's schema-1 surfaces census, aligned by surface, no live repo read."""
+"""nemik:W2018: each repo's schema-1 surfaces census, aligned by surface, no live repo read.
+
+The fields are lists of strings, as mtools' schema 1 has them (hooks/surfaces.py): `declared` holds
+the paths where a surface is written, so a surface that is "declared" has one path here.
+"""
+
+from __future__ import annotations
 
 import json
 from typing import TYPE_CHECKING
@@ -11,6 +17,7 @@ from side_by_side import (
     BAD_INPUT,
     Absent,
     CensusError,
+    Json,
     align,
     differs,
     main,
@@ -22,8 +29,8 @@ if TYPE_CHECKING:
     from pathlib import Path
 
 
-def _doc(repo: str, *surfaces: tuple[str, bool]) -> dict[str, object]:
-    """Build a schema-1 document in which each surface carries `declared` and empty lists.
+def _doc(repo: str, *surfaces: tuple[str, bool]) -> Json:
+    """Build a schema-1 document in which a declared surface has one path and the rest are empty.
 
     Returns:
         The document.
@@ -35,7 +42,7 @@ def _doc(repo: str, *surfaces: tuple[str, bool]) -> dict[str, object]:
         "surfaces": [
             {
                 "surface": name,
-                "declared": declared,
+                "declared": [f"{name}.md"] if declared else [],
                 "changed_by": [],
                 "loaded_by": [],
                 "reviewed_by": [],
@@ -58,18 +65,18 @@ def test_two_documents_are_aligned_by_surface_in_order_of_first_appearance() -> 
     assert by["gate"][0] == by["gate"][1]
     cell = by["gate"][0]
     assert not isinstance(cell, Absent)
-    assert cell["declared"] is True
+    assert cell["declared"] == ["gate.md"]
 
 
-def test_a_surface_a_repo_does_not_list_is_the_absent_type_not_false() -> None:
-    """The cell is ABSENT, a type of its own: not None, not a dict, not a declared False."""
+def test_a_surface_a_repo_does_not_list_is_the_absent_type_not_empty() -> None:
+    """The cell is ABSENT, a type of its own: not None, not a dict, not a declared empty list."""
     _, rows = align([parse(A, "a"), parse(B, "b")])
     by = {r.surface: r.cells for r in rows}
     assert by["hooks"][1] is ABSENT
     assert by["skills"][0] is ABSENT
-    declared_false = by["skills"][1]
-    assert not isinstance(declared_false, Absent)
-    assert declared_false["declared"] is False
+    declared_empty = by["skills"][1]
+    assert not isinstance(declared_empty, Absent)
+    assert declared_empty["declared"] == []
     assert not isinstance(ABSENT, dict)
     assert ABSENT is not None
 
@@ -92,30 +99,57 @@ def test_the_table_prints_a_dash_for_an_absent_cell_and_a_star_on_a_differing_ro
     repos, rows = align([parse(A, "a"), parse(B, "b")])
     lines = render(repos, rows).splitlines()
     assert lines[0].split() == ["surface", "alpha", "beta"]
-    assert lines[1].split() == ["*", "hooks", "[true,[],[],[]]", "-"]
+    assert lines[1].split() == ["*", "hooks", '[["hooks.md"],[],[],[]]', "-"]
     # the marker column is one character and two spaces wide, blank on an unmarked row
     assert [ln[3:].split()[0] for ln in lines[1:]] == ["hooks", "gate", "skills"]
     assert [ln[0] for ln in lines[1:]] == ["*", " ", "*"]
 
 
-BAD = [
+def _surface(**fields: Json) -> Json:
+    """Make a one-surface document whose fields are as given, the rest empty lists.
+
+    Returns:
+        The document.
+
+    """
+    entry: dict[str, Json] = {
+        "surface": "s",
+        "declared": [],
+        "changed_by": [],
+        "loaded_by": [],
+        "reviewed_by": [],
+    }
+    entry.update(fields)
+    return {"schema": 1, "repo": "x", "surfaces": [entry]}
+
+
+BAD: list[tuple[Json, str]] = [
     ({"schema": 2, "repo": "x", "surfaces": []}, "not a schema-1"),
     ([], "not a schema-1"),
     ({"schema": 1, "surfaces": []}, "no repo name"),
     ({"schema": 1, "repo": "x"}, "no surfaces list"),
-    ({"schema": 1, "repo": "x", "surfaces": [{"declared": True}]}, "no name"),
+    ({"schema": 1, "repo": "x", "surfaces": [{"declared": []}]}, "no name"),
     (
-        {"schema": 1, "repo": "x", "surfaces": [{"surface": "s", "declared": 1}]},
+        {"schema": 1, "repo": "x", "surfaces": [{"surface": "s", "declared": []}]},
         "surface s lacks changed_by, loaded_by, reviewed_by",
     ),
+    # nemik:W2353: the schema says each field is a list of strings, never null
+    (_surface(declared=None), "surface s field declared is not a list of strings"),
+    (_surface(loaded_by="claude-code"), "field loaded_by is not a list of strings"),
+    (_surface(reviewed_by=["gate", 7]), "field reviewed_by is not a list of strings"),
+    (_surface(changed_by=[["nested"]]), "field changed_by is not a list of strings"),
+    (_surface(declared=True), "field declared is not a list of strings"),
 ]
 
 
 @pytest.mark.parametrize(("doc", "fragment"), BAD)
 def test_a_document_that_is_not_a_census_is_refused_with_its_source_named(
-    doc: object, fragment: str
+    doc: Json, fragment: str
 ) -> None:
-    """Nothing is guessed: the error says where the bad document came from and why."""
+    """Nothing is guessed: the error says where the bad document came from and why.
+
+    MUTANT: letting a null or a nested value through reaches the table as a value no field has.
+    """
     with pytest.raises(CensusError, match=fragment) as raised:
         parse(doc, "some/where.json")
     assert str(raised.value).startswith("some/where.json:")
@@ -143,3 +177,7 @@ def test_main_reads_the_files_and_prints_the_table(
     bad.write_text("{", encoding="utf-8")
     assert main([str(first), str(bad)]) == BAD_INPUT
     assert "bad.json" in capsys.readouterr().err
+    null = tmp_path / "null.json"
+    null.write_text(json.dumps(_surface(declared=None)), encoding="utf-8")
+    assert main([str(first), str(null)]) == BAD_INPUT
+    assert "null.json" in capsys.readouterr().err
