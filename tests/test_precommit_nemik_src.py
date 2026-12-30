@@ -363,3 +363,34 @@ def test_staging_a_changed_test_file_the_list_names_passes_the_check(
     done = capture(["sh", str(HOOK)], cwd=repo, env=env)
     assert REFUSAL not in done.stderr
     assert done.returncode != REFUSED
+
+
+def test_git_commit_itself_runs_the_hook_and_a_stale_list_makes_no_commit(
+    tmp_path: Path,
+) -> None:
+    """nemik:W2332: through `git commit` with core.hooksPath, not only as `sh HOOK`.
+
+    The other cases run the file directly; this one installs a copy where git looks for hooks, so
+    git's own invocation (the executable bit, the environment it sets, the exit status it honours)
+    is exercised, and the refused commit leaves HEAD where it was.
+    """
+    repo, env = _tests_repo(tmp_path)
+    env.pop("MIKEMOL_REAL_ROOT")
+    hooks = tmp_path / "hooks"
+    hooks.mkdir()
+    installed = hooks / "pre-commit"
+    shutil.copy(HOOK, installed)
+    installed.chmod(0o755)
+    (repo / "tests" / "test_b.py").write_text("X = 1\n", encoding="utf-8")
+    _git(repo, "add", "tests/test_b.py")
+    head = ["git", "-C", str(repo), "rev-parse", "HEAD"]
+    before = capture(head).stdout
+    identity = ["-c", "user.name=t", "-c", "user.email=t@t"]
+    path = ["-c", f"core.hooksPath={hooks}"]
+    done = capture(
+        ["git", "-C", str(repo), *identity, *path, "commit", "-q", "-m", "stale"],
+        env=env,
+    )
+    assert done.returncode != 0
+    assert REFUSAL in done.stderr
+    assert capture(head).stdout == before
