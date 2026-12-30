@@ -30,9 +30,10 @@ def _base(node: ast.expr) -> str | None:
     if isinstance(node, ast.Name) and node.id == "ROOT":
         return ""
     text = ast.unparse(node)
-    if re.fullmatch(r"Path\(__file__\)(\.resolve\(\))?\.parents\[1\]", text):
+    here = r"Path\(__file__\)(\.(resolve|absolute)\(\))?"
+    if re.fullmatch(rf"{here}\.parents\[1\]", text):
         return ""
-    if re.fullmatch(r"Path\(__file__\)(\.resolve\(\))?\.parent", text):
+    if re.fullmatch(rf"{here}\.parent", text):
         return "tests"
     return None
 
@@ -137,6 +138,17 @@ def test_paths_are_declared_inputs() -> None:
             if not _covered(path, files, prefixes)
         )
     assert not missing, HINT + "\n".join(missing)
+
+
+def test_a_root_is_known_however_the_test_spells_it() -> None:
+    """github:R1511: three files take it by absolute(), so as not to leave bazel's sandbox.
+
+    MUTANT: a spelling that is not known is no path at all, and its file is never asked for.
+    """
+    for how in ("", ".resolve()", ".absolute()"):
+        here = f"Path(__file__){how}"
+        assert _paths(f'P = {here}.parents[1] / "x" / "y.txt"\n') == {"x/y.txt"}, how
+        assert _paths(f'P = {here}.parent / "x.txt"\n') == {"tests/x.txt"}, how
 
 
 def test_the_reader_finds_the_index_html_case() -> None:
