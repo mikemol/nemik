@@ -199,6 +199,17 @@ CODON_CONES = {
         "src/nemik/__init__.py",
         "src/nemik/histdocs.py",
     ],
+    "hookplace": [
+        "src/nemik/__init__.py",
+        "src/nemik/hookplace.py",
+        "src/nemik/tracker.py",
+    ],
+    "hookread": [
+        "src/nemik/__init__.py",
+        "src/nemik/hookplace.py",
+        "src/nemik/hookread.py",
+        "src/nemik/tracker.py",
+    ],
     "hostapply": [
         "src/nemik/__init__.py",
         "src/nemik/_typing.py",

@@ -72,7 +72,7 @@ TARGETS = [(src, "") for src in glob(["tests/test_*.py"]) if src != "tests/test_
         # 300 (58 and 59 percent) in three shards. So layout and the wall table run in sixteen, modes and pdf in six
         shard_count = 16 if src in ("tests/test_layout.py", "tests/test_codon_wall_table.py") else 8 if src == "tests/test_codon_census.py" else 6 if src in ("tests/test_pdf.py", "tests/test_modes.py") else 3 if src in ("tests/test_keymap.py", "tests/test_salience.py", "tests/test_viewer_settings.py", "tests/test_metrics_gating.py", "tests/test_rank_flow.py", "tests/test_viewstate.py", "tests/test_cardtree.py", "tests/test_publish.py") else 1,
         args = ["$(rootpath " + src + ")" + ("::" + SHACLINC_ITEMS[item] if item else ""), "-c", "$(rootpath pyproject.toml)"],
-        data = [src, "tests/installed.py", "tests/webpage.py", "tests/pagetext.py", "tests/conftest.py", "tools/cpuline.py", ".claude/settings.json", "//tests/fixtures:fleet", "pyproject.toml", "ARCHITECTURE.md", "skills/nemik/SKILL.md", "docs/positioning.md", "src/nemik/data/workflows.toml", "tools/nemik_client.py", "BUILD.bazel", "Containerfile", ".forgejo/workflows/build.yml"] + glob(["tests/corpus/**"]) + [ "src/nemik/data/shapes.ttl", "src/nemik/data/nemik.ttl", "src/nemik/data/wcag.rego", "src/nemik/data/run-row.schema.json", "src/nemik/data/waypoint.schema.json", "src/nemik/data/rank-weights.schema.json", "src/nemik/data/rank-weights.toml", ":.venv", "@opa//file", "@use_of_colour_rego//file", "@chromium//:files", "@chromium//:chrome-headless-shell"]
+        data = [src, "tests/installed.py", "tests/webpage.py", "tests/pagetext.py", "tests/conftest.py", "tools/cpuline.py", "tools/hangrecord.py", "tools/idlestop.py",".claude/settings.json", "//tests/fixtures:fleet", "pyproject.toml", "ARCHITECTURE.md", "skills/nemik/SKILL.md", "docs/positioning.md", "src/nemik/data/workflows.toml", "tools/nemik_client.py", "BUILD.bazel", "Containerfile", ".forgejo/workflows/build.yml"] + glob(["tests/corpus/**"]) + [ "src/nemik/data/shapes.ttl", "src/nemik/data/nemik.ttl", "src/nemik/data/wcag.rego", "src/nemik/data/run-row.schema.json", "src/nemik/data/waypoint.schema.json", "src/nemik/data/rank-weights.schema.json", "src/nemik/data/rank-weights.toml", ":.venv", "@opa//file", "@use_of_colour_rego//file", "@chromium//:files", "@chromium//:chrome-headless-shell"]
             # nemik:W445: the JRE (52 MB) and MPXJ's jars go to the one test that reads with them
             + (["@temurin_jre//:files", "@temurin_jre//:bin/java", ":mpxj_classpath"] if src == "tests/test_mpxj.py" else [])
             # nemik:W518: the claims boundary test runs checks/claims.py's read-only witnesses
@@ -84,7 +84,7 @@ TARGETS = [(src, "") for src in glob(["tests/test_*.py"]) if src != "tests/test_
             # nemik:W527: the citation test reads the warrants and the witnesses they name
             + (["checks/claims.py", "warrants.bib"] if src == "tests/test_claims_cited.py" else [])
             # nemik:W523: the no-waivers test scans every Python file the repo keeps outside the package
-            + (glob(["tests/*.py", "tools/*.py", "checks/*.py"], exclude = [src, "tests/installed.py", "tests/webpage.py", "tests/pagetext.py", "tests/conftest.py", "tools/cpuline.py", "tools/nemik_client.py", "checks/claims.py"]) if src == "tests/test_no_waivers.py" else [])
+            + (glob(["tests/*.py", "tools/*.py", "checks/*.py"], exclude = [src, "tests/installed.py", "tests/webpage.py", "tests/pagetext.py", "tests/conftest.py", "tools/cpuline.py", "tools/hangrecord.py", "tools/idlestop.py","tools/nemik_client.py", "checks/claims.py"]) if src == "tests/test_no_waivers.py" else [])
             # nemik:W2125: the runtime-annotation test reads the house lint's exempt list and the named files that hand handlers to playwright (webpage.py and conftest.py are in every target's data)
             + (["ruff-house.toml", "tests/test_layout.py", "tests/test_pdf_load_retry.py"] if src == "tests/test_runtime_annotation_imports.py" else [])
             # nemik:W2144: the architecture gate runs paperkit over the sandbox's tree, so its config, rubric, warrants, claim witnesses and the sources they read are named inputs (the claims' interpreter is the .venv every target already carries)
@@ -151,7 +151,7 @@ TARGETS = [(src, "") for src in glob(["tests/test_*.py"]) if src != "tests/test_
             # (minus what every test already has, and tests/fixtures, a package of its own)
             + ([f for f in TESTS_PY if f not in (src, "tests/installed.py", "tests/webpage.py", "tests/pagetext.py", "tests/conftest.py") and not f.startswith("tests/fixtures/")] if src == "tests/test_no_plain_threading_server.py" else [])
             # nemik:W543: the mypy ratchet measures every Python file of the four trees against its baseline
-            + (["mypy-baseline.json"] + NEMIK_PY + glob(["tests/*.py", "tools/*.py", "checks/*.py"], exclude = [src, "tests/installed.py", "tests/webpage.py", "tests/pagetext.py", "tests/conftest.py", "tools/cpuline.py", "tools/nemik_client.py", "checks/claims.py"], allow_empty = True) if src == "tests/test_mypy_ratchet.py" else [])
+            + (["mypy-baseline.json"] + NEMIK_PY + glob(["tests/*.py", "tools/*.py", "checks/*.py"], exclude = [src, "tests/installed.py", "tests/webpage.py", "tests/pagetext.py", "tests/conftest.py", "tools/cpuline.py", "tools/hangrecord.py", "tools/idlestop.py","tools/nemik_client.py", "checks/claims.py"], allow_empty = True) if src == "tests/test_mypy_ratchet.py" else [])
             # nemik:W566: the Codon pin test runs the staged compiler
             + (["@codon//:files", "@codon//:bin/codon"] if src == "tests/test_codon_pin.py" else [])
             # nemik:W566: the Codon census compiles every module of the package with the pinned compiler
@@ -187,7 +187,7 @@ TARGETS = [(src, "") for src in glob(["tests/test_*.py"]) if src != "tests/test_
             # nemik:W1149: the peer-churn tool and its watch list are read by name from tools/
             + (["tools/peerwindow.py", "tools/peer-watch.json"] if src == "tests/test_peerwindow.py" else [])
             # nemik:W541: the order-sensitive pick test reads every Python file under tests, tools and checks
-            + (glob(["tests/*.py", "tools/*.py", "checks/*.py"], exclude = [src, "tests/installed.py", "tests/webpage.py", "tests/pagetext.py", "tests/conftest.py", "tools/cpuline.py", "tools/nemik_client.py", "checks/claims.py"]) if src == "tests/test_order_sensitive_picks.py" else [])
+            + (glob(["tests/*.py", "tools/*.py", "checks/*.py"], exclude = [src, "tests/installed.py", "tests/webpage.py", "tests/pagetext.py", "tests/conftest.py", "tools/cpuline.py", "tools/hangrecord.py", "tools/idlestop.py","tools/nemik_client.py", "checks/claims.py"]) if src == "tests/test_order_sensitive_picks.py" else [])
             # nemik:W2055: the per-file lint target's own script, which its test reads
             + (["tools/pycheck_file.sh"] if src == "tests/test_pycheck_file.py" else [])
             # nemik:W2060: the pipe repro the pre-commit's Broken pipe (nemik:W2053) is reproduced with
@@ -253,7 +253,7 @@ TARGETS = [(src, "") for src in glob(["tests/test_*.py"]) if src != "tests/test_
             + (NEMIK_PY if src == "tests/test_import_closure.py" else [])
             # nemik:W522: the ruff ratchet measures every Python file of the four trees against its baseline
             # nemik:W536: the shared ratchet runs ruff and mypy both, so this target also carries mypy's inputs
-            + (["ruff-house.toml", "ruff-baseline.json", "mypy-house.ini", "mypy-baseline.json"] + NEMIK_PY + glob(["tests/*.py", "tools/*.py", "checks/*.py", "stubs/**"], exclude = [src, "tests/installed.py", "tests/webpage.py", "tests/pagetext.py", "tests/conftest.py", "tools/cpuline.py", "tools/nemik_client.py", "checks/claims.py"], allow_empty = True) if src == "tests/test_ruff_ratchet.py" else [])
+            + (["ruff-house.toml", "ruff-baseline.json", "mypy-house.ini", "mypy-baseline.json"] + NEMIK_PY + glob(["tests/*.py", "tools/*.py", "checks/*.py", "stubs/**"], exclude = [src, "tests/installed.py", "tests/webpage.py", "tests/pagetext.py", "tests/conftest.py", "tools/cpuline.py", "tools/hangrecord.py", "tools/idlestop.py","tools/nemik_client.py", "checks/claims.py"], allow_empty = True) if src == "tests/test_ruff_ratchet.py" else [])
             # nemik:W475: the input guard reads every test's source to check what each one opens
             + (glob(["tests/test_*.py"], exclude = [src]) if src == "tests/test_test_inputs.py" else []),
         env = {

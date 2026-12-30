@@ -169,7 +169,7 @@ def test_the_page_says_once_that_it_does_not_run_the_stalled_rule() -> None:
 
     It stands in the panel's summary, which shows while the panel is closed, as it is at first.
     """
-    said = "(stalled cards are not checked here; run nemik-check)"
+    said = "(stalled cards and session hooks are not checked here; run nemik-check)"
     page = files("nemik.web").joinpath("index.html").read_text(encoding="utf-8")
     panel = page.partition('id="sec-findings"')[2].partition("</details>")[0]
     summary = panel.partition("<summary>")[2].partition("</summary>")[0]

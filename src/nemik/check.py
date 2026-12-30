@@ -27,7 +27,7 @@ from mikemol.procrun.proc import capture
 from rdflib import Graph, Literal, URIRef
 from rdflib.namespace import DCTERMS
 
-from nemik import adoption, cachestore, warrantdebt
+from nemik import adoption, cachestore, hookread, warrantdebt
 from nemik import stalled as stalled_rows
 from nemik._typing import TYPE_CHECKING
 from nemik.adapter import (
@@ -109,6 +109,70 @@ if TYPE_CHECKING:
     from datetime import date
 
     from rdflib.term import Node
+
+
+def committed_settings(repo: str, repo_dir: Path) -> hookread.Settings:
+    """Read a repo's committed hook settings (nemik:W3328).
+
+    The commit and not the working file: it is what every session of the repo starts with, and
+    what its gate has passed. A directory with no commit (the host's own, which is no git
+    repository) has only its working file, so that one is judged.
+
+    Returns:
+        The settings, HELD, ABSENT when there are none, or UNREAD when git gives no answer.
+
+    """
+    here, name = str(repo_dir), hookread.SETTINGS
+    if _git(repo_dir, "rev-parse", "--verify", "--quiet", "HEAD") is None:
+        return settings_on_disk(repo, here, repo_dir / name)
+    listed = _git(repo_dir, "ls-tree", "--name-only", "HEAD", "--", name)
+    if listed is None:
+        return hookread.Settings(repo, here, hookread.UNREAD, "")
+    if not listed:
+        return hookread.Settings(repo, here, hookread.ABSENT, "")
+    text = _git(repo_dir, "show", f"HEAD:{name}")
+    if text is None:
+        return hookread.Settings(repo, here, hookread.UNREAD, "")
+    return hookread.Settings(repo, here, hookread.HELD, text)
+
+
+def settings_on_disk(repo: str, project: str, path: Path) -> hookread.Settings:
+    """Read a settings file that no commit holds: the user-level one, or that of such a directory.
+
+    Returns:
+        The settings, HELD, ABSENT when there is no file, or UNREAD when it cannot be read.
+
+    """
+    if not path.exists():
+        return hookread.Settings(repo, project, hookread.ABSENT, "")
+    try:
+        text = path.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError):
+        return hookread.Settings(repo, project, hookread.UNREAD, "")
+    return hookread.Settings(repo, project, hookread.HELD, text)
+
+
+def add_hook_findings(
+    root: Path, home: Path, by_repo: dict[str, list[Finding]]
+) -> None:
+    """Name each repo whose session hooks run from where they may not (nemik:W3328).
+
+    For the fleet's own root: another is a test's or a copy's, and its hooks are nobody's. An
+    export of the queues (<repo>/paths-forward.json) holds no checkout, so nothing is judged there.
+    """
+    found = [
+        committed_settings(repo, state.parent.parent)
+        for repo, state in workstream_files(root, QUEUE)
+        if state.parent.name == ".claude"
+    ]
+    if not found:
+        return
+    user_level = home / hookread.SETTINGS
+    found.append(settings_on_disk(hookread.OWNER, hookread.ANY_PROJECT, user_level))
+    rows = hookread.findings(found, home, root)
+    for repo, said in rows.items():
+        by_repo.setdefault(repo, []).extend((sev, "--", text) for sev, text in said)
+
 
 WRITER = "mikemol-paths-forward --state"
 STALL_RUN = 2
@@ -1583,6 +1647,9 @@ def survey(
         # in a graph that was marked: in any other, a card in the gate reads as stalled (W3135).
         late = stalled_rows.findings(root, merged, int(time.time()))
         _add_rows(by_repo, "Warning", late)
+        # nemik:W3328: on the host alone too, as a pod has none of the programs' paths
+        if root.resolve() == default_root().resolve():
+            add_hook_findings(root, Path.home(), by_repo)
     lap("fleet_checks")
     for repo, g in graphs.items():
         if g is None:
@@ -1880,7 +1947,9 @@ CODE_SUFFIXES = frozenset({".py", ".ttl", ".toml", ".json"})
 # each repo the loop prompt it last acknowledged and the pyproject nemik.adoption reads. The
 # host-apply export is a part of its own (_host_key)
 ROOT_READS = (".claude/loop-prompt.md",)
-REPO_READS = (".git/mtools/loop-prompt.seen", "pyproject.toml")
+REPO_READS = (".git/mtools/loop-prompt.seen", "pyproject.toml", hookread.SETTINGS)
+# nemik:W3328: and in the home the user-level hooks, and which tools are installed
+HOME_READS = (hookread.SETTINGS, f"{hookread.INSTALL}/{hookread.MANIFEST}")
 # seconds: findings about "how long ago" change with the clock, in these steps
 CLOCK_BUCKET = 600
 
@@ -1920,6 +1989,8 @@ def survey_inputs(root: Path, *, digest: bool, round_text: str = "") -> list[byt
         if path.suffix in CODE_SUFFIXES and path.is_file()
     )
     outside = [_pace_path(), *(root / name for name in ROOT_READS)]
+    # nemik:W3328: a repo's committed hooks are a part by its HEAD, below
+    outside.extend(Path.home() / name for name in HOME_READS)
     for repo, state in workstream_files(root, QUEUE):
         parts.append(repo.encode())
         parts.extend(_content_of(kept) for kept in (state, state.with_name(LEDGER)))

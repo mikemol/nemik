@@ -70,6 +70,8 @@ NEMIK_PY = [
     "src/nemik/health.py",
     "src/nemik/histdocs.py",
     "src/nemik/history.py",
+    "src/nemik/hookplace.py",
+    "src/nemik/hookread.py",
     "src/nemik/hostapply.py",
     "src/nemik/hostroot.py",
     "src/nemik/hostroot_cli.py",
