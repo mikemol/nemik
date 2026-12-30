@@ -468,16 +468,13 @@ def _with_waiters(occs: list[Occurrence], eg: Graph) -> list[Occurrence]:
     rows: list[Occurrence] = []
     for o in occs:
         ev = f"urn:nemik:cal:{o['label']}/{o['uid']}/{o['recurrence_id'] or o['start']}"
-        rows.append(
-            {
-                **o,
-                "waiting": sorted(
-                    ref(n)
-                    for n, _, t in eg.triples((None, NEMIK.waitsFor, None))
-                    if str(t) == ev
-                ),
-            }
+        row = o.copy()  # nemik:W3345: the pinned Codon aborts on a dict spread
+        row["waiting"] = sorted(
+            ref(n)
+            for n, _, t in eg.triples((None, NEMIK.waitsFor, None))
+            if str(t) == ev
         )
+        rows.append(row)
     return rows
 
 

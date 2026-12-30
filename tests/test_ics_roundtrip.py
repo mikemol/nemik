@@ -8,24 +8,22 @@ from typing import TYPE_CHECKING
 from icalendar import Calendar
 
 from nemik.adapter import queue_graph
+from nemik.blocks import AskRow
 from nemik.calwrite import feed
 from nemik.vtodo import calendar, vtodos
 
 if TYPE_CHECKING:
     from pathlib import Path
 
-    from nemik.blocks import AskRow
-
 TITLE = "trip; to, the lake \\ " + "x" * 120
-ASK: AskRow = {
-    "ref": "life:W21",
-    "title": "Resume, approve",
-    "category": "needs-you",
-    "ask": "life-0e | operator: decide approve notes/resume.md as-is, or say what to change",
-    "waiting": ["life:W10"],
-    "same_ask": [],
-    "last_activity": "2026-09-28T13:02:06Z",
-}
+ASK = AskRow(
+    "life:W21",
+    "Resume, approve",
+    "life-0e | operator: decide approve notes/resume.md as-is, or say what to change",
+)
+ASK.category = "needs-you"
+ASK.waiting = ["life:W10"]
+ASK.last_activity = "2026-09-28T13:02:06Z"
 
 
 def _life(tmp_path: Path) -> Path:
@@ -73,8 +71,7 @@ def test_the_calendar_feed_parses_and_keeps_the_title_whole(tmp_path: Path) -> N
 
 def test_the_needs_you_calendar_parses_with_its_summary_unescaped() -> None:
     """The VTODO projection is valid iCalendar and its comma comes back as a comma."""
-    asks: list[AskRow] = [ASK]
-    parsed = Calendar.from_ical(calendar(vtodos(asks, {"life"})))
+    parsed = Calendar.from_ical(calendar(vtodos([ASK], {"life"})))
     (todo,) = list(parsed.walk("VTODO"))
     assert "approve notes/resume.md as-is, or say what to change" in str(
         todo.get("SUMMARY")

@@ -1108,8 +1108,8 @@ def stamp_snapshots(queue: QueueDoc) -> list[Snapshot]:
         (
             issued,
             completed,
-            {**card, "status": "done"},
-            {**card, "status": _open_status(card)},
+            _with_status(card, "done"),
+            _with_status(card, _open_status(card)),
         )
         for card, issued, completed in born
     ]
@@ -1122,6 +1122,18 @@ def stamp_snapshots(queue: QueueDoc) -> list[Snapshot]:
         ]
         out.append((at, {"waypoints": cards}))
     return out
+
+
+def _with_status(card: Waypoint, status: str) -> Waypoint:
+    """Copy a card with its status set (nemik:W3345: the pinned Codon aborts on a dict spread).
+
+    Returns:
+        The copy, its keys in the card's order.
+
+    """
+    copied = dict(card)
+    copied["status"] = status
+    return copied
 
 
 def _open_status(card: Waypoint) -> str:
@@ -3244,9 +3256,15 @@ def _baseline(args: Opts, names: list[str], dirs: dict[str, Path]) -> int:
             sys.stderr.write(f"{name}: {error}\n")
             return 2
         base, now = queue_at(repo, start), queue_at(repo, "HEAD")
+        moved = variance(base, now)
         out[name] = {
             "baseline": spec,
-            **variance(base, now),
+            "planned": moved["planned"],
+            "closed": moved["closed"],
+            "dropped": moved["dropped"],
+            "still_open": moved["still_open"],
+            "added": moved["added"],
+            "done_share": moved["done_share"],
             "shape": shape_drift(base, now),
         }
     if args.json:

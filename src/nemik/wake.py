@@ -237,12 +237,12 @@ def roster(
             }
         )
     for b in inbound(g):
-        rec = liveness.get(b["blocker"])
+        rec = liveness.get(b.blocker)
         last_tick = (rec or {}).get("last_tick") or ""
         row = rows.setdefault(
-            b["blocker"],
+            b.blocker,
             {
-                "repo": b["blocker"],
+                "repo": b.blocker,
                 "state": "unknown"
                 if rec is None
                 else AWAKE.get(rec.get("verdict", ""), "idle"),
@@ -253,9 +253,9 @@ def roster(
         )
         row["waiting"].append(
             {
-                "blocked": b["blocked"],
-                "claimed_by": b["claimed_by"],
-                "title": b["title"],
+                "blocked": b.blocked,
+                "claimed_by": b.claimed_by,
+                "title": b.title,
             }
         )
     return sorted(rows.values(), key=_roster_key)
@@ -273,19 +273,17 @@ def operator_row(g: Graph) -> WakeRow:
 
     """
     # nemik:W298: heaviest first, each with the demand waiting behind it.
-    needs = [
-        a for a in with_salience(g, operator_asks(g)) if a["category"] == "needs-you"
-    ]
+    needs = [a for a in with_salience(g, operator_asks(g)) if a.category == "needs-you"]
     return {
         "repo": "operator",
         "state": "you",
         "last_tick": "",
         "waiting": [
             {
-                "blocked": a["ref"],
+                "blocked": a.ref,
                 "claimed_by": [],
-                "title": a["ask"],
-                "salience": a["salience"],
+                "title": a.ask,
+                "salience": a.salience,
             }
             for a in needs
         ],

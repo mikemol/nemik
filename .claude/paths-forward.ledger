@@ -13126,3 +13126,60 @@
 2026-12-30T07:07:35Z  status W3328 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
 2026-12-30T07:07:36Z  status W3340 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
 2026-12-30T07:11:42Z  status W2389 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T07:35:16Z  status W2420 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T07:37:37Z  status W1872 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T07:37:38Z  status W2360 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T07:37:38Z  status W3341 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T07:37:39Z  status W2207 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T07:37:39Z  status W3340 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T07:37:40Z  status W2389 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T07:37:40Z  status W3328 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T07:37:40Z  status W3335 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T07:42:59Z  interrupt W3342 minted    -         "nemik's 12 session hooks that start from its own .venv start from the pinned install, by luthen's render of its settings"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=github:W539
+2026-12-30T07:43:10Z  status W3342 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T07:43:13Z  interrupt W3343 minted    -         "Repin nemik's mtools wheels past mtools:W4947, so the nemik-check hook finds mikemol-fence beside itself and the prompt's check runs"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=github:W539
+2026-12-30T07:44:55Z  status W2346 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T08:00:14Z  status W2207 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T08:09:19Z  status W2360 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T08:09:43Z  interrupt W3344 minted    -         "The declared-input check of tests/test_test_inputs.py reads the absolute() form of a test's root, which three files now use"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=github:R1511
+2026-12-30T08:13:22Z  interrupt W3345 minted    -         "blocks.InboundRow and AskRow are plain classes and no TypedDict, so the modules that reach typing.TypedDict through nemik.blocks alone lose that wall"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W2346
+2026-12-30T08:14:03Z  status W2389 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T08:14:05Z  status W2420 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T08:14:06Z  status W3344 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T08:14:57Z  status W2360 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T08:15:35Z  status W3345 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T15:05:16Z  status W2360 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T15:14:16Z  status W2438 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T15:14:19Z  status W2360 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T15:16:16Z  status W2454 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T15:20:31Z  status W2454 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T15:22:37Z  status W3345 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T15:51:50Z  status W2346 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T15:51:51Z  status W2389 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T15:51:52Z  status W2420 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T15:51:53Z  status W3344 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T15:51:54Z  status W2918 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T15:51:55Z  status W3342 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T15:51:56Z  status W3345 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T15:56:03Z  status W2471 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T16:05:48Z  interrupt W3346 minted    -         "nemik-check warns of a ready card that a fresh refs/review ref names: it is built, and the round does not see it"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=luthen-observability:W4891
+2026-12-30T16:07:31Z  status W2471 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T16:11:03Z  status W3343 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T16:11:12Z  interrupt W3347 minted    -         "Repin nemik's mtools wheels past mtools:W4427, so the pinned install holds mikemol-hook-standing-stop, the one hook program with no pinned twin"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3342
+2026-12-30T16:11:32Z  status W3347 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T16:21:27Z  interrupt W3348 minted    -         "The early look at a ref's tests is a tool of the repo with its control, named as no verdict: run_tests, reach and the cheap phase leave the session's scratch folder"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=github:W120
+2026-12-30T16:33:46Z  status W2491 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T16:34:31Z  status W2346 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T16:34:32Z  status W2389 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T16:34:34Z  status W2420 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T16:34:35Z  status W3344 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T16:34:36Z  status W2918 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T16:34:38Z  status W3342 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T16:34:39Z  status W3345 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T16:35:45Z  status W2346 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T16:35:47Z  status W2389 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T16:35:48Z  status W2420 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T16:35:49Z  status W3344 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T16:35:50Z  status W2918 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T16:35:51Z  status W3342 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-30T16:35:52Z  status W3345 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465

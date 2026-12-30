@@ -14,11 +14,6 @@ from importlib.resources import files
 from pathlib import Path
 
 PACKAGE = Path(str(files("nemik")))
-# Modules that already carry a spread. Each one's Codon baseline entry is a clean parse error
-# ("syntax error, unexpected ','"), not an abort. This list only shrinks: a module that stops
-# spreading leaves it, and nothing joins it. (The first run of this test found history and rank
-# beside calendars; a text search had found only calendars.)
-ALLOWED = {"calendars.py", "history.py", "rank.py"}
 
 
 def spreads(source: str) -> list[int]:
@@ -45,22 +40,13 @@ def test_the_walk_finds_a_spread_and_only_a_spread() -> None:
     assert spreads('a = {"k": 1}\nb = dict(a, k=2)\nb.update(a)\nf(**a)\n') == []
 
 
-def test_no_module_outside_the_allowlist_spreads_a_dict() -> None:
-    """Every src/nemik module builds its dicts without a spread, except the allowlisted."""
+def test_no_module_spreads_a_dict() -> None:
+    """Every src/nemik module builds its dicts without a spread; nemik:W3345 took the last three."""
+    paths = sorted(PACKAGE.glob("*.py"))
+    assert "rank.py" in {path.name for path in paths}
     found = {
         path.name: lines
-        for path in sorted(PACKAGE.glob("*.py"))
+        for path in paths
         if (lines := spreads(path.read_text(encoding="utf-8")))
-        and path.name not in ALLOWED
     }
     assert found == {}, f"dict spread (Codon aborts; use dictops or update): {found}"
-
-
-def test_the_allowlist_holds_only_modules_that_still_spread() -> None:
-    """A module that stopped spreading is removed from the list, so the list only shrinks."""
-    stale = [
-        name
-        for name in sorted(ALLOWED)
-        if not spreads((PACKAGE / name).read_text(encoding="utf-8"))
-    ]
-    assert stale == [], f"no longer spreads, remove from ALLOWED: {stale}"

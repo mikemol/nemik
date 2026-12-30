@@ -106,8 +106,8 @@ def test_operator_ask_lists_the_work_waiting_behind_it_across_repos() -> None:
     g.add((w1, NEMIK.waitsFor, ask))
     g.add((w3, NEMIK.waitsFor, w1))
     g.add((ask, NEMIK.enables, done))
-    (a,) = [a for a in operator_asks(g) if a["ref"] == "life:W21"]
-    assert a["waiting"] == ["resumes:W1", "resumes:W3"]
+    (a,) = [a for a in operator_asks(g) if a.ref == "life:W21"]
+    assert a.waiting == ["resumes:W1", "resumes:W3"]
 
 
 def test_a_chain_step_with_one_open_child_is_not_an_umbrella() -> None:

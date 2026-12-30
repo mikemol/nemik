@@ -3,14 +3,12 @@
 """nemik:W418: graph.json ships the ruler patterns from mtools' generator, enough for every line."""
 
 from pathlib import Path
-from typing import TYPE_CHECKING, TypedDict, cast
+from typing import TypedDict, cast
 
 from mikemol.rulerseq import morse_motif
 
+from nemik.blocks import AskRow
 from nemik.serve import EdgeRow, Model, ruler_table
-
-if TYPE_CHECKING:
-    from nemik.blocks import AskRow
 
 RULER_ENTRIES = 8
 
@@ -34,8 +32,7 @@ def test_the_table_is_mtools_generator_and_decodes_by_length() -> None:
         {"source": f"s{i}", "target": "t", "kind": "waits"} for i in range(5)
     ]
     edges.append({"source": "x", "target": "t", "kind": "enables"})
-    asks: list[AskRow] = [{"category": "needs-you", "ref": "r:W1"}] * 7
-    table = ruler_table(edges, asks)
+    table = ruler_table(edges, [AskRow("r:W1", "", "")] * 7)
     assert table["motif"] == [morse_motif(k) for k in range(4)]
     assert (
         len(table["f"]) == RULER_ENTRIES

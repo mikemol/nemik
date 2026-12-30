@@ -4,12 +4,8 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
-
+from nemik.blocks import AskRow
 from nemik.vtodo import priority, vtodos
-
-if TYPE_CHECKING:
-    from nemik.blocks import AskRow
 
 TOP_PRIORITY = 9
 STEPS = '[ask_priority]\n"40" = 1\n"15" = 3\n"5" = 5\n"0.01" = 7\n'
@@ -27,24 +23,16 @@ def test_the_packaged_steps_are_declared() -> None:
     assert priority(0.0) == TOP_PRIORITY
 
 
-def _ask(ref: str, salience: float | None) -> AskRow:
-    ask: AskRow = {
-        "ref": ref,
-        "title": "t",
-        "ask": "operator: decide it",
-        "category": "needs-you",
-        "waiting": [],
-        "same_ask": [],
-        "alarms": [],
-        "exdates": [],
-    }
-    if salience is not None:
-        ask["salience"] = salience
+def _ask(ref: str) -> AskRow:
+    ask = AskRow(ref, "t", "operator: decide it")
+    ask.category = "needs-you"
     return ask
 
 
 def test_a_vtodo_carries_priority_only_when_the_ask_is_weighed() -> None:
     """An ask with a salience gets a PRIORITY line; one without gets none."""
-    weighed, plain = vtodos([_ask("a:W1", 47.0), _ask("a:W2", None)], {"a"})
+    heavy = _ask("a:W1")
+    heavy.weigh(47.0)
+    weighed, plain = vtodos([heavy, _ask("a:W2")], {"a"})
     assert "PRIORITY:1" in weighed
     assert not any(line.startswith("PRIORITY") for line in plain)

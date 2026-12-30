@@ -611,6 +611,50 @@ def _drop_residue(g: Graph, repo: str, ws: URIRef, state: model.State) -> None:
         g.add((node, DCTERMS.title, Literal(model.text(r, "title"))))
 
 
+def _sentences(text: str) -> set[str]:
+    """Split card text into its long sentences, lower-cased with whitespace collapsed.
+
+    Returns:
+        The sentences of SENTENCE_FLOOR characters or more.
+
+    """
+    parts = text.replace(". ", "\n").split("\n")
+    flat = (" ".join(part.split()).rstrip(".").lower() for part in parts)
+    return {sentence for sentence in flat if len(sentence) >= SENTENCE_FLOOR}
+
+
+def repeated_sentences(cards: list[model.Json]) -> dict[str, int]:
+    """nemik:W2918: count, per open card, its long sentences that another open card also holds.
+
+    A sentence kept in two cards is one fact held twice, and only one copy gets corrected. The
+    count goes into the graph, never the text. Only the fields a writer can correct are read:
+    evidence is an append-only log, where a note stamped on many cards is history, not a copy.
+
+    Args:
+        cards: One queue's waypoints.
+
+    Returns:
+        symbol -> how many of its sentences another open card holds; absent when none.
+
+    """
+    holders: dict[str, set[str]] = {}
+    for w in cards:
+        if model.text(w, "status") == "done":
+            continue
+        for field in ("title", "next_bounded_step"):
+            for sentence in _sentences(model.text(w, field)):
+                holders.setdefault(sentence, set()).add(model.text(w, "symbol"))
+    counts: dict[str, int] = {}
+    for symbols in holders.values():
+        if len(symbols) > 1:
+            for symbol in symbols:
+                counts[symbol] = counts.get(symbol, 0) + 1
+    return counts
+
+
+SENTENCE_FLOOR = 60  # nemik:W2918: shorter lines repeat by chance
+
+
 def _queue_graph(repo: str, state_path: Path, known: frozenset[str]) -> Graph:
     state = store.load(state_path)
     g = bind(Graph())
@@ -643,6 +687,9 @@ def _queue_graph(repo: str, state_path: Path, known: frozenset[str]) -> Graph:
         _add_clocks(g, node, w)
         _add_letters(g, node, w)
         _add_schedule(g, repo, node, w)
+    for symbol, count in repeated_sentences(state.waypoints).items():
+        node = waypoint_uri(repo, symbol)
+        g.add((node, NEMIK.repeatedSentences, Literal(count)))
     _drop_residue(g, repo, ws, state)
     _add_retros(g, repo, state.doc.get("retros"))
     return g

@@ -17,10 +17,13 @@ from nemik.adapter import (
     waypoint_uri,
     workstream_uri,
 )
-from nemik.blocks import inbound, inbound_with_letters
+from nemik.blocks import inbound
+from nemik.blocks_cli import main
 
 if TYPE_CHECKING:
     from pathlib import Path
+
+    import pytest
 
 
 def test_the_adapter_reads_letter_paths_from_evidence_and_the_next_step(
@@ -76,8 +79,13 @@ def test_the_adapter_reads_mtools_attachments_as_cited_letters(tmp_path: Path) -
     assert found == {".claude/letters/W1-ask.md"}
 
 
-def test_inbound_carries_the_letters_only_when_asked() -> None:
-    """Inbound carries the letters only when asked."""
+def _waiting_on_b() -> Graph:
+    """Two cards of a wait on b: W9 cites two letters, the later one first, and W10 none.
+
+    Returns:
+        The graph of the two.
+
+    """
     g = Graph()
     g.add((workstream_uri("b"), RDF.type, NEMIK.Workstream))
     waiter = waypoint_uri("a", "W9")
@@ -88,11 +96,32 @@ def test_inbound_carries_the_letters_only_when_asked() -> None:
     silent = waypoint_uri("a", "W10")
     g.add((silent, OSLC_CM.state, STATE["blocked"]))
     g.add((silent, NEMIK.waitsFor, workstream_uri("b")))
-    plain, lettered = inbound(g), inbound_with_letters(g)
+    return g
+
+
+def test_the_json_adds_the_letters_and_the_published_rows_hold_none(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """nemik-inbound --json writes each published row and, after its fields, its letters."""
+    g = _waiting_on_b()
+    plain = [row.fields() for row in inbound(g)]
     assert [row["blocked"] for row in plain] == ["a:W10", "a:W9"]
     assert all("letters" not in row for row in plain)
     two = ["b/inbox/2026-10-09-ask.md", "b/inbox/2026-10-10-ask.md"]
-    assert [row["letters"] for row in lettered] == [[], two]
-    assert [{**row, "letters": []} for row in plain] == [
-        {**row, "letters": []} for row in lettered
-    ]
+    for row, letters in zip(plain, ([], two), strict=True):
+        row["letters"] = letters
+    main(["--json"], g)
+    assert capsys.readouterr().out == json.dumps(plain, indent=2) + "\n"
+
+
+def test_the_text_names_the_letters_only_where_there_are_some(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """The row that cites letters ends with them, in order; the other names none."""
+    main([], _waiting_on_b())
+    silent, waiter = capsys.readouterr().out.splitlines()
+    assert "a:W10" in silent
+    assert "letter" not in silent
+    assert waiter.endswith(
+        "[letter: b/inbox/2026-10-09-ask.md, b/inbox/2026-10-10-ask.md]"
+    )

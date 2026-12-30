@@ -28,6 +28,7 @@ LISTS = [render([*MODULES, *TESTS, *SHELL], spec) for spec in SPECS]
 READY = '{"waypoints": [{"symbol": "W1", "status": "ready"}]}'
 WORKING = '{"waypoints": [{"symbol": "W1", "status": "ready"}, {"status": "working"}]}'
 DONE = '{"waypoints": [{"symbol": "W1", "status": "done"}]}'
+SPLIT = '{"waypoints": [{"symbol": "W1", "status":\n"ready"}]}'
 TRACKED_HEAD = f"facts tracked\ntree {TREE}\nhead {HEAD}\n"
 CHANGED_HEAD = f"facts changed\ntree {TREE}\nhead {HEAD}\n"
 
@@ -273,6 +274,15 @@ def test_a_wheel_the_pyproject_names_must_be_tracked() -> None:
     assert wheel_problems(_facts(), "deps = []\n") == []
 
 
+def test_the_working_card_refusal_says_what_to_run() -> None:
+    """MUTANT: a refusal that names the lapse alone leaves its reader to find the command.
+
+    The cases below compare with the constant, so they pass whatever it says.
+    """
+    [said] = working_card_problems(READY, _diff("src/nemik/a.py"))
+    assert "nemik-work W<n>" in said
+
+
 @pytest.mark.parametrize(
     ("queue", "changed", "expected"),
     [
@@ -282,6 +292,9 @@ def test_a_wheel_the_pyproject_names_must_be_tracked() -> None:
         (DONE, ["src/nemik/a.py"], []),
         (READY, [".claude/paths-forward.json"], []),
         (READY, [], []),
+        # nemik:W2346: the rule reads the writer's own spelling, so one split over two lines is
+        # not matched (a case of the hook's test, which went with the hook's copy of the rule)
+        (SPLIT, ["src/nemik/a.py"], []),
     ],
 )
 def test_the_working_card_rule_is_the_hooks_rule(

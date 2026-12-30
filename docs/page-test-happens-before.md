@@ -50,6 +50,11 @@ nothing either way.
    is the first place the missing script is named. The page error names `popLater` and not the
    script because that is the first *use*, not the first *loss*.
 
+**Since nemik:W2420 (December 2026) the first name is another.** The page has a seventh late script,
+`collapse.js`, and the inline script sets `onclick = pressMark`, which lives there, at line 125, before
+the use of `popLater` at line 193. So the loss of every late script now reads `pressMark is not defined`;
+`popLater` is what a loss of `cards.js` alone reads. The points above are the failure as it was met.
+
 This explains: rare (needs the gap and a collision), only under load (more concurrent pickers and
 more time in the gap), passes alone (nobody to collide with), always the same name (first use),
 and differing tests (any page test is exposed, since all three fixtures used the same pattern).
@@ -66,9 +71,11 @@ loss is by time. Chromium fetches at most six scripts at once, in document order
 cards, wasm) are the ones refused. The page errors with the first *use* of a missing name, and the
 first load-time use among those four is `popLater`.
 
-This is checked by running the page, not by reading it (tests/test_page_load_order.py, W1069): with
+This is checked by running the page, not by reading it (tests/test_page_load_order.py, W1069). Then: with
 all four refused, or with cards.js alone refused, the first error is `popLater is not defined`; with
-cards.js served and the other three refused, it is not. A line scan of the inline script, tried first
+cards.js served and the other three refused, it is not. Now (nemik:W2420): with all six late scripts
+refused, or `collapse.js` alone, it is `pressMark is not defined`; with `cards.js` alone it is `popLater`;
+with those two served and the other four refused, it is neither. A line scan of the inline script, tried first
 to prove "no earlier use", failed on strings, template literals, comments and arrow bodies, which is
 why the proof is a browser run. What the test does not cover: a failing run of the full page tests,
 which is still untraced.

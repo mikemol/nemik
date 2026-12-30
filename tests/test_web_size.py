@@ -21,6 +21,7 @@ CEILINGS = {
     "goal.js": 103,
     "graph.js": 607,
     "cards.js": 200,
+    "collapse.js": 50,
     "panels.js": 302,
     "queue.js": 32,
     "pieces.js": 22,

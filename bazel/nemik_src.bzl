@@ -2,7 +2,7 @@
 
 Names come from `git ls-files src/nemik`, the .py files only. Adding or removing a
 file is a reviewed edit of this list. tools/nemik_src.py --write regenerates it and
---check fails when it is stale (nemik:W2087).
+a run without it fails when the list is stale (nemik:W2087).
 """
 
 NEMIK_PY = [

@@ -15,9 +15,7 @@ The `nemik-inbound` and `nemik-operator` commands are in `nemik.blocks_cli`: the
 
 from __future__ import annotations
 
-import operator
 import re
-from typing import TypedDict
 
 from mikemol.frontier.walk import frontier as walk
 from rdflib import RDF, Graph, Literal, URIRef
@@ -32,8 +30,6 @@ from nemik.tomlview import strings, table
 from nemik.vocab import BASE
 
 if TYPE_CHECKING:
-    from typing import NotRequired
-
     from rdflib.term import Node
 
     from nemik.exact import Rat
@@ -104,17 +100,50 @@ def bare_wait_edges(g: Graph) -> list[tuple[Node, Node]]:
     return found
 
 
-# nemik:W3100: a key that may be absent is NotRequired, not `total=False` on the class: the pinned
-# Codon cannot parse a class keyword argument.
-class InboundRow(TypedDict):
-    """One waypoint waiting on another workstream: what `inbound` returns per waiting waypoint."""
+class InboundRow:
+    """One waypoint waiting on another workstream: what `inbound` returns per waiting waypoint.
 
-    blocked: NotRequired[str]
-    title: NotRequired[str]
-    blocked_on: NotRequired[list[str]]
-    blocker: NotRequired[str]
-    claimed_by: NotRequired[list[str]]
-    letters: NotRequired[list[str]]
+    nemik:W3345: a plain class and no TypedDict, which the pinned Codon does not have.
+    """
+
+    blocked: str
+    title: str
+    blocked_on: list[str]
+    blocker: str
+    claimed_by: list[str]
+
+    def __init__(self, blocked: str, blocker: str, claimed_by: list[str]) -> None:
+        """Hold the waiting card, the repo it waits on and the cards there that claim it."""
+        self.blocked = blocked
+        self.title = ""
+        self.blocked_on = []
+        self.blocker = blocker
+        self.claimed_by = claimed_by
+
+    def fields(self) -> dict[str, str | list[str]]:
+        """Write the row as the commands and the documents publish it.
+
+        Returns:
+            Each field by its name, in the published order.
+
+        """
+        return {
+            "blocked": self.blocked,
+            "title": self.title,
+            "blocked_on": self.blocked_on,
+            "blocker": self.blocker,
+            "claimed_by": self.claimed_by,
+        }
+
+
+def _inbound_order(row: InboundRow) -> tuple[str, str, list[str]]:
+    """Order the rows by the repo waited on, then the waiting card, then its claims.
+
+    Returns:
+        The sort key.
+
+    """
+    return (row.blocker, row.blocked, row.claimed_by)
 
 
 def inbound(g: Graph) -> list[InboundRow]:
@@ -146,34 +175,41 @@ def inbound(g: Graph) -> list[InboundRow]:
         claims = claims_of(g, node, blocker)
         if named is not None:
             claims.add(named)
-        row: InboundRow = {
-            "blocked": ref(node),
-            "title": str(g.value(node, DCTERMS.title) or ""),
-            "blocked_on": sorted(str(o) for o in g.objects(node, NEMIK.blockedOn)),
-            "blocker": blocker,
-            "claimed_by": sorted(ref(c) for c in claims),
-        }
+        row = InboundRow(ref(node), blocker, sorted(ref(c) for c in claims))
+        row.title = str(g.value(node, DCTERMS.title) or "")
+        row.blocked_on = sorted(str(o) for o in g.objects(node, NEMIK.blockedOn))
         out.append(row)
-    return sorted(out, key=operator.itemgetter("blocker", "blocked", "claimed_by"))
+    return sorted(out, key=_inbound_order)
 
 
-def inbound_with_letters(g: Graph) -> list[InboundRow]:
-    """Give `inbound`'s rows with the letter files each waiting waypoint cites (nemik:W275).
+def letters_cited(g: Graph) -> dict[str, list[str]]:
+    """Give the letter files each waypoint cites (nemik:W275).
 
-    The CLI shows them; the served and published documents take `inbound`'s, since a file name can
-    say more than the title it sits beside.
+    nemik-inbound shows them beside `inbound`'s rows; the served and published documents show the
+    rows alone, since a file name can say more than the title it sits beside.
 
     Returns:
-        The same rows in the same order, each with its letters, sorted, or none.
+        The files, sorted, by the citation of the waypoint; one that cites none is absent.
 
     """
     cited: dict[str, list[str]] = {}
     for node, _, letter in g.triples((None, NEMIK.letter, None)):
         cited.setdefault(ref(node), []).append(str(letter))
-    rows = inbound(g)
-    for row in rows:
-        row["letters"] = sorted(cited.get(row["blocked"], []))
-    return rows
+    return {cite: sorted(names) for cite, names in cited.items()}
+
+
+def _mark_unclaimed(g: Graph) -> None:
+    """Mark each wait on a workstream that no card there claims."""
+    for b in inbound(g):
+        if not b.claimed_by:
+            repo, _, sym = b.blocked.partition(":")
+            g.add(
+                (
+                    URIRef(f"{BASE}{repo}/{sym}"),
+                    NEMIK.unclaimedBlockOn,
+                    URIRef(f"{BASE}{b.blocker}"),
+                )
+            )
 
 
 def ready_behind_open(g: Graph) -> dict[Node, list[Node]]:
@@ -449,29 +485,8 @@ def annotate(g: Graph) -> None:
 
     # nemik:W529: a blocked_on entry that is a symbol with prose run on (nemik:W110) is the
     # MalformedBlockerShape SPARQL constraint, not a marker.
-    errands = errand_repos()
-    for a in operator_asks(g):
-        repo, _, sym = a["ref"].partition(":")
-        asked = URIRef(f"{BASE}{repo}/{sym}")
-        g.add((asked, NEMIK.operatorAsk, Literal(a["category"])))
-        # nemik:W3090: an act in an errand repo (nemik:W460) is the operator's own, so it owes none
-        owing = [
-            t
-            for t in _ask_text(g, asked)[1]
-            if not (repo in errands and _ACT_ASK.match(t.strip()))
-        ]
-        if a["category"] in STATED_ASKS and owing and lacks_reason(owing):
-            g.add((asked, NEMIK.askNoReason, Literal("true", datatype=XSD.boolean)))
-    for b in inbound(g):
-        if not b["claimed_by"]:
-            repo, _, sym = b["blocked"].partition(":")
-            g.add(
-                (
-                    URIRef(f"{BASE}{repo}/{sym}"),
-                    NEMIK.unclaimedBlockOn,
-                    URIRef(f"{BASE}{b['blocker']}"),
-                )
-            )
+    _mark_asks(g)
+    _mark_unclaimed(g)
 
 
 # ---- Blocks on the operator -------------------------------------------------------------------
@@ -755,25 +770,124 @@ def credential_shaped_asks(g: Graph) -> list[tuple[str, str]]:
     return out
 
 
-class AskRow(TypedDict):
-    """One open waypoint waiting on the operator, as `operator_asks` and `with_salience` give it."""
+def _mark_asks(g: Graph) -> None:
+    """Mark each open ask of the operator with its category, and one that gives no reason."""
+    errands = errand_repos()
+    for a in operator_asks(g):
+        repo, _, sym = a.ref.partition(":")
+        asked = URIRef(f"{BASE}{repo}/{sym}")
+        g.add((asked, NEMIK.operatorAsk, Literal(a.category)))
+        # nemik:W3090: an act in an errand repo (nemik:W460) is the operator's own, so it owes none
+        owing = [
+            t
+            for t in _ask_text(g, asked)[1]
+            if not (repo in errands and _ACT_ASK.match(t.strip()))
+        ]
+        if a.category in STATED_ASKS and owing and lacks_reason(owing):
+            g.add((asked, NEMIK.askNoReason, Literal("true", datatype=XSD.boolean)))
 
-    ref: NotRequired[str]
-    title: NotRequired[str]
-    ask: NotRequired[str]
-    apply_loop_cannot: NotRequired[bool]
-    sudo_shaped: NotRequired[bool]
-    category: NotRequired[str]
-    ticks_blocked: NotRequired[int]
-    last_activity: NotRequired[str]
-    waiting: NotRequired[list[str]]
-    dtstart: NotRequired[str]
-    due: NotRequired[str]
-    alarms: NotRequired[list[str]]
-    rrule: NotRequired[str]
-    exdates: NotRequired[list[str]]
-    same_ask: NotRequired[list[str]]
-    salience: NotRequired[float]
+
+class AskRow:
+    """One open waypoint waiting on the operator, as `operator_asks` and `with_salience` give it.
+
+    nemik:W3345: a plain class and no TypedDict, which the pinned Codon does not have. Only the
+    first three are given to it; what is not set reads as none.
+    """
+
+    ref: str
+    title: str
+    ask: str
+    apply_loop_cannot: bool
+    sudo_shaped: bool
+    category: str
+    ticks_blocked: int
+    last_activity: str
+    waiting: list[str]
+    dtstart: str
+    due: str
+    alarms: list[str]
+    rrule: str
+    exdates: list[str]
+    same_ask: list[str]
+    weighed: bool
+    salience: float
+
+    def __init__(self, cite: str, title: str, ask: str) -> None:
+        """Hold which card asks, its title and what it asks."""
+        self.ref = cite
+        self.title = title
+        self.ask = ask
+        self.apply_loop_cannot = False
+        self.sudo_shaped = False
+        self.category = "unstated"
+        self.ticks_blocked = 0
+        self.last_activity = ""
+        self.waiting = []
+        self.dtstart = ""
+        self.due = ""
+        self.alarms = []
+        self.rrule = ""
+        self.exdates = []
+        self.same_ask = []
+        self.weighed = False
+        self.salience = 0.0
+
+    def weigh(self, salience: float) -> None:
+        """Set the demand that waits behind the ask; until then it publishes none."""
+        self.weighed = True
+        self.salience = salience
+
+    def copy(self) -> AskRow:
+        """Copy the row and its lists, so that a caller may change it and touch nothing shared.
+
+        Returns:
+            A row with the same fields.
+
+        """
+        new = AskRow(self.ref, self.title, self.ask)
+        new.apply_loop_cannot = self.apply_loop_cannot
+        new.sudo_shaped = self.sudo_shaped
+        new.category = self.category
+        new.ticks_blocked = self.ticks_blocked
+        new.last_activity = self.last_activity
+        new.waiting = list(self.waiting)
+        new.dtstart = self.dtstart
+        new.due = self.due
+        new.alarms = list(self.alarms)
+        new.rrule = self.rrule
+        new.exdates = list(self.exdates)
+        new.same_ask = list(self.same_ask)
+        new.weighed = self.weighed
+        new.salience = self.salience
+        return new
+
+    def fields(self) -> dict[str, str | bool | float | list[str]]:
+        """Write the row as the commands and the documents publish it.
+
+        Returns:
+            Each field by its name, in the published order.
+
+        """
+        row: dict[str, str | bool | float | list[str]] = {
+            "ref": self.ref,
+            "title": self.title,
+            "ask": self.ask,
+            "apply_loop_cannot": self.apply_loop_cannot,
+            "sudo_shaped": self.sudo_shaped,
+            "category": self.category,
+            "ticks_blocked": self.ticks_blocked,
+            "last_activity": self.last_activity,
+            "waiting": self.waiting,
+            "dtstart": self.dtstart,
+            "due": self.due,
+            "alarms": self.alarms,
+            "rrule": self.rrule,
+            "exdates": self.exdates,
+            "same_ask": self.same_ask,
+        }
+        if self.weighed:
+            row["salience"] = self.salience
+        return row
 
 
 def operator_asks(g: Graph, last: dict[str, str] | None = None) -> list[AskRow]:
@@ -862,24 +976,19 @@ def _ask_row(
     """
     text, texts = _ask_text(g, node)
     cat = _ask_category(texts, node, errands)
+    row = AskRow(ref(node), str(g.value(node, DCTERMS.title) or ""), text)
     # nemik:W1264: the card says why the root apply loop could not carry it (nemik:W1263)
-    excused = (node, NEMIK.applyLoopCannot, None) in g
-    row: AskRow = {
-        "ref": ref(node),
-        "title": str(g.value(node, DCTERMS.title) or ""),
-        "ask": text,
-        "apply_loop_cannot": excused,
-        "sudo_shaped": sudo_shaped(text) and not excused,
-        "category": cat,
-        "ticks_blocked": int(str(g.value(node, NEMIK.ticksBlocked) or 0)),
-        "last_activity": last.get(node, ""),
-        "waiting": sorted(ref(w) for w in waiting_behind(g, node)),
-        "dtstart": str(g.value(node, NEMIK.dtstart) or ""),
-        "due": str(g.value(node, NEMIK.due) or ""),
-        "alarms": sorted(str(a) for a in g.objects(node, NEMIK.alarm)),
-        "rrule": str(g.value(node, NEMIK.rrule) or ""),
-        "exdates": sorted(str(x) for x in g.objects(node, NEMIK.exdate)),
-    }
+    row.apply_loop_cannot = (node, NEMIK.applyLoopCannot, None) in g
+    row.sudo_shaped = sudo_shaped(text) and not row.apply_loop_cannot
+    row.category = cat
+    row.ticks_blocked = int(str(g.value(node, NEMIK.ticksBlocked) or 0))
+    row.last_activity = last.get(node, "")
+    row.waiting = sorted(ref(w) for w in waiting_behind(g, node))
+    row.dtstart = str(g.value(node, NEMIK.dtstart) or "")
+    row.due = str(g.value(node, NEMIK.due) or "")
+    row.alarms = sorted(str(a) for a in g.objects(node, NEMIK.alarm))
+    row.rrule = str(g.value(node, NEMIK.rrule) or "")
+    row.exdates = sorted(str(x) for x in g.objects(node, NEMIK.exdate))
     return row, _ask_key(text) if cat == "needs-you" else ""
 
 
@@ -887,29 +996,49 @@ def _group_asks(out: list[AskRow], keys: dict[str, str], repos: set[str]) -> Non
     """Set each row's same_ask: the other asks that are the same ask, closed over the group."""
     groups: dict[str, set[str]] = {}
     for a in out:
-        if keys[a["ref"]]:
-            groups.setdefault(keys[a["ref"]], set()).add(a["ref"])
-    by_ref = {a["ref"]: a for a in out}
+        if keys[a.ref]:
+            groups.setdefault(keys[a.ref], set()).add(a.ref)
+    known = {a.ref for a in out}
     same_of: dict[str, set[str]] = {}
     named_by: dict[str, set[str]] = {}
     for a in out:
-        same = set(groups.get(keys[a["ref"]], ())) - {a["ref"]}
+        same = set(groups.get(keys[a.ref], ())) - {a.ref}
         # an ask that names another blocked waypoint ("... for linux-sources W24 ...") is that ask
-        for m in re.finditer(r"([\w.-]+)[: ]W(\d+)\b", a["ask"]):
+        for m in re.finditer(r"([\w.-]+)[: ]W(\d+)\b", a.ask):
             other = f"{m[1]}:W{m[2]}"
-            if m[1] in repos and other in by_ref and other != a["ref"]:
+            if m[1] in repos and other in known and other != a.ref:
                 same.add(other)
-                named_by.setdefault(other, set()).add(a["ref"])
-        same_of[a["ref"]] = same
+                named_by.setdefault(other, set()).add(a.ref)
+        same_of[a.ref] = same
     same_ask = {r: sorted(s | named_by.get(r, set())) for r, s in same_of.items()}
     # close each group over itself, so every member lists every other
     for a in out:
-        members = {a["ref"], *same_ask[a["ref"]]}
+        members = {a.ref, *same_ask[a.ref]}
         for r in list(members):
             members |= set(same_ask[r])
-        same_ask[a["ref"]] = sorted(members - {a["ref"]})
+        same_ask[a.ref] = sorted(members - {a.ref})
     for a in out:
-        a["same_ask"] = same_ask[a["ref"]]
+        a.same_ask = same_ask[a.ref]
+
+
+def _by_wait(a: AskRow) -> tuple[int, int, str]:
+    """Order the asks by category, then the longest blocked, then ref.
+
+    Returns:
+        The sort key.
+
+    """
+    return (CATEGORIES.index(a.category), -a.ticks_blocked, a.ref)
+
+
+def _by_salience(a: AskRow) -> tuple[int, float, int, str]:
+    """Order the asks by category, then the heaviest, then the longest blocked, then ref.
+
+    Returns:
+        The sort key.
+
+    """
+    return (CATEGORIES.index(a.category), -a.salience, -a.ticks_blocked, a.ref)
 
 
 def _operator_asks(g: Graph, summary: dict[str, str] | None = None) -> list[AskRow]:
@@ -934,15 +1063,10 @@ def _operator_asks(g: Graph, summary: dict[str, str] | None = None) -> list[AskR
         if (node, OSLC_CM.state, NEMIK.Done) in g:
             continue
         row, key = _ask_row(g, node, last, errands)
-        keys[row["ref"]] = key
+        keys[row.ref] = key
         out.append(row)
     _group_asks(out, keys, repos)
-    order = {c: i for i, c in enumerate(CATEGORIES)}
-
-    def by_wait(a: AskRow) -> tuple[int, int, str]:
-        return (order[a["category"]], -a["ticks_blocked"], a["ref"])
-
-    return sorted(out, key=by_wait)
+    return sorted(out, key=_by_wait)
 
 
 def with_salience(g: Graph, asks: list[AskRow]) -> list[AskRow]:
@@ -965,13 +1089,8 @@ def with_salience(g: Graph, asks: list[AskRow]) -> list[AskRow]:
     """
     solved: dict[str, dict[str, Rat]] = {}
     for ask in asks:
-        repo = str(ask["ref"]).partition(":")[0]
+        repo = ask.ref.partition(":")[0]
         if repo not in solved:
             solved[repo] = audit(g, repo).flow.salience
-        ask["salience"] = round(float(solved[repo].get(ask["ref"], 0)), 2)
-    order = {c: i for i, c in enumerate(CATEGORIES)}
-
-    def by_salience(a: AskRow) -> tuple[int, float, int, str]:
-        return (order[a["category"]], -a["salience"], -a["ticks_blocked"], a["ref"])
-
-    return sorted(asks, key=by_salience)
+        ask.weigh(round(float(solved[repo].get(ask.ref, 0)), 2))
+    return sorted(asks, key=_by_salience)

@@ -104,7 +104,7 @@ def health_cards(
     owed = sum(
         1
         for ask in asks
-        if ask["category"] == "needs-you" and str(ask["ref"]).partition(":")[0] == repo
+        if ask.category == "needs-you" and ask.ref.partition(":")[0] == repo
     )
     seen = {"blocked_share": share, "oldest_block_ticks": ticks, "asks_owed": owed}
     worst, reasons = 0, []

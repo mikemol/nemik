@@ -67,7 +67,9 @@ def _graph(tmp_path: Path) -> tuple[Graph, Path]:
     return g, ledger
 
 
-def test_the_summary_gives_the_asks_the_last_activity_the_triples_give(tmp_path: Path) -> None:
+def test_the_summary_gives_the_asks_the_last_activity_the_triples_give(
+    tmp_path: Path,
+) -> None:
     """The waiting card's last_activity is the same on both routes, and is not empty."""
     first = tmp_path / "first"
     second = tmp_path / "second"
@@ -79,5 +81,5 @@ def test_the_summary_gives_the_asks_the_last_activity_the_triples_give(tmp_path:
     _, last = activity_by_card("a", ledger_rows(ledger))
     from_summary = operator_asks(other, last)
     assert len(from_triples) == 1
-    assert from_triples[0]["last_activity"].startswith("2026-10-06T10:00:00")
-    assert from_summary == from_triples
+    assert from_triples[0].last_activity.startswith("2026-10-06T10:00:00")
+    assert [a.fields() for a in from_summary] == [a.fields() for a in from_triples]

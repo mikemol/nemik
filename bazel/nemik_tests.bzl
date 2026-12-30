@@ -2,7 +2,7 @@
 
 Names come from `git ls-files tests`, the .py files only. Adding or removing a
 file is a reviewed edit of this list. tools/nemik_src.py --write regenerates it and
---check fails when it is stale (nemik:W2087).
+a run without it fails when the list is stale (nemik:W2087).
 """
 
 TESTS_PY = [
@@ -81,6 +81,7 @@ TESTS_PY = [
     "tests/test_check_no_fill.py",
     "tests/test_check_realizability.py",
     "tests/test_check_run_rows.py",
+    "tests/test_check_shared_sentence.py",
     "tests/test_check_summary.py",
     "tests/test_check_warnings.py",
     "tests/test_churn.py",
@@ -408,8 +409,7 @@ TESTS_PY = [
     "tests/test_positioning.py",
     "tests/test_pre_gate_suite.py",
     "tests/test_precommit_gate.py",
-    "tests/test_precommit_nemik_src.py",
-    "tests/test_precommit_queue_check.py",
+    "tests/test_precommit_hook.py",
     "tests/test_presubmit.py",
     "tests/test_preview.py",
     "tests/test_projection.py",

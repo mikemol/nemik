@@ -8,13 +8,12 @@ from typing import TYPE_CHECKING
 
 from nemik.adapter import NEMIK, queue_graph, waypoint_uri
 from nemik.alarm import duration, fires_at, fires_between
+from nemik.blocks import AskRow
 from nemik.schedule import Schedule
 from nemik.vtodo import vtodos
 
 if TYPE_CHECKING:
     from pathlib import Path
-
-    from nemik.blocks import AskRow
 
 FIFTEEN_MINUTES_BEFORE = -900  # -PT15M, in seconds
 ONE_DAY_TWO_HOURS = 93600  # P1DT2H, in seconds
@@ -52,16 +51,10 @@ def test_relative_triggers_count_from_their_anchor() -> None:
 
 def test_vtodo_carries_each_alarm_as_a_display_valarm() -> None:
     """Vtodo carries each alarm as a display valarm."""
-    ask: AskRow = {
-        "ref": "life:W9",
-        "title": "cpr",
-        "category": "needs-you",
-        "ask": "operator: act attend",
-        "waiting": [],
-        "same_ask": [],
-        "due": "20261001T220000Z",
-        "alarms": ["RELATED=END:-PT2H", "VALUE=DATE-TIME:20261001T190000Z"],
-    }
+    ask = AskRow("life:W9", "cpr", "operator: act attend")
+    ask.category = "needs-you"
+    ask.due = "20261001T220000Z"
+    ask.alarms = ["RELATED=END:-PT2H", "VALUE=DATE-TIME:20261001T190000Z"]
     (todo,) = vtodos([ask], {"life"})
     assert "TRIGGER;RELATED=END:-PT2H" in todo
     assert "TRIGGER;VALUE=DATE-TIME:20261001T190000Z" in todo
@@ -71,17 +64,11 @@ def test_vtodo_carries_each_alarm_as_a_display_valarm() -> None:
 
 def test_vtodo_carries_recurrence_as_stored() -> None:
     """mtools:W309: RRULE verbatim, each EXDATE in its stored value form."""
-    ask: AskRow = {
-        "ref": "life:W30",
-        "title": "drill",
-        "category": "needs-you",
-        "ask": "operator: act drill",
-        "waiting": [],
-        "same_ask": [],
-        "dtstart": "TZID=America/Detroit:20261005T180000",
-        "rrule": "FREQ=WEEKLY;BYDAY=MO",
-        "exdates": ["TZID=America/Detroit:20261012T180000"],
-    }
+    ask = AskRow("life:W30", "drill", "operator: act drill")
+    ask.category = "needs-you"
+    ask.dtstart = "TZID=America/Detroit:20261005T180000"
+    ask.rrule = "FREQ=WEEKLY;BYDAY=MO"
+    ask.exdates = ["TZID=America/Detroit:20261012T180000"]
     (todo,) = vtodos([ask], {"life"})
     assert "RRULE:FREQ=WEEKLY;BYDAY=MO" in todo
     assert "EXDATE;TZID=America/Detroit:20261012T180000" in todo

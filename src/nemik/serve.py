@@ -250,6 +250,7 @@ PAGE_FILES = {
     "style.css": "text/css; charset=utf-8",
     "graph.js": "text/javascript; charset=utf-8",
     "cards.js": "text/javascript; charset=utf-8",
+    "collapse.js": "text/javascript; charset=utf-8",
     "panels.js": "text/javascript; charset=utf-8",
     "queue.js": "text/javascript; charset=utf-8",
     "pieces.js": "text/javascript; charset=utf-8",
@@ -984,8 +985,8 @@ class ViewDoc(TypedDict):
 
     nodes: NotRequired[list[NodeRow]]
     edges: NotRequired[list[EdgeRow]]
-    inbound: NotRequired[list[InboundRow]]
-    operator: NotRequired[list[AskRow]]
+    inbound: NotRequired[list[dict[str, str | list[str]]]]
+    operator: NotRequired[list[dict[str, str | bool | float | list[str]]]]
     findings: NotRequired[dict[str, list[list[str]]]]
     health: NotRequired[dict[str, dict[str, object]]]
     ruler: NotRequired[dict[str, list[str]]]
@@ -1108,11 +1109,10 @@ def _wait_edges(
     # mtools session AND mtools:W24 AND mtools:W46). Keeping only the last row made which claims got
     # drawn depend on hash order (nemik:W119), so the claims are merged.
     by_blocked: dict[tuple[str, str], InboundRow] = {}
+    claims: dict[tuple[str, str], set[str]] = defaultdict(set)
     for blk in blocks:
-        fresh = blk.copy()
-        fresh["claimed_by"] = []
-        m = by_blocked.setdefault((blk["blocked"], blk["blocker"]), fresh)
-        m["claimed_by"] = sorted(set(m["claimed_by"]) | set(blk["claimed_by"]))
+        by_blocked.setdefault((blk.blocked, blk.blocker), blk)
+        claims[blk.blocked, blk.blocker].update(blk.claimed_by)
     for s, _, o in g.triples((None, NEMIK.waitsFor, None)):
         if o == OPERATOR:
             continue  # drawn from operator_asks below, one lane per category
@@ -1122,29 +1122,30 @@ def _wait_edges(
         b = by_blocked.get((ref(s), local(o)))
         if b is None:  # done, or a block on its own workstream
             continue
-        if b["claimed_by"]:
-            for c in b["claimed_by"]:
+        claimed = claims[b.blocked, b.blocker]
+        if claimed:
+            for c in sorted(claimed):
                 repo, _, sym = c.partition(":")
                 edges.append(
                     {"source": str(s), "target": f"{BASE}{repo}/{sym}", "kind": "waits"}
                 )
         else:
-            ask = f"ask:{b['blocked']}@{b['blocker']}"
+            ask = f"ask:{b.blocked}@{b.blocker}"
             nodes.append(
                 {
                     "id": ask,
-                    "repo": b["blocker"],
+                    "repo": b.blocker,
                     "symbol": "?",
                     "state": "unclaimed",
-                    "title": f"nothing in {b['blocker']} claims {b['blocked']} yet",
-                    "blocked_on": b["blocked_on"],
+                    "title": f"nothing in {b.blocker} claims {b.blocked} yet",
+                    "blocked_on": b.blocked_on,
                     "blocked_kind": "",
                     "effort": {},
                     "last_activity": "",
                     "minted_during": "",
                     "caused_by": "",
                     "cite": "",
-                    "for": b["blocked"],
+                    "for": b.blocked,
                 }
             )
             edges.append({"source": str(s), "target": ask, "kind": "waits"})
@@ -1160,16 +1161,16 @@ def _ask_lanes(g: Graph, gn: Graph, edges: list[EdgeRow]) -> list[AskRow]:
     """
     # nemik:W460: an errand is the operator's own business: nemik-operator lists it, the view does
     # not.
-    asks = [a for a in with_salience(gn, operator_asks(g)) if a["category"] != "errand"]
+    asks = [a for a in with_salience(gn, operator_asks(g)) if a.category != "errand"]
     for a in asks:
         lane_edge: EdgeRow = {
-            "source": f"{BASE}{a['ref'].replace(':', '/', 1)}",
-            "target": f"operator:{a['category']}",
+            "source": f"{BASE}{a.ref.replace(':', '/', 1)}",
+            "target": f"operator:{a.category}",
             "kind": "waits",
         }
         # nemik:W298: the demand an ask holds back is its edge's weight.
-        if a["salience"]:
-            lane_edge["current"] = a["salience"]
+        if a.salience:
+            lane_edge["current"] = a.salience
         edges.append(lane_edge)
     return asks
 
@@ -1282,8 +1283,8 @@ def _edge_widths(
             crossed[pair] += amount
     # nemik:W298: an operator ask is not workable, so the solve above never ends a path at it; the
     # open-ground solve does, and the edges INTO an ask take their current from it.
-    asked = {str(a["ref"]) for a in asks}
-    for repo in sorted({str(a["ref"]).partition(":")[0] for a in asks}):
+    asked = {a.ref for a in asks}
+    for repo in sorted({a.ref.partition(":")[0] for a in asks}):
         for pair, amount in edge_currents(
             gn,
             repo,
@@ -1339,8 +1340,8 @@ def to_json_unscoped(
     return {
         "nodes": nodes,
         "edges": edges,
-        "inbound": blocks,
-        "operator": asks,
+        "inbound": [b.fields() for b in blocks],
+        "operator": [a.fields() for a in asks],
         "findings": {r: [list(f) for f in fs] for r, fs in findings.items()},
         "health": {
             r: health(gn, r, limits)._asdict()
@@ -1365,7 +1366,7 @@ def ruler_table(edges: list[EdgeRow], asks: list[AskRow]) -> dict[str, list[str]
 
     """
     into = Counter(e["target"] for e in edges if e["kind"] == "waits")
-    chips = Counter((a["category"], str(a["ref"]).partition(":")[0]) for a in asks)
+    chips = Counter((a.category, a.ref.partition(":")[0]) for a in asks)
     top = max([*into.values(), *chips.values(), 0])
     return {
         "motif": [morse_motif(k) for k in range(4)],

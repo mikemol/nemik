@@ -4,7 +4,7 @@
 # Three things are declared here, and tests/test_workflows.py holds each against skills/nemik/SKILL.md
 # and against the code that enforces it:
 #   - the card lifecycle: states, the transitions between them, the command that makes each, and
-#     what checks it (a SHACL message in shapes.ttl, or a hook);
+#     what checks it (a SHACL message in shapes.ttl, or a file and the text it says);
 #   - the rules the skill teaches, each with the phrase that anchors it in SKILL.md;
 #   - the cross-workstream workflows (peer block, operator ask, inbox fold) as ordered steps.
 # A transition or step with an empty `enforced_by` is advice only: the test lists it, so "taught but
@@ -20,7 +20,7 @@ command = "--status working"
 when = "you begin the card; some card is working while others are ready (the count need not be one, W540)"
 enforced_by = [
   { shape = "no working card while items are ready" },
-  { hook = ".githooks/pre-commit", text = "none is marked working" },
+  { file = "tools/hook_facts.py", text = "none is marked working" },
 ]
 
 [[lifecycle.transition]]

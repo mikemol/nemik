@@ -28,3 +28,23 @@ function marks(umbrellas) {
     return { id: m.id, blockers: m.blockers, cards: m.cards, label, name: `Umbrella ${label}`, expanded: false };
   });
 }
+
+// nemik:W2420: the marks as buttons in the side panel, each showing its cards while it is open. The section
+// is hidden when no umbrella is in view, as on nemik-serve, which has no umbrellas.json.
+const openMarks = new Set();  // the umbrellas the reader opened, by id
+function drawMarks() {
+  const rows = marks(data.umbrellas).filter(m => m.cards.some(c => wants(c.split(":")[0])));
+  document.getElementById("umbrellaBox").hidden = !rows.length;
+  paint("umbrellas", rows.map(m => {
+    const open = openMarks.has(m.id) || m.expanded;
+    return `<div><button type="button" data-mark="${esc(m.id)}" aria-expanded="${open}" aria-label="${esc(m.name)}">${esc(m.label)}</button> ${open ? m.cards.map(c => citeLink(c)).join(" ") : ""}</div>`;
+  }).join(""));
+}
+function pressMark(ev) {
+  const pressed = ev.target.closest("button[data-mark]");
+  if (!pressed) return;
+  const id = pressed.dataset.mark;
+  if (!openMarks.delete(id)) openMarks.add(id);
+  drawMarks();
+  document.querySelector(`#umbrellas button[data-mark="${CSS.escape(id)}"]`).focus();  // the redraw made a new one
+}

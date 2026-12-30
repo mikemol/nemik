@@ -45,7 +45,8 @@ CODE_TREES = ("src/", "tests/")
 READY = '"status": "ready"'
 WORKING = '"status": "working"'
 NO_WORKING_CARD = (
-    "code or tests changed, the queue has ready cards, and none is marked working"
+    "code or tests changed, the queue has ready cards, and none is marked working: "
+    "mark the card you are doing with nemik-work W<n>"
 )
 
 

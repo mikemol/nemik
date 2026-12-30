@@ -20,7 +20,6 @@ DTSTART and DUE pass through from mtools:W300 (nemik:W134); VALARMs pass through
 from __future__ import annotations
 
 import argparse
-import operator
 import re
 import sys
 import time
@@ -194,6 +193,16 @@ def priority(salience: float, text: str | None = None) -> int:
     return 9
 
 
+def _cite(ask: AskRow) -> str:
+    """Order the asks by ref.
+
+    Returns:
+        The sort key.
+
+    """
+    return ask.ref
+
+
 def vtodos(asks: list[AskRow], repos: set[str], link: str = "") -> list[list[str]]:
     """One VTODO (as property lines) per needs-you ask from an opted-in repo, in ref order.
 
@@ -202,46 +211,43 @@ def vtodos(asks: list[AskRow], repos: set[str], link: str = "") -> list[list[str
 
     """
     out = []
-    for a in sorted(asks, key=operator.itemgetter("ref")):
-        repo = a["ref"].partition(":")[0]
-        if a["category"] != "needs-you" or repo not in repos:
+    for a in sorted(asks, key=_cite):
+        repo = a.ref.partition(":")[0]
+        if a.category != "needs-you" or repo not in repos:
             continue
-        verb, what = stated_ask(a["ask"])
-        desc = [f"{a['ref']}: {a['title']}", f"operator: {verb} {what}"]
-        if a.get("waiting"):
-            desc.append("waiting behind this: " + ", ".join(a["waiting"]))
-        if a.get("same_ask"):
-            desc.append("same ask as: " + ", ".join(a["same_ask"]))
+        verb, what = stated_ask(a.ask)
+        desc = [f"{a.ref}: {a.title}", f"operator: {verb} {what}"]
+        if a.waiting:
+            desc.append("waiting behind this: " + ", ".join(a.waiting))
+        if a.same_ask:
+            desc.append("same ask as: " + ", ".join(a.same_ask))
         lines = [
             "BEGIN:VTODO",
-            f"UID:{uid(a['ref'])}",
-            f"DTSTAMP:{_stamp(a.get('last_activity', ''))}",
+            f"UID:{uid(a.ref)}",
+            f"DTSTAMP:{_stamp(a.last_activity)}",
             f"SUMMARY:{escape(f'{verb}: {what}')}",
             f"DESCRIPTION:{escape(chr(10).join(desc))}",
             "STATUS:NEEDS-ACTION",
             f"CATEGORIES:nemik,{escape(repo)}",
         ]
         # nemik:W299: the heavier the demand an ask holds back, the higher its PRIORITY.
-        if a.get("salience") is not None:
-            lines.append(f"PRIORITY:{priority(float(a['salience']))}")
+        if a.weighed:
+            lines.append(f"PRIORITY:{priority(a.salience)}")
         # The waypoints this ask releases, as RFC 5545 relations (RELTYPE=CHILD: they follow it).
         lines += [
             prop
-            for name, value in (
-                ("DTSTART", a.get("dtstart", "")),
-                ("DUE", a.get("due", "")),
-            )
+            for name, value in (("DTSTART", a.dtstart), ("DUE", a.due))
             if (prop := time_property(name, value))
         ]
         # mtools:W309: recurrence rides along as stored (nemik:W145 expands it for firing).
-        if a.get("rrule"):
-            lines.append(f"RRULE:{a['rrule']}")
-            lines += [time_property("EXDATE", x) for x in a.get("exdates", [])]
-        lines += [f"RELATED-TO;RELTYPE=CHILD:{uid(w)}" for w in a.get("waiting", [])]
+        if a.rrule:
+            lines.append(f"RRULE:{a.rrule}")
+            lines += [time_property("EXDATE", x) for x in a.exdates]
+        lines += [f"RELATED-TO;RELTYPE=CHILD:{uid(w)}" for w in a.waiting]
         if link:
-            lines.append(f"URL:{link.rstrip('/')}/#{a['ref']}")
+            lines.append(f"URL:{link.rstrip('/')}/#{a.ref}")
         # mtools:W279: each alarm as a display VALARM, its TRIGGER exactly as stored (nemik:W129).
-        for trig in a.get("alarms", []):
+        for trig in a.alarms:
             lines += [
                 "BEGIN:VALARM",
                 "ACTION:DISPLAY",

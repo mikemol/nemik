@@ -16,7 +16,9 @@ from pathlib import Path
 from nemik.tomlview import strings, table, tables
 from nemik.workflows import advice_only
 
-ROOT = Path(__file__).resolve().parents[1]
+# absolute, not resolve: in bazel's sandbox this file is a link into the checkout, and resolving it
+# reads files that no BUILD line gave the test (nemik:W2144, W2346)
+ROOT = Path(__file__).absolute().parents[1]
 SKILL = (ROOT / "skills/nemik/SKILL.md").read_text()
 SHAPES = files("nemik.data").joinpath("shapes.ttl").read_text()
 RAW: dict[str, object] = tomllib.loads(
@@ -54,10 +56,9 @@ def test_every_enforcer_the_model_names_exists() -> None:
     for e in declared:
         if "shape" in e:
             assert str(e["shape"]) in SHAPES, f"no shape message holds {e['shape']!r}"
-        elif (
-            ROOT / str(e["hook"])
-        ).exists():  # the hook is not in a Bazel test sandbox
-            assert str(e["text"]) in (ROOT / str(e["hook"])).read_text()
+        else:
+            # nemik:W2346: a file that is not there fails, where it was passed over
+            assert str(e["text"]) in (ROOT / str(e["file"])).read_text()
 
 
 def test_the_skill_numbers_exactly_the_rules_the_model_declares() -> None:

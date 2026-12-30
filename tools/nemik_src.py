@@ -4,8 +4,9 @@
 
 The operator ruled the glob away (host line 152589): inputs are named, with names from
 `git ls-files`. A sandboxed bazel test sees only the files BUILD names, so it cannot notice an
-unnamed one; the comparison runs where git exists (the pre-commit hook, which feeds it
-`git ls-files`). `--write` regenerates the lists, `--check` fails when one differs. Three lists:
+unnamed one; the gate hands git's answer for the staged tree to `check` as a file
+(tools/gate_facts.sh, tools/hook_facts.py, nemik:W2345). Run by hand, this asks git itself:
+`--write` regenerates the lists, and without it a list that differs fails. Three lists:
 the python files of src/nemik (NEMIK_PY, bazel/nemik_src.bzl), those of tests (TESTS_PY,
 bazel/nemik_tests.bzl, nemik:W2261: the guard that reads every test file by ast), and the git hooks
 with the shell files of tools (SHELL_FILES, bazel/nemik_shell.bzl, nemik:W2157: the test that reads
@@ -79,7 +80,6 @@ class Options(argparse.Namespace):
 
     root: Path
     write: bool
-    staged: bool
 
 
 def header(spec: Spec) -> str:
@@ -93,7 +93,7 @@ def header(spec: Spec) -> str:
         f'"""{spec.summary}\n\n'
         f"Names come from {spec.source}. Adding or removing a\n"
         "file is a reviewed edit of this list. tools/nemik_src.py --write regenerates it and\n"
-        '--check fails when it is stale (nemik:W2087).\n"""\n\n'
+        'a run without it fails when the list is stale (nemik:W2087).\n"""\n\n'
         f"{spec.const} = [\n"
     )
 
@@ -190,27 +190,6 @@ def tracked_paths(root: Path, spec: Spec = SRC_SPEC) -> list[str]:
     return shown.stdout.splitlines()
 
 
-def staged_text(root: Path, spec: Spec = SRC_SPEC) -> str:
-    """Read the list file as the index holds it.
-
-    Args:
-        root: The repository root.
-        spec: Which list.
-
-    Returns:
-        The staged text of the list file.
-
-    Raises:
-        RuntimeError: git could not show the staged file.
-
-    """
-    shown = capture(["git", "-C", str(root), "show", f":{spec.list_file}"])
-    if shown.returncode != 0:
-        msg = f"git show :{spec.list_file} failed: {shown.stderr.strip()}"
-        raise RuntimeError(msg)
-    return shown.stdout
-
-
 def main(argv: list[str] | None = None) -> int:
     """Check the list files, or regenerate them.
 
@@ -224,9 +203,6 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=(main.__doc__ or "").splitlines()[0])
     ap.add_argument("--root", type=Path, default=ROOT)
     ap.add_argument("--write", action="store_true", help="regenerate the list files")
-    ap.add_argument(
-        "--staged", action="store_true", help="read the lists from the index"
-    )
     args = ap.parse_args(argv, namespace=Options())
     problems: list[str] = []
     for spec in SPECS:
@@ -234,12 +210,7 @@ def main(argv: list[str] | None = None) -> int:
         target = args.root / spec.list_file
         if args.write:
             target.write_text(render(tracked, spec), encoding="utf-8")
-        text = (
-            staged_text(args.root, spec)
-            if args.staged
-            else target.read_text(encoding="utf-8")
-        )
-        problems += check(text, tracked, spec)
+        problems += check(target.read_text(encoding="utf-8"), tracked, spec)
     for line in problems:
         sys.stdout.write(line + "\n")
     return 1 if problems else 0

@@ -9,7 +9,7 @@
  },
  "blocks": {
   "as_written": "no module named '__future__'",
-  "stripped": "cannot import name 'TypedDict' from 'typing'"
+  "stripped": "no module named 'mikemol.frontier.walk'"
  },
  "blocks_cli": {
   "as_written": "syntax error, unexpected ','",
@@ -20,8 +20,8 @@
   "stripped": "no module named 'hashlib'"
  },
  "calendars": {
-  "as_written": "syntax error, unexpected ','",
-  "stripped": "syntax error, unexpected ','"
+  "as_written": "no module named '__future__'",
+  "stripped": "no module named 'argparse'"
  },
  "calwrite": {
   "as_written": "syntax error, unexpected ','",
@@ -49,7 +49,7 @@
  },
  "health": {
   "as_written": "no module named '__future__'",
-  "stripped": "cannot import name 'TypedDict' from 'typing'"
+  "stripped": "no module named 'mikemol.frontier.walk'"
  },
  "history": {
   "as_written": "syntax error, unexpected ','",
@@ -84,8 +84,8 @@
   "stripped": "no module named 'rdflib.namespace'"
  },
  "overlaps": {
-  "as_written": "syntax error, unexpected ','",
-  "stripped": "syntax error, unexpected ','"
+  "as_written": "no module named '__future__'",
+  "stripped": "no module named 'argparse'"
  },
  "pacing": {
   "as_written": "no module named '__future__'",
@@ -104,8 +104,8 @@
   "stripped": "no module named 'rdflib.namespace'"
  },
  "rank": {
-  "as_written": "syntax error, unexpected ','",
-  "stripped": "syntax error, unexpected ','"
+  "as_written": "no module named '__future__'",
+  "stripped": "no module named 'argparse'"
  },
  "realize": {
   "as_written": "no module named '__future__'",
@@ -164,8 +164,8 @@
   "stripped": "no module named 'rdflib'"
  },
  "vtodo": {
-  "as_written": "syntax error, unexpected ','",
-  "stripped": "syntax error, unexpected ','"
+  "as_written": "no module named '__future__'",
+  "stripped": "no module named 'argparse'"
  },
  "waitemit": {
   "as_written": "no module named 'argparse'",
@@ -181,7 +181,7 @@
  },
  "warrantdebt": {
   "as_written": "no module named '__future__'",
-  "stripped": "cannot import name 'TypedDict' from 'typing'"
+  "stripped": "no module named 'mikemol.frontier.walk'"
  },
  "wcagjudge": {
   "as_written": "no module named '__future__'",

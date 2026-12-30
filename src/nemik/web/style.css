@@ -71,7 +71,7 @@ aside a { color: var(--ink); text-decoration: underline dotted var(--muted); }
 aside a { display: inline-block; min-height: 24px; line-height: 24px; }
 #cardlist ul { padding-left: 12px; margin: 0; }
 #cardlist button[data-card] { max-width: 100%; overflow-wrap: anywhere; }
-aside details.sec > summary, #cardlist button, #sources button, #sources input { min-height: 24px; }
+aside details.sec > summary, #cardlist button, #umbrellas button, #sources button, #sources input { min-height: 24px; }
 .srcrow { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0; }
 .srcrow input { flex: 1 1 6em; min-width: 0; }
 /* A goal's title is too long for the two-column grid: stack title over its status. */

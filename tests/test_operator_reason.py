@@ -160,5 +160,5 @@ def test_the_reason_does_not_split_one_ask_into_two(tmp_path: Path) -> None:
     reasoned = "operator: decide [credential] which store holds the tokens"
     both = queue_graph("a", _queue(tmp_path / "a.json", [plain]))
     both += queue_graph("b", _queue(tmp_path / "b.json", [reasoned]))
-    same = {row["ref"]: row["same_ask"] for row in operator_asks(both)}
+    same = {row.ref: row.same_ask for row in operator_asks(both)}
     assert same == {"a:W1": ["b:W1"], "b:W1": ["a:W1"]}

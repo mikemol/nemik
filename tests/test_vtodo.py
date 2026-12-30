@@ -8,45 +8,39 @@ from typing import TYPE_CHECKING
 
 import installed
 
+from nemik.blocks import AskRow
 from nemik.vtodo import calendar, grouped, opted_in, stated_ask, time_property, vtodos
 
 if TYPE_CHECKING:
     from pathlib import Path
 
-    from nemik.blocks import AskRow
-
 FOLD_LIMIT = 75  # RFC 5545 3.1: a content line is at most 75 octets before folding
 NEEDS_YOU_ASKS = 2  # the two needs-you asks in ASKS
 EXIT_NO_HELPER = 2  # nemik-tasks when the helper binary is missing
 
-ASKS: list[AskRow] = [
-    {
-        "ref": "life:W21",
-        "title": "Resume, approve",
-        "category": "needs-you",
-        "ask": "life-0e | operator: decide approve notes/life-ems-resume.md as-is, "
-        "or say what to change",
-        "waiting": ["life:W10", "resumes:W1"],
-        "same_ask": ["resumes:W2"],
-        "last_activity": "2026-09-28T13:02:06Z",
-    },
-    {
-        "ref": "life:W3",
-        "title": "cadence",
-        "category": "unstated",
-        "ask": "operator",
-        "waiting": [],
-        "same_ask": [],
-    },
-    {
-        "ref": "aeternum:W48",
-        "title": "x",
-        "category": "needs-you",
-        "ask": "operator: act push it",
-        "waiting": [],
-        "same_ask": [],
-    },
-]
+
+def _ask(cite: str, title: str, ask: str) -> AskRow:
+    made = AskRow(cite, title, ask)
+    made.category = "needs-you"
+    return made
+
+
+def _push(cite: str, due: str) -> AskRow:
+    made = _ask(cite, "x", "operator: act push it")
+    made.due = due
+    return made
+
+
+RESUME = _ask(
+    "life:W21",
+    "Resume, approve",
+    "life-0e | operator: decide approve notes/life-ems-resume.md as-is, "
+    "or say what to change",
+)
+RESUME.waiting = ["life:W10", "resumes:W1"]
+RESUME.same_ask = ["resumes:W2"]
+RESUME.last_activity = "2026-09-28T13:02:06Z"
+ASKS = [RESUME, AskRow("life:W3", "cadence", "operator"), _push("aeternum:W48", "")]
 
 
 def test_only_needs_you_asks_from_opted_in_repos() -> None:
@@ -60,7 +54,7 @@ def test_only_needs_you_asks_from_opted_in_repos() -> None:
 
 def test_summary_is_the_stated_ask_and_relations_name_what_it_releases() -> None:
     """Summary is the stated ask and relations name what it releases."""
-    assert stated_ask(ASKS[0]["ask"])[0] == "decide"
+    assert stated_ask(RESUME.ask)[0] == "decide"
     (todo,) = vtodos(ASKS, {"life"}, link="http://nemik:8750")
     assert (
         "SUMMARY:decide: approve notes/life-ems-resume.md as-is\\, or say what to change"
@@ -144,18 +138,19 @@ def test_dtstart_and_due_pass_through_as_rfc5545_properties() -> None:
         == "DTSTART;TZID=America/Detroit:20261001T163000"
     )
     assert not time_property("DUE", "")
-    ask: AskRow = {**ASKS[0], "due": "TZID=America/Detroit:20261001T163000"}
+    ask = RESUME.copy()
+    ask.due = "TZID=America/Detroit:20261001T163000"
     (todo,) = vtodos([ask], {"life"})
     assert "DUE;TZID=America/Detroit:20261001T163000" in todo
 
 
 def test_grouped_adds_a_parent_per_repo_and_keeps_children_as_they_are() -> None:
     """nemik:W163: one parent VTODO per repo; asks keep their UID and gain RELATED-TO PARENT."""
-    asks: list[AskRow] = [
-        {**ASKS[0]},
-        {**ASKS[2]},
-        {**ASKS[2], "ref": "aeternum:W49", "due": "20261005"},
-        {**ASKS[2], "ref": "aeternum:W50", "due": "20261003T120000Z"},
+    asks = [
+        RESUME,
+        _push("aeternum:W48", ""),
+        _push("aeternum:W49", "20261005"),
+        _push("aeternum:W50", "20261003T120000Z"),
     ]
     flat = vtodos(asks, {"life", "aeternum"})
     g = grouped(flat)
@@ -188,7 +183,7 @@ def test_a_repo_with_no_open_asks_has_no_parent_so_the_helper_completes_it() -> 
     assert parents == ["UID:nemik:repo:aeternum", "UID:nemik:repo:life"]
     life_only = grouped(
         vtodos(
-            [a for a in ASKS if not a["ref"].startswith("aeternum")],
+            [a for a in ASKS if not a.ref.startswith("aeternum")],
             {"life", "aeternum"},
         )
     )

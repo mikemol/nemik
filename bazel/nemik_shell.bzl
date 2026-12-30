@@ -2,7 +2,7 @@
 
 Names come from `git ls-files .githooks tools`, the hooks and tools' .sh files. Adding or removing a
 file is a reviewed edit of this list. tools/nemik_src.py --write regenerates it and
---check fails when it is stale (nemik:W2087).
+a run without it fails when the list is stale (nemik:W2087).
 """
 
 SHELL_FILES = [

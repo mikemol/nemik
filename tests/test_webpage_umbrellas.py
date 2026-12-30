@@ -12,9 +12,15 @@ its WCAG oracle (W2406) read the same planted data.
 """
 
 import json
+import threading
+from functools import partial
+from http.server import SimpleHTTPRequestHandler
 from pathlib import Path
 
-from nemik.serve import build_static
+from playwright.sync_api import sync_playwright
+from webpage import evaluate_text, launched_page, until
+
+from nemik.serve import PageServer, build_static
 
 PLANTED = Path(__file__).parent / "fixtures" / "umbrellas"
 QUEUE = PLANTED / "umb" / "paths-forward.json"
@@ -22,6 +28,71 @@ EXPECTED = {
     "umb:W1_umb:W9_u": ["umb:W1", "umb:W2", "umb:W3"],
     "umb:W4_umb:W8_u": ["umb:W4", "umb:W5"],
 }
+DRAWN = "() => !document.getElementById('umbrellaBox').hidden"
+OPEN = "() => document.querySelector('#umbrellas [aria-expanded=true]') !== null"
+CLOSED = "() => document.querySelector('#umbrellas [aria-expanded=true]') === null"
+TARGET_PX = 24  # WCAG 2.5.8
+# what a reader is given of each button, and what stands beside it
+BUTTONS = """() => [...document.querySelectorAll('#umbrellas button')].map(b => {
+  const box = b.getBoundingClientRect();
+  return { text: b.textContent, name: b.getAttribute('aria-label'),
+           state: b.getAttribute('aria-expanded'), side: Math.min(box.width, box.height),
+           focused: b === document.activeElement,
+           cards: [...b.parentElement.querySelectorAll('a')].map(a => a.textContent) }; })"""
+
+
+def _rows(text: str) -> list[dict[str, object]]:
+    """Read a page's answer that is a list of objects.
+
+    Returns:
+        The objects.
+
+    """
+    rows: list[dict[str, object]] = json.loads(text)
+    return rows
+
+
+def test_the_page_draws_a_button_an_umbrella_that_opens_and_closes(
+    tmp_path: Path,
+) -> None:
+    """nemik:W2420: from umbrellas.json through data.umbrellas and marks() to the drawn page.
+
+    MUTANTS: a button per member gives five; one that keeps no focus drops a keyboard reader at the
+    top of the page; one that only flips its state shows no card.
+    """
+    build_static(PLANTED, tmp_path, None, private=True)
+    page_of = partial(SimpleHTTPRequestHandler, directory=str(tmp_path))
+    httpd = PageServer(("127.0.0.1", 0), page_of)
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    try:
+        with sync_playwright() as p:
+            url = f"http://127.0.0.1:{httpd.server_address[1]}/"
+            browser, page = launched_page(p, url, DRAWN)
+            carried = _rows(evaluate_text(page, "() => data.umbrellas"))
+            page.focus("#umbrellas button")
+            first = _rows(evaluate_text(page, BUTTONS))
+            page.keyboard.press("Enter")
+            until(page, OPEN)
+            opened = _rows(evaluate_text(page, BUTTONS))
+            page.keyboard.press("Enter")
+            until(page, CLOSED)
+            closed = _rows(evaluate_text(page, BUTTONS))
+            browser.close()
+    finally:
+        httpd.shutdown()
+        httpd.server_close()
+    assert len(carried) == sum(len(cards) for cards in EXPECTED.values())
+    assert [(b["text"], b["state"], b["cards"]) for b in first] == [
+        ("umb:W9 (3)", "false", []),
+        ("umb:W8 (2)", "false", []),
+    ]
+    assert all(str(b["text"]) in str(b["name"]) for b in first)
+    assert all(float(str(b["side"])) >= TARGET_PX for b in first)
+    assert [(b["state"], b["cards"], b["focused"]) for b in opened] == [
+        ("true", ["umb:W1", "umb:W2", "umb:W3"], True),
+        ("false", [], False),
+    ]
+    assert closed == first
 
 
 def _umbrellas(out: Path) -> list[dict[str, object]]:

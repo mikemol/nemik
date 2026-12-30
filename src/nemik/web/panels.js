@@ -176,7 +176,7 @@ async function load() {
   chips([...new Set(data.nodes.map(n => n.repo))].sort());
   await wake();  // draw() reads `liveness`, populated by wake() -- fetch it first, not alongside.
   await loadCore();  // render() marks the longest chains through it
-  pathKey(); render(true); selectAddressCard(); findings(); goals(); queuePanel(); weather(); history();
+  pathKey(); render(true); selectAddressCard(); findings(); goals(); queuePanel(); weather(); history(); drawMarks();
 }
 
 // Also feeds `liveness` (repo -> asleep/idle/awake) that draw() uses to color repo boxes, so the

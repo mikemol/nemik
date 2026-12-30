@@ -418,10 +418,10 @@ def operator_lines(g: Graph) -> list[str]:
     held: dict[str, float] = {}
     count: dict[str, int] = {}
     for ask in with_salience(g, operator_asks(g)):
-        if ask["category"] != "needs-you":
+        if ask.category != "needs-you":
             continue
-        repo = str(ask["ref"]).partition(":")[0]
-        held[repo] = held.get(repo, 0.0) + float(ask["salience"])
+        repo = ask.ref.partition(":")[0]
+        held[repo] = held.get(repo, 0.0) + ask.salience
         count[repo] = count.get(repo, 0) + 1
     out = ["# TYPE nemik_operator_salience gauge", "# TYPE nemik_operator_asks gauge"]
     for repo in sorted(held):
@@ -1189,9 +1189,7 @@ def inbound_lines(merged: Graph) -> list[str]:
 
     """
     out = ["# TYPE nemik_blocks_inbound gauge"]
-    inb = Counter(
-        (b["blocker"], str(bool(b["claimed_by"])).lower()) for b in inbound(merged)
-    )
+    inb = Counter((b.blocker, str(bool(b.claimed_by)).lower()) for b in inbound(merged))
     for (repo, claimed), n in sorted(inb.items()):
         out.append(f"nemik_blocks_inbound{label(repo=repo, claimed=claimed)} {n}")
     return out

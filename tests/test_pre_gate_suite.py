@@ -18,7 +18,7 @@ MEMBERS = [
     "test_mypy_ratchet",
     "test_nemik_src",
     "test_precommit_gate",
-    "test_precommit_nemik_src",
+    "test_precommit_hook",
     "test_ruff_ratchet",
     "test_skill",
 ]
@@ -40,7 +40,9 @@ def test_the_suite_lists_exactly_the_members() -> None:
 
 def test_the_members_are_the_ones_the_refusals_named() -> None:
     """The ratchets, registries and Codon wall tests that failed stacks the session passed."""
-    assert {"test_ruff_ratchet", "test_mypy_ratchet", "test_codon_wall_incidence"} <= set(
-        _listed()
-    )
+    assert {
+        "test_ruff_ratchet",
+        "test_mypy_ratchet",
+        "test_codon_wall_incidence",
+    } <= set(_listed())
     assert {"test_architecture", "test_skill", "test_precommit_gate"} <= set(_listed())

@@ -21,7 +21,8 @@ from nemik.adapter import ledger_graph
 from nemik.blocks import (
     CATEGORIES,
     credential_shaped_asks,
-    inbound_with_letters,
+    inbound,
+    letters_cited,
     operator_asks,
     sudo_shaped_asks,
     with_salience,
@@ -83,6 +84,23 @@ class _Inbound(argparse.Namespace):
     by_peer: bool
 
 
+def _inbound_json(g: Graph, repo: str) -> str:
+    """Write what waits on a repo, or on every repo when it is empty, as JSON.
+
+    Returns:
+        The rows, each with the letter files its waiting waypoint cites.
+
+    """
+    cited = letters_cited(g)
+    rows: list[dict[str, str | list[str]]] = []
+    for b in inbound(g):
+        if not repo or b.blocker == repo:
+            row = b.fields()
+            row["letters"] = cited.get(b.blocked, [])
+            rows.append(row)
+    return json.dumps(rows, indent=2)
+
+
 def main(argv: list[str] | None = None, g: Graph | None = None) -> None:
     """nemik-inbound [REPO]: what is waiting on REPO (or on everyone), and who claims it."""
     ap = argparse.ArgumentParser(
@@ -127,26 +145,25 @@ def main(argv: list[str] | None = None, g: Graph | None = None) -> None:
         for _, qg, _ in survey(args.root, check=False):
             if qg is not None:
                 g += qg
-    blocks = [
-        b for b in inbound_with_letters(g) if not args.repo or b["blocker"] == args.repo
-    ]
     if args.json:
-        say(json.dumps(blocks, indent=2))
+        say(_inbound_json(g, args.repo or ""))
         return
-    for b in blocks:
-        claim = ", ".join(b["claimed_by"]) or "UNCLAIMED"
+    cited = letters_cited(g)
+    for b in inbound(g):
+        if args.repo and b.blocker != args.repo:
+            continue
+        claim = ", ".join(b.claimed_by) or "UNCLAIMED"
         # UNCLAIMED stays as the column token other repos' ticks read; the hint says whose move it
         # is.
         hint = (
             ""
-            if b["claimed_by"]
-            else f"  -- waiting on you, claim with --enables {b['blocked']}"
+            if b.claimed_by
+            else f"  -- waiting on you, claim with --enables {b.blocked}"
         )
         # nemik:W275: the letter files the waiting waypoint cites as evidence, after the hint.
-        letters = f"  [letter: {', '.join(b['letters'])}]" if b["letters"] else ""
-        say(
-            f"{b['blocker']:24} <- {b['blocked']:28} {claim:28} {b['title']}{hint}{letters}"
-        )
+        names = ", ".join(cited.get(b.blocked, []))
+        letters = f"  [letter: {names}]" if names else ""
+        say(f"{b.blocker:24} <- {b.blocked:28} {claim:28} {b.title}{hint}{letters}")
     # nemik:W376: a letter in REPO's inbox that no waypoint cites is waiting on REPO too (one sat
     # two days unseen, luthen-observability:W722). The same UNCLAIMED token, with the --add that
     # claims it; the fold's 14-day cutoff leaves old ones to `nemik-check --letters --fold`.
@@ -236,12 +253,15 @@ def operator_main(argv: list[str] | None = None, g: Graph | None = None) -> None
         return
     asks = with_salience(g, operator_asks(g))
     if args.json:
-        say(json.dumps(asks, indent=2))
+        published = [a.fields() for a in asks]
+        say(json.dumps(published, indent=2))
         return
+    placed: list[dict[str, object]] = [
+        {"ref": a.ref, "category": a.category} for a in asks
+    ]
     for cat in CATEGORIES:
-        declared = TIERS
         # nemik:W600: grouped by the repo's burn-down tier, heaviest first inside a tier.
-        rows = [asks[i] for i in tiers.order([dict(a) for a in asks], cat, declared)]
+        rows = [asks[i] for i in tiers.order(placed, cat, TIERS)]
         # nemik:W458: an act ask with nothing to run is the owner's debt, not the operator's.
         label = {
             "no-command": "no command yet: the owner owes a tool",
@@ -249,8 +269,7 @@ def operator_main(argv: list[str] | None = None, g: Graph | None = None) -> None
         }.get(cat, cat)
         say(f"\n{label} ({len(rows)}), heaviest first")
         for a in rows:
-            dup = f"  same ask as {', '.join(a['same_ask'])}" if a["same_ask"] else ""
-            behind = f"  <- {', '.join(a['waiting'])}" if a["waiting"] else ""
+            dup = f"  same ask as {', '.join(a.same_ask)}" if a.same_ask else ""
+            behind = f"  <- {', '.join(a.waiting)}" if a.waiting else ""
             # nemik:W298: the demand that waits behind the ask, in nemik-rank's units.
-            weight = f"{a['salience']:6.1f}"
-            say(f"  {weight} {a['ref']:28} {a['ask'][:70]}{dup}{behind}")
+            say(f"  {a.salience:6.1f} {a.ref:28} {a.ask[:70]}{dup}{behind}")

@@ -748,17 +748,17 @@ def _rows(
         if flow
         else None
     )
-    rows: list[RankRow] = [
-        {
+    rows: list[RankRow] = []
+    for n in ready:
+        row: RankRow = {
             "symbol": str(g.value(n, NEMIK.symbol)),
             "title": str(g.value(n, DCTERMS.title) or ""),
             # nemik:W1082: the round's width is the most cards that can stack, from their manifests
             "state": "working" if (n, OSLC_CM.state, NEMIK.Working) in g else "ready",
             "manifest": manifest(g, repo, str(g.value(n, NEMIK.symbol))),
-            **objectives(g, n, weights, bands, salience),
         }
-        for n in ready
-    ]
+        row.update(objectives(g, n, weights, bands, salience))
+        rows.append(row)
     # nemik:W178: the fruit class competes as one row. Its heaviest member stands in for it with
     # the class weight, so it is worked first exactly when the pile outweighs the deepest item.
     # While a fruit member is the working card, the class's slot is taken: no stand-in is promoted,

@@ -17,8 +17,7 @@
  },
  "blocks": {
   "mikemol.* (third-party)": "reached",
-  "rdflib": "reached",
-  "typing.TypedDict": "reached"
+  "rdflib": "reached"
  },
  "blocks_cli": {
   "argparse": "reached",
@@ -61,13 +60,11 @@
   "hashlib": "reached",
   "mikemol.* (third-party)": "reached",
   "pyshacl": "reached",
-  "rdflib": "reached",
-  "typing.TypedDict": "reached"
+  "rdflib": "reached"
  },
  "critical": {
   "mikemol.* (third-party)": "reached",
-  "rdflib": "reached",
-  "typing.TypedDict": "reached"
+  "rdflib": "reached"
  },
  "endpoint": {
   "http.client": "reached",
@@ -86,8 +83,7 @@
  },
  "health": {
   "mikemol.* (third-party)": "reached",
-  "rdflib": "reached",
-  "typing.TypedDict": "reached"
+  "rdflib": "reached"
  },
  "history": {
   "argparse": "reached",
@@ -113,7 +109,6 @@
   "hashlib": "reached",
   "mikemol.* (third-party)": "reached",
   "rdflib": "reached",
-  "typing.TypedDict": "reached",
   "xml.parsers": "reached"
  },
  "index": {
@@ -133,7 +128,6 @@
   "hashlib": "reached",
   "mikemol.* (third-party)": "reached",
   "rdflib": "reached",
-  "typing.TypedDict": "reached",
   "xml.parsers": "reached"
  },
  "outbox": {
@@ -145,8 +139,7 @@
   "hashlib": "reached",
   "mikemol.* (third-party)": "reached",
   "pyshacl": "reached",
-  "rdflib": "reached",
-  "typing.TypedDict": "reached"
+  "rdflib": "reached"
  },
  "pacing": {
   "argparse": "reached",
@@ -154,8 +147,7 @@
   "hashlib": "reached",
   "mikemol.* (third-party)": "reached",
   "pyshacl": "reached",
-  "rdflib": "reached",
-  "typing.TypedDict": "reached"
+  "rdflib": "reached"
  },
  "pdf": {
   "mikemol.* (third-party)": "reached",
@@ -242,8 +234,7 @@
  },
  "stalled": {
   "mikemol.* (third-party)": "reached",
-  "rdflib": "reached",
-  "typing.TypedDict": "reached"
+  "rdflib": "reached"
  },
  "starved": {
   "argparse": "reached",
@@ -267,8 +258,7 @@
   "hashlib": "reached",
   "mikemol.* (third-party)": "reached",
   "pyshacl": "reached",
-  "rdflib": "reached",
-  "typing.TypedDict": "reached"
+  "rdflib": "reached"
  },
  "waitemit": {
   "argparse": "reached",
@@ -296,8 +286,7 @@
  },
  "warrantdebt": {
   "mikemol.* (third-party)": "reached",
-  "rdflib": "reached",
-  "typing.TypedDict": "reached"
+  "rdflib": "reached"
  },
  "wcagjudge": {
   "http.client": "reached",

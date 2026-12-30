@@ -34,6 +34,7 @@ from nemik.adapter import (
     BASE,
     NEMIK,
     OSLC_CM,
+    SENTENCE_FLOOR,
     bind,
     queue_graph,
     tick_notes,
@@ -109,6 +110,8 @@ if TYPE_CHECKING:
     from datetime import date
 
     from rdflib.term import Node
+
+LONG_SENTENCE = f"a sentence of {SENTENCE_FLOOR} characters or more"  # nemik:W2918
 
 
 def committed_settings(repo: str, repo_dir: Path) -> hookread.Settings:
@@ -584,6 +587,33 @@ def add_manifest_warnings(merged: Graph, by_repo: dict[str, list[Finding]]) -> N
     """
     for repo, found in sorted(manifest_findings(merged, manifest_ratchet()).items()):
         by_repo.setdefault(repo, []).append(("Warning", "--", found))
+
+
+def add_repeat_warnings(
+    merged: Graph, by_repo: dict[str, list[Finding]], repos: list[str]
+) -> None:
+    """nemik:W2918: warn each repo whose open cards keep the same long sentence.
+
+    Args:
+        merged: The merged queue graph, carrying the adapter's per-card counts.
+        by_repo: The findings per repo, added to in place.
+        repos: The repos surveyed.
+
+    """
+    for repo in repos:
+        held = sorted(
+            str(symbol)
+            for node in merged.subjects(NEMIK.workstream, workstream_uri(repo))
+            if merged.value(node, NEMIK.repeatedSentences) is not None
+            for symbol in merged.objects(node, NEMIK.symbol)
+        )
+        if held:
+            found = (
+                f"{len(held)} open cards keep {LONG_SENTENCE} that "
+                f"another open card also holds, for example {', '.join(held[:3])}: keep "
+                "it in one card and cite that card from the others"
+            )
+            by_repo.setdefault(repo, []).append(("Warning", "--", found))
 
 
 def ready_neither_text(root: Path, repo: str | None, now: str) -> str:
@@ -1321,10 +1351,8 @@ def _owed_asks(merged: Graph) -> dict[str, list[str]]:
     """
     owed: dict[str, list[str]] = {}
     for ask in operator_asks(merged):
-        if ask["category"] == "needs-you":
-            owed.setdefault(str(ask["ref"]).partition(":")[0], []).append(
-                str(ask["ref"])
-            )
+        if ask.category == "needs-you":
+            owed.setdefault(ask.ref.partition(":")[0], []).append(ask.ref)
     return owed
 
 
@@ -1554,6 +1582,7 @@ def _fleet_checks(
     )
     # nemik:W685: a repo whose ready cards without a manifest passed the declared ratchet.
     add_manifest_warnings(merged, by_repo)
+    add_repeat_warnings(merged, by_repo, repos)
     add_roll_warnings(root, merged, by_repo)
     add_ready_neither_infos(root, by_repo)
     _sla_findings(
