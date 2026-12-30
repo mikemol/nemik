@@ -60,7 +60,6 @@ def test_the_venv_rule_lists_every_launcher_run_from_it() -> None:
     needed = _run_from_venv(_texts()) | INDIRECT
     # one name from each kind of file, so an unread kind is not a pass
     kinds = {
-        "mikemol-hook-pycheck",
         "mikemol-githook-pre-push",
         "mikemol-gate-targets",
     }

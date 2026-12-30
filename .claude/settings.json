@@ -5,11 +5,11 @@
         "hooks": [
           {
             "type": "command",
-            "command": "\"$CLAUDE_PROJECT_DIR/.venv/bin/mikemol-hook-inbound-asks\""
+            "command": "PATH=\"$HOME/.local/share/luthen-tools/live/nemik/bin:$PATH\" \"$HOME/.local/share/luthen-tools/live/nemik/bin/mikemol-hook-inbound-asks\""
           },
           {
             "type": "command",
-            "command": "\"$CLAUDE_PROJECT_DIR/.venv/bin/mikemol-hook-nemik-check\""
+            "command": "NEMIK_CHECK=\"$HOME/.local/share/luthen-tools/live/nemik/bin/nemik-check\" MIKEMOL_FENCE=\"$HOME/.local/share/luthen-tools/live/nemik/bin/mikemol-fence\" \"$HOME/.local/share/luthen-tools/live/nemik/bin/mikemol-hook-nemik-check\""
           }
         ]
       }
@@ -19,11 +19,11 @@
         "hooks": [
           {
             "type": "command",
-            "command": "\"$CLAUDE_PROJECT_DIR/.venv/bin/mikemol-hook-inbound-asks\""
+            "command": "PATH=\"$HOME/.local/share/luthen-tools/live/nemik/bin:$PATH\" \"$HOME/.local/share/luthen-tools/live/nemik/bin/mikemol-hook-inbound-asks\""
           },
           {
             "type": "command",
-            "command": "\"$CLAUDE_PROJECT_DIR/.venv/bin/mikemol-hook-nemik-check\""
+            "command": "NEMIK_CHECK=\"$HOME/.local/share/luthen-tools/live/nemik/bin/nemik-check\" MIKEMOL_FENCE=\"$HOME/.local/share/luthen-tools/live/nemik/bin/mikemol-fence\" \"$HOME/.local/share/luthen-tools/live/nemik/bin/mikemol-hook-nemik-check\""
           }
         ]
       }
@@ -34,19 +34,19 @@
         "hooks": [
           {
             "type": "command",
-            "command": "STRUCT_HOOK_BLOCK=1 \"$CLAUDE_PROJECT_DIR/.venv/bin/mikemol-hook-structural-query\""
+            "command": "STRUCT_HOOK_BLOCK=1 \"$HOME/.local/share/luthen-tools/live/nemik/bin/mikemol-hook-structural-query\""
           },
           {
             "type": "command",
-            "command": "NOCHAIN_HOOK_BLOCK=1 \"$CLAUDE_PROJECT_DIR/.venv/bin/mikemol-hook-no-chaining\""
+            "command": "NOCHAIN_HOOK_BLOCK=1 \"$HOME/.local/share/luthen-tools/live/nemik/bin/mikemol-hook-no-chaining\""
           },
           {
             "type": "command",
-            "command": "NOVERIFY_HOOK_BLOCK=1 \"$CLAUDE_PROJECT_DIR/.venv/bin/mikemol-hook-no-verify\""
+            "command": "NOVERIFY_HOOK_BLOCK=1 \"$HOME/.local/share/luthen-tools/live/nemik/bin/mikemol-hook-no-verify\""
           },
           {
             "type": "command",
-            "command": "SHELLCHECK_HOOK_BLOCK=1 PATH=\"$HOME/.local/bin:$PATH\" \"$CLAUDE_PROJECT_DIR/.venv/bin/mikemol-hook-shellcheck\""
+            "command": "SHELLCHECK_HOOK_BLOCK=1 PATH=\"$HOME/.local/bin:$PATH\" \"$HOME/.local/share/luthen-tools/live/nemik/bin/mikemol-hook-shellcheck\""
           }
         ]
       },
@@ -55,11 +55,11 @@
         "hooks": [
           {
             "type": "command",
-            "command": "SHELLCHECK_HOOK_BLOCK=1 PATH=\"$HOME/.local/bin:$PATH\" \"$CLAUDE_PROJECT_DIR/.venv/bin/mikemol-hook-shellcheck\""
+            "command": "SHELLCHECK_HOOK_BLOCK=1 PATH=\"$HOME/.local/bin:$PATH\" \"$HOME/.local/share/luthen-tools/live/nemik/bin/mikemol-hook-shellcheck\""
           },
           {
             "type": "command",
-            "command": "PYCHECK_HOOK_BLOCK=1 \"$CLAUDE_PROJECT_DIR/.venv/bin/mikemol-hook-pycheck\""
+            "command": "PYCHECK_HOOK_BLOCK=1 \"$HOME/.local/share/luthen-tools/live/nemik/bin/mikemol-hook-pycheck\""
           }
         ]
       }

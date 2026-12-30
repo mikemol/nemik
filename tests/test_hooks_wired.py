@@ -2,9 +2,11 @@
 # Copyright (c) 2026 Mike Mol
 """Operator 2026-10-04: mtools' two context hooks (inbound-asks, nemik-check) are wired here.
 
-The hooks are nemik's own dependency (the vendored mikemol-hooks wheel, installed in the built
-venv), armed in .claude/settings.json on SessionStart and UserPromptSubmit exactly as mtools'
-hooks README prescribes. Wiring is only as good as what it runs, so the test also runs each hook.
+They are armed in .claude/settings.json on SessionStart and UserPromptSubmit. Wiring is only as
+good as what it runs, so the test also runs each hook, from the built venv, which holds the
+vendored wheel that the pinned install is made from.
+
+nemik:W3342, operator 2026-12-30: "all hooks should run from the pinned install".
 """
 
 import json
@@ -16,38 +18,53 @@ from mikemol.procrun.proc import capture
 ROOT = Path(__file__).parents[1]
 HOOKS = ["mikemol-hook-inbound-asks", "mikemol-hook-nemik-check"]
 EVENTS = ["SessionStart", "UserPromptSubmit"]
-BIN = '"$CLAUDE_PROJECT_DIR/.venv/bin/'
-# nemik:W3148: what the nemik-check hook's detached refresh runs, each named before the command
-NAMED = f'NEMIK_CHECK={BIN}nemik-check" MIKEMOL_FENCE={BIN}mikemol-fence" '
+LIVE = "$HOME/.local/share/luthen-tools/live/nemik/bin"
+# what a hook has to find beside itself: nemik-inbound on the path, and for nemik-check's detached
+# refresh (nemik:W3148) its reader and the fence it runs in
+NAMED = {
+    "mikemol-hook-inbound-asks": f'PATH="{LIVE}:$PATH" ',
+    "mikemol-hook-nemik-check": (
+        f'NEMIK_CHECK="{LIVE}/nemik-check" MIKEMOL_FENCE="{LIVE}/mikemol-fence" '
+    ),
+}
+# luthen renders the heartbeat into this file, and moves it (luthen-observability:W4885)
+BEAT = "mikemol.hooks.beat"
+OWN_HOOKS = 11
 
 
-def spellings(hook: str) -> list[str]:
-    """Give the exact commands that wire a hook.
+def _commands(events: list[str]) -> list[str]:
+    """Read the hook commands of some events, or of every event when none is named.
 
     Returns:
-        The hook's quoted path, and for nemik-check also the one that names its reader and fence.
+        The commands, in the file's order.
 
     """
-    bare = f'{BIN}{hook}"'
-    return [bare, NAMED + bare] if hook == "mikemol-hook-nemik-check" else [bare]
-
-
-def test_settings_wire_both_hooks_on_both_events() -> None:
-    """Settings wire both hooks on both events."""
     doc: dict[str, dict[str, list[dict[str, list[dict[str, str]]]]]] = json.loads(
         (ROOT / ".claude" / "settings.json").read_text()
     )
-    settings = doc["hooks"]
+    return [
+        h["command"]
+        for event, groups in doc["hooks"].items()
+        if not events or event in events
+        for group in groups
+        for h in group["hooks"]
+        if h["type"] == "command"
+    ]
+
+
+def test_settings_wire_both_hooks_on_both_events() -> None:
+    """Settings wire both hooks on both events, each with what it has to find."""
     for event in EVENTS:
-        cmds = [
-            h["command"]
-            for group in settings[event]
-            for h in group["hooks"]
-            if h["type"] == "command"
-        ]
-        for hook in HOOKS:
-            wired = [cmd for cmd in cmds if cmd in spellings(hook)]
-            assert len(wired) == 1, (event, hook, cmds)
+        wired = [f'{NAMED[hook]}"{LIVE}/{hook}"' for hook in HOOKS]
+        assert _commands([event]) == wired, event
+
+
+def test_every_hook_but_the_beat_starts_from_the_pinned_install() -> None:
+    """MUTANT: one hook put back to the checkout's .venv is given here."""
+    own = [cmd for cmd in _commands([]) if "beat" not in cmd]
+    assert len(own) == OWN_HOOKS
+    assert [cmd for cmd in own if f'"{LIVE}/mikemol-hook-' not in cmd] == []
+    assert [cmd for cmd in own if "CLAUDE_PROJECT_DIR" in cmd] == []
 
 
 def test_each_wired_hook_and_what_it_runs_is_installed_in_the_built_venv() -> None:
