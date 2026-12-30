@@ -21,7 +21,6 @@ SHELL_FILES = [
     "tools/image_replica_runner.sh",
     "tools/image_solve.sh",
     "tools/pipe_repro.sh",
-    "tools/presubmit.sh",
     "tools/pycheck_file.sh",
     "tools/render-check.sh",
     "tools/shellcheck_file.sh",

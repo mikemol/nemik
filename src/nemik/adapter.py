@@ -21,6 +21,7 @@ from rdflib.namespace import DCTERMS, PROV, RDFS, XSD
 
 from nemik import editverbs, index, retroingest, urnbase, warrants, witnessreads
 from nemik._typing import TYPE_CHECKING
+from nemik.legacyretro import legacy_of
 
 # nemik:W2526: the IRIs live in nemik.vocab as plain strings; nemik.index builds the terms
 from nemik.vocab import STATE_NAMES
@@ -723,8 +724,12 @@ def _add_retros(g: Graph, repo: str, retros: object) -> None:
     nodes live under the repo (`urn:nemik:<repo>/retro/<id>`) because nemik.check files a finding
     under the first path segment of its focus node: one under `retro/...` would be filed under a
     repo called "retro" and reported nowhere. The shapes had only ever run on fixtures, so a real
-    retro reached none of them.
+    retro reached none of them. The retros of the first form are counted on the workstream and
+    judged by none (nemik:W2491).
     """
+    legacy = len(legacy_of(retros))
+    if legacy:
+        g.add((workstream_uri(repo), NEMIK.legacyRetros, Literal(legacy)))
     for subject, predicate, obj, is_node in retroingest.all_triples(retros):
         node = URIRef(f"{BASE}{repo}/{subject}")
         if predicate == "a":

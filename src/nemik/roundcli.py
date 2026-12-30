@@ -190,13 +190,17 @@ def _ranked(rows: list[dict[str, object]]) -> list[tuple[str, str, str]]:
     ]
 
 
-def show_round(repo: str, rows: list[dict[str, object]], landings: Path) -> None:
+def show_round(
+    repo: str, rows: list[dict[str, object]], landings: Path, slots: dict[str, str]
+) -> None:
     """Print the round of a repo from its ranking rows.
 
     Args:
         repo: The repo.
         rows: nemik-rank's rows for it, best first, each with symbol, salience and title.
         landings: The landing file, or NO_LANDINGS.
+        slots: Where a card stands in the commit queues, by symbol (nemik:W2438). It is printed
+            and never kept: a card that waits for the gate is not blocked.
 
     """
     ranked = _ranked(rows)
@@ -204,7 +208,7 @@ def show_round(repo: str, rows: list[dict[str, object]], landings: Path) -> None
         round_lines(repo, ranked, landings, stackable_of(rows), _working(rows)),
         shares_of(rows),
     )
-    sys.stdout.write("\n".join(lines) + "\n")
+    sys.stdout.write("\n".join(labelled(lines, slots)) + "\n")
 
 
 def round_document(

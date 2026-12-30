@@ -52,6 +52,7 @@ from nemik.score import (
     load_weights,
     tagged_band,
 )
+from nemik.shims.work_cli import slot_labels
 from nemik.spawn import private_directory, temp_root
 from nemik.stackable import manifest
 from nemik.tomlreader import loads as loads_toml
@@ -1198,7 +1199,9 @@ def _report_rank(g: Graph, args: Options, weights: Weights) -> None:
     options = RankOptions(toward=args.toward, with_working=args.round)
     rows = rank(g, args.repo, weights, options=options)
     if args.round:
-        show_round(args.repo, [dict(r) for r in rows], args.landings)
+        cards = [str(r["symbol"]) for r in rows]
+        slots = slot_labels(args.repo, args.root, cards)
+        show_round(args.repo, [dict(r) for r in rows], args.landings, slots)
         return
     if args.apply:
         apply_weights(args.apply, rows)
@@ -1329,7 +1332,10 @@ def _parse(argv: list[str] | None, root: Path) -> Options:
         "--round",
         action="store_true",
         help="the next round: the top N ready cards by rank, N the median landed stack "
-        "(nemik:W1024; operator 2026-10-25, host 695f3e0a line 95318)",
+        "(nemik:W1024; operator 2026-10-25, host 695f3e0a line 95318). A card whose stack waits "
+        "for the gate or is in it says so at the end of its line (nemik:W2438). A stack entry "
+        "names one card, so one that was joined to another's entry says nothing: no label is no "
+        "proof that a card is not queued",
     )
     ap.add_argument(
         "--landings",

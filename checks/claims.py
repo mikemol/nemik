@@ -266,10 +266,11 @@ def shacl_is_the_one_validator() -> None:
 
 
 def adapter_is_the_foundation_layer() -> None:
-    """adapter.py imports exactly seven modules of nemik that stand below it, and none above.
+    """adapter.py imports exactly eight modules of nemik that stand below it, and none above.
 
     nemik:W2026: read from the syntax tree, so the no-dot form (`from nemik import a, b`) is seen:
-    editverbs (the verbs of a next step, re only), retroingest (a retro as triples, nemik.tomlview
+    editverbs (the verbs of a next step, re only), legacyretro (the retros of the first form,
+    nemik.tomlview only, nemik:W2491), retroingest (a retro as triples, nemik.tomlview
     only), urnbase (the urn base), vocab (the IRI bases and status words as strings, nemik:W2526),
     warrants (a card's warrants as triples), witnessreads (the witness field readers) and index
     (the terms and addresses of the graph, over rdflib alone, nemik:W3263; it rests on the pure
@@ -280,6 +281,7 @@ def adapter_is_the_foundation_layer() -> None:
     base = {
         "editverbs",
         "index",
+        "legacyretro",
         "retroingest",
         "urnbase",
         "vocab",

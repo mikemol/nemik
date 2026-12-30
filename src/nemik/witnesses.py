@@ -32,6 +32,7 @@ from mikemol.procrun.proc import capture
 from nemik import edgeletters, hostapply
 from nemik._typing import TYPE_CHECKING
 from nemik.clock import utc_stamp
+from nemik.commitqueue import entries_of
 from nemik.delivery import owed, stamp
 from nemik.flags import command_line, parse_flags
 from nemik.pacecli import export_dir
@@ -51,28 +52,6 @@ _REF = re.compile(r'input\.(\w+)\["((?:[^"\\]|\\.)*)"\]')
 Fact = dict[str, object]
 
 
-def _queue_entry(row: object) -> Fact | None:
-    """Read one entry of the committer's answer: its key, state and waypoints, all text.
-
-    Returns:
-        The entry, or None when it is not an object holding a text key, a text state and a list of
-        text waypoints.
-
-    """
-    if not isinstance(row, dict):
-        return None
-    held: dict[str, object] = row
-    key, state, named = held.get("key"), held.get("state"), held.get("waypoints")
-    if not isinstance(key, str) or not isinstance(state, str):
-        return None
-    if not isinstance(named, list):
-        return None
-    waypoints: list[object] = named
-    if not all(isinstance(symbol, str) for symbol in waypoints):
-        return None
-    return {"key": key, "state": state, "waypoints": [str(w) for w in waypoints]}
-
-
 def commit_queue_fact(code: int, out: str) -> Fact | None:
     """Read `mikemol-commit REPO --in-gate --json` into the commit_queue fact (nemik:W2437).
 
@@ -89,27 +68,16 @@ def commit_queue_fact(code: int, out: str) -> Fact | None:
         `waypoints` (every symbol any entry names, sorted); None when the answer cannot be read.
 
     """
-    if code != 0:
-        return None
     try:
-        raw: object = json.loads(out)
+        entries = entries_of("", code, out)
     except ValueError:
         return None
-    if not isinstance(raw, list):
-        return None
-    rows: list[object] = raw
-    entries: list[Fact] = []
-    named: set[str] = set()
-    for row in rows:
-        entry = _queue_entry(row)
-        if entry is None:
-            return None
-        entries.append(entry)
-        symbols = entry["waypoints"]
-        if isinstance(symbols, list):
-            names: list[object] = symbols
-            named.update(str(symbol) for symbol in names)
-    return {"entries": entries, "empty": not entries, "waypoints": sorted(named)}
+    rows: list[Fact] = [
+        {"key": key, "state": state, "waypoints": waypoints}
+        for _, key, state, waypoints in entries
+    ]
+    named = {symbol for _, _, _, waypoints in entries for symbol in waypoints}
+    return {"entries": rows, "empty": not rows, "waypoints": sorted(named)}
 
 
 def _commit_queue(key: str) -> Fact | None:

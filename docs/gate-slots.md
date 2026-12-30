@@ -45,9 +45,11 @@ by an observed wake rate, itself a series.
   spelling "submit queue"** (github-00 ran `summit capability "submit queue"` from the host); the other
   spellings ("commit queue", "in-gate", "claim", "katas", "pending") are still to try, or the spelling
   is to be filed with summit.
-- **What is NOT in the queue:** `tools/presubmit.sh`, nemik's own pre-check, runs a full gate on the
-  repo's bazel server without taking the claim. That is how a presubmit and a stack gated at once on one
-  checkout, and the likeliest reading of the W2403 stall (not shown: the failing output had no bazel line).
+- **What is NOT in the queue:** nemik's own run before a submit. Until December 2026 it ran a full gate
+  without taking any lock, so it and a stack gated at once on one checkout, the likeliest reading of the
+  W2403 stall (not shown: the failing output had no bazel line). Its script is gone (nemik:W2471).
+  `tools/gate_run1.sh`, which runs before a submit now, takes the lock of the gate's worktree, so it and a
+  gate cannot run at once; `--in-gate` does not list it.
 
 ## The design, on that structure
 
@@ -63,8 +65,8 @@ by an observed wake rate, itself a series.
    order given; `key` is the submission time in nanoseconds (so a smaller key is an earlier
    submission), `began_ns` is when the GATE began and is null for a queued entry; a dead entry is not
    listed; the read queues nothing and takes no lease. **Run read-only on 2026-11-22** the pinned bin
-   printed `[]` for `nemik` and for `luthen-observability`: no stack was in flight or queued then (the
-   presubmit that was running is not a stack, which is point 4's gap).
+   printed `[]` for `nemik` and for `luthen-observability`: no stack was in flight or queued then (a run
+   before a submit was going on, and is no stack).
    **Scope mismatch, said plainly:** the claim queue is PER REPO but the capacity that matters is the
    HOST's (CPU and memory). So the observed holders are the UNION of every repo's `--in-gate`, and the
    declared capacity is per host; a column that read only this repo's queue would show a free slot
@@ -74,9 +76,13 @@ by an observed wake rate, itself a series.
    needs the gate and finds the slot taken is shown as queued, never as blocked, and gets no `blocked_on`
    edge. Sessions stop encoding the slot as a blocker, because the round already says it. The cost model
    then orders what is NOT yet queued by demand per unit of slot-seconds (W2360's derived cost).
-4. **The presubmit joins the queue (nemik's own).** `tools/presubmit.sh` takes the same
-   `claim:path:<git dir>/mtools/commit` (or is a mode of the queue) so a presubmit and a stack serialize
-   by the mechanism that serializes stacks. This is nemik's tool, not mtools'.
+   **What the label does not cover:** an entry of a stack carries one waypoint, and that is all that
+   `--in-gate` lists. A card joined to another card's entry has no label while it waits (seen on
+   2026-12-30: of seven cards in one stack four were shown). So no label is no proof that a card is not
+   queued.
+4. **The run before a submit and a gate serialize, by the gate worktree's own lock (nemik's own).**
+   `tools/gate_run1.sh` takes the lock that `tools/gate_staged.sh` takes, and refuses when it is held. The
+   design here was that the presubmit takes the committer's claim; it was removed instead (nemik:W2471).
 5. **W2403 (the stall detector)** stays mtools': a wait on a claim whose holder is alive and spending CPU
    is not a stall of the waiter. The queue is where that fix belongs; the letter to mtools says so and no
    longer asks for a `gate` ledger.
@@ -88,15 +94,13 @@ by an observed wake rate, itself a series.
 | the declared slots per repo and host, as the con rail's limit | nemik | W2325 v11's declared choices, with W2360's cost |
 | the `input.commit_queue` observer over `--in-gate --json` | nemik | a card after review |
 | the derived `queued for slot` column in the round | nemik | a card after review |
-| presubmit taking the claim | nemik | a card after review (tools/presubmit.sh) |
+| the run before a submit taking the gate's lock | nemik | done: `tools/gate_run1.sh` (nemik:W3223) |
 | the stall detector reading a live holder's CPU as the waiter's progress | mtools (parked) | the letter, nemik:W2403 |
 
 ## What this does not claim
 
 - That a NON-EMPTY `--in-gate --json` matches the source's shape on the live bin: the two live runs
   returned `[]`, so an entry's fields are read from `live_json`, not seen; the observer's test plants one.
-- That presubmit taking the claim is free of deadlock with a stack's own nested calls (`HELD_ENV` guards a
-  nested claim in `claim_of`; whether a presubmit launched from a stack hook is nested is unread).
 - The slot count, and any cross-repo slot: the queue is per repo; a host-wide gate limit would be the
   memory ledger's, which already exists and is mtools'.
 - summit's index: not queried.

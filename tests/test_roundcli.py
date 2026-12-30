@@ -114,7 +114,7 @@ def test_a_fruit_stand_in_says_it_stands_for_a_class_and_what_the_class_weighs(
 
     MUTANT: with no note the line reads as a salience-0 card holding a slot for no reason.
     """
-    show_round("alpha", [*WITH_STAND_IN[:2], WITH_STAND_IN[3]], NO_LANDINGS)
+    show_round("alpha", [*WITH_STAND_IN[:2], WITH_STAND_IN[3]], NO_LANDINGS, {})
     lines = capsys.readouterr().out.splitlines()
     stand_in = next(line for line in lines if " W7 " in f" {line} ")
     assert "[fruit x3 w=12]" in stand_in

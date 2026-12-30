@@ -23,6 +23,7 @@ from pathlib import Path
 
 from mikemol.pathsforward.opa_eval import OpaUnavailableError
 from mikemol.pathsforward.store import UnreadableStateError
+from mikemol.pathsforward.timevalue import parse as parse_time
 from mikemol.procrun.proc import capture
 from rdflib import Graph, Literal, URIRef
 from rdflib.namespace import DCTERMS
@@ -57,6 +58,7 @@ from nemik.critical import chain_reading, cycles
 from nemik.critical import parse_args as critical_args
 from nemik.critical import report as critical_report
 from nemik.digest import collapse, delta
+from nemik.duepast import past_due, past_due_text
 from nemik.floorasks import floor_asks, unresolved
 from nemik.hostapply import EXPORT, HOST_REF, HostApply, is_stale, load_file
 from nemik.idle import findings as idle_findings
@@ -64,6 +66,7 @@ from nemik.idle import stale_findings as stale_tick_findings
 from nemik.impasse import impasses
 from nemik.index import successors
 from nemik.landings import read_document
+from nemik.legacyretro import NOT_JUDGED, legacy_of, legacy_text
 from nemik.letters import (
     APPLY,
     FOLD,
@@ -112,6 +115,97 @@ if TYPE_CHECKING:
     from rdflib.term import Node
 
 LONG_SENTENCE = f"a sentence of {SENTENCE_FLOOR} characters or more"  # nemik:W2918
+
+
+def add_legacy_retro_infos(merged: Graph, by_repo: dict[str, list[Finding]]) -> None:
+    """Tell a repo that it holds retros of the first form, which no shape judges (nemik:W2491).
+
+    Args:
+        merged: The merged queue graph, with the adapter's count on each workstream.
+        by_repo: The findings per repo, added to in place.
+
+    """
+    for stream, _, count in merged.triples((None, NEMIK.legacyRetros, None)):
+        repo = str(stream).removeprefix(BASE)
+        found = (
+            f"{count} retros are in the {NOT_JUDGED}: read them with "
+            f"nemik-check --legacy-retros --repo {repo}"
+        )
+        by_repo.setdefault(repo, []).append(("Info", "--", found))
+
+
+def legacy_retros_report(root: Path, repo: str | None) -> int:
+    """Print the findings of the retros of the first form (nemik:W2491).
+
+    Args:
+        root: The directory holding the repos.
+        repo: The one repo to print, or None for each that holds one.
+
+    Returns:
+        0.
+
+    """
+    for name, path in workstream_files(root, QUEUE):
+        if repo is not None and name != repo:
+            continue
+        held: object = json.loads(path.read_text(encoding="utf-8"))
+        retros = table(held).get("retros")
+        if repo is not None or legacy_of(retros):
+            sys.stdout.write(legacy_text(name, retros))
+    return 0
+
+
+def due_instant(due: str) -> int:
+    """Read a stored due as the instant after which it is past (nemik:W2454).
+
+    An all-day due holds until the day is over in the host's zone, the operator's, as nemik.alarm
+    counts a day.
+
+    Args:
+        due: The RFC 5545 text as the queue stores it; one of another form is a ValueError.
+
+    Returns:
+        The instant, in unix seconds.
+
+    """
+    when = parse_time(due).when
+    if isinstance(when, dt.datetime):
+        return int(when.timestamp())
+    after = when + dt.timedelta(days=1)
+    return int(dt.datetime.combine(after, dt.time(0)).astimezone().timestamp())
+
+
+def add_past_due_infos(
+    merged: Graph, by_repo: dict[str, list[Finding]], now: int
+) -> None:
+    """Tell each repo how many of its open cards are past their due (nemik:W2454).
+
+    A card that recurs is left out: its due is the first occurrence's. A due nobody can read is
+    said on its card, since it would never be late.
+
+    Args:
+        merged: The merged queue graph.
+        by_repo: The findings per repo, added to in place.
+        now: The time to judge against, in unix seconds.
+
+    """
+    rows: dict[str, list[tuple[str, int]]] = {}
+    for node, _, due in merged.triples((None, NEMIK.due, None)):
+        states = set(merged.objects(node, OSLC_CM.state))
+        if not states & {NEMIK.Ready, NEMIK.Working, NEMIK.Blocked}:
+            continue
+        if (node, NEMIK.rrule, None) in merged:
+            continue
+        repo, _, symbol = ref(node).partition(":")
+        try:
+            rows.setdefault(repo, []).append((symbol, due_instant(str(due))))
+        except ValueError:
+            found = "its due cannot be read, so it is never late: write it as RFC 5545"
+            by_repo.setdefault(repo, []).append(("Info", symbol, found))
+    for repo, dues in sorted(rows.items()):
+        late = past_due(dues, now)
+        if late:
+            by_repo.setdefault(repo, []).append(("Info", "--", past_due_text(late)))
 
 
 def committed_settings(repo: str, repo_dir: Path) -> hookread.Settings:
@@ -687,7 +781,8 @@ def report_mode(report: str | None, root: Path, repo: str | None) -> int | None:
     """nemik:W693, W685, W489: run the one report mode the arguments ask for, if any.
 
     Args:
-        report: "integrity", "unmanifested", "ready-neither", or None for none.
+        report: "integrity", "unmanifested", "ready-neither", "warnings", "legacy-retros", or None
+            for none.
         root: The directory holding the repos.
         repo: The one repo to report on, or None for all.
 
@@ -703,6 +798,8 @@ def report_mode(report: str | None, root: Path, repo: str | None) -> int | None:
         return ready_neither_report(root, repo)
     if report == "warnings":
         return warnings_report(root, repo)
+    if report == "legacy-retros":
+        return legacy_retros_report(root, repo)
     return None
 
 
@@ -1583,6 +1680,8 @@ def _fleet_checks(
     # nemik:W685: a repo whose ready cards without a manifest passed the declared ratchet.
     add_manifest_warnings(merged, by_repo)
     add_repeat_warnings(merged, by_repo, repos)
+    add_past_due_infos(merged, by_repo, int(time.time()))
+    add_legacy_retro_infos(merged, by_repo)
     add_roll_warnings(root, merged, by_repo)
     add_ready_neither_infos(root, by_repo)
     _sla_findings(
@@ -2326,12 +2425,49 @@ def critical_main(argv: list[str] | None = None, g: Graph | None = None) -> None
     critical_report(g, args)
 
 
+def raised_at(error: BaseException) -> str:
+    """Name the line that raised an error.
+
+    Args:
+        error: One that was caught.
+
+    Returns:
+        `<file>.py:<line>` of the last frame, or `no line` for an error that was never raised.
+
+    """
+    place = "no line"
+    step = error.__traceback__
+    while step is not None:
+        place = f"{Path(step.tb_frame.f_code.co_filename).name}:{step.tb_lineno}"
+        step = step.tb_next
+    return place
+
+
+def not_judged(why: str) -> int:
+    """Say on stdout and on stderr why nothing was judged (nemik:W3275).
+
+    luthen's parser reads the line on stdout (nemik:W1031). mtools' refresh keeps only the last
+    lines of stderr, so with stdout alone each session's prompt said `exited 3` and no reason.
+
+    Args:
+        why: The reason; a break in it is written as a space, so that it stays one line.
+
+    Returns:
+        The exit code of a run that judged nothing, 3.
+
+    """
+    line = f"NEMIK-CHECK error: {' '.join(why.split())}\n"
+    sys.stdout.write(line)
+    sys.stderr.write(line)
+    return 3
+
+
 def main(argv: list[str] | None = None) -> None:
     """Survey every queue under --root and print its findings, or run one of the modes.
 
     --realizability, --letters, --committed and --report each print their own report and exit with
     its code. With none of them the survey runs and the process exits 0 when no queue fails, 1 when
-    one does, and 3 when the survey crashed, with the cause named on stdout (nemik:W1031).
+    one does, and 3 when the survey crashed, with the cause named (not_judged).
 
     Args:
         argv: The command line; None reads sys.argv.
@@ -2421,6 +2557,14 @@ def main(argv: list[str] | None = None) -> None:
         "(nemik:W489), the bound learned from every queue; --repo REPO limits it to one repo",
     )
     ap.add_argument(
+        "--legacy-retros",
+        dest="report",
+        action="store_const",
+        const="legacy-retros",
+        help="print the findings of the retros of November 2026's form, which the writer's "
+        "--retros names by id alone and no shape judges (nemik:W2491); --repo REPO limits it",
+    )
+    ap.add_argument(
         "--warnings",
         dest="report",
         action="store_const",
@@ -2484,10 +2628,8 @@ def main(argv: list[str] | None = None) -> None:
     if not workstream_files(args.root, QUEUE):
         # nemik:W3271: no queue is no verdict. It passed as clean, and a hook started in a worktree
         # kept that for the fleet's result. The view and the gauges read an empty root as they did.
-        sys.stdout.write(
-            f"NEMIK-CHECK error: {args.root} holds no workstream's queue, so nothing is judged\n"
-        )
-        sys.exit(3)
+        why = f"{args.root} holds no workstream's queue, so nothing is judged"
+        sys.exit(not_judged(why))
     dry = report_mode(args.report, args.root, args.repo)
     if dry is not None:
         sys.exit(dry)
@@ -2496,9 +2638,9 @@ def main(argv: list[str] | None = None) -> None:
         drawn = args.round_file.read_text(encoding="utf-8") if args.round_file else ""
         failed = answer_survey(args, drawn)
     except (OSError, ValueError, TypeError, KeyError, RuntimeError) as error:
-        # nemik:W1031: a crash is a cause too; name it on stdout, where the parser reads
-        sys.stdout.write(f"NEMIK-CHECK error: {type(error).__name__}: {error}\n")
-        sys.exit(3)
+        # nemik:W1031: a crash is a cause too
+        why = f"{type(error).__name__}: {error} (at {raised_at(error)})"
+        sys.exit(not_judged(why))
     sys.exit(1 if failed else 0)
 
 

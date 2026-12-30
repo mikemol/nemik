@@ -89,6 +89,11 @@ CODON_CONES = {
         "src/nemik/ratchetpace.py",
         "src/nemik/tracker.py",
     ],
+    "commitqueue": [
+        "src/nemik/__init__.py",
+        "src/nemik/commitqueue.py",
+        "src/nemik/tracker.py",
+    ],
     "cones": [
         "src/nemik/__init__.py",
         "src/nemik/_typing.py",
@@ -125,6 +130,10 @@ CODON_CONES = {
     "drift": [
         "src/nemik/__init__.py",
         "src/nemik/drift.py",
+    ],
+    "duepast": [
+        "src/nemik/__init__.py",
+        "src/nemik/duepast.py",
     ],
     "edgeletters": [
         "src/nemik/__init__.py",
@@ -255,6 +264,10 @@ CODON_CONES = {
         "src/nemik/__init__.py",
         "src/nemik/jsonarena.py",
         "src/nemik/jsonparse.py",
+    ],
+    "landcost": [
+        "src/nemik/__init__.py",
+        "src/nemik/landcost.py",
     ],
     "landings": [
         "src/nemik/__init__.py",
@@ -536,6 +549,10 @@ CODON_CONES = {
     "shellquote": [
         "src/nemik/__init__.py",
         "src/nemik/shellquote.py",
+    ],
+    "slotcolumn": [
+        "src/nemik/__init__.py",
+        "src/nemik/slotcolumn.py",
     ],
     "spawn": [
         "src/nemik/__init__.py",
