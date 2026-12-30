@@ -40,12 +40,31 @@ def _diff(*paths: str, tree: str = TREE, head: str = HEAD) -> Diff:
     return Diff(tree, head, list(paths))
 
 
-def test_a_facts_text_is_a_kind_two_stamps_then_one_path_per_line() -> None:
-    """The first line names the kind, then the tree and HEAD; blank lines are not paths."""
-    text = f"{TRACKED_HEAD}src/nemik/a.py\n\ntests/test_a.py\n"
+def test_a_facts_text_is_a_kind_two_stamps_then_one_nul_ended_path_each() -> None:
+    """The header is three lines, then each path ends in a NUL; an empty segment is no path."""
+    text = f"{TRACKED_HEAD}src/nemik/a.py\0\0tests/test_a.py\0"
     paths = ["src/nemik/a.py", "tests/test_a.py"]
     assert parse(text, "t.txt") == Facts(TREE, HEAD, paths)
     assert parse(TRACKED_HEAD, "t.txt") == Facts(TREE, HEAD, [])
+
+
+ODD = [
+    "tests/a b.py",
+    "tests/new\nline.py",
+    "tests/tab\there.py",
+    "tests/é.py",
+    'tests/q"t.py',
+]
+
+
+def test_a_path_is_read_exactly_as_git_holds_it() -> None:
+    """nemik:W2347: a space, a newline, a tab, a quote or a non-ASCII letter is one path, whole.
+
+    MUTANT: splitting the body on newlines, or reading git's C-quoted form, breaks one of these.
+    """
+    body = "".join(f"{path}\0" for path in ODD)
+    assert parse(f"{TRACKED_HEAD}{body}", "t.txt").paths == ODD
+    assert parse_diff(f"{CHANGED_HEAD}{body}", "c.txt").paths == ODD
 
 
 @pytest.mark.parametrize(
@@ -111,9 +130,9 @@ def test_a_tracked_text_without_a_head_stamp_is_refused_naming_the_line(
     assert str(raised.value).startswith("gate/tracked.txt:")
 
 
-def test_a_diff_text_is_a_kind_two_stamps_then_one_path_per_line() -> None:
+def test_a_diff_text_is_a_kind_two_stamps_then_one_nul_ended_path_each() -> None:
     """The changed paths name the tree AND the HEAD they were diffed against."""
-    text = f"{CHANGED_HEAD}README.md\n\nsrc/nemik/b.py\n"
+    text = f"{CHANGED_HEAD}README.md\0\0src/nemik/b.py\0"
     assert parse_diff(text, "c.txt") == Diff(
         TREE, HEAD, ["README.md", "src/nemik/b.py"]
     )

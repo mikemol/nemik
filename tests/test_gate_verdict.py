@@ -36,10 +36,10 @@ TESTS = ["tests/test_a.py", "tests/conftest.py"]
 SHELL = [".githooks/pre-commit", "tools/gate.sh"]
 NAMED = [*MODULES, *TESTS, *SHELL]
 LISTS = [render(NAMED, spec) for spec in SPECS]
-PATHS = "".join(f"{path}\n" for path in NAMED)
+PATHS = "".join(f"{path}\0" for path in NAMED)
 STAMPS = f"tree {TREE}\nhead {HEAD}\n"
 TRACKED = f"facts tracked\n{STAMPS}{PATHS}"
-CHANGED = f"facts changed\n{STAMPS}tests/test_a.py\n"
+CHANGED = f"facts changed\n{STAMPS}tests/test_a.py\0"
 READY = '{"waypoints": [{"symbol": "W1", "status": "ready"}]}'
 WORKING = '{"waypoints": [{"status": "ready"}, {"status": "working"}]}'
 WHEEL = "vendor/wheels/x-1-py3-none-any.whl"
@@ -185,7 +185,7 @@ def test_named_inputs_holds_or_names_the_unlisted_module() -> None:
     """The judgment of nemik:W2087 as a verdict, stamped with the facts' tree and HEAD."""
     assert _run("named_inputs", TRACKED, *LISTS) == _ok()
     for new in ("src/nemik/c.py", "tests/test_c.py", "tools/new.sh"):
-        found = _run("named_inputs", f"{TRACKED}{new}\n", *LISTS)
+        found = _run("named_inputs", f"{TRACKED}{new}\0", *LISTS)
         assert isinstance(found, Judged)
         assert (found.state, found.tree, found.head) == (State.PROBLEMS, TREE, HEAD)
         assert new in found.problems[0]
@@ -198,7 +198,7 @@ def test_a_list_not_handed_in_is_not_judged() -> None:
 
 def test_wheels_hold_or_name_the_untracked_wheel() -> None:
     """A wheel the pyproject names and the tree does not track is a problem."""
-    tracked = TRACKED + WHEEL + "\n"
+    tracked = TRACKED + WHEEL + "\0"
     assert _run("wheels", tracked, PYPROJECT) == _ok()
     found = _run("wheels", TRACKED, PYPROJECT)
     assert isinstance(found, Judged)

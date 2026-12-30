@@ -113,6 +113,36 @@ def test_the_facts_are_the_staged_trees_paths_stamped_with_its_sha(
     assert _read(repo, "changed.txt").splitlines()[0] == "facts changed"
 
 
+ODD = [
+    "tests/a b.py",
+    "tests/new\nline.py",
+    "tests/tab\there.py",
+    "tests/é.py",
+    'tests/q"t.py',
+    "tests/back\\slash.py",
+]
+
+
+def test_an_unusual_name_is_written_raw_not_quoted(
+    staged: tuple[Path, str, str],
+) -> None:
+    """nemik:W2347: git's core.quotePath would C-quote these; the facts hold each name as git does.
+
+    MUTANT: dropping -z from either git call writes the quoted form or splits the newline name.
+    """
+    repo, _, head = staged
+    for name in ODD:
+        _write(repo, name, "x\n")
+    _git(repo, "add", "-A")
+    tree = _git(repo, "write-tree")
+    assert _run(str(repo), tree, head) == (0, "")
+    tracked = parse(_read(repo, "tracked.txt"), "t")
+    changed = parse_diff(_read(repo, "changed.txt"), "c")
+    assert set(ODD) <= set(tracked.paths)
+    assert set(ODD) <= set(changed.paths)
+    assert not any(path.startswith('"') for path in tracked.paths + changed.paths)
+
+
 def test_each_facts_file_is_refused_by_the_other_files_parser(
     staged: tuple[Path, str, str],
 ) -> None:
@@ -209,3 +239,47 @@ def test_the_gate_runs_the_writer_after_read_tree_and_before_bazel() -> None:
         at for at, ln in enumerate(lines) if ln.startswith("bazel build //:.venv")
     )
     assert read_tree < lines.index(call) < venv
+
+
+def test_a_failed_second_fact_leaves_the_first_final_file_and_no_temp_behind(
+    staged: tuple[Path, str, str],
+) -> None:
+    """A HEAD git cannot diff against fails changed after tracked was written to its temp file.
+
+    The facts already on disk stay as they were (nothing half-moved in), and the temporary files
+    are gone: the pair is written whole or not at all (nemik:W2348).
+    """
+    repo, tree, head = staged
+    assert _run(str(repo), tree, head)[0] == 0
+    before = {name: _read(repo, name) for name in ("tracked.txt", "changed.txt")}
+    status, _ = _run(str(repo), tree, NO_TREE)
+    assert status != 0
+    after = {name: _read(repo, name) for name in ("tracked.txt", "changed.txt")}
+    assert after == before
+    assert sorted(p.name for p in (repo / ".gate-facts").iterdir()) == [
+        "BUILD.bazel",
+        "REPO.bazel",
+        "changed.txt",
+        "tracked.txt",
+    ]
+
+
+def test_a_failed_check_leaves_no_temp_file_in_the_temp_directory(
+    staged: tuple[Path, str, str], tmp_path: Path
+) -> None:
+    """--check makes its temp files in TMPDIR and removes them when git is not there to answer."""
+    repo, tree, head = staged
+    scratch = tmp_path / "tmp"
+    scratch.mkdir()
+    tools = tmp_path / "bin"
+    tools.mkdir()
+    for name in ("sh", "mktemp", "rm", "cmp", "mv"):
+        found = shutil.which(name)
+        assert found
+        (tools / name).symlink_to(found)
+    done = capture(
+        ["sh", str(SCRIPT), "--check", str(repo), tree, head],
+        env={"TMPDIR": str(scratch), "PATH": str(tools)},
+    )
+    assert done.returncode != 0
+    assert list(scratch.iterdir()) == []

@@ -16,10 +16,11 @@ bazel test that declares those files as inputs (the operator, host transcript 69
 Both facts files carry BOTH stamps, the tree and the HEAD the gate is committing on (nemik:W2345,
 the no-maybe-results ruling: a verdict that may or may not carry a head is a result that may or may
 not be there). The tracked paths are a function of the tree alone, and the HEAD is the gate's
-context: `facts tracked`, then `tree <40 hex>`, then `head <40 hex>`, then one path per line. The
+context: `facts tracked`, then `tree <40 hex>`, then `head <40 hex>`, then one NUL-ended path each
+(nemik:W2347). The
 changed paths are a function of the tree AND the HEAD it was diffed against (nemik:W2344's cold
 review: one tree, two HEADs, one stamp, two bodies): `facts changed`, then `tree <40 hex>`, then
-`head <40 hex>`, then one path per line. The first line names the KIND of
+`head <40 hex>`, then one NUL-ended path each. The first line names the KIND of
 file, so a text handed to the wrong parser is refused, not read as paths (nemik:W2350, the same
 review's N4: a changed-paths text read as tracked paths passed, its head line becoming a path). The
 stamps are how a stale file is caught: `require_tree` and `require_diff` refuse facts that describe
@@ -34,6 +35,7 @@ from typing import NamedTuple
 from nemik_src import SPECS, check
 
 STAMP_FIELDS = 2
+HEADER_LINES = 3
 TRACKED = "facts tracked"
 CHANGED = "facts changed"
 ORDINALS = ("first", "second", "third")
@@ -100,6 +102,23 @@ def _stamp(lines: list[str], at: int, key: str, source: str) -> str:
     return parts[1]
 
 
+def _split(text: str) -> tuple[list[str], list[str]]:
+    """Split a facts text into its header lines and its paths.
+
+    The header is the first three lines (kind, tree, head), each ended by a newline. What follows
+    is the paths, each ended by a NUL (nemik:W2347): git writes them raw under `-z`, so a name with
+    a newline, a tab, a quote or a non-ASCII character is one path exactly as git holds it, never
+    C-quoted and never split across lines. An empty segment is not a path.
+
+    Returns:
+        The header lines (fewer when the text is short) and the paths.
+
+    """
+    parts = text.split("\n", HEADER_LINES)
+    body = parts[HEADER_LINES] if len(parts) > HEADER_LINES else ""
+    return parts[:HEADER_LINES], [path for path in body.split("\0") if path]
+
+
 def parse(text: str, source: str) -> Facts:
     """Read a tracked-paths text.
 
@@ -111,10 +130,10 @@ def parse(text: str, source: str) -> Facts:
         The two stamps and the paths.
 
     """
-    lines = text.splitlines()
+    lines, paths = _split(text)
     _kind(lines, TRACKED, source)
     tree = _stamp(lines, 1, "tree", source)
-    return Facts(tree, _stamp(lines, 2, "head", source), [ln for ln in lines[3:] if ln])
+    return Facts(tree, _stamp(lines, 2, "head", source), paths)
 
 
 def parse_diff(text: str, source: str) -> Diff:
@@ -128,10 +147,10 @@ def parse_diff(text: str, source: str) -> Diff:
         The two stamps and the paths.
 
     """
-    lines = text.splitlines()
+    lines, paths = _split(text)
     _kind(lines, CHANGED, source)
     tree = _stamp(lines, 1, "tree", source)
-    return Diff(tree, _stamp(lines, 2, "head", source), [ln for ln in lines[3:] if ln])
+    return Diff(tree, _stamp(lines, 2, "head", source), paths)
 
 
 def _require_sha(value: str, what: str, source: str) -> None:

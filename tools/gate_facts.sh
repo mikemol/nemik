@@ -22,9 +22,17 @@
 #   tools/gate_facts.sh WORKTREE TREE HEAD          write WORKTREE/.gate-facts/tracked.txt and changed.txt
 #   tools/gate_facts.sh --check WORKTREE TREE HEAD  exit 1 unless the files on disk are what git says now
 #
+# nemik:W2347: the three header lines end in a newline; every path after them ends in a NUL, because git
+# writes a path raw under -z, so a name with a newline, a tab, a quote or a non-ASCII character is one
+# path exactly as git holds it. Without -z, core.quotePath C-quotes such a name ("src/nemik/\303\251.py")
+# and a consumer comparing facts with raw names disagrees. tools/hook_facts.py splits on the NUL.
+#
 # tracked.txt: the paths of the tree under src/nemik, tests, vendor/wheels, .githooks and tools (the
-# named-inputs and wheel checks read it; nemik:W2157 added the last two for bazel/nemik_shell.bzl). changed.txt: the paths that differ between HEAD and the tree (the working-card
-# rule reads it). Each is written whole to a temporary file and moved into place.
+# named-inputs and wheel checks read it; nemik:W2157 added the last two for bazel/nemik_shell.bzl).
+# changed.txt: the paths that differ between HEAD and the tree (the working-card rule reads it).
+# nemik:W2348: both are written whole to temporary files FIRST, and only when both are complete are they
+# moved into place, so a failure of the second leaves the first final file as it was, and a trap removes
+# the temporary files on every exit, a failure included.
 set -eu
 mode="write"
 if [ "${1:-}" = "--check" ]; then
@@ -44,11 +52,11 @@ emit() {
 	case "$1" in
 	tracked)
 		printf 'facts tracked\ntree %s\nhead %s\n' "$tree" "$head"
-		git -C "$wt" ls-tree -r --name-only "$tree" -- src/nemik tests vendor/wheels .githooks tools
+		git -C "$wt" ls-tree -r -z --name-only "$tree" -- src/nemik tests vendor/wheels .githooks tools
 		;;
 	changed)
 		printf 'facts changed\ntree %s\nhead %s\n' "$tree" "$head"
-		git -C "$wt" diff-tree -r --name-only --no-commit-id "$head" "$tree"
+		git -C "$wt" diff-tree -r -z --name-only --no-commit-id "$head" "$tree"
 		;;
 	*)
 		echo "gate_facts: no such fact: $1" >&2
@@ -57,27 +65,35 @@ emit() {
 	esac
 }
 
-for name in tracked changed; do
-	target="$dir/$name.txt"
-	if [ "$mode" = "check" ]; then
-		tmp=$(mktemp "${TMPDIR:-/tmp}/gate-facts.XXXXXX")
-		emit "$name" >"$tmp"
-		if ! cmp -s "$tmp" "$target"; then
-			rm -f "$tmp"
-			echo "gate_facts: $target is missing or is not what git says for tree $tree" >&2
-			exit 1
-		fi
-		rm -f "$tmp"
-	else
-		mkdir -p "$dir"
-		tmp=$(mktemp "$dir/$name.XXXXXX")
-		emit "$name" >"$tmp"
-		mv "$tmp" "$target"
+tmp_tracked=""
+tmp_changed=""
+trap 'rm -f "$tmp_tracked" "$tmp_changed"' EXIT
+
+if [ "$mode" = "check" ]; then
+	tmp_tracked=$(mktemp "${TMPDIR:-/tmp}/gate-facts.XXXXXX")
+	tmp_changed=$(mktemp "${TMPDIR:-/tmp}/gate-facts.XXXXXX")
+else
+	mkdir -p "$dir"
+	tmp_tracked=$(mktemp "$dir/tracked.XXXXXX")
+	tmp_changed=$(mktemp "$dir/changed.XXXXXX")
+fi
+emit tracked >"$tmp_tracked"
+emit changed >"$tmp_changed"
+
+if [ "$mode" = "check" ]; then
+	if ! cmp -s "$tmp_tracked" "$dir/tracked.txt"; then
+		echo "gate_facts: $dir/tracked.txt is missing or is not what git says for tree $tree" >&2
+		exit 1
 	fi
-done
-# nemik:W2345: the directory is handed to bazel as a repository (--inject_repository=gate_facts=), which
-# needs a package and a repo marker; the two facts files are the only labels it exports.
-if [ "$mode" = "write" ]; then
+	if ! cmp -s "$tmp_changed" "$dir/changed.txt"; then
+		echo "gate_facts: $dir/changed.txt is missing or is not what git says for tree $tree" >&2
+		exit 1
+	fi
+else
+	mv "$tmp_tracked" "$dir/tracked.txt"
+	mv "$tmp_changed" "$dir/changed.txt"
+	# nemik:W2345: the directory is handed to bazel as a repository (--inject_repository=gate_facts=), which
+	# needs a package and a repo marker; the two facts files are the only labels it exports.
 	printf 'exports_files(["tracked.txt", "changed.txt"])\n' >"$dir/BUILD.bazel"
 	: >"$dir/REPO.bazel"
 fi
