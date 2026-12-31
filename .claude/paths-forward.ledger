@@ -13374,3 +13374,26 @@
 2026-12-31T05:47:25Z  status W2904 landed>done writer    "landed -> done"
 2026-12-31T05:47:27Z  status W3088 landed>done writer    "landed -> done"
 2026-12-31T05:47:29Z  status W3090 landed>done writer    "landed -> done"
+2026-12-31T05:50:04Z  status W2954 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T05:50:07Z  status W3366 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T05:50:20Z  status W2528 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T05:52:01Z  status W2360 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T05:52:01Z  status W2528 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T05:52:01Z  status W3359 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T05:52:01Z  status W3361 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T05:52:01Z  status W3365 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T05:52:01Z  status W3366 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T05:52:03Z  status W2525 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T05:52:29Z  status W3365 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T05:54:21Z  interrupt W3367 minted    -         "wake.py has no keyword-only marker: --only is a function of its own, and codon-walls.json falls 200 to 199"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3365
+2026-12-31T05:59:26Z  status W3365 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T05:59:28Z  status W3367 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T06:01:12Z  status W3365 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T06:01:13Z  status W3367 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T06:03:46Z  interrupt W3368 minted    -         "witnesses.py has no TypedDict, and an answer of the store or of vmalert in another shape is unknown and not a crash: codon-walls.json falls by four"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W2360
+2026-12-31T06:14:22Z  interrupt W3369 minted    -         "The check before the gate runs each test that reads a changed data file, picked by tools/affected_tests.py, not from a list kept by hand"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3367
+2026-12-31T06:30:47Z  status W3365 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T06:30:48Z  status W3367 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T06:32:04Z  status W3365 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T06:32:05Z  status W3367 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T06:32:29Z  interrupt W3370 minted    -         "test_codon_census refuses a baseline entry whose recorded error is not what the compiler says now, not only a module that got worse"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3367
