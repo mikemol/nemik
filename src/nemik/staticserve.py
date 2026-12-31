@@ -15,15 +15,56 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
 
 from nemik.flags import command_line, parse_flags
 from nemik.say import warn
 from nemik.tomlview import table
 
 CHUNK = 64 * 1024  # the streaming read size
+
+# nemik:W3385: a request's target, by RFC 9112 section 3.2: the path alone, or a whole address
+ABSOLUTE = re.compile(r"[A-Za-z][A-Za-z0-9+.-]*://[^/?#]*")
+ESCAPED = re.compile(r"(?:%[0-9A-Fa-f]{2})+")
+
+
+def path_of(target: str) -> str:
+    """Take the path out of a request's target, its escapes as they are.
+
+    A target that begins with a slash is a path and nothing else (RFC 9112, 3.2.1), two slashes
+    too. urllib.parse reads `//a/b` as the path /b of a host a; here it is the path //a/b.
+
+    Args:
+        target: The target of the request line, `/a/b?c` or `http://host/a/b?c`.
+
+    Returns:
+        What stands before the query and the fragment, without the scheme and the host.
+
+    """
+    whole = ABSOLUTE.match(target)
+    rest = target[whole.end() :] if whole else target
+    return re.split(r"[?#]", rest, maxsplit=1)[0]
+
+
+def _bytes_as_text(run: re.Match[str]) -> str:
+    raw = bytes.fromhex(run.group().replace("%", ""))
+    return raw.decode("utf-8", "replace")
+
+
+def unescaped(path: str) -> str:
+    """Turn each %XX of a path into the character it stands for.
+
+    Args:
+        path: The path as it was sent.
+
+    Returns:
+        The path; a run of escapes that is not UTF-8 gives U+FFFD, and a % that is no escape stays.
+
+    """
+    return ESCAPED.sub(_bytes_as_text, path)
+
 
 # nemik:W1179: a fixed suffix table, not the host's mimetypes module (a Codon wall, and its answer
 # also depends on the machine's /etc/mime.types). A suffix not listed is served as octet-stream.
@@ -62,7 +103,7 @@ def resolve(base: Path, target: str) -> Path | None:
         The resolved file, or None when the path names nothing, escapes `base` or is not a file.
 
     """
-    parts = [p for p in unquote(urlsplit(target).path).split("/") if p]
+    parts = [p for p in unescaped(path_of(target)).split("/") if p]
     if any(p in {".", ".."} or "\\" in p or "\x00" in p for p in parts):
         return None
     path = base.joinpath(*parts)
@@ -207,7 +248,7 @@ def handler(root: Path) -> type[BaseHTTPRequestHandler]:
     class H(_Writer):
         def serve(self) -> None:
             base = snapshot(root)
-            path = urlsplit(self.path).path
+            path = path_of(self.path)
             if (
                 path == "/healthz"
             ):  # the process is up: a liveness probe, apart from any snapshot

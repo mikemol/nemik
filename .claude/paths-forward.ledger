@@ -13462,3 +13462,32 @@
 2026-12-31T10:02:41Z  status W1648 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
 2026-12-31T10:09:16Z  interrupt W3380 minted    -         "A refresh of the prompt's nemik-check costs a third of its CPU: it judges again only the repos whose queue changed, and reads the others' findings as they were"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W1648
 2026-12-31T10:09:39Z  status W1648 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T10:27:58Z  status W1681 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T10:28:18Z  status W1837 blocked>done writer    "blocked -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T10:28:21Z  status W1841 blocked>done writer    "blocked -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T10:28:24Z  status W2787 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T10:30:11Z  status W3370 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T10:30:12Z  status W3375 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T10:30:13Z  status W3376 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T10:30:18Z  status W984 working>ready writer    "working -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T10:37:12Z  interrupt W3381 minted    -         "nemik-check reads the chains from the graph its survey already merged, and does not merge every queue a second time"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W2511
+2026-12-31T10:37:26Z  status W3381 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T10:44:29Z  interrupt W3382 minted    -         "nemik-check asks for the cards in every repo's gate in one call, not one mikemol-commit child per repo"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W2511
+2026-12-31T10:44:32Z  interrupt W3383 minted    -         "The store's 68.5 CPU-seconds of a nemik-check refresh are accounted for, part by part: about 22 of them no hand run shows"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W2511
+2026-12-31T10:45:24Z  status W3382 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T10:46:13Z  status W2208 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T10:46:51Z  status W2208 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T10:56:36Z  interrupt W3384 minted    -         "A one-shot nemik command runs with python's cyclic collector off: about 3 of nemik-check's 29 CPU-seconds, and no higher peak of memory in eight runs"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3381
+2026-12-31T11:07:18Z  interrupt W3385 minted    -         "staticserve takes a request's path apart itself, without urllib.parse: codon-walls.json falls by one, and no module reaches that wall"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W2208
+2026-12-31T11:21:04Z  status W2208 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T11:21:06Z  status W3385 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T11:21:46Z  interrupt W3386 minted    -         "nemik.pdf starts rsvg-convert by nemik.spawn and keeps its scratch where that does: no tempfile, codon-walls.json falls by one"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W3381
+2026-12-31T11:22:12Z  status W3386 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T11:51:49Z  status W984 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T11:54:53Z  status W984 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T14:08:54Z  interrupt W3387 minted    -         "narrow_tests.py reads git's renames by NUL (-z), so a test file with a tab or a quoted name is read whole"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W2208
+2026-12-31T14:08:57Z  status W3054 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T14:11:01Z  status W3054 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T14:29:32Z  status W2208 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T14:29:33Z  status W3385 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T14:31:08Z  status W2110 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465

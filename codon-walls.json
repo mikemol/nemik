@@ -229,8 +229,7 @@
   "typing.TypedDict": "reached"
  },
  "staticserve": {
-  "http.server": "reached",
-  "urllib.parse": "reached"
+  "http.server": "reached"
  },
  "trs": {
   "rdflib": "reached"

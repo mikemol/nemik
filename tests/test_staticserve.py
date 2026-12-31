@@ -11,16 +11,48 @@ import sys
 import threading
 from http import HTTPStatus
 from typing import TYPE_CHECKING
+from urllib.parse import unquote, urlsplit
 
 import pytest
 from mikemol.procrun.proc import capture
 
 from nemik.serve import PageServer
-from nemik.staticserve import handler, resolve, snapshot
+from nemik.staticserve import handler, path_of, resolve, snapshot, unescaped
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
     from pathlib import Path
+
+# what a client may send: plain, escaped, escaped twice, not UTF-8, cut short, and whole addresses
+PIECES = ["a", "é", "%", "%2", "%zz", "%2F", "%2e", "%252e", "%00", "%5C", "%C3%A9"]
+PIECES += ["%E2%82%AC", "%e2%82", "%FF%41", "+", " ", ":", "@", "//", ";p", "\\", ".."]
+ENDS = ["", "?q=/x", "#f/x", "?a#b", "#a?b"]
+
+
+def test_a_target_is_read_as_urllib_reads_it() -> None:
+    """nemik:W3385: urllib.parse is left, so its answer is asked for here, on every pair."""
+    paths = [f"/{a}{b}{end}" for a in PIECES for b in PIECES for end in ENDS]
+    # one that begins with two slashes is read otherwise on purpose: the next test
+    paths = [f"/x{path}" for path in paths] + [p for p in paths if p[:2] != "//"]
+    hosts = ["http://host", "https://host:80", "HTTP://u@host", "a+b-c.d://h"]
+    for target in [*paths, *(h + p for h in hosts for p in paths), "", "/", *hosts]:
+        want = urlsplit(target).path
+        assert path_of(target) == want, target
+        assert unescaped(path_of(target)) == unquote(want), target
+
+
+def test_two_slashes_name_no_host(tmp_path: Path) -> None:
+    """A target that begins with a slash is a path (RFC 9112, 3.2.1), where urllib sees a host."""
+    base = tmp_path / "pub"
+    (base / "a").mkdir(parents=True)
+    (base / "a" / "b").write_text("in a", encoding="utf-8")
+    (base / "b").write_text("at the top", encoding="utf-8")
+    (tmp_path / "etc").write_text("outside", encoding="utf-8")
+    assert urlsplit("//a/b").path == "/b"
+    assert path_of("//a/b") == "//a/b"
+    assert resolve(base, "//a/b") == (base / "a" / "b").resolve()
+    for target in ("//../etc", "//%2e%2e/etc", "//a/../../etc"):
+        assert resolve(base, target) is None, target
 
 
 def _publish(root: Path) -> None:
