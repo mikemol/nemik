@@ -32,6 +32,20 @@ def test_the_witness_holds_once_the_oldest_image_is_at_or_after_the_landing() ->
     assert witness_for(LANDED) == f"{IMAGE_EPOCH} >= {LANDED_EPOCH}"
 
 
+def test_a_container_that_does_not_run_is_not_asked_for_its_image() -> None:
+    """nemik:W3366: the image's row is kept only where the same container runs.
+
+    NOT EXERCISED: the query itself, which needs the store. Asked by hand on 2026-12-31, with 230
+    evicted pods of a November image there: 1798694814 as it is here, that day's build, and
+    1795138412 without the second selector.
+    """
+    image = 'kube_pod_container_info{namespace="nemik"}'
+    runs = '(kube_pod_container_status_running{namespace="nemik"} == 1)'
+    joined = f"{image} * on(namespace,pod,container) group_left() {runs}"
+    assert joined in IMAGE_EPOCH
+    assert IMAGE_EPOCH.count("kube_pod_container_info") == 1
+
+
 def test_the_printed_command_reaches_the_writer_with_the_exact_query() -> None:
     """The shell reads the printed query back to the exact text, `$1` and quotes included."""
     command = command_for("W2251", LANDED)

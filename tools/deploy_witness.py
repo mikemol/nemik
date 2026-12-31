@@ -4,8 +4,8 @@
 
 A landed src card is done when the pods run an image that holds its commit. The image tag's leading
 number is the build's epoch seconds, so the deploy witness is: the oldest image build epoch across
-the pods is at or after the landing. It holds once every pod runs such an image and stays true
-after later deploys.
+the running containers is at or after the landing. It holds once every one runs such an image and
+stays true after later deploys. With none running there is no answer, and it does not hold.
 
 WHICH MOMENT THE EPOCH IS (read at .forgejo/workflows/build.yml, a committed file): the checkout
 step clones the trunk tip (`clone --depth 1`, no ref pinned), and the next step names the image
@@ -33,9 +33,13 @@ the loop to run, one per call. Pure: standard library only, no queue, no network
 import sys
 from datetime import UTC, datetime
 
-# the oldest image build across the nemik pods; label_value turns the extracted epoch into a number
+# the oldest image build across the containers that run; label_value makes a number of the epoch.
+# nemik:W3366: a pod that failed keeps its row, and its image, until it is deleted: 230 pods evicted
+# by 2026-12-29 kept the minimum at a build of November, and some sixty witnesses false for good
 IMAGE_EPOCH = (
-    'min(label_value(label_replace(kube_pod_container_info{namespace="nemik"}, '
+    'min(label_value(label_replace(kube_pod_container_info{namespace="nemik"}'
+    " * on(namespace,pod,container) group_left()"
+    ' (kube_pod_container_status_running{namespace="nemik"} == 1), '
     '"epoch", "$1", "image", ".*:([0-9]+)-[0-9a-f]+$"), "epoch"))'
 )
 STAMP = "%Y%m%dT%H%M%SZ"
