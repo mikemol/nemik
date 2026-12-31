@@ -621,6 +621,11 @@ CODON_CONES = {
         "src/nemik/__init__.py",
         "src/nemik/wcagfacts.py",
     ],
+    "weburl": [
+        "src/nemik/__init__.py",
+        "src/nemik/urnbase.py",
+        "src/nemik/weburl.py",
+    ],
     "where": [
         "src/nemik/__init__.py",
         "src/nemik/where.py",

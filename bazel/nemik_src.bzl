@@ -199,6 +199,7 @@ NEMIK_PY = [
     "src/nemik/wcagfacts.py",
     "src/nemik/wcagjudge.py",
     "src/nemik/web/__init__.py",
+    "src/nemik/weburl.py",
     "src/nemik/where.py",
     "src/nemik/withheld.py",
     "src/nemik/withheldage.py",

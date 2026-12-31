@@ -18,12 +18,12 @@ import http.client
 import json
 import os
 import sys
-import urllib.parse
 
 from mikemol.procrun.proc import Completed, TimeoutExpired, capture
 
 from nemik._typing import TYPE_CHECKING
 from nemik.queuefiles import default_root
+from nemik.weburl import base_of, query_of
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -121,6 +121,30 @@ def vlogs_lines(query: str, root: Path, limit: int = VLOGS_LIMIT) -> list[str]:
     return done.stdout.splitlines()
 
 
+def _store(root: Path) -> http.client.HTTPConnection:
+    """Make the connection to the metric store at the address luthen declares; none is opened yet.
+
+    Returns:
+        The connection, for the caller to close.
+
+    Raises:
+        OSError: When no address is declared, or the one declared names no host or a port that is
+            no number (nemik:W3374). The callers catch this one error for a store they cannot ask.
+
+    """
+    base = declared_base("vmsingle-http", root)
+    if base is None:
+        message = f"no vmsingle-http address from the {LUTHEN} checkout under {root}"
+        raise OSError(message)
+    try:
+        return http.client.HTTPConnection(
+            base_of(base).host, timeout=EXPORT_TIMEOUT_SECONDS
+        )
+    except (http.client.HTTPException, ValueError) as error:
+        message = f"the vmsingle-http address cannot be used: {error}"
+        raise OSError(message) from error
+
+
 def vm_export(match: str, root: Path, since: str = EXPORT_SINCE) -> str:
     """Read the metric store's raw export of a selector, one sample as written per gate run.
 
@@ -137,14 +161,8 @@ def vm_export(match: str, root: Path, since: str = EXPORT_SINCE) -> str:
         OSError: When the store's address cannot be found, or it cannot be reached or answers badly.
 
     """
-    base = declared_base("vmsingle-http", root)
-    if base is None:
-        message = f"no vmsingle-http address from the {LUTHEN} checkout under {root}"
-        raise OSError(message)
-    query = urllib.parse.urlencode({"match[]": match, "start": f"-{since}"})
-    connection = http.client.HTTPConnection(
-        urllib.parse.urlsplit(base).netloc, timeout=EXPORT_TIMEOUT_SECONDS
-    )
+    query = query_of({"match[]": match, "start": f"-{since}"})
+    connection = _store(root)
     try:
         status, body = _get(connection, f"/api/v1/export?{query}")
     except (http.client.HTTPException, ValueError) as error:
@@ -177,14 +195,8 @@ def vm_series(match: str, root: Path, since: str = EXPORT_SINCE) -> str:
         OSError: When the store's address cannot be found, or it cannot be reached or answers badly.
 
     """
-    base = declared_base("vmsingle-http", root)
-    if base is None:
-        message = f"no vmsingle-http address from the {LUTHEN} checkout under {root}"
-        raise OSError(message)
-    query = urllib.parse.urlencode({"match[]": match, "start": f"-{since}"})
-    connection = http.client.HTTPConnection(
-        urllib.parse.urlsplit(base).netloc, timeout=EXPORT_TIMEOUT_SECONDS
-    )
+    query = query_of({"match[]": match, "start": f"-{since}"})
+    connection = _store(root)
     try:
         status, body = _get(connection, f"/api/v1/series?{query}")
     except (http.client.HTTPException, ValueError) as error:

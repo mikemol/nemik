@@ -663,6 +663,7 @@ TESTS_PY = [
     "tests/test_webpage_umbrellas.py",
     "tests/test_webpage_unbounded.py",
     "tests/test_webpage_waits.py",
+    "tests/test_weburl.py",
     "tests/test_where.py",
     "tests/test_withheld.py",
     "tests/test_withheld_fresh.py",

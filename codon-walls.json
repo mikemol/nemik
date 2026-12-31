@@ -66,8 +66,7 @@
  },
  "endpoint": {
   "http.client": "reached",
-  "mikemol.* (third-party)": "reached",
-  "urllib.parse": "reached"
+  "mikemol.* (third-party)": "reached"
  },
  "forecast": {
   "argparse": "reached",
@@ -95,8 +94,7 @@
  },
  "hostroot_cli": {
   "http.client": "reached",
-  "mikemol.* (third-party)": "reached",
-  "urllib.parse": "reached"
+  "mikemol.* (third-party)": "reached"
  },
  "importer": {
   "xml.parsers": "reached"
@@ -145,8 +143,7 @@
  },
  "pendingdeliver": {
   "http.client": "reached",
-  "mikemol.* (third-party)": "reached",
-  "urllib.parse": "reached"
+  "mikemol.* (third-party)": "reached"
  },
  "queuerows": {
   "argparse": "reached",
@@ -277,17 +274,14 @@
  },
  "wcagjudge": {
   "http.client": "reached",
-  "mikemol.* (third-party)": "reached",
-  "urllib.parse": "reached"
+  "mikemol.* (third-party)": "reached"
  },
  "witnesses": {
   "http.client": "reached",
-  "mikemol.* (third-party)": "reached",
-  "urllib.parse": "reached"
+  "mikemol.* (third-party)": "reached"
  },
  "witnesses_cli": {
   "http.client": "reached",
-  "mikemol.* (third-party)": "reached",
-  "urllib.parse": "reached"
+  "mikemol.* (third-party)": "reached"
  }
 }

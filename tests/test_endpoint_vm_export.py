@@ -9,7 +9,8 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from nemik.endpoint import vm_export
+from nemik import hostroot_cli
+from nemik.endpoint import vm_export, vm_series
 from nemik.serve import PageServer
 
 if TYPE_CHECKING:
@@ -19,21 +20,44 @@ BODY = '{"metric":{"repo":"a","ratchet":"x"},"values":[1],"timestamps":[2]}\n'
 SELECTOR = '{__name__="mikemol.ratchet.value"}'
 
 
-def _checkout(root: Path, port: int) -> None:
-    """Lay down a luthen checkout whose endpoints_query names a local port as the store.
+def _declare(root: Path, address: str) -> None:
+    """Lay down a luthen checkout whose endpoints_query names an address as the store's.
 
     Args:
         root: The directory that holds the checkout.
-        port: The port the fake store listens on.
+        address: What luthen's endpoints file holds.
 
     """
     package = root / "luthen-observability" / "checks"
     package.mkdir(parents=True)
     (package / "__init__.py").write_text("", encoding="utf-8")
-    answer = f'{{"state": "answered", "address": "127.0.0.1:{port}"}}'
+    answer = f'{{"state": "answered", "address": "{address}"}}'
     (package / "endpoints_query.py").write_text(
         f"print('{answer}')\n", encoding="utf-8"
     )
+
+
+def _checkout(root: Path, port: int) -> None:
+    """Declare a local port as the store."""
+    _declare(root, f"127.0.0.1:{port}")
+
+
+@pytest.mark.parametrize("address", ["/no/host", "store.example.test:none"])
+def test_an_address_that_cannot_be_used_is_a_store_not_read(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], address: str
+) -> None:
+    """nemik:W3374: an OSError that names it, which every caller reports, and no traceback.
+
+    The first names no host, and the second a port that is no number.
+    """
+    _declare(tmp_path, address)
+    for read in (vm_export, vm_series):
+        with pytest.raises(OSError, match="vmsingle-http address cannot be used"):
+            read(SELECTOR, tmp_path)
+    assert hostroot_cli.main(["--root", str(tmp_path), "--landing-cost"]) == 1
+    said = capsys.readouterr()
+    assert not said.out
+    assert "the landing costs are not read: the vmsingle-http address" in said.err
 
 
 def _serve(status: HTTPStatus, requests: list[str]) -> PageServer:

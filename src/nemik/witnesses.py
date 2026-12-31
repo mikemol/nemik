@@ -22,7 +22,6 @@ import os
 import re
 import sys
 import time
-import urllib.parse
 from pathlib import Path
 
 from mikemol.pathsforward.opa_eval import OpaUnavailableError, resolve
@@ -40,10 +39,13 @@ from nemik.say import say, warn
 from nemik.shims.work_cli import commit_queue_answer, run_writer
 from nemik.tomlview import table, tables
 from nemik.tracker import DICT, INT, LIST, REAL, STR, Tree, parse_tree
+from nemik.weburl import base_of, query_of
 from nemik.workrows import edges_of
 
 if TYPE_CHECKING:
     from collections.abc import Callable
+
+    from nemik.weburl import Base
 
 # input.<observer>["<key>"], the only fact shape a witness may reference.
 # The key is a Rego string literal, so it may carry escaped quotes (a promql label matcher).
@@ -172,8 +174,8 @@ def _git_ref(key: str) -> Fact | None:
 HTTP_ERROR = 400
 
 
-def _read(parts: urllib.parse.SplitResult) -> tuple[int, bytes]:
-    """Fetch the URL's path and query over http.client and close the connection.
+def _read(base: Base, target: str) -> tuple[int, bytes]:
+    """Fetch a path and query of a backend over http.client and close the connection.
 
     Returns:
         The response status and its whole body.
@@ -181,12 +183,12 @@ def _read(parts: urllib.parse.SplitResult) -> tuple[int, bytes]:
     """
     connect = (
         http.client.HTTPSConnection
-        if parts.scheme == "https"
+        if base.scheme == "https"
         else http.client.HTTPConnection
     )
-    conn = connect(parts.netloc, timeout=5)
+    conn = connect(base.host, timeout=5)
     try:
-        conn.request("GET", f"{parts.path}?{parts.query}")
+        conn.request("GET", f"{base.path}{target}")
         reply = conn.getresponse()
         return reply.status, reply.read()
     finally:
@@ -203,14 +205,11 @@ def _get(env: str, path: str, params: dict[str, str]) -> str | None:
         The text of the answer, or None when there is none or it is an HTTP error.
 
     """
-    base = os.environ.get(env)
-    if not base:
+    address = os.environ.get(env)
+    if not address:
         return None
-    parts = urllib.parse.urlsplit(
-        f"{base.rstrip('/')}{path}?{urllib.parse.urlencode(params)}"
-    )
     try:
-        status, raw = _read(parts)
+        status, raw = _read(base_of(address), f"{path}?{query_of(params)}")
         answer = raw.decode()
     except (OSError, ValueError, http.client.HTTPException):
         return None
