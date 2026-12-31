@@ -6,6 +6,7 @@ nemik:W3298: it finds the install's record along the path by itself. So each ans
 one of importlib.metadata over the same directories, which are real ones, and to this very install.
 """
 
+import json
 import sys
 from importlib.metadata import distributions
 from typing import TYPE_CHECKING
@@ -13,12 +14,16 @@ from typing import TYPE_CHECKING
 import pytest
 
 from nemik import adapter
+from nemik.tomlview import table
 
 if TYPE_CHECKING:
     from pathlib import Path
 
+# nemik:W3375: one record as pip writes it, and as uv does, which puts no space after a colon
 EDITABLE = '{"url": "file:///x", "dir_info": {"editable": true}}'
+EDITABLES = [EDITABLE, '{"url":"file:///x","dir_info":{"editable":true}}']
 PACKAGE = '{"url": "file:///x", "dir_info": {}}'
+PACKAGES = [PACKAGE, '{"url":"file:///x","dir_info":{"editable":false}}']
 NO_RECORD = ""
 
 
@@ -45,15 +50,16 @@ def _by_the_library(places: list[str]) -> bool:
     """Ask importlib.metadata for the first install, and read its record for the flag.
 
     Returns:
-        True when that install has a record and the flag stands in it.
+        True when that install has a record and the flag in it is true.
 
     """
     for found in distributions(name="nemik", path=places):
-        return '"editable": true' in (found.read_text("direct_url.json") or "")
+        record: object = json.loads(found.read_text("direct_url.json") or "{}")
+        return table(table(record).get("dir_info")).get("editable") is True
     return False
 
 
-@pytest.mark.parametrize("record", [EDITABLE, PACKAGE, NO_RECORD])
+@pytest.mark.parametrize("record", [*EDITABLES, *PACKAGES, NO_RECORD])
 def test_editable_install_is_detected_and_a_package_install_is_not(
     record: str, tmp_path: Path
 ) -> None:
@@ -61,13 +67,14 @@ def test_editable_install_is_detected_and_a_package_install_is_not(
 
     An install with no record has answered: the editable one behind it is not the one that runs.
     """
+    editable = record in EDITABLES
     empty = tmp_path / "empty"
     empty.mkdir()
     first = _install(tmp_path / "first", record)
-    other = _install(tmp_path / "second", PACKAGE if record == EDITABLE else EDITABLE)
+    other = _install(tmp_path / "second", PACKAGE if editable else EDITABLE)
     places = [str(tmp_path / "gone"), str(empty), first, other]
     assert adapter.editable_install(places) is _by_the_library(places)
-    assert adapter.editable_install(places) is (record == EDITABLE)
+    assert adapter.editable_install(places) is editable
 
 
 def test_no_install_is_not_an_editable_one(tmp_path: Path) -> None:
