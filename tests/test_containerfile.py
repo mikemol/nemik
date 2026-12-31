@@ -93,6 +93,14 @@ def test_a_gated_tree_selects_a_stage_the_containerfile_has() -> None:
     assert "--from=${" not in text
 
 
+def test_the_forge_builds_the_whole_containerfile() -> None:
+    """nemik:W3359: the workflow names the file and no stage, so a red test stage ships nothing."""
+    workflow = (ROOT / ".forgejo/workflows/build.yml").read_text()
+    assert "--opt filename=Containerfile " in workflow
+    assert "--opt target=" not in workflow
+    assert 'grep -qx "Gated-Tree: $tree"' in workflow
+
+
 def test_the_check_reads_something() -> None:
     """The check reads something."""
     assert {"tests", "docs", "tools"} <= {p.split("/")[0] for p in _bazel_data_paths()}

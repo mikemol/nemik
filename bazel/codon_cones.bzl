@@ -455,15 +455,6 @@ CODON_CONES = {
         "src/nemik/__init__.py",
         "src/nemik/rebaselines.py",
     ],
-    "replica": [
-        "src/nemik/__init__.py",
-        "src/nemik/replica.py",
-    ],
-    "replica_cli": [
-        "src/nemik/__init__.py",
-        "src/nemik/replica.py",
-        "src/nemik/replica_cli.py",
-    ],
     "retrobaseline": [
         "src/nemik/__init__.py",
         "src/nemik/retrobaseline.py",

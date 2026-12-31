@@ -135,8 +135,6 @@ NEMIK_PY = [
     "src/nemik/readstrace.py",
     "src/nemik/realize.py",
     "src/nemik/rebaselines.py",
-    "src/nemik/replica.py",
-    "src/nemik/replica_cli.py",
     "src/nemik/residue.py",
     "src/nemik/retrobaseline.py",
     "src/nemik/retroingest.py",

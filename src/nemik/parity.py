@@ -62,7 +62,6 @@ EXCLUDED = [
         "runs git to see whether each queue is committed (W861)",
     ),
     ("nemik-stackable", "runs git for the staged, cited and tracked files of a repo"),
-    ("nemik-replica", "spawns the image build"),
     ("nemik-ask", "a writer: files an ask in a peer's inbox"),
     ("nemik-export", "a writer: writes a project file format"),
     ("nemik-import", "a writer: reads a project file format into a queue"),

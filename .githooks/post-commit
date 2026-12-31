@@ -43,10 +43,5 @@ if [ -x "$emit" ]; then
 		"$emit" "$(basename "$real_root")" "$(git rev-parse --show-toplevel)" landed \
 		</dev/null >"$git_dir/mtools/ratchet-emit.log" 2>&1 &
 fi
-# nemik:W591: replay the image's test stage on what was pushed (about 16 minutes, nemik:W588), detached
-# and single-flight (the runner takes a lock), so the commit returns at once and a burst of commits is
-# replayed as the newest. The result lands in .git/image-replica.last for the tick to read (W592).
-if [ -x tools/image_replica_runner.sh ]; then
-	setsid nohup tools/image_replica_runner.sh >/dev/null 2>&1 &
-fi
+# nemik:W3359: no image is built here. The push above has the forge build it.
 exit 0

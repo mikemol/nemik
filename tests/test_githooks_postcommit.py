@@ -137,6 +137,14 @@ def test_the_rebuild_is_detached_and_does_not_hold_the_commit() -> None:
     assert build.endswith("&")
 
 
+def test_the_hook_builds_no_image_beside_the_forge() -> None:
+    """nemik:W3359: the forge builds what is pushed; the hook starts no builder and no script."""
+    words = [word.strip('"') for line in _code() for word in line.split()]
+    assert "push" in words
+    assert not {"buildctl", "docker", "podman"} & set(words)
+    assert [word for word in words if word.startswith(("tools/", "./tools/"))] == []
+
+
 def test_the_rebuild_comes_before_the_push_exits_for_want_of_an_upstream() -> None:
     """A commit with nowhere to push still rebuilds: the step precedes the upstream check."""
     code = "\n".join(_code())

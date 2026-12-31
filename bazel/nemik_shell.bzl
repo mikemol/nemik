@@ -17,8 +17,6 @@ SHELL_FILES = [
     "tools/gate_staged.sh",
     "tools/gate_verdict.sh",
     "tools/gate_wasm.sh",
-    "tools/image_replica.sh",
-    "tools/image_replica_runner.sh",
     "tools/image_solve.sh",
     "tools/pipe_repro.sh",
     "tools/pycheck_file.sh",

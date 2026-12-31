@@ -60,7 +60,6 @@ which; nemik:W2387 pins this list to `[project.scripts]` with `tests/test_readme
 | `nemik-critical` | `nemik.check` |
 | `nemik-work` | `nemik.shims.work_cli` |
 | `nemik-starved` | `nemik.starved` |
-| `nemik-replica` | `nemik.replica_cli` |
 | `nemik-ask` | `nemik.shims.ask_cli` |
 | `nemik-pacing` | `nemik.pacing` |
 | `nemik-export` | `nemik.mspdi` |
