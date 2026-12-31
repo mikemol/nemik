@@ -13491,3 +13491,31 @@
 2026-12-31T14:29:32Z  status W2208 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
 2026-12-31T14:29:33Z  status W3385 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
 2026-12-31T14:31:08Z  status W2110 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T15:02:13Z  status W3266 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T15:02:36Z  status W2754 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T15:04:15Z  status W984 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T15:04:15Z  status W1017 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T15:04:15Z  status W2208 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T15:04:15Z  status W2449 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T15:04:15Z  status W2754 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T15:04:16Z  status W3385 working>done writer    "working -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T15:04:20Z  status W2754 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T15:04:23Z  interrupt W3388 minted    -         "Witness e of the narrow tests: cache hits and CPU-seconds of test_clock and test_cones over five landings after ea9488aa, beside the ones before"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W2208
+2026-12-31T15:07:55Z  status W984 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T15:07:56Z  status W3387 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T15:12:13Z  status W2449 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T15:13:23Z  status W2449 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T15:14:36Z  interrupt W3389 minted    -         "nemik.cones has no caller in src or tools: take it out with its test, once witness e of the narrow tests no longer needs test_cones"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465  evidence=W643
+2026-12-31T15:14:57Z  status W3389 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T15:15:38Z  status W643 blocked>ready writer    "blocked -> ready"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T15:15:41Z  status W3381 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T15:15:42Z  status W3386 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T15:15:43Z  status W984 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T15:15:44Z  status W3387 working>blocked writer    "working -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T15:17:01Z  status W643 ready>working writer    "ready -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T15:30:18Z  status W3381 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T15:30:20Z  status W3386 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T15:30:21Z  status W984 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T15:30:23Z  status W3387 blocked>working writer    "blocked -> working"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T15:33:10Z  status W2392 ready>blocked writer    "ready -> blocked"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465
+2026-12-31T15:53:43Z  status W2436 ready>done writer    "ready -> done"  session=dcec3f38-c9b7-43c8-a81b-e02e91a41465

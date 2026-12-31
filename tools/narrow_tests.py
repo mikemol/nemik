@@ -229,13 +229,14 @@ def renamed(root: Path, sha: str) -> dict[str, str]:
         RuntimeError: git could not say.
 
     """
-    words = ["diff", "--name-status", "--find-renames", "--diff-filter=R", sha]
+    # -z: a name is given as it is, and not quoted for a tab or a letter beyond ASCII (nemik:W3387)
+    words = ["diff", "-z", "--name-status", "--find-renames", "--diff-filter=R", sha]
     done = capture(["git", "-C", str(root), *words, "--", "tests"])
     if done.returncode != 0:
         msg = f"git could not compare with {sha}: {done.stderr.strip()}"
         raise RuntimeError(msg)
-    rows = [line.split("\t") for line in done.stdout.splitlines()]
-    return {old: new for _, old, new in rows}
+    fields = done.stdout.split("\0")  # score, old name, new name, and again
+    return dict(zip(fields[1::3], fields[2::3], strict=True))
 
 
 def settled(tree: Tree, wide: dict[str, str]) -> dict[str, str]:

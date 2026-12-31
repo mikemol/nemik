@@ -22,9 +22,28 @@ from narrow_tests import (
     problems,
     read_wide,
     reasons,
+    renamed,
 )
 
 from nemik.tomlview import table, tables
+
+
+def test_a_rename_is_read_whole_whatever_the_name(tmp_path: Path) -> None:
+    r"""nemik:W3387: git quotes a name with a tab or an accent, and \t parts its fields.
+
+    MUTANT: the lines of --name-status without -z give the quoted names, or too many fields.
+    """
+    root = _tree(tmp_path, test_a=PLAIN, test_b=f"{PLAIN}\n\nMORE = 1\n")
+    _git(root, "init", "-q")
+    _git(root, "add", "-A")
+    _git(root, "commit", "-q", "-m", "base")
+    base = _git(root, "rev-parse", "HEAD")
+    assert renamed(root, base) == {}
+    _git(root, "mv", "tests/test_a.py", "tests/test_\ta.py")
+    _git(root, "mv", "tests/test_b.py", "tests/test_é.py")
+    want = {"tests/test_a.py": "tests/test_\ta.py"}
+    want["tests/test_b.py"] = "tests/test_é.py"
+    assert renamed(root, base) == want
 
 
 def _git(root: Path, *args: str) -> str:
