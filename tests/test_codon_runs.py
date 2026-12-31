@@ -330,7 +330,26 @@ def test_a_new_function_nobody_can_call_is_counted_and_not_refused(
     base = _commit(tmp_path, "LIMIT = 1\n", "{}")
     _write(tmp_path, UNWRITABLE, "{}")
     assert main(["--root", str(tmp_path), "--since", base]) == 0
-    assert capsys.readouterr().out == "accepted 0, refused 0, unmeasured 1\n"
+    assert capsys.readouterr().out.endswith(", 0 refused, 1 unmeasured\n")
+
+
+def test_the_counts_say_whether_anything_was_compiled(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """nemik:W3361: only a run with the compiler may say that a function is accepted.
+
+    MUTANT: one wording for both, as when "accepted 515" of a count was read as a compile.
+    """
+    _write(tmp_path, CALLABLE, "{}")
+    assert main(["--root", str(tmp_path)]) == 0
+    counted = capsys.readouterr().out
+    assert counted.startswith("NOTHING COMPILED: 1 ")
+    assert "accepted" not in counted
+    codon = tmp_path / "codon"
+    codon.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+    codon.chmod(0o755)
+    assert main(["--root", str(tmp_path), "--write", str(codon)]) == 0
+    assert capsys.readouterr().out.startswith("compiled: 1 functions accepted,")
 
 
 def test_a_commit_without_the_file_held_nothing_and_an_unknown_one_is_not_judged(

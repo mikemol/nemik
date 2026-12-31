@@ -22,7 +22,8 @@ the file of a commit, and --write keeps the entry. A function that is gone takes
 one renamed AND made unmeasured at once is not seen, and shows as a rise of the unmeasured.
 
     python3 tools/codon_runs.py --write CODON     probe every function, write codon-runs.json
-    python3 tools/codon_runs.py                   print the three counts, check the file's names
+    python3 tools/codon_runs.py                   count what the file says and check its names;
+                                                  it compiles nothing, //:codon_runs_<module> does
     python3 tools/codon_runs.py --since SHA       the same, and that no entry left uncompiled
 """
 
@@ -403,9 +404,14 @@ def main(argv: list[str] | None = None) -> int:
         write_runs(args.root, args.write, planned)
     runs = read_runs(args.root)
     got = counts(planned, runs)
-    sys.stdout.write(
-        f"accepted {got.accepted}, refused {got.refused}, unmeasured {got.unmeasured}\n"
+    # nemik:W3361: without the compiler these are counts of names, and "accepted 515" was read as a
+    # measurement, by which a stack passed review that the gate would have refused
+    first = (
+        f"NOTHING COMPILED: {got.accepted} functions the file does not refuse"
+        if args.write is None
+        else f"compiled: {got.accepted} functions accepted"
     )
+    sys.stdout.write(f"{first}, {got.refused} refused, {got.unmeasured} unmeasured\n")
     try:
         old = runs_at(args.root, args.since) if args.since else {}
     except RuntimeError as err:
