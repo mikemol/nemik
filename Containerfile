@@ -58,12 +58,12 @@ COPY .githooks ./.githooks
 # nemik:W522: test_ruff_ratchet reads the house ruff config and the baseline it holds the tree to.
 COPY ruff-house.toml ruff-edit.toml ruff-baseline.json ./
 COPY mypy-house.ini mypy-baseline.json codon-baseline.json ./
-COPY codon-runs.json codon-walls.json codon-wall-table.json ratchets.json rebaselines.json ./
+COPY codon-runs.json codon-walls.json codon-wall-table.json ratchets.json rebaselines.json wide-tests.json ./
 COPY stubs ./stubs
 COPY BUILD.bazel Containerfile ./
 # nemik:W2157: test_required_scripts reads the list of the git hooks and tools' shell files, and the
 # console-script launcher test (nemik:W2137) reads the venv rule, which was missing here before.
-COPY bazel/codon_cones.bzl bazel/nemik_shell.bzl bazel/nemik_src.bzl bazel/nemik_tests.bzl bazel/venv.bzl ./bazel/
+COPY bazel/codon_cones.bzl bazel/narrow_tests.bzl bazel/nemik_shell.bzl bazel/nemik_src.bzl bazel/nemik_tests.bzl bazel/venv.bzl ./bazel/
 # nemik:W703: test_containerfile holds the workflow's gated-tree branch to the Containerfile's stages.
 COPY .forgejo ./.forgejo
 # The hooks wiring (mikemol-hook-inbound-asks, mikemol-hook-nemik-check) is tested against the settings file.

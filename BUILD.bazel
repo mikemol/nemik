@@ -1,5 +1,6 @@
 load("@nemik_dev//:requirements.bzl", "all_requirements")
 load("//bazel:codon_cones.bzl", "CODON_CONES")
+load("//bazel:narrow_tests.bzl", "NARROW_TESTS")
 load("//bazel:nemik_shell.bzl", "SHELL_FILES")
 load("//bazel:nemik_src.bzl", "NEMIK_PY")
 load("//bazel:nemik_tests.bzl", "TESTS_PY")
@@ -26,7 +27,8 @@ SHACLINC_ITEMS = {
 # test_*.py, so the glob does not find it and the image's plain pytest never collects it. Manual, so no wildcard
 # analyzes it where the injected facts repository does not exist, and left out of //:precommit and //:pre_gate.
 LIVE = ["tests/gate_checks_verdict.py"]
-TARGETS = [(src, "") for src in glob(["tests/test_*.py"]) if src != "tests/test_shaclinc.py"] + [("tests/test_shaclinc.py", item) for item in SHACLINC_ITEMS] + [(src, "") for src in LIVE]
+# nemik:W2208: the narrow tests are not here; their targets are below
+TARGETS = [(src, "") for src in glob(["tests/test_*.py"]) if src != "tests/test_shaclinc.py" and src not in NARROW_TESTS] +[("tests/test_shaclinc.py", item) for item in SHACLINC_ITEMS] + [(src, "") for src in LIVE]
 
 # nemik:W103: each runs under //:.venv's interpreter (tests/venv_pytest.sh); the venv is the input.
 [
@@ -249,7 +251,10 @@ TARGETS = [(src, "") for src in glob(["tests/test_*.py"]) if src != "tests/test_
             # nemik:W536: the shared ratchet runs ruff and mypy both, so this target also carries mypy's inputs
             + (["ruff-house.toml", "ruff-baseline.json", "mypy-house.ini", "mypy-baseline.json"] + NEMIK_PY + glob(["tests/*.py", "tools/*.py", "checks/*.py", "stubs/**"], exclude = [src, "tests/installed.py", "tests/webpage.py", "tests/pagetext.py", "tests/conftest.py", "tools/cpuline.py", "tools/hangrecord.py", "tools/idlestop.py","tools/nemik_client.py", "checks/claims.py"], allow_empty = True) if src == "tests/test_ruff_ratchet.py" else [])
             # nemik:W475: the input guard reads every test's source to check what each one opens
-            + (glob(["tests/test_*.py"], exclude = [src]) if src == "tests/test_test_inputs.py" else []),
+            + (glob(["tests/test_*.py"], exclude = [src]) if src == "tests/test_test_inputs.py" else [])
+            # nemik:W2208: the rules for a narrow test read every test and the names of the tools
+            + (["//bazel:narrow_tests.bzl", "tools/narrow_tests.py", "tools/gate_staged.sh", "wide-tests.json", "ratchets.json", "rebaselines.json"] + NEMIK_PY + glob(["tests/*.py", "tools/*.py"], exclude = [src, "tools/narrow_tests.py","tests/installed.py", "tests/webpage.py", "tests/pagetext.py", "tests/conftest.py", "tools/cpuline.py", "tools/hangrecord.py", "tools/idlestop.py","tools/nemik_client.py"]) if src == "tests/test_narrow_tests.py" else [])
+            + ([":package_files"] if src == "tests/test_installed_is_source.py" else []),
         env = {
             "NEMIK_OPA": "$(rootpath @opa//file)",
             "NEMIK_USE_OF_COLOUR_REGO": "$(rootpath @use_of_colour_rego//file)",
@@ -262,6 +267,24 @@ TARGETS = [(src, "") for src in glob(["tests/test_*.py"]) if src != "tests/test_
         } if src in ("tests/test_codon_pin.py", "tests/test_codon_census.py", "tests/test_codon_calls.py", "tests/test_codon_wall_table.py", "tests/test_num.py", "tests/test_flow_codon.py", "tests/test_house_file_checks.py") else {}),
     )
     for src, item in TARGETS
+]
+
+# nemik:W2208: a narrow test is given the files of src/nemik that its imports reach, and a venv without nemik,
+# so a change of another module leaves it cached. nemik is imported from the runfiles' src here and not from the
+# venv (nemik:W103: what is tested is what is installed); tests/test_installed_is_source.py holds the two equal,
+# byte for byte. Which tests are narrow is read from their source: tools/narrow_tests.py.
+[
+    sh_test(
+        name = test.removeprefix("tests/").removesuffix(".py"),
+        srcs = ["tests/venv_pytest.sh"],
+        size = "medium",
+        timeout = "eternal",
+        tags = ["block-network"],
+        args = ["$(rootpath " + test + ")", "-c", "$(rootpath pyproject.toml)"],
+        data = [test, "tests/conftest.py", "tools/cpuline.py", "tools/hangrecord.py", "tools/idlestop.py", "pyproject.toml", ":.venv_deps"] + cone,
+        env = {"TEST_VENV": ".venv_deps"},
+    )
+    for test, cone in NARROW_TESTS.items()
 ]
 
 # nemik:W3177: one target a module compiles one program that calls every function codon-runs.json accepts. None
@@ -307,7 +330,7 @@ genrule(
 # warrant stages. tools/gate_staged.sh runs `bazel test //:precommit`; the hook refuses when bazel is absent.
 test_suite(
     name = "precommit",
-    tests = [":" + src.removeprefix("tests/").removesuffix(".py") + ("_" + item if item else "") for src, item in TARGETS if src not in LIVE] + [":codon_runs_" + module.replace(".", "_") for module in CODON_CONES],
+    tests = [":" + src.removeprefix("tests/").removesuffix(".py") + ("_" + item if item else "") for src, item in TARGETS if src not in LIVE] + [":" + test.removeprefix("tests/").removesuffix(".py") for test in NARROW_TESTS] + [":codon_runs_" + module.replace(".", "_") for module in CODON_CONES],
 )
 
 # nemik:W2110: the tests the gate runs that a hand-picked pre-gate run kept leaving out, each named by a
@@ -369,15 +392,33 @@ filegroup(
     srcs = ["@mpxj_jar//file", "@jaxb_api_jar//file", "@jaxb_runtime_jar//file", "@jaxb_core_jar//file", "@txw2_jar//file", "@istack_jar//file", "@activation_jar//file"],
 )
 
+HUB = all_requirements + ["@pathsforward//:pkg", "@icsstruct//:pkg", "@hooks//:pkg", "@fence//:pkg", "@rulerseq//:pkg", "@frontier//:pkg", "@cvdcore//:pkg", "@converge//:pkg", "@webpage//:pkg", "@endpoints//:pkg", "@otlp//:pkg", "@ratchet//:pkg", "@atomicwrite//:pkg", "@procrun//:pkg", "@transcriptstruct//:pkg"]
+
+# nemik:W2208: the dependencies alone, for the narrow tests: nemik and its console scripts are not in it
+venv_from_hub(
+    name = ".venv_deps",
+    hub_requirements = HUB,
+    python_version = "3.14",
+    python_version_short = "3.14",
+)
+
+# nemik:W2208: the package as the tree holds it, which test_installed_is_source compares with the venv's
+PACKAGE_FILES = glob(["src/nemik/**"], exclude = ["**/__pycache__/**"])
+
+filegroup(
+    name = "package_files",
+    srcs = PACKAGE_FILES,
+)
+
 # nemik:W96: the distribution's .venv as a build artifact (operator: "install as a package into
 # their .venv"): the dev closure, the vendored pathsforward wheel, nemik's own sources, and every
 # console script, the same entries as pyproject's [project.scripts] plus pathsforward's own.
 venv_from_hub(
     name = ".venv",
-    hub_requirements = all_requirements + ["@pathsforward//:pkg", "@icsstruct//:pkg", "@hooks//:pkg", "@fence//:pkg", "@rulerseq//:pkg", "@frontier//:pkg", "@cvdcore//:pkg", "@converge//:pkg", "@webpage//:pkg", "@endpoints//:pkg", "@otlp//:pkg", "@ratchet//:pkg", "@atomicwrite//:pkg", "@procrun//:pkg", "@transcriptstruct//:pkg"],
+    hub_requirements = HUB,
     python_version = "3.14",
     python_version_short = "3.14",
-    srcs = glob(["src/nemik/**"], exclude = ["**/__pycache__/**"]),
+    srcs = PACKAGE_FILES,
     console_scripts = {
         "nemik-check": "nemik.check:main",
         "nemik-collapse": "nemik.check:collapse_main",

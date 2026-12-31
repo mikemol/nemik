@@ -17,6 +17,7 @@ WHOLE = "tests/test_own_network.py"
 # the tests that are given all of tests/, which any test's change is to pick
 READS_TESTS = [
     "tests/test_mypy_ratchet.py",
+    "tests/test_narrow_tests.py",
     "tests/test_no_plain_threading_server.py",
     "tests/test_no_waivers.py",
     "tests/test_order_sensitive_picks.py",

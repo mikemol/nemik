@@ -141,6 +141,13 @@ if ! out=$(.venv/bin/python3 tools/codon_runs.py --root "$wt" --since "$head_sha
     echo "gate_staged: codon-runs.json lost an entry that does not compile, or the check could not run: commit refused" >&2
     exit 1
 fi
+# nemik:W2208: a test leaves wide-tests.json only when it is narrow. One that the rules came to refuse stays
+# listed: without this its leaving would count as a fall, and nothing had been narrowed.
+if ! out=$(.venv/bin/python3 tools/narrow_tests.py --root "$wt" --since "$head_sha" 2>&1); then
+    printf '%s\n' "$out" | tail -n 30 >&2
+    echo "gate_staged: wide-tests.json lost a test that is not narrow, or the check could not run: commit refused" >&2
+    exit 1
+fi
 # nemik:W1027 (the pilot for mtools:W1928): send nemik's ratchet values as mikemol.ratchet.value, one
 # gauge per ratchet file per gate run, so the pace (W987) is computable from the store. NOTHING HERE CAN
 # CHANGE THE VERDICT: an absent tool or a failed send is said and ignored. The name is the repo's own,

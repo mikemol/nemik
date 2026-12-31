@@ -16,6 +16,10 @@
   {
    "path": "bazel/codon_cones.bzl",
    "generator": "tools/codon_programs.py"
+  },
+  {
+   "path": "bazel/narrow_tests.bzl",
+   "generator": "tools/narrow_tests.py"
   }
  ]
 }

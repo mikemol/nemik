@@ -27,6 +27,13 @@
    "new": 65,
    "reason": "birth of the ratchet over codon-runs.json (nemik W3179): the public functions of nemik that the pinned Codon refuses once they are called, a class of debt that nothing counted. The operator's words (host line 632438, uuid 5b649c25): 'New classes of debt start at their current count, and then count down. New files start at zero.' 65 is our measurement of that count and not a number the operator chose: 58 were listed, and the calls that nemik W3241 taught the tool to write found 7 more. 48 public functions still cannot be called by it, so what Codon says of them is not known. From here a module leaves codon-baseline.json only with as many refusals mended as its functions bring",
    "warrant": "695f3e0a-d36f-4080-9c67-7548978cd99e:632438"
+  },
+  {
+   "ratchet": "wide-tests.json",
+   "old": 0,
+   "new": 157,
+   "reason": "birth of the ratchet over wide-tests.json (nemik W2208): the test files whose bazel target takes the whole package, so that a change of any module runs them again, though their imports are all they need. The operator's words (host line 632438, uuid 5b649c25): 'New classes of debt start at their current count, and then count down. New files start at zero.' 157 is our measurement and not a number the operator chose: tools/narrow_tests.py finds 159 such files by its rules, and the change that brings the ratchet narrows two of them, test_clock and test_cones. A test that starts a program, reads a file beside its imports, or has a clause of its own in BUILD.bazel is not counted: its imports do not say what it needs. A new test that needs its imports alone is narrow from the start",
+   "warrant": "695f3e0a-d36f-4080-9c67-7548978cd99e:632438"
   }
  ]
 }
