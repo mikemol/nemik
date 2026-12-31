@@ -20,7 +20,7 @@ from mikemol.procrun.proc import capture
 
 from nemik.clock import epoch_seconds
 from nemik.serve import PageServer
-from nemik.witnesses import witness
+from nemik.witnesses import UNKNOWN, poller, witness
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -231,6 +231,49 @@ def test_alert_and_promql_witnesses(monkeypatch: pytest.MonkeyPatch) -> None:
         == "true"
     )
     assert witness('input.promql["absent_metric"].empty')[0] == "true"
+
+
+@pytest.mark.parametrize(
+    "answer",
+    [
+        ["success"],
+        {"status": "success"},
+        {"status": "success", "data": []},
+        {"status": "success", "data": {}},
+        {"status": "success", "data": {"alerts": {}, "result": {}}},
+        {"status": "success", "data": {"alerts": ["Trace"], "result": ["3"]}},
+        {
+            "status": "success",
+            "data": {
+                "alerts": [{"name": "Trace", "labels": {}}],
+                "result": [{"metric": {}}],
+            },
+        },
+    ],
+)
+def test_an_answer_of_another_shape_is_undefined(
+    monkeypatch: pytest.MonkeyPatch, answer: object
+) -> None:
+    """nemik:W3368: it is never read as no alert, or as an empty result."""
+    _serve(
+        monkeypatch,
+        {"/api/v1/alerts": lambda _q: answer, "/api/v1/query": lambda _q: answer},
+    )
+    assert witness('input.alert["Trace"].state == "inactive"')[0] == "undefined"
+    assert witness('input.promql["up"].empty')[0] == "undefined"
+    assert witness("up == 0")[0] == "undefined"
+    assert poller("up == 0")()[0] == UNKNOWN
+
+
+@pytest.mark.parametrize("pair", ["3", [0], [0, "3", "4"], [0, "three"], [0, None]])
+def test_a_series_whose_value_is_no_number_is_undefined(
+    monkeypatch: pytest.MonkeyPatch, pair: object
+) -> None:
+    """nemik:W3368: a series is there, so the condition is neither met nor unmet."""
+    answer = {"status": "success", "data": {"result": [{"value": pair}]}}
+    _serve(monkeypatch, {"/api/v1/query": lambda _q: answer})
+    assert witness("up")[0] == "undefined"
+    assert poller("up")()[0] == UNKNOWN
 
 
 def test_unset_endpoint_is_undefined(monkeypatch: pytest.MonkeyPatch) -> None:

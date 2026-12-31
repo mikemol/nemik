@@ -146,7 +146,6 @@
  "pendingdeliver": {
   "http.client": "reached",
   "mikemol.* (third-party)": "reached",
-  "typing.TypedDict": "reached",
   "urllib.parse": "reached"
  },
  "queuerows": {
@@ -279,19 +278,16 @@
  "wcagjudge": {
   "http.client": "reached",
   "mikemol.* (third-party)": "reached",
-  "typing.TypedDict": "reached",
   "urllib.parse": "reached"
  },
  "witnesses": {
   "http.client": "reached",
   "mikemol.* (third-party)": "reached",
-  "typing.TypedDict": "reached",
   "urllib.parse": "reached"
  },
  "witnesses_cli": {
   "http.client": "reached",
   "mikemol.* (third-party)": "reached",
-  "typing.TypedDict": "reached",
   "urllib.parse": "reached"
  }
 }

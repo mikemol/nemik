@@ -24,7 +24,6 @@ import sys
 import time
 import urllib.parse
 from pathlib import Path
-from typing import TypedDict
 
 from mikemol.pathsforward.opa_eval import OpaUnavailableError, resolve
 from mikemol.procrun.proc import capture
@@ -39,11 +38,12 @@ from nemik.pacecli import export_dir
 from nemik.queuefiles import QUEUE, default_root, workstream_files
 from nemik.say import say, warn
 from nemik.shims.work_cli import commit_queue_answer, run_writer
+from nemik.tomlview import table, tables
+from nemik.tracker import DICT, INT, LIST, REAL, STR, Tree, parse_tree
 from nemik.workrows import edges_of
 
 if TYPE_CHECKING:
     from collections.abc import Callable
-    from typing import NotRequired
 
 # input.<observer>["<key>"], the only fact shape a witness may reference.
 # The key is a Rego string literal, so it may carry escaped quotes (a promql label matcher).
@@ -109,70 +109,6 @@ def redact_home(text: str) -> str:
     """
     parent = str(Path.home().parent).rstrip("/")
     return text.replace(f"{parent}/", "<home>/") if parent else text
-
-
-class Alert(TypedDict):
-    """One alert in vmalert's answer."""
-
-    name: str
-    state: str
-    labels: dict[str, str]
-
-
-class Sample(TypedDict):
-    """One series of a VictoriaMetrics instant query: its timestamp and value, as text."""
-
-    value: list[str]
-
-
-# nemik:W3100: a key that may be absent is NotRequired, not `total=False` on the class: the pinned
-# Codon cannot parse a class keyword argument.
-class Data(TypedDict):
-    """The `data` of either answer: `alerts` from vmalert, `result` from a query."""
-
-    alerts: NotRequired[list[Alert]]
-    result: NotRequired[list[Sample]]
-
-
-class Body(TypedDict):
-    """A successful answer of vmalert or VictoriaMetrics."""
-
-    status: NotRequired[str]
-    data: NotRequired[Data]
-
-
-class Expression(TypedDict):
-    """One expression of an opa eval answer."""
-
-    value: object
-
-
-class OpaResult(TypedDict):
-    """One result of an opa eval answer."""
-
-    expressions: list[Expression]
-
-
-class OpaAnswer(TypedDict):
-    """opa eval's `--format json` answer."""
-
-    result: NotRequired[list[OpaResult]]
-
-
-class Card(TypedDict):
-    """The fields of a queue card that this module reads."""
-
-    symbol: NotRequired[str]
-    status: NotRequired[str]
-    witness: NotRequired[str]
-    witness_lang: NotRequired[str]
-    blocked_on: NotRequired[list[str]]
-
-
-class Queue(TypedDict):
-    """A paths-forward.json, as far as this module reads it."""
-
-    waypoints: NotRequired[list[Card]]
 
 
 def _pid(key: str) -> Fact | None:
@@ -257,14 +193,14 @@ def _read(parts: urllib.parse.SplitResult) -> tuple[int, bytes]:
         conn.close()
 
 
-def _get(env: str, path: str, params: dict[str, str]) -> Body | None:
-    """GET <$env><path> as JSON; None when the endpoint is unset or unreachable (cannot observe).
+def _get(env: str, path: str, params: dict[str, str]) -> str | None:
+    """GET <$env><path>; None when the endpoint is unset or unreachable (cannot observe).
 
     The address comes from the environment, not from here: on luthen,
     `luthen-observability/checks/endpoints_query --side host vmalert-http|vmsingle-http`.
 
     Returns:
-        The parsed JSON body of a successful query, or None when it cannot be observed.
+        The text of the answer, or None when there is none or it is an HTTP error.
 
     """
     base = os.environ.get(env)
@@ -275,12 +211,100 @@ def _get(env: str, path: str, params: dict[str, str]) -> Body | None:
     )
     try:
         status, raw = _read(parts)
-        body: Body = json.loads(raw)
+        answer = raw.decode()
     except (OSError, ValueError, http.client.HTTPException):
         return None
-    if status >= HTTP_ERROR:
-        return None
-    return body if body.get("status") == "success" else None
+    return answer if status < HTTP_ERROR else None
+
+
+class Alert:
+    """One alert in vmalert's answer."""
+
+    name: str
+    state: str
+    labels: dict[str, str]
+
+    def __init__(self, name: str, state: str, labels: dict[str, str]) -> None:
+        """Hold the alert's name, its state and its labels."""
+        self.name = name
+        self.state = state
+        self.labels = labels
+
+
+def _member(tree: Tree, at: int, key: str, kind: int) -> int:
+    """Find a member that must be there and be of one kind.
+
+    Returns:
+        Its handle.
+
+    Raises:
+        ValueError: It is absent, null or of another kind.
+
+    """
+    found = tree.get(at, key)
+    if tree.kinds[found] != kind:
+        msg = f"the answer has no {key} of the kind it is read as"
+        raise ValueError(msg)
+    return found
+
+
+def _rows(tree: Tree, key: str) -> list[int]:
+    """Find the rows of a successful answer's `data`: vmalert's alerts, or a query's result.
+
+    An answer of another shape is refused and not read as one with no row: no row means that no
+    alert fires, or that a comparison does not hold (nemik:W3368).
+
+    Returns:
+        The handle of each row, in the answer's order.
+
+    Raises:
+        ValueError: The answer is not a success, or its data has no such list.
+
+    """
+    if tree.string(tree.root, "status") != "success":
+        msg = "the answer is not a success"
+        raise ValueError(msg)
+    data = _member(tree, tree.root, "data", DICT)
+    return tree.kids[_member(tree, data, key, LIST)]
+
+
+def _alerts(answer: str) -> list[Alert]:
+    """Read vmalert's answer; ValueError when it is no JSON or of another shape.
+
+    Returns:
+        Its alerts, in the answer's order.
+
+    """
+    tree = parse_tree(answer)
+    out: list[Alert] = []
+    for row in _rows(tree, "alerts"):
+        name = tree.texts[_member(tree, row, "name", STR)]
+        state = tree.texts[_member(tree, row, "state", STR)]
+        at = _member(tree, row, "labels", DICT)
+        labels = {k: tree.texts[_member(tree, at, k, STR)] for k in tree.names[at]}
+        out.append(Alert(name, state, labels))
+    return out
+
+
+def _numbers(answer: str) -> list[float]:
+    """Read the values of an instant query's answer.
+
+    Returns:
+        One number per series.
+
+    Raises:
+        ValueError: The answer is no JSON or of another shape, or a value is no number.
+
+    """
+    tree = parse_tree(answer)
+    out: list[float] = []
+    for row in _rows(tree, "result"):
+        pair = tree.kids[_member(tree, row, "value", LIST)]
+        if [tree.kinds[at] for at in pair] not in ([INT, STR], [REAL, STR]):
+            msg = "a series' value is not a time and a text"
+            raise ValueError(msg)
+        out.append(float(tree.texts[pair[1]]))
+    return out
 
 
 def _alert(key: str) -> Fact | None:
@@ -294,13 +318,16 @@ def _alert(key: str) -> Fact | None:
     body = _get("NEMIK_VMALERT_URL", "/api/v1/alerts", {}) if m else None
     if m is None or body is None:
         return None
+    try:
+        alerts = _alerts(body)
+    except ValueError:
+        return None
     pairs: list[tuple[str, str]] = re.findall(r'(\w+)="([^"]*)"', m.group(2) or "")
     want = dict(pairs)
     states = [
-        a["state"]
-        for a in body["data"]["alerts"]
-        if a["name"] == m.group(1)
-        and all(a["labels"].get(k) == v for k, v in want.items())
+        a.state
+        for a in alerts
+        if a.name == m.group(1) and all(a.labels.get(k) == v for k, v in want.items())
     ]
     return {
         "state": "firing" if "firing" in states else "pending" if states else "inactive"
@@ -317,7 +344,10 @@ def _promql(key: str) -> Fact | None:
     body = _get("NEMIK_VM_URL", "/api/v1/query", {"query": key})
     if body is None:
         return None
-    values = [float(r["value"][1]) for r in body["data"]["result"]]
+    try:
+        values = _numbers(body)
+    except ValueError:
+        return None
     return {"values": values, "empty": not values}
 
 
@@ -558,6 +588,103 @@ def witness(
     return evaluate(query, doc, missing), doc, missing
 
 
+def _text(row: dict[str, object], key: str) -> str:
+    """Read a field that is a text, or absent or null.
+
+    Returns:
+        The text; "" for none.
+
+    Raises:
+        ValueError: It is something else, which is refused and not written out as a text.
+
+    """
+    held = row.get(key)
+    if held is None:
+        return ""
+    if isinstance(held, str):
+        return held
+    msg = f"{key} is no text"
+    raise ValueError(msg)
+
+
+def _texts(row: dict[str, object], key: str) -> list[str]:
+    """Read a field that is a list of texts, or absent or null.
+
+    Returns:
+        The texts; no item for none.
+
+    Raises:
+        ValueError: It is something else.
+
+    """
+    held = row.get(key)
+    if held is None:
+        return []
+    if isinstance(held, list):
+        items: list[object] = held
+        texts = [item for item in items if isinstance(item, str)]
+        if len(texts) == len(items):
+            return texts
+    msg = f"{key} is no list of texts"
+    raise ValueError(msg)
+
+
+class Card:
+    """The fields of a queue card that this module reads; "" or no item for an absent one."""
+
+    symbol: str
+    status: str
+    witness: str
+    witness_lang: str
+    blocked_on: list[str]
+
+    def __init__(self, row: dict[str, object]) -> None:
+        """Read the card out of its parsed object.
+
+        Raises:
+            ValueError: It has no symbol, or a field is of another kind.
+
+        """
+        self.symbol = _text(row, "symbol")
+        self.status = _text(row, "status")
+        self.witness = _text(row, "witness")
+        self.witness_lang = _text(row, "witness_lang")
+        self.blocked_on = _texts(row, "blocked_on")
+        if not self.symbol:
+            msg = "it has no symbol"
+            raise ValueError(msg)
+
+
+def cards_of(repo: str, text: str) -> list[Card]:
+    """Read the cards of a queue, and name on stderr what cannot be read (nemik:W3368).
+
+    Args:
+        repo: The queue's repo, for the line.
+        text: The text of its paths-forward.json.
+
+    Returns:
+        The cards that could be read, in the queue's order: a card with a field of another kind
+        is left out alone, and none is read from a text that holds no queue.
+
+    """
+    try:
+        parsed: object = json.loads(text)
+    except ValueError as error:
+        warn(f"UNREADABLE {repo}: {error}")
+        return []
+    held = table(parsed).get("waypoints")
+    if not isinstance(held, list):
+        warn(f"UNREADABLE {repo}: it holds no list of waypoints")
+        return []
+    out: list[Card] = []
+    for row in tables(held):
+        try:
+            out.append(Card(row))
+        except ValueError as error:
+            warn(f"UNREADABLE {repo}: card {row.get('symbol')!r}: {error}")
+    return out
+
+
 def open_witnesses(root: Path) -> list[tuple[str, Path, str, str, str]]:
     """(repo, queue path, symbol, query, lang) for every witnessed waypoint not yet done.
 
@@ -570,13 +697,14 @@ def open_witnesses(root: Path) -> list[tuple[str, Path, str, str, str]]:
     out: list[tuple[str, Path, str, str, str]] = []
     for repo, path in workstream_files(root, QUEUE):
         try:
-            data: Queue = json.loads(path.read_text(encoding="utf-8"))
+            text = path.read_text(encoding="utf-8")
         except (OSError, ValueError):
             continue
-        for w in data.get("waypoints", []):
-            if w.get("witness") and w.get("status") != "done":
-                lang = w.get("witness_lang") or ""
-                out.append((repo, path, w["symbol"], w["witness"], lang))
+        out.extend(
+            (repo, path, card.symbol, card.witness, card.witness_lang)
+            for card in cards_of(repo, text)
+            if card.witness and card.status != "done"
+        )
     return out
 
 
@@ -608,16 +736,12 @@ def waiters(root: Path, repo: str, sym: str) -> dict[str, list[str]]:
     """
     out: dict[str, list[str]] = {}
     for other, text in queue_texts(root).items():
-        try:
-            data: Queue = json.loads(text)
-        except ValueError:
-            continue
-        for w in data.get("waypoints", []):
-            on = w.get("blocked_on") or []
-            if w.get("status") == "blocked" and (
+        for card in cards_of(other, text):
+            on = card.blocked_on
+            if card.status == "blocked" and (
                 f"{repo}:{sym}" in on or (other == repo and sym in on)
             ):
-                out.setdefault(other, []).append(w["symbol"])
+                out.setdefault(other, []).append(card.symbol)
     return out
 
 
@@ -770,8 +894,8 @@ def promql_poll(expr: str) -> Callable[[], tuple[str, str]]:
         if body is None:
             return UNKNOWN, "probe unreachable, or NEMIK_VM_URL is unset"
         try:
-            values = [float(r["value"][1]) for r in body["data"]["result"]]
-        except (KeyError, IndexError, TypeError, ValueError):
+            values = _numbers(body)
+        except ValueError:
             return UNKNOWN, "the probe returned a result nemik cannot read"
         if values:
             keep = 5  # a wait prints a readable value, not forty-nine series

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project_root": "/home/mikemol/github/nemik",
-  "counter": 3370,
+  "counter": 3373,
   "waypoints": [
     {
       "symbol": "W1",
@@ -22750,20 +22750,22 @@
     },
     {
       "symbol": "W984",
-      "title": "A retro stub, seeded with the card's mint-time precommit, opens on a gate refusal and on a card reopened from done, then on an alert clearing and a ruling that corrects a session",
-      "status": "ready",
+      "title": "A retro stub opens when an alert of this repo clears, one for each episode, seeded with what was expected before it",
+      "status": "working",
       "enables": [
         "W1215"
       ],
       "touches": [],
-      "blocked_on": [],
-      "blocked_kind": null,
-      "next_bounded_step": "Build the stub from a card's ledger history for a reopened card first, then wire the gate-refusal event, once W982 fixes the record form",
-      "evidence": "",
+      "blocked_on": [
+        "github:W120"
+      ],
+      "blocked_kind": "agent",
+      "next_bounded_step": "The command that asks the store for the alerts with repo or peer equal to this repo and prints a stub for each cleared since a given time. Decide first whether an alert of severity info earns one: 28 of 53 are",
+      "evidence": "2026-12-31T07:21:35Z: 2026-12-31: of the four events, the gate refusal is served by the writer (--retro-scaffold, mtools:W2267); stubs for a reopened card, a cleared alert and a ruling are in retrostub.py (b901f1b5) and nothing calls them. MEASURED since 2026-12-01 in committed queues: 2 cards left done (luthen-observability, both in one commit) against 1552 closings in nemik, mtools and luthen-observability; none in nemik or mtools | 2026-12-31T07:32:53Z: 2026-12-31: MEASURED: 187 alert series fired in 30 days, 138 not firing now, 3 of those nemik's own by name. A ruling that corrects a session has no series that marks it. Asked the host: keep the alert stub for a repo's own alerts and drop the reopened and ruling stubs, or drop the card whole | 2026-12-31T07:33:23Z: 2026-12-31: the host's word: keep the alert stub for a repo's own alerts, by episode; drop the reopened stub; the ruling stub only if small. It is not: its event is the writer's --warrant with claim operator (mtools:W1384), another repo's code, and an operator warrant need not correct anything. So it goes, with that pointer | 2026-12-31T07:35:17Z: 2026-12-31: first half built, refs/wip/twelfth-w984 cdb80c95: the reopened and ruling stubs are out of retrostub.py, 4 tests pass, the pinned Codon compiles both functions. Alerts name their owner by the label repo or peer | 2026-12-31T08:06:59Z: 2026-12-31: the reader is built, refs/wip/twelfth-w984 791a8fd6: 8 tests, the pinned Codon compiles its three functions. On the real store: 53 episodes of nemik's own alerts cleared in 30 days, 28 session_watchdog_unarmed, 15 nemik_build_no_image",
       "issued_at": "2026-10-24T17:32:59Z",
       "minted_during": "interrupt",
       "caused_by": "github-8f",
-      "last_worked": "2026-12-17T15:33:40Z",
+      "last_worked": "2026-12-31T08:06:59Z",
       "ticks_blocked": 0,
       "completed": null,
       "manifest": [
@@ -22772,7 +22774,10 @@
       ],
       "size_class": "medium",
       "vector": "WV:1/R:L/E:N/C:N/I:N/A:L/X:N/S:U/F:K/W:N",
-      "vector_source": "default"
+      "vector_source": "default",
+      "rejected": [
+        "A stub for a card reopened from done: the writer's --regressions refuses that already (mtools:W1930), and it happened twice in 1552 closings"
+      ]
     },
     {
       "symbol": "W985",
@@ -23833,19 +23838,21 @@
     {
       "symbol": "W1016",
       "title": "A nemik tool traces one test run with the footprint audit and writes the declared reads for nemik's modules",
-      "status": "ready",
+      "status": "blocked",
       "enables": [
         "W643"
       ],
       "touches": [],
-      "blocked_on": [],
-      "blocked_kind": null,
-      "next_bounded_step": "readstrace is on main. Remaining: trace one real test with bazel test --run_under strace in the md127 slot, feed it to readstrace.reads(), and write the declared reads for nemik's modules (compare the classes with each test's declared inputs); one bazel run at a time (W2403).",
-      "evidence": "2026-10-25: 2026-10-25 first trace: strace -f -e trace=openat over python3 -m pytest tests/test_cones.py (9 passed) logs 1409 opens; filtering to repo files means dropping .venv site-packages, __pycache__ .pyc files and directory opens, and reading the .py behind a .pyc. mikemol.hooks.footprint.within does the in-root regular-file reduction but counts .venv as in the root, so the nemik tool excludes it. strace is at /usr/bin/strace | 2026-11-22T23:38:37Z: 2026-11-22 RE-SCOPED against the operator's rule (run tests through bazel, never pytest outside it; 2026-10-24, re-ruled 2026-11-07): the 2026-10-25 first trace ran strace over python3 -m pytest directly, which that rule forbids now. The trace must run INSIDE the bazel test: bazel's --run_under wraps the test binary (strace -f -e trace=openat -o <file>), so the opens are those of the sandboxed test, which is also what the declared reads must match (the sandbox only has declared inputs). A sandbox run reads runfiles paths, not repo paths, so the mapping from a runfile open to its repo-relative source is part of readstrace; the test log directory holds the trace output. strace is at /usr/bin/strace, as recorded. | 2026-11-26T02:11:36Z: 2026-11-26: built src/nemik/readstrace.py (pure: quoted, repo_path, source_of, reads) and tests/test_readstrace.py (planted excerpt); bazel //:test_readstrace passes; Codon probe clean in the census layout. Owed before its review ref: the one real traced run (bazel test --run_under strace //:test_cones, trace to scratchpad trace_cones.txt, running), then feed that real trace to reads(). | 2026-11-26T02:15:33Z: 2026-11-26: readstrace checked on a REAL trace (bazel test --run_under strace //:test_cones: 1340 openat lines): planted test missed bazel-out interpreter/runfiles paths, pyc temp-file writes, and nemik read via .venv site-packages; fixed; the real trace reduces to 7 repo reads. Cut as refs/review/W1016-v1 cd1e6b73 (parent W1007-stage1-v4 8dbd34d3; v3 d2044c17 had dangling bazel list entries, superseded). Codon-clean; bazel test passes. Remaining: write the declared reads for nemik's modules (not started). | 2026-11-26T02:22:49Z: 2026-11-26 github-82 REVISE on W1016-v1: report listings (directory opens), absent probes and exec'd programs as classes instead of dropping them; trace %file,execve; docstring says one trace is one run and the arbiter is input mutation. Done as refs/review/W1016-v2 3bed6377 (parent 8dbd34d3): classes read/listed/absent/probed/exec; real %file,execve trace of //:test_cones: 3848 lines, read 7, listed 2, absent 31, probed 25, exec 3. bazel test and Codon probe pass. Remaining: write the declared reads for nemik's modules (compare the classes with a test's declared inputs). | 2026-12-09T09:37:43Z: 2026-12-09 CORRECTION of the merge-tree reading I was about to record: git merge-tree --write-tree --merge-base=9601495f f58ee13 186cc148 returns a tree with an EMPTY diff against main (git diff --stat f58ee13 <tree> prints nothing), and git cat-file -e f58ee13:src/nemik/readstrace.py exits 0: readstrace.py is ALREADY on main, landed in 835373fb (W2526 stack). So refs/review/W1016-v3 is landed, not a rebase candidate. What remains is the card's own tail: write the declared reads for nemik's modules from a real traced run. | 2026-12-11T22:30:08Z: 2026-12-11: not started this turn: its next step is a bazel --run_under strace run and one bazel run at a time is held (W2403); the W2872 and W2874b runs held the slot. Order after them: W985 tests, W994 tests, then this trace. | 2026-12-11T22:32:45Z: 2026-12-11: blocked on the bazel slot (W2403, one run at a time): the W2872 run b4paawk8g holds it, then W985 and W994 tests. Unblock when those runs end and run the --run_under strace trace.",
+      "blocked_on": [
+        "github:W120"
+      ],
+      "blocked_kind": "agent",
+      "next_bounded_step": "Ask for one slot word after the eleventh lands, trace //:test_cones and one test of the web page, and write the declared reads from the two traces",
+      "evidence": "2026-10-25: 2026-10-25 first trace: strace -f -e trace=openat over python3 -m pytest tests/test_cones.py (9 passed) logs 1409 opens; filtering to repo files means dropping .venv site-packages, __pycache__ .pyc files and directory opens, and reading the .py behind a .pyc. mikemol.hooks.footprint.within does the in-root regular-file reduction but counts .venv as in the root, so the nemik tool excludes it. strace is at /usr/bin/strace | 2026-11-22T23:38:37Z: 2026-11-22 RE-SCOPED against the operator's rule (run tests through bazel, never pytest outside it; 2026-10-24, re-ruled 2026-11-07): the 2026-10-25 first trace ran strace over python3 -m pytest directly, which that rule forbids now. The trace must run INSIDE the bazel test: bazel's --run_under wraps the test binary (strace -f -e trace=openat -o <file>), so the opens are those of the sandboxed test, which is also what the declared reads must match (the sandbox only has declared inputs). A sandbox run reads runfiles paths, not repo paths, so the mapping from a runfile open to its repo-relative source is part of readstrace; the test log directory holds the trace output. strace is at /usr/bin/strace, as recorded. | 2026-11-26T02:11:36Z: 2026-11-26: built src/nemik/readstrace.py (pure: quoted, repo_path, source_of, reads) and tests/test_readstrace.py (planted excerpt); bazel //:test_readstrace passes; Codon probe clean in the census layout. Owed before its review ref: the one real traced run (bazel test --run_under strace //:test_cones, trace to scratchpad trace_cones.txt, running), then feed that real trace to reads(). | 2026-11-26T02:15:33Z: 2026-11-26: readstrace checked on a REAL trace (bazel test --run_under strace //:test_cones: 1340 openat lines): planted test missed bazel-out interpreter/runfiles paths, pyc temp-file writes, and nemik read via .venv site-packages; fixed; the real trace reduces to 7 repo reads. Cut as refs/review/W1016-v1 cd1e6b73 (parent W1007-stage1-v4 8dbd34d3; v3 d2044c17 had dangling bazel list entries, superseded). Codon-clean; bazel test passes. Remaining: write the declared reads for nemik's modules (not started). | 2026-11-26T02:22:49Z: 2026-11-26 github-82 REVISE on W1016-v1: report listings (directory opens), absent probes and exec'd programs as classes instead of dropping them; trace %file,execve; docstring says one trace is one run and the arbiter is input mutation. Done as refs/review/W1016-v2 3bed6377 (parent 8dbd34d3): classes read/listed/absent/probed/exec; real %file,execve trace of //:test_cones: 3848 lines, read 7, listed 2, absent 31, probed 25, exec 3. bazel test and Codon probe pass. Remaining: write the declared reads for nemik's modules (compare the classes with a test's declared inputs). | 2026-12-09T09:37:43Z: 2026-12-09 CORRECTION of the merge-tree reading I was about to record: git merge-tree --write-tree --merge-base=9601495f f58ee13 186cc148 returns a tree with an EMPTY diff against main (git diff --stat f58ee13 <tree> prints nothing), and git cat-file -e f58ee13:src/nemik/readstrace.py exits 0: readstrace.py is ALREADY on main, landed in 835373fb (W2526 stack). So refs/review/W1016-v3 is landed, not a rebase candidate. What remains is the card's own tail: write the declared reads for nemik's modules from a real traced run. | 2026-12-11T22:30:08Z: 2026-12-11: not started this turn: its next step is a bazel --run_under strace run and one bazel run at a time is held (W2403); the W2872 and W2874b runs held the slot. Order after them: W985 tests, W994 tests, then this trace. | 2026-12-11T22:32:45Z: 2026-12-11: blocked on the bazel slot (W2403, one run at a time): the W2872 run b4paawk8g holds it, then W985 and W994 tests. Unblock when those runs end and run the --run_under strace trace. | 2026-12-31T07:35:49Z: 2026-12-31: blocked on the host's slot word: the one step left is a bazel run (--run_under strace), and a bazel run needs that word. mtools' stack V holds the slot (key 1798700190189170605), then nemik's eleventh. It feeds W1141, where each test takes the whole package",
       "issued_at": "2026-10-25T02:12:38Z",
       "minted_during": "tick",
       "caused_by": "W643",
-      "last_worked": "2026-12-17T15:33:40Z",
+      "last_worked": "2026-12-31T07:35:49Z",
       "ticks_blocked": 0,
       "manifest": [
         "src/nemik/readstrace.py",
@@ -24162,19 +24169,19 @@
     {
       "symbol": "W1026",
       "title": "The pace board publishes nemik_ready_overdue{repo}: the repo's ready cards past the learned age bound, a cleanup count beside the round gauges",
-      "status": "ready",
-      "enables": [
-        "github:W46"
-      ],
+      "status": "blocked",
+      "enables": [],
       "touches": [],
-      "blocked_on": [],
-      "blocked_kind": null,
-      "next_bounded_step": "After W2432 lands: have W2434 publish the stale-ready series under the name nemik_ready_overdue{repo} (one series, two readers), and add the test that the round and the rank read it as a cleanup count, never as demand (tests/test_ready_overdue.py). Reuse the arithmetic nemik-check --ready-neither uses; reuse W2010's held stale-ready patch if it fits.",
-      "evidence": "2026-11-23T00:03:47Z: 2026-11-22 COMMON STRUCTURE with W1002 (atomized today: W2432 the pure count of ready cards past the learned age bound, W2433 ratchetpace takes it as a series, W2434 pacepublish writes the series on the pace board and gauge, W2435 the gate refusal reads it): this card's gauge nemik_ready_overdue{repo} is the SAME count with a second consumer. One count function (W2432), one published series (W2434): the gauge is the series' publication, not a second counter. What stays distinct is the reading: here a cleanup count, never demand (the card's own rule); in W1002 a ratchet the gate refuses on. So this card builds nothing of its own beyond naming the gauge nemik_ready_overdue and its labels, and the tests that it is a count not a demand source; blocked on W2432, the shared count.",
+      "blocked_on": [
+        "W2434"
+      ],
+      "blocked_kind": "agent",
+      "next_bounded_step": "When W2434 publishes the series, name it nemik_ready_overdue{repo} there and add tests/test_ready_overdue.py: the round and the rank read it as a cleanup count, never as demand",
+      "evidence": "2026-11-23T00:03:47Z: 2026-11-22 COMMON STRUCTURE with W1002 (atomized today: W2432 the pure count of ready cards past the learned age bound, W2433 ratchetpace takes it as a series, W2434 pacepublish writes the series on the pace board and gauge, W2435 the gate refusal reads it): this card's gauge nemik_ready_overdue{repo} is the SAME count with a second consumer. One count function (W2432), one published series (W2434): the gauge is the series' publication, not a second counter. What stays distinct is the reading: here a cleanup count, never demand (the card's own rule); in W1002 a ratchet the gate refuses on. So this card builds nothing of its own beyond naming the gauge nemik_ready_overdue and its labels, and the tests that it is a count not a demand source; blocked on W2432, the shared count. | 2026-12-31T08:08:09Z: 2026-12-31: the count (W2432) and the ratchet row (W2433) are done; the series is W2434's to publish, and it waits on W2905 and W2906, so this card waits on W2434. The edge to github:W46 goes: that card waits on mtools:W1949 and luthen-observability:W1605, not on this one",
       "issued_at": "2026-10-25T02:47:02Z",
       "minted_during": "interrupt",
       "caused_by": "W1025",
-      "last_worked": "2026-12-17T15:33:40Z",
+      "last_worked": "2026-12-31T08:08:09Z",
       "ticks_blocked": 0,
       "completed": null,
       "weight": 206,
@@ -59093,19 +59100,19 @@
     {
       "symbol": "W2360",
       "title": "Every card estimates its delivery cost and its effect on CPU-s and attempts per landing, and velocity comes from that estimate, not a tag",
-      "status": "ready",
+      "status": "working",
       "enables": [
         "W2325"
       ],
       "touches": [],
       "blocked_on": [],
-      "blocked_kind": null,
+      "blocked_kind": "agent",
       "next_bounded_step": "The eleventh stack after the tenth: W3361, this and any paydown of 1 or more. Then ask luthen for a relay row of nemik-hostroot --landing-cost, the five families registered, and an alert when a repo lands and its newest measured time does not move",
-      "evidence": "2026-11-22T16:18:26Z: 2026-11-22 CORRECTION: the replay card is W2393 (due 2026-12-06), not W2392; W2392 is the nemik-check shape for a ready card with no cost estimate (blocked on this card). | 2026-11-22T16:18:56Z: 2026-11-22 design notes sent to github-00: OWN COST derived by a reference class from measured landings (no writer change, published as a forecast series), EFFECT carried on the card as {metric, old, new, basis, as_of} (needs an mtools writer card, mtools parked), the forecast-error series in the metric store as the calibration loop, CPU first and attempts named as a gap (partial and polluted). Questions: the cone (manifest files), whether a derived forecast satisfies Q3, whether to card the writer field for mtools. | 2026-11-22T16:24:00Z: 2026-11-22 github-00 APPROVED the design with answers: (a) the manifest files are the cone, consistent with the round; the import closure is a LATER refinement (fleet memory: the input graph drives card grouping); (b) a derived forecast satisfies 'every card has a cost' as the DEFAULT, and the card may later carry its own estimate, which OVERRIDES the default: the session's own estimate wins over the derived one, and both are scored by the same error series (state this precedence in v11); a card with no derivable class and no own estimate is Q3's cost-less card; (c) card the writer field and put its letter in mtools/inbox citing this card, not routed live. CONDITIONS: (1) nemik_card_cost_forecast and the error series each get a LEARNED FRESHNESS RULE (the fleet rule that every metric has one): a stopped producer reads UNKNOWN, not stale-as-current; (2) name attempts as a GAP on the card, with the mtools pollution fix as its blocker. Build stage 1 AFTER W2391; SAY in the design which store wins once both exist (the card's own estimate over the derived one, one error series, never two spellings of one estimate). | 2026-11-22T16:24:22Z: 2026-11-22 the writer-side field LETTER is written: mtools/inbox/2026-11-22-nemik-card-estimate-field-in-the-writer.md (a per-card estimate {metric, old, new, basis, as_of}, positive rationals, one entry per metric, validated by the writer; which store wins: the card's own estimate over the derived one, one error series; attempts named a gap blocked on mtools' pollution fix). Not routed live: mtools is parked. | 2026-11-22T23:09:26Z: 2026-11-22 OPERATOR RULING (host line 213965, uuid 91d9f552-6cf0-4692-b069-e9f36e00bbe6, 2026-11-22T23:07:46Z, via github-00): 'series over samples, not just series over time; sessions won't always be awake to process cards, so predictions based on wall clock won't work. Predictions based on throughput will mesh better with when the worker is working'. APPLIES: the cost forecast and its error series are indexed per LANDING or per TICK, never per day; a wall-clock figure, where one is wanted, is a separate step that multiplies by an observed wake rate, itself a series. The docs state their units and cite this line. | 2026-12-29T02:59:41Z: 2026-12-29 off github:W120, on the host's word: it waited for no verdict. The operator's ruling of 2026-11-22 is on the card; the design is this session's to write. | 2026-12-29T13:01:41Z: 2026-12-29: the measured half is gatecost, W2334 in refs/wip/old-r3: a landing's gate CPU-seconds. The forecast by landing is built on it. | 2026-12-30T06:08:53Z: 2026-12-30: READ from the store: nemik's gates send no target CPU since 2026-12-27, as run 1 runs the tests and the gate finds them cached (run.emitted 0 in 15 runs; db70d7b2 was 676 executed in run 1, 0 of 793 in its gate). A forecast learned from that says a landing is free. W3341 has run 1 send them. The commit label is still absent, mtools:W2684, so a landing's cost is joined by time; with run 1 the window is from its start to the landing. | 2026-12-30T08:09:19Z: 2026-12-30 MEASURED before building, each landing forecast from those before it, a landing's cost joined by time (one gate at a time; every stored second was joined). nemik, 53 landings from 12-09 to 12-26, 45 judged: median error 1224 CPU-seconds by the median of all before, 1209 by the last five, 2093 by the landings that share three files or a directory; mean 2431, 2503, 2894. mtools, 86 judged: 9525, 8715, 9581; mean 10772, 11351, 11143. The class by files was nearer than the plain median in 12 of 45 and 30 of 86. SO the approved design, a reference class by manifest files, forecasts no better than the median of past landings, and worse for nemik. Limits: a red gate before a landing counts as its cost; the files are the commit's, not the manifest's; cone size was not tried. | 2026-12-30T08:14:57Z: 2026-12-30 RULING of the host by message, on the backtest above (joined by time, a red gate counted to the next landing, the reached-target count untried): the class by manifest files is dropped, as its premise did not hold on December's data. The derived default is the plain median of prior landings, with its forecast-error series as a metric that has a freshness alert; then ONE try of the reached-target count as the predictor before any class is built. | 2026-12-30T15:07:34Z: 2026-12-30 FIRST PART BUILT, refs/wip/w2360-r1 e132129a6b8b5932f35bf77cd3bbe78d5f68a4b5 on refs/review/seventh-r8: src/nemik/landcost.py joins readings to landings by time, forecasts each landing as the median of those before it, and keeps each error; an unmeasured landing is absent and not zero. Run over the store's December readings it gives the trial's own figures: nemik 45 judged, typical miss 1224; mtools 86 judged, 9525. 5 tests pass, the one fault planted (a forecast that sees its own landing) fails one, and all its functions compile under the pinned Codon. Nothing calls it yet. | 2026-12-30T18:06:27Z: 2026-12-30T18:10Z THE COSTS ARRIVE: after three days with none (12-27 to 12-29) the store holds 6529 CPU-seconds for the seventh stack: 607 by 16:00Z, 5884 by 16:30Z, 38 by 17:00Z, from its two runs 1. landcost over 12-09 to 12-30: 71 landings, 54 measured, 46 judged, typical miss 1118 (1224 on 45 before today), next forecast 6070. So today's landing was the first measured by run 1, and its forecast was near. 17 landings have no cost: they were not free, they were not measured, and the module leaves them out. | 2026-12-30T18:34:54Z: 2026-12-30: THE FIRST FORECAST MADE BEFORE ITS LANDING: 6070 CPU-seconds, written here at 18:10Z while W3343's run 1 was going. That run executed all 801 targets anew and spent 6506 (query over 40 min at 18:32Z): off by 436, the typical miss being 1118. | 2026-12-30T20:33:02Z: 2026-12-30: THE ONE TRY of the reached-target count is running (tmp/reach_forecast.py, nice 19, git history and the store only). Two uses of the count were fixed in the script before its first run, so that none is picked after the fact: the median cost of the five past landings with the nearest count, and the median of past cost per reached test times this count. Each is held against the median of all before, on the same landings. The tests are counted by today's chooser, which the older landings did not have. | 2026-12-30T20:44:29Z: 2026-12-30 THE ONE TRY IS DONE, and the count of reached tests loses. 72 landings from 12-09 to 12-30, 55 measured, all with a count, 47 judged. Median error in CPU-seconds: the median of all before 1012 (mean 2347); the five with the nearest count 1953 (3198), nearer in 19 of 47; cost per reached test times the count 3781 (3436), nearer in 17. Rank correlation of count and cost -0.03. The counts are 296 to 675: any change here reaches about half the tests, and a stack that adds none costs as much as one that reaches all. Limits: today's chooser on older landings; a red gate counts to the next landing. SO the plain median stands and no class is built, as the host ruled on 12-30. W3343 cost 6506 against 6070 forecast. | 2026-12-30T20:45:19Z: 2026-12-30 THE SET, to run it again: first-parent commits of origin/main with a commit time from 2026-12-09T00:00:00Z to 2026-12-30T20:00:00Z, commits less than 60 s apart taken as one landing: 72. The 55 measured ones run from tip 29bcdb01 to tip 79e5ba54; the first 8 are only learned from, so 47 are judged. Cost: mikemol.gate.target.cpu.seconds, repo nemik, summed in steps of 300 s, joined by landcost.joined with each landing taken one step late. Count: lines of tools/affected_tests.py BASE TIP, the chooser of refs/wip/eighth-r4 for all. | 2026-12-30T20:52:01Z: 2026-12-30 CUT: the eighth stack, refs/review/eighth-r1 d74b720a (tree d4c1c48c), four entries on 79e5ba54: W3352 7c95ea97, W2162 2782cd9b, W2421 519c5aaa, and W2360 W2438 W2454 W2471 W2491 W3275 joined. Cheap phase held; the pace and shard guards do not refuse; the reach runs as an early look in a venv like bazel's. Sent to the host for review; the slot comes after mtools R and luthen's stack. | 2026-12-30T20:54:08Z: 2026-12-30: PASS from the host on refs/review/eighth-r1 d74b720a, all four entries. The slot comes after mtools R and luthen's lift stack. On the word: the stack's cards working, fresh guards, the cheap phase, run 1 with its stops, skips and costs, --check-guards last, submit. | 2026-12-30T21:43:58Z: 2026-12-30: SLOT WORD from the host for the eighth stack, r2 69d63a9b; run 1 starts. | 2026-12-30T22:15:53Z: 2026-12-30: the arithmetic, landcost.py, landed in c7941139; nothing calls it yet. Run 1 of this landing cost 6483 CPU-seconds. | 2026-12-31T02:29:26Z: 2026-12-31: WIRED, refs/wip/eleventh-w2360 8f18a6c7 on eleventh-w3361. nemik-metrics --family prints five series per repo from two store exports: forecast, newest error, typical miss, unmeasured landings, time of the newest measured one. Asked by name only. Run for real: nemik forecast 6220.6 CPU-seconds, newest error 269.0, typical miss 518.2, 18 unmeasured; mtools 14752.3, 11885.1, 9200.3, 144 unmeasured. 8 new tests, 26 ok in the early look; 3 mutants killed; the pinned Codon compiles the four new functions. IT RAISES codon-walls 200 to 202: metrics.py reaches http.client and urllib.parse by nemik.endpoint, so its stack must pay more than 2 elsewhere. NOT DONE: cheap phase, reach, the freshness alert. | 2026-12-31T03:06:38Z: 2026-12-31: r2, refs/wip/eleventh-w2360-r2 6f42714a, in place of 8f18a6c7: on the host's question the store read moved to nemik-hostroot --landing-cost, which reads the store already, so codon-walls stays at 200 and nothing is to be paid for. The same figures from the live store. 56 tests ok in the early look, two mutants killed, the four functions compile. A run by hand before the switch was wired rewrote the host's cache file host-root.json, as its timer does each hour.",
+      "evidence": "2026-11-22T16:18:26Z: 2026-11-22 CORRECTION: the replay card is W2393 (due 2026-12-06), not W2392; W2392 is the nemik-check shape for a ready card with no cost estimate (blocked on this card). | 2026-11-22T16:18:56Z: 2026-11-22 design notes sent to github-00: OWN COST derived by a reference class from measured landings (no writer change, published as a forecast series), EFFECT carried on the card as {metric, old, new, basis, as_of} (needs an mtools writer card, mtools parked), the forecast-error series in the metric store as the calibration loop, CPU first and attempts named as a gap (partial and polluted). Questions: the cone (manifest files), whether a derived forecast satisfies Q3, whether to card the writer field for mtools. | 2026-11-22T16:24:00Z: 2026-11-22 github-00 APPROVED the design with answers: (a) the manifest files are the cone, consistent with the round; the import closure is a LATER refinement (fleet memory: the input graph drives card grouping); (b) a derived forecast satisfies 'every card has a cost' as the DEFAULT, and the card may later carry its own estimate, which OVERRIDES the default: the session's own estimate wins over the derived one, and both are scored by the same error series (state this precedence in v11); a card with no derivable class and no own estimate is Q3's cost-less card; (c) card the writer field and put its letter in mtools/inbox citing this card, not routed live. CONDITIONS: (1) nemik_card_cost_forecast and the error series each get a LEARNED FRESHNESS RULE (the fleet rule that every metric has one): a stopped producer reads UNKNOWN, not stale-as-current; (2) name attempts as a GAP on the card, with the mtools pollution fix as its blocker. Build stage 1 AFTER W2391; SAY in the design which store wins once both exist (the card's own estimate over the derived one, one error series, never two spellings of one estimate). | 2026-11-22T16:24:22Z: 2026-11-22 the writer-side field LETTER is written: mtools/inbox/2026-11-22-nemik-card-estimate-field-in-the-writer.md (a per-card estimate {metric, old, new, basis, as_of}, positive rationals, one entry per metric, validated by the writer; which store wins: the card's own estimate over the derived one, one error series; attempts named a gap blocked on mtools' pollution fix). Not routed live: mtools is parked. | 2026-11-22T23:09:26Z: 2026-11-22 OPERATOR RULING (host line 213965, uuid 91d9f552-6cf0-4692-b069-e9f36e00bbe6, 2026-11-22T23:07:46Z, via github-00): 'series over samples, not just series over time; sessions won't always be awake to process cards, so predictions based on wall clock won't work. Predictions based on throughput will mesh better with when the worker is working'. APPLIES: the cost forecast and its error series are indexed per LANDING or per TICK, never per day; a wall-clock figure, where one is wanted, is a separate step that multiplies by an observed wake rate, itself a series. The docs state their units and cite this line. | 2026-12-29T02:59:41Z: 2026-12-29 off github:W120, on the host's word: it waited for no verdict. The operator's ruling of 2026-11-22 is on the card; the design is this session's to write. | 2026-12-29T13:01:41Z: 2026-12-29: the measured half is gatecost, W2334 in refs/wip/old-r3: a landing's gate CPU-seconds. The forecast by landing is built on it. | 2026-12-30T06:08:53Z: 2026-12-30: READ from the store: nemik's gates send no target CPU since 2026-12-27, as run 1 runs the tests and the gate finds them cached (run.emitted 0 in 15 runs; db70d7b2 was 676 executed in run 1, 0 of 793 in its gate). A forecast learned from that says a landing is free. W3341 has run 1 send them. The commit label is still absent, mtools:W2684, so a landing's cost is joined by time; with run 1 the window is from its start to the landing. | 2026-12-30T08:09:19Z: 2026-12-30 MEASURED before building, each landing forecast from those before it, a landing's cost joined by time (one gate at a time; every stored second was joined). nemik, 53 landings from 12-09 to 12-26, 45 judged: median error 1224 CPU-seconds by the median of all before, 1209 by the last five, 2093 by the landings that share three files or a directory; mean 2431, 2503, 2894. mtools, 86 judged: 9525, 8715, 9581; mean 10772, 11351, 11143. The class by files was nearer than the plain median in 12 of 45 and 30 of 86. SO the approved design, a reference class by manifest files, forecasts no better than the median of past landings, and worse for nemik. Limits: a red gate before a landing counts as its cost; the files are the commit's, not the manifest's; cone size was not tried. | 2026-12-30T08:14:57Z: 2026-12-30 RULING of the host by message, on the backtest above (joined by time, a red gate counted to the next landing, the reached-target count untried): the class by manifest files is dropped, as its premise did not hold on December's data. The derived default is the plain median of prior landings, with its forecast-error series as a metric that has a freshness alert; then ONE try of the reached-target count as the predictor before any class is built. | 2026-12-30T15:07:34Z: 2026-12-30 FIRST PART BUILT, refs/wip/w2360-r1 e132129a6b8b5932f35bf77cd3bbe78d5f68a4b5 on refs/review/seventh-r8: src/nemik/landcost.py joins readings to landings by time, forecasts each landing as the median of those before it, and keeps each error; an unmeasured landing is absent and not zero. Run over the store's December readings it gives the trial's own figures: nemik 45 judged, typical miss 1224; mtools 86 judged, 9525. 5 tests pass, the one fault planted (a forecast that sees its own landing) fails one, and all its functions compile under the pinned Codon. Nothing calls it yet. | 2026-12-30T18:06:27Z: 2026-12-30T18:10Z THE COSTS ARRIVE: after three days with none (12-27 to 12-29) the store holds 6529 CPU-seconds for the seventh stack: 607 by 16:00Z, 5884 by 16:30Z, 38 by 17:00Z, from its two runs 1. landcost over 12-09 to 12-30: 71 landings, 54 measured, 46 judged, typical miss 1118 (1224 on 45 before today), next forecast 6070. So today's landing was the first measured by run 1, and its forecast was near. 17 landings have no cost: they were not free, they were not measured, and the module leaves them out. | 2026-12-30T18:34:54Z: 2026-12-30: THE FIRST FORECAST MADE BEFORE ITS LANDING: 6070 CPU-seconds, written here at 18:10Z while W3343's run 1 was going. That run executed all 801 targets anew and spent 6506 (query over 40 min at 18:32Z): off by 436, the typical miss being 1118. | 2026-12-30T20:33:02Z: 2026-12-30: THE ONE TRY of the reached-target count is running (tmp/reach_forecast.py, nice 19, git history and the store only). Two uses of the count were fixed in the script before its first run, so that none is picked after the fact: the median cost of the five past landings with the nearest count, and the median of past cost per reached test times this count. Each is held against the median of all before, on the same landings. The tests are counted by today's chooser, which the older landings did not have. | 2026-12-30T20:44:29Z: 2026-12-30 THE ONE TRY IS DONE, and the count of reached tests loses. 72 landings from 12-09 to 12-30, 55 measured, all with a count, 47 judged. Median error in CPU-seconds: the median of all before 1012 (mean 2347); the five with the nearest count 1953 (3198), nearer in 19 of 47; cost per reached test times the count 3781 (3436), nearer in 17. Rank correlation of count and cost -0.03. The counts are 296 to 675: any change here reaches about half the tests, and a stack that adds none costs as much as one that reaches all. Limits: today's chooser on older landings; a red gate counts to the next landing. SO the plain median stands and no class is built, as the host ruled on 12-30. W3343 cost 6506 against 6070 forecast. | 2026-12-30T20:45:19Z: 2026-12-30 THE SET, to run it again: first-parent commits of origin/main with a commit time from 2026-12-09T00:00:00Z to 2026-12-30T20:00:00Z, commits less than 60 s apart taken as one landing: 72. The 55 measured ones run from tip 29bcdb01 to tip 79e5ba54; the first 8 are only learned from, so 47 are judged. Cost: mikemol.gate.target.cpu.seconds, repo nemik, summed in steps of 300 s, joined by landcost.joined with each landing taken one step late. Count: lines of tools/affected_tests.py BASE TIP, the chooser of refs/wip/eighth-r4 for all. | 2026-12-30T20:52:01Z: 2026-12-30 CUT: the eighth stack, refs/review/eighth-r1 d74b720a (tree d4c1c48c), four entries on 79e5ba54: W3352 7c95ea97, W2162 2782cd9b, W2421 519c5aaa, and W2360 W2438 W2454 W2471 W2491 W3275 joined. Cheap phase held; the pace and shard guards do not refuse; the reach runs as an early look in a venv like bazel's. Sent to the host for review; the slot comes after mtools R and luthen's stack. | 2026-12-30T20:54:08Z: 2026-12-30: PASS from the host on refs/review/eighth-r1 d74b720a, all four entries. The slot comes after mtools R and luthen's lift stack. On the word: the stack's cards working, fresh guards, the cheap phase, run 1 with its stops, skips and costs, --check-guards last, submit. | 2026-12-30T21:43:58Z: 2026-12-30: SLOT WORD from the host for the eighth stack, r2 69d63a9b; run 1 starts. | 2026-12-30T22:15:53Z: 2026-12-30: the arithmetic, landcost.py, landed in c7941139; nothing calls it yet. Run 1 of this landing cost 6483 CPU-seconds. | 2026-12-31T02:29:26Z: 2026-12-31: WIRED, refs/wip/eleventh-w2360 8f18a6c7 on eleventh-w3361. nemik-metrics --family prints five series per repo from two store exports: forecast, newest error, typical miss, unmeasured landings, time of the newest measured one. Asked by name only. Run for real: nemik forecast 6220.6 CPU-seconds, newest error 269.0, typical miss 518.2, 18 unmeasured; mtools 14752.3, 11885.1, 9200.3, 144 unmeasured. 8 new tests, 26 ok in the early look; 3 mutants killed; the pinned Codon compiles the four new functions. IT RAISES codon-walls 200 to 202: metrics.py reaches http.client and urllib.parse by nemik.endpoint, so its stack must pay more than 2 elsewhere. NOT DONE: cheap phase, reach, the freshness alert. | 2026-12-31T03:06:38Z: 2026-12-31: r2, refs/wip/eleventh-w2360-r2 6f42714a, in place of 8f18a6c7: on the host's question the store read moved to nemik-hostroot --landing-cost, which reads the store already, so codon-walls stays at 200 and nothing is to be paid for. The same figures from the live store. 56 tests ok in the early look, two mutants killed, the four functions compile. A run by hand before the switch was wired rewrote the host's cache file host-root.json, as its timer does each hour. | 2026-12-31T07:00:12Z: 2026-12-31: CUT for review as refs/review/eleventh-r1 f6f05346 on abaf4675, four entries: W3361, W2360 with W2528 (they share bazel/codon_cones.bzl), W3366, and W3368 the paydown, codon-walls 199 to 195. Cheap phase held; the early look runs | 2026-12-31T07:16:50Z: 2026-12-31: r1 reviewed: W3361, W2360 with W2528 and W3366 PASS; W3368 to be revised (object was no paydown). RECUT as refs/review/eleventh-r2 20e0075b on abaf4675: typed Alert and Card that refuse another kind, 5 mutants killed, the same 67 witnesses on the real fleet | 2026-12-31T07:22:12Z: 2026-12-31: eleventh-r2 20e0075b PASSED by the host, whole. It has the slot word once the lander of mtools' stack V exits (key 1798700190189170605); I wait on that process | 2026-12-31T08:00:05Z: 2026-12-31: the lander of mtools' stack V has exited, so the host's slot word for eleventh-r2 20e0075b holds now",
       "issued_at": "2026-11-19T20:50:52Z",
       "minted_during": "interrupt",
       "caused_by": "inbox/2026-11-19-github-00-w2325-velocity-from-cost-estimates.md",
-      "last_worked": "2026-12-31T03:06:38Z",
+      "last_worked": "2026-12-31T08:00:05Z",
       "ticks_blocked": 0,
       "completed": null
     },
@@ -62791,7 +62798,7 @@
     {
       "symbol": "W2528",
       "title": "Unify the two hand-written Codon CLI parsers (ask_cli, work) with nemik.flags: one reader with the unique-prefix long options and -h they have, then delete the duplicates",
-      "status": "ready",
+      "status": "working",
       "enables": [],
       "touches": [
         "flags",
@@ -62799,13 +62806,13 @@
         "work"
       ],
       "blocked_on": [],
-      "blocked_kind": null,
+      "blocked_kind": "agent",
       "next_bounded_step": "Rides in the eleventh stack, which still needs a paydown of 1 or more",
-      "evidence": "2026-11-28T08:42:06Z: 2026-11-28: parked behind W2633 in one pass under the chain-only ruling (github-82, host L266799): only the cards luthen's world-update chain waits on, plus W2613, until luthen's cuts are out. Its next step is unchanged. Lifting is one --update-many pass over W2633's blocked-on list. | 2026-11-28T14:41:22Z: 2026-11-28: the chain-only pause is LIFTED by the operator (host transcript L273709, uuid 0e8f5751-bb78-4c62-9076-02cf5cf8f2fc, 14:37:07Z: 'get rid of that pause; the point behind the question was to understand and fix why the graph wasn't doing the right thing'): unparked from W2633 and ready again. | 2026-12-09T01:01:38Z: 2026-12-09: not startable while nemik is held for its codon-baseline paydown: this parser unification lowers no owed baseline entry, and github asked that nothing new be cut behind the paydown. | 2026-12-09T01:50:23Z: 2026-12-08: block lifted per nemik:R548: the paydown hold is stated once at tick close (--blocked-by W2785), not written as an edge on each card. The card is still not to be landed before the codon-baseline paydown. | 2026-12-09T06:50:05Z: 2026-12-09: read both parsers against flags.parse_flags (src/nemik/flags.py:97). The two are line-identical in _resolve (unique-prefix over LONG_OPTIONS), the -h to --help mapping, the name=value split, bare -- (ask_cli: refused with what follows; work: ends options into positionals), and a value taken only when the next word is not dash-led or is a lone dash. flags.parse_flags differs in four ways the port must close with tests from both parsers: no unique-prefix, no -h, a value may start with a single dash (it refuses only a double-dash), and unknown options are collected as errors instead of exiting 2 with the USAGE text. Design: one flags.read(argv, valued, switches, usage, program) returning Flags or raising SystemExit as the two do, so ask_cli keeps Options as a thin field copy and work shrinks to its positional check; the per-program _resolve/_apply/_set bodies go. Not started as a build: a worktree needs the md127 heavy slot, held by the paydown stack gate, and the landing waits on the paydown by github's ruling. | 2026-12-10T04:24:52Z: 2026-12-09: queued behind the stack order W2792, W2797, W2465, W2338, W2384, W2819 (one heavy job and one stack at a time on md127); lift when W2792 lands. | 2026-12-10T04:55:28Z: 2026-12-10: block lifted per the warm review (standing 19: a queue order is not an edge). Stack order lives on W2792's evidence. | 2026-12-10T07:33:38Z: 2026-12-10: waits for nemik:W2546's sensor: grep -c foreign_owners on the venv's mikemol/hooks/ratchet_pace.py above 0 (prints 0 on both installed copies now), after which the guard counts only nemik's own ids and admits a stack of this card. W2546's repin stack is in the gate (key 1796887909768504376). | 2026-12-10T17:20:36Z: 2026-12-10: blocked on W2384, the stack that leads with the codon-baseline paydown (W2836, W2837): this parser unification lowers no owed row (its census must not gain a row, not lose one), so the door refuses it alone (R572, R573). Also the md127 heavy slot is held by W2838's presubmit. Lift when the paydown stack lands. | 2026-12-31T05:50:20Z: 2026-12-31: BUILT, refs/wip/eleventh-w2528 83620cf0 on eleventh-w2360-r2: flags.read is the one reader, and the two of work.py and ask_cli.py are gone. Equal to the frozen argparse parsers on every line of test_work_parse and test_ask_parse; 116 tests ok in the early look; the pinned Codon compiles a call of each of the 20 public functions; codon-walls 200, no rise.",
+      "evidence": "2026-11-28T08:42:06Z: 2026-11-28: parked behind W2633 in one pass under the chain-only ruling (github-82, host L266799): only the cards luthen's world-update chain waits on, plus W2613, until luthen's cuts are out. Its next step is unchanged. Lifting is one --update-many pass over W2633's blocked-on list. | 2026-11-28T14:41:22Z: 2026-11-28: the chain-only pause is LIFTED by the operator (host transcript L273709, uuid 0e8f5751-bb78-4c62-9076-02cf5cf8f2fc, 14:37:07Z: 'get rid of that pause; the point behind the question was to understand and fix why the graph wasn't doing the right thing'): unparked from W2633 and ready again. | 2026-12-09T01:01:38Z: 2026-12-09: not startable while nemik is held for its codon-baseline paydown: this parser unification lowers no owed baseline entry, and github asked that nothing new be cut behind the paydown. | 2026-12-09T01:50:23Z: 2026-12-08: block lifted per nemik:R548: the paydown hold is stated once at tick close (--blocked-by W2785), not written as an edge on each card. The card is still not to be landed before the codon-baseline paydown. | 2026-12-09T06:50:05Z: 2026-12-09: read both parsers against flags.parse_flags (src/nemik/flags.py:97). The two are line-identical in _resolve (unique-prefix over LONG_OPTIONS), the -h to --help mapping, the name=value split, bare -- (ask_cli: refused with what follows; work: ends options into positionals), and a value taken only when the next word is not dash-led or is a lone dash. flags.parse_flags differs in four ways the port must close with tests from both parsers: no unique-prefix, no -h, a value may start with a single dash (it refuses only a double-dash), and unknown options are collected as errors instead of exiting 2 with the USAGE text. Design: one flags.read(argv, valued, switches, usage, program) returning Flags or raising SystemExit as the two do, so ask_cli keeps Options as a thin field copy and work shrinks to its positional check; the per-program _resolve/_apply/_set bodies go. Not started as a build: a worktree needs the md127 heavy slot, held by the paydown stack gate, and the landing waits on the paydown by github's ruling. | 2026-12-10T04:24:52Z: 2026-12-09: queued behind the stack order W2792, W2797, W2465, W2338, W2384, W2819 (one heavy job and one stack at a time on md127); lift when W2792 lands. | 2026-12-10T04:55:28Z: 2026-12-10: block lifted per the warm review (standing 19: a queue order is not an edge). Stack order lives on W2792's evidence. | 2026-12-10T07:33:38Z: 2026-12-10: waits for nemik:W2546's sensor: grep -c foreign_owners on the venv's mikemol/hooks/ratchet_pace.py above 0 (prints 0 on both installed copies now), after which the guard counts only nemik's own ids and admits a stack of this card. W2546's repin stack is in the gate (key 1796887909768504376). | 2026-12-10T17:20:36Z: 2026-12-10: blocked on W2384, the stack that leads with the codon-baseline paydown (W2836, W2837): this parser unification lowers no owed row (its census must not gain a row, not lose one), so the door refuses it alone (R572, R573). Also the md127 heavy slot is held by W2838's presubmit. Lift when the paydown stack lands. | 2026-12-31T05:50:20Z: 2026-12-31: BUILT, refs/wip/eleventh-w2528 83620cf0 on eleventh-w2360-r2: flags.read is the one reader, and the two of work.py and ask_cli.py are gone. Equal to the frozen argparse parsers on every line of test_work_parse and test_ask_parse; 116 tests ok in the early look; the pinned Codon compiles a call of each of the 20 public functions; codon-walls 200, no rise. | 2026-12-31T07:00:14Z: 2026-12-31: CUT for review as refs/review/eleventh-r1 f6f05346 on abaf4675, four entries: W3361, W2360 with W2528 (they share bazel/codon_cones.bzl), W3366, and W3368 the paydown, codon-walls 199 to 195. Cheap phase held; the early look runs | 2026-12-31T07:16:52Z: 2026-12-31: r1 reviewed: W3361, W2360 with W2528 and W3366 PASS; W3368 to be revised (object was no paydown). RECUT as refs/review/eleventh-r2 20e0075b on abaf4675: typed Alert and Card that refuse another kind, 5 mutants killed, the same 67 witnesses on the real fleet | 2026-12-31T07:22:14Z: 2026-12-31: eleventh-r2 20e0075b PASSED by the host, whole. It has the slot word once the lander of mtools' stack V exits (key 1798700190189170605); I wait on that process | 2026-12-31T08:00:06Z: 2026-12-31: the lander of mtools' stack V has exited, so the host's slot word for eleventh-r2 20e0075b holds now",
       "issued_at": "2026-11-26T05:38:34Z",
       "minted_during": "interrupt",
       "caused_by": "W2044",
-      "last_worked": "2026-12-31T05:50:20Z",
+      "last_worked": "2026-12-31T08:00:06Z",
       "ticks_blocked": 0,
       "manifest": [
         "src/nemik/flags.py",
@@ -79538,26 +79545,23 @@
     {
       "symbol": "W3349",
       "title": "A nemik session's prompt hook checks the fleet and not nemik alone: bazel-nemik makes fleet_root take nemik for the fleet",
-      "status": "blocked",
+      "status": "done",
       "enables": [
         "github:W549"
       ],
       "touches": [
         "hooks"
       ],
-      "blocked_on": [
-        "mtools:W4979",
-        "mtools:W4874"
-      ],
-      "blocked_kind": "agent",
-      "next_bounded_step": "On mtools' sha: take it with the second repin, W3347. Then fleet_root for each folder with a queue gives the fleet's root (13 of 29 were wrong), and a prompt in nemik stores a fresh result whose queues key names the fleet's repos",
-      "evidence": "2026-12-30T17:02:40Z: 2026-12-30 MEASURED with live/nemik (9d0e5343), fleet_root called for each of 29 folders with a queue: 13 wrong. Taken for the fleet: aeternum, estate, linux-sources, mtools, nemik, rosettapkg, skills, substrate, summit and three gate worktrees, each by its bazel-<repo> link to execroot/_main, where bazel links the repo's own .claude; luthen-observability is Undecided by an unreadable .kube. The stored failure of 1798649856 shows it: queues . and bazel-nemik, one inode. nemik_check.py is the same at 13cf460c and at mtools' origin/main, so W3343 does not cure it. Sent to mtools with a rule: count no child that is a symlink or dot-named. Blocked on W4874 until mtools names the card for fleet_root itself. | 2026-12-30T17:10:46Z: 2026-12-30: mtools has the card for fleet_root, mtools:W4979 (fix site: nemik_store.queue_signature). It lands with W4874 in the stack after their stack R, and mtools sends the sha.",
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-12-30T17:02:40Z: 2026-12-30 MEASURED with live/nemik (9d0e5343), fleet_root called for each of 29 folders with a queue: 13 wrong. Taken for the fleet: aeternum, estate, linux-sources, mtools, nemik, rosettapkg, skills, substrate, summit and three gate worktrees, each by its bazel-<repo> link to execroot/_main, where bazel links the repo's own .claude; luthen-observability is Undecided by an unreadable .kube. The stored failure of 1798649856 shows it: queues . and bazel-nemik, one inode. nemik_check.py is the same at 13cf460c and at mtools' origin/main, so W3343 does not cure it. Sent to mtools with a rule: count no child that is a symlink or dot-named. Blocked on W4874 until mtools names the card for fleet_root itself. | 2026-12-30T17:10:46Z: 2026-12-30: mtools has the card for fleet_root, mtools:W4979 (fix site: nemik_store.queue_signature). It lands with W4874 in the stack after their stack R, and mtools sends the sha. | 2026-12-31T07:00:08Z: 2026-12-31: landed abaf4675254cccf0d961e3c2c00b4f3ebc2a91b8 on origin/main, gate 804/804, live/nemik reads abaf4675, fleet_root right for 30 of 30 folders with the live install, invocation 509d428c-c39b-4761-b086-b01ec42c5271",
       "issued_at": "2026-12-30T17:02:25Z",
       "minted_during": "interrupt",
       "caused_by": "github:W543",
-      "last_worked": "2026-12-30T17:10:46Z",
+      "last_worked": "2026-12-31T07:00:08Z",
       "ticks_blocked": 0,
-      "completed": null
+      "completed": "20261231T070008Z"
     },
     {
       "symbol": "W3350",
@@ -79773,19 +79777,19 @@
     {
       "symbol": "W3361",
       "title": "tools/codon_runs.py without a compiler says that it compiled nothing: its accepted N counts the functions no list refuses, and was read as a measurement",
-      "status": "ready",
+      "status": "working",
       "enables": [],
       "touches": [
         "file:tools/codon_runs.py!w"
       ],
       "blocked_on": [],
-      "blocked_kind": null,
+      "blocked_kind": "agent",
       "next_bounded_step": "After the tenth lands: the eleventh stack, with a paydown beside it (W3353 or a further module off the walls)",
-      "evidence": "2026-12-31T02:11:05Z: 2026-12-31: BUILT, refs/wip/eleventh-w3361 836a6d60 on tenth-r2: without a compiler the tool says NOTHING COMPILED and never accepted; with one it says compiled. 49 tests of test_codon_runs ok in the early look, one new; the mutant that brings the old wording back is killed. It pays no ratchet, so it rides in the eleventh stack with a paydown.",
+      "evidence": "2026-12-31T02:11:05Z: 2026-12-31: BUILT, refs/wip/eleventh-w3361 836a6d60 on tenth-r2: without a compiler the tool says NOTHING COMPILED and never accepted; with one it says compiled. 49 tests of test_codon_runs ok in the early look, one new; the mutant that brings the old wording back is killed. It pays no ratchet, so it rides in the eleventh stack with a paydown. | 2026-12-31T07:00:11Z: 2026-12-31: CUT for review as refs/review/eleventh-r1 f6f05346 on abaf4675, four entries: W3361, W2360 with W2528 (they share bazel/codon_cones.bzl), W3366, and W3368 the paydown, codon-walls 199 to 195. Cheap phase held; the early look runs | 2026-12-31T07:16:48Z: 2026-12-31: r1 reviewed: W3361, W2360 with W2528 and W3366 PASS; W3368 to be revised (object was no paydown). RECUT as refs/review/eleventh-r2 20e0075b on abaf4675: typed Alert and Card that refuse another kind, 5 mutants killed, the same 67 witnesses on the real fleet | 2026-12-31T07:22:11Z: 2026-12-31: eleventh-r2 20e0075b PASSED by the host, whole. It has the slot word once the lander of mtools' stack V exits (key 1798700190189170605); I wait on that process | 2026-12-31T08:00:04Z: 2026-12-31: the lander of mtools' stack V has exited, so the host's slot word for eleventh-r2 20e0075b holds now",
       "issued_at": "2026-12-31T01:32:17Z",
       "minted_during": "interrupt",
       "caused_by": "W2522",
-      "last_worked": "2026-12-31T02:11:05Z",
+      "last_worked": "2026-12-31T08:00:04Z",
       "ticks_blocked": 0,
       "completed": null
     },
@@ -79846,7 +79850,7 @@
     {
       "symbol": "W3365",
       "title": "Repin nemik's mtools wheels to 6db592e7, whose fleet reader takes no repo for the fleet and keeps one root's failure out of the others' result",
-      "status": "working",
+      "status": "done",
       "enables": [
         "W3349"
       ],
@@ -79855,20 +79859,20 @@
         "file:pyproject.toml!w"
       ],
       "blocked_on": [],
-      "blocked_kind": "agent",
-      "next_bounded_step": "After the tenth lands: mikemol-repin to 6db592e7 in a work tree, the wheels' bytes against their sources, skills told before live/nemik moves, a paydown beside it, then the twelve folders of W3349 again",
-      "evidence": "2026-12-31T04:50:36Z: 2026-12-31: mtools main 6db592e7 holds W4979 and W4874 (29ad6b57), which end the RootUnprovenError in a session whose folder is one repo. Since 13cf460c it also brings W3365 and W4853's neighbours to the writer (--add-retro refuses more), W4935 (a working card nothing backs returns to ready at tick-open), W3377, and W4895: the lander refuses a stack that starts a program outside the seams. READ in W4895's message: a repository that does not carry the finder is not judged, so nemik is not. W4427 has not landed, so nemik:W3347 stays for it. | 2026-12-31T04:57:02Z: 2026-12-31: mtools-47 confirms 6db592e7 for this repin, and that both COULD NOT RUN forms (the fence not found, and RootUnprovenError) are on mtools:W4874's evidence as old lines of the live hook. NOTE FOR ALL REPOS: live/nemik's mikemol-commit is the lander of the others too, so this repin is what wakes mtools:W4895's refusal for mtools. mtools:W5019 (the build-files guard is narrowed) will need a later repin. | 2026-12-31T05:59:26Z: 2026-12-31: CUT for review as refs/review/repin2-r1 5fb6cd16 on b343160c: W3367 the paydown, codon-walls 200 to 199, and W3365 the repin to 6db592e7: 446 wheel files equal their sources, fleet_root wrong for 13 of 30 folders before and for none after. Cheap phase held; the early look runs with the new wheels | 2026-12-31T06:01:12Z: 2026-12-31: PASSED by the host, with the slot word, ahead of mtools' stack V. A nit for later: in wake.py's report a local is named report too | 2026-12-31T06:30:47Z: 2026-12-31: run 1 of r1 RED, 804 of 805: test_codon_wall_calibration, codon-baseline.json still held wake's old first error. RECUT as refs/review/repin2-r2 ef23a8fc on b343160c: W3367 f0d65e13 gains that entry; range-diff says the repin is the same. Cheap phase refuses r1 and holds on r2 | 2026-12-31T06:32:04Z: 2026-12-31: repin2-r2 ef23a8fc PASSED by the host, with the slot word, ahead of mtools' stack V",
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-12-31T04:50:36Z: 2026-12-31: mtools main 6db592e7 holds W4979 and W4874 (29ad6b57), which end the RootUnprovenError in a session whose folder is one repo. Since 13cf460c it also brings W3365 and W4853's neighbours to the writer (--add-retro refuses more), W4935 (a working card nothing backs returns to ready at tick-open), W3377, and W4895: the lander refuses a stack that starts a program outside the seams. READ in W4895's message: a repository that does not carry the finder is not judged, so nemik is not. W4427 has not landed, so nemik:W3347 stays for it. | 2026-12-31T04:57:02Z: 2026-12-31: mtools-47 confirms 6db592e7 for this repin, and that both COULD NOT RUN forms (the fence not found, and RootUnprovenError) are on mtools:W4874's evidence as old lines of the live hook. NOTE FOR ALL REPOS: live/nemik's mikemol-commit is the lander of the others too, so this repin is what wakes mtools:W4895's refusal for mtools. mtools:W5019 (the build-files guard is narrowed) will need a later repin. | 2026-12-31T05:59:26Z: 2026-12-31: CUT for review as refs/review/repin2-r1 5fb6cd16 on b343160c: W3367 the paydown, codon-walls 200 to 199, and W3365 the repin to 6db592e7: 446 wheel files equal their sources, fleet_root wrong for 13 of 30 folders before and for none after. Cheap phase held; the early look runs with the new wheels | 2026-12-31T06:01:12Z: 2026-12-31: PASSED by the host, with the slot word, ahead of mtools' stack V. A nit for later: in wake.py's report a local is named report too | 2026-12-31T06:30:47Z: 2026-12-31: run 1 of r1 RED, 804 of 805: test_codon_wall_calibration, codon-baseline.json still held wake's old first error. RECUT as refs/review/repin2-r2 ef23a8fc on b343160c: W3367 f0d65e13 gains that entry; range-diff says the repin is the same. Cheap phase refuses r1 and holds on r2 | 2026-12-31T06:32:04Z: 2026-12-31: repin2-r2 ef23a8fc PASSED by the host, with the slot word, ahead of mtools' stack V | 2026-12-31T07:00:07Z: 2026-12-31: landed abaf4675254cccf0d961e3c2c00b4f3ebc2a91b8 on origin/main, gate 804/804, live/nemik reads abaf4675, fleet_root right for 30 of 30 folders with the live install, invocation 509d428c-c39b-4761-b086-b01ec42c5271 | 2026-12-31T07:17:00Z: 2026-12-31T06:58Z: effect seen by the host in its own prompts: a real verdict of the fleet reader where RootUnprovenError or the fence line stood",
       "issued_at": "2026-12-31T04:50:26Z",
       "minted_during": "interrupt",
       "caused_by": "mtools:W4979",
-      "last_worked": "2026-12-31T06:32:04Z",
+      "last_worked": "2026-12-31T07:17:00Z",
       "ticks_blocked": 0,
-      "completed": null
+      "completed": "20261231T070007Z"
     },
     {
       "symbol": "W3366",
       "title": "A card that waits for a deployed image reads the running containers alone: 230 Failed pods with a November image keep some sixty witnesses false for good",
-      "status": "ready",
+      "status": "working",
       "enables": [
         "W2954"
       ],
@@ -79877,54 +79881,55 @@
         "file:tests/test_deploy_witness.py!w"
       ],
       "blocked_on": [],
-      "blocked_kind": null,
+      "blocked_kind": "agent",
       "next_bounded_step": "Rides in the eleventh stack",
-      "evidence": "2026-12-31T05:50:07Z: 2026-12-31: BUILT, refs/wip/eleventh-w3366 1c71836d on eleventh-w2528. The unit test checks the query's TEXT, that the image row is joined to the running container; the live read checks its MEANING, where 230 Failed pods are the plant: 1795138412 without the join, 1798694814 with it. nemik's 53 landed cards of the old form were rewritten by the writer and luthen's timer closed them within minutes, each on its own reading. FLEET CENSUS, on the host's ask, read only: 20 queues, 66 open witnesses read, no other card takes a min or max over kube_pod_container_info; one of luthen's (W1054) takes a max over the limits of every executor pod, a dead one too, all 24 today. The rows are found by the word kube_pod in the query.",
+      "evidence": "2026-12-31T05:50:07Z: 2026-12-31: BUILT, refs/wip/eleventh-w3366 1c71836d on eleventh-w2528. The unit test checks the query's TEXT, that the image row is joined to the running container; the live read checks its MEANING, where 230 Failed pods are the plant: 1795138412 without the join, 1798694814 with it. nemik's 53 landed cards of the old form were rewritten by the writer and luthen's timer closed them within minutes, each on its own reading. FLEET CENSUS, on the host's ask, read only: 20 queues, 66 open witnesses read, no other card takes a min or max over kube_pod_container_info; one of luthen's (W1054) takes a max over the limits of every executor pod, a dead one too, all 24 today. The rows are found by the word kube_pod in the query. | 2026-12-31T07:00:16Z: 2026-12-31: CUT for review as refs/review/eleventh-r1 f6f05346 on abaf4675, four entries: W3361, W2360 with W2528 (they share bazel/codon_cones.bzl), W3366, and W3368 the paydown, codon-walls 199 to 195. Cheap phase held; the early look runs | 2026-12-31T07:16:53Z: 2026-12-31: r1 reviewed: W3361, W2360 with W2528 and W3366 PASS; W3368 to be revised (object was no paydown). RECUT as refs/review/eleventh-r2 20e0075b on abaf4675: typed Alert and Card that refuse another kind, 5 mutants killed, the same 67 witnesses on the real fleet | 2026-12-31T07:22:15Z: 2026-12-31: eleventh-r2 20e0075b PASSED by the host, whole. It has the slot word once the lander of mtools' stack V exits (key 1798700190189170605); I wait on that process | 2026-12-31T08:00:08Z: 2026-12-31: the lander of mtools' stack V has exited, so the host's slot word for eleventh-r2 20e0075b holds now",
       "issued_at": "2026-12-31T05:43:19Z",
       "minted_during": "interrupt",
       "caused_by": "W2954",
-      "last_worked": "2026-12-31T05:50:07Z",
+      "last_worked": "2026-12-31T08:00:08Z",
       "ticks_blocked": 0,
       "completed": null
     },
     {
       "symbol": "W3367",
       "title": "wake.py has no keyword-only marker: --only is a function of its own, and codon-walls.json falls 200 to 199",
-      "status": "working",
+      "status": "done",
       "enables": [],
       "touches": [
         "file:src/nemik/wake.py!w",
         "file:codon-walls.json!w"
       ],
       "blocked_on": [],
-      "blocked_kind": "agent",
-      "next_bounded_step": "",
-      "evidence": "2026-12-31T05:59:28Z: 2026-12-31: CUT for review as refs/review/repin2-r1 5fb6cd16 on b343160c: W3367 the paydown, codon-walls 200 to 199, and W3365 the repin to 6db592e7: 446 wheel files equal their sources, fleet_root wrong for 13 of 30 folders before and for none after. Cheap phase held; the early look runs with the new wheels | 2026-12-31T06:01:13Z: 2026-12-31: PASSED by the host, with the slot word, ahead of mtools' stack V. A nit for later: in wake.py's report a local is named report too | 2026-12-31T06:30:48Z: 2026-12-31: run 1 of r1 RED, 804 of 805: test_codon_wall_calibration, codon-baseline.json still held wake's old first error. RECUT as refs/review/repin2-r2 ef23a8fc on b343160c: W3367 f0d65e13 gains that entry; range-diff says the repin is the same. Cheap phase refuses r1 and holds on r2 | 2026-12-31T06:32:05Z: 2026-12-31: repin2-r2 ef23a8fc PASSED by the host, with the slot word, ahead of mtools' stack V",
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-12-31T05:59:28Z: 2026-12-31: CUT for review as refs/review/repin2-r1 5fb6cd16 on b343160c: W3367 the paydown, codon-walls 200 to 199, and W3365 the repin to 6db592e7: 446 wheel files equal their sources, fleet_root wrong for 13 of 30 folders before and for none after. Cheap phase held; the early look runs with the new wheels | 2026-12-31T06:01:13Z: 2026-12-31: PASSED by the host, with the slot word, ahead of mtools' stack V. A nit for later: in wake.py's report a local is named report too | 2026-12-31T06:30:48Z: 2026-12-31: run 1 of r1 RED, 804 of 805: test_codon_wall_calibration, codon-baseline.json still held wake's old first error. RECUT as refs/review/repin2-r2 ef23a8fc on b343160c: W3367 f0d65e13 gains that entry; range-diff says the repin is the same. Cheap phase refuses r1 and holds on r2 | 2026-12-31T06:32:05Z: 2026-12-31: repin2-r2 ef23a8fc PASSED by the host, with the slot word, ahead of mtools' stack V | 2026-12-31T06:54:20Z: 2026-12-31: landed 3b7b63061cae922ff7e1dee661986da9429063d4 on origin/main, gate 804/804, invocation 509d428c-c39b-4761-b086-b01ec42c5271",
       "issued_at": "2026-12-31T05:54:21Z",
       "minted_during": "interrupt",
       "caused_by": "W3365",
-      "last_worked": "2026-12-31T06:32:05Z",
+      "last_worked": "2026-12-31T06:54:20Z",
       "ticks_blocked": 0,
-      "completed": null
+      "completed": "20261231T065420Z"
     },
     {
       "symbol": "W3368",
       "title": "witnesses.py has no TypedDict, and an answer of the store or of vmalert in another shape is unknown and not a crash: codon-walls.json falls by four",
-      "status": "ready",
+      "status": "working",
       "enables": [],
       "touches": [
         "file:src/nemik/witnesses.py!w",
         "file:codon-walls.json!w"
       ],
       "blocked_on": [],
-      "blocked_kind": null,
+      "blocked_kind": "agent",
       "next_bounded_step": "",
-      "evidence": "",
+      "evidence": "2026-12-31T07:00:17Z: 2026-12-31: CUT for review as refs/review/eleventh-r1 f6f05346 on abaf4675, four entries: W3361, W2360 with W2528 (they share bazel/codon_cones.bzl), W3366, and W3368 the paydown, codon-walls 199 to 195. Cheap phase held; the early look runs | 2026-12-31T07:16:55Z: 2026-12-31: r1 reviewed: W3361, W2360 with W2528 and W3366 PASS; W3368 to be revised (object was no paydown). RECUT as refs/review/eleventh-r2 20e0075b on abaf4675: typed Alert and Card that refuse another kind, 5 mutants killed, the same 67 witnesses on the real fleet | 2026-12-31T07:22:16Z: 2026-12-31: eleventh-r2 20e0075b PASSED by the host, whole. It has the slot word once the lander of mtools' stack V exits (key 1798700190189170605); I wait on that process | 2026-12-31T08:00:09Z: 2026-12-31: the lander of mtools' stack V has exited, so the host's slot word for eleventh-r2 20e0075b holds now",
       "issued_at": "2026-12-31T06:03:46Z",
       "minted_during": "interrupt",
       "caused_by": "W2360",
-      "last_worked": null,
-      "ticks_blocked": 0
+      "last_worked": "2026-12-31T08:00:09Z",
+      "ticks_blocked": 0,
+      "completed": null
     },
     {
       "symbol": "W3369",
@@ -79936,18 +79941,18 @@
       ],
       "blocked_on": [],
       "blocked_kind": null,
-      "next_bounded_step": "",
-      "evidence": "",
+      "next_bounded_step": "tools/affected_tests.py takes a switch that names only the readers of changed data files, and the cheap phase in the repo runs them",
+      "evidence": "2026-12-31T06:47:14Z: 2026-12-31: why the choice is made outside bazel: each test takes the whole package through //:.venv, so rdeps names all 805; W1141 holds that debt. Seen on W3367: codon-walls.json changed, test_codon_wall_calibration was not in the hand list, run 1 red. Proven in the session's own script: it refuses that ref. Not in the repo yet",
       "issued_at": "2026-12-31T06:14:22Z",
       "minted_during": "interrupt",
       "caused_by": "W3367",
-      "last_worked": null,
+      "last_worked": "2026-12-31T06:47:14Z",
       "ticks_blocked": 0
     },
     {
       "symbol": "W3370",
       "title": "test_codon_census refuses a baseline entry whose recorded error is not what the compiler says now, not only a module that got worse",
-      "status": "ready",
+      "status": "working",
       "enables": [],
       "touches": [
         "file:tests/test_codon_census.py!w",
@@ -79955,12 +79960,73 @@
       ],
       "blocked_on": [],
       "blocked_kind": null,
-      "next_bounded_step": "",
-      "evidence": "",
+      "next_bounded_step": "Cut it for review in the twelfth, with a paydown beside it",
+      "evidence": "2026-12-31T07:17:03Z: 2026-12-31: built, refs/wip/w3370 710cbdbb: codon_census.stale and its test. Measured on the eleventh's r1: 48 entries, 0 stale, so it lands with no repair. Next: its mutants, and a paydown beside it | 2026-12-31T07:32:00Z: 2026-12-31: PROVEN, refs/wip/twelfth-w3370 1475d8f7 on the eleventh: the pinned Codon run of all 8 parts holds; the real miss 5fb6cd16 is named in both modes by the new rule and by nothing of the old; the mutant that overlooks a module that now compiles is killed",
       "issued_at": "2026-12-31T06:32:29Z",
       "minted_during": "interrupt",
       "caused_by": "W3367",
+      "last_worked": "2026-12-31T07:32:00Z",
+      "ticks_blocked": 0,
+      "completed": null
+    },
+    {
+      "symbol": "W3371",
+      "title": "opa's answer is read into a typed form at the one place nemik starts opa: opa_json and verdict_of in witnesses.py pass object",
+      "status": "ready",
+      "enables": [],
+      "touches": [
+        "file:src/nemik/witnesses.py!w"
+      ],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "",
+      "evidence": "",
+      "issued_at": "2026-12-31T07:22:07Z",
+      "minted_during": "interrupt",
+      "caused_by": "W3368",
       "last_worked": null,
+      "ticks_blocked": 0
+    },
+    {
+      "symbol": "W3372",
+      "title": "A gate run's cost is labelled with its outcome: the landing forecast and its miss read green runs alone, and what red runs cost is a series of its own",
+      "status": "ready",
+      "enables": [],
+      "touches": [
+        "file:src/nemik/costseries.py!w",
+        "file:src/nemik/gatecost.py!w"
+      ],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "",
+      "evidence": "",
+      "issued_at": "2026-12-31T08:01:29Z",
+      "minted_during": "interrupt",
+      "caused_by": "W2360",
+      "last_worked": null,
+      "ticks_blocked": 0
+    },
+    {
+      "symbol": "W3373",
+      "title": "Repin nemik's fifteen vendored mtools wheels to 8d7133d5: the lander that every repo runs takes the build-files guard of W5019 and the build line of W4643",
+      "status": "ready",
+      "enables": [
+        "mtools:W3929"
+      ],
+      "touches": [
+        "file:pyproject.toml!w",
+        "file:uv.lock!w",
+        "file:MODULE.bazel!w",
+        "file:vendor/wheels/SHA256SUMS!w"
+      ],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "After the eleventh lands: mikemol-repin --revendor, the four other wheels by build_into, wheel_bytes.py against 8d7133d5, a test install, a paydown beside it, then review",
+      "evidence": "2026-12-31T08:06:43Z: 2026-12-31: minted at the host's word. 8d7133d5 is three commits past 6db592e7: W5019, W4643, W5021. Slot: after luthen-observability's whole-suite run | 2026-12-31T08:08:13Z: 2026-12-31: mtools: nothing else needs to ride; mtools:W3929 is blocked on this card. Pin 8d7133d5 as minted",
+      "issued_at": "2026-12-31T08:06:15Z",
+      "minted_during": "interrupt",
+      "caused_by": "mtools:W5019",
+      "last_worked": "2026-12-31T08:08:13Z",
       "ticks_blocked": 0
     }
   ],
@@ -80873,40 +80939,67 @@
       "expires_at": "2026-12-29T12:29:20Z"
     },
     {
-      "tag": "file:uv.lock!w",
+      "tag": "file:tests/test_codon_census.py!w",
       "holder": "(unlocked)",
-      "waypoint": "W3365",
-      "base_sha": "b343160cf73319c1ae8c2084eb4baec6b61feb9b",
-      "taken_at": "2026-12-31T06:32:04Z",
-      "renewed_at": "2026-12-31T06:32:04Z",
-      "expires_at": "2026-12-31T07:02:04Z"
+      "waypoint": "W3370",
+      "base_sha": "abaf4675254cccf0d961e3c2c00b4f3ebc2a91b8",
+      "taken_at": "2026-12-31T07:01:30Z",
+      "renewed_at": "2026-12-31T07:01:30Z",
+      "expires_at": "2026-12-31T07:31:30Z"
     },
     {
-      "tag": "file:pyproject.toml!w",
+      "tag": "file:tools/codon_census.py!w",
       "holder": "(unlocked)",
-      "waypoint": "W3365",
-      "base_sha": "b343160cf73319c1ae8c2084eb4baec6b61feb9b",
-      "taken_at": "2026-12-31T06:32:04Z",
-      "renewed_at": "2026-12-31T06:32:04Z",
-      "expires_at": "2026-12-31T07:02:04Z"
+      "waypoint": "W3370",
+      "base_sha": "abaf4675254cccf0d961e3c2c00b4f3ebc2a91b8",
+      "taken_at": "2026-12-31T07:01:30Z",
+      "renewed_at": "2026-12-31T07:01:30Z",
+      "expires_at": "2026-12-31T07:31:30Z"
     },
     {
-      "tag": "file:src/nemik/wake.py!w",
+      "tag": "file:tools/codon_runs.py!w",
       "holder": "(unlocked)",
-      "waypoint": "W3367",
-      "base_sha": "b343160cf73319c1ae8c2084eb4baec6b61feb9b",
-      "taken_at": "2026-12-31T06:32:05Z",
-      "renewed_at": "2026-12-31T06:32:05Z",
-      "expires_at": "2026-12-31T07:02:05Z"
+      "waypoint": "W3361",
+      "base_sha": "abaf4675254cccf0d961e3c2c00b4f3ebc2a91b8",
+      "taken_at": "2026-12-31T08:00:04Z",
+      "renewed_at": "2026-12-31T08:00:04Z",
+      "expires_at": "2026-12-31T08:30:04Z"
+    },
+    {
+      "tag": "file:tools/deploy_witness.py!w",
+      "holder": "(unlocked)",
+      "waypoint": "W3366",
+      "base_sha": "abaf4675254cccf0d961e3c2c00b4f3ebc2a91b8",
+      "taken_at": "2026-12-31T08:00:08Z",
+      "renewed_at": "2026-12-31T08:00:08Z",
+      "expires_at": "2026-12-31T08:30:08Z"
+    },
+    {
+      "tag": "file:tests/test_deploy_witness.py!w",
+      "holder": "(unlocked)",
+      "waypoint": "W3366",
+      "base_sha": "abaf4675254cccf0d961e3c2c00b4f3ebc2a91b8",
+      "taken_at": "2026-12-31T08:00:08Z",
+      "renewed_at": "2026-12-31T08:00:08Z",
+      "expires_at": "2026-12-31T08:30:08Z"
+    },
+    {
+      "tag": "file:src/nemik/witnesses.py!w",
+      "holder": "(unlocked)",
+      "waypoint": "W3368",
+      "base_sha": "abaf4675254cccf0d961e3c2c00b4f3ebc2a91b8",
+      "taken_at": "2026-12-31T08:00:09Z",
+      "renewed_at": "2026-12-31T08:00:09Z",
+      "expires_at": "2026-12-31T08:30:09Z"
     },
     {
       "tag": "file:codon-walls.json!w",
       "holder": "(unlocked)",
-      "waypoint": "W3367",
-      "base_sha": "b343160cf73319c1ae8c2084eb4baec6b61feb9b",
-      "taken_at": "2026-12-31T06:32:05Z",
-      "renewed_at": "2026-12-31T06:32:05Z",
-      "expires_at": "2026-12-31T07:02:05Z"
+      "waypoint": "W3368",
+      "base_sha": "abaf4675254cccf0d961e3c2c00b4f3ebc2a91b8",
+      "taken_at": "2026-12-31T08:00:09Z",
+      "renewed_at": "2026-12-31T08:00:09Z",
+      "expires_at": "2026-12-31T08:30:09Z"
     }
   ],
   "advice": [

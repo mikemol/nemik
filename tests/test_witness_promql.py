@@ -51,11 +51,12 @@ def _answer(
     """
     asked: list[dict[str, str]] = []
 
-    def get(_env: str, _path: str, params: dict[str, str]) -> dict[str, object] | None:
+    def get(_env: str, _path: str, params: dict[str, str]) -> str | None:
         asked.append(params)
         if result is None:
             return None
-        return {"status": "success", "data": {"result": result}}
+        answer: dict[str, object] = {"status": "success", "data": {"result": result}}
+        return json.dumps(answer)
 
     monkeypatch.setattr(witnesses, "_get", get)
     return asked
@@ -110,6 +111,57 @@ def test_wait_and_the_queue_choose_the_same_evaluator() -> None:
     )
     # a time witness names no observer fact but is Rego: it used to be sent to the PromQL probe
     assert poller(time_witness).__qualname__ == rego_poll(time_witness).__qualname__
+
+
+@pytest.mark.parametrize(
+    ("field", "value", "said"),
+    [
+        ("witness", ["up == 0"], "witness is no text"),
+        ("witness", {"query": "up == 0"}, "witness is no text"),
+        ("witness_lang", ["promql"], "witness_lang is no text"),
+        ("status", 1, "status is no text"),
+        ("blocked_on", "a:W10", "blocked_on is no list of texts"),
+        ("blocked_on", ["a:W1", 2], "blocked_on is no list of texts"),
+        ("symbol", None, "it has no symbol"),
+    ],
+)
+def test_a_card_with_a_field_of_another_kind_is_refused_and_named(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    field: str,
+    value: object,
+    said: str,
+) -> None:
+    """nemik:W3368: it is not written out as a text and judged, and the cards beside it are read."""
+    good: dict[str, object] = {
+        "symbol": "W1",
+        "status": "blocked",
+        "blocked_on": ["a:W1"],
+        "witness": "up == 0",
+    }
+    bad: dict[str, object] = {**good, "symbol": "W2", field: value}
+    payload: dict[str, object] = {"waypoints": [bad, good]}
+    queue = tmp_path / "b" / "paths-forward.json"
+    queue.parent.mkdir()
+    queue.write_text(json.dumps(payload))
+    found = [(sym, query) for _, _, sym, query, _ in open_witnesses(tmp_path)]
+    assert found == [("W1", "up == 0")]
+    assert witnesses.waiters(tmp_path, "a", "W1") == {"b": ["W1"]}
+    told = capsys.readouterr().err.splitlines()
+    assert [line.startswith("UNREADABLE b: card ") for line in told] == [True, True]
+    assert all(line.endswith(said) for line in told)
+
+
+@pytest.mark.parametrize("text", ["{", "[]", "{}", '{"waypoints": {"W1": {}}}'])
+def test_a_text_that_holds_no_queue_is_named(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], text: str
+) -> None:
+    """nemik:W3368: a queue that cannot be read is not one with no witness in it."""
+    queue = tmp_path / "b" / "paths-forward.json"
+    queue.parent.mkdir()
+    queue.write_text(text)
+    assert open_witnesses(tmp_path) == []
+    assert capsys.readouterr().err.startswith("UNREADABLE b: ")
 
 
 def test_the_queue_scan_finds_a_bare_promql_witness(tmp_path: Path) -> None:

@@ -766,8 +766,8 @@ def report(args: Options, g: Graph, fired_in: Fired) -> None:
         _report_sent(args)
         return
     if args.series_only:
-        report = report_only if args.only else report_series
-        report(args.repo or [], series_path(args), args.series_max_age)
+        emit = report_only if args.only else report_series
+        emit(args.repo or [], series_path(args), args.series_max_age)
         return
     if args.series_lines:
         report_series(
