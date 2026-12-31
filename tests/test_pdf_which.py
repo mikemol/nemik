@@ -4,12 +4,13 @@
 
 from __future__ import annotations
 
+import os
 import shutil
 from typing import TYPE_CHECKING
 
 import pytest
 
-from nemik.pdf import search_path
+from nemik.pdf import search_path, svg_to_pdf
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -29,6 +30,58 @@ def _tool(directory: Path, name: str, mode: int) -> Path:
     path.write_text("#!/bin/sh\n", encoding="utf-8")
     path.chmod(mode)
     return path
+
+
+# a stand-in that copies its drawing, the last argument, to where --output= says
+DRAWS = """#!/bin/sh
+for word in "$@"; do
+    case "$word" in --output=*) out="${word#--output=}" ;; esac
+done
+cat "$word" >"$out"
+"""
+FAILS = "#!/bin/sh\necho 'no such colour' >&2\nexit 3\n"
+
+
+def _planted(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, text: str) -> Path:
+    """Put a stand-in for rsvg-convert first on PATH, and the scratch under tmp_path.
+
+    Returns:
+        The scratch directory, empty.
+
+    """
+    _tool(tmp_path, "rsvg-convert", EXE).write_text(text, encoding="utf-8")
+    scratch = tmp_path / "scratch"
+    scratch.mkdir()
+    monkeypatch.setenv("PATH", f"{tmp_path}:{os.environ['PATH']}")
+    monkeypatch.setenv("TMPDIR", str(scratch))
+    return scratch
+
+
+def test_the_drawing_reaches_the_tool_and_nothing_is_left(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """nemik:W3386: the scratch is where nemik.spawn's is, and is gone after."""
+    scratch = _planted(tmp_path, monkeypatch, DRAWS)
+    out = tmp_path / "a name's.pdf"
+    svg_to_pdf("<svg>é</svg>", out)
+    assert out.read_text(encoding="utf-8") == "<svg>é</svg>"
+    assert list(scratch.iterdir()) == []
+
+
+@pytest.mark.parametrize("leaves", ["", 'touch "$(dirname "$4")/left"\n'])
+def test_a_tool_that_fails_is_named_with_what_it_said(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, leaves: str
+) -> None:
+    """Its status and its own words are in the error, and the scratch is gone then too.
+
+    MUTANT: a cleanup that knows the drawing alone fails on what the tool left beside it, and
+    that error stands in place of the tool's.
+    """
+    text = FAILS.replace("exit 3", f"{leaves}exit 3")
+    scratch = _planted(tmp_path, monkeypatch, text)
+    with pytest.raises(RuntimeError, match="failed with status 3: no such colour"):
+        svg_to_pdf("<svg/>", tmp_path / "x.pdf")
+    assert list(scratch.iterdir()) == []
 
 
 def test_the_first_executable_on_path_is_found(

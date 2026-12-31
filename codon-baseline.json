@@ -88,8 +88,8 @@
   "stripped": "no module named 'argparse'"
  },
  "pdf": {
-  "as_written": "no module named 'tempfile'",
-  "stripped": "no module named 'tempfile'"
+  "as_written": "no module named 'mikemol.webpage.page'",
+  "stripped": "no module named 'mikemol.webpage.page'"
  },
  "pendingdeliver": {
   "as_written": "no module named '__future__'",

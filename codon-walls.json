@@ -136,8 +136,7 @@
  },
  "pdf": {
   "mikemol.* (third-party)": "reached",
-  "playwright": "reached",
-  "tempfile": "reached"
+  "playwright": "reached"
  },
  "pendingdeliver": {
   "http.client": "reached",

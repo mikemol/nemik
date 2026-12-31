@@ -18,7 +18,6 @@ dependencies, not the pod's.
 
 import os
 import sys
-import tempfile
 from pathlib import Path
 
 from mikemol.webpage.page import PageBrokenError, load, until
@@ -33,6 +32,7 @@ from playwright.sync_api import (
 
 from nemik import pdfviews
 from nemik.flags import command_line, parse_flags
+from nemik.spawn import NO_LIMIT, capture, private_directory, temp_root
 
 
 def unbounded(page: Page) -> None:
@@ -300,27 +300,25 @@ def svg_to_pdf(svg: str, out: Path) -> None:
             "install librsvg to print the graph to a PDF"
         )
         raise RuntimeError(missing)
-    exe = lookup.executable
-    with tempfile.TemporaryDirectory() as work:
-        source = Path(work) / "graph.svg"
+    work = private_directory(temp_root())
+    source = work / "graph.svg"
+    try:
         source.write_text(svg, encoding="utf-8")
         command = [
-            exe,
+            lookup.executable,
             "--format=pdf",
             f"--background-color={BACKGROUND}",
             f"--output={out}",
             str(source),
         ]
-        errors = Path(work) / "stderr.txt"
-        # stderr goes to a file, so a failure can say why without a pipe to drain
-        redirect = [
-            (os.POSIX_SPAWN_OPEN, 2, str(errors), os.O_WRONLY | os.O_CREAT, 0o600)
-        ]
-        pid = os.posix_spawn(exe, command, os.environ, file_actions=redirect)
-        status = os.waitstatus_to_exitcode(os.waitpid(pid, 0)[1])
-        said = errors.read_text(encoding="utf-8", errors="replace").strip()
-    if status != 0:
-        failed = f"{RSVG} failed with status {status}: {said}"
+        done = capture(command, NO_LIMIT, str(work))
+    finally:
+        # what the tool left too: a directory not empty would raise in place of the tool's own error
+        for left in list(work.iterdir()):
+            left.unlink()
+        work.rmdir()
+    if done.returncode != 0:
+        failed = f"{RSVG} failed with status {done.returncode}: {done.stderr.strip()}"
         raise RuntimeError(failed)
 
 
