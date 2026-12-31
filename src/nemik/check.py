@@ -1827,40 +1827,96 @@ def survey(
         One (repo, graph, findings) row per queue.
 
     """
-    mark = [time.process_time()]
+    laps = Laps({} if phases is None else phases)
+    fleet = Fleet(root, gate if check else "", laps)
+    if check:
+        judge(root, fleet, gate, round_text)
+    yield from fleet.rows()
 
-    def lap(name: str) -> None:
+
+class Laps:
+    """The CPU seconds of each phase of a survey, added up by name (nemik:W399)."""
+
+    def __init__(self, phases: dict[str, float]) -> None:
+        """Start the clock; the seconds are written into `phases`."""
+        self.phases = phases
+        self.mark = time.process_time()
+
+    def lap(self, name: str) -> None:
+        """Give the time since the last lap to the phase `name`."""
         now = time.process_time()
-        if phases is not None:
-            phases[name] = phases.get(name, 0.0) + now - mark[0]
-        mark[0] = now
+        self.phases[name] = self.phases.get(name, 0.0) + now - self.mark
+        self.mark = now
 
-    graphs, refused, merged = _read_queues(root, gate if check else "")
-    lap("parse")
-    annotate(merged)
-    lap("annotate")
-    _mark_unresolved(root, merged)
-    if not check:
-        yield from unchecked(graphs, refused)
-        return
+
+class Fleet:
+    """Every queue under a root, read once: each repo's graph, and all of them merged.
+
+    nemik:W3381: a caller that needs one graph of the fleet takes `merged` from here. To merge the
+    repos' graphs again cost 4 to 5 CPU-seconds of nemik-check's 46 on 2026-12-31.
+    """
+
+    def __init__(self, root: Path, gate: str, laps: Laps) -> None:
+        """Read and annotate the queues; `gate` is "mark" or "" as survey takes it."""
+        self.laps = laps
+        self.graphs, self.refused, self.merged = _read_queues(root, gate)
+        self.by_repo: dict[str, list[Finding]] = {}
+        laps.lap("parse")
+        annotate(self.merged)
+        laps.lap("annotate")
+        _mark_unresolved(root, self.merged)
+
+    def rows(self) -> Iterator[tuple[str, Graph | None, list[Finding]]]:
+        """Yield each queue as survey does, with no findings for a fleet that was not judged.
+
+        Yields:
+            One (repo, graph, findings) row per queue.
+
+        """
+        for repo, g, unread in unchecked(self.graphs, self.refused):
+            yield repo, g, unread or sorted(self.by_repo.get(repo, []))
+
+    def plain(self) -> Graph:
+        """Merge the repos' own graphs, without what a survey derives, for `--dump`.
+
+        Returns:
+            A new graph.
+
+        """
+        out = bind(Graph())
+        for g in self.graphs.values():
+            if g is not None:
+                out += g
+        return self.with_reasons(out)
+
+    def with_reasons(self, graph: Graph) -> Graph:
+        """Say in `graph` why each queue that could not be read was not (nemik:W3206).
+
+        Returns:
+            The same graph.
+
+        """
+        for repo, why in self.refused.items():
+            graph.add((workstream_uri(repo), NEMIK.queueUnreadable, Literal(why)))
+        return graph
+
+
+def judge(root: Path, fleet: Fleet, gate: str, round_text: str) -> None:
+    """Find what is wrong in each queue of a fleet that was read, and keep it in `by_repo`."""
+    graphs, merged = fleet.graphs, fleet.merged
     _prove_root(root, merged, set(graphs))
-    by_repo = _shacl_by_repo(root, merged, graphs)
-    lap("shacl")
-    _fleet_checks(root, merged, by_repo, list(graphs), round_text)
+    fleet.by_repo = _shacl_by_repo(root, merged, graphs)
+    fleet.laps.lap("shacl")
+    _fleet_checks(root, merged, fleet.by_repo, list(graphs), round_text)
     if gate == "mark":
         # nemik:W616, W617: a working card that looks stalled, or whose progress is invisible. Only
         # in a graph that was marked: in any other, a card in the gate reads as stalled (W3135).
         late = stalled_rows.findings(root, merged, int(time.time()))
-        _add_rows(by_repo, "Warning", late)
+        _add_rows(fleet.by_repo, "Warning", late)
         # nemik:W3328: on the host alone too, as a pod has none of the programs' paths
         if root.resolve() == default_root().resolve():
-            add_hook_findings(root, Path.home(), by_repo)
-    lap("fleet_checks")
-    for repo, g in graphs.items():
-        if g is None:
-            yield repo, None, [("Unreadable", "--", refused[repo])]
-        else:
-            yield repo, g, sorted(by_repo[repo])
+            add_hook_findings(root, Path.home(), fleet.by_repo)
+    fleet.laps.lap("fleet_checks")
 
 
 def _declared_int(text: str, section: str, key: str, default: int) -> int:
@@ -2240,22 +2296,42 @@ def survey_lines(
     """Run the fleet survey and print-ready lines for it.
 
     Returns:
-        (lines, how many queues violate or are unreadable, the merged graph). In the graph the
-        workstream of a queue that could not be read says why (nemik:W3206).
+        (lines, how many queues violate or are unreadable, the merged graph the survey judged, with
+        what it derived). In the graph the workstream of a queue that could not be read says why
+        (nemik:W3206).
+
+    """
+    fleet = judged_fleet(root, round_text)
+    lines, failed = fleet_lines(fleet, digest=digest)
+    return lines, failed, fleet.with_reasons(fleet.merged)
+
+
+def judged_fleet(root: Path, round_text: str) -> Fleet:
+    """Read the fleet and judge it, with the cards in a commit gate marked.
+
+    Returns:
+        The fleet with its findings.
+
+    """
+    fleet = Fleet(root, "mark", Laps({}))
+    judge(root, fleet, "mark", round_text)
+    return fleet
+
+
+def fleet_lines(fleet: Fleet, *, digest: bool) -> tuple[list[str], int]:
+    """Word a judged fleet's findings, repo by repo.
+
+    Returns:
+        (lines, how many queues violate or are unreadable).
 
     """
     lines: list[str] = []
-    merged, failed = bind(Graph()), 0
-    for repo, g, findings in survey(root, round_text=round_text):
+    failed = 0
+    for repo, _, findings in fleet.rows():
         said, bad = finding_lines(repo, findings, digest=digest)
         lines.extend(said)
         failed += bad
-        if g is not None:
-            merged += g
-            continue
-        for _, _, why in findings:
-            merged.add((workstream_uri(repo), NEMIK.queueUnreadable, Literal(why)))
-    return lines, failed, merged
+    return lines, failed
 
 
 def cached_survey(
@@ -2442,9 +2518,9 @@ def answer_survey(args: Options, round_text: str) -> int:
     digest = args.digest
     lines = list(provenance(args.root))
     if args.dump:
-        found, failed, merged = survey_lines(
-            args.root, digest=digest, round_text=round_text
-        )
+        fleet = judged_fleet(args.root, round_text)
+        found, failed = fleet_lines(fleet, digest=digest)
+        merged = fleet.plain()
         merged.serialize(destination=args.dump, format="turtle")
         chains = chain_reading(merged) if args.critical_out else {}
     else:

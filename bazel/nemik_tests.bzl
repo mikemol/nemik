@@ -594,6 +594,7 @@ TESTS_PY = [
     "tests/test_sudo_shaped_witness.py",
     "tests/test_supersedes_incremental.py",
     "tests/test_supports.py",
+    "tests/test_survey_graph.py",
     "tests/test_survey_unchecked.py",
     "tests/test_svgexport.py",
     "tests/test_sweep.py",
