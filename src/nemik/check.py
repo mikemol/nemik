@@ -37,12 +37,15 @@ from nemik.adapter import (
     OSLC_CM,
     SENTENCE_FLOOR,
     bind,
+    ledger_rows,
     queue_graph,
     tick_notes,
+    tick_outcomes,
     waypoint_uri,
     workstream_uri,
 )
 from nemik.blocks import (
+    agent_blockers,
     annotate,
     dependency_cycles,
     lowered_ratchet,
@@ -50,6 +53,7 @@ from nemik.blocks import (
     over_ratchet,
     ref,
     unmanifested_by_repo,
+    workable,
 )
 from nemik.clock import utc_stamp
 from nemik.collapse import disagreements
@@ -61,6 +65,7 @@ from nemik.digest import collapse, delta
 from nemik.duepast import past_due, past_due_text
 from nemik.floorasks import floor_asks, unresolved
 from nemik.hostapply import EXPORT, HOST_REF, HostApply, is_stale, load_file
+from nemik.idle import Newest, NoTick, prompt_lag
 from nemik.idle import findings as idle_findings
 from nemik.idle import stale_findings as stale_tick_findings
 from nemik.impasse import impasses
@@ -115,6 +120,37 @@ if TYPE_CHECKING:
     from rdflib.term import Node
 
 LONG_SENTENCE = f"a sentence of {SENTENCE_FLOOR} characters or more"  # nemik:W2918
+
+
+def live_repos(root: Path) -> tuple[set[str], str]:
+    """Name the repos whose loop luthen's liveness export says is running, or why it cannot say.
+
+    Reads only an exported `liveness.json` under the root (the file wake reads first): running
+    luthen's own checker on every nemik-check is a subprocess. The answer is two parts, never a
+    maybe: the repos with verdict `ok`, and the reason the export was not read (empty when it was).
+    An empty set with an empty reason means no loop is live; an empty set WITH a reason means blind.
+
+    Args:
+        root: The directory holding the repos.
+
+    Returns:
+        (the repos with verdict `ok`, the reason the export could not be read or an empty string).
+
+    """
+    export = root / "liveness.json"
+    if not export.exists():
+        return set(), "there is no liveness.json under the root"
+    try:
+        document: object = json.loads(export.read_text(encoding="utf-8"))
+    except OSError:
+        return set(), "liveness.json cannot be read"
+    except ValueError:
+        return set(), "liveness.json is not JSON"
+    repos = table(table(document).get("repos"))
+    live = {
+        name for name, record in repos.items() if table(record).get("verdict") == "ok"
+    }
+    return live, ""
 
 
 def add_legacy_retro_infos(merged: Graph, by_repo: dict[str, list[Finding]]) -> None:
@@ -417,26 +453,67 @@ def idle_stale_minutes(text: str) -> int:
 def idle_notes(
     root: Path, merged: Graph, repos: list[str], weights_toml: str
 ) -> dict[str, str]:
-    """nemik:W1838: the idle-loop findings, with the declared numbers read here, not in idle.
+    """nemik:W1838: the idle-loop findings, with what idle judges read here, not in idle.
+
+    A ledger is read only for a repo with no ready or working card (nemik:W2522).
 
     Returns:
         nemik.idle.findings' answer for the declared run and outcomes in `weights_toml`.
 
     """
-    return idle_findings(root, merged, repos, declared_run=idle_declared(weights_toml))
+    ledgers = {
+        repo: root / repo / ".claude" / LEDGER
+        for repo in repos
+        if not workable(merged, repo)
+    }
+    outcomes = {
+        repo: tick_outcomes(path) for repo, path in ledgers.items() if path.exists()
+    }
+    waits = {repo: agent_blockers(merged, repo) for repo in outcomes}
+    lagging = prompt_lag(root, repos, time.time())
+    return idle_findings(outcomes, waits, lagging, idle_declared(weights_toml))
+
+
+def newest_tick(ledger: Path) -> Newest | NoTick:
+    """Find a ledger's newest tick line.
+
+    Args:
+        ledger: The ledger file.
+
+    Returns:
+        The line's stamp, or NoTick when the ledger has no tick line.
+
+    """
+    rows = ledger_rows(ledger)
+    ticks = [stamp for stamp, kind, _symbol, _cls in rows if kind == "tick"]
+    return Newest(max(ticks)) if ticks else NoTick(str(ledger))
 
 
 def stale_tick_notes(
     root: Path, repos: list[str], now: float, weights_toml: str
 ) -> dict[str, str]:
-    """nemik:W1838: the stale-tick findings, with the declared bound read here, not in idle.
+    """nemik:W1838: the stale-tick findings, with what idle judges read here, not in idle.
+
+    Silence is UNKNOWN, not clean (github-cb 2026-11-16): with no readable liveness export every
+    live loop is unjudged, so that is its own finding, not an empty answer.
 
     Returns:
-        nemik.idle.stale_findings' answer for the bound in `weights_toml`.
+        nemik.idle.stale_findings' answer for the bound in `weights_toml`; when the export cannot
+        be read, one text saying tick staleness was not judged, on the host workstream (the
+        root's own name) when it has a queue, else on the first repo.
 
     """
-    minutes = idle_stale_minutes(weights_toml)
-    return stale_tick_findings(root, repos, now, stale_minutes=minutes)
+    live, blind = live_repos(root)
+    if blind:
+        host = root.resolve().name
+        where = host if host in repos else (min(repos) if repos else "")
+        unjudged = f"liveness export absent: tick staleness not judged ({blind})"
+        return {where: unjudged} if where else {}
+    ledgers = {repo: root / repo / ".claude" / LEDGER for repo in repos if repo in live}
+    newest = {
+        repo: newest_tick(path) for repo, path in ledgers.items() if path.exists()
+    }
+    return stale_tick_findings(newest, now, idle_stale_minutes(weights_toml))
 
 
 def sustain_violators(root: Path) -> list[str]:

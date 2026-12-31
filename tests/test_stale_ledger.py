@@ -16,7 +16,7 @@ from importlib.resources import files
 from typing import TYPE_CHECKING
 
 from nemik.check import idle_stale_minutes as declared_stale_minutes
-from nemik.idle import live_repos, stale_findings
+from nemik.check import live_repos, stale_tick_notes
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -51,15 +51,13 @@ def _fleet(
 
 
 def _said(root: Path, repos: list[str]) -> dict[str, str]:
-    """Run the check with the packaged weights, which the caller reads (nemik:W1836).
+    """Run the check with the packaged weights (nemik:W1836).
 
     Returns:
-        stale_findings' answer.
+        The findings by repo, as nemik-check takes them.
 
     """
-    return stale_findings(
-        root, repos, NOW, stale_minutes=declared_stale_minutes(PACKAGED)
-    )
+    return stale_tick_notes(root, repos, NOW, PACKAGED)
 
 
 def test_the_declared_bound_comes_from_rank_weights() -> None:

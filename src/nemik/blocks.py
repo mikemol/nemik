@@ -56,6 +56,50 @@ def _repo(node: Node) -> str:
     return str(node).removeprefix(BASE).partition("/")[0]
 
 
+def workable(merged: Graph, repo: str) -> int:
+    """Count a repo's ready and working cards.
+
+    Args:
+        merged: The merged queue graph.
+        repo: The repo.
+
+    Returns:
+        How many of its cards are ready or working.
+
+    """
+    return sum(
+        _repo(node) == repo
+        for state in (NEMIK.Ready, NEMIK.Working)
+        for node in merged.subjects(OSLC_CM.state, state)
+    )
+
+
+def agent_blockers(merged: Graph, repo: str) -> list[str]:
+    """Name what a repo's agent-blocked cards wait on (nemik:W577, github-8f 2026-10-27).
+
+    amr-skills disarmed its loop on the idle warning while both its open cards waited on agents;
+    the loop prompt disarms only when nothing is blocked on an agent, and nudges otherwise.
+
+    Args:
+        merged: The merged queue graph.
+        repo: The repo.
+
+    Returns:
+        The distinct things its blocked cards of kind agent wait on, sorted; empty when none is
+        blocked on an agent.
+
+    """
+    return sorted(
+        {
+            str(who)
+            for node in merged.subjects(OSLC_CM.state, NEMIK.Blocked)
+            if _repo(node) == repo
+            and str(merged.value(node, NEMIK.blockedKind)) == "agent"
+            for who in merged.objects(node, NEMIK.blockedOn)
+        }
+    )
+
+
 def claims_of(g: Graph, node: Node, blocker: str) -> set[Node]:
     """Find the blocker repo's cards that claim a wait.
 

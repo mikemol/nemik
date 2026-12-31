@@ -12,25 +12,40 @@ nemik:W676 adds the other way a loop drifts: a session that has not acknowledged
 canonical loop prompt. mtools keeps each repo's last acknowledged reading beside its git directory
 (`.git/mtools/loop-prompt.seen`, written by --prompt-ack) and the prompt lives at
 `~/github/.claude/loop-prompt.md`; a repo whose reading differs from the prompt is behind.
+
+nemik:W2522: plain facts in, texts out. What the graph, the ledgers and the liveness export say is
+read by the caller (check.idle_notes, check.stale_tick_notes), so this module takes no graph, no
+adapter and no JSON.
 """
 
-from __future__ import annotations
-
-import json
-import time
 from pathlib import Path
 
-from nemik._typing import TYPE_CHECKING
-from nemik.adapter import BASE, NEMIK, OSLC_CM, ledger_rows, tick_outcomes
-from nemik.tomlview import table
-
-if TYPE_CHECKING:
-    from rdflib import Graph
+from nemik.clock import iso_of
 
 STAMP_CHARS = 19  # YYYY-MM-DDTHH:MM:SS
 PROMPT = Path(".claude") / "loop-prompt.md"
 SEEN = Path(".git") / "mtools" / "loop-prompt.seen"
 SECONDS_PER_HOUR = 3600
+
+
+class Newest:
+    """The newest tick line of a ledger."""
+
+    stamp: str
+
+    def __init__(self, stamp: str) -> None:
+        """Hold the line's stamp."""
+        self.stamp = stamp
+
+
+class NoTick:
+    """A ledger that has no tick line at all."""
+
+    ledger: str
+
+    def __init__(self, ledger: str) -> None:
+        """Hold the ledger's path."""
+        self.ledger = ledger
 
 
 def idle_run(outcomes: list[str], idle: list[str]) -> int:
@@ -50,28 +65,6 @@ def idle_run(outcomes: list[str], idle: list[str]) -> int:
             break
         run += 1
     return run
-
-
-def workable(merged: Graph, repo: str) -> int:
-    """Count a repo's ready and working cards.
-
-    Args:
-        merged: The merged queue graph.
-        repo: The repo.
-
-    Returns:
-        How many of its cards are ready or working.
-
-    """
-    prefix = f"{BASE}{repo}/"
-    count = 0
-    for state in (NEMIK.Ready, NEMIK.Working):
-        count += sum(
-            1
-            for node in merged.subjects(OSLC_CM.state, state)
-            if str(node).startswith(prefix)
-        )
-    return count
 
 
 def prompt_lag(root: Path, repos: list[str], now: float) -> dict[str, str]:
@@ -107,107 +100,48 @@ def prompt_lag(root: Path, repos: list[str], now: float) -> dict[str, str]:
     return found
 
 
-def agent_blockers(merged: Graph, repo: str) -> list[str]:
-    """Name what a repo's agent-blocked cards wait on (nemik:W577, github-8f 2026-10-27).
-
-    amr-skills disarmed its loop on the idle warning while both its open cards waited on agents;
-    the loop prompt disarms only when nothing is blocked on an agent, and nudges otherwise.
+def tick_since(newest: Newest | NoTick, cutoff: str) -> tuple[bool, str]:
+    """Judge one ledger's newest tick line against the oldest stamp that is still recent.
 
     Args:
-        merged: The merged queue graph.
-        repo: The repo.
+        newest: The newest tick line, or that there is none.
+        cutoff: The stamp a recent tick is not older than.
 
     Returns:
-        The distinct things its blocked cards of kind agent wait on, sorted; empty when none is
-        blocked on an agent.
+        Whether it is stale, and since when, in words.
 
     """
-    prefix = f"{BASE}{repo}/"
-    return sorted(
-        {
-            str(who)
-            for node in merged.subjects(OSLC_CM.state, NEMIK.Blocked)
-            if str(node).startswith(prefix)
-            and str(merged.value(node, NEMIK.blockedKind)) == "agent"
-            for who in merged.objects(node, NEMIK.blockedOn)
-        }
-    )
-
-
-def live_repos(root: Path) -> tuple[set[str], str]:
-    """Name the repos whose loop luthen's liveness export says is running, or why it cannot say.
-
-    Reads only an exported `liveness.json` under the root (the file wake reads first): running
-    luthen's own checker on every nemik-check is a subprocess. The answer is two parts, never a
-    maybe: the repos with verdict `ok`, and the reason the export was not read (empty when it was).
-    An empty set with an empty reason means no loop is live; an empty set WITH a reason means blind.
-
-    Args:
-        root: The directory holding the repos.
-
-    Returns:
-        (the repos with verdict `ok`, the reason the export could not be read or an empty string).
-
-    """
-    export = root / "liveness.json"
-    if not export.exists():
-        return set(), "there is no liveness.json under the root"
-    try:
-        document: object = json.loads(export.read_text(encoding="utf-8"))
-    except OSError:
-        return set(), "liveness.json cannot be read"
-    except ValueError:
-        return set(), "liveness.json is not JSON"
-    repos = table(table(document).get("repos"))
-    live = {
-        name for name, record in repos.items() if table(record).get("verdict") == "ok"
-    }
-    return live, ""
+    if isinstance(newest, Newest):
+        return newest.stamp[:STAMP_CHARS] < cutoff, f"since {newest.stamp}"
+    return True, "at all"
 
 
 def stale_findings(
-    root: Path, repos: list[str], now: float, stale_minutes: int
+    newest: dict[str, Newest | NoTick], now: float, minutes: int
 ) -> dict[str, str]:
     """Name each repo whose loop is live but whose ledger has no recent tick line (nemik:W1094).
 
     A session can work, commit and land with no tick open, and then none of the practice that hangs
     on a tick runs: no precommit, no G1, no landed-needs-witness check. The signal is a live loop
     (luthen's export) with a stale newest tick, not a stale tick alone: most repos are dormant on
-    purpose. Silence is UNKNOWN, not clean (github-cb 2026-11-16): with no readable export every
-    live loop is unjudged, so that is its own finding, not an empty answer.
+    purpose.
 
     Args:
-        root: The directory holding the repos.
-        repos: The repos with a queue.
+        newest: The newest tick line, or that there is none, of each repo whose loop is live and
+            that has a ledger.
         now: The instant the age is read at, in seconds since the epoch.
-        stale_minutes: The declared bound, read by the caller (check.idle_stale_minutes,
-            nemik:W1838).
+        minutes: The declared bound (check.idle_stale_minutes, nemik:W1838).
 
     Returns:
-        The warning text per live repo whose newest tick line is older than the declared bound; when
-        the export cannot be read, one text saying tick staleness was not judged, on the host
-        workstream (the root's own name) when it has a queue, else on the first repo.
+        The warning text per repo whose newest tick line is older than the declared bound, or that
+        has none.
 
     """
-    live, blind = live_repos(root)
-    if blind:
-        host = root.resolve().name
-        where = host if host in repos else (min(repos) if repos else "")
-        unjudged = f"liveness export absent: tick staleness not judged ({blind})"
-        return {where: unjudged} if where else {}
-    minutes = stale_minutes
-    cutoff = time.strftime("%Y-%m-%dT%H:%M:%S", time.gmtime(now - minutes * 60))
+    cutoff = iso_of(int(now) - minutes * 60)[:STAMP_CHARS]
     found: dict[str, str] = {}
-    for repo in repos:
-        path = root / repo / ".claude" / "paths-forward.ledger"
-        if repo not in live or not path.exists():
-            continue
-        ticks = [
-            stamp for stamp, kind, _symbol, _cls in ledger_rows(path) if kind == "tick"
-        ]
-        newest = max(ticks) if ticks else ""
-        if newest[:STAMP_CHARS] < cutoff:
-            since = f"since {newest}" if newest else "at all"
+    for repo, last in newest.items():
+        stale, since = tick_since(last, cutoff)
+        if stale:
             found[repo] = (
                 f"its loop is live but its ledger has no tick line {since} (bound {minutes} "
                 "minutes): work with no tick open runs no G0, no G1 and no landed-needs-witness "
@@ -217,19 +151,19 @@ def stale_findings(
 
 
 def findings(
-    root: Path,
-    merged: Graph,
-    repos: list[str],
+    outcomes: dict[str, list[str]],
+    waits: dict[str, list[str]],
+    lagging: dict[str, str],
     declared_run: tuple[int, list[str]],
 ) -> dict[str, str]:
     """Name each repo that ticks idle for the declared run, or is behind on the loop prompt.
 
     Args:
-        root: The directory holding the repos.
-        merged: The merged queue graph.
-        repos: The repos with a queue.
-        declared_run: The declared run length and idle outcomes, read by the caller
-            (check.idle_declared, nemik:W1838).
+        outcomes: The tick outcomes, oldest first, of each repo that has a ledger and no ready or
+            working card.
+        waits: What the agent-blocked cards of such a repo wait on; a repo with none is absent.
+        lagging: `prompt_lag`'s text by repo.
+        declared_run: The declared run length and idle outcomes (check.idle_declared, nemik:W1838).
 
     Returns:
         The warning text per repo: idle while it has no workable card (nemik:W577), and behind on
@@ -238,23 +172,20 @@ def findings(
     """
     limit, idle = declared_run
     found: dict[str, str] = {}
-    for repo in repos:
-        path = root / repo / ".claude" / "paths-forward.ledger"
-        if not path.exists() or workable(merged, repo):
-            continue
-        run = idle_run(tick_outcomes(path), idle)
+    for repo, said in outcomes.items():
+        run = idle_run(said, idle)
         if run >= limit:
-            waits = agent_blockers(merged, repo)
+            named = waits.get(repo, [])
             remedy = (
                 "every open card waits on an agent, so do not disarm: nudge on backoff "
-                + ", ".join(waits)
-                if waits
+                + ", ".join(named)
+                if named
                 else "disarm the loop, or block a card on what it waits for"
             )
             found[repo] = (
                 f"its last {run} ticks advanced nothing and no card is ready or working "
                 f"(declared run {limit}): {remedy}"
             )
-    for repo, said in prompt_lag(root, repos, time.time()).items():
-        found[repo] = f"{found[repo]}; and it {said}" if repo in found else said
+    for repo, text in lagging.items():
+        found[repo] = f"{found[repo]}; and it {text}" if repo in found else text
     return found

@@ -98,11 +98,6 @@
   "mikemol.* (third-party)": "reached",
   "urllib.parse": "reached"
  },
- "idle": {
-  "hashlib": "reached",
-  "mikemol.* (third-party)": "reached",
-  "rdflib": "reached"
- },
  "importer": {
   "hashlib": "reached",
   "mikemol.* (third-party)": "reached",

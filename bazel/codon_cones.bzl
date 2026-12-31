@@ -238,6 +238,11 @@ CODON_CONES = {
         "src/nemik/__init__.py",
         "src/nemik/icswrite.py",
     ],
+    "idle": [
+        "src/nemik/__init__.py",
+        "src/nemik/clock.py",
+        "src/nemik/idle.py",
+    ],
     "impasse": [
         "src/nemik/__init__.py",
         "src/nemik/impasse.py",
