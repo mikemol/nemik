@@ -65,8 +65,7 @@
   "rdflib": "reached"
  },
  "endpoint": {
-  "http.client": "reached",
-  "mikemol.* (third-party)": "reached"
+  "http.client": "reached"
  },
  "forecast": {
   "argparse": "reached",
@@ -93,8 +92,7 @@
   "typing.TypedDict": "reached"
  },
  "hostroot_cli": {
-  "http.client": "reached",
-  "mikemol.* (third-party)": "reached"
+  "http.client": "reached"
  },
  "importer": {
   "xml.parsers": "reached"

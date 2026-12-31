@@ -19,10 +19,9 @@ import json
 import os
 import sys
 
-from mikemol.procrun.proc import Completed, TimeoutExpired, capture
-
 from nemik._typing import TYPE_CHECKING
 from nemik.queuefiles import default_root
+from nemik.spawn import TIMED_OUT, Completed, capture, temp_root
 from nemik.weburl import base_of, query_of
 
 if TYPE_CHECKING:
@@ -44,18 +43,15 @@ PORT_NAMES = {
 def _luthen(checkout: Path, module_argv: list[str], timeout: int) -> Completed:
     """Run `python -m <module> ...` inside luthen's checkout, the one place this module spawns.
 
+    coreutils' env sets the directory and the variable for the program alone, since nemik.spawn
+    takes neither. An OSError says that no directory for scratch files is named.
+
     Returns:
-        The completed process.
+        The completed process; its status is TIMED_OUT when it outlasted `timeout`.
 
     """
-    environ = dict(os.environ)
-    environ["PYTHONPATH"] = str(checkout)
-    return capture(
-        [sys.executable, "-m", *module_argv],
-        cwd=checkout,
-        env=environ,
-        timeout=timeout,
-    )
+    here = ["env", f"--chdir={checkout}", f"PYTHONPATH={checkout}"]
+    return capture([*here, sys.executable, "-m", *module_argv], timeout, temp_root())
 
 
 def declared_base(name: str, root: Path) -> str | None:
@@ -75,7 +71,7 @@ def declared_base(name: str, root: Path) -> str | None:
             QUERY_TIMEOUT_SECONDS,
         )
         answer: object = json.loads(done.stdout)
-    except (OSError, ValueError, TimeoutExpired):
+    except (OSError, ValueError):
         return None
     if done.returncode != 0 or not isinstance(answer, dict):
         return None
@@ -106,15 +102,14 @@ def vlogs_lines(query: str, root: Path, limit: int = VLOGS_LIMIT) -> list[str]:
     if not (checkout / "checks" / "vlogs_query.py").is_file():
         message = f"no {LUTHEN} checkout with checks/vlogs_query.py under {root}"
         raise OSError(message)
-    try:
-        done = _luthen(
-            checkout,
-            ["checks.vlogs_query", "--limit", str(limit), query],
-            VLOGS_TIMEOUT_SECONDS,
-        )
-    except TimeoutExpired as error:
+    done = _luthen(
+        checkout,
+        ["checks.vlogs_query", "--limit", str(limit), query],
+        VLOGS_TIMEOUT_SECONDS,
+    )
+    if done.returncode == TIMED_OUT:
         message = f"vlogs_query outlasted {VLOGS_TIMEOUT_SECONDS} s"
-        raise OSError(message) from error
+        raise OSError(message)
     if done.returncode != 0:
         message = f"vlogs_query exited {done.returncode}"
         raise OSError(message)
