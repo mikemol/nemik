@@ -165,6 +165,30 @@ def regressions(now: Census, base: Census) -> list[str]:
     ]
 
 
+def stale(now: Census, base: Census) -> list[str]:
+    """Name every recorded error that Codon does not say any more (nemik:W3370).
+
+    `regressions` asks only whether a module failed before, so a baseline whose text is out of
+    date passes it: nemik.wake lost its keyword-only marker and was still recorded as failing on it.
+
+    Args:
+        now: The current census.
+        base: The recorded baseline, of modules that `now` measured or not.
+
+    Returns:
+        One line per module and mode that is recorded with another error than it has now, or with
+        an error when it compiles.
+
+    """
+    return [
+        f"{name} ({mode}): recorded {error[:100]!r}, now {now[name].get(mode, '')[:100]!r}"
+        for name, modes in base.items()
+        if name in now
+        for mode, error in modes.items()
+        if error and error != now[name].get(mode, "")
+    ]
+
+
 def only_failing(counted: Census) -> Census:
     """Keep what the baseline records: the modes that fail, and only the modules that have one.
 

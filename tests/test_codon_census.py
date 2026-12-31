@@ -33,6 +33,7 @@ from codon_census import (
     only_failing,
     regressions,
     stage,
+    stale,
 )
 from core_smoke import lines
 
@@ -103,12 +104,17 @@ PARTS = 8
 def test_no_module_of_a_part_is_further_from_codon_than_the_baseline(
     part: int, tmp_path: Path
 ) -> None:
-    """A module that compiled stops compiling, or a new one fails to, and the gate refuses."""
+    """A module that compiled stops compiling, or a new one fails to, and the gate refuses.
+
+    nemik:W3370: so does a module that the baseline records with an error Codon no longer gives.
+    """
     names = modules(ROOT / "src")[part::PARTS]
     now = census(ROOT / "src", tmp_path, _build, names)
     base = _baseline()
     worse = regressions(now, {n: base[n] for n in names if n in base}) if base else []
     assert worse == [], "\n".join(worse)
+    old = stale(now, base)
+    assert old == [], "\n".join(["codon-baseline.json is out of date:", *old])
 
 
 def test_the_parts_together_measure_every_module() -> None:
@@ -150,6 +156,27 @@ def test_a_module_that_stops_compiling_or_starts_failing_is_a_regression() -> No
         "a (as_written): no module named 'x'",
         "c (stripped): q",
     ]
+
+
+def test_an_error_that_codon_no_longer_gives_is_stale() -> None:
+    """nemik:W3370: recorded with another error, or as failing when it compiles."""
+    base: Census = {
+        "same": {"as_written": "x", "stripped": "y"},
+        "moved": {"as_written": "x", "stripped": "a ',' too many"},
+        "mended": {"as_written": "x"},
+        "of_another_part": {"as_written": "z"},
+    }
+    now: Census = {
+        "same": {"as_written": "x", "stripped": "y"},
+        "moved": {"as_written": "x", "stripped": "no TypedDict"},
+        "mended": {"as_written": "", "stripped": ""},
+        "worse": {"as_written": "new", "stripped": ""},
+    }
+    assert stale(now, base) == [
+        "moved (stripped): recorded \"a ',' too many\", now 'no TypedDict'",
+        "mended (as_written): recorded 'x', now ''",
+    ]
+    assert stale(now, only_failing(now)) == []
 
 
 def test_only_the_failing_modes_of_failing_modules_are_recorded() -> None:
