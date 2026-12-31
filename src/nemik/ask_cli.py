@@ -14,8 +14,8 @@ nemik:W943: after filing, the same ask is printed as an ActivityStreams Offer ad
 owner (nemik.ask.offer), so a peer outside summit's tooling can read it. Nothing else is written:
 summit's inbox takes bib letters only.
 
-nemik:W2164 (codon paydown): the command line is read by hand and the tools' location is an Env, as
-nemik.work does (W2125, W2126): argparse and the CPython-only shim's tempfile were the two walls
+nemik:W2164 (codon paydown): the command line is read by nemik.flags and the tools' location is an
+Env, as nemik.work does (W2125, W2126): argparse and the CPython-only shim's tempfile were the walls
 this module reached. The CPython entry that fills the Env is nemik.shims.ask_cli.
 """
 
@@ -23,8 +23,10 @@ import sys
 from pathlib import Path
 
 from nemik.ask import blocked_on, braces_balanced, entry, offer, slug_ok, title
+from nemik.flags import read, usage_error
 from nemik.work import Env, run_writer
 
+PROGRAM = "nemik-ask"
 DEFAULT_FLOOR = Path.home() / "github" / "summit" / "floor" / "inbox"
 USAGE = (
     "usage: nemik-ask [-h] --filer FILER --to TO --slug SLUG --claim CLAIM "
@@ -43,9 +45,7 @@ VALUE_OPTIONS = (
     "--state",
     "--floor",
 )
-LONG_OPTIONS = (*VALUE_OPTIONS, "--apply", "--help")
 REQUIRED = ("--filer", "--to", "--slug", "--claim")
-USAGE_ERROR = 2
 
 
 class Options:
@@ -78,87 +78,13 @@ class Options:
         self.apply = False
 
 
-def _usage_error(message: str) -> int:
-    # print the usage and the complaint on standard error, give the exit status of a usage error
-    sys.stderr.write(f"{USAGE}\nnemik-ask: error: {message}\n")
-    return USAGE_ERROR
-
-
-def _resolve(name: str) -> str:
-    # a long option, or the one long option that `name` is a prefix of; "" for none or several
-    if name in LONG_OPTIONS:
-        return name
-    found = [n for n in LONG_OPTIONS if n.startswith(name)]
-    return found[0] if len(found) == 1 else ""
-
-
-def _set(out: Options, option: str, value: str) -> None:
-    # store one option's value on `out`
-    if option == "--filer":
-        out.filer = value
-    elif option == "--to":
-        out.to = value
-    elif option == "--slug":
-        out.slug = value
-    elif option == "--claim":
-        out.claim = value
-    elif option == "--owner-card":
-        out.owner_card = value
-    elif option == "--title":
-        out.card_title = value
-    elif option == "--next":
-        out.next_step = value
-    elif option == "--caused-by":
-        out.caused_by = value
-    elif option == "--state":
-        out.state = Path(value)
-    else:
-        out.floor = Path(value)
-
-
-def _apply(out: Options, arg: str, argv: list[str], at: int, seen: list[str]) -> int:
-    """Apply one option argument to `out`; `at` is the index after it in `argv`.
-
-    Returns:
-        The index of the next argument to read.
-
-    Raises:
-        SystemExit: 0 after the usage for -h, 2 for an unknown, ambiguous or malformed option.
-
-    """
-    name, has_value, value = arg.partition("=")
-    long_name = _resolve(name) if arg.startswith("--") else ""
-    resolved = "--help" if arg == "-h" else long_name
-    if not resolved:
-        raise SystemExit(_usage_error(f"unrecognized arguments: {arg}"))
-    if resolved == "--help":
-        sys.stdout.write(f"{USAGE}\n")
-        raise SystemExit(0)
-    if resolved == "--apply":
-        if has_value:
-            raise SystemExit(
-                _usage_error(f"argument --apply: ignored explicit argument {value!r}")
-            )
-        out.apply = True
-        return at
-    seen.append(resolved)
-    if has_value:
-        _set(out, resolved, value)
-        return at
-    if at < len(argv) and (not argv[at].startswith("-") or argv[at] == "-"):
-        _set(out, resolved, argv[at])
-        return at + 1
-    raise SystemExit(_usage_error(f"argument {resolved}: expected one argument"))
-
-
 def parse(argv: list[str]) -> Options:
-    """Read the command line of nemik-ask without argparse (nemik:W2164).
+    """Read the command line of nemik-ask as argparse did, by nemik.flags (nemik:W2164, W2528).
 
     The four required options (--filer, --to, --slug, --claim), --owner-card, --title, --next,
-    --caused-by (nemik:W2527), --state, --floor, --apply and -h, as argparse took them: a long
-    option may be given as a unique prefix or as
-    --name=value. A bare -- is refused with whatever follows it: there is no positional for it to
-    release (argparse of Python 3.14 reports it as unrecognized).
+    --caused-by (nemik:W2527), --state, --floor, --apply and -h. A bare -- is refused with whatever
+    follows it: there is no positional for it to release (argparse of Python 3.14 reports it as
+    unrecognized).
 
     Args:
         argv: The arguments after the program name.
@@ -171,28 +97,26 @@ def parse(argv: list[str]) -> Options:
             option.
 
     """
-    out = Options()
-    seen: list[str] = []
-    extra: list[str] = []
-    at = 0
-    while at < len(argv):
-        arg = argv[at]
-        at += 1
-        if arg == "--":
-            extra.append(arg)
-            extra.extend(argv[at:])
-            break
-        if not arg.startswith("-") or arg == "-":
-            extra.append(arg)
-        else:
-            at = _apply(out, arg, argv, at, seen)
-    missing = [name for name in REQUIRED if name not in seen]
+    flags = read(argv, list(VALUE_OPTIONS), ["--apply"], USAGE, PROGRAM)
+    missing = [name for name in REQUIRED if name not in flags.values]
     if missing:
-        raise SystemExit(
-            _usage_error(f"the following arguments are required: {', '.join(missing)}")
-        )
-    if extra:
-        raise SystemExit(_usage_error(f"unrecognized arguments: {' '.join(extra)}"))
+        wrong = f"the following arguments are required: {', '.join(missing)}"
+        raise SystemExit(usage_error(USAGE, PROGRAM, wrong))
+    if flags.rest:
+        wrong = f"unrecognized arguments: {' '.join(flags.rest)}"
+        raise SystemExit(usage_error(USAGE, PROGRAM, wrong))
+    out = Options()
+    out.filer = flags.first("--filer", "")
+    out.to = flags.first("--to", "")
+    out.slug = flags.first("--slug", "")
+    out.claim = flags.first("--claim", "")
+    out.owner_card = flags.first("--owner-card", "")
+    out.card_title = flags.first("--title", "")
+    out.next_step = flags.first("--next", "")
+    out.caused_by = flags.first("--caused-by", "")
+    out.state = Path(flags.first("--state", str(out.state)))
+    out.floor = Path(flags.first("--floor", str(out.floor)))
+    out.apply = flags.has("--apply")
     return out
 
 

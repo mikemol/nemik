@@ -45,6 +45,7 @@ NEMIK_PY = [
     "src/nemik/core/chains.py",
     "src/nemik/core/text.py",
     "src/nemik/core/treemap.py",
+    "src/nemik/costseries.py",
     "src/nemik/courier.py",
     "src/nemik/critical.py",
     "src/nemik/delivery.py",

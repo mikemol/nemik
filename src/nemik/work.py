@@ -9,10 +9,10 @@ This marks W<n> working, clears its landed blockers, and demotes no other card, 
 writer, mikemol-paths-forward. It never edits the queue file itself.
 """
 
-import sys
 from pathlib import Path
 
 from nemik._typing import TYPE_CHECKING
+from nemik.flags import PREFIX, read, usage_error
 from nemik.say import say, warn
 from nemik.spawn import FAILED, NO_LIMIT, Completed, capture, temp_root
 from nemik.tracker import DICT, LIST, NULL, STR, parse_tree
@@ -301,8 +301,7 @@ def plan(current: list[str], symbol: str) -> list[tuple[str, str]]:
 
 
 USAGE = "usage: nemik-work [-h] [--state STATE] [--dry-run] [--force] symbol"
-LONG_OPTIONS = ("--state", "--dry-run", "--force", "--help")
-USAGE_ERROR = 2
+PROGRAM = "nemik-work"
 
 
 class Options:
@@ -321,63 +320,11 @@ class Options:
         self.force = False
 
 
-def _usage_error(message: str) -> int:
-    # print the usage and the complaint on standard error, give the exit status of a usage error
-    sys.stderr.write(f"{USAGE}\nnemik-work: error: {message}\n")
-    return USAGE_ERROR
-
-
-def _resolve(name: str) -> str:
-    # a long option, or the one long option that `name` is a prefix of; "" for none or several
-    if name in LONG_OPTIONS:
-        return name
-    found = [n for n in LONG_OPTIONS if n.startswith(name)]
-    return found[0] if len(found) == 1 else ""
-
-
-def _apply(out: Options, arg: str, argv: list[str], at: int) -> int:
-    """Apply one option argument to `out`; `at` is the index after it in `argv`.
-
-    Returns:
-        The index of the next argument to read.
-
-    Raises:
-        SystemExit: 0 after the usage for -h, 2 for an unknown, ambiguous or malformed option.
-
-    """
-    name, has_value, value = arg.partition("=")
-    long_name = _resolve(name) if arg.startswith("--") else ""
-    resolved = "--help" if arg == "-h" else long_name
-    if not resolved:
-        raise SystemExit(_usage_error(f"unrecognized arguments: {arg}"))
-    if resolved == "--help":
-        sys.stdout.write(f"{USAGE}\n")
-        raise SystemExit(0)
-    if resolved == "--state":
-        if has_value:
-            out.state = Path(value)
-            return at
-        if at < len(argv) and (not argv[at].startswith("-") or argv[at] == "-"):
-            out.state = Path(argv[at])
-            return at + 1
-        raise SystemExit(_usage_error("argument --state: expected one argument"))
-    if has_value:
-        raise SystemExit(
-            _usage_error(f"argument {resolved}: ignored explicit argument {value!r}")
-        )
-    if resolved == "--dry-run":
-        out.dry_run = True
-    else:
-        out.force = True
-    return at
-
-
 def parse(argv: list[str]) -> Options:
-    """Read the command line of nemik-work without argparse (nemik:W2126).
+    """Read the command line of nemik-work as argparse did, by nemik.flags (nemik:W2126, W2528).
 
-    One positional (the waypoint) and --state PATH, --dry-run, --force and -h, as argparse took
-    them: a long option may be given as a unique prefix or as --name=value, and a bare -- ends
-    the options.
+    One positional (the waypoint) and --state PATH, --dry-run, --force and -h. What follows a bare
+    -- is positional.
 
     Args:
         argv: The arguments after the program name.
@@ -389,26 +336,21 @@ def parse(argv: list[str]) -> Options:
         SystemExit: 0 after the usage for -h, 2 for a missing or extra argument or a bad option.
 
     """
-    out = Options()
-    positional: list[str] = []
-    at = 0
-    while at < len(argv):
-        arg = argv[at]
-        at += 1
-        if arg == "--":
-            positional.extend(argv[at:])
-            break
-        if not arg.startswith("-") or arg == "-":
-            positional.append(arg)
-        else:
-            at = _apply(out, arg, argv, at)
+    flags = read(argv, ["--state"], ["--dry-run", "--force"], USAGE, PROGRAM)
+    words = flags.rest
+    end = words.index(PREFIX) if PREFIX in words else len(words)
+    positional = [*words[:end], *words[end + 1 :]]
     if not positional:
-        raise SystemExit(_usage_error("the following arguments are required: symbol"))
+        missing = "the following arguments are required: symbol"
+        raise SystemExit(usage_error(USAGE, PROGRAM, missing))
     if len(positional) > 1:
-        raise SystemExit(
-            _usage_error(f"unrecognized arguments: {' '.join(positional[1:])}")
-        )
+        extra = f"unrecognized arguments: {' '.join(positional[1:])}"
+        raise SystemExit(usage_error(USAGE, PROGRAM, extra))
+    out = Options()
     out.symbol = positional[0]
+    out.state = Path(flags.first("--state", str(out.state)))
+    out.dry_run = flags.has("--dry-run")
+    out.force = flags.has("--force")
     return out
 
 

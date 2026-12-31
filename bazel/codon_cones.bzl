@@ -27,6 +27,7 @@ CODON_CONES = {
         "src/nemik/_typing.py",
         "src/nemik/ask.py",
         "src/nemik/ask_cli.py",
+        "src/nemik/flags.py",
         "src/nemik/say.py",
         "src/nemik/shellquote.py",
         "src/nemik/spawn.py",
@@ -114,6 +115,14 @@ CODON_CONES = {
     "core.treemap": [
         "src/nemik/__init__.py",
         "src/nemik/core/treemap.py",
+    ],
+    "costseries": [
+        "src/nemik/__init__.py",
+        "src/nemik/commitmentpace.py",
+        "src/nemik/costseries.py",
+        "src/nemik/landcost.py",
+        "src/nemik/ratchetpace.py",
+        "src/nemik/tracker.py",
     ],
     "courier": [
         "src/nemik/__init__.py",
@@ -631,6 +640,7 @@ CODON_CONES = {
     "work": [
         "src/nemik/__init__.py",
         "src/nemik/_typing.py",
+        "src/nemik/flags.py",
         "src/nemik/say.py",
         "src/nemik/shellquote.py",
         "src/nemik/spawn.py",

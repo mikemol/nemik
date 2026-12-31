@@ -13,6 +13,11 @@ ends option parsing there), and an abbreviation (`--rep` for `--repo`) is refuse
 accepts it, so a caller that took abbreviations must spell the flag out. It is a plain
 class and plain loops, which the pinned Codon compiles (probed 2026-11-25, `sys.argv` through the
 reader). Typed conversion (a Path, an int) stays with the caller, one `Flags.first` away.
+
+THERE ARE TWO READERS HERE, and they differ on an abbreviation. `parse_flags`, described above,
+refuses it. `read` takes it, for nemik-work and nemik-ask alone: each has a test that holds it to
+the argparse parser it once had, line by line, so whoever calls them sees no difference, and it
+ends the program where argparse would (nemik:W2528). A new command takes `parse_flags`.
 """
 
 import sys
@@ -165,3 +170,117 @@ def parse_flags(argv: list[str], valued: list[str], switches: list[str]) -> Flag
             rest.append(argv[i])
         i += 1
     return Flags(values, given, rest, errors)
+
+
+# nemik:W2528: what follows reads a command line as argparse does, abbreviations and all, for the
+# commands whose callers had them from argparse (nemik-work, nemik-ask)
+HELP = "--help"
+USAGE_ERROR = 2
+
+
+def usage_error(usage: str, program: str, message: str) -> int:
+    """Print the usage and what is wrong on standard error.
+
+    Returns:
+        The exit status of a command line that cannot be read, for the caller to exit with.
+
+    """
+    sys.stderr.write(f"{usage}\n{program}: error: {message}\n")
+    return USAGE_ERROR
+
+
+def _in_full(arg: str, names: list[str]) -> str:
+    """Find the flag an option argument means, its value left off.
+
+    Returns:
+        The one of `names` that it is, or is the start of; empty for none, and for several.
+
+    """
+    if arg == "-h":
+        return HELP
+    name = arg.partition(SEPARATOR)[0]
+    if name in names:
+        return name
+    found = [n for n in names if arg.startswith(PREFIX) and n.startswith(name)]
+    return found[0] if len(found) == 1 else ""
+
+
+def _is_word(arg: str) -> bool:
+    # a lone dash is a word, by custom the standard input
+    return not arg.startswith("-") or arg == "-"
+
+
+def _wrong(arg: str, flag: str, switches: list[str], given: str, value: str) -> str:
+    """Say what is wrong with one option argument, in argparse's words.
+
+    Args:
+        arg: The argument as it stands.
+        flag: The flag it means, or empty.
+        switches: The flags that take no value.
+        given: The equals sign when a value came with it, else empty.
+        value: That value.
+
+    Returns:
+        The complaint, or nothing.
+
+    """
+    if not flag:
+        return f"unrecognized arguments: {arg}"
+    if flag in switches:
+        told = f"argument {flag}: ignored explicit argument {value!r}"
+        return told if given else ""
+    return "" if given else f"argument {flag}: expected one argument"
+
+
+def read(
+    argv: list[str], valued: list[str], switches: list[str], usage: str, program: str
+) -> Flags:
+    """Read a command line as argparse does, and end the program where argparse would.
+
+    A flag may be cut to a start that no other has, and -h is --help. A bare -- ends the flags: it
+    and all that follows are in `rest`, for the caller to take or refuse.
+
+    Args:
+        argv: The words after the program name.
+        valued: The flags that take one value, each spelled with its dashes.
+        switches: The flags that take none; --help is known without being named.
+        usage: The usage line.
+        program: The program's name, as its errors begin.
+
+    Returns:
+        The values by flag, the switches given and the positional words; `errors` is empty.
+
+    Raises:
+        SystemExit: 0 after the usage for --help, 2 for a flag that is unknown, or is several, or
+            lacks its value, or is given one it does not take.
+
+    """
+    values: dict[str, list[str]] = {}
+    switched: list[str] = []
+    rest: list[str] = []
+    at = 0
+    while at < len(argv):
+        arg = argv[at]
+        at += 1
+        if arg == PREFIX:
+            rest.extend(argv[at - 1 :])
+            break
+        if _is_word(arg):
+            rest.append(arg)
+            continue
+        flag = _in_full(arg, [*valued, *switches, HELP])
+        if flag == HELP:
+            sys.stdout.write(f"{usage}\n")
+            raise SystemExit(0)
+        _, given, value = arg.partition(SEPARATOR)
+        if flag in valued and not given and at < len(argv) and _is_word(argv[at]):
+            given, value = SEPARATOR, argv[at]
+            at += 1
+        wrong = _wrong(arg, flag, switches, given, value)
+        if wrong:
+            raise SystemExit(usage_error(usage, program, wrong))
+        if flag in switches:
+            switched.append(flag)
+        else:
+            values.setdefault(flag, []).append(value)
+    return Flags(values, switched, rest, [])

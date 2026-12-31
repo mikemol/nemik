@@ -14,6 +14,10 @@ With --log-activities it writes the wait activities nemik's own log records carr
 docs/federation-log.md): service nemik-waits, read by nemik.logactivities, to log-activities.json
 as one flat JSON object per line (a header, then an activity per line) for the outbox. The
 server never spawns, so the log is read here, on the host.
+
+With --landing-cost it writes no file: it prints what each repo's next landing is forecast to cost
+(nemik:W2360, nemik.costseries), as Prometheus text for the host's relay. It is here and not in
+nemik-metrics, since the metrics store is read here already.
 """
 
 from __future__ import annotations
@@ -24,8 +28,11 @@ from pathlib import Path
 
 from nemik._typing import TYPE_CHECKING
 from nemik.clock import utc_stamp
+from nemik.commitmentpace import LANDED, RATCHET_FAMILY
+from nemik.costseries import cost_lines
 from nemik.endpoint import EXPORT_SINCE, vlogs_lines, vm_export, vm_series
 from nemik.flags import command_line, parse_flags
+from nemik.gatecost import SERIES as COST_SERIES
 from nemik.hostroot import HostRow, latest, records
 from nemik.landings import document as landings_document
 from nemik.landings import records as landings_records
@@ -53,6 +60,33 @@ from nemik.say import say, warn, write_whole
 
 if TYPE_CHECKING:
     from collections.abc import Callable
+
+
+def landing_cost(root: Path) -> int:
+    """Print the landing forecast of each repo, from the metrics store (nemik:W2360).
+
+    Args:
+        root: The directory holding the luthen-observability checkout, which names the store.
+
+    Returns:
+        0 when printed; 1, with nothing printed, when the store cannot be reached or holds no
+        cost: an unread cost is not a cost of zero.
+
+    """
+    clock = f'{{__name__="{RATCHET_FAMILY}",stage="{LANDED}"}}'
+    try:
+        landed = vm_export(clock, root)
+        spent = vm_export(f'{{__name__="{COST_SERIES}"}}', root)
+    except OSError as error:
+        warn(f"nemik-hostroot: the landing costs are not read: {error}")
+        return 1
+    lines = cost_lines(landed, spent)
+    if not lines:
+        warn("nemik-hostroot: the store holds no cost of any repo's runs")
+        return 1
+    say("\n".join(lines))
+    return 0
+
 
 QUERY = "stream:host_root_frontier"
 LANDINGS_QUERY = "service.name:mikemol-commit"
@@ -156,6 +190,7 @@ class _Options:
     log_activities: bool
     answer: Path | None
     pace: bool
+    landing_cost: bool
 
 
 def row_json(row: HostRow) -> str:
@@ -464,18 +499,20 @@ def log_activities(options: _Options, stamp: str) -> int:
 
 
 VALUED = ["--root", "--out", "--answer"]
-SWITCHES = ["--landings", "--log-activities", "--pace"]
+SWITCHES = ["--landings", "--log-activities", "--pace", "--landing-cost"]
 BAD_USAGE = 2  # argparse's exit status for a command line it could not read
 USAGE = (
     "usage: nemik-hostroot [--root ROOT] [--out OUT] [--landings] [--log-activities]\n"
-    "                      [--answer ANSWER] [--pace]\n"
+    "                      [--answer ANSWER] [--pace] [--landing-cost]\n"
     "Write the newest row of each host-root resource, from luthen's log.\n"
     "  --root            the folder that holds the repos (~/github)\n"
     "  --out             the file to write, in place of the mode's own under ~/.cache/nemik\n"
     "  --landings        write mikemol-commit's landing records (landings.json) instead\n"
     "  --log-activities  write nemik's wait activities from the log (log-activities.json)\n"
     "  --answer          write the ratchet pace file from this stored range-query answer\n"
-    "  --pace            read the ratchet series from the metric store, and write that file"
+    "  --pace            read the ratchet series from the metric store, and write that file\n"
+    "  --landing-cost    print what each repo's next landing is forecast to cost, as\n"
+    "                    Prometheus text; it writes no file"
 )
 
 
@@ -511,17 +548,20 @@ def parse_args(argv: list[str] | None) -> _Options:
     options.landings = flags.has("--landings")
     options.log_activities = flags.has("--log-activities")
     options.pace = flags.has("--pace")
+    options.landing_cost = flags.has("--landing-cost")
     return options
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Read the stream and write the document.
+    """Do what the command line asks for: with no switch, write the host-root document.
 
     Returns:
-        0 when written; 1 when luthen's tool could not answer or the answer held no row.
+        What the mode answers: 0 when it wrote or printed, 1 when it could not.
 
     """
     options = parse_args(argv)
+    if options.landing_cost:
+        return landing_cost(options.root)
     stamp = utc_stamp()
     if options.pace or options.answer is not None:
         return pace_run(options, stamp)
@@ -529,6 +569,16 @@ def main(argv: list[str] | None = None) -> int:
         return landings(options, stamp)
     if options.log_activities:
         return log_activities(options, stamp)
+    return frontier(options, stamp)
+
+
+def frontier(options: _Options, stamp: str) -> int:
+    """Read the stream and write the host-root document.
+
+    Returns:
+        0 when written; 1 when luthen's tool could not answer or the answer held no row.
+
+    """
     try:
         rows = latest(records(vlogs_lines(QUERY, options.root)))
     except OSError as error:
