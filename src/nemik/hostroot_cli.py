@@ -18,6 +18,9 @@ server never spawns, so the log is read here, on the host.
 With --landing-cost it writes no file: it prints what each repo's next landing is forecast to cost
 (nemik:W2360, nemik.costseries), as Prometheus text for the host's relay. It is here and not in
 nemik-metrics, since the metrics store is read here already.
+
+With --cleared-alerts REPO it writes no file either: it prints a retro stub for each alert of the
+repo that fired and cleared, and that no retro in its queue quotes (nemik:W984, nemik.retrostub).
 """
 
 from __future__ import annotations
@@ -27,7 +30,7 @@ import sys
 from pathlib import Path
 
 from nemik._typing import TYPE_CHECKING
-from nemik.clock import utc_stamp
+from nemik.clock import epoch_seconds, utc_stamp
 from nemik.commitmentpace import LANDED, RATCHET_FAMILY
 from nemik.costseries import cost_lines
 from nemik.endpoint import EXPORT_SINCE, vlogs_lines, vm_export, vm_series
@@ -56,10 +59,58 @@ from nemik.pacewiden import (
 )
 from nemik.queuefiles import QUEUE, workstream_files
 from nemik.ratchetpace import WINDOW
+from nemik.retrostub import alert_stub, clearings
 from nemik.say import say, warn, write_whole
 
 if TYPE_CHECKING:
     from collections.abc import Callable
+
+
+def cleared_alerts(repo: str, root: Path, stamp: str) -> int:
+    """Print a retro stub for each episode of a repo's alerts that has cleared (nemik:W984).
+
+    An alert names its owner by the label repo or peer. One of severity info is left out: it is a
+    note of practice, as a watchdog that is not armed, and no incident. An episode whose trigger
+    stands in the repo's queue has its retro already and is left out too.
+
+    Args:
+        repo: The repo, by its directory's name.
+        root: The directory holding the repos, luthen-observability's checkout among them.
+        stamp: The time now, as utc_stamp gives it.
+
+    Returns:
+        0 when read, with a line that says so when there is none; 1, with nothing printed, when
+        the repo has no queue here or the store cannot be read.
+
+    """
+    now = epoch_seconds(stamp)
+    paths = [path for name, path in workstream_files(root, QUEUE) if name == repo]
+    if not paths:
+        warn(f"nemik-hostroot: no queue of a repo named {repo} under {root}")
+        return 1
+    try:
+        queue = paths[0].read_text(encoding="utf-8")
+        found = [
+            vm_export(
+                f'ALERTS{{alertstate="firing",severity!="info",{label}="{repo}"}}', root
+            )
+            for label in ("repo", "peer")
+        ]
+    except OSError as error:
+        warn(f"nemik-hostroot: the alerts of {repo} are not read: {error}")
+        return 1
+    stubs = [alert_stub(episode, "") for episode in clearings("\n".join(found), now)]
+    owed = [stub for stub in stubs if stub.trigger not in queue]
+    done = len(stubs) - len(owed)
+    say(
+        f"{repo}: {len(owed)} cleared alerts with no retro, {done} with one, "
+        f"in the last {EXPORT_SINCE}"
+    )
+    for stub in owed:
+        say(f"RETRO STUB {stub.at} {stub.subject}")
+        say(f"  trigger: {stub.trigger}")
+        say(f"  precommit: {stub.precommit}")
+    return 0
 
 
 def landing_cost(root: Path) -> int:
@@ -191,6 +242,7 @@ class _Options:
     answer: Path | None
     pace: bool
     landing_cost: bool
+    cleared_alerts: str
 
 
 def row_json(row: HostRow) -> str:
@@ -498,12 +550,13 @@ def log_activities(options: _Options, stamp: str) -> int:
     return 0
 
 
-VALUED = ["--root", "--out", "--answer"]
+VALUED = ["--root", "--out", "--answer", "--cleared-alerts"]
 SWITCHES = ["--landings", "--log-activities", "--pace", "--landing-cost"]
 BAD_USAGE = 2  # argparse's exit status for a command line it could not read
 USAGE = (
     "usage: nemik-hostroot [--root ROOT] [--out OUT] [--landings] [--log-activities]\n"
     "                      [--answer ANSWER] [--pace] [--landing-cost]\n"
+    "                      [--cleared-alerts REPO]\n"
     "Write the newest row of each host-root resource, from luthen's log.\n"
     "  --root            the folder that holds the repos (~/github)\n"
     "  --out             the file to write, in place of the mode's own under ~/.cache/nemik\n"
@@ -512,7 +565,9 @@ USAGE = (
     "  --answer          write the ratchet pace file from this stored range-query answer\n"
     "  --pace            read the ratchet series from the metric store, and write that file\n"
     "  --landing-cost    print what each repo's next landing is forecast to cost, as\n"
-    "                    Prometheus text; it writes no file"
+    "                    Prometheus text; it writes no file\n"
+    "  --cleared-alerts  print a retro stub for each alert of this repo that cleared and that\n"
+    "                    no retro in its queue quotes; it writes no file"
 )
 
 
@@ -549,6 +604,7 @@ def parse_args(argv: list[str] | None) -> _Options:
     options.log_activities = flags.has("--log-activities")
     options.pace = flags.has("--pace")
     options.landing_cost = flags.has("--landing-cost")
+    options.cleared_alerts = flags.first("--cleared-alerts", "")
     return options
 
 
@@ -563,6 +619,8 @@ def main(argv: list[str] | None = None) -> int:
     if options.landing_cost:
         return landing_cost(options.root)
     stamp = utc_stamp()
+    if options.cleared_alerts:
+        return cleared_alerts(options.cleared_alerts, options.root, stamp)
     if options.pace or options.answer is not None:
         return pace_run(options, stamp)
     if options.landings:
