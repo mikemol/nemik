@@ -73,7 +73,7 @@
  },
  "mspdi": {
   "as_written": "no module named '__future__'",
-  "stripped": "no module named 'xml.parsers'"
+  "stripped": "no module named 'rdflib'"
  },
  "outbox": {
   "as_written": "no module named 'rdflib.namespace'",

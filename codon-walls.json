@@ -99,9 +99,6 @@
   "urllib.parse": "reached"
  },
  "importer": {
-  "hashlib": "reached",
-  "mikemol.* (third-party)": "reached",
-  "rdflib": "reached",
   "xml.parsers": "reached"
  },
  "index": {
@@ -120,8 +117,7 @@
  "mspdi": {
   "hashlib": "reached",
   "mikemol.* (third-party)": "reached",
-  "rdflib": "reached",
-  "xml.parsers": "reached"
+  "rdflib": "reached"
  },
  "outbox": {
   "rdflib": "reached"

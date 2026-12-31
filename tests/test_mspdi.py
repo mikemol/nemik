@@ -9,7 +9,8 @@ from rdflib import Graph
 
 from nemik.adapter import queue_graph
 from nemik.blocks import annotate
-from nemik.mspdi import parse, project, read, write
+from nemik.importer import parse, read
+from nemik.mspdi import project, write
 from nemik.queuefiles import QUEUE, workstream_files
 
 FLEET = Path(__file__).parent / "fixtures" / "fleet"
