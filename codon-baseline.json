@@ -172,8 +172,8 @@
   "stripped": "no module named 'hashlib'"
  },
  "wake": {
-  "as_written": "syntax error, unexpected ','",
-  "stripped": "syntax error, unexpected ','"
+  "as_written": "no module named '__future__'",
+  "stripped": "cannot import name 'TypedDict' from 'typing'"
  },
  "warrantdebt": {
   "as_written": "no module named '__future__'",

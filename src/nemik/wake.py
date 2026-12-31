@@ -419,7 +419,17 @@ def record_sent(path: Path, names: list[str], known: set[str], now: float) -> li
     return wrong
 
 
-def series_lines(series: Series, repos: list[str], *, only: bool = False) -> list[str]:
+def series_lines(series: Series, repos: list[str]) -> list[str]:
+    """Give the named_lines of the series' own repos, and of `repos` beside them.
+
+    Returns:
+        The lines, sorted by repo.
+
+    """
+    return named_lines(series, [*repos, *series.repos])
+
+
+def named_lines(series: Series, repos: list[str]) -> list[str]:
     """One '<repo> <verdict> <as_of>' line per repo, from luthen's series snapshot (nemik:W1281).
 
     A repo the series has no entry for, or an entry with no verdict, reads 'no sample': never ok or
@@ -428,17 +438,15 @@ def series_lines(series: Series, repos: list[str], *, only: bool = False) -> lis
 
     Args:
         series: The snapshot, already refused if it was stale.
-        repos: The repos to report, joined with the series' own.
-        only: Report exactly `repos`, and none of the series' others (nemik:W1287).
+        repos: The repos to report, and none of the series' others (nemik:W1287).
 
     Returns:
-        The lines, sorted by repo.
+        The lines, sorted by repo, one for each.
 
     """
     as_of = iso_of(series.as_of)
     out: list[str] = []
-    names = set(repos) if only else set(repos) | set(series.repos)
-    for repo in sorted(names):
+    for repo in sorted(set(repos)):
         entry = series.repos.get(repo)
         verdict = entry.verdict if entry is not None and entry.verdict else "no sample"
         out.append(f"{repo} {verdict} {as_of}")
@@ -460,32 +468,58 @@ def workstreams(g: Graph) -> list[str]:
     )
 
 
-def series_report(
-    repos: list[str], series_file: Path, max_age: int, *, only: bool = False
-) -> None:
-    """Print the series lines, or refuse when the snapshot cannot be trusted (nemik:W1281).
+def _trusted(series_file: Path, max_age: int) -> Series:
+    """Read the snapshot, or end the program when it cannot be trusted (nemik:W1281).
+
+    Args:
+        series_file: luthen-series.json.
+        max_age: The oldest as_of accepted, in seconds.
+
+    Returns:
+        The snapshot.
+
+    Raises:
+        SystemExit: The file is missing, unreadable, unversioned, malformed or too old; the reason
+            is on stderr and nothing is on stdout.
+
+    """
+    try:
+        return load(series_file, int(time.time()), max_age)
+    except (OSError, ValueError, TypeError) as exc:
+        sys.stderr.write(f"series: {exc}\n")
+        raise SystemExit(1) from exc
+
+
+def report_series(repos: list[str], series_file: Path, max_age: int) -> None:
+    """Print a line for each of the series' own repos and for `repos`, as series_lines gives them.
 
     Args:
         repos: Repos to report beside the series' own; one the series lacks reads 'no sample'.
         series_file: luthen-series.json.
         max_age: The oldest as_of accepted, in seconds.
-        only: Print exactly `repos`; with none named there is nothing to print (nemik:W1287).
-
-    Raises:
-        SystemExit: The file is missing, unreadable, unversioned, malformed or too old, or --only
-            names no repo; the reason is on stderr and nothing is on stdout.
 
     """
-    if only and not repos:
+    series = _trusted(series_file, max_age)
+    sys.stdout.write("\n".join(series_lines(series, repos)) + "\n")
+
+
+def report_only(repos: list[str], series_file: Path, max_age: int) -> None:
+    """Print a line for each of `repos` and for no other (nemik:W1287).
+
+    Args:
+        repos: The repos to report; one the series lacks reads 'no sample'.
+        series_file: luthen-series.json.
+        max_age: The oldest as_of accepted, in seconds.
+
+    Raises:
+        SystemExit: No repo is named, so there is nothing to print.
+
+    """
+    if not repos:
         sys.stderr.write("series: --only needs at least one --repo\n")
         raise SystemExit(1)
-    now = int(time.time())
-    try:
-        series = load(series_file, now, max_age)
-    except (OSError, ValueError, TypeError) as exc:
-        sys.stderr.write(f"series: {exc}\n")
-        raise SystemExit(1) from exc
-    sys.stdout.write("\n".join(series_lines(series, repos, only=only)) + "\n")
+    series = _trusted(series_file, max_age)
+    sys.stdout.write("\n".join(named_lines(series, repos)) + "\n")
 
 
 def series_path(args: Options) -> Path:
@@ -732,12 +766,11 @@ def report(args: Options, g: Graph, fired_in: Fired) -> None:
         _report_sent(args)
         return
     if args.series_only:
-        series_report(
-            args.repo or [], series_path(args), args.series_max_age, only=args.only
-        )
+        report = report_only if args.only else report_series
+        report(args.repo or [], series_path(args), args.series_max_age)
         return
     if args.series_lines:
-        series_report(
+        report_series(
             workstreams(g) + (args.repo or []), series_path(args), args.series_max_age
         )
         return

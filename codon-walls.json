@@ -268,7 +268,6 @@
   "typing.TypedDict": "reached"
  },
  "wake": {
-  "bare '*,' keyword-only marker": "reached",
   "mikemol.* (third-party)": "reached",
   "rdflib": "reached",
   "typing.TypedDict": "reached"
